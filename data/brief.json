@@ -22,8 +22,8 @@
     "ok": true
    },
    "bev": {
-    "fresh": 1,
-    "total": 3,
+    "fresh": 2,
+    "total": 5,
     "ok": false
    },
    "cfo": {
@@ -47,7 +47,7 @@
   "translate": "google",
   "static_days": 62
  },
- "generated_at": "2026-11-29T21:00:59.733Z",
+ "generated_at": "2026-11-29T22:00:04.489Z",
  "follow": [
   "BEAC",
   "CEMAC",
@@ -72,10 +72,10 @@
  "summary_mode": "ai",
  "peg": 655.957,
  "fx": {
-  "eurusd": 1.0972130298614502,
-  "usdxaf": 597.8392364542285,
-  "usdxaf_prev": 597.9507177013236,
-  "date": "2026-11-27"
+  "eurusd": 1.0940918922424316,
+  "usdxaf": 599.5447042894742,
+  "usdxaf_prev": 597.8392364542285,
+  "date": "2026-11-29"
  },
  "markets": [
   {
@@ -85,15 +85,11 @@
    "unit": "XAF per USD",
    "dp": 1,
    "cost": 1,
-   "value": 597.8392364542285,
-   "prev": 597.9507177013236,
-   "date": "2026-11-27",
-   "change_pct": -0.01864388549003282,
+   "value": 599.5447042894742,
+   "prev": 597.8392364542285,
+   "date": "2026-11-29",
+   "change_pct": 0.2852719813709159,
    "series": [
-    [
-     "2026-10-29",
-     587.9998540149355
-    ],
     [
      "2026-10-30",
      586.5764290952483
@@ -177,14 +173,22 @@
     [
      "2026-11-27",
      597.8392364542285
+    ],
+    [
+     "2026-11-29",
+     599.5447042894742
     ]
    ],
    "source": "655.957 ÷ EUR/USD",
    "url": "https://finance.yahoo.com/quote/EURUSD%3DX",
    "why": {
-    "en": "Little change since the previous close.",
-    "fr": "Peu de variation depuis la clôture précédente.",
-    "ar": "تغيّر طفيف منذ الإغلاق السابق."
+    "en": "Steady US Job Growth Set to Keep the Fed’s Focus on Inflation",
+    "fr": "La croissance stable de l’emploi aux États-Unis devrait maintenir la concentration de la Fed sur l’inflation",
+    "ar": "من المتوقع أن يحافظ نمو الوظائف المطرد في الولايات المتحدة على تركيز بنك الاحتياطي الفيدرالي على التضخم",
+    "source": "Bloomberg",
+    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOWFZHUS1tZm51Tm9uSVRDODVGVHFLRWduTjdZMEJQRFpOQW9hSnJweE0yNnJpUlpzal9jblpZNEpBbUUxbDVmTkstZF8yWHlqRG5VSmFpQmlhTzZuTlhtZzhEN0RhM1dSOHlMTkFDRnpEUklna29Rb05KRHB4UDJ2MzFYWWJMXzk0NWdkNEl6QkstUENtbEV3NFF0a1duRlNZRWNRMWFtNUZvT3ZYZEhGcHVn?oc=5",
+    "date": "2026-11-29T16:54:14.000Z",
+    "related": true
    }
   },
   {
@@ -194,15 +198,11 @@
    "unit": "USD per EUR",
    "dp": 4,
    "cost": -1,
-   "value": 1.0972130298614502,
-   "prev": 1.097008466720581,
-   "date": "2026-11-27",
-   "change_pct": 0.01864736208287976,
+   "value": 1.0940918922424316,
+   "prev": 1.0972130298614502,
+   "date": "2026-11-29",
+   "change_pct": -0.28446049527981465,
    "series": [
-    [
-     "2026-10-29",
-     1.1155734062194824
-    ],
     [
      "2026-10-30",
      1.1182805299758911
@@ -286,14 +286,22 @@
     [
      "2026-11-27",
      1.0972130298614502
+    ],
+    [
+     "2026-11-29",
+     1.0940918922424316
     ]
    ],
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/EURUSD%3DX",
    "why": {
-    "en": "Little change since the previous close.",
-    "fr": "Peu de variation depuis la clôture précédente.",
-    "ar": "تغيّر طفيف منذ الإغلاق السابق."
+    "en": "Steady US Job Growth Set to Keep the Fed’s Focus on Inflation",
+    "fr": "La croissance stable de l’emploi aux États-Unis devrait maintenir la concentration de la Fed sur l’inflation",
+    "ar": "من المتوقع أن يحافظ نمو الوظائف المطرد في الولايات المتحدة على تركيز بنك الاحتياطي الفيدرالي على التضخم",
+    "source": "Bloomberg",
+    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOWFZHUS1tZm51Tm9uSVRDODVGVHFLRWduTjdZMEJQRFpOQW9hSnJweE0yNnJpUlpzal9jblpZNEpBbUUxbDVmTkstZF8yWHlqRG5VSmFpQmlhTzZuTlhtZzhEN0RhM1dSOHlMTkFDRnpEUklna29Rb05KRHB4UDJ2MzFYWWJMXzk0NWdkNEl6QkstUENtbEV3NFF0a1duRlNZRWNRMWFtNUZvT3ZYZEhGcHVn?oc=5",
+    "date": "2026-11-29T16:54:14.000Z",
+    "related": true
    }
   },
   {
@@ -3647,6 +3655,27 @@
    "id": "n3-2026-11-29",
    "cat": "worldwide",
    "lang": "en",
+   "title": "Niger Dispute With Chinese Oil Firms Escalates Over Payments",
+   "source": "Bloomberg",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPMFJPaHdGeUhiNFVJbGEycV9pVFVSdGNkd3gyTGJzYjVUbmdPc3dZM3J6eDJNN2ZnRWNOeXl1NTk3MVhDNXZLbGx1ajdONFM1MWJLeUNvd3RJdzBYeDlFbDRkc0otNWtkZkNROXc1RF9BeDgzNlNzVVZ6c3Z0WWNoa3V5a2FSVzBmYnVXSktnYkxuMUktTVhWWU5KcjRwQjBSdGd2bURHYzM4VXRfQzJuWA?oc=5",
+   "date": "2026-11-29T10:53:53.000Z",
+   "score": 4.2,
+   "desc": "Niger said China National Petroleum Corp.’s local unit failed to follow industry standards at a well in the Agadem oil block following a 25-day blowout, citing the company’s own documents. Almost 800 ...",
+   "t": {
+    "en": "Niger Dispute With Chinese Oil Firms Escalates Over Payments",
+    "fr": "Le différend entre le Niger et les sociétés pétrolières chinoises s’intensifie au sujet des paiements",
+    "ar": "تصاعد النزاع بين النيجر وشركات النفط الصينية بشأن المدفوعات"
+   },
+   "d": {
+    "en": "Niger said China National Petroleum Corp.’s local unit failed to follow industry standards at a well in the Agadem oil block following a 25-day blowout, citing the company’s own documents. Almost 800 ...",
+    "fr": "Le Niger a déclaré que l’unité locale de China National Petroleum Corp. n’avait pas respecté les normes industrielles dans un puits du bloc pétrolier d’Agadem à la suite d’une éruption de 25 jours, citant les propres documents de la société. Près de 800...",
+    "ar": "قالت النيجر إن الوحدة المحلية التابعة لشركة البترول الوطنية الصينية فشلت في اتباع معايير الصناعة في بئر في منطقة أجاديم النفطية بعد انفجار استمر 25 يومًا، نقلاً عن وثائق الشركة الخاصة. 800 تقريبا..."
+   }
+  },
+  {
+   "id": "n4-2026-11-29",
+   "cat": "worldwide",
+   "lang": "en",
    "title": "] Inflation, growth and Central Bank independence",
    "source": "Ceylon Daily News",
    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQMFBqS0lfTnpDRUk5Q3VXSm81Sk14Q0t3YlkzdjV2UDdMMEFpSTBrZzh6RjZqZk5HRXVtdERmbEZYenhTUnZ6QWhQS1RzWi1tYnpfdVRRT2FvYnU0QVRubU54Q1plUHRiVUJUeWhRRTBrRXY1Z0tsNnV4QnhjNExqeVBCbVFxSEJqdnNHWU9VWEZIZEZybkxmdF9YdC1rQWxzRU04T1FB?oc=5",
@@ -3659,7 +3688,7 @@
    }
   },
   {
-   "id": "n4-2026-11-29",
+   "id": "n5-2026-11-29",
    "cat": "worldwide",
    "lang": "en",
    "title": "Bond Traders Look to Jobs Data for Clues on Fed’s Rate-Hike Path",
@@ -3668,6 +3697,7 @@
    "date": "2026-11-29T20:00:00.000Z",
    "score": 3.9,
    "desc": "Bond traders are betting so heavily that more interest-rate hikes from the Federal Reserve are on the horizon that even the anticipated slowdown in job growth is unlikely to significantly alter the ...",
+   "img": "https://www.bing.com/th?id=ONUT.AU9m5FLeUpNE4yO4y45qFQ&pid=News&w=900&h=1200&c=7&rs=1",
    "t": {
     "en": "Bond Traders Look to Jobs Data for Clues on Fed’s Rate-Hike Path",
     "fr": "Les traders d'obligations se tournent vers les données sur l'emploi pour trouver des indices sur la trajectoire de hausse des taux de la Fed",
@@ -3680,7 +3710,7 @@
    }
   },
   {
-   "id": "n5-2026-11-29",
+   "id": "n6-2026-11-29",
    "cat": "worldwide",
    "lang": "en",
    "title": "Czech President Calls Defense Minister’s Actions ‘Destructive’",
@@ -3701,7 +3731,7 @@
    }
   },
   {
-   "id": "n6-2026-11-29",
+   "id": "n7-2026-11-29",
    "cat": "worldwide",
    "lang": "en",
    "title": "South Korea Stock Rescue Fund May Double as Talks Said to Begin",
@@ -3717,7 +3747,7 @@
    }
   },
   {
-   "id": "n7-2026-11-29",
+   "id": "n8-2026-11-29",
    "cat": "africa",
    "lang": "fr",
    "title": "Pétrole au Niger : série de sanctions contre trois sociétés chinoises",
@@ -3738,7 +3768,7 @@
    }
   },
   {
-   "id": "n8-2026-11-29",
+   "id": "n9-2026-11-29",
    "cat": "africa",
    "lang": "en",
    "title": "Nigeria’s GDP Shaped By Oil Production Growth, Tantita’s Pipeline Protection",
@@ -3759,7 +3789,7 @@
    }
   },
   {
-   "id": "n9-2026-11-29",
+   "id": "n10-2026-11-29",
    "cat": "africa",
    "lang": "fr",
    "title": "Côte d’Ivoire : après Africa50, la BAD entre au capital de Scanning Systems",
@@ -3780,7 +3810,7 @@
    }
   },
   {
-   "id": "n10-2026-11-29",
+   "id": "n11-2026-11-29",
    "cat": "africa",
    "lang": "fr",
    "title": "Les émissions de CO₂ liées à l’énergie devraient augmenter de 13 % d’ici 2035 en Afrique subsaharienne (Fitch Solutions)",
@@ -3796,7 +3826,7 @@
    }
   },
   {
-   "id": "n11-2026-11-28",
+   "id": "n12-2026-11-28",
    "cat": "africa",
    "lang": "fr",
    "title": "Guinée : le FMI mobilise 425 millions de dollars pour préparer l’économie à l’ère Simandou",
@@ -3817,7 +3847,7 @@
    }
   },
   {
-   "id": "n12-2026-11-28",
+   "id": "n13-2026-11-28",
    "cat": "congo",
    "lang": "fr",
    "title": "De Paul Biya à Brice Clotaire Oligui Nguema, affinités, inimitiés et influence des chefs d’État de la Cemac",
@@ -3838,7 +3868,7 @@
    }
   },
   {
-   "id": "n13-2026-11-29",
+   "id": "n14-2026-11-29",
    "cat": "africa",
    "lang": "fr",
    "title": "L’Afrique du Sud voit grand dans le stockage d’électricité, malgré des projets qui tardent à se concrétiser",
@@ -3859,7 +3889,7 @@
    }
   },
   {
-   "id": "n14-2026-11-29",
+   "id": "n15-2026-11-29",
    "cat": "africa",
    "lang": "fr",
    "title": "La Libye veut lancer de nouveaux appels d'offres en 2027 et 2028 pour augmenter sa production d'hydrocarbures",
@@ -3867,7 +3897,6 @@
    "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxOY3JJM2VOU1pzX3hsWFFNVXJURGNoaUZtYlNmSkNLdWdvSDAxTmlLX3BtWUp0RWpEaEtuekJKNFVnemhtQVBBOU1YWkxsQUVkNl9obEdTeGwzUG9LV0tGRXlOQmk0b0tIUVhEcHFDZURBRHRGQ2VXbUo0ODhrMUNFNHVxVmo2VDZvdUducHJOTTI3bHo5d3g5X1IweVQzTkpvenFBWmJnYVJIY25LTnE4Y21lUDdsejg1MXFlYy1mbG82QnN3Z2pONkZGZFRFa05mbXpPbVVWMWQyTzdleTk3eW9qanJhN2p6ekpva1JOOVo4LUJpMWY4N1JNREFxT00?oc=5",
    "date": "2026-11-29T13:27:00.000Z",
    "score": 2.5,
-   "desc": "Dépendant des exportations pétrolière pour environ 90 % de ses recettes publiques, la Libye cherche à porter sa production à plus de 2 millions ...",
    "img": "https://www.bing.com/th?id=ONUT.Jod8pK8WDrG95bydvz2OEQ&pid=News&w=900&h=1200&c=7&rs=1",
    "t": {
     "fr": "La Libye veut lancer de nouveaux appels d'offres en 2027 et 2028 pour augmenter sa production d'hydrocarbures",
@@ -3881,7 +3910,7 @@
    }
   },
   {
-   "id": "n15-2026-11-28",
+   "id": "n16-2026-11-28",
    "cat": "congo",
    "lang": "fr",
    "title": "Congo-Brazzaville: le président Sassou-Nguesso explique les raisons de la pénurie de carburant",
@@ -3897,7 +3926,22 @@
    }
   },
   {
-   "id": "n16-2026-11-29",
+   "id": "n17-2026-11-29",
+   "cat": "congo",
+   "lang": "fr",
+   "title": "Congo : à la LCDE, l’eau trouble et la gouvernance prend l’eau",
+   "source": "Les Echos du Congo Brazzaville",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNdnplTF84VEV1MU9RNjhwMXVVT1ZVOGxKS0swUmVZSXl0OUk4SWJtMExtaVhsR2RHRkQyamdHOFh4ckNZUzFyOGVHdS1wNkFjSzVfcmp0RzdkYmpmalZ6WEhEcEZlWjFYSVg0SkltNDJUT0FjWl9neVpDYldjVW1DYXR2SDNrVlJDdkxVZXByQnFiejZrUFN6bUZmUW90QUwwQ1h4V3VsMDdMUQ?oc=5",
+   "date": "2026-11-29T20:57:37.000Z",
+   "score": 3.5,
+   "t": {
+    "fr": "Congo : à la LCDE, l’eau trouble et la gouvernance prend l’eau",
+    "en": "Congo: at the LCDE, the water is murky and governance is taking on water",
+    "ar": "الكونغو: في مؤتمر LCDE، المياه عكرة والحوكمة تستحوذ على المياه"
+   }
+  },
+  {
+   "id": "n18-2026-11-29",
    "cat": "congo",
    "lang": "fr",
    "title": "Evolution constitutionnelle au Congo : Michel Innocent Peya fait parler sa plume, juristes et journalistes saluent une contribution audacieuse",
@@ -3913,28 +3957,7 @@
    }
   },
   {
-   "id": "n17-2026-11-28",
-   "cat": "congo",
-   "lang": "fr",
-   "title": "Congo – Message sur l’état de la Nation : Denis Sassou-N’Guesso interpelle la gouvernance publique face aux problèmes sociaux des populations",
-   "source": "Les Echos du Congo Brazzaville",
-   "url": "https://news.google.com/rss/articles/CBMilAJBVV95cUxNdVBKQnhjY3FKX1QwOXhpaUxKcWdiYml2cWZXWVcwSEFRSWR6TV9zVGt3WEU1WjBYa0MwY0paVkRBbkZmc0c4UVVDR3JYSDF5bUl4bzF3bFlibldwZzk2NVJyRi1vRXBQUHo5bXFsWnNoaENERDBzWTJzOVdiaFJ3NnlLaUtQZWdBYmVUWEVQSG5CY19DYklLUW1MdkRwSVhyRWdpd1k1aXpLS3gzWUI3VzdBZi1OX2FHWEtYd1NtVmFZSXNnT3VrU05USmdXdVYyWlVfR2QyYTFGaXh6VS1mS1ctR1ZpN0ZIR3VTYm5fSVhoVmROUkdYVWdjR2FMTG51ZzhJVEYwWEhFclB0eFFLY3VTOFY?oc=5",
-   "date": "2026-11-28T22:13:38.000Z",
-   "score": 3.1,
-   "img": "https://lesechos-congobrazza.com/images/ETAT_1.jpg",
-   "t": {
-    "fr": "Congo – Message sur l’état de la Nation : Denis Sassou-N’Guesso interpelle la gouvernance publique face aux problèmes sociaux des populations",
-    "en": "Congo – Message on the State of the Nation: Denis Sassou-N’Guesso challenges public governance in the face of the social problems of the populations",
-    "ar": "الكونغو – رسالة عن حالة الأمة: دينيس ساسو نغيسو يتحدى الإدارة العامة في مواجهة المشاكل الاجتماعية للسكان"
-   },
-   "d": {
-    "fr": "Sur la reconnaissance des défaillances administratives : le chef de l'État a admis « sans détour », au nom du devoir de redevabilité, que les crises récurrentes ne sont pas uniquement conjoncturelles, ...",
-    "en": "On the recognition of administrative failures: the Head of State admitted “directly”, in the name of the duty of accountability, that recurring crises are not only cyclical, ...",
-    "ar": "وحول الاعتراف بالإخفاقات الإدارية: اعترف رئيس الدولة \"مباشرة\"، باسم واجب المساءلة، بأن الأزمات المتكررة ليست دورية فقط، ..."
-   }
-  },
-  {
-   "id": "n18-2026-11-29",
+   "id": "n19-2026-11-29",
    "cat": "markets",
    "lang": "en",
    "title": "OPEC, Allies Extend Oil Output Review to 2027 Amid Disputes, War Uncertainty",
@@ -3950,7 +3973,7 @@
    }
   },
   {
-   "id": "n19-2026-11-29",
+   "id": "n20-2026-11-29",
    "cat": "markets",
    "lang": "en",
    "title": "OPEC+ set to keep oil output unchanged as Iran war, capacity rifts persist",
@@ -3971,7 +3994,7 @@
    }
   },
   {
-   "id": "n20-2026-11-29",
+   "id": "n21-2026-11-29",
    "cat": "markets",
    "lang": "en",
    "title": "Oil Prices Rebound as Shipping Risks Persist",
@@ -3987,7 +4010,7 @@
    }
   },
   {
-   "id": "n21-2026-11-29",
+   "id": "n22-2026-11-29",
    "cat": "markets",
    "lang": "en",
    "title": "Oil Ministry: OPEC Meeting Discussed Crude Oil Supplies and Prices » Iraqi News Agency",
@@ -4002,7 +4025,7 @@
    }
   },
   {
-   "id": "n22-2026-11-29",
+   "id": "n23-2026-11-29",
    "cat": "markets",
    "lang": "en",
    "title": "Reality check: Trump's Venezuela oil deal may have little immediate impact on US gas prices",
@@ -4017,24 +4040,18 @@
    }
   },
   {
-   "id": "n23-2026-11-29",
-   "cat": "markets",
+   "id": "n24-2026-11-29",
+   "cat": "bev",
    "lang": "en",
-   "title": "Deutsche Bank Expects Brent Crude to Fall as Global Oil Supply Surplus Returns in 2027",
-   "source": "Yahoo Finance",
-   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPZk1WTmlHR0h6VG1XTzYzRUFrTjZiZGt2WnNWWDA3NndtbUEtWU53d0o5Ml8zVllUSlptOVdJQ0ZPaHNnZFBWUzVJZnpoUVlwc1Q5MHY0X191ak5NdXJqVHhiWXh6cl9hOU5FQ2Nya194LXpJbGx0ZDUyNjVUU055eVpOYWpjLXhxNEw5TDRvbkFGTlg5?oc=5",
-   "date": "2026-11-29T14:50:28.000Z",
-   "score": 4,
-   "img": "https://www.bing.com/th?id=ONUT.DHcfrSS6cHhhRGRjE9RS3A&pid=News&w=900&h=1200&c=7&rs=1",
+   "title": "Coca-Cola HBC completes CCBA takeover, deepens stake in Nigerian market",
+   "source": "Blueprint Newspapers",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOYmkyMHQxcWF5NUFWYnhRNkhXOS1RbUc5VGhmMXpvVmdFM1BMWnV1LW1rejhQckp0X09YY2ZkYWM0WnZkWXNuXzdnQlRsZ2lXdHhid1NwTjVPQU5PVzIyTVpZeU9NbFVPRU42TENpcGktUVhKZXRlTkFXaGRQTkZCVlVva3JvVVRnYzd2ekdyZTlxazV1OGZZ?oc=5",
+   "date": "2026-11-29T21:30:21.000Z",
+   "score": 1.7,
    "t": {
-    "en": "Deutsche Bank Expects Brent Crude to Fall as Global Oil Supply Surplus Returns in 2027",
-    "fr": "Deutsche Bank s’attend à une baisse du Brent avec le retour de l’excédent de l’offre mondiale de pétrole en 2027",
-    "ar": "يتوقع دويتشه بنك انخفاض خام برنت مع عودة فائض إمدادات النفط العالمية في عام 2027"
-   },
-   "d": {
-    "en": "Deutsche Bank expects Brent crude oil prices to decline into the $70s per barrel or below during the second half of 2027, as increasing global inventories point towards a return to oversupply ...",
-    "fr": "Deutsche Bank s'attend à ce que les prix du pétrole brut Brent baissent jusqu'à 70 dollars le baril ou moins au cours du second semestre 2027, alors que l'augmentation des stocks mondiaux laisse présager un retour à une offre excédentaire...",
-    "ar": "يتوقع دويتشه بنك أن تنخفض أسعار خام برنت إلى 70 دولارًا للبرميل أو أقل خلال النصف الثاني من عام 2027، حيث تشير زيادة المخزونات العالمية إلى العودة إلى فائض العرض."
+    "en": "Coca-Cola HBC completes CCBA takeover, deepens stake in Nigerian market",
+    "fr": "Coca-Cola HBC finalise le rachat de CCBA et renforce sa participation sur le marché nigérian",
+    "ar": "أكملت شركة Coca-Cola HBC عملية الاستحواذ على CCBA، مما أدى إلى تعميق حصتها في السوق النيجيرية"
    }
   },
   {
@@ -4083,7 +4100,29 @@
    }
   },
   {
-   "id": "n27-2026-11-29",
+   "id": "n28-2026-11-29",
+   "cat": "cfo",
+   "lang": "en",
+   "title": "What 11 Days as Interim CEO Mean for Nvidia CFO Colette Kress (NVDA)",
+   "source": "Bloomberg",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNR1NwTTZoa3VjR0F4NEluUkdybkRpdHZfaHJ4Q0tJWjhGVG9TQ2dNRk9Zd0tpdUpleVRiRlNsN3BTUWhIWDZDZlA3eXAxc0xLaUhheHE2MURLZGtGR0lpcTFCaXFMVDFtSHRGUzdjZDhIT2VtcnNURjg4V1UybmZ1UVZPbzdoMEVEc3RRNWtFclhyNWNFRmtheWs5ZjU2Z0cyc254SmplMUxrQlg2THRWZl9paXlhSXIyUEN2RA?oc=5",
+   "date": "2026-11-29T21:00:01.000Z",
+   "score": 2.5,
+   "desc": "After Jensen Huang’s return, Kress is back doing what she used to do: Running the finances of one of the world’s most valuable companies.",
+   "img": "https://www.bing.com/th?id=ONUT.GEpnmlDYxqnYXSaGIjPSXg&pid=News&w=900&h=1200&c=7&rs=1",
+   "t": {
+    "en": "What 11 Days as Interim CEO Mean for Nvidia CFO Colette Kress (NVDA)",
+    "fr": "Ce que signifient 11 jours en tant que PDG par intérim pour Colette Kress (NVDA), directrice financière de Nvidia",
+    "ar": "ماذا تعني 11 يومًا كرئيس تنفيذي مؤقت لشركة Nvidia CFO Colette Kress (NVDA)"
+   },
+   "d": {
+    "en": "After Jensen Huang’s return, Kress is back doing what she used to do: Running the finances of one of the world’s most valuable companies.",
+    "fr": "Après le retour de Jensen Huang, Kress est de retour à faire ce qu’elle faisait : gérer les finances de l’une des entreprises les plus valorisées au monde.",
+    "ar": "بعد عودة جنسن هوانغ، عادت كريس للقيام بما كانت تفعله من قبل: إدارة الشؤون المالية لواحدة من أكثر الشركات قيمة في العالم."
+   }
+  },
+  {
+   "id": "n29-2026-11-29",
    "cat": "cfo",
    "lang": "en",
    "title": "GeneDx CFO Kevin Feeley sells $108,220 in company stock By Investing.com",
@@ -4098,7 +4137,7 @@
    }
   },
   {
-   "id": "n28-2026-11-29",
+   "id": "n30-2026-11-29",
    "cat": "cfo",
    "lang": "en",
    "title": "Avalo Therapeutics CFO sells $179,456 in stock",
@@ -4113,7 +4152,7 @@
    }
   },
   {
-   "id": "n29-2026-11-29",
+   "id": "n31-2026-11-29",
    "cat": "cfo",
    "lang": "en",
    "title": "J.Jill CFO Mark W. Webb sells $297,298 in company stock",
@@ -4128,22 +4167,7 @@
    }
   },
   {
-   "id": "n30-2026-11-29",
-   "cat": "cfo",
-   "lang": "en",
-   "title": "SAP stock: CFO fireside chat set for December 1 after a 6.51% weekly gain",
-   "source": "ad-hoc-news.de",
-   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOUzVhU29YMUJ0cFdiRkw3dUNGd2Y5NWJPOW0yM0xUdjNjZDJJQllMMk5NQUpEVWRMbGh0eGZDWmZ6MlZxRkFJbmZuNG16LVNFbXRzMkcteVBFcno3djdBbXhUZk5ub2VTMU5JQk5rem1QX3dsRUViZ1VaZk1aT2YxZFZXZm5FUWNVTzdrTVFOMzg5b3lfVVFrbTVPNjRxVG1YVDFTLVhQZTlnODRjeVluaVhPS2dBSnVWSkxzUWtHRklMek1ueUt0empJeEh2T3c?oc=5",
-   "date": "2026-11-29T16:56:54.000Z",
-   "score": 1.7,
-   "t": {
-    "en": "SAP stock: CFO fireside chat set for December 1 after a 6.51% weekly gain",
-    "fr": "Action SAP : discussion au coin du feu du CFO prévue pour le 1er décembre après un gain hebdomadaire de 6,51 %",
-    "ar": "سهم SAP: تم تعيين محادثة المدير المالي في 1 ديسمبر بعد مكاسب أسبوعية بنسبة 6.51٪"
-   }
-  },
-  {
-   "id": "n31-2026-11-29",
+   "id": "n32-2026-11-29",
    "cat": "cfo",
    "lang": "en",
    "title": "Integris Medtech IPO Opens Dec 4 With ₹600 Crore Fresh Issue",
@@ -4159,7 +4183,7 @@
    }
   },
   {
-   "id": "n32-2026-11-29",
+   "id": "n33-2026-11-29",
    "cat": "lebanon",
    "lang": "en",
    "title": "Moody's: Lebanon Rating Unlikely to Change Before Debt Restructuring is Completed",
@@ -4174,7 +4198,7 @@
    }
   },
   {
-   "id": "n33-2026-11-29",
+   "id": "n34-2026-11-29",
    "cat": "lebanon",
    "lang": "en",
    "title": "Lebanon's legal paradoxes: Hunting Hezbollah, arrest over Nasrallah poster, Israel-linked funds",
@@ -4192,28 +4216,6 @@
     "en": "Lebanese authorities have reportedly stepped up efforts to pursue Hezbollah members implicated in the Bsharri case while a political activist is detained after removing a poster of Nasrallah.",
     "fr": "Les autorités libanaises auraient intensifié leurs efforts pour poursuivre les membres du Hezbollah impliqués dans l'affaire Bsharri tandis qu'un militant politique est arrêté après avoir retiré une affiche de Nasrallah.",
     "ar": "وبحسب ما ورد كثفت السلطات اللبنانية جهودها لملاحقة أعضاء حزب الله المتورطين في قضية بشري أثناء احتجاز ناشط سياسي بعد إزالة ملصق لنصر الله."
-   }
-  },
-  {
-   "id": "n34-2026-11-29",
-   "cat": "lebanon",
-   "lang": "en",
-   "title": "How Refugee Inflows Are Reshaping Jobs, Inflation and Public Finances Across the Middle East",
-   "source": "Devdiscourse",
-   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOb0pma3VPYVhMNjVlc3RFa29ONmRicjJyZ0djS0ZPUFBtUEl5SVI3aEdGdTZHcW1HNHFRRnZ4OGtGOExRVWNfYy1Ea1VGVkNFbXpTOGVtVUpiZnNlSXFIQUU5akE2QnBzY2Rhdjc1bzVBY0pPQU9CR2FqZDBmOGE3UGlwMGpRUVRlQUdKNHZaMENPY192Tk1iRmtkRGxOamdrU0JWYUdRYlphOFhibl9MZThaNEllZTg0RS1XVklKaUZnc2lVRW1GeDI4NnAya1dHZ29RWXg5NHEyQdIB3wFBVV95cUxOTVBTV1E3ZzJjNzd2dzNneTBOajlSbzh6TGZ0SktKVS1MdDNKZUNIN3QzR2VjZDVackJuQkI1UVNzMW1TdC1kajB5bl96SnV2OGtOcVVKZXhDd3FRMktJQXVDVW1ITGtsNUxJbGdiNG9rYTRGODVJSlJZRTF2Mlo0UFU4WnBiQVJlQjU3dDV4ZE15WHZWZUcxbjN4OHZsS1ZvY25BSDB2b3BqZzZXcElGTjlsbFpkOXpMVGNQcVE2YmJ3M1VBXzd1OW8zTTNMMVNIUGxqMmJoMjNncDJLcG1r?oc=5",
-   "date": "2026-11-29T14:49:49.000Z",
-   "score": 2.7,
-   "desc": "An IMF study reveals that refugee inflows are increasing unemployment, inflation and fiscal pressures across the Middle East and Central Asia, with potential annual hosting costs reaching 5 percent of GDP in Jordan and Lebanon.…",
-   "img": "https://www.devdiscourse.com/img?imageUrl=https://devdiscourse.blob.core.windows.net/devnews/29_11_2026_08_43_59_7711274.png&width=920&format=jpeg",
-   "t": {
-    "en": "How Refugee Inflows Are Reshaping Jobs, Inflation and Public Finances Across the Middle East",
-    "fr": "Comment l’afflux de réfugiés remodèle l’emploi, l’inflation et les finances publiques au Moyen-Orient",
-    "ar": "كيف تعيد تدفقات اللاجئين تشكيل الوظائف والتضخم والمالية العامة في جميع أنحاء الشرق الأوسط"
-   },
-   "d": {
-    "en": "An IMF study reveals that refugee inflows are increasing unemployment, inflation and fiscal pressures across the Middle East and Central Asia, with potential annual hosting costs reaching 5 percent of GDP in Jordan and Lebanon.…",
-    "fr": "Une étude du FMI révèle que l’afflux de réfugiés augmente le chômage, l’inflation et les pressions budgétaires au Moyen-Orient et en Asie centrale, avec des coûts d’hébergement annuels potentiels atteignant 5 % du PIB en Jordanie et au Liban.…",
-    "ar": "كشفت دراسة أجراها صندوق النقد الدولي أن تدفقات اللاجئين تؤدي إلى زيادة البطالة والتضخم والضغوط المالية في جميع أنحاء الشرق الأوسط وآسيا الوسطى، مع وصول تكاليف الاستضافة السنوية المحتملة إلى 5 في المائة من الناتج المحلي الإجمالي في الأردن ولبنان."
    }
   },
   {
@@ -4287,37 +4289,37 @@
    "id": "n39-2026-11-29",
    "cat": "lebanon",
    "lang": "en",
-   "title": "Lebanon: Depositors to Receive Higher Monthly Payments from Tuesday as Rights Remain Unresolved",
-   "source": "شبكة تواصل الإخبارية",
-   "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9HbXlkcElkZXRGbWk0UkYzMkYwY1FjR3l0aUlhNXhES2hrelIzMDNQSTdGQTdwS2Y0TmJPbEFXeFQ3TnA1UXJmWWUyMmdwYUE0VUFv?oc=5",
-   "date": "2026-11-29T13:32:36.000Z",
+   "title": "Pooled Public Health Spending Contracted Faster Than Household Payments During Lebanon Crisis",
+   "source": "Bioengineer.org",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOUkN3WTRJb195Ykd2ZjlhRDg1bnJ3MU5vYVdwTWFkb2MzY0dZX1ZBblNKMmg1bUdlNEJoTWtvWHNSdlBaUjMyZVk3OWdhYTFCT09fN0xxU2xKUV91S3FoOERJT1djWi1qVWd4aWJxTl94X2Nsak9adkRJVnpiUG1qSHRUbERzOGpKV3BBcGRsYjA5a1lubGFtc2pyalgtRndNOUYySXhoWEFCbkZXVVJwSjNvd0JzbGdlU2c?oc=5",
+   "date": "2026-11-29T10:28:51.000Z",
    "score": 2,
+   "desc": "A 24-year case study of Lebanon reveals that pooled government health expenditure collapsed faster than private spending during economic crisis while the out-of-pocket share remained misleadingly stable.",
+   "img": "https://bioengineer.org/wp-content/uploads/2026/11/stackrss-featured-10054.jpg",
    "t": {
-    "en": "Lebanon: Depositors to Receive Higher Monthly Payments from Tuesday as Rights Remain Unresolved",
-    "fr": "Liban: Les déposants recevront des paiements mensuels plus élevés à partir de mardi alors que les droits restent non résolus",
-    "ar": "لبنان: سيحصل المودعون على دفعات شهرية أعلى اعتباراً من الثلاثاء مع بقاء الحقوق دون حل"
+    "en": "Pooled Public Health Spending Contracted Faster Than Household Payments During Lebanon Crisis",
+    "fr": "Les dépenses communes de santé publique se sont contractées plus rapidement que les paiements des ménages pendant la crise au Liban",
+    "ar": "تقلص الإنفاق المجمع على الصحة العامة بشكل أسرع من مدفوعات الأسر خلال أزمة لبنان"
+   },
+   "d": {
+    "en": "A 24-year case study of Lebanon reveals that pooled government health expenditure collapsed faster than private spending during economic crisis while the out-of-pocket share remained misleadingly stable.",
+    "fr": "Une étude de cas menée sur 24 ans au Liban révèle que les dépenses publiques de santé regroupées se sont effondrées plus rapidement que les dépenses privées pendant la crise économique, tandis que la part des dépenses personnelles est restée faussement stable.",
+    "ar": "وتكشف دراسة حالة للبنان استمرت 24 عاما أن الإنفاق الحكومي المجمع على الصحة انهار بشكل أسرع من الإنفاق الخاص خلال الأزمة الاقتصادية في حين ظلت الحصة من الأموال الخاصة مستقرة بشكل مضلل."
    }
   },
   {
-   "id": "n40-2026-11-29",
-   "cat": "tech",
+   "id": "n40-2026-11-28",
+   "cat": "lebanon",
    "lang": "en",
-   "title": "BoG reduces mobile money, bank transaction limits amid cyber attacks",
-   "source": "Business & Financial Times",
-   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxONFF0Q21wNjBSN29ibHRJc3ZPanJQZkhmZXl3YTJLUkt1MHRkOUVhZ0d2Z3RZeHROZmxGak9TNXI5LVpGOWFja0kxdXlEZkU1R2xlaEg3bE9oT3pOaFZrblpyeVR0MzhVZW5fd0kwUi1NQXZHakpKZ0tFQ2VScElKbjd0UW9MSkpYbmQ0dlg0RmozX2xGdzVFQkFRSzhGNnVRd2c?oc=5",
-   "date": "2026-11-29T14:14:21.000Z",
-   "score": 3.2,
-   "desc": "Please keep comments respectful. Use plain English for our global readership and avoid using phrasing that could be misinterpreted as offensive. By commenting, you agree to abide by our community ...",
-   "img": "https://www.bing.com/th?id=ONUT.wGaTu91rhX5j9bD5XbeXDg&pid=News&w=900&h=1200&c=7&rs=1",
+   "title": "Economic Scene | Lebanon’s Exceptional Olive Harvest and Black Friday’s Billion-Dollar Shopping Frenzy",
+   "source": "aljadeed",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNTnNFRGFSVmRBVXZsYWpzWHBjeG5MdGVBa29hY3E3Zkl1aTNlWHRYOXpUNmJ0dVJJQTc4bHNRTDVhakh0WE5RWDlqNlNPNF9yenc2cF9mZFNVZld2U1lqOGNSMTY0NmtxSWtHemEzVEY4Z3ZlMFNYTmc1OVhVS0psSUNpS1pPRldVLUxYSnh0U05Tb0NiUU9rYUpCVnd0Wkh5RGJLZnZHc1R0aVJqNmc?oc=5",
+   "date": "2026-11-28T14:00:46.000Z",
+   "score": 1.9,
    "t": {
-    "en": "BoG reduces mobile money, bank transaction limits amid cyber attacks",
-    "fr": "La BoG réduit l'argent mobile et les limites des transactions bancaires en raison des cyberattaques",
-    "ar": "يقلل BoG من الأموال عبر الهاتف المحمول، وحدود المعاملات المصرفية وسط الهجمات السيبرانية"
-   },
-   "d": {
-    "en": "Please keep comments respectful. Use plain English for our global readership and avoid using phrasing that could be misinterpreted as offensive. By commenting, you agree to abide by our community ...",
-    "fr": "Merci de garder les commentaires respectueux. Utilisez un anglais simple pour notre lectorat mondial et évitez d'utiliser des formulations qui pourraient être interprétées à tort comme offensantes. En commentant, vous acceptez de respecter notre communauté...",
-    "ar": "يرجى الحفاظ على تعليقات محترمة. استخدم اللغة الإنجليزية البسيطة لقرائنا العالميين وتجنب استخدام العبارات التي يمكن تفسيرها بشكل خاطئ على أنها مسيئة. بتعليقك فإنك توافق على التزام مجتمعنا..."
+    "en": "Economic Scene | Lebanon’s Exceptional Olive Harvest and Black Friday’s Billion-Dollar Shopping Frenzy",
+    "fr": "Scène économique | La récolte exceptionnelle d’olives au Liban et la frénésie d’achats d’un milliard de dollars du Black Friday",
+    "ar": "المشهد الاقتصادي | حصاد الزيتون الاستثنائي في لبنان وجنون التسوق بمليارات الدولارات في الجمعة السوداء"
    }
   },
   {
@@ -4345,6 +4347,71 @@
    "id": "n42-2026-11-29",
    "cat": "tech",
    "lang": "en",
+   "title": "US Floats Tighter Chip Curbs Ahead of Testimony From Nvidia’s Huang",
+   "source": "Bloomberg",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOUlhqaUJnZndNRG1SaUFjdVRhTEgyU2ZZampZZEU2Smc1RkIxMnVwQk4xRGJsMEhZck54VWtjOXR1VEdwZGp1MlpJbHlnTi1PUTh3NmVHZkFxeG0yaEhfaWtNX0xrdF9KZlpqS00xMXJYVUUyU0lyREpRcGo4ZGhCTi1COXhTZVVFWURTaUtTSEFKZmlfYUc4Q2Q4UDNadzV0bU84TWktc1h5NG1TZkoyRkpTT2xnd3VNQ0Q4anJR?oc=5",
+   "date": "2026-11-29T21:36:45.000Z",
+   "score": 2.5,
+   "desc": "The fall of Nvidia Corp. Chief Executive Officer Jensen Huang has removed the industry’s most prominent opponent of US chip controls, setting up a showdown over potential new curbs that could ...",
+   "t": {
+    "en": "US Floats Tighter Chip Curbs Ahead of Testimony From Nvidia’s Huang",
+    "fr": "Les États-Unis imposent des restrictions plus strictes aux puces avant le témoignage de Huang de Nvidia",
+    "ar": "الولايات المتحدة تطرح قيودًا أكثر صرامة على الرقائق قبل شهادة هوانغ من شركة Nvidia"
+   },
+   "d": {
+    "en": "The fall of Nvidia Corp. Chief Executive Officer Jensen Huang has removed the industry’s most prominent opponent of US chip controls, setting up a showdown over potential new curbs that could ...",
+    "fr": "La chute du PDG de Nvidia Corp., Jensen Huang, a éliminé le plus éminent opposant du secteur aux contrôles américains sur les puces, organisant une confrontation sur de nouvelles restrictions potentielles qui pourraient...",
+    "ar": "أدى سقوط الرئيس التنفيذي لشركة Nvidia Corp، جنسن هوانغ، إلى إزالة أبرز معارضي الصناعة لضوابط الرقائق الأمريكية، مما أدى إلى مواجهة حول القيود الجديدة المحتملة التي قد..."
+   }
+  },
+  {
+   "id": "n43-2026-11-29",
+   "cat": "tech",
+   "lang": "en",
+   "title": "Cramer: Why Friday's market rally, which even lifted Nvidia, looks like a turning point",
+   "source": "CNBC",
+   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPSzBmVkNrNV9ja2Rfb05pNk1meG1FbWd4Y3huRFMxQVQ2alJYaFBMdUNIQnJVd1RxZ1BRRVVJOC0yakxVMWdhem1uZTR1b1VONnczcmZSWVkwMnBKX0hxb3VKSS1uWjRnT21VWEF3ZWY1ZG9FLWlRLVBkQS1NWHlfUFNxYVZoMnFvcXRxcmVqcWszcTlvejhiTVlveGg3X3Vxd3pOa1NacUtlUENMUHhwV0xvdWpPUVVZSHZZRVpiSWNfYlpXeUNyQ29aWWprRkhsUXlRNA?oc=5",
+   "date": "2026-11-29T21:33:55.000Z",
+   "score": 2.5,
+   "desc": "A couple of things happened that should make you think twice about the doom and gloom that brought us to this place.",
+   "img": "https://image.cnbcfm.com/api/v1/image/108549916-1794487528395-gettyimages-2212776462-_d1_0371_ey3o2xbd.jpeg?v=1795450267&w=1920&h=1080",
+   "t": {
+    "en": "Cramer: Why Friday's market rally, which even lifted Nvidia, looks like a turning point",
+    "fr": "Cramer : Pourquoi le rallye du marché de vendredi, qui a même permis à Nvidia, ressemble à un tournant",
+    "ar": "كريمر: لماذا يبدو ارتفاع السوق يوم الجمعة، والذي أدى حتى إلى رفع شركة Nvidia، بمثابة نقطة تحول"
+   },
+   "d": {
+    "en": "A couple of things happened that should make you think twice about the doom and gloom that brought us to this place.",
+    "fr": "Quelques événements se sont produits qui devraient vous faire réfléchir à deux fois au pessimisme qui nous a amenés ici.",
+    "ar": "حدثت بعض الأشياء التي يجب أن تجعلك تفكر مرتين في العذاب والكآبة التي أوصلتنا إلى هذا المكان."
+   }
+  },
+  {
+   "id": "n44-2026-11-29",
+   "cat": "tech",
+   "lang": "en",
+   "title": "Nvidia’s governance back in spotlight as Jensen Huang heads to Washington",
+   "source": "Financial Times",
+   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPcjJmQXRVTGJBVDg0ZTA2S3hOcFBtNG5kZ0VNWFFBQ3Z3Ti13Wi0yME1TNDlpVE45N09aT3liTmRwck03TlVYUld2UGtPWGQwRk90WTF3QlVid094R0IyLTRoSzRGVldaNldlemRQMlRhQ2laWDZJV1h1dlpFMEJKaFpmem8?oc=5",
+   "date": "2026-11-29T18:15:03.000Z",
+   "score": 2.5,
+   "desc": "So it proves again this week, when yo-yo chief executive Jensen Huang and his company’s general counsel Tim Teter will fly to Washington for a series of appointments on Capitol Hill, answering ...",
+   "img": "https://www.bing.com/th?id=ONUT.YQC4cAREJPZq_Tbk39BcKQ&pid=News&w=900&h=1200&c=7&rs=1",
+   "t": {
+    "en": "Nvidia’s governance back in spotlight as Jensen Huang heads to Washington",
+    "fr": "La gouvernance de Nvidia revient sous les projecteurs alors que Jensen Huang se rend à Washington",
+    "ar": "عادت حوكمة Nvidia إلى دائرة الضوء مع توجه Jensen Huang إلى واشنطن"
+   },
+   "d": {
+    "en": "So it proves again this week, when yo-yo chief executive Jensen Huang and his company’s general counsel Tim Teter will fly to Washington for a series of appointments on Capitol Hill, answering ...",
+    "fr": "Cela le prouve encore cette semaine, lorsque le directeur général du yo-yo, Jensen Huang, et le directeur juridique de son entreprise, Tim Teter, se rendront à Washington pour une série de rendez-vous au Capitole, répondant ...",
+    "ar": "وهذا يثبت مرة أخرى هذا الأسبوع، عندما يسافر الرئيس التنفيذي لشركة يويو جنسن هوانغ والمستشار العام لشركته تيم تيتر إلى واشنطن لسلسلة من المواعيد في الكابيتول هيل، للإجابة على ..."
+   }
+  },
+  {
+   "id": "n45-2026-11-29",
+   "cat": "tech",
+   "lang": "en",
    "title": "Huang’s Nvidia Comeback Tour Takes Him to a Hostile Congress",
    "source": "Bloomberg",
    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPZXNBd195bWFZTmEzTDhaN3ZSazVEbVRKNW9UVUVzYVMyUW5zS2xuck10ejZhejlJM3ZJT3V0aF9iN1FLVlMtb0k3MFdsRGJUc0pUblJjUy1vQ1pzaFFsZGR2V2xCSTNEYkUwQjlwS1lmSWlfSzlhcHRPanROWnhUcWJ5anJXWU9HVkIyNWM4RFJyeWZhczJJVVctYnFCcnBCbGlvN0dqckFYbmRDRl9PcA?oc=5",
@@ -4361,53 +4428,16 @@
     "fr": "Après un accueil chaleureux de la part de nombreux employés de Nvidia Corp. la semaine dernière, le PDG réintégré, Jensen Huang, fait désormais face à un public plus exigeant : des membres du Congrès préoccupés par les Chinois...",
     "ar": "بعد الترحيب الحار من العديد من موظفي شركة Nvidia الأسبوع الماضي، يواجه الرئيس التنفيذي المعاد تعيينه جنسن هوانغ الآن جمهورًا أكثر تطلبًا: أعضاء الكونجرس القلقون بشأن الصين ..."
    }
-  },
-  {
-   "id": "n43-2026-11-29",
-   "cat": "tech",
-   "lang": "en",
-   "title": "Nvidia and Failing U.S. Export Controls",
-   "source": "WSJ",
-   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOcXdpX0ZyQWtaQVpUaDUzZ29JRWF6QV9odVlReExLZ1ZjLUw4by1ubnhabmx4c3pOU0J5aC16U3hyRFB4eURpeUgtOVpHWUZZYjNnSjdUcmxVWnlrTWlfaFhoanl2MEUtdUZFdDhpYlBiYkJxTDBGMndxNDdXN2xZWWtmOGthUXhrR20tc0RHZnY3QQ?oc=5",
-   "date": "2026-11-29T17:23:10.000Z",
-   "score": 2.5,
-   "img": "https://www.bing.com/th?id=ONUT.SbfzT_LtX2bWOtHlVAeDhQ&pid=News&w=900&h=1200&c=7&rs=1",
-   "t": {
-    "en": "Nvidia and Failing U.S. Export Controls",
-    "fr": "Nvidia et l'échec des contrôles à l'exportation américains",
-    "ar": "نفيديا وفشل ضوابط التصدير الأمريكية"
-   }
-  },
-  {
-   "id": "n44-2026-11-29",
-   "cat": "tech",
-   "lang": "fr",
-   "title": "Le Bénin dématérialise les déclarations d'espèces aux frontières pour renforcer le contrôle des flux financiers",
-   "source": "AGENCE ECOFIN",
-   "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxNSzlSTlBNelhxRHNwNHUwY3lsX3c4ZHpqdDlqOW0wZkd6djdheVJGcGdVZTRFLXBMZW56RnpGdklGSHNIZmFJSmN2SlVvcXBrTVNneE4yZjItSUlxWEt2MXpwOFozd3F2Z1B2NE4xZ1dnaXZFWjN0Vm9Fdkc2NTNZbmJXTnIta3A2cHRPTzFHZHdLYV9KSWhwS25EaG5yN0VjazhPQm9UdlFLS2FfZXlkWFVFZUlKYWgzYTNoVS1nbW9POHR5dERsd0xXeGFMM2JJcmZ6NUM1X0pCNXVNVW5jalVnZGtScTlQU0hROTBnOHh6RHFKeUlFczY4SUhoWVdh?oc=5",
-   "date": "2026-11-29T16:14:00.000Z",
-   "score": 2.5,
-   "img": "https://www.bing.com/th?id=ONUT.BnXcCeG2rUgbWNqjnoYQdQ&pid=News&w=900&h=1200&c=7&rs=1",
-   "t": {
-    "fr": "Le Bénin dématérialise les déclarations d'espèces aux frontières pour renforcer le contrôle des flux financiers",
-    "en": "Benin dematerializes cash declarations at borders to strengthen control of financial flows",
-    "ar": "تقوم بنن بإلغاء الإقرارات النقدية على الحدود لتعزيز السيطرة على التدفقات المالية"
-   },
-   "d": {
-    "fr": "La circulation physique de devises à travers les frontières constitue un enjeu de traçabilité pour les administrations douanières et de lutte contre ...",
-    "en": "The physical circulation of currencies across borders constitutes a traceability issue for customs administrations and the fight against...",
-    "ar": "يشكل التداول الفعلي للعملات عبر الحدود مسألة إمكانية التتبع بالنسبة لإدارات الجمارك ومكافحة..."
-   }
   }
  ],
  "log": [
-  "bev: 39/64 on topic",
-  "reused 2 earlier bev stories",
-  "cfo: 66/87 on topic",
-  "photos: 31/49 {\"cached\":26,\"gnsig\":15,\"gnpage\":\"<!doctype html><html lang=\\\"en-US\\\" dir=\\\"ltr\\\"><head><base href\",\"empty\":20,\"othersrc\":82,\"nomatch\":40,\"sameStoryOtherOutlet\":2}",
-  "translated 14 new, reused 35, of 49",
+  "bev: 44/69 on topic",
+  "reused 3 earlier bev stories",
+  "cfo: 78/104 on topic",
+  "photos: 30/50 {\"cached\":22,\"empty\":18,\"gnsig\":13,\"gnpage\":\"<!doctype html><html lang=\\\"en-US\\\" dir=\\\"ltr\\\"><head><base href\",\"othersrc\":130,\"nomatch\":51,\"sameStoryOtherOutlet\":3}",
+  "translated 13 new, reused 37, of 50",
   "dedupe: 3 duplicates removed, 2 re-filed by region",
-  "edition kept (4.0 h old)"
+  "edition kept (5.0 h old)"
  ],
  "gn_cache": {
   "https://news.google.com/rss/articles/CBMisgFBVV95cUxOWFZHUS1tZm51Tm9uSVRDODVGVHFLRWduTjdZMEJQRFpOQW9hSnJweE0yNnJpUlpzal9jblpZNEpBbUUxbDVmTkstZF8yWHlqRG5VSmFpQmlhTzZuTlhtZzhEN0RhM1dSOHlMTkFDRnpEUklna29Rb05KRHB4UDJ2MzFYWWJMXzk0NWdkNEl6QkstUENtbEV3NFF0a1duRlNZRWNRMWFtNUZvT3ZYZEhGcHVn?oc=5": {
@@ -4423,17 +4453,22 @@
   "https://news.google.com/rss/articles/CBMihAFBVV95cUxQLXhoTmNVOEFnXzhDZVdxTzA3YVNOdGNiQ0pLTEQ0ak4tc19vSHphNTY3RTdQbW9FLWVWaEJhZzNXZUtFblliWHFwUTlrWERBcmhVaXRKenBET2RkSnQ1MS1jb2k5ZjBZVE5Yb29uOFcyLXM0MVplSlB6QXZFTUVadjN5eDg?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1795985900148
+   "at": 1795989425152
+  },
+  "https://news.google.com/rss/articles/CBMisAFBVV95cUxPMFJPaHdGeUhiNFVJbGEycV9pVFVSdGNkd3gyTGJzYjVUbmdPc3dZM3J6eDJNN2ZnRWNOeXl1NTk3MVhDNXZLbGx1ajdONFM1MWJLeUNvd3RJdzBYeDlFbDRkc0otNWtkZkNROXc1RF9BeDgzNlNzVVZ6c3Z0WWNoa3V5a2FSVzBmYnVXSktnYkxuMUktTVhWWU5KcjRwQjBSdGd2bURHYzM4VXRfQzJuWA?oc=5": {
+   "v": 2,
+   "img": null,
+   "at": 1795989425772
   },
   "https://news.google.com/rss/articles/CBMipgFBVV95cUxQMFBqS0lfTnpDRUk5Q3VXSm81Sk14Q0t3YlkzdjV2UDdMMEFpSTBrZzh6RjZqZk5HRXVtdERmbEZYenhTUnZ6QWhQS1RzWi1tYnpfdVRRT2FvYnU0QVRubU54Q1plUHRiVUJUeWhRRTBrRXY1Z0tsNnV4QnhjNExqeVBCbVFxSEJqdnNHWU9VWEZIZEZybkxmdF9YdC1rQWxzRU04T1FB?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1795985900186
+   "at": 1795989425417
   },
   "https://news.google.com/rss/articles/CBMitgFBVV95cUxQWGY3a3VXT3ZDQlBDbVY5b1BBVTF2OXN0eGtNZmlBOFU3d2JkclNDZWZDRGpJU01peng4TU43OTI4VkRjaFRPYlozWFNnZFZwakxxTklhb3V0UmNsTG5UeUM0RDZtVW9mY0ZtMXY0VXpjZHpkY29NY25TVVJMZU5XbDZSOWZEbzdQQzVjbWRPbktLcVlGVXJNaE5qM21yRWN3ZUNjZ25BRTVkek5lbUFwREVhQ01Fdw?oc=5": {
    "v": 2,
-   "img": null,
-   "at": 1795985900821
+   "img": "https://www.bing.com/th?id=ONUT.AU9m5FLeUpNE4yO4y45qFQ&pid=News&w=900&h=1200&c=7&rs=1",
+   "at": 1795989426038
   },
   "https://news.google.com/rss/articles/CBMisAFBVV95cUxQektOaFVPRmZkcTdrWXY3Z0VqMks3WXc4LWpTNVlGLWdsUEI1WTFhX1Z6RlZfU1dsTU5TWVI4eXhBVC0zSHNYSWJ4UUZPQ012WFI4SFhmX0lzVlhzYkJJMHpkYVRXeTBwSFlMU2tNdXc5TUFnV1pzRnVmWEZsRFZuUVBFTGZnWFM1RGtyaFl2RjJfUzlOSXJFT3l5VUtYS1U4UXpVcy0wTzFOakpRSDIycQ?oc=5": {
    "v": 2,
@@ -4490,15 +4525,15 @@
    "img": "https://www.bing.com/th?id=ONUT.7AfTECAfqDrJ_SzFDidiRw&pid=News&w=900&h=1200&c=7&rs=1",
    "at": 1795892450059
   },
+  "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNdnplTF84VEV1MU9RNjhwMXVVT1ZVOGxKS0swUmVZSXl0OUk4SWJtMExtaVhsR2RHRkQyamdHOFh4ckNZUzFyOGVHdS1wNkFjSzVfcmp0RzdkYmpmalZ6WEhEcEZlWjFYSVg0SkltNDJUT0FjWl9neVpDYldjVW1DYXR2SDNrVlJDdkxVZXByQnFiejZrUFN6bUZmUW90QUwwQ1h4V3VsMDdMUQ?oc=5": {
+   "v": 2,
+   "img": null,
+   "at": 1795989426289
+  },
   "https://news.google.com/rss/articles/CBMikwJBVV95cUxQLW5jZks1WlY4ZWF6MUJTbnRpaGYtc1ptUUxUN1hmalhZS2lxVHVaM1FQRWttVlIzZlpRVUx4aDlmRjVIOTNJYUJKSThobmN2Sk43SWdBVGVBVEtza1l6NDZ4R0R5TlJGTHVkS3NmTU5Qd1lEd0JfQVZTNzBuT0NDeTd2emw3ek1nR0I5ZTg1MUhNeG9EWkFhVnd2OGVsSlRvb3o2ZlNuRXljcExUaDZwMnNOTkNEbW54dm1kQU0tVjc0ZVlnbUt6dGtzbmhYMElZdnBheFJNbW5EYW9peHVFOVBOSVFleHpWbUlxTmVtN280TDV1eW1WOVladklSUWpYYU91NlJqa21oUDVDWW5QcVd0QQ?oc=5": {
    "v": 2,
    "img": "https://lesechos-congobrazza.com/images/2026B/CACKS.jpg",
    "at": 1795957839923
-  },
-  "https://news.google.com/rss/articles/CBMilAJBVV95cUxNdVBKQnhjY3FKX1QwOXhpaUxKcWdiYml2cWZXWVcwSEFRSWR6TV9zVGt3WEU1WjBYa0MwY0paVkRBbkZmc0c4UVVDR3JYSDF5bUl4bzF3bFlibldwZzk2NVJyRi1vRXBQUHo5bXFsWnNoaENERDBzWTJzOVdiaFJ3NnlLaUtQZWdBYmVUWEVQSG5CY19DYklLUW1MdkRwSVhyRWdpd1k1aXpLS3gzWUI3VzdBZi1OX2FHWEtYd1NtVmFZSXNnT3VrU05USmdXdVYyWlVfR2QyYTFGaXh6VS1mS1ctR1ZpN0ZIR3VTYm5fSVhoVmROUkdYVWdjR2FMTG51ZzhJVEYwWEhFclB0eFFLY3VTOFY?oc=5": {
-   "v": 2,
-   "img": "https://lesechos-congobrazza.com/images/ETAT_1.jpg",
-   "at": 1795930599991
   },
   "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPYS04NnhqaEJacTVIVlA4Y21VRElPTm0xcDJUajZiaFNqTl9QQ3NhblpTMThRN3BnUW5FdXdZNjJpS2dTWjU2RnZRZV9LMVp1ZW16cVVyRzhqZGw2WXBRTTFUX0t5dWJWVU1na0FGTUptN3ZONGtEamhTcEpIdDdNdlE5bHUzWE1mS0pWQVh4Uk9jbVNsb3VYNEFqT1U1OE1aLVV4em5NVzg?oc=5": {
    "v": 2,
@@ -4518,52 +4553,52 @@
   "https://news.google.com/rss/articles/CBMipAFBVV95cUxQdGdsS2poOFl6Rnk0QkJuTjl3VFlyWmRnZ0RRdEhIZDFITW5iQ2lKZHhzV2lIMU1zalhLNHZvbFBncDZQTTc4aWdHZFM3dUNSa1JTaHdtMHYtdkE3MHMtaWc0UGJacktqbmhIeDE3dmRHQ3ViQjY0U1p2cDA0NjZhYWpfUzJUWkcxa0EtZnRfT1VOYWpEQmxNWktGT3ZFc0pvWG12Yg?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1795985901033
+   "at": 1795989427056
   },
   "https://news.google.com/rss/articles/CBMipwFBVV95cUxQVGxlT2YyYzQyRUFyTzc4a25QeXRzTHpQV0tTR05YZkZYWl9wd1JUT1Mwb1lJeTBNM2ItVjMwRlRtdDZLOVVCMG5CVWhkMjJCT3B6OHhQWkRDdWRLZUQ3Z2lPZGowaDhNNU9YWjhjdlpiekctM0tpb2JkbnZIQy1qV051Yk1VWmtPdmc4Y29NYUcwUFRFaUlubmUtZWtfc3Y5dzF3bmhHa9IBrAFBVV95cUxQM1hWaXRCS3NTUmd6UFY3MmpRajRiNkZuRkFwZ2ZrVTFYWjQybnF0WFpvbUd5cmw5VzNKU2k0TUI0X2luSllDZFozT2p3dmlFb0hyT2JELU1HSzVZRFVFc3RQOTR4WXNvZWRZQmxsTy1wM09TSng4dlk4TWM5WGtVR04xVWR3VTdPSDdxalNLYzFhMzY2ajRGV0FxY2xjdC1fR0M4LU1hRzVYbkUz?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1795985901814
+   "at": 1795989427893
   },
-  "https://news.google.com/rss/articles/CBMilAFBVV95cUxPZk1WTmlHR0h6VG1XTzYzRUFrTjZiZGt2WnNWWDA3NndtbUEtWU53d0o5Ml8zVllUSlptOVdJQ0ZPaHNnZFBWUzVJZnpoUVlwc1Q5MHY0X191ak5NdXJqVHhiWXh6cl9hOU5FQ2Nya194LXpJbGx0ZDUyNjVUU055eVpOYWpjLXhxNEw5TDRvbkFGTlg5?oc=5": {
+  "https://news.google.com/rss/articles/CBMilwFBVV95cUxOYmkyMHQxcWF5NUFWYnhRNkhXOS1RbUc5VGhmMXpvVmdFM1BMWnV1LW1rejhQckp0X09YY2ZkYWM0WnZkWXNuXzdnQlRsZ2lXdHhid1NwTjVPQU5PVzIyTVpZeU9NbFVPRU42TENpcGktUVhKZXRlTkFXaGRQTkZCVlVva3JvVVRnYzd2ekdyZTlxazV1OGZZ?oc=5": {
    "v": 2,
-   "img": "https://www.bing.com/th?id=ONUT.DHcfrSS6cHhhRGRjE9RS3A&pid=News&w=900&h=1200&c=7&rs=1",
-   "at": 1795967715432
+   "img": null,
+   "at": 1795989428107
   },
   "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPNF9USks4bWhpSi00QWE3ZjZFbGNYa1A4M1M2bjBJLTIxLVZETGJPU0NNTF9lS0xfcXhZOTdwZnFBUmN1WkVqYkFzcUhIcGJGb19BcWo3MGhaLUdaWkc2bWVCSXVBRm1PRXpPRko5VG5RRG1HQTB6RHp0dndfQ0ZJeFpRRzB2aFN4VHJtNEMzM1ZORUpqN21fcG8taDJ0bjNoYW4zQ01KZ0x5b1pzQWE4ZktBbzVabTFPc21tNElrS1RlMEhzZFBtX3V6ZWlfc202UkFCSmRKcw?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1795985901892
+   "at": 1795989428650
   },
   "https://news.google.com/rss/articles/CBMirAFBVV95cUxNVTRQRUM3SXQ0WHNmbUg1bC14dDY0WVROSThnam9yNWFoOFV1dzZ0N2txYUtCTVFKMUQ1MUNkVjAxeDlzRXB1OGhMYzJ6ZE4zTTZsYnE1ZVkzYVFYOWNBNUw0T3hxSnp5MDJZMlZTWEJSQjF2TEdfeXUxYmx2UU9kNS1BOERxendiYmxsaTNPWWhKY1pacW5YTkNBOHU4UXFXcHc2U05xV1hHak95?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1795985901957
+   "at": 1795989428770
   },
   "https://news.google.com/rss/articles/CBMimgFBVV95cUxNbVFndlQ1T0tPeGR2cVUycUNkN0NjY1RMZGs0b2UzZWVSM3B4MlpvVUg1aTdFX3F4eWdCSTlIM2pPMFVEbVRKaTY5NFdweWNyZ2xjWmVma3R0U1drU2tFTWllNGVYeEVzekhvVHcwdWF6anJCWlpXRnBVa2l3bEF0N25qbDBSQ1NZa3FLS3NKaUJTRUYyWWY2V293?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1795985902420
+   "at": 1795989428991
+  },
+  "https://news.google.com/rss/articles/CBMivAFBVV95cUxNR1NwTTZoa3VjR0F4NEluUkdybkRpdHZfaHJ4Q0tJWjhGVG9TQ2dNRk9Zd0tpdUpleVRiRlNsN3BTUWhIWDZDZlA3eXAxc0xLaUhheHE2MURLZGtGR0lpcTFCaXFMVDFtSHRGUzdjZDhIT2VtcnNURjg4V1UybmZ1UVZPbzdoMEVEc3RRNWtFclhyNWNFRmtheWs5ZjU2Z0cyc254SmplMUxrQlg2THRWZl9paXlhSXIyUEN2RA?oc=5": {
+   "v": 2,
+   "img": "https://www.bing.com/th?id=ONUT.GEpnmlDYxqnYXSaGIjPSXg&pid=News&w=900&h=1200&c=7&rs=1",
+   "at": 1795989429340
   },
   "https://news.google.com/rss/articles/CBMitAFBVV95cUxOeFdBV2ZLYmUyYWE3a0NvaVpOZTZFYTJDZEE3UFVjX0JwSGlybVA1aXY5S0dtd3dTWUFhLXZFNTh6WnlIN2hJbHdZcG5LWkFJWHFvUE9Ka2xKUkUxRHhGc09KOUpUX1hrRGdIaXh1Y2FkMDMtbjdRb2JGd3hWaDY3N2I5OGx5TW1KTEwtUXpvZld2bGlpX203bVpRS19kcVVsWEJlYU9MdTVOc1dGZXROUWw3S1U?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1795985902636
+   "at": 1795989429483
   },
   "https://news.google.com/rss/articles/CBMirgFBVV95cUxPUm1hTzR2UjBZaXFQZDVHVVdxSGkyQzIyb0stTU1WeEViTEx3d25MREZ6Ukc1RHd6TlFsUGlCOWFBaWxSVnY3TWpsaUJhS012dXN5ZmcxZGpXcnYyOWFXdVUySzJ1LUhFcnU2NjRVUEFGRDdXSE12OENIZ3JObU9rMXZXbW1iQ0VXUTROMi1PaW5GNEdaSVJmOW9KVmxnRlRGUGdtZ19FdDNYeVBZZ0E?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1795985902620
+   "at": 1795989429572
   },
   "https://news.google.com/rss/articles/CBMitwFBVV95cUxObHhfUmtVQk0wVDRHS2dhM2FsUEFEa2czdzlvTktyM25WbXNKWGFGNzVOYjJLdVYwUHRleXhRS0M1VWxQNC1iTUN6X3hkck9YMG9kX0dnS2VOXzN3eFBpeFNFWnhpWWJvbXpjZGhfS25VbWZ5SjFmTl9sZEllMEo2Ym5lVWJtWDdUdVVUdWxBT3JiV2dtU21BWjdDYUZ4U2FDaVZacHV6cGE2alZDZXdSOFhlVDRVdVk?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1795985902419
-  },
-  "https://news.google.com/rss/articles/CBMizwFBVV95cUxOUzVhU29YMUJ0cFdiRkw3dUNGd2Y5NWJPOW0yM0xUdjNjZDJJQllMMk5NQUpEVWRMbGh0eGZDWmZ6MlZxRkFJbmZuNG16LVNFbXRzMkcteVBFcno3djdBbXhUZk5ub2VTMU5JQk5rem1QX3dsRUViZ1VaZk1aT2YxZFZXZm5FUWNVTzdrTVFOMzg5b3lfVVFrbTVPNjRxVG1YVDFTLVhQZTlnODRjeVluaVhPS2dBSnVWSkxzUWtHRklMek1ueUt0empJeEh2T3c?oc=5": {
-   "v": 2,
-   "img": null,
-   "at": 1795985903305
+   "at": 1795989429759
   },
   "https://news.google.com/rss/articles/CBMibkFVX3lxTE5nMkZNbG5naVVoNVJhUjVxaFhHTVA2TzRFNGdJYjJJNXZiYlZMczJnRlhwTWpFSnh2UXFiZDRRY0E5aHRJN2dQSm1Cb0x3OEh5WF9nSGZOVWVTOUlrX1d2X052TU9KdHFXTUp5RVdR?oc=5": {
    "v": 2,
@@ -4573,27 +4608,22 @@
   "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1xMDU0dkYyUkJTY1k4a0ZYZ1dhaHBrUmR3RjVVM0dQSFBTcjVUVGJJSHdUeFAtOXJ1TlBhRDFRdHBJM3I2aktWTHQ4M2dtMmtndWRF?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1795985903283
+   "at": 1795989430345
   },
   "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5fOFpka0hRVWN1a1U5NTN1U0lCOEhnQWFUWXVTWjRoYmxiaGtBaDFvU3JSYWx3enlyWjFJaTlrcndCaXVFcWhDUm5qcnJQREQxUGdxNF9UV2w2Z05Y?oc=5": {
    "v": 2,
    "img": "https://www.bing.com/th?id=ONUT.jvdNbsqWReXTB9HuQFRTiQ&pid=News&w=900&h=1200&c=7&rs=1",
    "at": 1795964541982
   },
-  "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOb0pma3VPYVhMNjVlc3RFa29ONmRicjJyZ0djS0ZPUFBtUEl5SVI3aEdGdTZHcW1HNHFRRnZ4OGtGOExRVWNfYy1Ea1VGVkNFbXpTOGVtVUpiZnNlSXFIQUU5akE2QnBzY2Rhdjc1bzVBY0pPQU9CR2FqZDBmOGE3UGlwMGpRUVRlQUdKNHZaMENPY192Tk1iRmtkRGxOamdrU0JWYUdRYlphOFhibl9MZThaNEllZTg0RS1XVklKaUZnc2lVRW1GeDI4NnAya1dHZ29RWXg5NHEyQdIB3wFBVV95cUxOTVBTV1E3ZzJjNzd2dzNneTBOajlSbzh6TGZ0SktKVS1MdDNKZUNIN3QzR2VjZDVackJuQkI1UVNzMW1TdC1kajB5bl96SnV2OGtOcVVKZXhDd3FRMktJQXVDVW1ITGtsNUxJbGdiNG9rYTRGODVJSlJZRTF2Mlo0UFU4WnBiQVJlQjU3dDV4ZE15WHZWZUcxbjN4OHZsS1ZvY25BSDB2b3BqZzZXcElGTjlsbFpkOXpMVGNQcVE2YmJ3M1VBXzd1OW8zTTNMMVNIUGxqMmJoMjNncDJLcG1r?oc=5": {
-   "v": 2,
-   "img": "https://www.devdiscourse.com/img?imageUrl=https://devdiscourse.blob.core.windows.net/devnews/29_11_2026_08_43_59_7711274.png&width=920&format=jpeg",
-   "at": 1795985904185
-  },
   "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNaElzR2RjdV9HVElhakJvZC1ubXRMTm95YnI2WFVoTXRJOU5NV3NCNnVxeFJxR1NFZThJNWR6ZXlrV1EtMnNFaHJZNGNEc1dsNXhXcU5udlZ5QnBMZENTazZ0VG81NTdwSW1oM3p0anA3RmxXSVUwV2t0UlJNZ0M0TENRQ2VzdkFMS3dZQjdWR2tLUkhHUjNIa0RfRTl5SEZwTU9RMERaeFpCQQ?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1795985903200
+   "at": 1795989430367
   },
   "https://news.google.com/rss/articles/CBMiogFBVV95cUxQczFoTmhxM1NUYmg1U3V4NVJYZUJjWG5kMUplNWFoLTA2Tld2QUExTnVNVGxXQ2lDY0dkb1UxMU9hTHRtVlUxMTdjenMxSzVnQ0xtZVFXdTZ5M1FueWlSSG1sT1c3NUxMczRhWVVxdFptbk1xVVpxUy11dEVoY2Z2X0Y3T3ZVUldGREZMS0MxUjJMdkpJa3MwWWF5UzRnQVRXVXc?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1795985903683
+   "at": 1795989430259
   },
   "https://news.google.com/rss/articles/CBMivwFBVV95cUxNeFpqcGpESnk0NUtkYXBzanQ2MzhiYWNIZWxMNXU1T0xONGZfVGhUNUdTZnF6VE1XRDIyNC03V1Z3SFIzOWZIbjduY0JTb2wwZ0JSLTgtY0hGLU5IcG12VmJJX0FqU0ZrRTRsMVRTQTRoeW00S2NRcU5VYjZyNkZFOE9Rb093N2lPSEFyUGJqLUcyRm1wZk1kX3dyc2xtZTg3ZWdOZjB4cDhWUWhpQXFFbEpvVEd6WXZBa3FoUjRCYw?oc=5": {
    "v": 2,
@@ -4605,35 +4635,40 @@
    "img": "https://www.bing.com/th?id=ONUT.CLdXEN21qb1LFGLMdbJgIQ&pid=News&w=900&h=1200&c=7&rs=1",
    "at": 1795957842417
   },
-  "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9HbXlkcElkZXRGbWk0UkYzMkYwY1FjR3l0aUlhNXhES2hrelIzMDNQSTdGQTdwS2Y0TmJPbEFXeFQ3TnA1UXJmWWUyMmdwYUE0VUFv?oc=5": {
+  "https://news.google.com/rss/articles/CBMiugFBVV95cUxOUkN3WTRJb195Ykd2ZjlhRDg1bnJ3MU5vYVdwTWFkb2MzY0dZX1ZBblNKMmg1bUdlNEJoTWtvWHNSdlBaUjMyZVk3OWdhYTFCT09fN0xxU2xKUV91S3FoOERJT1djWi1qVWd4aWJxTl94X2Nsak9adkRJVnpiUG1qSHRUbERzOGpKV3BBcGRsYjA5a1lubGFtc2pyalgtRndNOUYySXhoWEFCbkZXVVJwSjNvd0JzbGdlU2c?oc=5": {
+   "v": 2,
+   "img": "https://bioengineer.org/wp-content/uploads/2026/11/stackrss-featured-10054.jpg",
+   "at": 1795989430999
+  },
+  "https://news.google.com/rss/articles/CBMirgFBVV95cUxNTnNFRGFSVmRBVXZsYWpzWHBjeG5MdGVBa29hY3E3Zkl1aTNlWHRYOXpUNmJ0dVJJQTc4bHNRTDVhakh0WE5RWDlqNlNPNF9yenc2cF9mZFNVZld2U1lqOGNSMTY0NmtxSWtHemEzVEY4Z3ZlMFNYTmc1OVhVS0psSUNpS1pPRldVLUxYSnh0U05Tb0NiUU9rYUpCVnd0Wkh5RGJLZnZHc1R0aVJqNmc?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1795985904100
-  },
-  "https://news.google.com/rss/articles/CBMiogFBVV95cUxONFF0Q21wNjBSN29ibHRJc3ZPanJQZkhmZXl3YTJLUkt1MHRkOUVhZ0d2Z3RZeHROZmxGak9TNXI5LVpGOWFja0kxdXlEZkU1R2xlaEg3bE9oT3pOaFZrblpyeVR0MzhVZW5fd0kwUi1NQXZHakpKZ0tFQ2VScElKbjd0UW9MSkpYbmQ0dlg0RmozX2xGdzVFQkFRSzhGNnVRd2c?oc=5": {
-   "v": 2,
-   "img": "https://www.bing.com/th?id=ONUT.wGaTu91rhX5j9bD5XbeXDg&pid=News&w=900&h=1200&c=7&rs=1",
-   "at": 1795985904508
+   "at": 1795989431167
   },
   "https://news.google.com/rss/articles/CBMimwFBVV95cUxOMmdPd2hjemc5a1JmcVhlWXdiS1Jva3cwWG41ckVoN0Fsbk53OEpyWnJyR2xzRzd0MlMweE5qa0g4QW9PNm5UNDBWeks5SnEybVU2aExaTVdVcThrT0cyWF8yMEVoWGQ4SVBCc2RkVkdxeDRfV3BidGRiRF94a0x2d1hNYVpWWkg2MGRPNEpVVXFtZE9zQzJKRERSdw?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1795985906654
+   "at": 1795989432973
+  },
+  "https://news.google.com/rss/articles/CBMivgFBVV95cUxOUlhqaUJnZndNRG1SaUFjdVRhTEgyU2ZZampZZEU2Smc1RkIxMnVwQk4xRGJsMEhZck54VWtjOXR1VEdwZGp1MlpJbHlnTi1PUTh3NmVHZkFxeG0yaEhfaWtNX0xrdF9KZlpqS00xMXJYVUUyU0lyREpRcGo4ZGhCTi1COXhTZVVFWURTaUtTSEFKZmlfYUc4Q2Q4UDNadzV0bU84TWktc1h5NG1TZkoyRkpTT2xnd3VNQ0Q4anJR?oc=5": {
+   "v": 2,
+   "img": null,
+   "at": 1795989431877
+  },
+  "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPSzBmVkNrNV9ja2Rfb05pNk1meG1FbWd4Y3huRFMxQVQ2alJYaFBMdUNIQnJVd1RxZ1BRRVVJOC0yakxVMWdhem1uZTR1b1VONnczcmZSWVkwMnBKX0hxb3VKSS1uWjRnT21VWEF3ZWY1ZG9FLWlRLVBkQS1NWHlfUFNxYVZoMnFvcXRxcmVqcWszcTlvejhiTVlveGg3X3Vxd3pOa1NacUtlUENMUHhwV0xvdWpPUVVZSHZZRVpiSWNfYlpXeUNyQ29aWWprRkhsUXlRNA?oc=5": {
+   "v": 2,
+   "img": "https://image.cnbcfm.com/api/v1/image/108549916-1794487528395-gettyimages-2212776462-_d1_0371_ey3o2xbd.jpeg?v=1795450267&w=1920&h=1080",
+   "at": 1795989431632
+  },
+  "https://news.google.com/rss/articles/CBMihAFBVV95cUxPcjJmQXRVTGJBVDg0ZTA2S3hOcFBtNG5kZ0VNWFFBQ3Z3Ti13Wi0yME1TNDlpVE45N09aT3liTmRwck03TlVYUld2UGtPWGQwRk90WTF3QlVid094R0IyLTRoSzRGVldaNldlemRQMlRhQ2laWDZJV1h1dlpFMEJKaFpmem8?oc=5": {
+   "v": 2,
+   "img": "https://www.bing.com/th?id=ONUT.YQC4cAREJPZq_Tbk39BcKQ&pid=News&w=900&h=1200&c=7&rs=1",
+   "at": 1795989432788
   },
   "https://news.google.com/rss/articles/CBMisAFBVV95cUxPZXNBd195bWFZTmEzTDhaN3ZSazVEbVRKNW9UVUVzYVMyUW5zS2xuck10ejZhejlJM3ZJT3V0aF9iN1FLVlMtb0k3MFdsRGJUc0pUblJjUy1vQ1pzaFFsZGR2V2xCSTNEYkUwQjlwS1lmSWlfSzlhcHRPanROWnhUcWJ5anJXWU9HVkIyNWM4RFJyeWZhczJJVVctYnFCcnBCbGlvN0dqckFYbmRDRl9PcA?oc=5": {
    "v": 2,
    "img": "https://www.bing.com/th?id=ONUT.cA6AEt-ltr0sIZhHKnEc2g&pid=News&w=900&h=1200&c=7&rs=1",
    "at": 1795978961732
-  },
-  "https://news.google.com/rss/articles/CBMikgFBVV95cUxOcXdpX0ZyQWtaQVpUaDUzZ29JRWF6QV9odVlReExLZ1ZjLUw4by1ubnhabmx4c3pOU0J5aC16U3hyRFB4eURpeUgtOVpHWUZZYjNnSjdUcmxVWnlrTWlfaFhoanl2MEUtdUZFdDhpYlBiYkJxTDBGMndxNDdXN2xZWWtmOGthUXhrR20tc0RHZnY3QQ?oc=5": {
-   "v": 2,
-   "img": "https://www.bing.com/th?id=ONUT.SbfzT_LtX2bWOtHlVAeDhQ&pid=News&w=900&h=1200&c=7&rs=1",
-   "at": 1795982572233
-  },
-  "https://news.google.com/rss/articles/CBMigAJBVV95cUxNSzlSTlBNelhxRHNwNHUwY3lsX3c4ZHpqdDlqOW0wZkd6djdheVJGcGdVZTRFLXBMZW56RnpGdklGSHNIZmFJSmN2SlVvcXBrTVNneE4yZjItSUlxWEt2MXpwOFozd3F2Z1B2NE4xZ1dnaXZFWjN0Vm9Fdkc2NTNZbmJXTnIta3A2cHRPTzFHZHdLYV9KSWhwS25EaG5yN0VjazhPQm9UdlFLS2FfZXlkWFVFZUlKYWgzYTNoVS1nbW9POHR5dERsd0xXeGFMM2JJcmZ6NUM1X0pCNXVNVW5jalVnZGtScTlQU0hROTBnOHh6RHFKeUlFczY4SUhoWVdh?oc=5": {
-   "v": 2,
-   "img": "https://www.bing.com/th?id=ONUT.BnXcCeG2rUgbWNqjnoYQdQ&pid=News&w=900&h=1200&c=7&rs=1",
-   "at": 1795971491753
   }
  }
 }
