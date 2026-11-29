@@ -50,6 +50,12 @@ export function isRepCongo(text) {
   return true;
 }
 
+/* ---------- No DRC anywhere: the app covers the Republic of Congo (Brazzaville) ---------- */
+const DRC_MARK = /\b(rdc|drc|r\.d\.c\.?|kinshasa|tshisekedi|kabila|goma|bukavu|kivu|ituri|lubumbashi|kolwezi|katanga|kasa[iï]|mbuji-?mayi|kisangani|matadi|m23|gécamines|gecamines|congo-kinshasa|zaïre|zaire)\b|d[ée]mocratique du congo|democratic republic of (the )?congo|dr congo/i;
+const RC_MARK = /brazzaville|pointe-noire|sassou|r[ée]publique du congo(?! d[ée]mocratique)|congo-brazzaville|\bcongo b\b|dolisie|oyo\b|ouesso/i;
+// A story is "DRC" when it names the DRC and does not also concern Brazzaville / the Republic of Congo
+export function isDRC(text) { const t = String(text || ""); return DRC_MARK.test(t) && !RC_MARK.test(t.replace(/d[ée]mocratique du congo|democratic republic of (the )?congo/gi, " ")); }
+
 /* ---------- Read: substantive reading first, routine politics and appointments last ---------- */
 export const READ_UP = /\b(cfo|finance|financial|cash|capital|cost|pricing|inflation|currency|treasury|risk|supply chain|margins?|budget|investment|working capital|forecast\w*|planning|productivity|operations|manufactur\w*|procurement|sourcing|inventory|logistics|strategy|strategic|pricing power|M&A|acquisition|capital allocation|controls?|audit|tax|IFRS|payments?|banking|credit|debt|interest rates?|AI\b|automation|leadership|management|decision|lessons?|how to|why|framework|playbook|guide|trésorerie|financement|stratégie|gestion|industrie|chaîne d'approvisionnement|paiements?)\b/gi;
 export const READ_DOWN = /\b(appoints?|appointed|names? (new )?(ceo|cfo|chair)|hires|nomm[ée]e?s?|mayor|maire|election\w*|élection\w*|coalition|campaign|congress|parliament|senate|democracy|démocratie|party|parti|minister resigns|sues|sued|lawsuit|faces hot seat|interim ceo|stock rout|shareholders sue|obituary|dies at)\b/gi;

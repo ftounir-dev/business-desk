@@ -4,7 +4,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { assetHeadlineOk, sectionOk, isRepCongo, readScore, sameStory, actorSwap } from "./rules.mjs";
+import { assetHeadlineOk, sectionOk, isRepCongo, isDRC, readScore, sameStory, actorSwap } from "./rules.mjs";
 
 let fail = 0, pass = 0;
 const ok = (cond, msg) => { if (cond) pass++; else { fail++; console.log("FAIL  " + msg); } };
@@ -41,6 +41,15 @@ ok(!isRepCongo("Patrice Lumumba becomes Prime Minister of the Congo"), "Lumumba 
 ok(isRepCongo("Denis Sassou-Nguesso, président de la République du Congo."), "Sassou-Nguesso is Republic of Congo");
 ok(isRepCongo("The Republic of the Congo gains independence from France, with Fulbert Youlou as president"), "Brazzaville independence kept");
 
+/* 3b. No DRC news anywhere */
+ok(isDRC("Fiscalité immobilière en RDC : députés et professionnels du BTP plaident"), "DRC: RDC tax story blocked");
+ok(isDRC("Tshisekedi signs mining deal in Kinshasa"), "DRC: Kinshasa story blocked");
+ok(isDRC("M23 rebels advance near Goma"), "DRC: Goma story blocked");
+ok(isDRC("BGFIBank RDC accorde 45 millions de dollars à un sous-traitant minier de Kolwezi"), "DRC: BGFIBank RDC loan blocked");
+ok(!isDRC("Brazzaville et Kinshasa relancent le projet de pont route-rail"), "DRC: Brazzaville–Kinshasa bilateral story kept");
+ok(!isDRC("Pointe-Noire : la SNPC annonce une hausse de production"), "DRC: Republic of Congo story kept");
+ok(!isDRC("Congo : le gouvernement adopte le projet de loi de finances 2027"), "DRC: plain 'Congo' story kept");
+
 /* 5. Edition: summary belongs to its article; no actor swap */
 ok(sameStory("CEMAC funds accumulate 925 billion FCFA in Treasury securities", "Cemac : les fonds d'investissement accumulent 925 milliards FCFA de titres publics; 925 billion"), "summary/article match detected");
 ok(!sameStory("Paris air freight volumes rise", "Guinea will appreciate fuel price increase in 2027"), "unrelated summary rejected");
@@ -56,6 +65,8 @@ if (process.argv.includes("--brief")) {
   const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
   const B = JSON.parse(await fs.readFile(path.join(ROOT, "data", "brief.json"), "utf8"));
   for (const m of B.markets || []) if (m.why && m.why.source) ok(assetHeadlineOk(m.id, m.why.en, null), `markets: ${m.id} headline "${m.why.en}"`);
+  for (const n of B.news || []) ok(!isDRC(n.title + " " + ((n.t && n.t.en) || "")), `no DRC in news: "${n.title}"`);
+  for (const x of ((B.summary || {}).en || [])) ok(!isDRC(x.title + " " + (x.detail || "")), `no DRC in Today: "${x.title}"`);
   for (const n of B.news || []) if (n.cat === "bev" || n.cat === "cfo") ok(sectionOk(n.cat, n.title + " " + ((n.t && n.t.en) || "")), `news ${n.cat}: "${n.title}"`);
   for (const lang of ["en", "fr"]) for (const e of ((B.on_this_day || {})[lang] || {}).congo || []) ok(isRepCongo(e.text), `events congo (${lang}): "${e.text.slice(0, 80)}"`);
   for (const a of B.agenda || []) { ok(!!a.url && !!a.source, `agenda "${a.en}" has a source`); ok(a.status === "confirmed" || a.status === "tentative", `agenda "${a.en}" has a status`); ok(!!(a.institution && a.country), `agenda "${a.en}" has institution and country`); ok(!!(a.date || a.month), `agenda "${a.en}" has a date or month`); }

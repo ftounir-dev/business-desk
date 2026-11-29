@@ -3,7 +3,7 @@
 // Env: ANTHROPIC_API_KEY, or free GEMINI_API_KEY / GROQ_API_KEY, or (OPENAI_API_KEY + OPENAI_MODEL). Optional: ANTHROPIC_MODEL. MOCK_DIR for offline tests.
 import fs from "node:fs/promises";
 import path from "node:path";
-import { assetHeadlineOk, sectionOk, isRepCongo, readScore, sameStory, actorSwap, SECTION } from "./rules.mjs";
+import { assetHeadlineOk, sectionOk, isRepCongo, isDRC, readScore, sameStory, actorSwap, SECTION } from "./rules.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const cfg = JSON.parse(await fs.readFile(path.join(ROOT, "config.json"), "utf8"));
@@ -114,7 +114,7 @@ async function news(n) {
     try { all.push(...await newsQuery(n.cat, q)); } catch (e) { log.push(`news ${n.cat} (${q.hl}): ${e.message}`); }
   }
   const strict = !!SECTION[n.cat];
-  const fresh = all.filter(h => (Date.now() - new Date(h.date)) / 36e5 <= 48);   // nothing older than 48 hours
+  const fresh = all.filter(h => (Date.now() - new Date(h.date)) / 36e5 <= 48 && !isDRC(h.title + " " + (h.desc || "")));   // nothing older than 48 hours; no DRC news
   const rel = strict ? fresh.filter(h => sectionOk(n.cat, h.title)) : fresh;   // v37: on-topic only (Beverages & packaging, CFO & treasury)
   if (strict) log.push(`${n.cat}: ${rel.length}/${all.length} on topic`);
   rel.forEach(h => h.score = importance(h));
@@ -362,7 +362,7 @@ async function reads() {
   const boost = new RegExp(rc.boost.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"), "gi");
   const ageDays = a => (Date.now() - new Date(a.date)) / 864e5;
   const score = a => readScore(a, ageDays(a)) + (a.title.match(boost) || []).length * 0.5;   // v37: politics and appointments rank last
-  const ranked = all.sort((a, b) => score(b) - score(a) || b.date.localeCompare(a.date));
+  const ranked = all.filter(a => !isDRC(a.title + " " + (a.desc || ""))).sort((a, b) => score(b) - score(a) || b.date.localeCompare(a.date));
   const pick = ranked[0], rest = ranked.slice(1).filter(a => readScore(a, ageDays(a)) > -2), more = [], per = {};
   for (const a of rest) { if (more.length >= (rc.more || 12)) break; if ((per[a.source] || 0) < 2) { more.push(a); per[a.source] = (per[a.source] || 0) + 1; } }
   return { pick, more };
@@ -554,7 +554,7 @@ for (const h of [...headlines].sort((a, b) => (b.score || 0) - (a.score || 0) ||
   if (dupOf >= 0) { dups++; continue; }
   kept.push(h); tk.push(a);
 }
-headlines = headlines.filter(h => kept.includes(h));
+headlines = headlines.filter(h => kept.includes(h) && !isDRC(txtOf(h) + " " + ((h.d && h.d.en) || h.desc || "")));   // no DRC news anywhere
 log.push(`dedupe: ${dups} duplicates removed, ${moved} re-filed by region`);
 
 /* ---------- Markets: one line on why each price moved, from today's headlines ---------- */
