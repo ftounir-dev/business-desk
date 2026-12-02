@@ -1,53 +1,78 @@
-// Business Desk — the Morning Brief on WhatsApp (CallMeBot free personal API).
-// Needs two GitHub secrets: WA_PHONE (your WhatsApp number with country code, e.g. +242061234567)
-// and WA_APIKEY (the key CallMeBot sends you after activation).
-//   node scripts/whatsapp.mjs           → send the morning edition once, from 05:40 Brazzaville
+// Business Desk — the Morning Brief on WhatsApp.
+// Meta WhatsApp Cloud API (official, free test number). GitHub secrets:
+//   WA_TOKEN     permanent System User access token
+//   WA_PHONE_ID  the test number's "Phone number ID"
+//   WA_WABA_ID   the "WhatsApp Business Account ID"
+//   WA_TO        your own WhatsApp number with country code (e.g. +242061234567), added to the test recipients
+// The message templates are created automatically on the first run and sent once Meta approves them.
+//   node scripts/whatsapp.mjs           → send the morning edition once a day, from 05:40 Brazzaville
 //   node scripts/whatsapp.mjs --failed  → tell WhatsApp the morning build failed and will retry
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
-const PHONE = (process.env.WA_PHONE || "").replace(/[^\d+]/g, ""), KEY = process.env.WA_APIKEY;
-if (!PHONE || !KEY) { console.log("whatsapp: not set up (WA_PHONE / WA_APIKEY secrets missing)"); process.exit(0); }
+const TOKEN = process.env.WA_TOKEN, PHONE_ID = (process.env.WA_PHONE_ID || "").trim(), WABA = (process.env.WA_WABA_ID || "").trim();
+const TO = (process.env.WA_TO || "").replace(/\D/g, "");
+if (!TOKEN || !PHONE_ID || !WABA || !TO) { console.log("whatsapp: not set up (WA_TOKEN / WA_PHONE_ID / WA_WABA_ID / WA_TO secrets missing)"); process.exit(0); }
 const cfg = JSON.parse(await fs.readFile(path.join(ROOT, "config.json"), "utf8"));
-const W = cfg.whatsapp || {}, lang = W.lang || "en", APP = cfg.app_url || "https://ftounir-dev.github.io/business-desk/";
+const APP = cfg.app_url || "https://ftounir-dev.github.io/business-desk/", G = "https://graph.facebook.com/v23.0";
 const STATE = path.join(ROOT, "data", "wa.json");
 let st = {}; try { st = JSON.parse(await fs.readFile(STATE, "utf8")); } catch {}
 
-async function send(text) {
-  const url = `https://api.callmebot.com/whatsapp.php?phone=${encodeURIComponent(PHONE)}&apikey=${encodeURIComponent(KEY)}&text=${encodeURIComponent(text)}`;
-  for (let a = 0; a < 3; a++) {
-    try {
-      const r = await fetch(url, { signal: AbortSignal.timeout(30000) }), t = await r.text();
-      if (r.ok && !/error|invalid|not (allowed|activated)/i.test(t.replace(/<[^>]+>/g, " ").slice(0, 600))) return true;
-      console.log(`whatsapp: attempt ${a + 1} refused (${r.status})`);
-    } catch (e) { console.log(`whatsapp: attempt ${a + 1} failed: ${e.message}`); }
-    await new Promise(r => setTimeout(r, 8000));
-  }
-  return false;
+const api = async (p, body) => {
+  const r = await fetch(G + p, { method: body ? "POST" : "GET", signal: AbortSignal.timeout(30000),
+    headers: { authorization: "Bearer " + TOKEN, "content-type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error((j.error && (j.error.error_user_msg || j.error.message)) || "HTTP " + r.status);
+  return j;
+};
+
+// Templates: Meta only allows business-initiated messages that use an approved template.
+const T = {
+  brief: { name: "business_desk_morning_brief", text: "☀️ *Morning Brief* · {{1}}\n\n_{{2}}_\n\nToday's top stories:\n1. {{3}}\n2. {{4}}\n3. {{5}}\n4. {{6}}\n5. {{7}}\n\nOpen Business Desk to read every story and listen to the audio brief.",
+    example: ["Wednesday 2 December", "Markets weigh a possible Fed hike while CEMAC debt keeps rising.", "Brokerages expect a Fed rate hike in 2027", "CEMAC Treasury bonds outstanding reach 9,251 bn FCFA", "Holmarcom takes control of BMCI in Morocco", "250 bn FCFA syndicated loan for a Cameroon bank", "ECB warns euro zone banks on fuel cost risks"] },
+  notice: { name: "business_desk_notice", text: "Business Desk update: {{1}} We will send the Morning Brief here as soon as it is ready.",
+    example: ["this morning's brief is delayed and will retry automatically."] }
+};
+async function ensureTemplate(t) {
+  const found = await api(`/${WABA}/message_templates?name=${t.name}&fields=name,status,language`);
+  const tp = (found.data || []).find(x => x.name === t.name && x.language === "en");
+  if (tp) return tp.status;
+  await api(`/${WABA}/message_templates`, { name: t.name, language: "en", category: "UTILITY", components: [
+    { type: "BODY", text: t.text, example: { body_text: [t.example] } },
+    { type: "BUTTONS", buttons: [{ type: "URL", text: "Open Business Desk", url: APP }] }] });
+  console.log(`whatsapp: template ${t.name} submitted to Meta for approval`);
+  return "PENDING";
+}
+const clean = (s, n) => { s = String(s || "").replace(/\s+/g, " ").replace(/[{}]/g, "").trim(); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, "") + "…" : s || "—"; };
+async function sendTemplate(t, params) {
+  const status = await ensureTemplate(t);
+  if (status !== "APPROVED") { console.log(`whatsapp: template ${t.name} is ${status}, not sent yet`); return false; }
+  await api(`/${PHONE_ID}/messages`, { messaging_product: "whatsapp", to: TO, type: "template",
+    template: { name: t.name, language: { code: "en" }, components: [{ type: "body", parameters: params.map(text => ({ type: "text", text })) }] } });
+  return true;
 }
 
 const now = new Date(), m = now.getUTCHours() * 60 + now.getUTCMinutes(), today = now.toISOString().slice(0, 10);
-if (process.argv.includes("--failed")) {
-  if (m >= 4 * 60 + 40 && m < 7 * 60 && st.failed !== today && st.sentDay !== today) {
-    if (await send("⚠️ *Business Desk*\nThis morning's brief is delayed. It will retry automatically and arrive here shortly.")) { st.failed = today; console.log("whatsapp: delay notice sent"); }
+try {
+  if (process.argv.includes("--failed")) {
+    if (m >= 4 * 60 + 40 && m < 7 * 60 && st.failed !== today && st.sentDay !== today &&
+        await sendTemplate(T.notice, ["this morning's brief is delayed and will retry automatically."])) { st.failed = today; console.log("whatsapp: delay notice sent"); }
+  } else {
+    await ensureTemplate(T.notice).catch(e => console.log("whatsapp: notice template: " + e.message));
+    const B = JSON.parse(await fs.readFile(path.join(ROOT, "data", "brief.json"), "utf8"));
+    const S = (B.summary && B.summary.en) || [], fresh = B.summary_at && Date.now() - new Date(B.summary_at) < 8 * 36e5;
+    // Morning edition only, once a day, not before 05:40 Brazzaville (04:40 UTC) and not after noon
+    if (B.edition === "morning" && fresh && S.length && st.sentDay !== today && m >= 4 * 60 + 40 && m < 11 * 60) {
+      const day = new Date(B.summary_at).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "Africa/Brazzaville" });
+      const tk = (B.takeaway && B.takeaway.en) || S[0].detail || S[0].title;
+      const top = [0, 1, 2, 3, 4].map(k => S[k] ? clean(S[k].title, 95) : "—");
+      if (await sendTemplate(T.brief, [day, clean(tk, 230), ...top])) { st.sentDay = today; st.sentAt = now.toISOString(); console.log("whatsapp: morning brief sent"); }
+    } else {
+      await ensureTemplate(T.brief);
+      console.log("whatsapp: nothing to send now");
+    }
   }
-} else {
-  const B = JSON.parse(await fs.readFile(path.join(ROOT, "data", "brief.json"), "utf8"));
-  const S = (B.summary && (B.summary[lang] || B.summary.en)) || [], fresh = B.summary_at && Date.now() - new Date(B.summary_at) < 8 * 36e5;
-  // Morning edition only, once a day, not before 05:40 Brazzaville (04:40 UTC) and not after noon
-  if (B.edition === "morning" && fresh && S.length && st.sentDay !== today && m >= 4 * 60 + 40 && m < 11 * 60) {
-    const L = (e, f) => lang === "fr" ? f : e, cut = (s, n) => (s = String(s || "").trim()).length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, "") + "…" : s;
-    const day = new Date(B.summary_at).toLocaleDateString(lang === "fr" ? "fr-FR" : "en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "Africa/Brazzaville" });
-    const tk = B.takeaway && (B.takeaway[lang] || B.takeaway.en);
-    const mins = B.podcast && B.podcast.audio_secs ? Math.max(1, Math.round((B.podcast.audio_secs[lang] || B.podcast.audio_secs.en || 0) / 60)) : null;
-    const items = S.slice(0, 5).map((x, k) => `*${k + 1}. ${cut(x.title, 110)}*\n${cut(x.detail, 170)}`).join("\n\n");
-    const text = [`☀️ *${L("Morning Brief", "Morning Brief")}* · ${day}`, tk ? `_${cut(tk, 220)}_` : "", items,
-      mins ? `🎧 ${L(`Listen (${mins} min)`, `Écouter (${mins} min)`)}: ${APP}#listen` : "",
-      `📱 ${L(`All ${S.length} stories and Today's 15`, `Les ${S.length} sujets et les 15 du jour`)}: ${APP}`].filter(Boolean).join("\n\n");
-    if (await send(text.slice(0, 3500))) { st.sentDay = today; st.sentAt = now.toISOString(); console.log(`whatsapp: morning brief sent (${text.length} chars)`); }
-    else console.log("whatsapp: could not send, will retry next run");
-  } else console.log("whatsapp: nothing to send now");
-}
+} catch (e) { console.log("whatsapp: " + e.message); }
 await fs.writeFile(STATE, JSON.stringify(st) + "\n");

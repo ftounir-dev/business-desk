@@ -60,8 +60,10 @@ jobs:
         continue-on-error: true
         timeout-minutes: 3
         env:
-          WA_PHONE: ${{ secrets.WA_PHONE }}
-          WA_APIKEY: ${{ secrets.WA_APIKEY }}
+          WA_TOKEN: ${{ secrets.WA_TOKEN }}
+          WA_PHONE_ID: ${{ secrets.WA_PHONE_ID }}
+          WA_WABA_ID: ${{ secrets.WA_WABA_ID }}
+          WA_TO: ${{ secrets.WA_TO }}
         run: node scripts/whatsapp.mjs
       - name: Save the brief
         run: |
@@ -89,6 +91,8 @@ jobs:
         continue-on-error: true
         timeout-minutes: 2
         env:
-          WA_PHONE: ${{ secrets.WA_PHONE }}
-          WA_APIKEY: ${{ secrets.WA_APIKEY }}
+          WA_TOKEN: ${{ secrets.WA_TOKEN }}
+          WA_PHONE_ID: ${{ secrets.WA_PHONE_ID }}
+          WA_WABA_ID: ${{ secrets.WA_WABA_ID }}
+          WA_TO: ${{ secrets.WA_TO }}
         run: node scripts/whatsapp.mjs --failed
