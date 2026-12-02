@@ -48,7 +48,24 @@ async function ensureTemplate(t) {
 const clean = (s, n) => { s = String(s || "").replace(/\s+/g, " ").replace(/[{}]/g, "").trim(); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, "") + "…" : s || "—"; };
 async function sendTemplate(t, params) {
   const status = await ensureTemplate(t);
-  if (status !== "APPROVED") { console.log(`whatsapp: template ${t.name} is ${status}, not sent yet`); return false; }
+  if (status !== "APPROVED") {
+    console.log(`whatsapp: template ${t.name} is ${status}`);
+    // Fallback: plain text works when Rayan wrote to the number in the last 24 h (WhatsApp's service window)
+    const body = t.text.replace(/\{\{(\d+)\}\}/g, (_, i) => params[i - 1] ?? "") + "\n\n" + APP;
+    try {
+      await api(`/${PHONE_ID}/messages`, { messaging_product: "whatsapp", to: TO, type: "text", text: { body, preview_url: true } });
+      console.log("whatsapp: sent as plain text (service window open)"); return true;
+    } catch (e) {
+      console.log("whatsapp: plain text not possible yet: " + e.message);
+      // Meta's pre-approved hello_world opens the chat; a reply to it opens the 24 h window
+      if (st.helloDay !== today) {
+        try { await api(`/${PHONE_ID}/messages`, { messaging_product: "whatsapp", to: TO, type: "template", template: { name: "hello_world", language: { code: "en_US" } } });
+          st.helloDay = today; console.log("whatsapp: hello_world sent — reply to it to open the chat"); }
+        catch (e2) { console.log("whatsapp: hello_world: " + e2.message); }
+      }
+      return false;
+    }
+  }
   await api(`/${PHONE_ID}/messages`, { messaging_product: "whatsapp", to: TO, type: "template",
     template: { name: t.name, language: { code: "en" }, components: [{ type: "body", parameters: params.map(text => ({ type: "text", text })) }] } });
   return true;
