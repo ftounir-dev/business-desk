@@ -119,15 +119,25 @@ function chunks(words) {
   }
   return out;
 }
-let total = 0, timed = 0;
-for (const [k, s] of segs.entries()) {
+let timed = 0;
+async function voice(s, k) {
   s.mp3 = path.join(OUT, `a${k}.mp3`);
   const got = await speak(s.say, s.mp3);
-  if (got.length) timed++;
   const d = dur(s.mp3);
   s.words = timings(s.say, got, d); s.chunks = chunks(s.words);
-  s.dur = +(d + (s.kind === "outro" ? 1.2 : 0.35)).toFixed(2); total += s.dur;
+  s.dur = +(d + (s.kind === "outro" ? 1.2 : 0.35)).toFixed(2);
+  return got.length > 0;
 }
+for (const [k, s] of segs.entries()) if (await voice(s, k)) timed++;
+// Keep it to about a minute: the longest stories lose their extra sentence until it fits
+const LIMIT = 66, sum = () => segs.reduce((a, s) => a + s.dur, 0);
+while (sum() > LIMIT) {
+  const st = segs.filter(s => s.kind === "story" && !s.short).sort((a, b) => b.dur - a.dur)[0];
+  if (!st) break;
+  st.short = true; st.say = `${ORD[st.i]}: ${st.title}.`;
+  await voice(st, segs.indexOf(st));
+}
+const total = sum();
 
 // Story photos
 for (const [k, s] of segs.entries()) {
