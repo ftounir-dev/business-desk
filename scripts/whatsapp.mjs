@@ -59,7 +59,13 @@ async function sendTemplate(t, params) {
   const status = await ensureTemplate(t);
   if (status !== "APPROVED") {
     console.log(`whatsapp: template ${t.name} is ${status}`);
-    // Fallback: plain text works when Rayan wrote to the number in the last 24 h (WhatsApp's service window)
+    // Meta's pre-approved hello_world always delivers; replying to it opens WhatsApp's 24 h window for plain text
+    if (st.helloDay !== today) {
+      try { await api(`/${PHONE_ID}/messages`, { messaging_product: "whatsapp", to: TO, type: "template", template: { name: "hello_world", language: { code: "en_US" } } });
+        st.helloDay = today; console.log("whatsapp: hello_world sent"); }
+      catch (e2) { console.log("whatsapp: hello_world: " + e2.message); }
+    }
+    // Plain text only arrives if Rayan wrote to the number in the last 24 h (Meta accepts it either way)
     const body = t.text.replace(/\{\{(\d+)\}\}/g, (_, i) => params[i - 1] ?? "") + "\n\n" + APP;
     try {
       await api(`/${PHONE_ID}/messages`, { messaging_product: "whatsapp", to: TO, type: "text", text: { body, preview_url: true } });
@@ -96,12 +102,12 @@ try {
       const tk = (B.takeaway && B.takeaway.en) || S[0].detail || S[0].title;
       const top = [0, 1, 2, 3, 4].map(k => S[k] ? clean(S[k].title, 95) : "—");
       if (await sendTemplate(T.brief, [day, clean(tk, 230), ...top])) { st.sentDay = today; st.sentAt = now.toISOString(); console.log("whatsapp: morning brief sent"); }
-    } else if (["workflow_dispatch", "push"].includes(process.env.GITHUB_EVENT_NAME) && S.length && st.testDay !== today) {
+    } else if (["workflow_dispatch", "push"].includes(process.env.GITHUB_EVENT_NAME) && S.length && st.testDay2 !== today) {
       // Manual run: send the latest brief once as a test, whatever the time
       const day = new Date(B.summary_at || Date.now()).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "Africa/Brazzaville" });
       const tk = (B.takeaway && B.takeaway.en) || S[0].detail || S[0].title;
       const top = [0, 1, 2, 3, 4].map(k => S[k] ? clean(S[k].title, 95) : "—");
-      if (await sendTemplate(T.brief, [day, clean(tk, 230), ...top])) { st.testDay = today; console.log("whatsapp: test brief sent"); }
+      if (await sendTemplate(T.brief, [day, clean(tk, 230), ...top])) { st.testDay2 = today; console.log("whatsapp: test brief sent"); }
     } else {
       await ensureTemplate(T.brief);
       console.log("whatsapp: nothing to send now");
