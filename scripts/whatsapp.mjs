@@ -69,6 +69,12 @@ try {
       const tk = (B.takeaway && B.takeaway.en) || S[0].detail || S[0].title;
       const top = [0, 1, 2, 3, 4].map(k => S[k] ? clean(S[k].title, 95) : "—");
       if (await sendTemplate(T.brief, [day, clean(tk, 230), ...top])) { st.sentDay = today; st.sentAt = now.toISOString(); console.log("whatsapp: morning brief sent"); }
+    } else if (process.env.GITHUB_EVENT_NAME === "workflow_dispatch" && S.length && st.testDay !== today) {
+      // Manual run: send the latest brief once as a test, whatever the time
+      const day = new Date(B.summary_at || Date.now()).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "Africa/Brazzaville" });
+      const tk = (B.takeaway && B.takeaway.en) || S[0].detail || S[0].title;
+      const top = [0, 1, 2, 3, 4].map(k => S[k] ? clean(S[k].title, 95) : "—");
+      if (await sendTemplate(T.brief, [day, clean(tk, 230), ...top])) { st.testDay = today; console.log("whatsapp: test brief sent"); }
     } else {
       await ensureTemplate(T.brief);
       console.log("whatsapp: nothing to send now");
