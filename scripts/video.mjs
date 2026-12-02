@@ -17,7 +17,7 @@ if (S.length < 3) { console.log("video: not enough stories"); process.exit(0); }
   const now = new Date(), m = now.getUTCHours() * 60 + now.getUTCMinutes(), today = now.toISOString().slice(0, 10);
   const manual = ["workflow_dispatch", "push"].includes(process.env.GITHUB_EVENT_NAME) || process.env.BD_FAKE_TTS;
   const fresh = B.summary_at && Date.now() - new Date(B.summary_at) < 8 * 36e5;
-  if (!manual && !(B.edition === "morning" && fresh && st.videoDay !== today && m >= 4 * 60 + 30 && m < 11 * 60)) { console.log("video: not needed now"); process.exit(1); }
+  if (!manual && !(B.edition === "morning" && fresh && st.videoDay !== today && m >= 7 * 60 && m < 11 * 60)) { console.log("video: not needed now"); process.exit(1); }
 }
 if (process.argv.includes("--check")) process.exit(0);   // workflow asks "is a video needed?" before installing ffmpeg
 await fs.rm(OUT, { recursive: true, force: true }); await fs.mkdir(OUT, { recursive: true });
@@ -52,7 +52,7 @@ async function speak(text, file) {
   if (FAKE) { ff(["-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", String((text.split(/\s+/).length / 2.7).toFixed(2)), "-c:a", "libmp3lame", file]); return; }
   const tts = new MsEdgeTTS();
   await tts.setMetadata("en-GB-RyanNeural", OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3);
-  const { audioStream } = tts.toStream(text.replace(/[<>&]/g, " "), { rate: "+8%" });
+  const { audioStream } = tts.toStream(text.replace(/[<>&]/g, " "), { rate: "+12%" });
   const chunks = [];
   await new Promise((res, rej) => { audioStream.on("data", c => chunks.push(c)); audioStream.on("end", res); audioStream.on("close", res); audioStream.on("error", rej); setTimeout(() => rej(new Error("tts timeout")), 45000); });
   tts.close();
@@ -66,7 +66,7 @@ for (const [k, p] of parts.entries()) {
   p.d = dur(p.mp3) + 0.45; total += p.d;
 }
 // Keep it to about a minute: drop the detail sentence if the narration runs long
-if (total > 72) {
+if (total > 64) {
   total = 0;
   for (const [k, p] of parts.entries()) {
     if (p.kind === "story") { p.say = `${["First", "Second", "Third", "Fourth", "Fifth"][p.i]}: ${p.s.title}. ${first(p.s.detail)}`; await speak(p.say, p.mp3); }

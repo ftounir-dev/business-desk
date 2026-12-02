@@ -5,7 +5,9 @@ on:
     - cron: "7 3 * * *"       # morning edition + Morning Brief from 04:07 Brazzaville; GitHub often starts
     - cron: "37 3 * * *"      # scheduled runs 1-2 hours late, so there are several early attempts
     - cron: "7 4 * * *"
-    - cron: "47 4 * * *"      # 05:47: sends the WhatsApp brief if the edition is ready
+    - cron: "47 4 * * *"
+    - cron: "5 7 * * *"       # 08:05 Brazzaville: prepares the WhatsApp package and sends it at 08:30 sharp
+    - cron: "45 7 * * *"      # backup in case GitHub starts the first one late
     - cron: "15 5-21 * * *"   # every hour at :15, 06:15 to 22:15 Brazzaville
   workflow_dispatch: {}    # "Run workflow" button for a manual refresh
   push:
@@ -21,7 +23,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -69,7 +71,7 @@ jobs:
           node scripts/video.mjs 2>&1 | tail -20 | tee /tmp/bd-run.log || true
       - name: Send the Morning Brief on WhatsApp
         continue-on-error: true
-        timeout-minutes: 3
+        timeout-minutes: 20
         env:
           WA_TOKEN: ${{ secrets.WA_TOKEN }}
           WA_PHONE_ID: ${{ secrets.WA_PHONE_ID }}
