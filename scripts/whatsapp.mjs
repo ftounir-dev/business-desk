@@ -62,12 +62,11 @@ async function exampleHandle(buf, type, name) {   // a sample file Meta reviews 
 
 // Templates (variables can't contain line breaks and can't start or end the text)
 const T = {
-  brief: { name: "business_desk_morning_brief", text: "☀️ *Morning Brief* · {{1}}\n\n_{{2}}_\n\nToday's top stories:\n1. {{3}}\n2. {{4}}\n3. {{5}}\n4. {{6}}\n5. {{7}}\n\nOpen Business Desk to read every story and listen to the audio brief.",
-    example: ["Wednesday 2 December", "Markets weigh a possible Fed hike while CEMAC debt keeps rising.", "Brokerages expect a Fed rate hike in 2027", "CEMAC Treasury bonds outstanding reach 9,251 bn FCFA", "Holmarcom takes control of BMCI in Morocco", "250 bn FCFA syndicated loan for a Cameroon bank", "ECB warns euro zone banks on fuel cost risks"] },
-  markets: { name: "business_desk_markets_events", text: "📊 *Markets & events* · {{1}}\n\n📈 Markets: {{2}}\n\n🗓 Coming up: {{3}}\n\nCharts and the full calendar are in Business Desk.",
-    example: ["Wednesday 2 December", "USD/XAF 605.1 (+0.4%) · EUR/USD 1.084 (-0.4%) · Brent $92.6 (-2.3%) · Gold $3,691 (+1.8%)", "9 Dec, Fed rate decision (20:00 Brazzaville) · BEAC policy committee, date to be announced"] },
-  video: { name: "business_desk_video_brief", header: "VIDEO", text: "🎬 Your 1-minute video brief for {{1}} is ready.", example: ["Wednesday 2 December"] },
-  audio: { name: "business_desk_audio_brief", header: "DOCUMENT", text: "🎧 The full audio brief for {{1}} is attached.", example: ["Wednesday 2 December"] },
+  daily: { name: "business_desk_daily_report", header: "VIDEO",
+    text: "☀️ *Good morning, Rayan!* · {{1}}\n\n💡 _{{2}}_\n\n📰 *TOP STORIES*\n1️⃣ {{3}}\n2️⃣ {{4}}\n3️⃣ {{5}}\n4️⃣ {{6}}\n5️⃣ {{7}}\n\n📊 *MARKETS*\n💵 {{8}}\n🛢️ {{9}}\n🥇 {{10}}\n\n🗓️ *COMING UP*\n📌 {{11}}\n📌 {{12}}\n\n🎬 Watch your video report above 👆",
+    example: ["Wednesday 2 December", "Markets weigh a possible Fed hike while CEMAC debt keeps rising.", "🌐 Fed rate hikes expected in 2027", "🌍 Nigeria growth approaches 5% in Q3",
+      "🇨🇬 Congo misses target despite raising 18.2bn FCFA", "🏦 COBAC fines a bank and dismisses executives", "🌐 Euro zone banks face oil shock risks",
+      "USD/XAF 605.1 ▲ +0.4%", "Brent $92.7 ▼ -2.2%", "Gold $3,691 ▲ +1.7%", "9 Dec · Fed rate decision (20:00 Brazzaville)", "BEAC policy committee · date to be announced"] },
   notice: { name: "business_desk_notice", text: "Business Desk update: {{1}} We will send the Morning Brief here as soon as it is ready.",
     example: ["this morning's brief is delayed and will retry automatically."] }
 };
@@ -111,41 +110,40 @@ async function send(t, params, media, plainText) {
 const B = JSON.parse(await fs.readFile(path.join(ROOT, "data", "brief.json"), "utf8"));
 const S = (B.summary && B.summary.en) || [];
 const day = new Date(B.summary_at || Date.now()).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "Africa/Brazzaville" });
-const pct = (x) => (x == null || !isFinite(x)) ? "" : ` (${x >= 0 ? "+" : ""}${x.toFixed(1)}%)`;
-function marketsLine(sep) {
-  const M = Object.fromEntries((B.markets || []).map(x => [x.id, x]));
-  const out = [];
-  const f = (id, label, fmt) => { const x = M[id]; if (x && isFinite(x.value)) out.push(`${label} ${fmt(x.value)}${pct(x.change_pct)}`); };
-  f("usdxaf", "USD/XAF", v => v.toFixed(1)); f("eurusd", "EUR/USD", v => v.toFixed(3));
-  f("brent", "Brent", v => "$" + v.toFixed(1)); f("gold", "Gold", v => "$" + Math.round(v).toLocaleString("en-US"));
-  const beac = (B.static_rates || []).find(x => x.id === "beac"); if (beac) out.push(`BEAC rate ${beac.value}%`);
-  return out.join(sep) || "—";
-}
-function eventsList() {
-  const t0 = today, out = [];
-  const A = (B.agenda || []).filter(a => !a.date || a.date >= t0).sort((a, b) => (a.date || "9999").localeCompare(b.date || "9999"));
-  for (const a of A.slice(0, 3)) {
-    const d = a.date ? new Date(a.date + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "Date TBA";
-    const time = a.tz && /Brazzaville/.test(a.tz) ? ` (${a.tz.match(/\(([^)]*)\)/)?.[1] || a.tz})` : "";
-    out.push(`${d}, ${clean(a.en.split(/ — | – |: /)[0], 70)}${time}`);
-  }
-  return out;
-}
-const top = [0, 1, 2, 3, 4].map(k => S[k] ? clean(S[k].title, 95) : "—");
+const EMO = { congo: "🇨🇬", cemac: "🏦", africa: "🌍", worldwide: "🌐", tech: "💻", markets: "📈", packaging: "📦", fmcg: "🛒" };
+const M = Object.fromEntries((B.markets || []).map(x => [x.id, x]));
+const mv = (id, label, fmt) => { const x = M[id]; if (!x || !isFinite(x.value)) return "—"; const c = x.change_pct;
+  return `${label} ${fmt(x.value)}${c == null || !isFinite(c) ? "" : (c >= 0 ? " ▲ +" : " ▼ ") + c.toFixed(1) + "%"}`; };
+const mUsd = mv("usdxaf", "USD/XAF", v => v.toFixed(1)), mBrent = mv("brent", "Brent", v => "$" + v.toFixed(1)), mGold = mv("gold", "Gold", v => "$" + Math.round(v).toLocaleString("en-US"));
+const today0 = today;
+const EV = (B.agenda || []).filter(a => !a.date || a.date >= today0).sort((a, b) => (a.date || "9999").localeCompare(b.date || "9999")).slice(0, 2).map(a => {
+  const d = a.date ? new Date(a.date + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }) : "Date TBA";
+  const time = a.tz && /Brazzaville/.test(a.tz) ? ` (${a.tz.match(/\(([^)]*)\)/)?.[1] || a.tz})` : "";
+  return `${d} · ${clean(String(a.en).split(/ — | – |: | \(/)[0], 70)}${time}`;
+});
+while (EV.length < 2) EV.push("—");
 const tk = (B.takeaway && B.takeaway.en) || (S[0] && (S[0].detail || S[0].title)) || "";
+const storyLine = (s) => s ? `${EMO[s.cat] || "📰"} ${clean(s.title, 80)}` : "—";
 
 async function dailyPackage() {
-  // 1. Top stories
-  await send(T.brief, [day, clean(tk, 230), ...top], null,
-    `☀️ *Morning Brief* · ${day}\n\n_${clean(tk, 300)}_\n\n*Top stories*\n` + S.slice(0, 5).map((s, k) => `${k + 1}. *${clean(s.title, 110)}*\n${clean(s.detail, 200)}`).join("\n\n"));
-  // 2. Markets & events
-  const ev = eventsList();
-  try { await send(T.markets, [day, marketsLine(" · "), ev.join(" · ") || "nothing scheduled this week"], null,
-    `📊 *Markets & events* · ${day}\n\n📈 *Markets*\n${marketsLine("\n")}\n\n🗓 *Coming up*\n${ev.map(e => "• " + e).join("\n") || "Nothing scheduled this week"}`); }
-  catch (e) { console.log("whatsapp: markets: " + e.message); }
-  // 3. Video
-  try { const buf = await fs.readFile(VIDEO); await send(T.video, [day], { kind: "video", sample: { buf, type: "video/mp4", name: "business-desk-brief.mp4" } }); st.videoDay = today; }
-  catch (e) { console.log("whatsapp: video: " + e.message); }
+  const params = [day, clean(tk, 220), ...[0, 1, 2, 3, 4].map(k => storyLine(S[k])), mUsd, mBrent, mGold, EV[0], EV[1]];
+  // the same message as normal text (used until Meta approves the template), with a line of detail per story
+  const plain = `☀️ *Good morning, Rayan!* · ${day}\n\n💡 _${clean(tk, 220)}_\n\n📰 *TOP STORIES*\n` +
+    S.slice(0, 5).map((s, k) => `${["1️⃣", "2️⃣", "3️⃣", "4️⃣", "5️⃣"][k]} *${clean(s.title, 80)}* ${EMO[s.cat] || ""}`).join("\n") +
+    `\n\n📊 *MARKETS*\n💵 ${mUsd}\n🛢️ ${mBrent}\n🥇 ${mGold}\n\n🗓️ *COMING UP*\n📌 ${EV[0]}\n📌 ${EV[1]}\n\n📲 Full stories & audio: ${APP}`;
+  let buf = null; try { buf = await fs.readFile(VIDEO); } catch { console.log("whatsapp: no video, sending text only"); }
+  let status = "?"; try { status = await templateStatus(T.daily, buf && { buf, type: "video/mp4", name: "business-desk-report.mp4" }); } catch (e) { console.log("whatsapp: template: " + e.message); }
+  const id = buf ? await uploadMedia(buf, "video/mp4", "business-desk-report.mp4") : null;
+  if (status === "APPROVED" && id) {
+    await msg({ type: "template", template: { name: T.daily.name, language: { code: "en" }, components: [
+      { type: "header", parameters: [{ type: "video", video: { id } }] },
+      { type: "body", parameters: params.map(text => ({ type: "text", text })) }] } });
+    console.log("whatsapp: daily report sent (template)"); return;
+  }
+  if (id && plain.length <= 1024) await msg({ type: "video", video: { id, caption: plain } });       // one message: video + text
+  else { if (id) await msg({ type: "video", video: { id } }); await msg({ type: "text", text: { body: plain, preview_url: false } }); }
+  st.videoDay = today;
+  console.log(`whatsapp: daily report sent as normal message (template ${status}, ${plain.length} chars)`);
 }
 
 try {
@@ -169,7 +167,7 @@ try {
     } else if (manual && S.length && st.testNonce !== NONCE) {
       st.testNonce = NONCE; await dailyPackage(); console.log("whatsapp: test package done");
     } else {
-      for (const t of [T.brief, T.markets, T.notice]) await templateStatus(t).catch(e => console.log("whatsapp: " + e.message));
+      for (const t of [T.notice]) await templateStatus(t).catch(e => console.log("whatsapp: " + e.message));
       console.log("whatsapp: nothing to send now");
     }
   }

@@ -50,27 +50,26 @@ function stat(s) {
     const score = (m[2] ? 2 : 0) + (m[4] || m[1] ? 1 : 0);
     if (!best || score > best.score) best = { v, score };
   }
-  const shots = ["hook", "source", "why", "hook"];
-  if (!best || best.score === 0) return { shots: s.impact ? ["hook", "why", "hook", "why"] : ["hook", "source", "hook"] };
+  if (!best || best.score === 0) return {};
   const v = best.v.replace(/per ?cent|percent/i, "%").replace(/\s?billion/i, " BN").replace(/\s?million/i, " M").replace(/\s?trillion/i, " TN").replace(/basis points?/i, "BP").toUpperCase().replace(/ %/, "%");
-  return { stat: v, stat_label: s.cat === "congo" ? "Congo" : "the number", shots: s.impact ? ["hook", "stat", "why", "hook"] : ["hook", "stat", "hook"] };
+  return { stat: v };
 }
 
 // Markets
 const M = Object.fromEntries((B.markets || []).map(x => [x.id, x]));
 const tiles = [];
 const tile = (id, label, fmt) => { const x = M[id]; if (x && isFinite(x.value)) tiles.push({ label, value: x.value, prev: isFinite(x.prev) ? x.prev : null, chg: isFinite(x.change_pct) ? x.change_pct : null, fmt, series: (x.series || []).slice(-30).map(p => p[1]) }); };
-tile("usdxaf", "USD / XAF", "{:.1f}"); tile("brent", "BRENT $", "{:.1f}"); tile("gold", "GOLD $", "{:,.0f}");
+tile("usdxaf", "USD / XAF", "{:.1f}"); tile("eurusd", "EUR / USD", "{:.3f}"); tile("brent", "Brent ($/bbl)", "{:.1f}"); tile("gold", "Gold ($/oz)", "{:,.0f}");
 const usd = M.usdxaf, chart = ((usd && usd.series) || []).slice(-30).map(p => p[1]);
 const dirw = (c) => c == null ? "" : Math.abs(c) < 0.05 ? ", flat" : `, ${c > 0 ? "up" : "down"} ${Math.abs(c).toFixed(1)} percent`;
 const mk = [];
-if (M.usdxaf) mk.push(`the dollar, ${Math.round(M.usdxaf.value)} francs${dirw(M.usdxaf.change_pct)}`);
-if (M.brent) mk.push(`Brent, ${M.brent.value.toFixed(0)} dollars${dirw(M.brent.change_pct)}`);
-if (M.gold) mk.push(`gold, ${Math.round(M.gold.value).toLocaleString("en-US")}`);
+if (M.usdxaf) mk.push(`the dollar at ${Math.round(M.usdxaf.value)} CFA francs${dirw(M.usdxaf.change_pct)}`);
+if (M.brent) mk.push(`Brent crude at ${M.brent.value.toFixed(0)} dollars a barrel${dirw(M.brent.change_pct)}`);
+if (M.gold) mk.push(`gold at ${Math.round(M.gold.value).toLocaleString("en-US")} dollars an ounce`);
 
 // Events
 const today = new Date().toISOString().slice(0, 10);
-const A = (B.agenda || []).filter(a => !a.date || a.date >= today).sort((a, b) => (a.date || "9999").localeCompare(b.date || "9999")).slice(0, 2);
+const A = (B.agenda || []).filter(a => !a.date || a.date >= today).sort((a, b) => (a.date || "9999").localeCompare(b.date || "9999")).slice(0, 3);
 const events = A.map(a => {
   const dt = a.date ? new Date(a.date + "T12:00:00Z") : null;
   const label = clean(String(a.en).split(/ — | – |: | \(/)[0]);
@@ -79,22 +78,55 @@ const events = A.map(a => {
     say: `${dt ? dt.toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" }) : "date to be announced"}, ${label}` };
 });
 
-// Segments
+// The report: a flowing script written by the AI (falls back to a fixed template)
+const LOC = { congo: "Brazzaville, Congo", cemac: "CEMAC region", africa: "Africa", worldwide: "World", tech: "Technology", markets: "Markets" };
+const KICK = { congo: "CONGO", cemac: "CEMAC", africa: "AFRICA", worldwide: "WORLD", tech: "TECH", markets: "MARKETS" };
+const LINKS = ["We begin", "Also this morning", "Meanwhile", "In the region", "And finally"];
+function fallbackScript() {
+  return {
+    intro: `${greet}, Rayan. This is your Business Desk report for ${weekday}.`,
+    stories: S.map((s, i) => ({ text: `${LINKS[i]} ${i === 0 ? "with" : "—"} ${clean(s.title)}. ${sentence1(s.detail)}`, location: LOC[s.cat] || "" })),
+    markets: mk.length ? `On the markets this morning: ${mk.join(", ")}.` : "",
+    events: events.length ? `Looking ahead: ${events.map(e => e.say).join(". ")}.` : "",
+    outro: "That's the report. Have a good day."
+  };
+}
+async function aiScript() {
+  const key = process.env.GEMINI_API_KEY; if (!key) return null;
+  const facts = S.map((s, i) => `${i + 1}. [${s.cat}] ${s.title} — ${clean(s.detail)} (Why it matters: ${clean(s.impact)}) Source: ${s.source || "?"}`).join("\n");
+  const prompt = `You are the scriptwriter of a short TV business reportage for Rayan, a CFO in Brazzaville (Republic of Congo). Write the voice-over as one flowing report, calm and professional like a BBC or France 24 news package — NOT a numbered list. Link stories with natural transitions ("Meanwhile, in Brazzaville…", "Across the CEMAC region…", "On the global stage…"). Use only the facts below; do not invent numbers. Say numbers the way a presenter would ("eighteen point two billion CFA francs"). About 200-230 words in total.
+
+STORIES:\n${facts}
+MARKETS: ${mk.join("; ")}
+COMING UP: ${events.map(e => e.say).join("; ") || "none"}
+
+Return ONLY JSON: {"intro": "greet Rayan by name, name the day (${weekday}), one sentence teasing the main story", "stories": [{"text": "35-45 words for story 1", "location": "short place tag, e.g. Brazzaville, Congo"}, ... one per story, same order, ${S.length} items], "markets": "20-30 words", "events": "15-25 words", "outro": "short sign-off"}`;
+  for (const model of [process.env.GEMINI_MODEL, "gemini-flash-latest", "gemini-flash-lite-latest"].filter(Boolean)) {
+    try {
+      const r = await fetch("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", { method: "POST", signal: AbortSignal.timeout(60000),
+        headers: { authorization: "Bearer " + key, "content-type": "application/json" },
+        body: JSON.stringify({ model, max_tokens: 2000, reasoning_effort: "low", messages: [{ role: "user", content: prompt }] }) });
+      if (!r.ok) continue;
+      const txt = (await r.json()).choices?.[0]?.message?.content || "";
+      const j = JSON.parse(txt.slice(txt.indexOf("{"), txt.lastIndexOf("}") + 1));
+      if (j.intro && Array.isArray(j.stories) && j.stories.length === S.length && j.stories.every(x => x.text)) return j;
+    } catch {}
+  }
+  return null;
+}
+const ai = await aiScript().catch(() => null);
+const SC = ai || fallbackScript();
+console.log("video: script by " + (ai ? "AI" : "template"));
 const segs = [
-  { kind: "intro", say: `${greet}, Rayan. Five things to know this ${weekday}.` },
-  ...S.map((s, i) => {
-    // keep each story to ~7 seconds: the first sentence, or its first clause if the sentence is long
-    let d1 = sentence1(s.detail); const n1 = d1.split(/\s+/).length;
-    if (n1 > 28) { const c = d1.split(/,\s/)[0]; const nc = c.split(/\s+/).length; d1 = nc >= 6 && nc <= 18 ? c.replace(/[.;:]$/, "") + "." : ""; }
-    const words = d1.split(/\s+/).length;
-    return { kind: "story", i, title: clean(s.title), cat: CAT[s.cat] || String(s.cat || "").toUpperCase(), source: s.source || "", img: s.img || "",
-      impact: clean(s.impact).slice(0, 170), ...stat(s), say: `${ORD[i]}. ${clean(s.title)}. ${words <= 28 ? d1 : ""}`.trim() };
-  }),
-  ...(tiles.length ? [{ kind: "markets", tiles, chart, chart_label: "USD / XAF · last 30 days", chart_last: usd ? usd.value.toFixed(1) : "",
-    say: `Markets. ${mk.join(". ")}.` }] : []),
-  ...(events.length ? [{ kind: "events", events, say: `Coming up: ${events.map(e => e.say).join(". ")}.` }] : []),
-  { kind: "outro", say: "That's your brief. See you tomorrow." }
+  { kind: "intro", say: SC.intro },
+  ...S.map((s, i) => ({ kind: "story", i, title: clean(s.title), kicker: KICK[s.cat] || String(s.cat || "").toUpperCase(), location: clean(SC.stories[i].location) || LOC[s.cat] || "",
+    img: s.img || "", ...stat(s), say: clean(SC.stories[i].text) })),
+  ...(tiles.length && SC.markets ? [{ kind: "markets", tiles, chart, chart_label: "USD / XAF · last 30 days", chart_last: usd ? usd.value.toFixed(1) : "", say: clean(SC.markets) }] : []),
+  ...(events.length && SC.events ? [{ kind: "events", events, say: clean(SC.events) }] : []),
+  { kind: "outro", say: clean(SC.outro) || "That's the report." }
 ];
+const tickerText = () => tiles.map(m => `${m.label} ${pyfmt(m.fmt, m.value)}${m.chg == null ? "" : (m.chg >= 0 ? "  ▲ +" : "  ▼ ") + m.chg.toFixed(1) + "%"}`);
+const pyfmt = (f, v) => f.includes(",.0f") ? Math.round(v).toLocaleString("en-US") : v.toFixed(+(f.match(/\.(\d)f/) || [0, 1])[1]);
 
 // Narration with word timings
 const FAKE = process.env.BD_FAKE_TTS;
@@ -103,7 +135,7 @@ async function speak(text, file) {
   if (FAKE) { ff(["-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", String((text.split(/\s+/).length / 2.8).toFixed(2)), "-c:a", "libmp3lame", file]); return []; }
   const tts = new MsEdgeTTS();
   await tts.setMetadata("en-GB-RyanNeural", OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3, { wordBoundaryEnabled: true });
-  const { audioStream, metadataStream } = tts.toStream(text.replace(/[<>&]/g, " "), { rate: "+16%", pitch: "+2Hz" });
+  const { audioStream, metadataStream } = tts.toStream(text.replace(/[<>&]/g, " "), { rate: "+4%" });
   const chunks = [], meta = [];
   if (metadataStream) metadataStream.on("data", c => meta.push(c.toString()));
   await new Promise((res, rej) => { audioStream.on("data", c => chunks.push(c)); audioStream.on("end", res); audioStream.on("close", res); audioStream.on("error", rej); setTimeout(() => rej(new Error("tts timeout")), 45000); });
@@ -125,12 +157,12 @@ function timings(text, got, d) {
   const lens = toks.map(t => t.length + 2), sum = lens.reduce((a, b) => a + b, 0); let acc = 0;   // estimate
   return toks.map((w, k) => { const t = (acc / sum) * (d - 0.2); acc += lens[k]; return { t, d: (lens[k] / sum) * d, w }; });
 }
-function groups(words) {   // 1-3 words per caption, breaking at punctuation
+function groups(words) {   // subtitle lines: up to ~60 characters, breaking at sentence ends
   const out = []; let a = 0, len = 0;
   for (let k = 0; k < words.length; k++) {
     len += words[k].w.length + 1;
-    const end = /[.,:;!?]$/.test(words[k].w);
-    if (k - a >= 2 || len > 16 || end || k === words.length - 1) { out.push([a, k]); a = k + 1; len = 0; }
+    const end = /[.!?]$/.test(words[k].w), comma = /[,;:—]$/.test(words[k].w);
+    if (len > 62 || (end && len > 12) || (comma && len > 40) || k === words.length - 1) { out.push([a, k]); a = k + 1; len = 0; }
   }
   return out;
 }
@@ -145,11 +177,11 @@ async function voice(s, k) {
 }
 for (const [k, s] of segs.entries()) if (await voice(s, k)) timed++;
 // Keep it to about a minute: the longest stories lose their extra sentence until it fits
-const LIMIT = 66, sum = () => segs.reduce((a, s) => a + s.dur, 0);
+const LIMIT = 110, sum = () => segs.reduce((a, s) => a + s.dur, 0);
 while (sum() > LIMIT) {
   const st = segs.filter(s => s.kind === "story" && !s.short).sort((a, b) => b.dur - a.dur)[0];
   if (!st) break;
-  st.short = true; st.say = `${ORD[st.i]}. ${st.title}.`;
+  st.short = true; st.say = `${st.title}.`;
   await voice(st, segs.indexOf(st));
 }
 const total = sum();
@@ -165,7 +197,7 @@ for (const [k, s] of segs.entries()) {
 }
 
 // Render frames, then add the narration
-const plan = { fonts: { bold: fontFile(true), regular: fontFile(false) }, day, day_short: dayShort, n: S.length, segments: segs.map(({ mp3, say, ...x }) => x) };
+const plan = { fonts: { bold: fontFile(true), regular: fontFile(false) }, day, day_short: dayShort, n: S.length, ticker: tickerText(), segments: segs.map(({ mp3, say, ...x }) => x) };
 await fs.writeFile(path.join(OUT, "plan.json"), JSON.stringify(plan));
 execFileSync("python3", [path.join(ROOT, "scripts", "render_video.py"), path.join(OUT, "plan.json"), path.join(OUT, "video.mp4"), path.join(OUT, "music.wav")], { stdio: ["ignore", "inherit", "inherit"] });
 const ains = segs.flatMap(s => ["-i", s.mp3]);

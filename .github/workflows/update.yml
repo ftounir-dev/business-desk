@@ -60,9 +60,12 @@ jobs:
         run: |
           npm install --no-save --no-audit --no-fund web-push@3.6.7 >/dev/null 2>&1 || exit 0
           node scripts/push.mjs
-      - name: Make the 1-minute video brief
+      - name: Make the video report
         continue-on-error: true
-        timeout-minutes: 10
+        timeout-minutes: 12
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
         run: |
           npm install --no-save --no-audit --no-fund msedge-tts@2.1.1 >/dev/null 2>&1 || exit 0
           if node scripts/video.mjs --check >/dev/null 2>&1; then
