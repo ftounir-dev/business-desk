@@ -1,5 +1,5 @@
 // Business Desk — the daily WhatsApp package, 08:30 Brazzaville (07:30 UTC), via Meta's WhatsApp Cloud API.
-//   1. Top stories   2. Markets & events   3. The 1-minute video (narrated)   4. The full audio brief
+//   1. Top stories   2. Markets & events   3. The animated 1-minute video with voice
 // GitHub secrets: WA_TOKEN (permanent System User token), WA_PHONE_ID, WA_WABA_ID, WA_TO (your number).
 // Meta only delivers business-started messages that use an approved template. Templates are submitted
 // automatically; until Meta approves one, the same content goes out as a normal message, which WhatsApp
@@ -146,9 +146,6 @@ async function dailyPackage() {
   // 3. Video
   try { const buf = await fs.readFile(VIDEO); await send(T.video, [day], { kind: "video", sample: { buf, type: "video/mp4", name: "business-desk-brief.mp4" } }); st.videoDay = today; }
   catch (e) { console.log("whatsapp: video: " + e.message); }
-  // 4. Full audio brief
-  try { const buf = await fs.readFile(AUDIO); await send(T.audio, [day], { kind: "audio", sample: { buf, type: "audio/mpeg", name: "business-desk-brief.mp3" } }); }
-  catch (e) { console.log("whatsapp: audio: " + e.message); }
 }
 
 try {
