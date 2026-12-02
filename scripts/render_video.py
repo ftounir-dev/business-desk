@@ -210,7 +210,19 @@ def seg_outro(img, d, s, t):
     d.rectangle((W / 2 - 200 * ease(t / 1.0), 572, W / 2 + 200 * ease(t / 1.0), 576), fill=GOLD + (255,))
     T(d, (W / 2, 630), "Every story, chart and the full audio in the app", F(26, False), MUTED, ease((t - 0.5) / 0.6), "mm")
 
-SEG = {"intro": seg_intro, "story": seg_story, "markets": seg_markets, "events": seg_events, "outro": seg_outro}
+def seg_otd(img, d, s, t):
+    if s["photo"] is not None:
+        if "sepia" not in s:
+            g = s["photo"].convert("L"); s["sepia"] = Image.merge("RGB", [g.point(lambda v: min(255, int(v * 1.07))), g.point(lambda v: int(v * 0.92)), g.point(lambda v: int(v * 0.72))])
+            s["sepia"] = ImageEnhance.Brightness(s["sepia"]).enhance(0.55)
+        ken_burns(img, s["sepia"], {"i": 1, "dur": s["dur"]}, t)
+    else: img.paste(STUDIO)
+    T(d, (60, 300), "ON THIS DAY", F(28), GOLD, ease(t / 0.5))
+    T(d, (60, 340), s["year"], F(160), WHITE, ease((t - 0.2) / 0.7), stroke=3)
+    for k, ln in enumerate(wrap(s["text"], F(36), W - 120)[:6]):
+        T(d, (60, 560 + k * 50), ln, F(36), WHITE, ease((t - 0.6 - 0.15 * k) / 0.6), stroke=2)
+
+SEG = {"otd": seg_otd, "intro": seg_intro, "story": seg_story, "markets": seg_markets, "events": seg_events, "outro": seg_outro}
 
 def render(si, t, tt):
     s = segs[si]

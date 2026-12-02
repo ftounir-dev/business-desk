@@ -62,11 +62,12 @@ async function exampleHandle(buf, type, name) {   // a sample file Meta reviews 
 
 // Templates (variables can't contain line breaks and can't start or end the text)
 const T = {
-  daily: { name: "business_desk_daily_report", header: "VIDEO",
-    text: "☀️ *Good morning, Rayan!* · {{1}}\n\n💡 _{{2}}_\n\n📰 *TOP STORIES*\n1️⃣ {{3}}\n2️⃣ {{4}}\n3️⃣ {{5}}\n4️⃣ {{6}}\n5️⃣ {{7}}\n\n📊 *MARKETS*\n💵 {{8}}\n🛢️ {{9}}\n🥇 {{10}}\n\n🗓️ *COMING UP*\n📌 {{11}}\n📌 {{12}}\n\n🎬 Watch your video report above 👆",
+  daily: { name: "business_desk_daily_report_v2", header: "VIDEO",
+    text: "☀️ *Good morning, Rayan!* · {{1}}\n\n💡 _{{2}}_\n\n📰 *TOP STORIES*\n1️⃣ {{3}}\n2️⃣ {{4}}\n3️⃣ {{5}}\n4️⃣ {{6}}\n5️⃣ {{7}}\n6️⃣ {{8}}\n7️⃣ {{9}}\n\n📊 *MARKETS*\n💵 {{10}}\n💶 {{11}}\n🛢️ {{12}}\n🥇 {{13}}\n\n🗓️ *COMING UP*\n📌 {{14}}\n📌 {{15}}\n\n📜 *ON THIS DAY*\n{{16}}\n\n🎬 Watch your video report above 👆",
     example: ["Wednesday 2 December", "Markets weigh a possible Fed hike while CEMAC debt keeps rising.", "🌐 Fed rate hikes expected in 2027", "🌍 Nigeria growth approaches 5% in Q3",
-      "🇨🇬 Congo misses target despite raising 18.2bn FCFA", "🏦 COBAC fines a bank and dismisses executives", "🌐 Euro zone banks face oil shock risks",
-      "USD/XAF 605.1 ▲ +0.4%", "Brent $92.7 ▼ -2.2%", "Gold $3,691 ▲ +1.7%", "9 Dec · Fed rate decision (20:00 Brazzaville)", "BEAC policy committee · date to be announced"] },
+      "🇨🇬 Congo misses target despite raising 18.2bn FCFA", "🏦 COBAC fines a bank and dismisses executives", "🌐 Euro zone banks face oil shock risks", "💻 Chipmakers lift 2027 outlook", "🌍 Morocco bank changes hands",
+      "USD/XAF 605.1 ▲ +0.4%", "EUR/USD 1.084 ▼ -0.4%", "Brent $92.7 ▼ -2.2%", "Gold $3,691 ▲ +1.7%", "9 Dec · Fed rate decision (20:00 Brazzaville)", "BEAC policy committee · date to be announced",
+      "1989 · Malaysia and the Malayan Communist Party sign a peace accord"] },
   notice: { name: "business_desk_notice", text: "Business Desk update: {{1}} We will send the Morning Brief here as soon as it is ready.",
     example: ["this morning's brief is delayed and will retry automatically."] }
 };
@@ -114,6 +115,9 @@ const EMO = { congo: "🇨🇬", cemac: "🏦", africa: "🌍", worldwide: "🌐
 const M = Object.fromEntries((B.markets || []).map(x => [x.id, x]));
 const mv = (id, label, fmt) => { const x = M[id]; if (!x || !isFinite(x.value)) return "—"; const c = x.change_pct;
   return `${label} ${fmt(x.value)}${c == null || !isFinite(c) ? "" : (c >= 0 ? " ▲ +" : " ▼ ") + c.toFixed(1) + "%"}`; };
+const mEur = mv("eurusd", "EUR/USD", v => v.toFixed(3));
+const O = (B.on_this_day && B.on_this_day.en) || {}, od = (O.congo || [])[0] || (O.world || [])[0];
+const otdLine = (n) => od ? `${od.year} · ${clean(String(od.text).replace(/\s*\((pictured|illustrated)\)/gi, ""), n)}` : "—";
 const mUsd = mv("usdxaf", "USD/XAF", v => v.toFixed(1)), mBrent = mv("brent", "Brent", v => "$" + v.toFixed(1)), mGold = mv("gold", "Gold", v => "$" + Math.round(v).toLocaleString("en-US"));
 const today0 = today;
 const EV = (B.agenda || []).filter(a => !a.date || a.date >= today0).sort((a, b) => (a.date || "9999").localeCompare(b.date || "9999")).slice(0, 2).map(a => {
@@ -126,11 +130,13 @@ const tk = (B.takeaway && B.takeaway.en) || (S[0] && (S[0].detail || S[0].title)
 const storyLine = (s) => s ? `${EMO[s.cat] || "📰"} ${clean(s.title, 80)}` : "—";
 
 async function dailyPackage() {
-  const params = [day, clean(tk, 220), ...[0, 1, 2, 3, 4].map(k => storyLine(S[k])), mUsd, mBrent, mGold, EV[0], EV[1]];
-  // the same message as normal text (used until Meta approves the template), with a line of detail per story
-  const plain = `☀️ *Good morning, Rayan!* · ${day}\n\n💡 _${clean(tk, 220)}_\n\n📰 *TOP STORIES*\n` +
-    S.slice(0, 5).map((s, k) => `${["1️⃣", "2️⃣", "3️⃣", "4️⃣", "5️⃣"][k]} *${clean(s.title, 80)}* ${EMO[s.cat] || ""}`).join("\n") +
-    `\n\n📊 *MARKETS*\n💵 ${mUsd}\n🛢️ ${mBrent}\n🥇 ${mGold}\n\n🗓️ *COMING UP*\n📌 ${EV[0]}\n📌 ${EV[1]}\n\n📲 Full stories & audio: ${APP}`;
+  // fit everything in one message (WhatsApp caption limit: 1024 characters) by shortening titles if needed
+  let n = 80, params, plain;
+  for (; n >= 40; n -= 5) {
+    params = [day, clean(tk, n * 2.4), ...[0, 1, 2, 3, 4, 5, 6].map(k => S[k] ? `${EMO[S[k].cat] || "📰"} ${clean(S[k].title, n)}` : "—"), mUsd, mEur, mBrent, mGold, EV[0], EV[1], otdLine(n + 30)];
+    plain = fill(T.daily, params).replace("🎬 Watch your video report above 👆", `📲 ${APP}`);
+    if (plain.length <= 1024) break;
+  }
   let buf = null; try { buf = await fs.readFile(VIDEO); } catch { console.log("whatsapp: no video, sending text only"); }
   let status = "?"; try { status = await templateStatus(T.daily, buf && { buf, type: "video/mp4", name: "business-desk-report.mp4" }); } catch (e) { console.log("whatsapp: template: " + e.message); }
   const id = buf ? await uploadMedia(buf, "video/mp4", "business-desk-report.mp4") : null;

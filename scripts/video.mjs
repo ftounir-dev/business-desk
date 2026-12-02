@@ -9,7 +9,7 @@ import { execFileSync } from "node:child_process";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = "/tmp/bd-video";
 const B = JSON.parse(await fs.readFile(path.join(ROOT, "data", "brief.json"), "utf8"));
-const S = ((B.summary && B.summary.en) || []).slice(0, 5);
+const S = ((B.summary && B.summary.en) || []).slice(0, 7);
 if (S.length < 3) { console.log("video: not enough stories"); process.exit(1); }
 // Only when WhatsApp is about to send: the morning edition (once a day, from 08:00 Brazzaville) or a manual / run-now test
 {
@@ -78,29 +78,36 @@ const events = A.map(a => {
     say: `${dt ? dt.toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" }) : "date to be announced"}, ${label}` };
 });
 
+// On this day (Congo first, else world)
+const O = (B.on_this_day && B.on_this_day.en) || {};
+const otdRaw = (O.congo || [])[0] || (O.world || [])[0];
+const otd = otdRaw ? { year: otdRaw.year, text: clean(String(otdRaw.text).replace(/\s*\((pictured|illustrated)\)/gi, "")), img: otdRaw.img || "" } : null;
+
 // The report: a flowing script written by the AI (falls back to a fixed template)
 const LOC = { congo: "Brazzaville, Congo", cemac: "CEMAC region", africa: "Africa", worldwide: "World", tech: "Technology", markets: "Markets" };
 const KICK = { congo: "CONGO", cemac: "CEMAC", africa: "AFRICA", worldwide: "WORLD", tech: "TECH", markets: "MARKETS" };
-const LINKS = ["We begin", "Also this morning", "Meanwhile", "In the region", "And finally"];
+const LINKS = ["We begin", "Also this morning", "Meanwhile", "In the region", "Elsewhere", "On the global stage", "And finally"];
 function fallbackScript() {
   return {
     intro: `${greet}, Rayan. This is your Business Desk report for ${weekday}.`,
     stories: S.map((s, i) => ({ text: `${LINKS[i]} ${i === 0 ? "with" : "—"} ${clean(s.title)}. ${sentence1(s.detail)}`, location: LOC[s.cat] || "" })),
     markets: mk.length ? `On the markets this morning: ${mk.join(", ")}.` : "",
     events: events.length ? `Looking ahead: ${events.map(e => e.say).join(". ")}.` : "",
+    onthisday: otd ? `And on this day in ${otd.year}: ${otd.text}` : "",
     outro: "That's the report. Have a good day."
   };
 }
 async function aiScript() {
   const key = process.env.GEMINI_API_KEY; if (!key) return null;
   const facts = S.map((s, i) => `${i + 1}. [${s.cat}] ${s.title} — ${clean(s.detail)} (Why it matters: ${clean(s.impact)}) Source: ${s.source || "?"}`).join("\n");
-  const prompt = `You are the scriptwriter of a short TV business reportage for Rayan, a CFO in Brazzaville (Republic of Congo). Write the voice-over as one flowing report, calm and professional like a BBC or France 24 news package — NOT a numbered list. Link stories with natural transitions ("Meanwhile, in Brazzaville…", "Across the CEMAC region…", "On the global stage…"). Use only the facts below; do not invent numbers. Say numbers the way a presenter would ("eighteen point two billion CFA francs"). About 200-230 words in total.
+  const prompt = `You are the scriptwriter of a short TV business reportage for Rayan, a CFO in Brazzaville (Republic of Congo). Write the voice-over as one flowing report, calm and professional like a BBC or France 24 news package — NOT a numbered list. Link stories with natural transitions ("Meanwhile, in Brazzaville…", "Across the CEMAC region…", "On the global stage…"). Use only the facts below; do not invent numbers. Say numbers the way a presenter would ("eighteen point two billion CFA francs"). About 270-300 words in total.
 
 STORIES:\n${facts}
 MARKETS: ${mk.join("; ")}
 COMING UP: ${events.map(e => e.say).join("; ") || "none"}
+ON THIS DAY: ${otd ? otd.year + ": " + otd.text : "none"}
 
-Return ONLY JSON: {"intro": "greet Rayan by name, name the day (${weekday}), one sentence teasing the main story", "stories": [{"text": "35-45 words for story 1", "location": "short place tag, e.g. Brazzaville, Congo"}, ... one per story, same order, ${S.length} items], "markets": "20-30 words", "events": "15-25 words", "outro": "short sign-off"}`;
+Return ONLY JSON: {"intro": "greet Rayan by name, name the day (${weekday}), one sentence teasing the main story", "stories": [{"text": "30-38 words for story 1", "location": "short place tag, e.g. Brazzaville, Congo"}, ... one per story, same order, ${S.length} items], "markets": "20-30 words", "events": "15-25 words", "onthisday": "one sentence, 15-25 words, starting \"And on this day in <year>\"", "outro": "short sign-off"}`;
   for (const model of [process.env.GEMINI_MODEL, "gemini-flash-latest", "gemini-flash-lite-latest"].filter(Boolean)) {
     try {
       const r = await fetch("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", { method: "POST", signal: AbortSignal.timeout(60000),
@@ -123,6 +130,7 @@ const segs = [
     img: s.img || "", ...stat(s), say: clean(SC.stories[i].text) })),
   ...(tiles.length && SC.markets ? [{ kind: "markets", tiles, chart, chart_label: "USD / XAF · last 30 days", chart_last: usd ? usd.value.toFixed(1) : "", say: clean(SC.markets) }] : []),
   ...(events.length && SC.events ? [{ kind: "events", events, say: clean(SC.events) }] : []),
+  ...(otd ? [{ kind: "otd", year: String(otd.year), text: otd.text, img: otd.img, say: clean(SC.onthisday) || `And on this day in ${otd.year}: ${otd.text}` }] : []),
   { kind: "outro", say: clean(SC.outro) || "That's the report." }
 ];
 const tickerText = () => tiles.map(m => `${m.label} ${pyfmt(m.fmt, m.value)}${m.chg == null ? "" : (m.chg >= 0 ? "  ▲ +" : "  ▼ ") + m.chg.toFixed(1) + "%"}`);
@@ -177,7 +185,7 @@ async function voice(s, k) {
 }
 for (const [k, s] of segs.entries()) if (await voice(s, k)) timed++;
 // Keep it to about a minute: the longest stories lose their extra sentence until it fits
-const LIMIT = 110, sum = () => segs.reduce((a, s) => a + s.dur, 0);
+const LIMIT = 135, sum = () => segs.reduce((a, s) => a + s.dur, 0);
 while (sum() > LIMIT) {
   const st = segs.filter(s => s.kind === "story" && !s.short).sort((a, b) => b.dur - a.dur)[0];
   if (!st) break;
@@ -188,7 +196,7 @@ const total = sum();
 
 // Story photos
 for (const [k, s] of segs.entries()) {
-  if (s.kind !== "story" || !s.img) continue;
+  if (!["story", "otd"].includes(s.kind) || !s.img) continue;
   try {
     const r = await fetch(s.img, { signal: AbortSignal.timeout(15000), headers: { "user-agent": "Mozilla/5.0" } });
     const buf = r.ok ? Buffer.from(await r.arrayBuffer()) : null;
