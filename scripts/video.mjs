@@ -17,8 +17,9 @@ if (S.length < 3) { console.log("video: not enough stories"); process.exit(0); }
   const now = new Date(), m = now.getUTCHours() * 60 + now.getUTCMinutes(), today = now.toISOString().slice(0, 10);
   const manual = ["workflow_dispatch", "push"].includes(process.env.GITHUB_EVENT_NAME) || process.env.BD_FAKE_TTS;
   const fresh = B.summary_at && Date.now() - new Date(B.summary_at) < 8 * 36e5;
-  if (!manual && !(B.edition === "morning" && fresh && st.videoDay !== today && m >= 4 * 60 + 30 && m < 11 * 60)) { console.log("video: not needed now"); process.exit(0); }
+  if (!manual && !(B.edition === "morning" && fresh && st.videoDay !== today && m >= 4 * 60 + 30 && m < 11 * 60)) { console.log("video: not needed now"); process.exit(1); }
 }
+if (process.argv.includes("--check")) process.exit(0);   // workflow asks "is a video needed?" before installing ffmpeg
 await fs.rm(OUT, { recursive: true, force: true }); await fs.mkdir(OUT, { recursive: true });
 
 const ff = (args) => execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", ...args], { stdio: ["ignore", "ignore", "inherit"] });
