@@ -37,6 +37,53 @@ async function ensureRegistered() {
   catch (e) { console.log("whatsapp: register: " + e.message); }
 }
 
+// The 1-minute video brief (built by video.mjs into /tmp/bd-video)
+const VID = "/tmp/bd-video/brief.mp4", APP_ID = (cfg.whatsapp && cfg.whatsapp.app_id) || "";
+async function uploadMedia(buf) {
+  const fd = new FormData();
+  fd.append("messaging_product", "whatsapp"); fd.append("type", "video/mp4");
+  fd.append("file", new Blob([buf], { type: "video/mp4" }), "brief.mp4");
+  const r = await fetch(`${G}/${PHONE_ID}/media`, { method: "POST", headers: { authorization: "Bearer " + TOKEN }, body: fd, signal: AbortSignal.timeout(120000) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || !j.id) throw new Error("media upload: " + ((j.error && j.error.message) || r.status));
+  return j.id;
+}
+async function exampleHandle(buf) {   // Meta needs a sample file to review a template with a video header
+  const a = await fetch(`${G}/${APP_ID}/uploads?file_name=brief.mp4&file_length=${buf.length}&file_type=video/mp4`, { method: "POST", headers: { authorization: "Bearer " + TOKEN } }).then(r => r.json());
+  if (!a.id) throw new Error("upload session: " + JSON.stringify(a.error || a).slice(0, 200));
+  const b = await fetch(`${G}/${a.id}`, { method: "POST", headers: { authorization: "OAuth " + TOKEN, file_offset: "0" }, body: buf }).then(r => r.json());
+  if (!b.h) throw new Error("upload: " + JSON.stringify(b.error || b).slice(0, 200));
+  return b.h;
+}
+const TV = { name: "business_desk_video_brief", text: "🎬 Your 1-minute video brief for {{1}}." };
+async function videoTemplateStatus(buf) {
+  const found = await api(`/${WABA}/message_templates?name=${TV.name}&fields=name,status,language`);
+  const tp = (found.data || []).find(x => x.name === TV.name && x.language === "en");
+  if (tp) return tp.status;
+  if (!APP_ID) return "MISSING";
+  const h = await exampleHandle(buf);
+  await api(`/${WABA}/message_templates`, { name: TV.name, language: "en", category: "UTILITY", components: [
+    { type: "HEADER", format: "VIDEO", example: { header_handle: [h] } },
+    { type: "BODY", text: TV.text, example: { body_text: [["Wednesday 2 December"]] } },
+    { type: "BUTTONS", buttons: [{ type: "URL", text: "Open Business Desk", url: APP }] }] });
+  console.log(`whatsapp: template ${TV.name} submitted to Meta for approval`);
+  return "PENDING";
+}
+async function sendVideo(day) {
+  let buf; try { buf = await fs.readFile(VID); } catch { console.log("whatsapp: no video this run"); return false; }
+  const id = await uploadMedia(buf);
+  let status = "?"; try { status = await videoTemplateStatus(buf); } catch (e) { console.log("whatsapp: video template: " + e.message); }
+  if (status === "APPROVED") {
+    await api(`/${PHONE_ID}/messages`, { messaging_product: "whatsapp", to: TO, type: "template", template: { name: TV.name, language: { code: "en" },
+      components: [{ type: "header", parameters: [{ type: "video", video: { id } }] }, { type: "body", parameters: [{ type: "text", text: day }] }] } });
+  } else {
+    // Until Meta approves it, a plain video message (arrives only inside WhatsApp's 24 h window)
+    await api(`/${PHONE_ID}/messages`, { messaging_product: "whatsapp", to: TO, type: "video", video: { id, caption: `🎬 Your 1-minute video brief · ${day}` } });
+  }
+  st.videoDay = today; console.log(`whatsapp: video brief sent (${status === "APPROVED" ? "template" : "plain, template " + status})`);
+  return true;
+}
+
 // Templates: Meta only allows business-initiated messages that use an approved template.
 const T = {
   brief: { name: "business_desk_morning_brief", text: "☀️ *Morning Brief* · {{1}}\n\n_{{2}}_\n\nToday's top stories:\n1. {{3}}\n2. {{4}}\n3. {{5}}\n4. {{6}}\n5. {{7}}\n\nOpen Business Desk to read every story and listen to the audio brief.",
@@ -104,12 +151,14 @@ try {
       const tk = (B.takeaway && B.takeaway.en) || S[0].detail || S[0].title;
       const top = [0, 1, 2, 3, 4].map(k => S[k] ? clean(S[k].title, 95) : "—");
       if (await sendTemplate(T.brief, [day, clean(tk, 230), ...top])) { st.sentDay = today; st.sentAt = now.toISOString(); console.log("whatsapp: morning brief sent"); }
+      await sendVideo(day).catch(e => console.log("whatsapp: video: " + e.message));
     } else if (["workflow_dispatch", "push"].includes(process.env.GITHUB_EVENT_NAME) && S.length && st.testDay2 !== NONCE) {
       // Manual run: send the latest brief once as a test, whatever the time
       const day = new Date(B.summary_at || Date.now()).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "Africa/Brazzaville" });
       const tk = (B.takeaway && B.takeaway.en) || S[0].detail || S[0].title;
       const top = [0, 1, 2, 3, 4].map(k => S[k] ? clean(S[k].title, 95) : "—");
       if (await sendTemplate(T.brief, [day, clean(tk, 230), ...top])) { st.testDay2 = NONCE; console.log("whatsapp: test brief sent"); }
+      await sendVideo(day).catch(e => console.log("whatsapp: video: " + e.message));
     } else {
       await ensureTemplate(T.brief);
       console.log("whatsapp: nothing to send now");

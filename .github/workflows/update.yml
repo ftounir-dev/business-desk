@@ -58,6 +58,12 @@ jobs:
         run: |
           npm install --no-save --no-audit --no-fund web-push@3.6.7 >/dev/null 2>&1 || exit 0
           node scripts/push.mjs
+      - name: Make the 1-minute video brief
+        continue-on-error: true
+        timeout-minutes: 6
+        run: |
+          npm install --no-save --no-audit --no-fund msedge-tts@2.1.1 >/dev/null 2>&1 || exit 0
+          node scripts/video.mjs || true
       - name: Send the Morning Brief on WhatsApp
         continue-on-error: true
         timeout-minutes: 3
