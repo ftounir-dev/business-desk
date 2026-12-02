@@ -1,25 +1,7 @@
-Wed Dec  2 19:32:27 UTC 2026
-  path: 'ffprobe',
-  spawnargs: [
-    '-v',
-    'error',
-    '-show_entries',
-    'format=duration',
-    '-of',
-    'csv=p=0',
-    '/tmp/bd-video/a0.mp3'
-  ],
-  error: [Circular *1],
-  status: null,
-  signal: null,
-  output: null,
-  pid: 0,
-  stdout: null,
-  stderr: null
-}
-
-Node.js v20.20.2
+Wed Dec  2 19:37:00 UTC 2026
+video: 79 s, 2.2 MB
 whatsapp: template business_desk_morning_brief is PENDING
 whatsapp: sent as plain text (service window open)
 whatsapp: test brief sent
-whatsapp: no video this run
+whatsapp: video template: Variables can’t be at the start or end of the template.
+whatsapp: video brief sent (plain, template ?)
