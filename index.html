@@ -1056,11 +1056,11 @@ const catOf=x=>x.cat||((B.categories||[]).find(c=>c.en===x.owner||c.fr===x.owner
 function edKey(){return (B&&B.summary_at)||"";}
 function edState(){const s=store.get("ed",{});if(s.key!==edKey())return {key:edKey(),seen:{},done:false,quiz:null};s.seen=s.seen||{};return s;}
 function edSave(s){store.set("ed",s);}
-function edLabel(){const fr=lang==="fr",e=B.edition||(new Date(B.summary_at||Date.now()).getUTCHours()>=17||new Date(B.summary_at||Date.now()).getUTCHours()<4?"evening":"morning");
+function edLabel(){const fr=lang==="fr",e=B.edition||(new Date(B.summary_at||Date.now()).getUTCHours()>=17||new Date(B.summary_at||Date.now()).getUTCHours()<3?"evening":"morning");
   const d=new Date(B.summary_at||Date.now()).toLocaleDateString((lang==="ar"?"ar-u-nu-latn":fr?"fr-FR":"en-GB"),{weekday:"short",day:"numeric",month:"short"});
   return (e==="morning"?((lang==="ar"?"العدد الصباحي":fr?"Édition du matin":"Morning edition")):((lang==="ar"?"العدد المسائي":fr?"Édition du soir":"Evening edition")))+" · "+d;}
 function edNext(){const d=new Date(),c=new Date(d),m=d.getUTCHours()*60+d.getUTCMinutes();c.setUTCSeconds(0,0);   // morning edition ready by 07:00 Brazzaville
-  if(m<5*60)c.setUTCHours(5,0);else if(m<17*60+15)c.setUTCHours(17,15);else{c.setUTCDate(c.getUTCDate()+1);c.setUTCHours(5,0);}return c;}
+  if(m<4*60+30)c.setUTCHours(4,30);else if(m<17*60+15)c.setUTCHours(17,15);else{c.setUTCDate(c.getUTCDate()+1);c.setUTCHours(4,30);}return c;}
 function edStreak(){const D=store.get("ed_days",{});let d=new Date(),s=0;if(!D[dayKey(d)])d.setDate(d.getDate()-1);while(D[dayKey(d)]){s++;d.setDate(d.getDate()-1);}return s;}
 function openEdition(start){
   const fr=lang==="fr",ar=lang==="ar",items=B.summary[lang]||B.summary.en||[],n=items.length;if(!n)return;
@@ -1901,6 +1901,7 @@ async function load(manual){
   if(B){const fresh=x=>!x.date||(Date.now()-new Date(x.date))/36e5<=48;   // nothing older than 48 hours on Today or News
     if(B.news)B.news=B.news.filter(fresh);if(B.summary)for(const k of Object.keys(B.summary))if(Array.isArray(B.summary[k]))B.summary[k]=B.summary[k].filter(fresh);}
   lastLoad=Date.now();renderAll();loading=false;if(rb)rb.classList.remove("spin");
+  if(location.hash==="#listen"&&B&&B.podcast){history.replaceState(null,"","#today");route();try{openPod();}catch(e){}}   // link from WhatsApp opens the audio brief
   if(manual){const t=document.createElement("div");t.className="toast-up";t.textContent=offline?((lang==="ar"?"غير متصل · عرض آخر نسخة":lang==="fr"?"Hors ligne · dernière version affichée":"Offline · showing the last version")):before&&before===B.generated_at?((lang==="ar"?"محدّث بالفعل ✓":lang==="fr"?"Déjà à jour ✓":"Already up to date ✓")):((lang==="ar"?"تم التحديث ✓":lang==="fr"?"Mis à jour ✓":"Updated ✓"));document.body.appendChild(t);setTimeout(()=>t.remove(),1900);}
 }
 load();
