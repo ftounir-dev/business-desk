@@ -39,19 +39,34 @@ const weekday = when.toLocaleDateString("en-GB", { weekday: "long", timeZone: tz
 const hour = +when.toLocaleString("en-GB", { hour: "2-digit", hour12: false, timeZone: tz });
 const greet = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
 const CAT = { congo: "CONGO", cemac: "CEMAC", africa: "AFRICA", worldwide: "WORLD", tech: "TECH", markets: "MARKETS", packaging: "PACKAGING", fmcg: "FMCG" };
-const ORD = ["First", "Second", "Third", "Fourth", "Fifth"];
+const ORD = ["Number one", "Two", "Three", "Four", "And five"];
+// The key number of a story, shown huge on its own shot
+function stat(s) {
+  const txt = `${s.title}. ${s.detail || ""}`;
+  const re = /(\$|€)?\b\d[\d,.]*\s?(%|per ?cent|percent|bn|billion|million|trillion|bp|basis points?)?(\s?(FCFA|CFA|dollars|USD|euros|EUR))?/gi;
+  let best = null;
+  for (const m of txt.matchAll(re)) {
+    const v = m[0].trim(); if (/^(19|20)\d\d$/.test(v)) continue;          // skip years
+    const score = (m[2] ? 2 : 0) + (m[4] || m[1] ? 1 : 0);
+    if (!best || score > best.score) best = { v, score };
+  }
+  const shots = ["hook", "source", "why", "hook"];
+  if (!best || best.score === 0) return { shots: s.impact ? ["hook", "why", "hook", "why"] : ["hook", "source", "hook"] };
+  const v = best.v.replace(/per ?cent|percent/i, "%").replace(/\s?billion/i, " BN").replace(/\s?million/i, " M").replace(/\s?trillion/i, " TN").replace(/basis points?/i, "BP").toUpperCase().replace(/ %/, "%");
+  return { stat: v, stat_label: s.cat === "congo" ? "Congo" : "the number", shots: s.impact ? ["hook", "stat", "why", "hook"] : ["hook", "stat", "hook"] };
+}
 
 // Markets
 const M = Object.fromEntries((B.markets || []).map(x => [x.id, x]));
 const tiles = [];
-const tile = (id, label, fmt) => { const x = M[id]; if (x && isFinite(x.value)) tiles.push({ label, value: x.value, prev: isFinite(x.prev) ? x.prev : null, chg: isFinite(x.change_pct) ? x.change_pct : null, fmt }); };
-tile("usdxaf", "USD / XAF", "{:.1f}"); tile("eurusd", "EUR / USD", "{:.3f}"); tile("brent", "Brent  $/bbl", "{:.1f}"); tile("gold", "Gold  $/oz", "{:,.0f}");
+const tile = (id, label, fmt) => { const x = M[id]; if (x && isFinite(x.value)) tiles.push({ label, value: x.value, prev: isFinite(x.prev) ? x.prev : null, chg: isFinite(x.change_pct) ? x.change_pct : null, fmt, series: (x.series || []).slice(-30).map(p => p[1]) }); };
+tile("usdxaf", "USD / XAF", "{:.1f}"); tile("brent", "BRENT $", "{:.1f}"); tile("gold", "GOLD $", "{:,.0f}");
 const usd = M.usdxaf, chart = ((usd && usd.series) || []).slice(-30).map(p => p[1]);
 const dirw = (c) => c == null ? "" : Math.abs(c) < 0.05 ? ", flat" : `, ${c > 0 ? "up" : "down"} ${Math.abs(c).toFixed(1)} percent`;
 const mk = [];
-if (M.usdxaf) mk.push(`the dollar is at ${Math.round(M.usdxaf.value)} francs CFA${dirw(M.usdxaf.change_pct)}`);
-if (M.brent) mk.push(`Brent crude is at ${M.brent.value.toFixed(0)} dollars${dirw(M.brent.change_pct)}`);
-if (M.gold) mk.push(`and gold at ${Math.round(M.gold.value).toLocaleString("en-US")} dollars`);
+if (M.usdxaf) mk.push(`the dollar, ${Math.round(M.usdxaf.value)} francs${dirw(M.usdxaf.change_pct)}`);
+if (M.brent) mk.push(`Brent, ${M.brent.value.toFixed(0)} dollars${dirw(M.brent.change_pct)}`);
+if (M.gold) mk.push(`gold, ${Math.round(M.gold.value).toLocaleString("en-US")}`);
 
 // Events
 const today = new Date().toISOString().slice(0, 10);
@@ -66,19 +81,19 @@ const events = A.map(a => {
 
 // Segments
 const segs = [
-  { kind: "intro", say: `${greet}, Rayan. Here's your brief for ${weekday}.` },
+  { kind: "intro", say: `${greet}, Rayan. Five things to know this ${weekday}.` },
   ...S.map((s, i) => {
     // keep each story to ~7 seconds: the first sentence, or its first clause if the sentence is long
     let d1 = sentence1(s.detail); const n1 = d1.split(/\s+/).length;
     if (n1 > 28) { const c = d1.split(/,\s/)[0]; const nc = c.split(/\s+/).length; d1 = nc >= 6 && nc <= 18 ? c.replace(/[.;:]$/, "") + "." : ""; }
     const words = d1.split(/\s+/).length;
     return { kind: "story", i, title: clean(s.title), cat: CAT[s.cat] || String(s.cat || "").toUpperCase(), source: s.source || "", img: s.img || "",
-      impact: clean(s.impact).slice(0, 170), say: `${ORD[i]}: ${clean(s.title)}. ${words <= 28 ? d1 : ""}`.trim() };
+      impact: clean(s.impact).slice(0, 170), ...stat(s), say: `${ORD[i]}. ${clean(s.title)}. ${words <= 28 ? d1 : ""}`.trim() };
   }),
   ...(tiles.length ? [{ kind: "markets", tiles, chart, chart_label: "USD / XAF · last 30 days", chart_last: usd ? usd.value.toFixed(1) : "",
-    say: `In the markets, ${mk.join(", ")}.` }] : []),
+    say: `Markets. ${mk.join(". ")}.` }] : []),
   ...(events.length ? [{ kind: "events", events, say: `Coming up: ${events.map(e => e.say).join(". ")}.` }] : []),
-  { kind: "outro", say: "That's your brief. Have a great day." }
+  { kind: "outro", say: "That's your brief. See you tomorrow." }
 ];
 
 // Narration with word timings
@@ -88,7 +103,7 @@ async function speak(text, file) {
   if (FAKE) { ff(["-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", String((text.split(/\s+/).length / 2.8).toFixed(2)), "-c:a", "libmp3lame", file]); return []; }
   const tts = new MsEdgeTTS();
   await tts.setMetadata("en-GB-RyanNeural", OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3, { wordBoundaryEnabled: true });
-  const { audioStream, metadataStream } = tts.toStream(text.replace(/[<>&]/g, " "), { rate: "+12%" });
+  const { audioStream, metadataStream } = tts.toStream(text.replace(/[<>&]/g, " "), { rate: "+16%", pitch: "+2Hz" });
   const chunks = [], meta = [];
   if (metadataStream) metadataStream.on("data", c => meta.push(c.toString()));
   await new Promise((res, rej) => { audioStream.on("data", c => chunks.push(c)); audioStream.on("end", res); audioStream.on("close", res); audioStream.on("error", rej); setTimeout(() => rej(new Error("tts timeout")), 45000); });
@@ -110,12 +125,12 @@ function timings(text, got, d) {
   const lens = toks.map(t => t.length + 2), sum = lens.reduce((a, b) => a + b, 0); let acc = 0;   // estimate
   return toks.map((w, k) => { const t = (acc / sum) * (d - 0.2); acc += lens[k]; return { t, d: (lens[k] / sum) * d, w }; });
 }
-function chunks(words) {
+function groups(words) {   // 1-3 words per caption, breaking at punctuation
   const out = []; let a = 0, len = 0;
   for (let k = 0; k < words.length; k++) {
     len += words[k].w.length + 1;
     const end = /[.,:;!?]$/.test(words[k].w);
-    if (len > 38 || (end && len > 14) || k === words.length - 1) { out.push([a, k]); a = k + 1; len = 0; }
+    if (k - a >= 2 || len > 16 || end || k === words.length - 1) { out.push([a, k]); a = k + 1; len = 0; }
   }
   return out;
 }
@@ -124,7 +139,7 @@ async function voice(s, k) {
   s.mp3 = path.join(OUT, `a${k}.mp3`);
   const got = await speak(s.say, s.mp3);
   const d = dur(s.mp3);
-  s.words = timings(s.say, got, d); s.chunks = chunks(s.words);
+  s.words = timings(s.say, got, d); s.groups = groups(s.words);
   s.dur = +(d + (s.kind === "outro" ? 1.2 : 0.35)).toFixed(2);
   return got.length > 0;
 }
@@ -134,7 +149,7 @@ const LIMIT = 66, sum = () => segs.reduce((a, s) => a + s.dur, 0);
 while (sum() > LIMIT) {
   const st = segs.filter(s => s.kind === "story" && !s.short).sort((a, b) => b.dur - a.dur)[0];
   if (!st) break;
-  st.short = true; st.say = `${ORD[st.i]}: ${st.title}.`;
+  st.short = true; st.say = `${ORD[st.i]}. ${st.title}.`;
   await voice(st, segs.indexOf(st));
 }
 const total = sum();
@@ -152,10 +167,12 @@ for (const [k, s] of segs.entries()) {
 // Render frames, then add the narration
 const plan = { fonts: { bold: fontFile(true), regular: fontFile(false) }, day, day_short: dayShort, n: S.length, segments: segs.map(({ mp3, say, ...x }) => x) };
 await fs.writeFile(path.join(OUT, "plan.json"), JSON.stringify(plan));
-execFileSync("python3", [path.join(ROOT, "scripts", "render_video.py"), path.join(OUT, "plan.json"), path.join(OUT, "video.mp4")], { stdio: ["ignore", "inherit", "inherit"] });
+execFileSync("python3", [path.join(ROOT, "scripts", "render_video.py"), path.join(OUT, "plan.json"), path.join(OUT, "video.mp4"), path.join(OUT, "music.wav")], { stdio: ["ignore", "inherit", "inherit"] });
 const ains = segs.flatMap(s => ["-i", s.mp3]);
-const af = segs.map((s, k) => `[${k}:a]aresample=44100,apad=whole_dur=${s.dur}[a${k}]`).join(";") + ";" + segs.map((s, k) => `[a${k}]`).join("") + `concat=n=${segs.length}:v=0:a=1[a]`;
-ff([...ains, "-filter_complex", af, "-map", "[a]", "-c:a", "aac", "-b:a", "96k", path.join(OUT, "audio.m4a")]);
+const n = segs.length;
+const af = segs.map((s, k) => `[${k}:a]aresample=44100,apad=whole_dur=${s.dur}[a${k}]`).join(";") + ";" + segs.map((s, k) => `[a${k}]`).join("") + `concat=n=${n}:v=0:a=1,volume=1.6[voice];` +
+  `[${n}:a]aresample=44100,volume=0.22[music];[voice][music]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]`;
+ff([...ains, "-i", path.join(OUT, "music.wav"), "-filter_complex", af, "-map", "[a]", "-c:a", "aac", "-b:a", "128k", path.join(OUT, "audio.m4a")]);
 ff(["-i", path.join(OUT, "video.mp4"), "-i", path.join(OUT, "audio.m4a"), "-map", "0:v", "-map", "1:a", "-c", "copy", "-shortest", "-movflags", "+faststart", path.join(OUT, "brief.mp4")]);
 const size = (await fs.stat(path.join(OUT, "brief.mp4"))).size;
 console.log(`video: ${Math.round(total)} s, ${(size / 1048576).toFixed(1)} MB, ${segs.filter(s => s.kind === "story" && s.img).length} photos, word timing ${timed}/${segs.length}`);
