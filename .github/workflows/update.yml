@@ -63,7 +63,7 @@ jobs:
         timeout-minutes: 6
         run: |
           npm install --no-save --no-audit --no-fund msedge-tts@2.1.1 >/dev/null 2>&1 || exit 0
-          node scripts/video.mjs || true
+          node scripts/video.mjs 2>&1 | tail -20 | tee /tmp/bd-run.log || true
       - name: Send the Morning Brief on WhatsApp
         continue-on-error: true
         timeout-minutes: 3
@@ -72,13 +72,14 @@ jobs:
           WA_PHONE_ID: ${{ secrets.WA_PHONE_ID }}
           WA_WABA_ID: ${{ secrets.WA_WABA_ID }}
           WA_TO: ${{ secrets.WA_TO }}
-        run: node scripts/whatsapp.mjs
+        run: node scripts/whatsapp.mjs 2>&1 | tee -a /tmp/bd-run.log
       - name: Save the brief
         run: |
           git config user.name "business-desk-bot"
           git config user.email "business-desk-bot@users.noreply.github.com"
           git add data/brief.json
           git add data/*.mp3 data/*.id 2>/dev/null || true
+          if [ -s /tmp/bd-run.log ]; then { date -u; cat /tmp/bd-run.log; } > data/run-log.txt; git add data/run-log.txt; fi
           if [ -f data/push.enc ]; then git add data/push.enc; fi
           if [ -f data/wa.json ]; then git add data/wa.json; fi
           git diff --cached --quiet && echo "No change" && exit 0
