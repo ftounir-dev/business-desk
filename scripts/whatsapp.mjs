@@ -28,6 +28,15 @@ const api = async (p, body) => {
   return j;
 };
 
+// The sending number must be registered with the Cloud API once (error #133010 "Account not registered" otherwise).
+import crypto from "node:crypto";
+async function ensureRegistered() {
+  if (st.registered === PHONE_ID) return;
+  const pin = String(parseInt(crypto.createHash("sha256").update("bd-wa-pin:" + PHONE_ID).digest("hex").slice(0, 8), 16) % 900000 + 100000);
+  try { await api(`/${PHONE_ID}/register`, { messaging_product: "whatsapp", pin }); st.registered = PHONE_ID; console.log("whatsapp: number registered with the Cloud API"); }
+  catch (e) { console.log("whatsapp: register: " + e.message); }
+}
+
 // Templates: Meta only allows business-initiated messages that use an approved template.
 const T = {
   brief: { name: "business_desk_morning_brief", text: "☀️ *Morning Brief* · {{1}}\n\n_{{2}}_\n\nToday's top stories:\n1. {{3}}\n2. {{4}}\n3. {{5}}\n4. {{6}}\n5. {{7}}\n\nOpen Business Desk to read every story and listen to the audio brief.",
@@ -73,6 +82,7 @@ async function sendTemplate(t, params) {
 
 const now = new Date(), m = now.getUTCHours() * 60 + now.getUTCMinutes(), today = now.toISOString().slice(0, 10);
 try {
+  await ensureRegistered();
   if (process.argv.includes("--failed")) {
     if (m >= 4 * 60 + 40 && m < 7 * 60 && st.failed !== today && st.sentDay !== today &&
         await sendTemplate(T.notice, ["this morning's brief is delayed and will retry automatically."])) { st.failed = today; console.log("whatsapp: delay notice sent"); }
