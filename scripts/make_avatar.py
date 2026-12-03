@@ -1,4 +1,4 @@
-# Business Desk — WhatsApp profile picture (navy globe, Africa + Brazzaville, candles, rising market line, sun/moon orbit)
+# Business Desk — WhatsApp profile picture (navy globe, candles, rising market line, sun/moon orbit)
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import math
 S=1024; im=Image.new("RGB",(S,S)); d=ImageDraw.Draw(im)
@@ -13,11 +13,6 @@ for k in range(1,4):
 g.line([(cx,cy-R),(cx,cy+R)],fill=(110,160,255,80),width=6)
 for k in (-2,-1,0,1,2):
     y=cy+k*R/3; hw=math.sqrt(max(0,R*R-(y-cy)**2)); g.line([(cx-hw,y),(cx+hw,y)],fill=(110,160,255,80),width=6)
-# Africa, soft, with Brazzaville
-AF=[(-17,21),(-16,26),(-13,28),(-9,32),(-6,35),(0,35.8),(10,37),(11,33),(20,32),(25,31.5),(32,31.3),(34,28),(37,22),(39,15),(43,12),(51,11.8),(48,5),(42,-1),(40,-5),(40,-11),(40.5,-15),(35,-22),(33,-26),(28,-33),(20,-34.8),(18,-32),(15,-27),(12,-18),(13,-12),(9,-1),(9,4),(5,5),(-2,4.8),(-8,4.5),(-13,8),(-15,11),(-17,14.7)]
-P=lambda lon,lat:(cx+(lon-17)*R/47, cy-(lat-2)*R/47)
-g.polygon([P(*p) for p in AF],fill=(70,130,230,150))
-g.polygon([P(*p) for p in [(44,-25),(47.5,-24.5),(50.4,-15.5),(49.3,-12),(44,-17)]],fill=(70,130,230,150))
 # clip to the globe
 mask=Image.new("L",(S,S),0); ImageDraw.Draw(mask).ellipse((cx-R,cy-R,cx+R,cy+R),fill=255)
 clip=Image.new("RGBA",(S,S),(0,0,0,0)); clip.paste(L,(0,0),mask)
@@ -38,8 +33,6 @@ gl=gl.filter(ImageFilter.GaussianBlur(14)); im.paste(gl,(0,0),gl); d=ImageDraw.D
 d.line(pts,fill=(240,186,50,255),width=24,joint="curve")
 for px_,py_ in pts[1:-1]: d.ellipse((px_-15,py_-15,px_+15,py_+15),fill=(255,255,255,255)); d.ellipse((px_-8,py_-8,px_+8,py_+8),fill=(240,186,50,255))
 ex,ey=pts[-1]; d.polygon([(ex+42,ey-42),(ex-34,ey-26),(ex+14,ey+30)],fill=(240,186,50,255))
-# Brazzaville pin
-bx,by=P(15.3,-4.3); d.ellipse((bx-40,by-40,bx+40,by+40),outline=(230,40,60,160),width=6); d.ellipse((bx-18,by-18,bx+18,by+18),fill=(230,40,60,255))
 # orbit with the sun (morning) and the moon (evening)
 o=Image.new("RGBA",(S,S),(0,0,0,0)); od=ImageDraw.Draw(o)
 od.ellipse((cx-R-70,cy-120,cx+R+70,cy+120),outline=(255,255,255,110),width=5)
