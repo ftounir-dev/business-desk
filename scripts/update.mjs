@@ -234,8 +234,9 @@ ${JSON.stringify(pool)}`;
   if (!text) return null;
 
   const json = JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1));
+  if (!Array.isArray(json.en) || json.en.length === 0) throw new Error("AI output missing en");
+  if (!Array.isArray(json.fr) || json.fr.length !== json.en.length) { log.push("ai: French missing, using English for fr"); json.fr = json.en.map(x => ({ ...x })); }   // a lighter model sometimes skips the French; the stories matter more
   for (const lang of ["en", "fr"]) {
-    if (!Array.isArray(json[lang]) || json[lang].length === 0) throw new Error("AI output missing " + lang);
     json[lang] = json[lang].slice(0, 20).map(x => {
       const h = Number.isInteger(x.source_index) ? headlines[x.source_index] : null;
       const cat = (h && h.cat) || x.cat;
