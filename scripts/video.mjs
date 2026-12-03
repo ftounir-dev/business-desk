@@ -18,7 +18,7 @@ if (S.length < 3) { console.log("video: not enough stories"); process.exit(1); }
 {
   let st = {}; try { st = JSON.parse(await fs.readFile(path.join(ROOT, "data", "wa.json"), "utf8")); } catch {}
   const now = new Date(), m = now.getUTCHours() * 60 + now.getUTCMinutes(), today = now.toISOString().slice(0, 10);
-  const manual = ["workflow_dispatch", "push"].includes(process.env.GITHUB_EVENT_NAME) || process.env.BD_FAKE_TTS;
+  const manual = ["workflow_dispatch", "push"].includes((process.env.BD_EVENT || process.env.GITHUB_EVENT_NAME)) || process.env.BD_FAKE_TTS;
   const fresh = B.summary_at && Date.now() - new Date(B.summary_at) < 8 * 36e5;
   const due = WEEK ? (now.getUTCDay() === 5 && B.edition === "evening" && B.weekly && st.weekSent !== B.weekly.week && m >= 18 * 60 && m < 22 * 60)
     : B.edition === "morning" ? st.sentDay !== today && m >= 7 * 60 && m < 11 * 60 : st.sentEve !== today && m >= 18 * 60 && m < 22 * 60;

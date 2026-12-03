@@ -249,7 +249,7 @@ async function weeklyPackage() {
 try {
   await ensureRegistered();
   await ensureProfile();
-  const manual = ["workflow_dispatch", "push"].includes(process.env.GITHUB_EVENT_NAME);
+  const manual = ["workflow_dispatch", "push"].includes((process.env.BD_EVENT || process.env.GITHUB_EVENT_NAME));
   const slot = SLOTS[B.edition] || SLOTS.morning;
   if (process.argv.includes("--failed")) {
     if (m >= slot.at && m < slot.until && st.failed !== today + B.edition && st[slot.key] !== today) {

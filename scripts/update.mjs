@@ -600,7 +600,7 @@ if (otd && otd.en && !MOCK) {
 // The briefing (Play video + article of the day) is rebuilt every 8 hours; news and markets every run.
 let old = {};
 try { old = JSON.parse(await fs.readFile(path.join(ROOT, "data", "brief.json"), "utf8")); } catch {}
-const BRIEF_EVERY_H = 8, forced = ["workflow_dispatch", "push"].includes(process.env.GITHUB_EVENT_NAME);   // push = a touch of .github/run-now
+const BRIEF_EVERY_H = 8, forced = ["workflow_dispatch", "push"].includes((process.env.BD_EVENT || process.env.GITHUB_EVENT_NAME));   // push = a touch of .github/run-now
 // Two editions a day. Morning: built from 04:30 UTC (05:30 Brazzaville) so it is ready before 07:00; evening: from 17:00 UTC (18:00)
 const slotStart = (() => { const d = new Date(), m = d.getUTCHours() * 60 + d.getUTCMinutes(), s = new Date(d); s.setUTCSeconds(0, 0);
   if (m >= 17 * 60) s.setUTCHours(17, 0); else if (m >= 3 * 60) s.setUTCHours(3, 0); else { s.setUTCDate(s.getUTCDate() - 1); s.setUTCHours(17, 0); } return s; })();
