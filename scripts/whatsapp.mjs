@@ -187,7 +187,7 @@ async function dailyPackage(slot) {
 // Breaking alerts between the two reports: big market moves, a BEAC rate change, a major Congo / PET story.
 // At most 3 a day, 07:00-21:00 Brazzaville, never in the 20 minutes around a report.
 const MOVES = { usdxaf: ["USD/XAF", 1, v => v.toFixed(1)], eurusd: ["EUR/USD", 1, v => v.toFixed(4)], brent: ["Brent", 5, v => "$" + v.toFixed(2)], gold: ["Gold", 3, v => "$" + Math.round(v).toLocaleString("en-US")] };
-const MAJOR = /\b(BEAC|COBAC|taux directeur|policy rate|IMF|FMI|d[ée]valuation|loi de finances|finance law|collectif budg[ée]taire|default|d[ée]faut de paiement|eurobond|[ée]tat d'urgence|state of emergency|coup d'[ée]tat|coup attempt|PET (resin )?prices?|prix du PET|r[ée]sine PET|p[ée]nurie|shortage|gr[èe]ve g[ée]n[ée]rale|general strike|droits de douane|customs dut(y|ies)|TVA|VAT rate|carburant|fuel price)\b/i;
+const MAJOR = /\b((BEAC|BCE|ECB|Fed)\b[^.]{0,40}\b(raises|cuts|hikes|lowers|rel[èe]ve|baisse|abaisse|rel[èe]vement|r[ée]duit)|taux directeur|policy rate|IMF (program|programme|deal|agreement|mission)|FMI|programme avec le FMI|d[ée]valuation|devaluation|loi de finances|finance law|collectif budg[ée]taire|default|d[ée]faut de paiement|[ée]tat d'urgence|state of emergency|coup d'[ée]tat|coup attempt|PET (resin )?prices?|prix du PET|r[ée]sine PET|p[ée]nurie|shortage|gr[èe]ve g[ée]n[ée]rale|general strike|droits de douane|customs dut(y|ies)|hausse de la TVA|VAT (rise|hike|increase)|prix (du|des) carburants?|fuel prices?)\b/i;
 async function alerts() {
   if (m < 6 * 60 || m >= 20 * 60) return;
   if (Object.values(SLOTS).some(x => Math.abs(m - x.at) < 20)) return;
