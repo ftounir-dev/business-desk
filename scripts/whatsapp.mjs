@@ -42,6 +42,20 @@ async function ensureRegistered() {
   catch (e) { console.log("whatsapp: register: " + e.message); }
 }
 
+// Profile picture and description of the sending number (set once; again whenever assets/whatsapp-avatar.jpg changes)
+async function ensureProfile() {
+  try {
+    const buf = await fs.readFile(path.join(ROOT, "assets", "whatsapp-avatar.jpg"));
+    const h = crypto.createHash("sha1").update(buf).digest("hex").slice(0, 12);
+    if (st.profilePic === h) return;
+    const handle = await exampleHandle(buf, "image/jpeg", "business-desk.jpg");
+    await api(`/${PHONE_ID}/whatsapp_business_profile`, { messaging_product: "whatsapp", profile_picture_handle: handle,
+      about: "☀️ 08:30 · 🌙 19:30 — your business news, video and markets",
+      description: "Business Desk: Congo & CEMAC business, FMCG & PET, tech & AI, Lebanon, markets and the week ahead — twice a day.", vertical: "OTHER" });
+    st.profilePic = h; console.log("whatsapp: profile picture set");
+  } catch (e) { console.log("whatsapp: profile: " + e.message); }
+}
+
 // Media
 async function uploadMedia(buf, type, name) {
   const fd = new FormData();
@@ -232,6 +246,7 @@ async function weeklyPackage() {
 
 try {
   await ensureRegistered();
+  await ensureProfile();
   const manual = ["workflow_dispatch", "push"].includes(process.env.GITHUB_EVENT_NAME);
   const slot = SLOTS[B.edition] || SLOTS.morning;
   if (process.argv.includes("--failed")) {
