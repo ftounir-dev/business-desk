@@ -50,6 +50,12 @@ ok(!isDRC("Brazzaville et Kinshasa relancent le projet de pont route-rail"), "DR
 ok(!isDRC("Pointe-Noire : la SNPC annonce une hausse de production"), "DRC: Republic of Congo story kept");
 ok(!isDRC("Congo : le gouvernement adopte le projet de loi de finances 2027"), "DRC: plain 'Congo' story kept");
 
+/* 4b. Sections tuned to Rayan (Dec 2026) */
+ok(!sectionOk("bev", "Callaway Appoints Chip Brewer as New President and CEO"), "a CEO named Brewer is not beverages");
+ok(!sectionOk("bev", "Skincare Packaging Market To 2035: Premiumization drives growth"), "cosmetics packaging is not beverages");
+ok(sectionOk("bev", "PET resin prices rise in Asia on feedstock costs"), "PET resin prices belong in beverages & packaging");
+ok(!sectionOk("cfo", "Nvidia CFO Confirms AI Growth Remains Intact"), "a US company's CFO quote is not treasury news");
+
 /* 5. Edition: summary belongs to its article; no actor swap */
 ok(sameStory("CEMAC funds accumulate 925 billion FCFA in Treasury securities", "Cemac : les fonds d'investissement accumulent 925 milliards FCFA de titres publics; 925 billion"), "summary/article match detected");
 ok(!sameStory("Paris air freight volumes rise", "Guinea will appreciate fuel price increase in 2027"), "unrelated summary rejected");
