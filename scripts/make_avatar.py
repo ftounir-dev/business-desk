@@ -47,7 +47,7 @@ im.paste((240,240,255),(0,0),mk); d=ImageDraw.Draw(im,"RGBA")
 # a few stars
 for sx_,sy_ in [(150,260),(880,230),(830,840),(190,880),(930,600),(95,560)]: d.ellipse((sx_-4,sy_-4,sx_+4,sy_+4),fill=(255,255,255,200))
 import os, sys
-FONT = os.environ.get("AV_FONT", "Montserrat")
+FONT = os.environ.get("AV_FONT", "Playfair")
 spec = {"Montserrat": ("Montserrat.ttf", 54, 800, 10), "Playfair": ("PlayfairDisplay.ttf", 62, 800, 4), "Bebas": ("BebasNeue.ttf", 92, None, 12), "Oswald": ("Oswald.ttf", 70, 600, 8)}[FONT]
 f2 = ImageFont.truetype(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "fonts", spec[0]), spec[1])
 if spec[2]:
