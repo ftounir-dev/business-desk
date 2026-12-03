@@ -66,7 +66,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 20
         env:
-          BD_TEST_WEEKLY: ${{ github.event_name == 'push' && '1' || '' }}
+          BD_TEST_WEEKLY: ${{ vars.BD_TEST_WEEKLY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
         run: |
@@ -82,7 +82,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 20
         env:
-          BD_TEST_WEEKLY: ${{ github.event_name == 'push' && '1' || '' }}
+          BD_TEST_WEEKLY: ${{ vars.BD_TEST_WEEKLY }}
           WA_TOKEN: ${{ secrets.WA_TOKEN }}
           WA_PHONE_ID: ${{ secrets.WA_PHONE_ID }}
           WA_WABA_ID: ${{ secrets.WA_WABA_ID }}
