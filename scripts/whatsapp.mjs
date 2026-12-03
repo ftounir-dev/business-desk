@@ -111,7 +111,7 @@ async function send(t, params, media, plainText) {
 const B = JSON.parse(await fs.readFile(path.join(ROOT, "data", "brief.json"), "utf8"));
 const S = (B.summary && B.summary.en) || [];
 const day = new Date(B.summary_at || Date.now()).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "Africa/Brazzaville" });
-const EMO = { bev: "🥤", cfo: "💼", congo: "🇨🇬", cemac: "🏦", africa: "🌍", worldwide: "🌐", tech: "💻", markets: "📈", packaging: "📦", fmcg: "🛒" };
+const EMO = { lebanon: "🇱🇧", bev: "🥤", cfo: "💼", congo: "🇨🇬", cemac: "🏦", africa: "🌍", worldwide: "🌐", tech: "💻", markets: "📈", packaging: "📦", fmcg: "🛒" };
 const M = Object.fromEntries((B.markets || []).map(x => [x.id, x]));
 const mv = (id, label, fmt) => { const x = M[id]; if (!x || !isFinite(x.value)) return "—"; const c = x.change_pct;
   return `${label} ${fmt(x.value)}${c == null || !isFinite(c) ? "" : (c >= 0 ? " ▲ +" : " ▼ ") + c.toFixed(1) + "%"}`; };
