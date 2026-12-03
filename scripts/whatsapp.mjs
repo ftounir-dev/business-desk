@@ -184,7 +184,10 @@ try {
       st.testNonce = NONCE; await dailyPackage(slot); console.log(`whatsapp: test ${B.edition} report done`);
     } else {
       for (const t of [T.notice]) await templateStatus(t).catch(e => console.log("whatsapp: " + e.message));
-      console.log("whatsapp: nothing to send now");
+      const sts = [];
+      for (const t of [T.daily, T.evening]) sts.push(`${t.name}=${await templateStatus(t).catch(() => "?")}`);
+      st.templates = sts.join(" "); st.templatesAt = new Date().toISOString();
+      console.log("whatsapp: nothing to send now · templates: " + st.templates);
     }
   }
 } catch (e) { console.log("whatsapp: " + e.message); }
