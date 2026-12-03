@@ -56,6 +56,9 @@ ok(!sectionOk("bev", "Skincare Packaging Market To 2035: Premiumization drives g
 ok(sectionOk("bev", "PET resin prices rise in Asia on feedstock costs"), "PET resin prices belong in beverages & packaging");
 ok(!sectionOk("cfo", "Nvidia CFO Confirms AI Growth Remains Intact"), "a US company's CFO quote is not treasury news");
 
+ok(isDRC("The price of a packet of mineral water in Kasaï's Tshikapa dropped by 23%"), "Kasaï / Tshikapa are in the DRC");
+ok(!isDRC("Brazzaville: Pointe-Noire port traffic rises 8%"), "Brazzaville stays Congo");
+
 /* 5. Edition: summary belongs to its article; no actor swap */
 ok(sameStory("CEMAC funds accumulate 925 billion FCFA in Treasury securities", "Cemac : les fonds d'investissement accumulent 925 milliards FCFA de titres publics; 925 billion"), "summary/article match detected");
 ok(!sameStory("Paris air freight volumes rise", "Guinea will appreciate fuel price increase in 2027"), "unrelated summary rejected");
