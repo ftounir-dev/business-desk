@@ -634,10 +634,16 @@ let summary = null, summaryMode = "rules", summaryAt = new Date().toISOString();
 let takeaway = null;
 if (keepBrief) { summary = old.summary; summaryMode = old.summary_mode || "ai"; summaryAt = old.summary_at; takeaway = old.takeaway || null; }
 else {
-  try { summary = await aiSummary(markets, fx, headlines); if (summary) summaryMode = "ai"; } catch (e) { log.push("ai: " + e.message); }
+  // Morning and evening never repeat each other: drop the previous edition's stories from this one's pool
+  const prevEd = old.edition && old.edition !== edition && old.summary_at && Date.now() - new Date(old.summary_at) < 20 * 36e5 ? (old.summary?.en || []) : [];
+  const words = (t) => new Set(String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/[^a-z0-9]+/).filter(w => w.length > 3 && !/^(congo|fcfa|cemac|billion|million|after|with|from|that|this|says|will|over|amid|into)$/.test(w)));
+  const dupOf = (h) => prevEd.some(p => { if (p.url && p.url === h.url) return true; const A = words(p.title), B = words((h.t && h.t.en) || h.title); let c = 0; for (const w of A) if (B.has(w)) c++; return c >= 3 && c / Math.min(A.size, B.size) >= 0.5; });
+  const fresh = prevEd.length ? headlines.filter(h => !dupOf(h)) : headlines;
+  if (prevEd.length) log.push(`edition: ${headlines.length - fresh.length} stories already in the ${old.edition} edition left out`);
+  try { summary = await aiSummary(markets, fx, fresh); if (summary) summaryMode = "ai"; } catch (e) { log.push("ai: " + e.message); }
   if (summary && summary.takeaway) takeaway = summary.takeaway;
   if (summary) delete summary.takeaway;
-  if (!summary) summary = rulesSummary(markets, fx, headlines);
+  if (!summary) summary = rulesSummary(markets, fx, fresh);
   if (!takeaway) takeaway = rulesTakeaway(markets, summary);
   if (summary && summary.en && !summary.ar && !MOCK) {
     const E = summary.en, tr = await translateBatch(E.flatMap(x => [x.title || ".", x.detail || ".", x.impact || "."]), "en", "ar");

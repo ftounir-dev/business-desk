@@ -81,7 +81,8 @@ if (WEEK) {   // the week's moves instead of today's
 
 // Events
 const today = new Date().toISOString().slice(0, 10);
-const A = (B.agenda || []).filter(a => !a.date || a.date >= today).sort((a, b) => (a.date || "9999").localeCompare(b.date || "9999")).slice(0, 3);
+const AALL = (B.agenda || []).filter(a => !a.date || a.date >= today).sort((a, b) => (a.date || "9999").localeCompare(b.date || "9999"));
+const A = AALL.slice(B.edition === "evening" && !WEEK && AALL.length >= 5 ? 2 : 0).slice(0, 3);
 const events = A.map(a => {
   const dt = a.date ? new Date(a.date + "T12:00:00Z") : null;
   const label = clean(String(a.en).split(/ — | – |: | \(/)[0]);
@@ -92,7 +93,8 @@ const events = A.map(a => {
 
 // On this day (Congo first, else world)
 const O = (B.on_this_day && B.on_this_day.en) || {};
-const otdRaw = (O.congo || [])[0] || (O.world || [])[0];
+const OTDS = [...(O.congo || []), ...(O.world || []), ...(O.business || [])];
+const otdRaw = OTDS[B.edition === "evening" && OTDS.length > 1 ? 1 : 0];
 const otd = otdRaw ? { year: otdRaw.year, text: clean(String(otdRaw.text).replace(/\s*\((pictured|illustrated)\)/gi, "")), img: otdRaw.img || "" } : null;
 
 // The report: a flowing script written by the AI (falls back to a fixed template)

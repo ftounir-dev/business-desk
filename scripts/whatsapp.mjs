@@ -152,11 +152,13 @@ const M = Object.fromEntries((B.markets || []).map(x => [x.id, x]));
 const mv = (id, label, fmt) => { const x = M[id]; if (!x || !isFinite(x.value)) return "—"; const c = x.change_pct;
   return `${label} ${fmt(x.value)}${c == null || !isFinite(c) ? "" : (c >= 0 ? " ▲ +" : " ▼ ") + c.toFixed(1) + "%"}`; };
 const mEur = mv("eurusd", "EUR/USD", v => v.toFixed(3));
-const O = (B.on_this_day && B.on_this_day.en) || {}, od = (O.congo || [])[0] || (O.world || [])[0];
+const O = (B.on_this_day && B.on_this_day.en) || {}, OTDS = [...(O.congo || []), ...(O.world || []), ...(O.business || [])];
+const od = OTDS[B.edition === "evening" && OTDS.length > 1 ? 1 : 0];   // evening: a different anniversary
 const otdLine = (n) => od ? `${od.year} · ${clean(String(od.text).replace(/\s*\((pictured|illustrated)\)/gi, ""), n)}` : "—";
 const mUsd = mv("usdxaf", "USD/XAF", v => v.toFixed(1)), mBrent = mv("brent", "Brent", v => "$" + v.toFixed(1)), mGold = mv("gold", "Gold", v => "$" + Math.round(v).toLocaleString("en-US"));
 const today0 = today;
-const EV = (B.agenda || []).filter(a => !a.date || a.date >= today0).sort((a, b) => (a.date || "9999").localeCompare(b.date || "9999")).slice(0, 2).map(a => {
+const EVALL = (B.agenda || []).filter(a => !a.date || a.date >= today0).sort((a, b) => (a.date || "9999").localeCompare(b.date || "9999"));
+const EV = EVALL.slice(B.edition === "evening" && EVALL.length >= 4 ? 2 : 0).slice(0, 2).map(a => {   // evening: the next items on the calendar
   const d = a.date ? new Date(a.date + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }) : "Date TBA";
   const time = a.tz && /Brazzaville/.test(a.tz) ? ` (${a.tz.match(/\(([^)]*)\)/)?.[1] || a.tz})` : "";
   return `${d} · ${clean(String(a.en).split(/ — | – |: | \(/)[0], 70)}${time}`;
