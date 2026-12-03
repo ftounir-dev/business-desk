@@ -8,6 +8,8 @@ on:
     - cron: "47 4 * * *"
     - cron: "5 7 * * *"       # 08:05 Brazzaville: prepares the WhatsApp package and sends it at 08:30 sharp
     - cron: "45 7 * * *"      # backup in case GitHub starts the first one late
+    - cron: "5 18 * * *"      # 19:05 Brazzaville: prepares the evening report and sends it at 19:30 sharp
+    - cron: "45 18 * * *"     # backup
     - cron: "15 5-21 * * *"   # every hour at :15, 06:15 to 22:15 Brazzaville
   workflow_dispatch: {}    # "Run workflow" button for a manual refresh
   push:

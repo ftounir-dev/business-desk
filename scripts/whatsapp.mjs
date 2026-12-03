@@ -71,6 +71,13 @@ const T = {
   notice: { name: "business_desk_notice", text: "Business Desk update: {{1}} We will send the Morning Brief here as soon as it is ready.",
     example: ["this morning's brief is delayed and will retry automatically."] }
 };
+T.evening = { ...T.daily, name: "business_desk_evening_report",
+  text: T.daily.text.replace("☀️ *Good morning, Rayan!*", "🌙 *Good evening, Rayan!*").replace("📰 *TOP STORIES*", "📰 *TODAY'S STORIES*").replace("🎬 Watch your video report above 👆", "🎬 Watch tonight's video report above 👆") };
+// Two editions a day, each covering its own period
+const SLOTS = {
+  morning: { at: 7 * 60 + 30, until: 11 * 60, key: "sentDay", tpl: T.daily, hhmm: "08:30" },
+  evening: { at: 18 * 60 + 30, until: 22 * 60, key: "sentEve", tpl: T.evening, hhmm: "19:30" }
+};
 async function templateStatus(t, sample) {
   const found = await api(`/${WABA}/message_templates?name=${t.name}&fields=name,status,language,rejected_reason`);
   const tp = (found.data || []).find(x => x.name === t.name && x.language === "en");
@@ -129,19 +136,20 @@ while (EV.length < 2) EV.push("—");
 const tk = (B.takeaway && B.takeaway.en) || (S[0] && (S[0].detail || S[0].title)) || "";
 const storyLine = (s) => s ? `${EMO[s.cat] || "📰"} ${clean(s.title, 80)}` : "—";
 
-async function dailyPackage() {
+async function dailyPackage(slot) {
+  const TPL = slot.tpl;
   // fit everything in one message (WhatsApp caption limit: 1024 characters) by shortening titles if needed
   let n = 80, params, plain;
   for (; n >= 34; n -= 4) {
     params = [day, clean(tk, n * 2.4), ...[0, 1, 2, 3, 4, 5, 6, 7, 8].map(k => S[k] ? `${EMO[S[k].cat] || "📰"} ${clean(S[k].title, n)}` : "—"), mUsd, mEur, mBrent, mGold, EV[0], EV[1], otdLine(n + 30)];
-    plain = fill(T.daily, params).replace("🎬 Watch your video report above 👆", `📲 ${APP}`);
+    plain = fill(TPL, params).replace("🎬 Watch your video report above 👆", `📲 ${APP}`);
     if (plain.length <= 1024) break;
   }
   let buf = null; try { buf = await fs.readFile(VIDEO); } catch { console.log("whatsapp: no video, sending text only"); }
-  let status = "?"; try { status = await templateStatus(T.daily, buf && { buf, type: "video/mp4", name: "business-desk-report.mp4" }); } catch (e) { console.log("whatsapp: template: " + e.message); }
+  let status = "?"; try { status = await templateStatus(TPL, buf && { buf, type: "video/mp4", name: "business-desk-report.mp4" }); } catch (e) { console.log("whatsapp: template: " + e.message); }
   const id = buf ? await uploadMedia(buf, "video/mp4", "business-desk-report.mp4") : null;
   if (status === "APPROVED" && id) {
-    await msg({ type: "template", template: { name: T.daily.name, language: { code: "en" }, components: [
+    await msg({ type: "template", template: { name: TPL.name, language: { code: "en" }, components: [
       { type: "header", parameters: [{ type: "video", video: { id } }] },
       { type: "body", parameters: params.map(text => ({ type: "text", text })) }] } });
     console.log("whatsapp: daily report sent (template)"); return;
@@ -155,23 +163,25 @@ async function dailyPackage() {
 try {
   await ensureRegistered();
   const manual = ["workflow_dispatch", "push"].includes(process.env.GITHUB_EVENT_NAME);
+  const slot = SLOTS[B.edition] || SLOTS.morning;
   if (process.argv.includes("--failed")) {
-    if (m >= SEND_AT && m < SEND_UNTIL && st.failed !== today && st.sentDay !== today) {
-      await send(T.notice, ["this morning's brief is delayed and will retry automatically."]); st.failed = today;
+    if (m >= slot.at && m < slot.until && st.failed !== today + B.edition && st[slot.key] !== today) {
+      await send(T.notice, [`the ${B.edition} report is delayed and will retry automatically.`]); st.failed = today + B.edition;
     }
   } else {
     const fresh = B.summary_at && Date.now() - new Date(B.summary_at) < 8 * 36e5;
-    // Ready early (the 08:05 run): wait and send at 08:30 sharp
-    if (B.edition === "morning" && fresh && S.length && st.sentDay !== today && m >= SEND_AT - 28 && m < SEND_AT) {
-      const wait = (SEND_AT * 60 - (now.getUTCHours() * 3600 + now.getUTCMinutes() * 60 + now.getUTCSeconds())) * 1000;
-      console.log(`whatsapp: waiting ${Math.round(wait / 1000)} s for 08:30`); await new Promise(r => setTimeout(r, wait));
-      m = SEND_AT;
+    const due = fresh && S.length && st[slot.key] !== today;
+    // Ready early (the 08:05 / 19:05 run): wait and send on the dot
+    if (due && m >= slot.at - 28 && m < slot.at) {
+      const wait = (slot.at * 60 - (now.getUTCHours() * 3600 + now.getUTCMinutes() * 60 + now.getUTCSeconds())) * 1000;
+      console.log(`whatsapp: waiting ${Math.round(wait / 1000)} s for ${slot.hhmm}`); await new Promise(r => setTimeout(r, wait));
+      m = slot.at;
     }
-    if (B.edition === "morning" && fresh && S.length && st.sentDay !== today && m >= SEND_AT && m < SEND_UNTIL) {
-      st.sentDay = today; st.sentAt = now.toISOString();   // marked first: never send the package twice
-      await dailyPackage(); console.log("whatsapp: daily package done");
+    if (due && m >= slot.at && m < slot.until) {
+      st[slot.key] = today; st[slot.key + "At"] = new Date().toISOString();   // marked first: never send twice
+      await dailyPackage(slot); console.log(`whatsapp: ${B.edition} report done`);
     } else if (manual && S.length && st.testNonce !== NONCE) {
-      st.testNonce = NONCE; await dailyPackage(); console.log("whatsapp: test package done");
+      st.testNonce = NONCE; await dailyPackage(slot); console.log(`whatsapp: test ${B.edition} report done`);
     } else {
       for (const t of [T.notice]) await templateStatus(t).catch(e => console.log("whatsapp: " + e.message));
       console.log("whatsapp: nothing to send now");

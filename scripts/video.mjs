@@ -17,7 +17,8 @@ if (S.length < 3) { console.log("video: not enough stories"); process.exit(1); }
   const now = new Date(), m = now.getUTCHours() * 60 + now.getUTCMinutes(), today = now.toISOString().slice(0, 10);
   const manual = ["workflow_dispatch", "push"].includes(process.env.GITHUB_EVENT_NAME) || process.env.BD_FAKE_TTS;
   const fresh = B.summary_at && Date.now() - new Date(B.summary_at) < 8 * 36e5;
-  if (!manual && !(B.edition === "morning" && fresh && st.sentDay !== today && m >= 7 * 60 && m < 11 * 60)) { console.log("video: not needed now"); process.exit(1); }
+  const due = B.edition === "morning" ? st.sentDay !== today && m >= 7 * 60 && m < 11 * 60 : st.sentEve !== today && m >= 18 * 60 && m < 22 * 60;
+  if (!manual && !(fresh && due)) { console.log("video: not needed now"); process.exit(1); }
 }
 if (process.argv.includes("--check")) process.exit(0);   // the workflow asks "is a video needed?" before installing ffmpeg
 await fs.rm(OUT, { recursive: true, force: true }); await fs.mkdir(OUT, { recursive: true });
@@ -100,7 +101,7 @@ function fallbackScript() {
 async function aiScript() {
   const key = process.env.GEMINI_API_KEY; if (!key) return null;
   const facts = S.map((s, i) => `${i + 1}. [${s.cat}] ${s.title} — ${clean(s.detail)} (Why it matters: ${clean(s.impact)}) Source: ${s.source || "?"}`).join("\n");
-  const prompt = `You are the scriptwriter of a short TV business reportage for Rayan, a CFO in Brazzaville (Republic of Congo). Write the voice-over as one flowing report, calm and professional like a BBC or France 24 news package — NOT a numbered list. Link stories with natural transitions ("Meanwhile, in Brazzaville…", "Across the CEMAC region…", "On the global stage…"). Use only the facts below; do not invent numbers. Say numbers the way a presenter would ("eighteen point two billion CFA francs"). About 320-350 words in total.
+  const prompt = `You are the scriptwriter of the ${B.edition === "evening" ? "EVENING edition (a recap of today's news, said in the evening)" : "MORNING edition"} of a short TV business reportage for Rayan, a CFO in Brazzaville (Republic of Congo). Write the voice-over as one flowing report, calm and professional like a BBC or France 24 news package — NOT a numbered list. Link stories with natural transitions ("Meanwhile, in Brazzaville…", "Across the CEMAC region…", "On the global stage…"). Use only the facts below; do not invent numbers. Say numbers the way a presenter would ("eighteen point two billion CFA francs"). About 320-350 words in total.
 
 STORIES:\n${facts}
 MARKETS: ${mk.join("; ")}
@@ -205,7 +206,8 @@ for (const [k, s] of segs.entries()) {
 }
 
 // Render frames, then add the narration
-const plan = { fonts: { bold: fontFile(true), regular: fontFile(false) }, day, day_short: dayShort, n: S.length, ticker: tickerText(), segments: segs.map(({ mp3, say, ...x }) => x) };
+const EVE = B.edition === "evening";
+const plan = { edition_label: EVE ? "EVENING EDITION" : "MORNING EDITION", time_label: EVE ? "19:30 BRAZZAVILLE" : "08:30 BRAZZAVILLE", next: EVE ? "Back tomorrow at 08:30" : "Back tonight at 19:30", fonts: { bold: fontFile(true), regular: fontFile(false) }, day, day_short: dayShort, n: S.length, ticker: tickerText(), segments: segs.map(({ mp3, say, ...x }) => x) };
 await fs.writeFile(path.join(OUT, "plan.json"), JSON.stringify(plan));
 execFileSync("python3", [path.join(ROOT, "scripts", "render_tv.py"), path.join(OUT, "plan.json"), path.join(OUT, "video.mp4"), path.join(OUT, "music.wav")], { stdio: ["ignore", "inherit", "inherit"] });
 const ains = segs.flatMap(s => ["-i", s.mp3]);

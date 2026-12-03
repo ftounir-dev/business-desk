@@ -80,9 +80,9 @@ def bug(d, show=True):
     T(d, (66, 56), "BD", F(26), WHITE, 1, "mm")
     d.rectangle((92, 30, 300, 82), fill=NAVY + (215,))
     T(d, (106, 44), "BUSINESS DESK", F(20), WHITE)
-    T(d, (106, 66), "MORNING EDITION", F(13), GOLD)
+    T(d, (106, 66), plan.get("edition_label", "MORNING EDITION"), F(13), GOLD)
     T(d, (W - 40, 46), plan["day_short"].upper(), F(18), WHITE, 0.95, "ra", stroke=2)
-    T(d, (W - 40, 70), "08:30 BRAZZAVILLE", F(13), MUTED, 0.95, "ra", stroke=2)
+    T(d, (W - 40, 70), plan.get("time_label", "08:30 BRAZZAVILLE"), F(13), MUTED, 0.95, "ra", stroke=2)
 
 TICK = "     ●     ".join(plan.get("ticker") or []) + "     ●     "
 TW = F(20, False).getlength(TICK) or 1
@@ -151,7 +151,7 @@ def seg_intro(img, d, s, t):
     d.rectangle((W / 2 - 70 * sc - 220 * sc, 250, W / 2 - 220 * sc + 70 * sc, 390), fill=RED + (int(255 * a),))
     T(d, (W / 2 - 220 * sc, 320), "BD", F(70 * sc), WHITE, a, "mm")
     T(d, (W / 2 - 130 * sc, 290), "BUSINESS DESK", F(58 * sc), WHITE, a, "lm")
-    T(d, (W / 2 - 128 * sc, 352), "MORNING EDITION", F(30 * sc), GOLD, ease((t - 0.9) / 0.5), "lm")
+    T(d, (W / 2 - 128 * sc, 352), plan.get("edition_label", "MORNING EDITION"), F(30 * sc), GOLD, ease((t - 0.9) / 0.5), "lm")
     T(d, (W / 2, 460), plan["day"], F(30, False), WHITE, ease((t - 1.2) / 0.5), "mm")
     T(d, (W / 2, 505), "Congo · CEMAC · Lebanon · Business · Technology", F(20, False), MUTED, ease((t - 1.5) / 0.5), "mm")
 
@@ -264,7 +264,7 @@ def seg_outro(img, d, s, t):
     d.rectangle((W / 2 - 290, 270, W / 2 - 210, 350), fill=RED + (int(255 * a),))
     T(d, (W / 2 - 250, 310), "BD", F(40), WHITE, a, "mm")
     T(d, (W / 2 - 190, 290), "BUSINESS DESK", F(48), WHITE, a, "lm")
-    T(d, (W / 2 - 188, 338), "Back tomorrow at 08:30", F(24, False), GOLD, ease((t - 0.4) / 0.5), "lm")
+    T(d, (W / 2 - 188, 338), plan.get("next", "Back tomorrow at 08:30"), F(24, False), GOLD, ease((t - 0.4) / 0.5), "lm")
     T(d, (W / 2, 420), "Every story, chart and the full audio in the app", F(22, False), MUTED, ease((t - 0.8) / 0.5), "mm")
 
 SEG = {"intro": seg_intro, "story": seg_story, "markets": seg_markets, "events": seg_events, "otd": seg_otd, "outro": seg_outro}
