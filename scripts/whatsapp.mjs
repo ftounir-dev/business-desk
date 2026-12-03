@@ -76,14 +76,13 @@ async function exampleHandle(buf, type, name) {   // a sample file Meta reviews 
 
 // Templates (variables can't contain line breaks and can't start or end the text)
 const T = {
-  daily: { name: "business_desk_report_part1", header: "VIDEO",
-    text: "☀️ *Good morning, Rayan!* · {{1}}\n\n💡 _{{2}}_\n\n📰 *TOP STORIES*\n\n1️⃣ *{{3}}*\n• {{4}}\n\n2️⃣ *{{5}}*\n• {{6}}\n\n3️⃣ *{{7}}*\n• {{8}}\n\n4️⃣ *{{9}}*\n• {{10}}\n\n5️⃣ *{{11}}*\n• {{12}}\n\n⬇️ More stories, markets and the calendar below",
-    example: ["Thursday 3 December", "Congo raises fresh funds while CEMAC debt keeps rising.",
-      "🇨🇬 Congo raises 18.2bn FCFA on the BEAC market", "The Treasury fell short of its 25bn target as banks stayed cautious.",
-      "🥤 Coca-Cola bets on emerging markets", "The group expects Africa and Asia to lead volume growth in 2027.",
-      "💻 Apple and Anthropic call for encryption overhaul", "They warn AI tools are making older encryption easier to break.",
-      "🏦 COBAC fines a bank 195m FCFA", "The regulator also dismissed two microfinance executives over compliance failures.",
-      "🇱🇧 Lebanon reconstruction bill tops $11bn", "The World Bank estimate covers housing, power and transport damage."] },
+  daily: { name: "business_desk_daily_one", header: "VIDEO",
+    text: "☀️ *Good morning, Rayan!* · {{1}}\n\n📰 *TOP STORIES*\n1️⃣ {{2}}\n2️⃣ {{3}}\n3️⃣ {{4}}\n4️⃣ {{5}}\n5️⃣ {{6}}\n6️⃣ {{7}}\n7️⃣ {{8}}\n8️⃣ {{9}}\n9️⃣ {{10}}\n\n📊 *MARKETS*\n{{11}}\n\n🎬 The full report is in the video above · more in Business Desk",
+    example: ["Thursday 3 December", "🇨🇬 *Congo raises 18.2bn FCFA* — misses its 25bn target", "🥤 *Coca-Cola bets on emerging markets* — Africa to lead 2027 growth",
+      "💻 *Apple and Anthropic urge encryption overhaul* — AI weakens older codes", "🏦 *COBAC fines a bank 195m FCFA* — two executives dismissed",
+      "🇱🇧 *Lebanon rebuild bill tops $11bn* — World Bank estimate", "🥤 *PET resin prices rise in Asia* — feedstock up 3%", "🇨🇬 *Pointe-Noire port traffic up 8%* — record container volumes",
+      "💻 *Nvidia keeps key tech abroad* — clears Chinese approval", "💼 *BEAC injects 800bn FCFA* — banks still short of cash",
+      "💵 USD/XAF 605.1 ▲0.4% · 💶 EUR/USD 1.084 ▼0.4% · 🛢️ Brent $92.7 ▼2.2% · 🥇 Gold $3,691 ▲1.7%"] },
   part2: { name: "business_desk_report_part2",
     text: "📰 *MORE STORIES*\n\n6️⃣ *{{1}}*\n• {{2}}\n\n7️⃣ *{{3}}*\n• {{4}}\n\n8️⃣ *{{5}}*\n• {{6}}\n\n9️⃣ *{{7}}*\n• {{8}}\n\n📊 *MARKETS*\n💵 {{9}}\n💶 {{10}}\n🛢️ {{11}}\n🥇 {{12}}\n\n🗓️ *COMING UP*\n📌 {{13}}\n📌 {{14}}\n\n📜 *ON THIS DAY*\n{{15}}\n\n📲 Full stories and the audio brief are in Business Desk.",
     example: ["🇨🇬 CAR cuts its budget deficit to 9.3% of GDP", "Growth slowed but spending cuts narrowed the gap.", "🥤 PET resin prices rise in Asia", "Feedstock costs pushed bottle-grade PET up 3% this month.",
@@ -100,7 +99,7 @@ const T = {
   notice: { name: "business_desk_notice", text: "Business Desk update: {{1}} We will send the Morning Brief here as soon as it is ready.",
     example: ["this morning's brief is delayed and will retry automatically."] }
 };
-T.evening = { ...T.daily, name: "business_desk_evening_part1",
+T.evening = { ...T.daily, name: "business_desk_evening_one",
   text: T.daily.text.replace("☀️ *Good morning, Rayan!*", "🌙 *Good evening, Rayan!*").replace("📰 *TOP STORIES*", "📰 *TODAY'S STORIES*") };
 // Two editions a day, each covering its own period
 const SLOTS = {
@@ -170,32 +169,30 @@ const storyLine = (s) => s ? `${EMO[s.cat] || "📰"} ${clean(s.title, 80)}` : "
 const bullet = (s, n) => { const d = String(s && s.detail || "").replace(/\s+/g, " ").trim(); const m = d.match(/^.{30,}?[.!?](\s|$)/); return clean(m ? m[0] : d, n); };
 const head = (s, n) => s ? `${EMO[s.cat] || "📰"} ${clean(s.title, n)}` : "—";
 
-// Two messages (WhatsApp allows 1,024 characters per message): 1) the video with stories 1-5, 2) stories 6-9, markets, calendar
+// One message (WhatsApp allows 1,024 characters with a video): 9 stories, each a bold title + a short gist, and the markets
+const len = (t) => [...t].length;   // WhatsApp counts characters, an emoji is one
+const pc = (x) => { const v = (x.match(/[▲▼] [+-]?([\d.]+%)/) || [])[0]; return v ? v.replace(" +", "").replace(" -", "").replace(" ", "") : ""; };
 async function dailyPackage(slot) {
   const TPL = slot.tpl;
-  let n = 84, p1, p2, t1, t2;
-  for (; n >= 36; n -= 4) {
-    p1 = [day, clean(tk, 200), ...[0, 1, 2, 3, 4].flatMap(k => [head(S[k], n), S[k] ? bullet(S[k], n + 30) : "—"])];
-    p2 = [...[5, 6, 7, 8].flatMap(k => [head(S[k], n), S[k] ? bullet(S[k], n + 30) : "—"]), mUsd, mEur, mBrent, mGold, EV[0], EV[1], otdLine(n + 20)];
-    t1 = fill(TPL, p1); t2 = fill(T.part2, p2) + `\n${APP}`;
-    if (t1.length <= 1024 && t2.length <= 1024) break;
+  const mk = [["💵", mUsd], ["💶", mEur], ["🛢️", mBrent], ["🥇", mGold]].map(([e, x]) => `${e} ${x.replace(/ ([▲▼]) [+-]?/, " $1")}`).join(" · ");
+  const line = (s, n, g) => !s ? "—" : s.gist ? `${EMO[s.cat] || "📰"} *${clean(s.short || s.title, n)}* — ${clean(s.gist, g)}` : `${EMO[s.cat] || "📰"} *${clean(s.title, n + g)}*`;
+  let n = 60, g = 60, params, text;
+  for (; n >= 24; n -= 3, g -= 3) {
+    params = [day, ...[0, 1, 2, 3, 4, 5, 6, 7, 8].map(k => line(S[k], n, g)), mk];
+    text = fill(TPL, params);
+    if (len(text) <= 1024) break;
   }
   let buf = null; try { buf = await fs.readFile(VIDEO); } catch { console.log("whatsapp: no video, sending text only"); }
-  let s1 = "?", s2 = "?";
-  try { s1 = await templateStatus(TPL, buf && { buf, type: "video/mp4", name: "business-desk-report.mp4" }); } catch (e) { console.log("whatsapp: template: " + e.message); }
-  try { s2 = await templateStatus(T.part2); } catch (e) { console.log("whatsapp: template: " + e.message); }
+  let status = "?"; try { status = await templateStatus(TPL, buf && { buf, type: "video/mp4", name: "business-desk-report.mp4" }); } catch (e) { console.log("whatsapp: template: " + e.message); }
   const id = buf ? await uploadMedia(buf, "video/mp4", "business-desk-report.mp4") : null;
-  if (s1 === "APPROVED" && s2 === "APPROVED" && id) {
+  if (status === "APPROVED" && id) {
     await msg({ type: "template", template: { name: TPL.name, language: { code: "en" }, components: [
       { type: "header", parameters: [{ type: "video", video: { id } }] },
-      { type: "body", parameters: p1.map(text => ({ type: "text", text })) }] } });
-    await msg({ type: "template", template: { name: T.part2.name, language: { code: "en" }, components: [
-      { type: "body", parameters: p2.map(text => ({ type: "text", text })) }] } });
-    console.log("whatsapp: report sent (templates)");
+      { type: "body", parameters: params.map(text => ({ type: "text", text })) }] } });
+    console.log("whatsapp: report sent (template)");
   } else {
-    if (id) await msg({ type: "video", video: { id, caption: t1 } }); else await msg({ type: "text", text: { body: t1, preview_url: false } });
-    await msg({ type: "text", text: { body: t2, preview_url: false } });
-    console.log(`whatsapp: report sent as normal messages (templates ${s1}/${s2}, ${t1.length}+${t2.length} chars)`);
+    if (id) await msg({ type: "video", video: { id, caption: text } }); else await msg({ type: "text", text: { body: text + `\n${APP}`, preview_url: false } });
+    console.log(`whatsapp: report sent as one message (template ${status}, ${len(text)} chars)`);
   }
   st.videoDay = today;
 }
@@ -273,9 +270,9 @@ try {
       if (process.env.BD_TEST_WEEKLY && await weeklyPackage()) console.log("whatsapp: test week in review sent");
     } else {
       await alerts();
-      for (const t of [T.notice, T.alert, T.part2]) await templateStatus(t).catch(e => console.log("whatsapp: " + e.message));
+      for (const t of [T.notice, T.alert]) await templateStatus(t).catch(e => console.log("whatsapp: " + e.message));
       const sts = [];
-      for (const t of [T.daily, T.evening, T.part2, T.alert, T.weekly]) sts.push(`${t.name}=${await templateStatus(t).catch(() => "?")}`);
+      for (const t of [T.daily, T.evening, T.alert, T.weekly]) sts.push(`${t.name}=${await templateStatus(t).catch(() => "?")}`);
       st.templates = sts.join(" "); st.templatesAt = new Date().toISOString();
       console.log("whatsapp: nothing to send now · templates: " + st.templates);
     }
