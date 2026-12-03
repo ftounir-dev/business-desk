@@ -53,8 +53,18 @@ mk=Image.new("L",(S,S),0); md=ImageDraw.Draw(mk); md.ellipse((mx-34,my-34,mx+34,
 im.paste((240,240,255),(0,0),mk); d=ImageDraw.Draw(im,"RGBA")
 # a few stars
 for sx_,sy_ in [(150,260),(880,230),(830,840),(190,880),(930,600),(95,560)]: d.ellipse((sx_-4,sy_-4,sx_+4,sy_+4),fill=(255,255,255,200))
-f2=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",52)
-d.text((512,140),"BUSINESS DESK",font=f2,fill=(255,255,255),anchor="mm")
+import os, sys
+FONT = os.environ.get("AV_FONT", "Montserrat")
+spec = {"Montserrat": ("Montserrat.ttf", 54, 800, 10), "Playfair": ("PlayfairDisplay.ttf", 62, 800, 4), "Bebas": ("BebasNeue.ttf", 92, None, 12), "Oswald": ("Oswald.ttf", 70, 600, 8)}[FONT]
+f2 = ImageFont.truetype(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "fonts", spec[0]), spec[1])
+if spec[2]:
+    try: f2.set_variation_by_axes([spec[2]])
+    except Exception: pass
+txt = "BUSINESS DESK" if FONT != "Playfair" else "Business Desk"
+tw = sum(f2.getlength(c) for c in txt) + spec[3] * (len(txt) - 1); x = 512 - tw / 2
+for c in txt:                                    # letter-spaced title
+    d.text((x, 140), c, font=f2, fill=(255, 255, 255), anchor="lm"); x += f2.getlength(c) + spec[3]
+d.line([(512 - 70, 186), (512 + 70, 186)], fill=(240, 186, 50, 255), width=5)
 im=im.resize((640,640),Image.LANCZOS); im.save("assets/whatsapp-avatar.jpg",quality=92)
 m=Image.new("L",(640,640),0); ImageDraw.Draw(m).ellipse((0,0,639,639),fill=255)
-p=Image.new("RGB",(640,640),(255,255,255)); p.paste(im,(0,0),m); p.save("/tmp/avatar4-preview.png")
+p=Image.new("RGB",(640,640),(255,255,255)); p.paste(im,(0,0),m); p.save(os.environ.get("AV_PREVIEW","/tmp/avatar4-preview.png"))
