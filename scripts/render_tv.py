@@ -1,0 +1,335 @@
+#!/usr/bin/env python3
+"""Business Desk — renders the video report as a 16:9 TV news bulletin: opening titles, studio shots with the
+story on the big screen, full-screen reports with broadcast lower-thirds, logo stinger wipes, a channel bug,
+a full-width markets ticker, data-desk and week-ahead graphics, and a soft news music bed (generated here).
+Usage: python3 render_tv.py plan.json out_video.mp4 out_music.wav
+"""
+import json, math, subprocess, sys, wave
+from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
+
+plan = json.load(open(sys.argv[1])); OUT, MUSIC = sys.argv[2], sys.argv[3]
+W, H, FPS = 1280, 720, 25
+NAVY, BLUE, RED, WHITE, INK, GOLD, GREEN, DOWN, MUTED = (9, 22, 48), (18, 62, 140), (204, 20, 38), (255, 255, 255), (12, 14, 20), (240, 186, 50), (40, 190, 110), (230, 70, 70), (180, 192, 210)
+FB, FR = plan["fonts"]["bold"], plan["fonts"]["regular"]
+_fc = {}
+def F(size, bold=True):
+    k = (max(1, int(size)), bold)
+    if k not in _fc: _fc[k] = ImageFont.truetype(FB if bold else FR, k[0])
+    return _fc[k]
+def clamp(x, a=0.0, b=1.0): return max(a, min(b, x))
+def ease(x): x = clamp(x); return 1 - (1 - x) ** 3
+def inout(x): x = clamp(x); return x * x * (3 - 2 * x)
+def wrap(text, font, width):
+    lines, line = [], ""
+    for w in str(text).split():
+        t = (line + " " + w).strip()
+        if font.getlength(t) <= width: line = t
+        else:
+            if line: lines.append(line)
+            line = w
+    if line: lines.append(line)
+    return lines
+def T(d, xy, s, font, fill, a=1.0, anchor="la", stroke=0):
+    if a <= 0: return
+    al = int(255 * clamp(a))
+    d.text(xy, s, font=font, fill=fill + (al,), anchor=anchor, stroke_width=stroke, stroke_fill=(0, 0, 0, al))
+def cover(im, w, h):
+    s = max(w / im.width, h / im.height)
+    im = im.resize((max(w, int(im.width * s + 1)), max(h, int(im.height * s + 1))), Image.LANCZOS)
+    l, t = (im.width - w) // 2, (im.height - h) // 2
+    return im.crop((l, t, l + w, t + h))
+
+# ---- backgrounds ---------------------------------------------------------------------------------
+def studio_bg():
+    g = Image.new("RGB", (W, H)); d = ImageDraw.Draw(g)
+    for y in range(H):
+        k = y / H; d.line([(0, y), (W, y)], fill=(int(8 + 14 * (1 - k)), int(20 + 30 * (1 - k)), int(46 + 60 * (1 - k))))
+    for k in range(9):                                       # light streaks
+        x = -200 + k * 190
+        d.polygon([(x, 0), (x + 60, 0), (x + 360, H), (x + 300, H)], fill=(30, 70, 140))
+    g = g.filter(ImageFilter.GaussianBlur(18))
+    d = ImageDraw.Draw(g)
+    for y in range(470, H, 22): d.line([(0, y), (W, y)], fill=(22, 48, 96))   # floor lines
+    return g
+STUDIO = studio_bg()
+SHADE = Image.new("L", (W, H)); sd = ImageDraw.Draw(SHADE)
+for y in range(H):
+    k = y / H; sd.line([(0, y), (W, y)], fill=int(255 * clamp(0.75 * ((k - 0.55) / 0.45) ** 1.3 if k > 0.55 else 0)))
+BLACK = Image.new("RGB", (W, H), (0, 0, 0))
+
+segs = plan["segments"]
+for s in segs:
+    s["photo"] = s["panel"] = None
+    if s.get("img"):
+        try:
+            im = Image.open(s["img"]).convert("RGB")
+            s["photo"] = ImageEnhance.Color(cover(im, int(W * 1.2), int(H * 1.2))).enhance(0.95)
+            s["panel"] = cover(im, 620, 350)
+            if s["kind"] == "otd":
+                g = s["photo"].convert("L")
+                s["photo"] = ImageEnhance.Brightness(Image.merge("RGB", [g.point(lambda v: min(255, int(v * 1.07))), g.point(lambda v: int(v * 0.92)), g.point(lambda v: int(v * 0.72))])).enhance(0.6)
+        except Exception: pass
+starts, t = [], 0.0
+for s in segs: starts.append(t); t += s["dur"]
+TOTAL = t
+
+# ---- broadcast graphics ---------------------------------------------------------------------------
+def bug(d, show=True):
+    if not show: return
+    d.rectangle((40, 30, 92, 82), fill=RED + (255,))
+    T(d, (66, 56), "BD", F(26), WHITE, 1, "mm")
+    d.rectangle((92, 30, 300, 82), fill=NAVY + (215,))
+    T(d, (106, 44), "BUSINESS DESK", F(20), WHITE)
+    T(d, (106, 66), "MORNING EDITION", F(13), GOLD)
+    T(d, (W - 40, 46), plan["day_short"].upper(), F(18), WHITE, 0.95, "ra", stroke=2)
+    T(d, (W - 40, 70), "08:30 BRAZZAVILLE", F(13), MUTED, 0.95, "ra", stroke=2)
+
+TICK = "     ●     ".join(plan.get("ticker") or []) + "     ●     "
+TW = F(20, False).getlength(TICK) or 1
+def ticker(d, tt):
+    if not plan.get("ticker"): return
+    y = H - 40
+    d.rectangle((0, y, W, H), fill=NAVY + (245,))
+    off = (tt * 90) % TW; x = 170 - off
+    while x < W: T(d, (x, y + 20), TICK, F(20, False), WHITE, 1, "lm"); x += TW
+    d.rectangle((0, y, 160, H), fill=RED + (255,))
+    T(d, (80, y + 20), "MARKETS", F(18), WHITE, 1, "mm")
+
+CAP = {"y": H - 92}
+def lower_third(d, kicker, title, sub, t, t0=0.4):
+    CAP["y"] = H - 40 - 22 - 34 - len(wrap(title, F(34), 980)[:2]) * 44 - 14 - 34 - 52
+    a = ease((t - t0) / 0.5)
+    if a <= 0: return
+    f = F(34); lines = wrap(title, f, 980)[:2]
+    y0 = H - 40 - 22 - 34 - len(lines) * 44 - 14
+    w = 1060 * a
+    # red kicker tab
+    kw = F(18).getlength(kicker) + 30
+    d.rectangle((60, y0 - 34, 60 + kw * a, y0), fill=RED + (255,))
+    if a > 0.6: T(d, (60 + kw / 2, y0 - 17), kicker, F(18), WHITE, 1, "mm")
+    # white headline bar
+    d.rectangle((60, y0, 60 + w, y0 + 14 + len(lines) * 44), fill=(250, 250, 252, 245))
+    if a > 0.7:
+        for k, ln in enumerate(lines): T(d, (80, y0 + 8 + k * 44), ln, f, INK, ease((t - t0 - 0.25) / 0.3))
+    # blue strip
+    yb = y0 + 14 + len(lines) * 44
+    d.rectangle((60, yb, 60 + w * 0.8, yb + 34), fill=BLUE + (255,))
+    if a > 0.7 and sub: T(d, (80, yb + 17), sub, F(18, False), WHITE, ease((t - t0 - 0.35) / 0.3), "lm")
+
+def captions(d, s, t):
+    words = s.get("words") or []
+    if not words: return
+    cur = -1
+    for k, w in enumerate(words):
+        if w["t"] <= t + 0.05: cur = k
+    if cur < 0 or t > words[-1]["t"] + words[-1]["d"] + 0.5: return
+    g = next((x for x in s["groups"] if x[0] <= cur <= x[1]), s["groups"][-1])
+    txt = " ".join(words[k]["w"] for k in range(g[0], g[1] + 1))
+    f = F(24, False); tw = f.getlength(txt)
+    if tw > W - 200: f = F(24 * (W - 200) / tw, False); tw = f.getlength(txt)
+    y = CAP["y"]
+    d.rectangle(((W - tw) / 2 - 12, y - 4, (W + tw) / 2 + 12, y + 34), fill=(0, 0, 0, 170))
+    T(d, (W / 2, y + 15), txt, f, WHITE, 1, "mm")
+
+def stinger(d, x):
+    """logo wipe: a red and a blue band sweep across; x in [0,1] over 0.6 s"""
+    if not (0 <= x <= 1): return
+    p = inout(x); cx = -400 + (W + 800) * p
+    d.polygon([(cx - 380, 0), (cx + 40, 0), (cx - 160, H), (cx - 580, H)], fill=BLUE + (255,))
+    d.polygon([(cx - 60, 0), (cx + 260, 0), (cx + 60, H), (cx - 260, H)], fill=RED + (255,))
+    T(d, (cx - 100, H / 2), "BUSINESS DESK", F(40), WHITE, 1, "mm")
+
+# ---- segments ------------------------------------------------------------------------------------
+def seg_intro(img, d, s, t):
+    img.paste(STUDIO)
+    for k in range(4):                                      # sweeping bands
+        p = ease((t - 0.1 * k) / 0.9); col = [RED, BLUE, GOLD, BLUE][k]
+        y = 250 + k * 34
+        d.rectangle((W - (W + 200) * p, y, W - (W + 200) * p + W * 0.9, y + 18), fill=col + (int(200 * (1 - ease((t - 1.6) / 0.6))),))
+    sc = 0.6 + 0.4 * ease((t - 0.5) / 0.6)
+    a = ease((t - 0.5) / 0.5)
+    d.rectangle((W / 2 - 70 * sc - 220 * sc, 250, W / 2 - 220 * sc + 70 * sc, 390), fill=RED + (int(255 * a),))
+    T(d, (W / 2 - 220 * sc, 320), "BD", F(70 * sc), WHITE, a, "mm")
+    T(d, (W / 2 - 130 * sc, 290), "BUSINESS DESK", F(58 * sc), WHITE, a, "lm")
+    T(d, (W / 2 - 128 * sc, 352), "MORNING EDITION", F(30 * sc), GOLD, ease((t - 0.9) / 0.5), "lm")
+    T(d, (W / 2, 460), plan["day"], F(30, False), WHITE, ease((t - 1.2) / 0.5), "mm")
+    T(d, (W / 2, 505), "Congo · CEMAC · Lebanon · Business · Technology", F(20, False), MUTED, ease((t - 1.5) / 0.5), "mm")
+
+def studio_shot(img, d, s, t):
+    """the anchor shot: story on the studio's big screen, headline beside it"""
+    img.paste(STUDIO)
+    a = ease(t / 0.6)
+    x0, y0 = 600, 130
+    if s["panel"] is not None:
+        glow = Image.new("RGBA", (680, 410), (60, 140, 255, int(70 * a)))
+        img.paste(glow.convert("RGB"), (x0 - 30, y0 - 30), glow.split()[3].point(lambda v: v))
+        z = 1 + 0.05 * t
+        p = s["panel"].resize((int(620 * z), int(350 * z)))
+        img.paste(p.crop((0, 0, 620, 350)), (x0, y0))
+        d.rectangle((x0, y0, x0 + 620, y0 + 350), outline=(120, 170, 255, 255), width=3)
+    else:
+        d.rectangle((x0, y0, x0 + 620, y0 + 350), fill=BLUE + (200,))
+        T(d, (x0 + 310, y0 + 175), s.get("kicker", ""), F(60), WHITE, 0.6, "mm")
+    d.rectangle((60, 170, 66, 170 + 230 * a), fill=RED + (255,))
+    T(d, (84, 168), s.get("kicker", ""), F(22), GOLD, a)
+    for k, ln in enumerate(wrap(s["title"], F(40), 480)[:4]):
+        T(d, (84, 205 + k * 52), ln, F(40), WHITE, ease((t - 0.3 - 0.12 * k) / 0.5))
+    if s.get("location"): T(d, (84, 205 + min(4, len(wrap(s["title"], F(40), 480))) * 52 + 16), "● " + s["location"].upper(), F(18), MUTED, ease((t - 0.8) / 0.5))
+
+def report_shot(img, d, s, t, t0):
+    ph = s["photo"]
+    if ph is not None:
+        u = (t - t0) / max(1, s["dur"] - t0); k = s.get("i", 0)
+        z = 1.0 + (0.12 * inout(u) if k % 2 == 0 else 0.12 * (1 - inout(u)))
+        cw, ch = int(ph.width / z), int(ph.height / z)
+        dx = 0.3 + 0.4 * inout(u) if k % 3 != 1 else 0.7 - 0.4 * inout(u)
+        ox, oy = int((ph.width - cw) * dx), int((ph.height - ch) * 0.45)
+        img.paste(ph.crop((ox, oy, ox + cw, oy + ch)).resize((W, H), Image.BILINEAR))
+        img.paste(BLACK, (0, 0), SHADE)
+    else: img.paste(STUDIO)
+    sub = " · ".join(x for x in [s.get("location", ""), s.get("source", "")] if x)
+    lower_third(d, s.get("kicker", ""), s["title"], sub, t - t0)
+    if s.get("stat"):
+        a = ease((t - t0 - 1.2) / 0.5) * (1 - ease((t - s["dur"] + 0.8) / 0.4))
+        if a > 0:
+            x = W - 60 - 300 * a
+            d.rectangle((x, 130, x + 300, 250), fill=NAVY + (int(225 * a),))
+            d.rectangle((x, 130, x + 300, 136), fill=GOLD + (int(255 * a),))
+            T(d, (x + 20, 150), "KEY FIGURE", F(16), GOLD, a)
+            T(d, (x + 20, 178), s["stat"], F(min(52, 420 / max(3, len(s["stat"])))), WHITE, a)
+
+def seg_story(img, d, s, t):
+    t0 = min(4.5, s["dur"] * 0.38)
+    if t < t0: studio_shot(img, d, s, t)
+    else: report_shot(img, d, s, t, t0)
+
+def seg_markets(img, d, s, t):
+    img.paste(STUDIO)
+    T(d, (60, 120), "MARKETS", F(20), GOLD, ease(t / 0.4))
+    T(d, (60, 146), "The numbers this morning", F(40), WHITE, ease(t / 0.5))
+    ser = s.get("chart") or []
+    x0, y0, cw, ch = 60, 220, 640, 380
+    d.rectangle((x0, y0, x0 + cw, y0 + ch), fill=NAVY + (220,))
+    T(d, (x0 + 20, y0 + 16), s.get("chart_label", ""), F(20, False), MUTED)
+    if len(ser) > 2:
+        lo, hi = min(ser), max(ser); r = (hi - lo) or 1
+        pts = [(x0 + 30 + (cw - 60) * k / (len(ser) - 1), y0 + 70 + (ch - 110) * (1 - (v - lo) / r)) for k, v in enumerate(ser)]
+        q = inout((t - 0.5) / 3.0); n = max(2, int(len(pts) * q))
+        if q > 0:
+            d.polygon(pts[:n] + [(pts[n - 1][0], y0 + ch - 20), (pts[0][0], y0 + ch - 20)], fill=GOLD + (40,))
+            d.line(pts[:n], fill=GOLD + (255,), width=4, joint="curve")
+            ex, ey = pts[n - 1]; d.ellipse((ex - 7, ey - 7, ex + 7, ey + 7), fill=GOLD + (255,))
+            if q >= 1: T(d, (ex - 6, ey - 40), s.get("chart_last", ""), F(26), WHITE, ease((t - 3.5) / 0.4), "ra")
+    for k, m in enumerate(s["tiles"][:4]):
+        a = ease((t - 0.8 - 0.4 * k) / 0.5)
+        if a <= 0: continue
+        y = 220 + k * 97; x = 730 + 40 * (1 - a)
+        d.rectangle((x, y, W - 60, y + 85), fill=NAVY + (int(225 * a),))
+        d.rectangle((x, y, x + 6, y + 85), fill=GOLD + (int(255 * a),))
+        T(d, (x + 22, y + 42), m["label"], F(22, False), MUTED, a, "lm")
+        T(d, (x + 330, y + 42), m["fmt"].format(m["value"]), F(30), WHITE, a, "rm")
+        if m.get("chg") is not None:
+            up = m["chg"] >= 0
+            T(d, (W - 80, y + 42), ("▲ +" if up else "▼ ") + f"{m['chg']:.1f}%", F(24), GREEN if up else DOWN, a, "rm")
+
+def seg_events(img, d, s, t):
+    img.paste(STUDIO)
+    T(d, (60, 120), "THE WEEK AHEAD", F(20), GOLD, ease(t / 0.4))
+    T(d, (60, 146), "On the calendar", F(40), WHITE, ease(t / 0.5))
+    ev = s["events"][:3]; n = len(ev); cw = (W - 120 - 30 * (n - 1)) / max(1, n)
+    for k, e in enumerate(ev):
+        a = ease((t - 0.5 - 0.6 * k) / 0.5)
+        if a <= 0: continue
+        x = 60 + k * (cw + 30); y = 230 + 40 * (1 - a)
+        d.rectangle((x, y, x + cw, y + 340), fill=NAVY + (int(225 * a),))
+        d.rectangle((x, y, x + cw, y + 120), fill=RED + (int(255 * a),))
+        T(d, (x + 24, y + 60), e["d"], F(66), WHITE, a, "lm")
+        T(d, (x + 24 + F(66).getlength(e["d"]) + 14, y + 60), e["m"], F(28), WHITE, a, "lm")
+        for j, ln in enumerate(wrap(e["text"], F(26), cw - 48)[:5]): T(d, (x + 24, y + 145 + j * 36), ln, F(26), WHITE, a)
+        if e.get("when"): T(d, (x + 24, y + 305), e["when"], F(18, False), MUTED, a)
+
+def seg_otd(img, d, s, t):
+    if s["photo"] is not None:
+        ph = s["photo"]; z = 1 + 0.08 * inout(t / s["dur"]); cw, ch = int(ph.width / z), int(ph.height / z)
+        img.paste(ph.crop(((ph.width - cw) // 2, (ph.height - ch) // 2, (ph.width - cw) // 2 + cw, (ph.height - ch) // 2 + ch)).resize((W, H), Image.BILINEAR))
+        img.paste(BLACK, (0, 0), SHADE)
+    else: img.paste(STUDIO)
+    T(d, (60, 140), "ON THIS DAY", F(22), GOLD, ease(t / 0.5), stroke=2)
+    T(d, (60, 170), s["year"], F(120), WHITE, ease((t - 0.2) / 0.6), stroke=3)
+    lower_third(d, "ARCHIVE", s["text"], "", t, 0.8)
+
+def seg_outro(img, d, s, t):
+    img.paste(STUDIO)
+    a = ease(t / 0.6)
+    d.rectangle((W / 2 - 290, 270, W / 2 - 210, 350), fill=RED + (int(255 * a),))
+    T(d, (W / 2 - 250, 310), "BD", F(40), WHITE, a, "mm")
+    T(d, (W / 2 - 190, 290), "BUSINESS DESK", F(48), WHITE, a, "lm")
+    T(d, (W / 2 - 188, 338), "Back tomorrow at 08:30", F(24, False), GOLD, ease((t - 0.4) / 0.5), "lm")
+    T(d, (W / 2, 420), "Every story, chart and the full audio in the app", F(22, False), MUTED, ease((t - 0.8) / 0.5), "mm")
+
+SEG = {"intro": seg_intro, "story": seg_story, "markets": seg_markets, "events": seg_events, "otd": seg_otd, "outro": seg_outro}
+
+def render(si, t, tt):
+    s = segs[si]
+    img = Image.new("RGB", (W, H), NAVY)
+    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(layer)
+    CAP["y"] = H - 92
+    SEG[s["kind"]](img, d, s, t)
+    full = s["kind"] not in ("intro", "outro")
+    if s["kind"] != "intro": captions(d, s, t)
+    bug(d, full);
+    if full: ticker(d, tt)
+    return img, layer
+
+STING = 0.6
+ff = subprocess.Popen(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+                       "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", OUT], stdin=subprocess.PIPE)
+frames = int(math.ceil(TOTAL * FPS)); si = 0
+for fi in range(frames):
+    tt = fi / FPS
+    while si < len(segs) - 1 and tt >= starts[si + 1]: si += 1
+    t = tt - starts[si]
+    img, layer = render(si, t, tt)
+    d = ImageDraw.Draw(layer)
+    # logo wipe across every cut: first half at the end of a segment, second half at the start of the next
+    if si > 0 and t < STING / 2: stinger(d, 0.5 + t / STING)
+    elif si < len(segs) - 1 and segs[si]["dur"] - t < STING / 2: stinger(d, (STING / 2 - (segs[si]["dur"] - t)) / STING)
+    frame = Image.alpha_composite(img.convert("RGBA"), layer).convert("RGB")
+    ff.stdin.write(frame.tobytes())
+ff.stdin.close(); ff.wait()
+
+# ---- music: soft news bed, royalty-free, made here -----------------------------------------------
+SR = 22050; N = int((TOTAL + 1) * SR)
+try:
+    import numpy as np
+    out = np.zeros(N)
+    def add(sig, at):
+        a = int(at * SR); b = min(N, a + len(sig))
+        if 0 <= a < N: out[a:b] += sig[:b - a]
+    hz = lambda m: 440 * 2 ** ((m - 69) / 12)
+    BPM = 92; BEAT = 60 / BPM; bar = BEAT * 4
+    prog = [(50, 57, 62, 65), (46, 53, 58, 62), (48, 55, 60, 64), (45, 52, 57, 61)]     # Dm  Bb  C  A
+    pdur = np.arange(int(bar * SR)) / SR; env = np.minimum(1, pdur / 0.3) * np.minimum(1, (pdur[-1] - pdur) / 0.3)
+    pk = np.arange(int(0.5 * SR)) / SR; tick = np.sin(2 * np.pi * 1800 * pk) * np.exp(-pk * 60) * 0.03
+    kd = np.arange(int(0.25 * SR)) / SR; kick = np.sin(2 * np.pi * np.cumsum(50 + 60 * np.exp(-kd * 30)) / SR) * np.exp(-kd * 14) * 0.35
+    k = 0; at = 0.0
+    while at < TOTAL + 1:
+        ch = prog[k % 4]
+        add(sum(np.sin(2 * np.pi * hz(m) * pdur) for m in ch[1:]) * 0.035 * env, at)
+        add(np.sin(2 * np.pi * hz(ch[0] - 12) * pdur) * 0.10 * env, at)
+        for b in range(4):
+            add(kick, at + b * BEAT)
+            for h in range(2): add(tick, at + b * BEAT + h * BEAT / 2)
+            add((np.sin(2 * np.pi * hz(ch[1 + b % 3] + 12) * pk)) * np.exp(-pk * 8) * 0.05, at + b * BEAT + BEAT / 2)
+        at += bar; k += 1
+    # opening sting
+    sd = np.arange(int(1.5 * SR)) / SR
+    add(sum(np.sin(2 * np.pi * hz(m + 12) * sd) for m in prog[0]) * np.exp(-sd * 2.2) * 0.08, 0.4)
+    fade = np.ones(N); fl = int(2 * SR); fade[-fl:] = np.linspace(1, 0, fl)
+    out = np.tanh(out * 1.1) * 0.85 * fade
+    pcm = (np.clip(out, -1, 1) * 32767).astype("<i2").tobytes()
+except ImportError:
+    pcm = b"\x00\x00" * N
+with wave.open(MUSIC, "wb") as wf:
+    wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(SR); wf.writeframes(pcm)
+print(f"render: {frames} frames, {TOTAL:.1f} s (TV 16:9)")

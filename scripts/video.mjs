@@ -126,7 +126,7 @@ const SC = ai || fallbackScript();
 console.log("video: script by " + (ai ? "AI" : "template"));
 const segs = [
   { kind: "intro", say: SC.intro },
-  ...S.map((s, i) => ({ kind: "story", i, title: clean(s.title), kicker: KICK[s.cat] || String(s.cat || "").toUpperCase(), location: clean(SC.stories[i].location) || LOC[s.cat] || "",
+  ...S.map((s, i) => ({ kind: "story", i, title: clean(s.title), source: s.source || "", kicker: KICK[s.cat] || String(s.cat || "").toUpperCase(), location: clean(SC.stories[i].location) || LOC[s.cat] || "",
     img: s.img || "", ...stat(s), say: clean(SC.stories[i].text) })),
   ...(tiles.length && SC.markets ? [{ kind: "markets", tiles, chart, chart_label: "USD / XAF · last 30 days", chart_last: usd ? usd.value.toFixed(1) : "", say: clean(SC.markets) }] : []),
   ...(events.length && SC.events ? [{ kind: "events", events, say: clean(SC.events) }] : []),
@@ -207,7 +207,7 @@ for (const [k, s] of segs.entries()) {
 // Render frames, then add the narration
 const plan = { fonts: { bold: fontFile(true), regular: fontFile(false) }, day, day_short: dayShort, n: S.length, ticker: tickerText(), segments: segs.map(({ mp3, say, ...x }) => x) };
 await fs.writeFile(path.join(OUT, "plan.json"), JSON.stringify(plan));
-execFileSync("python3", [path.join(ROOT, "scripts", "render_video.py"), path.join(OUT, "plan.json"), path.join(OUT, "video.mp4"), path.join(OUT, "music.wav")], { stdio: ["ignore", "inherit", "inherit"] });
+execFileSync("python3", [path.join(ROOT, "scripts", "render_tv.py"), path.join(OUT, "plan.json"), path.join(OUT, "video.mp4"), path.join(OUT, "music.wav")], { stdio: ["ignore", "inherit", "inherit"] });
 const ains = segs.flatMap(s => ["-i", s.mp3]);
 const n = segs.length;
 const af = segs.map((s, k) => `[${k}:a]aresample=44100,apad=whole_dur=${s.dur}[a${k}]`).join(";") + ";" + segs.map((s, k) => `[a${k}]`).join("") + `concat=n=${n}:v=0:a=1,volume=1.6[voice];` +
