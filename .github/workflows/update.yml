@@ -93,8 +93,8 @@ jobs:
           if [ -f data/wa.json ]; then git add data/wa.json; fi
           git diff --cached --quiet && echo "No change" && exit 0
           git commit -m "Brief $(date -u +'%Y-%m-%d %H:%M') UTC"
-          git pull --rebase -q || true
-          git push
+          for i in 1 2 3; do git pull --rebase --autostash -q -X theirs && git push && exit 0; sleep 5; done
+          exit 1
       - name: Warn the phone if the morning build failed
         if: failure()
         continue-on-error: true
