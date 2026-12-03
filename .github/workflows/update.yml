@@ -64,8 +64,9 @@ jobs:
           node scripts/push.mjs
       - name: Make the video report
         continue-on-error: true
-        timeout-minutes: 12
+        timeout-minutes: 20
         env:
+          BD_TEST_WEEKLY: ${{ github.event_name == 'push' && '1' || '' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
         run: |
@@ -74,11 +75,14 @@ jobs:
             command -v ffprobe >/dev/null || { sudo apt-get update -qq >/dev/null; sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-dejavu-core >/dev/null; }
             python3 -c "import PIL, numpy" 2>/dev/null || pip install -q --break-system-packages pillow numpy >/dev/null 2>&1 || pip install -q pillow numpy >/dev/null 2>&1
             node scripts/video.mjs 2>&1 | tail -20 | tee /tmp/bd-run.log || true
+            # Friday evening: also the week-in-review video
+            if BD_WEEKLY=1 node scripts/video.mjs --check >/dev/null 2>&1; then BD_WEEKLY=1 node scripts/video.mjs 2>&1 | tail -5 | tee -a /tmp/bd-run.log || true; fi
           fi
       - name: Send the Morning Brief on WhatsApp
         continue-on-error: true
         timeout-minutes: 20
         env:
+          BD_TEST_WEEKLY: ${{ github.event_name == 'push' && '1' || '' }}
           WA_TOKEN: ${{ secrets.WA_TOKEN }}
           WA_PHONE_ID: ${{ secrets.WA_PHONE_ID }}
           WA_WABA_ID: ${{ secrets.WA_WABA_ID }}

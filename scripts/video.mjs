@@ -7,9 +7,12 @@ import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
-const OUT = "/tmp/bd-video";
+// BD_WEEKLY=1 → the Friday "Week in review" edition (B.weekly), written to /tmp/bd-week
+const WEEK = !!process.env.BD_WEEKLY;
+const OUT = WEEK ? "/tmp/bd-week" : "/tmp/bd-video";
 const B = JSON.parse(await fs.readFile(path.join(ROOT, "data", "brief.json"), "utf8"));
-const S = ((B.summary && B.summary.en) || []).slice(0, 9);
+const S = WEEK ? ((B.weekly && B.weekly.stories) || []).slice(0, 5).map(x => ({ cat: x.cat, title: (x.t && x.t.en) || "", detail: (x.why && x.why.en) || "", impact: "", source: x.source || "", img: x.img || "" }))
+               : ((B.summary && B.summary.en) || []).slice(0, 9);
 if (S.length < 3) { console.log("video: not enough stories"); process.exit(1); }
 // Only when WhatsApp is about to send: the morning edition (once a day, from 08:00 Brazzaville) or a manual / run-now test
 {
@@ -17,8 +20,10 @@ if (S.length < 3) { console.log("video: not enough stories"); process.exit(1); }
   const now = new Date(), m = now.getUTCHours() * 60 + now.getUTCMinutes(), today = now.toISOString().slice(0, 10);
   const manual = ["workflow_dispatch", "push"].includes(process.env.GITHUB_EVENT_NAME) || process.env.BD_FAKE_TTS;
   const fresh = B.summary_at && Date.now() - new Date(B.summary_at) < 8 * 36e5;
-  const due = B.edition === "morning" ? st.sentDay !== today && m >= 7 * 60 && m < 11 * 60 : st.sentEve !== today && m >= 18 * 60 && m < 22 * 60;
-  if (!manual && !(fresh && due)) { console.log("video: not needed now"); process.exit(1); }
+  const due = WEEK ? (now.getUTCDay() === 5 && B.edition === "evening" && B.weekly && st.weekSent !== B.weekly.week && m >= 18 * 60 && m < 22 * 60)
+    : B.edition === "morning" ? st.sentDay !== today && m >= 7 * 60 && m < 11 * 60 : st.sentEve !== today && m >= 18 * 60 && m < 22 * 60;
+  if (WEEK && manual && !process.env.BD_TEST_WEEKLY && !process.env.BD_FAKE_TTS) { console.log("video: weekly not needed now"); process.exit(1); }
+  if (!manual && !((fresh || WEEK) && due)) { console.log("video: not needed now"); process.exit(1); }
 }
 if (process.argv.includes("--check")) process.exit(0);   // the workflow asks "is a video needed?" before installing ffmpeg
 await fs.rm(OUT, { recursive: true, force: true }); await fs.mkdir(OUT, { recursive: true });
@@ -67,6 +72,12 @@ const mk = [];
 if (M.usdxaf) mk.push(`the dollar at ${Math.round(M.usdxaf.value)} CFA francs${dirw(M.usdxaf.change_pct)}`);
 if (M.brent) mk.push(`Brent crude at ${M.brent.value.toFixed(0)} dollars a barrel${dirw(M.brent.change_pct)}`);
 if (M.gold) mk.push(`gold at ${Math.round(M.gold.value).toLocaleString("en-US")} dollars an ounce`);
+if (WEEK) {   // the week's moves instead of today's
+  const W = Object.fromEntries(((B.weekly && B.weekly.moves) || []).map(x => [x.id, x]));
+  for (const t of tiles) { const id = { "USD / XAF": "usdxaf", "EUR / USD": "eurusd", "Brent ($/bbl)": "brent", "Gold ($/oz)": "gold" }[t.label]; const w = W[id]; if (w) { t.prev = w.from; t.value = w.to; t.chg = w.pct; } }
+  mk.length = 0;
+  for (const [id, name] of [["usdxaf", "the dollar"], ["brent", "Brent crude"], ["gold", "gold"], ["eurusd", "the euro"]]) { const w = W[id]; if (w) mk.push(`${name} ${w.pct >= 0 ? "up" : "down"} ${Math.abs(w.pct).toFixed(1)} percent`); }
+}
 
 // Events
 const today = new Date().toISOString().slice(0, 10);
@@ -101,14 +112,14 @@ function fallbackScript() {
 async function aiScript() {
   const key = process.env.GEMINI_API_KEY; if (!key) return null;
   const facts = S.map((s, i) => `${i + 1}. [${s.cat}] ${s.title} — ${clean(s.detail)} (Why it matters: ${clean(s.impact)}) Source: ${s.source || "?"}`).join("\n");
-  const prompt = `You are the scriptwriter of the ${B.edition === "evening" ? "EVENING edition (a recap of today's news, said in the evening)" : "MORNING edition"} of a short TV business reportage for Rayan, a CFO in Brazzaville (Republic of Congo). Write the voice-over as one flowing report, calm and professional like a BBC or France 24 news package — NOT a numbered list. Link stories with natural transitions ("Meanwhile, in Brazzaville…", "Across the CEMAC region…", "On the global stage…"). Use only the facts below; do not invent numbers. Say numbers the way a presenter would ("eighteen point two billion CFA francs"). About 320-350 words in total.
+  const prompt = `You are the scriptwriter of the ${WEEK ? "WEEK IN REVIEW edition (Friday evening: the five stories that mattered most this week, and what to watch next week)" : B.edition === "evening" ? "EVENING edition (a recap of today's news, said in the evening)" : "MORNING edition"} of a short TV business reportage for Rayan, a CFO in Brazzaville (Republic of Congo). Write the voice-over as one flowing report, calm and professional like a BBC or France 24 news package — NOT a numbered list. Link stories with natural transitions ("Meanwhile, in Brazzaville…", "Across the CEMAC region…", "On the global stage…"). Use only the facts below; do not invent numbers. Say numbers the way a presenter would ("eighteen point two billion CFA francs"). About ${WEEK ? "230-260" : "320-350"} words in total.
 
 STORIES:\n${facts}
-MARKETS: ${mk.join("; ")}
+MARKETS${WEEK ? " (change over the week)" : ""}: ${mk.join("; ")}
 COMING UP: ${events.map(e => e.say).join("; ") || "none"}
 ON THIS DAY: ${otd ? otd.year + ": " + otd.text : "none"}
 
-Return ONLY JSON: {"intro": "greet Rayan by name, name the day (${weekday}), one sentence teasing the main story", "stories": [{"text": "25-32 words for story 1", "location": "short place tag, e.g. Brazzaville, Congo"}, ... one per story, same order, ${S.length} items], "markets": "20-30 words", "events": "15-25 words", "onthisday": "one sentence, 15-25 words, starting \"And on this day in <year>\"", "outro": "short sign-off"}`;
+Return ONLY JSON: {"intro": "${WEEK ? "greet Rayan, say this is the week in review, one sentence on the week's big theme" : "greet Rayan by name, name the day (${weekday}), one sentence teasing the main story"}", "stories": [{"text": "${WEEK ? "35-42" : "25-32"} words for story 1", "location": "short place tag, e.g. Brazzaville, Congo"}, ... one per story, same order, ${S.length} items], "markets": "20-30 words", "events": "15-25 words", "onthisday": "one sentence, 15-25 words, starting \"And on this day in <year>\"", "outro": "short sign-off"}`;
   for (const model of [process.env.GEMINI_MODEL, "gemini-flash-latest", "gemini-flash-lite-latest"].filter(Boolean)) {
     try {
       const r = await fetch("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", { method: "POST", signal: AbortSignal.timeout(60000),
@@ -131,7 +142,7 @@ const segs = [
     img: s.img || "", ...stat(s), say: clean(SC.stories[i].text) })),
   ...(tiles.length && SC.markets ? [{ kind: "markets", tiles, chart, chart_label: "USD / XAF · last 30 days", chart_last: usd ? usd.value.toFixed(1) : "", say: clean(SC.markets) }] : []),
   ...(events.length && SC.events ? [{ kind: "events", events, say: clean(SC.events) }] : []),
-  ...(otd ? [{ kind: "otd", year: String(otd.year), text: otd.text, img: otd.img, say: clean(SC.onthisday) || `And on this day in ${otd.year}: ${otd.text}` }] : []),
+  ...(otd && !WEEK ? [{ kind: "otd", year: String(otd.year), text: otd.text, img: otd.img, say: clean(SC.onthisday) || `And on this day in ${otd.year}: ${otd.text}` }] : []),
   { kind: "outro", say: clean(SC.outro) || "That's the report." }
 ];
 const tickerText = () => tiles.map(m => `${m.label} ${pyfmt(m.fmt, m.value)}${m.chg == null ? "" : (m.chg >= 0 ? "  ▲ +" : "  ▼ ") + m.chg.toFixed(1) + "%"}`);
@@ -207,7 +218,7 @@ for (const [k, s] of segs.entries()) {
 
 // Render frames, then add the narration
 const EVE = B.edition === "evening";
-const plan = { edition_label: EVE ? "EVENING EDITION" : "MORNING EDITION", time_label: EVE ? "19:30 BRAZZAVILLE" : "08:30 BRAZZAVILLE", next: EVE ? "Back tomorrow at 08:30" : "Back tonight at 19:30", fonts: { bold: fontFile(true), regular: fontFile(false) }, day, day_short: dayShort, n: S.length, ticker: tickerText(), segments: segs.map(({ mp3, say, ...x }) => x) };
+const plan = { edition_label: WEEK ? "WEEK IN REVIEW" : EVE ? "EVENING EDITION" : "MORNING EDITION", time_label: WEEK ? "FRIDAY EVENING" : EVE ? "19:30 BRAZZAVILLE" : "08:30 BRAZZAVILLE", next: WEEK ? "Back Monday at 08:30" : EVE ? "Back tomorrow at 08:30" : "Back tonight at 19:30", fonts: { bold: fontFile(true), regular: fontFile(false) }, day, day_short: dayShort, n: S.length, ticker: tickerText(), segments: segs.map(({ mp3, say, ...x }) => x) };
 await fs.writeFile(path.join(OUT, "plan.json"), JSON.stringify(plan));
 execFileSync("python3", [path.join(ROOT, "scripts", "render_tv.py"), path.join(OUT, "plan.json"), path.join(OUT, "video.mp4"), path.join(OUT, "music.wav")], { stdio: ["ignore", "inherit", "inherit"] });
 const ains = segs.flatMap(s => ["-i", s.mp3]);

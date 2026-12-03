@@ -62,17 +62,32 @@ async function exampleHandle(buf, type, name) {   // a sample file Meta reviews 
 
 // Templates (variables can't contain line breaks and can't start or end the text)
 const T = {
-  daily: { name: "business_desk_daily_report_v3", header: "VIDEO",
-    text: "☀️ *Good morning, Rayan!* · {{1}}\n\n💡 _{{2}}_\n\n📰 *TOP STORIES*\n1️⃣ {{3}}\n2️⃣ {{4}}\n3️⃣ {{5}}\n4️⃣ {{6}}\n5️⃣ {{7}}\n6️⃣ {{8}}\n7️⃣ {{9}}\n8️⃣ {{10}}\n9️⃣ {{11}}\n\n📊 *MARKETS*\n💵 {{12}}\n💶 {{13}}\n🛢️ {{14}}\n🥇 {{15}}\n\n🗓️ *COMING UP*\n📌 {{16}}\n📌 {{17}}\n\n📜 *ON THIS DAY*\n{{18}}\n\n🎬 Watch your video report above 👆",
-    example: ["Wednesday 2 December", "Markets weigh a possible Fed hike while CEMAC debt keeps rising.", "🌐 Fed rate hikes expected in 2027", "🌍 Nigeria growth approaches 5% in Q3",
-      "🇨🇬 Congo misses target despite raising 18.2bn FCFA", "🏦 COBAC fines a bank and dismisses executives", "🌐 Euro zone banks face oil shock risks", "💻 Chipmakers lift 2027 outlook", "🥤 Coca-Cola bets on emerging markets", "🇨🇬 Congo customs revenue rises 12%", "💼 BEAC keeps its key rate at 4.5%",
+  daily: { name: "business_desk_report_part1", header: "VIDEO",
+    text: "☀️ *Good morning, Rayan!* · {{1}}\n\n💡 _{{2}}_\n\n📰 *TOP STORIES*\n\n1️⃣ *{{3}}*\n• {{4}}\n\n2️⃣ *{{5}}*\n• {{6}}\n\n3️⃣ *{{7}}*\n• {{8}}\n\n4️⃣ *{{9}}*\n• {{10}}\n\n5️⃣ *{{11}}*\n• {{12}}\n\n⬇️ More stories, markets and the calendar below",
+    example: ["Thursday 3 December", "Congo raises fresh funds while CEMAC debt keeps rising.",
+      "🇨🇬 Congo raises 18.2bn FCFA on the BEAC market", "The Treasury fell short of its 25bn target as banks stayed cautious.",
+      "🥤 Coca-Cola bets on emerging markets", "The group expects Africa and Asia to lead volume growth in 2027.",
+      "💻 Apple and Anthropic call for encryption overhaul", "They warn AI tools are making older encryption easier to break.",
+      "🏦 COBAC fines a bank 195m FCFA", "The regulator also dismissed two microfinance executives over compliance failures.",
+      "🇱🇧 Lebanon reconstruction bill tops $11bn", "The World Bank estimate covers housing, power and transport damage."] },
+  part2: { name: "business_desk_report_part2",
+    text: "📰 *MORE STORIES*\n\n6️⃣ *{{1}}*\n• {{2}}\n\n7️⃣ *{{3}}*\n• {{4}}\n\n8️⃣ *{{5}}*\n• {{6}}\n\n9️⃣ *{{7}}*\n• {{8}}\n\n📊 *MARKETS*\n💵 {{9}}\n💶 {{10}}\n🛢️ {{11}}\n🥇 {{12}}\n\n🗓️ *COMING UP*\n📌 {{13}}\n📌 {{14}}\n\n📜 *ON THIS DAY*\n{{15}}\n\n📲 Full stories and the audio brief are in Business Desk.",
+    example: ["🇨🇬 CAR cuts its budget deficit to 9.3% of GDP", "Growth slowed but spending cuts narrowed the gap.", "🥤 PET resin prices rise in Asia", "Feedstock costs pushed bottle-grade PET up 3% this month.",
+      "💻 Nvidia keeps key tech abroad for Mellanox approval", "The concession cleared the way for Chinese approval.", "💼 BEAC injects 800bn FCFA into banks", "Banks keep bidding heavily for central bank liquidity.",
       "USD/XAF 605.1 ▲ +0.4%", "EUR/USD 1.084 ▼ -0.4%", "Brent $92.7 ▼ -2.2%", "Gold $3,691 ▲ +1.7%", "9 Dec · Fed rate decision (20:00 Brazzaville)", "BEAC policy committee · date to be announced",
       "1989 · Malaysia and the Malayan Communist Party sign a peace accord"] },
+  alert: { name: "business_desk_alert",
+    text: "🚨 *Business Desk alert*\n\n*{{1}}*\n{{2}}\n\nMore in Business Desk.",
+    example: ["USD/XAF jumps 1.3% today", "The dollar is at 613.4 CFA francs, its strongest level this month."] },
+  weekly: { name: "business_desk_week_review", header: "VIDEO",
+    text: "📅 *Week in review* · {{1}}\n\n💡 _{{2}}_\n\n🏆 *THE WEEK'S TOP 5*\n1️⃣ {{3}}\n2️⃣ {{4}}\n3️⃣ {{5}}\n4️⃣ {{6}}\n5️⃣ {{7}}\n\n📊 *THE WEEK IN MARKETS*\n{{8}}\n\n🎬 Your week-in-review video is above. Have a good weekend!",
+    example: ["Week of 23–27 November", "Regional borrowing costs climbed as CEMAC states raced to refinance.", "🇨🇬 BDEAC cleared to raise 298bn FCFA more", "🥤 Coca-Cola bets on emerging markets", "💻 Nvidia keeps key tech abroad",
+      "🏦 COBAC fines a bank 195m FCFA", "🇱🇧 Lebanon reconstruction bill tops $11bn", "USD/XAF +0.3% · EUR/USD -0.3% · Brent -2.5% · Gold +4.1%"] },
   notice: { name: "business_desk_notice", text: "Business Desk update: {{1}} We will send the Morning Brief here as soon as it is ready.",
     example: ["this morning's brief is delayed and will retry automatically."] }
 };
-T.evening = { ...T.daily, name: "business_desk_evening_report",
-  text: T.daily.text.replace("☀️ *Good morning, Rayan!*", "🌙 *Good evening, Rayan!*").replace("📰 *TOP STORIES*", "📰 *TODAY'S STORIES*").replace("🎬 Watch your video report above 👆", "🎬 Watch tonight's video report above 👆") };
+T.evening = { ...T.daily, name: "business_desk_evening_part1",
+  text: T.daily.text.replace("☀️ *Good morning, Rayan!*", "🌙 *Good evening, Rayan!*").replace("📰 *TOP STORIES*", "📰 *TODAY'S STORIES*") };
 // Two editions a day, each covering its own period
 const SLOTS = {
   morning: { at: 7 * 60 + 30, until: 11 * 60, key: "sentDay", tpl: T.daily, hhmm: "08:30" },
@@ -136,28 +151,83 @@ while (EV.length < 2) EV.push("—");
 const tk = (B.takeaway && B.takeaway.en) || (S[0] && (S[0].detail || S[0].title)) || "";
 const storyLine = (s) => s ? `${EMO[s.cat] || "📰"} ${clean(s.title, 80)}` : "—";
 
+const bullet = (s, n) => { const d = String(s && s.detail || "").replace(/\s+/g, " ").trim(); const m = d.match(/^.{30,}?[.!?](\s|$)/); return clean(m ? m[0] : d, n); };
+const head = (s, n) => s ? `${EMO[s.cat] || "📰"} ${clean(s.title, n)}` : "—";
+
+// Two messages (WhatsApp allows 1,024 characters per message): 1) the video with stories 1-5, 2) stories 6-9, markets, calendar
 async function dailyPackage(slot) {
   const TPL = slot.tpl;
-  // fit everything in one message (WhatsApp caption limit: 1024 characters) by shortening titles if needed
-  let n = 80, params, plain;
-  for (; n >= 34; n -= 4) {
-    params = [day, clean(tk, n * 2.4), ...[0, 1, 2, 3, 4, 5, 6, 7, 8].map(k => S[k] ? `${EMO[S[k].cat] || "📰"} ${clean(S[k].title, n)}` : "—"), mUsd, mEur, mBrent, mGold, EV[0], EV[1], otdLine(n + 30)];
-    plain = fill(TPL, params).replace("🎬 Watch your video report above 👆", `📲 ${APP}`);
-    if (plain.length <= 1024) break;
+  let n = 84, p1, p2, t1, t2;
+  for (; n >= 36; n -= 4) {
+    p1 = [day, clean(tk, 200), ...[0, 1, 2, 3, 4].flatMap(k => [head(S[k], n), S[k] ? bullet(S[k], n + 30) : "—"])];
+    p2 = [...[5, 6, 7, 8].flatMap(k => [head(S[k], n), S[k] ? bullet(S[k], n + 30) : "—"]), mUsd, mEur, mBrent, mGold, EV[0], EV[1], otdLine(n + 20)];
+    t1 = fill(TPL, p1); t2 = fill(T.part2, p2) + `\n${APP}`;
+    if (t1.length <= 1024 && t2.length <= 1024) break;
   }
   let buf = null; try { buf = await fs.readFile(VIDEO); } catch { console.log("whatsapp: no video, sending text only"); }
-  let status = "?"; try { status = await templateStatus(TPL, buf && { buf, type: "video/mp4", name: "business-desk-report.mp4" }); } catch (e) { console.log("whatsapp: template: " + e.message); }
+  let s1 = "?", s2 = "?";
+  try { s1 = await templateStatus(TPL, buf && { buf, type: "video/mp4", name: "business-desk-report.mp4" }); } catch (e) { console.log("whatsapp: template: " + e.message); }
+  try { s2 = await templateStatus(T.part2); } catch (e) { console.log("whatsapp: template: " + e.message); }
   const id = buf ? await uploadMedia(buf, "video/mp4", "business-desk-report.mp4") : null;
-  if (status === "APPROVED" && id) {
+  if (s1 === "APPROVED" && s2 === "APPROVED" && id) {
     await msg({ type: "template", template: { name: TPL.name, language: { code: "en" }, components: [
       { type: "header", parameters: [{ type: "video", video: { id } }] },
-      { type: "body", parameters: params.map(text => ({ type: "text", text })) }] } });
-    console.log("whatsapp: daily report sent (template)"); return;
+      { type: "body", parameters: p1.map(text => ({ type: "text", text })) }] } });
+    await msg({ type: "template", template: { name: T.part2.name, language: { code: "en" }, components: [
+      { type: "body", parameters: p2.map(text => ({ type: "text", text })) }] } });
+    console.log("whatsapp: report sent (templates)");
+  } else {
+    if (id) await msg({ type: "video", video: { id, caption: t1 } }); else await msg({ type: "text", text: { body: t1, preview_url: false } });
+    await msg({ type: "text", text: { body: t2, preview_url: false } });
+    console.log(`whatsapp: report sent as normal messages (templates ${s1}/${s2}, ${t1.length}+${t2.length} chars)`);
   }
-  if (id && plain.length <= 1024) await msg({ type: "video", video: { id, caption: plain } });       // one message: video + text
-  else { if (id) await msg({ type: "video", video: { id } }); await msg({ type: "text", text: { body: plain, preview_url: false } }); }
   st.videoDay = today;
-  console.log(`whatsapp: daily report sent as normal message (template ${status}, ${plain.length} chars)`);
+}
+
+// Breaking alerts between the two reports: big market moves, a BEAC rate change, a major Congo / PET story.
+// At most 3 a day, 07:00-21:00 Brazzaville, never in the 20 minutes around a report.
+const MOVES = { usdxaf: ["USD/XAF", 1, v => v.toFixed(1)], eurusd: ["EUR/USD", 1, v => v.toFixed(4)], brent: ["Brent", 5, v => "$" + v.toFixed(2)], gold: ["Gold", 3, v => "$" + Math.round(v).toLocaleString("en-US")] };
+const MAJOR = /\b(BEAC|COBAC|taux directeur|policy rate|IMF|FMI|d[ée]valuation|loi de finances|finance law|collectif budg[ée]taire|default|d[ée]faut de paiement|eurobond|[ée]tat d'urgence|state of emergency|coup d'[ée]tat|coup attempt|PET (resin )?prices?|prix du PET|r[ée]sine PET|p[ée]nurie|shortage|gr[èe]ve g[ée]n[ée]rale|general strike|droits de douane|customs dut(y|ies)|TVA|VAT rate|carburant|fuel price)\b/i;
+async function alerts() {
+  if (m < 6 * 60 || m >= 20 * 60) return;
+  if (Object.values(SLOTS).some(x => Math.abs(m - x.at) < 20)) return;
+  if (!st.alerts || st.alerts.day !== today) st.alerts = { day: today, n: 0, keys: [] };
+  const A = st.alerts, out = [];
+  for (const x of B.markets || []) {
+    const r = MOVES[x.id]; if (!r || !isFinite(x.change_pct)) continue;
+    const c = x.change_pct, key = "m:" + x.id;
+    if (Math.abs(c) >= r[1] && !A.keys.includes(key))
+      out.push({ key, title: `${r[0]} ${c > 0 ? "jumps" : "drops"} ${Math.abs(c).toFixed(1)}% today`, text: `Now at ${r[2](x.value)}${isFinite(x.prev) ? `, from ${r[2](x.prev)} at the last close` : ""}.` });
+  }
+  const beac = (B.static_rates || []).find(x => x.id === "beac");
+  if (beac) {
+    if (st.beacRate != null && beac.value !== st.beacRate && !A.keys.includes("beac"))
+      out.push({ key: "beac", title: `BEAC ${beac.value > st.beacRate ? "raises" : "cuts"} its policy rate to ${beac.value}%`, text: `The TIAO moves from ${st.beacRate}% to ${beac.value}%. Watch bank lending rates and treasury costs.` });
+    st.beacRate = beac.value;
+  }
+  if (!A.keys.some(k => k.startsWith("n:"))) {
+    const seen = st.alertUrls || [];
+    const hit = (B.news || []).filter(x => ["congo", "cfo", "bev", "lebanon"].includes(x.cat) && Date.now() - new Date(x.date) < 3 * 36e5 && MAJOR.test(x.title) && !seen.includes(x.url))
+      .sort((a, b) => (+b.score || 0) - (+a.score || 0))[0];
+    if (hit) { out.push({ key: "n:" + hit.id, title: `${EMO[hit.cat] || "📰"} ${clean((hit.t && hit.t.en) || hit.title, 120)}`, text: `${hit.source || ""}${hit.source ? " · " : ""}${new Date(hit.date).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Africa/Brazzaville" })} Brazzaville` });
+      st.alertUrls = [hit.url, ...seen].slice(0, 60); }
+  }
+  for (const a of out) {
+    if (A.n >= 3) break;
+    try { await send(T.alert, [a.title, a.text]); A.n++; A.keys.push(a.key); console.log("whatsapp: alert sent — " + a.title); }
+    catch (e) { console.log("whatsapp: alert: " + e.message); }
+  }
+}
+
+// Friday evening: the week-in-review video, right after the 19:30 report
+async function weeklyPackage() {
+  const Wk = B.weekly; if (!Wk || !(Wk.stories || []).length) return false;
+  let buf; try { buf = await fs.readFile("/tmp/bd-week/brief.mp4"); } catch { console.log("whatsapp: no weekly video"); return false; }
+  const days = (() => { const e = new Date(Wk.at), s0 = new Date(e - 4 * 864e5); const f = d => d.toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "Africa/Brazzaville" }); return `Week of ${f(s0)} – ${f(e)}`; })();
+  const moves = (Wk.moves || []).map(x => `${x.name} ${x.pct >= 0 ? "▲ +" : "▼ "}${x.pct.toFixed(1)}%`).join(" · ") || "—";
+  const params = [days, clean((Wk.takeaway && Wk.takeaway.en) || "", 220), ...[0, 1, 2, 3, 4].map(k => { const x = Wk.stories[k]; return x ? `${EMO[x.cat] || "📰"} ${clean(x.t && x.t.en, 90)}` : "—"; }), moves];
+  await send(T.weekly, params, { kind: "video", sample: { buf, type: "video/mp4", name: "business-desk-week.mp4" } });
+  st.weekSent = Wk.week; return true;
 }
 
 try {
@@ -180,12 +250,15 @@ try {
     if (due && m >= slot.at && m < slot.until) {
       st[slot.key] = today; st[slot.key + "At"] = new Date().toISOString();   // marked first: never send twice
       await dailyPackage(slot); console.log(`whatsapp: ${B.edition} report done`);
+      if (B.edition === "evening" && now.getUTCDay() === 5 && B.weekly && st.weekSent !== B.weekly.week && await weeklyPackage()) console.log("whatsapp: week in review sent");
     } else if (manual && S.length && st.testNonce !== NONCE) {
       st.testNonce = NONCE; await dailyPackage(slot); console.log(`whatsapp: test ${B.edition} report done`);
+      if (process.env.BD_TEST_WEEKLY && await weeklyPackage()) console.log("whatsapp: test week in review sent");
     } else {
-      for (const t of [T.notice]) await templateStatus(t).catch(e => console.log("whatsapp: " + e.message));
+      await alerts();
+      for (const t of [T.notice, T.alert, T.part2]) await templateStatus(t).catch(e => console.log("whatsapp: " + e.message));
       const sts = [];
-      for (const t of [T.daily, T.evening]) sts.push(`${t.name}=${await templateStatus(t).catch(() => "?")}`);
+      for (const t of [T.daily, T.evening, T.part2, T.alert, T.weekly]) sts.push(`${t.name}=${await templateStatus(t).catch(() => "?")}`);
       st.templates = sts.join(" "); st.templatesAt = new Date().toISOString();
       console.log("whatsapp: nothing to send now · templates: " + st.templates);
     }
