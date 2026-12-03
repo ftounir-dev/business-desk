@@ -62,6 +62,42 @@
       "unit": "USD/oz",
       "dp": 2,
       "cost": 0
+    },
+    {
+      "id": "cocoa",
+      "group": "food",
+      "name": "Cocoa",
+      "ticker": "CC=F",
+      "unit": "USD/t",
+      "dp": 0,
+      "cost": 1
+    },
+    {
+      "id": "soyoil",
+      "group": "food",
+      "name": "Soybean oil",
+      "ticker": "ZL=F",
+      "unit": "US¢/lb",
+      "dp": 2,
+      "cost": 1
+    },
+    {
+      "id": "palmoil",
+      "group": "food",
+      "name": "Palm oil",
+      "fred": "PPOILUSDM",
+      "unit": "USD/t · monthly",
+      "dp": 0,
+      "cost": 1
+    },
+    {
+      "id": "sunoil",
+      "group": "food",
+      "name": "Sunflower oil",
+      "fred": "PSUNOUSDM",
+      "unit": "USD/t · monthly",
+      "dp": 0,
+      "cost": 1
     }
   ],
   "static_rates": [

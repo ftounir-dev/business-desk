@@ -31,6 +31,7 @@ async function get(url, kind = "json") {
 
 /* ---------- Prices (Yahoo Finance chart endpoint, daily closes, last month) ---------- */
 async function price(m) {
+  if (m.fred) return fredPrice(m);
   const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(m.ticker)}?range=1mo&interval=1d`;
   const j = await get(url);
   const res = j?.chart?.result?.[0];
@@ -47,6 +48,22 @@ async function price(m) {
     change_pct: (last[1] / prev[1] - 1) * 100,
     series: series.slice(-22),
     source: "Yahoo Finance", url: `https://finance.yahoo.com/quote/${encodeURIComponent(m.ticker)}`
+  };
+}
+
+/* Monthly world prices (IMF primary commodity prices, published on FRED) — for markets with no free daily quote */
+async function fredPrice(m) {
+  const r = await fetch(`https://fred.stlouisfed.org/graph/fredgraph.csv?id=${m.fred}`, { headers: { "User-Agent": UA } });
+  if (!r.ok) throw new Error(`${r.status} FRED ${m.fred}`);
+  const series = (await r.text()).trim().split(/\r?\n/).slice(1).map(l => l.split(",")).map(([d, v]) => [d, parseFloat(v)]).filter(p => isFinite(p[1]));
+  if (series.length < 2) throw new Error("short series " + m.fred);
+  const last = series[series.length - 1], prev = series[series.length - 2];
+  return {
+    id: m.id, group: m.group, name: m.name, unit: m.unit, dp: m.dp, cost: m.cost, monthly: true,
+    value: last[1], prev: prev[1], date: last[0],
+    change_pct: (last[1] / prev[1] - 1) * 100,
+    series: series.slice(-12),
+    source: "IMF via FRED (monthly average)", url: `https://fred.stlouisfed.org/series/${m.fred}`
   };
 }
 
