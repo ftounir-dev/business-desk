@@ -76,9 +76,9 @@ async function exampleHandle(buf, type, name) {   // a sample file Meta reviews 
 
 // Templates (variables can't contain line breaks and can't start or end the text)
 const T = {
-  daily: { name: "business_desk_daily_links", header: "VIDEO",
-    text: "☀️ *Good morning, Rayan!* · {{1}}\n\n📰 *TOP STORIES*\n1️⃣ {{2}}\n🔗 {{3}}\n2️⃣ {{4}}\n🔗 {{5}}\n3️⃣ {{6}}\n🔗 {{7}}\n4️⃣ {{8}}\n🔗 {{9}}\n5️⃣ {{10}}\n🔗 {{11}}\n6️⃣ {{12}}\n🔗 {{13}}\n7️⃣ {{14}}\n🔗 {{15}}\n8️⃣ {{16}}\n🔗 {{17}}\n9️⃣ {{18}}\n🔗 {{19}}\n\n📊 *MARKETS*\n{{20}}\n\n🎬 Video report above",
-    example: ["Thursday 3 December", "🇨🇬 *Congo raises 18.2bn FCFA* — misses its 25bn target", "https://is.gd/bd1a2b", "🥤 *Coca-Cola bets on emerging markets* — Africa leads 2027 growth", "https://is.gd/bd3c4d", "💻 *Apple and Anthropic urge encryption overhaul* — AI weakens old codes", "https://is.gd/bd5e6f", "🏦 *COBAC fines a bank 195m FCFA* — two executives dismissed", "https://is.gd/bd7g8h", "🇱🇧 *Lebanon rebuild bill tops $11bn* — World Bank estimate", "https://is.gd/bd9i0j", "🥤 *PET resin prices rise in Asia* — feedstock up 3%", "https://is.gd/bdk1l2", "🇨🇬 *Pointe-Noire port traffic up 8%* — record containers", "https://is.gd/bdm3n4", "💻 *Nvidia keeps key tech abroad* — clears Chinese approval", "https://is.gd/bdo5p6", "💼 *BEAC injects 800bn FCFA* — banks still short of cash", "https://is.gd/bdq7r8", "💵 USD/XAF 605.1 ▲0.4% · 💶 EUR/USD 1.084 ▼0.4% · 🛢️ Brent $92.7 ▼2.2% · 🥇 Gold $3,691 ▲1.7%"] },
+  daily: { name: "business_desk_daily_v5", header: "VIDEO",
+    text: "☀️ *Good morning, Rayan!* · {{1}}\n\n📰 *TOP STORIES*\n1️⃣ {{2}}\n2️⃣ {{3}}\n3️⃣ {{4}}\n4️⃣ {{5}}\n5️⃣ {{6}}\n6️⃣ {{7}}\n7️⃣ {{8}}\n8️⃣ {{9}}\n9️⃣ {{10}}\n\n📊 *MARKETS*\n{{11}}\n\n🎬 The full video report is above. Tap a link to read the original article.",
+    example: ["Thursday 3 December", "🇨🇬 *Congo raises 18.2bn FCFA* — misses its 25bn target 🔗 is.gd/bd1a2b", "🥤 *Coca-Cola bets on emerging markets* — Africa leads 2027 growth 🔗 is.gd/bd3c4d", "💻 *Apple and Anthropic urge encryption overhaul* — AI weakens old codes 🔗 is.gd/bd5e6f", "🏦 *COBAC fines a bank 195m FCFA* — two executives dismissed 🔗 is.gd/bd7g8h", "🇱🇧 *Lebanon rebuild bill tops $11bn* — World Bank estimate 🔗 is.gd/bd9i0j", "🥤 *PET resin prices rise in Asia* — feedstock up 3% 🔗 is.gd/bdk1l2", "🇨🇬 *Pointe-Noire port traffic up 8%* — record containers 🔗 is.gd/bdm3n4", "💻 *Nvidia keeps key tech abroad* — clears Chinese approval 🔗 is.gd/bdo5p6", "💼 *BEAC injects 800bn FCFA* — banks still short of cash 🔗 is.gd/bdq7r8", "💵 USD/XAF 605.1 ▲0.4% · 💶 EUR/USD 1.084 ▼0.4% · 🛢️ Brent $92.7 ▼2.2% · 🥇 Gold $3,691 ▲1.7%"] },
   part2: { name: "business_desk_report_part2",
     text: "📰 *MORE STORIES*\n\n6️⃣ *{{1}}*\n• {{2}}\n\n7️⃣ *{{3}}*\n• {{4}}\n\n8️⃣ *{{5}}*\n• {{6}}\n\n9️⃣ *{{7}}*\n• {{8}}\n\n📊 *MARKETS*\n💵 {{9}}\n💶 {{10}}\n🛢️ {{11}}\n🥇 {{12}}\n\n🗓️ *COMING UP*\n📌 {{13}}\n📌 {{14}}\n\n📜 *ON THIS DAY*\n{{15}}\n\n📲 Full stories and the audio brief are in Business Desk.",
     example: ["🇨🇬 CAR cuts its budget deficit to 9.3% of GDP", "Growth slowed but spending cuts narrowed the gap.", "🥤 PET resin prices rise in Asia", "Feedstock costs pushed bottle-grade PET up 3% this month.",
@@ -95,7 +95,7 @@ const T = {
   notice: { name: "business_desk_notice", text: "Business Desk update: {{1}} We will send the Morning Brief here as soon as it is ready.",
     example: ["this morning's brief is delayed and will retry automatically."] }
 };
-T.evening = { ...T.daily, name: "business_desk_evening_links",
+T.evening = { ...T.daily, name: "business_desk_evening_v5",
   text: T.daily.text.replace("☀️ *Good morning, Rayan!*", "🌙 *Good evening, Rayan!*").replace("📰 *TOP STORIES*", "📰 *TODAY'S STORIES*") };
 // Two editions a day, each covering its own period
 const SLOTS = {
@@ -186,11 +186,12 @@ async function dailyPackage(slot) {
   const line = (s, n, g) => !s ? "—" : s.gist ? `${EMO[s.cat] || "📰"} *${clean(s.short || s.title, n)}* — ${clean(s.gist, g)}` : `${EMO[s.cat] || "📰"} *${clean(s.title, Math.round((n + g) * 0.8))}*`;
   const links = [];
   for (let k = 0; k < 9; k++) links.push(S[k] ? (await shortLink(S[k].url)).replace(/^https:\/\/(is\.gd)/, "$1") : APP);   // WhatsApp still makes is.gd/… tappable
+  // template: story and link in one field (Meta limits the number of fields); normal message: link on its own line
   let n = 60, g = 60, params, text;
   for (; n >= 16; n -= 3, g -= 3) {
-    params = [day, ...[0, 1, 2, 3, 4, 5, 6, 7, 8].flatMap(k => [line(S[k], n, g), links[k]]), mk];
-    text = fill(TPL, params);
-    if (len(text) <= 1024) break;
+    params = [day, ...[0, 1, 2, 3, 4, 5, 6, 7, 8].map(k => `${line(S[k], n, g)} 🔗 ${links[k]}`), mk];
+    text = fill(TPL, params).replace(/ 🔗 (is\.gd\/\w+|https?:\S+)/g, "\n🔗 $1");
+    if (len(text) <= 1024 && len(fill(TPL, params)) <= 1024) break;
   }
   let buf = null; try { buf = await fs.readFile(VIDEO); } catch { console.log("whatsapp: no video, sending text only"); }
   let status = "?"; try { status = await templateStatus(TPL, buf && { buf, type: "video/mp4", name: "business-desk-report.mp4" }); } catch (e) { console.log("whatsapp: template: " + e.message); }
