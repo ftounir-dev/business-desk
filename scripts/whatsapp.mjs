@@ -62,10 +62,10 @@ async function exampleHandle(buf, type, name) {   // a sample file Meta reviews 
 
 // Templates (variables can't contain line breaks and can't start or end the text)
 const T = {
-  daily: { name: "business_desk_daily_report_v2", header: "VIDEO",
-    text: "☀️ *Good morning, Rayan!* · {{1}}\n\n💡 _{{2}}_\n\n📰 *TOP STORIES*\n1️⃣ {{3}}\n2️⃣ {{4}}\n3️⃣ {{5}}\n4️⃣ {{6}}\n5️⃣ {{7}}\n6️⃣ {{8}}\n7️⃣ {{9}}\n\n📊 *MARKETS*\n💵 {{10}}\n💶 {{11}}\n🛢️ {{12}}\n🥇 {{13}}\n\n🗓️ *COMING UP*\n📌 {{14}}\n📌 {{15}}\n\n📜 *ON THIS DAY*\n{{16}}\n\n🎬 Watch your video report above 👆",
+  daily: { name: "business_desk_daily_report_v3", header: "VIDEO",
+    text: "☀️ *Good morning, Rayan!* · {{1}}\n\n💡 _{{2}}_\n\n📰 *TOP STORIES*\n1️⃣ {{3}}\n2️⃣ {{4}}\n3️⃣ {{5}}\n4️⃣ {{6}}\n5️⃣ {{7}}\n6️⃣ {{8}}\n7️⃣ {{9}}\n8️⃣ {{10}}\n9️⃣ {{11}}\n\n📊 *MARKETS*\n💵 {{12}}\n💶 {{13}}\n🛢️ {{14}}\n🥇 {{15}}\n\n🗓️ *COMING UP*\n📌 {{16}}\n📌 {{17}}\n\n📜 *ON THIS DAY*\n{{18}}\n\n🎬 Watch your video report above 👆",
     example: ["Wednesday 2 December", "Markets weigh a possible Fed hike while CEMAC debt keeps rising.", "🌐 Fed rate hikes expected in 2027", "🌍 Nigeria growth approaches 5% in Q3",
-      "🇨🇬 Congo misses target despite raising 18.2bn FCFA", "🏦 COBAC fines a bank and dismisses executives", "🌐 Euro zone banks face oil shock risks", "💻 Chipmakers lift 2027 outlook", "🌍 Morocco bank changes hands",
+      "🇨🇬 Congo misses target despite raising 18.2bn FCFA", "🏦 COBAC fines a bank and dismisses executives", "🌐 Euro zone banks face oil shock risks", "💻 Chipmakers lift 2027 outlook", "🥤 Coca-Cola bets on emerging markets", "🇨🇬 Congo customs revenue rises 12%", "💼 BEAC keeps its key rate at 4.5%",
       "USD/XAF 605.1 ▲ +0.4%", "EUR/USD 1.084 ▼ -0.4%", "Brent $92.7 ▼ -2.2%", "Gold $3,691 ▲ +1.7%", "9 Dec · Fed rate decision (20:00 Brazzaville)", "BEAC policy committee · date to be announced",
       "1989 · Malaysia and the Malayan Communist Party sign a peace accord"] },
   notice: { name: "business_desk_notice", text: "Business Desk update: {{1}} We will send the Morning Brief here as soon as it is ready.",
@@ -111,7 +111,7 @@ async function send(t, params, media, plainText) {
 const B = JSON.parse(await fs.readFile(path.join(ROOT, "data", "brief.json"), "utf8"));
 const S = (B.summary && B.summary.en) || [];
 const day = new Date(B.summary_at || Date.now()).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "Africa/Brazzaville" });
-const EMO = { congo: "🇨🇬", cemac: "🏦", africa: "🌍", worldwide: "🌐", tech: "💻", markets: "📈", packaging: "📦", fmcg: "🛒" };
+const EMO = { bev: "🥤", cfo: "💼", congo: "🇨🇬", cemac: "🏦", africa: "🌍", worldwide: "🌐", tech: "💻", markets: "📈", packaging: "📦", fmcg: "🛒" };
 const M = Object.fromEntries((B.markets || []).map(x => [x.id, x]));
 const mv = (id, label, fmt) => { const x = M[id]; if (!x || !isFinite(x.value)) return "—"; const c = x.change_pct;
   return `${label} ${fmt(x.value)}${c == null || !isFinite(c) ? "" : (c >= 0 ? " ▲ +" : " ▼ ") + c.toFixed(1) + "%"}`; };
@@ -132,8 +132,8 @@ const storyLine = (s) => s ? `${EMO[s.cat] || "📰"} ${clean(s.title, 80)}` : "
 async function dailyPackage() {
   // fit everything in one message (WhatsApp caption limit: 1024 characters) by shortening titles if needed
   let n = 80, params, plain;
-  for (; n >= 40; n -= 5) {
-    params = [day, clean(tk, n * 2.4), ...[0, 1, 2, 3, 4, 5, 6].map(k => S[k] ? `${EMO[S[k].cat] || "📰"} ${clean(S[k].title, n)}` : "—"), mUsd, mEur, mBrent, mGold, EV[0], EV[1], otdLine(n + 30)];
+  for (; n >= 34; n -= 4) {
+    params = [day, clean(tk, n * 2.4), ...[0, 1, 2, 3, 4, 5, 6, 7, 8].map(k => S[k] ? `${EMO[S[k].cat] || "📰"} ${clean(S[k].title, n)}` : "—"), mUsd, mEur, mBrent, mGold, EV[0], EV[1], otdLine(n + 30)];
     plain = fill(T.daily, params).replace("🎬 Watch your video report above 👆", `📲 ${APP}`);
     if (plain.length <= 1024) break;
   }
