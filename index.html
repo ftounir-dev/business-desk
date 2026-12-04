@@ -1051,7 +1051,7 @@ footer{color:var(--muted);font-size:.76rem;padding:30px 0 0}
 .gl-hi{display:flex;flex-direction:column;gap:2px}
 .gl-hi span{font-family:var(--display);font-size:1.7rem;font-weight:700;line-height:1.15;background:linear-gradient(90deg,var(--text),#b7791f 70%,#d9a441);-webkit-background-clip:text;background-clip:text;color:transparent}
 .gl-hi em{font-style:normal;font-size:.84rem;color:var(--muted);text-transform:capitalize}
-.gl-row{display:flex;gap:10px;margin:12px 0 0;padding:2px 0 6px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}.gl-row::-webkit-scrollbar{display:none}
+.gl-row{display:flex;gap:10px;margin:2px 0 0;padding:2px 0 6px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}.gl-row::-webkit-scrollbar{display:none}
 .gl-c{flex:none;scroll-snap-align:start;width:128px;min-height:112px;display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:16px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:inherit;box-shadow:0 2px 10px rgba(15,27,51,.05);transition:transform .15s ease;animation:tcIn .5s cubic-bezier(.2,.8,.2,1) both}
 .gl-c:nth-child(2){animation-delay:.06s}.gl-c:nth-child(3){animation-delay:.12s}.gl-c:nth-child(4){animation-delay:.18s}
 .gl-c:active{transform:scale(.96)}
@@ -1765,7 +1765,7 @@ function renderGlance(){
   const evD=ev?Math.round((new Date(ev.date+"T00:00:00")-new Date(t0+"T00:00:00"))/864e5):null;
   const st=(typeof nxStreak==="function")?nxStreak():0,C=2*Math.PI*16,pc=n?read/n:0;
   const short=s=>String(s||"").replace(/\s*\(.*\)\s*$/,"").replace(/ interest-rate decision/i," rates").slice(0,26);
-  $("#glance").innerHTML=`<div class="gl-hi"><span>${hi}, Rayan</span><em>${new Date().toLocaleDateString(loc(),{weekday:"long",day:"numeric",month:"long"})}</em></div>
+  $("#glance").innerHTML=`
   <div class="gl-row">
     <a class="gl-c gl-prog" href="#stories"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" class="bg"/><circle cx="20" cy="20" r="16" class="fg" style="stroke-dasharray:${C};stroke-dashoffset:${C*(1-pc)}"/></svg><b>${read}/${n}</b><span>${L("stories read","sujets lus","أخبار مقروءة")}</span></a>
     <a class="gl-c gl-${sig[2]}" href="#markets"><i>${sig[0]}</i><b>${sig[1]}</b><span>${dr.map(m=>`${m.id==="usdxaf"?"USD/XAF":m.name} ${m.change_pct>0?"+":"−"}${fmt(Math.abs(m.change_pct),1)}%`).join(" · ")}</span></a>
