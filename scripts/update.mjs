@@ -30,7 +30,17 @@ async function get(url, kind = "json") {
 }
 
 /* ---------- Prices (Yahoo Finance chart endpoint, daily closes, last month) ---------- */
+// Wrapper: optional conversion to USD per tonne (palm oil quoted in MYR, soybean oil in US cents per pound)
 async function price(m) {
+  const q = await price0(m);
+  let f = 1;
+  if (m.per_lb_cents && /¢|USd/i.test(q.unit || "")) f = 22.0462;                       // US¢/lb → USD/t
+  if (m.fx_to_usd && /MYR/i.test(q.unit || "")) { const fx = await price0({ id: "fx", ticker: m.fx_to_usd }); f = 1 / fx.value; }   // MYR → USD
+  if (f === 1) return q;
+  const c = v => v == null ? v : v * f;
+  return { ...q, value: c(q.value), prev: c(q.prev), unit: "USD/t", dp: 0, series: (q.series || []).map(([d, v]) => [d, c(v)]) };
+}
+async function price0(m) {
   if (m.te) { try { return await tePrice(m); } catch (e) { log.push(`te ${m.id}: ${e.message} (using fallback)`); } }
   if (m.fred) return fredPrice(m);
   const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(m.ticker)}?range=1mo&interval=1d`;

@@ -85,7 +85,8 @@
       "cost": 1,
       "te": "soybean-oil",
       "te_name": "Soybean oil",
-      "te_dp": 2
+      "te_dp": 2,
+      "per_lb_cents": true
     },
     {
       "id": "palmoil",
@@ -98,6 +99,7 @@
       "te": "palm-oil",
       "te_name": "Palm oil",
       "te_dp": 0,
+      "fx_to_usd": "MYR=X",
       "te_unit": "MYR/t"
     },
     {
