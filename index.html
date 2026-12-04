@@ -1045,6 +1045,36 @@ footer{color:var(--muted);font-size:.76rem;padding:30px 0 0}
 @keyframes burst{from{transform:translate(-50%,-50%) rotate(var(--a)) translateY(0) scale(.4);opacity:1}to{transform:translate(-50%,-50%) rotate(var(--a)) translateY(calc(-1*var(--d))) scale(1);opacity:0}}
 @keyframes xpPop{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}25%{opacity:1;transform:translate(-50%,-60%) scale(1.15)}100%{opacity:0;transform:translate(-50%,-140%) scale(1)}}
 @media (prefers-reduced-motion: reduce){.rx,.rx-ring .fg,.rx-xp i,.rd2-go::after,.rx-burst *{animation:none!important}}
+
+/* v56 Today glance */
+.gl{margin-top:14px;animation:tcIn .5s cubic-bezier(.2,.8,.2,1) both}
+.gl-hi{display:flex;flex-direction:column;gap:2px}
+.gl-hi span{font-family:var(--display);font-size:1.7rem;font-weight:700;line-height:1.15;background:linear-gradient(90deg,var(--text),#b7791f 70%,#d9a441);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gl-hi em{font-style:normal;font-size:.84rem;color:var(--muted);text-transform:capitalize}
+.gl-row{display:flex;gap:10px;margin:12px 0 0;padding:2px 0 6px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}.gl-row::-webkit-scrollbar{display:none}
+.gl-c{flex:none;scroll-snap-align:start;width:128px;min-height:112px;display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:16px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:inherit;box-shadow:0 2px 10px rgba(15,27,51,.05);transition:transform .15s ease;animation:tcIn .5s cubic-bezier(.2,.8,.2,1) both}
+.gl-c:nth-child(2){animation-delay:.06s}.gl-c:nth-child(3){animation-delay:.12s}.gl-c:nth-child(4){animation-delay:.18s}
+.gl-c:active{transform:scale(.96)}
+.gl-c i{font-style:normal;font-size:1.4rem;line-height:1}
+.gl-c b{font-size:1rem;line-height:1.2}.gl-c span{font-size:.72rem;color:var(--muted);line-height:1.3}
+.gl-prog{background:linear-gradient(135deg,#0f1b33,#1c3157);color:#fff;border:0}.gl-prog span{color:#b9c6d9}
+.gl-prog svg{width:38px;height:38px}.gl-prog circle{fill:none;stroke-width:5}.gl-prog .bg{stroke:rgba(255,255,255,.15)}.gl-prog .fg{stroke:#f2c86b;stroke-linecap:round;transform:rotate(-90deg);transform-origin:20px 20px;transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1)}
+.gl-r{border-color:color-mix(in srgb,var(--relief) 40%,var(--line));background:color-mix(in srgb,var(--relief) 7%,var(--surface))}
+.gl-p{border-color:color-mix(in srgb,var(--pressure) 40%,var(--line));background:color-mix(in srgb,var(--pressure) 7%,var(--surface))}
+.tx-h{margin:26px 0 10px;font-family:var(--display);font-size:1.35rem;font-weight:700}
+.tx{display:grid;gap:12px}
+.tx-c{display:block;padding:16px;border-radius:18px;text-decoration:none;color:inherit;border:1px solid var(--line);background:var(--surface);position:relative;overflow:hidden;animation:tcIn .5s cubic-bezier(.2,.8,.2,1) both;transition:transform .15s ease}
+.tx-c:active{transform:scale(.985)}
+.tx-k{font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tx-c p{margin:6px 0 0;font-size:.92rem;line-height:1.5}
+.tx-num{background:linear-gradient(135deg,#0d1830,#16305a);color:#eef2f8;border:0}.tx-num .tx-k{color:#d9a441}.tx-num p{color:#b9c6d9}.tx-num b{color:#fff}
+.tx-big{font-family:var(--display);font-size:2.8rem;font-weight:700;line-height:1.05;margin-top:6px}.tx-big.up{color:#86efac}.tx-big.dn{color:#fca5a5}
+.tx-otd{background:linear-gradient(160deg,color-mix(in srgb,#d9a441 14%,var(--surface)),var(--surface) 65%)}
+.tx-y{font-family:var(--display);font-size:1.9rem;font-weight:700;color:#b7791f;margin-top:4px;display:flex;align-items:baseline;gap:8px}.tx-y small{font-family:inherit;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,#d9a441 16%,transparent);color:#9a6a16}
+.tx-rd{border-color:color-mix(in srgb,#d9a441 45%,var(--line))}.tx-rd::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#b7791f,#f2c86b,#b7791f)}
+.tx-rd h4{margin:8px 0 0;font-family:var(--display);font-size:1.15rem;line-height:1.3}
+.tx-f{display:flex;justify-content:space-between;margin-top:10px;font-size:.8rem;color:var(--muted)}.tx-f b{color:#9a6a16}
+@media (prefers-reduced-motion: reduce){.gl,.gl-c,.tx-c{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1065,12 +1095,14 @@ footer{color:var(--muted);font-size:.76rem;padding:30px 0 0}
 <div class="view" id="v-today">
   <div class="banner quiet" id="banner"><span class="dot"></span><div id="banner-text">Loading today's brief…</div></div>
   <div class="since" id="since" hidden></div>
-  <div class="hero" id="hero"></div>
+  <div class="hero" id="hero" hidden></div>
+  <div class="gl" id="glance"></div>
   <div class="movers" id="movers"></div>
   <section id="stories">
     <div class="bf-head"><div><h2 class="sec" id="sixty-h"></h2><p class="sub" id="sixty-sub"></p></div><div class="bf-ring" id="bf-ring"></div></div>
     <div id="sixty"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
   </section>
+  <div id="tx"></div>
   <div class="quick" id="quick"></div>
   <div id="wk5"></div>
   <div id="pushc"></div>
@@ -1257,7 +1289,7 @@ function renderSixty(){
       art.classList.add("rd");setTimeout(()=>art.scrollIntoView({behavior:"smooth",block:"nearest"}),260);renderHeroLite();}
   });
 }
-function renderHeroLite(){const items=B.summary[lang]||B.summary.en||[],n=items.length,read=items.filter(x=>NX.read[nxId(x)]).length;const i=$("#hero .h-prog i");if(i)i.style.width=(n?Math.round(read/n*100):0)+"%";}
+function renderHeroLite(){try{renderGlance();}catch(e){}const items=B.summary[lang]||B.summary.en||[],n=items.length,read=items.filter(x=>NX.read[nxId(x)]).length;const i=$("#hero .h-prog i");if(i)i.style.width=(n?Math.round(read/n*100):0)+"%";}
 const catOf=x=>x.cat||((B.categories||[]).find(c=>c.en===x.owner||c.fr===x.owner)||{}).id||"worldwide";
 /* ---------- The Daily Edition ---------- */
 function edKey(){return (B&&B.summary_at)||"";}
@@ -1700,6 +1732,7 @@ function renderHero(){
   $("#movers").innerHTML=ms.map(m=>{const ch=m.change_pct||0,e=effect(m);
     return `<a class="mv${m===big&&Math.abs(ch)>=0.5?" big":""}" href="#markets"><span class="n">${esc(m.id==="usdxaf"?"USD/XAF":m.name)}</span><span class="v">${fmt(m.value,m.dp)}</span><span class="c ${e==="relief"?"up":e==="pressure"?"down":""}">${ch>0?"▲":ch<0?"▼":"•"} ${fmt(Math.abs(ch),2)}%</span>${spark((m.series||[]).slice(-20),e)}</a>`;}).join("");
   $("#movers").querySelectorAll(".v").forEach((v,i)=>{const m=ms[i];if(!m||matchMedia("(prefers-reduced-motion: reduce)").matches)return;const end=m.value,t0=performance.now(),f=now=>{const k=Math.min(1,(now-t0)/900),e=1-Math.pow(1-k,3);v.textContent=fmt(end*(0.985+0.015*e),m.dp);if(k<1)requestAnimationFrame(f);};requestAnimationFrame(f);});
+  try{renderGlance();renderTX();}catch(e){console.log(e)}
   const unseen=(typeof NX!=="undefined")?B.news.filter(n=>!NX.read[nxId(n)]&&new Date(n.date).getTime()>NX.prev).length:0;
   const st=(typeof nxStreak==="function")?nxStreak():0,today=new Date().toISOString().slice(0,10),nx=(B.agenda||[]).find(a=>a.date>=today);
   const days=nx?Math.round((new Date(nx.date+"T00:00:00")-new Date(today+"T00:00:00"))/864e5):0;
@@ -1720,6 +1753,43 @@ const VISIT=(()=>{const v=store.get("visit",null),now=Date.now();if(!v||!v.at)re
 function visitSave(){VISIT.at=Date.now();if(B&&B.markets){VISIT.mk={};["usdxaf","brent","gold"].forEach(id=>{const m=B.markets.find(x=>x.id===id);if(m)VISIT.mk[id]=m.value;});}store.set("visit",VISIT);}
 document.addEventListener("visibilitychange",()=>{if(document.hidden){visitSave();return;}
   if(Date.now()-VISIT.at>20*6e4){VISIT.prev=VISIT.at;VISIT.pmk=VISIT.mk||{};if(B)renderSince();}});
+
+/* v56 Today: at-a-glance + daily extras */
+function renderGlance(){
+  const fr=lang==="fr",ar=lang==="ar",L=(e,f,a)=>ar?a:fr?f:e,hr=new Date().getHours();
+  const items=B.summary[lang]||B.summary.en||[],n=items.length,read=items.filter(x=>NX.read[nxId(x)]).length;
+  const hi=L(hr<12?"Good morning":hr<18?"Good afternoon":"Good evening",hr<18?"Bonjour":"Bonsoir",hr<12?"صباح الخير":"مساء الخير");
+  const M=id=>B.markets.find(m=>m.id===id),dr=["usdxaf","brent"].map(M).filter(m=>m&&typeof m.change_pct==="number"),sc=dr.reduce((s,m)=>s+(m.cost||0)*m.change_pct,0);
+  const sig=Math.abs(sc)<0.4?["😌",L("Costs steady","Coûts stables","تكاليف مستقرة"),"n"]:sc>0?["⚠️",L("Cost pressure","Pression coûts","ضغط تكاليف"),"p"]:["📉",L("Costs easing","Coûts en baisse","تكاليف تتراجع"),"r"];
+  const t0=new Date().toISOString().slice(0,10),ev=(B.agenda||[]).filter(a=>a.date&&a.date>=t0).sort((a,b)=>a.date.localeCompare(b.date))[0];
+  const evD=ev?Math.round((new Date(ev.date+"T00:00:00")-new Date(t0+"T00:00:00"))/864e5):null;
+  const st=(typeof nxStreak==="function")?nxStreak():0,C=2*Math.PI*16,pc=n?read/n:0;
+  const short=s=>String(s||"").replace(/\s*\(.*\)\s*$/,"").replace(/ interest-rate decision/i," rates").slice(0,26);
+  $("#glance").innerHTML=`<div class="gl-hi"><span>${hi}, Rayan</span><em>${new Date().toLocaleDateString(loc(),{weekday:"long",day:"numeric",month:"long"})}</em></div>
+  <div class="gl-row">
+    <a class="gl-c gl-prog" href="#stories"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" class="bg"/><circle cx="20" cy="20" r="16" class="fg" style="stroke-dasharray:${C};stroke-dashoffset:${C*(1-pc)}"/></svg><b>${read}/${n}</b><span>${L("stories read","sujets lus","أخبار مقروءة")}</span></a>
+    <a class="gl-c gl-${sig[2]}" href="#markets"><i>${sig[0]}</i><b>${sig[1]}</b><span>${dr.map(m=>`${m.id==="usdxaf"?"USD/XAF":m.name} ${m.change_pct>0?"+":"−"}${fmt(Math.abs(m.change_pct),1)}%`).join(" · ")}</span></a>
+    ${ev?`<a class="gl-c" href="#events"><i>⏳</i><b>${evD===0?L("Today","Aujourd'hui","اليوم"):evD===1?L("Tomorrow","Demain","غدًا"):(ar?"بعد "+evD+" أيام":fr?"J-"+evD:evD+" "+"days")}</b><span>${esc(short(ev[lang]||ev.en))}</span></a>`:""}
+    <a class="gl-c" href="#news"><i>🔥</i><b>${st} ${L(st===1?"day":"days",st>1?"jours":"jour","يوم")}</b><span>${L("news streak","série news","سلسلة الأخبار")}</span></a>
+  </div>`;
+  $("#glance").querySelectorAll('a[href="#stories"]').forEach(a=>a.onclick=e=>{e.preventDefault();$("#sixty").scrollIntoView({behavior:"smooth",block:"start"});});
+}
+function renderTX(){
+  const fr=lang==="fr",ar=lang==="ar",L=(e,f,a)=>ar?a:fr?f:e,out=[];
+  // Number of the day: biggest market move
+  const live=(B.markets||[]).filter(m=>typeof m.change_pct==="number"&&m.change_pct!==0),big=live.sort((a,b)=>Math.abs(b.change_pct)-Math.abs(a.change_pct))[0];
+  if(big)out.push(`<a class="tx-c tx-num" href="#markets"><span class="tx-k">🔢 ${L("Number of the day","Le chiffre du jour","رقم اليوم")}</span>
+    <div class="tx-big ${big.change_pct>0?"up":"dn"}">${big.change_pct>0?"+":"−"}${fmt(Math.abs(big.change_pct),2)}%</div>
+    <p>${esc(big.id==="usdxaf"?"USD/XAF":(typeof mkName==="function"?mkName(big):big.name))} ${L("moved the most today, now at","a le plus bougé aujourd'hui, à","الأكثر تحركًا اليوم، عند")} <b>${fmt(big.value,big.dp)}</b> ${esc(big.unit||"")}</p></a>`);
+  // On this day teaser
+  const O=B.on_this_day&&(B.on_this_day[lang]||B.on_this_day.en),g=Array.isArray(O)?{world:O}:(O||{}),e=(g.world||g.congo||g.lebanon||[])[0];
+  if(e){const y=+String(e.year).match(/\d{3,4}/)?.[0];const ago=y?new Date().getFullYear()-y:0;
+    out.push(`<a class="tx-c tx-otd" href="#events"><span class="tx-k">🕰️ ${L("On this day","Ce jour-là","في مثل هذا اليوم")}</span><div class="tx-y">${esc(String(e.year))}${ago>0?`<small>${ar?`قبل ${ago} سنة`:fr?`il y a ${ago} ans`:`${ago} years ago`}</small>`:""}</div><p>${esc(String(e.text).slice(0,170))}${String(e.text).length>170?"…":""}</p></a>`);}
+  // Article of the day teaser
+  const R=B.read&&B.read.pick;
+  if(R){const rd=RD.read[rdId(R)];out.push(`<a class="tx-c tx-rd" href="#read"><span class="tx-k">📚 ${L("Article of the day","Article du jour","مقال اليوم")}</span><h4>${esc((R.t&&R.t[lang])||R.title)}</h4><div class="tx-f"><span>${esc(R.source||"")}</span><b>${rd?"✓ +10 XP":"+10 XP →"}</b></div></a>`);}
+  $("#tx").innerHTML=out.length?`<div class="tx-h">${L("Also today","Aussi aujourd'hui","أيضًا اليوم")}</div><div class="tx">${out.join("")}</div>`:"";
+}
 function renderSince(){
   const el=$("#since");if(!el)return;const fr=lang==="fr",ar=lang==="ar";
   if(!VISIT.prev){el.hidden=true;visitSave();return;}
