@@ -1128,10 +1128,10 @@ footer{color:var(--muted);font-size:.76rem;padding:30px 0 0}
 .nx-mode button{border:0;background:none;font:inherit;font-size:.82rem;font-weight:700;padding:7px 12px;border-radius:999px;color:var(--muted);cursor:pointer;transition:all .2s}
 .nx-mode button.on{background:var(--surface);color:var(--text);box-shadow:0 2px 8px rgba(0,0,0,.08)}
 .sw-top{display:flex;justify-content:space-between;align-items:center;font-size:.74rem;color:var(--muted);margin:2px 2px 0}.sw-top #sw-n{font-family:var(--mono);font-weight:700;color:var(--text);font-size:.85rem}
-.sw{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:8px 0 0;padding:6px 4px 10px;-webkit-overflow-scrolling:touch}
+.sw{display:flex;flex-direction:column;gap:12px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scroll-snap-type:y mandatory;scrollbar-width:none;margin:8px 0 0;padding:4px;height:max(420px,calc(100svh - 330px));-webkit-overflow-scrolling:touch}
 .sw::-webkit-scrollbar{display:none}
-.sw-c{flex:0 0 calc(100% - 30px);scroll-snap-align:center;scroll-snap-stop:always;display:flex;flex-direction:column;height:max(400px,calc(100svh - 400px));max-height:600px;border-radius:22px;overflow:hidden;background:var(--surface);border:2.5px solid var(--cc);box-shadow:0 0 0 3px color-mix(in srgb,var(--cc) 16%,transparent),0 12px 28px rgba(15,27,51,.16)}
-.sw-ph{position:relative;flex:none;height:38%;background:linear-gradient(150deg,color-mix(in srgb,var(--cc) 70%,#0d1830),#0d1830 80%);overflow:hidden}
+.sw-c{flex:0 0 calc(100% - 8px);scroll-snap-align:start;scroll-snap-stop:always;scroll-margin-top:4px;display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:var(--surface);border:2.5px solid var(--cc);box-shadow:0 0 0 3px color-mix(in srgb,var(--cc) 16%,transparent),0 12px 28px rgba(15,27,51,.16)}
+.sw-ph{position:relative;flex:none;height:32%;background:linear-gradient(150deg,color-mix(in srgb,var(--cc) 70%,#0d1830),#0d1830 80%);overflow:hidden}
 .sw-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .sw-wm{position:absolute;right:-8px;top:-12px;font-size:7rem;opacity:.2;transform:rotate(-12deg)}
 .sw-sh{position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(8,14,28,.7))}
@@ -1148,7 +1148,9 @@ footer{color:var(--muted);font-size:.76rem;padding:30px 0 0}
 .sw-c.rd .sw-ph{filter:saturate(.6)}
 .sw-nav{display:flex;align-items:center;gap:10px;margin-top:4px}
 .sw-nav button{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-size:1.3rem;color:var(--text);cursor:pointer}
-.sw-dots{flex:1;display:flex;gap:3px;justify-content:center;overflow:hidden}.sw-dots i{width:6px;height:6px;border-radius:6px;background:var(--sunk);transition:all .3s}.sw-dots i.on{width:18px;background:var(--cc)}
+.sw-dots{flex:1;display:flex;gap:3px;justify-content:center;overflow:hidden}
+.sw-nav{position:absolute;right:16px;top:74px;flex-direction:row;gap:8px;margin:0;z-index:3}.sw-nav .sw-dots{display:none}.sw-nav button{width:34px;height:34px;font-size:1rem;box-shadow:0 4px 12px rgba(0,0,0,.12);opacity:.9}
+#nx-list{position:relative}.sw-dots i{width:6px;height:6px;border-radius:6px;background:var(--sunk);transition:all .3s}.sw-dots i.on{width:18px;background:var(--cc)}
 :root[data-theme="dark"] .sw-c{border-color:color-mix(in srgb,var(--cc) 55%,#fff)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .sw-c{border-color:color-mix(in srgb,var(--cc) 55%,#fff)}}
 </style>
@@ -2225,7 +2227,7 @@ function nxSwipe(picks,all,L){
   const seen=new Set(picks.map(nxId)),more=all.filter(n=>!seen.has(nxId(n))&&(Date.now()-new Date(n.date))/36e5<=48).sort((a,b)=>(b.score||0)-(a.score||0)).slice(0,25);
   const deck=[...picks,...more],N=deck.length,em=c=>(REEL_CATS[c]||REEL_CATS.worldwide)[0];
   const txt=n=>{const d=nxDs(n)||"";return d.length>520?d.slice(0,520).replace(/\s\S*$/,"")+"…":d;};
-  $("#nx-list").innerHTML=`<div class="sw-top"><span id="sw-n">1 / ${N}</span><span>${L("Swipe ← → · tap “Full article” to open","Glissez ← → · « Article complet » pour ouvrir","اسحب ← → · «المقال كاملًا» للفتح")}</span></div>
+  $("#nx-list").innerHTML=`<div class="sw-top"><span id="sw-n">1 / ${N}</span><span>${L("Swipe up ↑ for the next story","Glissez vers le haut ↑ pour la suite","اسحب للأعلى ↑ للخبر التالي")}</span></div>
   <div class="sw" id="sw">${deck.map((n,k)=>{const r=!!NX.read[nxId(n)];return `<article class="sw-c${r?" rd":""}" data-k="${k}" style="--cc:${catColor(n.cat)}">
     <div class="sw-ph"><span class="sw-wm">${em(n.cat)}</span>${n.img?`<img src="${esc(n.img)}" alt="" loading="lazy" onerror="this.remove()">`:""}<div class="sw-sh"></div>
       <div class="sw-tag"><b>${em(n.cat)} ${esc(catLabel(n.cat))}</b>${k<picks.length?`<i>${L("Top","Top","الأهم")} ${k+1}</i>`:""}${r?`<i>✓ ${L("Read","Lu","مقروء")}</i>`:""}</div></div>
@@ -2235,9 +2237,9 @@ function nxSwipe(picks,all,L){
     </div>
     <div class="sw-f"><a class="sw-go" href="${esc(n.url)}" target="_blank" rel="noopener" data-nid="${esc(nxId(n))}">${L("Full article","Article complet","المقال كاملًا")} ↗</a><button type="button" class="sw-sh2" data-k="${k}">⤴</button></div>
   </article>`;}).join("")}</div>
-  <div class="sw-nav"><button type="button" id="sw-p" aria-label="Previous">‹</button><div class="sw-dots">${deck.slice(0,Math.min(N,15)).map((n,k)=>`<i style="--cc:${catColor(n.cat)}"></i>`).join("")}</div><button type="button" id="sw-x" aria-label="Next">›</button></div>`;
+  <div class="sw-nav"><button type="button" id="sw-p" aria-label="Previous">↑</button><div class="sw-dots">${deck.slice(0,Math.min(N,15)).map((n,k)=>`<i style="--cc:${catColor(n.cat)}"></i>`).join("")}</div><button type="button" id="sw-x" aria-label="Next">↓</button></div>`;
   const sw=$("#sw"),cards=[...sw.children],dots=[...document.querySelectorAll(".sw-dots i")];
-  const go=i=>{i=Math.max(0,Math.min(N-1,i));sw.scrollTo({left:cards[i].offsetLeft-sw.offsetLeft-(sw.clientWidth-cards[i].clientWidth)/2,behavior:"smooth"});};
+  const go=i=>{i=Math.max(0,Math.min(N-1,i));sw.scrollTo({top:cards[i].offsetTop-sw.offsetTop,behavior:"smooth"});};
   $("#sw-p").onclick=()=>go(nxSwIdx-1);$("#sw-x").onclick=()=>go(nxSwIdx+1);
   let tm=0;
   const set=i=>{nxSwIdx=i;$("#sw-n").textContent=(i+1)+" / "+N;dots.forEach((d,k)=>d.classList.toggle("on",k===i));
@@ -2245,10 +2247,10 @@ function nxSwipe(picks,all,L){
   if(nxSwObs)nxSwObs.disconnect();
   nxSwObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6)set(+e.target.dataset.k);}),{root:sw,threshold:[.6]});
   cards.forEach(c=>nxSwObs.observe(c));
-  if(nxSwIdx>0&&nxSwIdx<N)requestAnimationFrame(()=>{sw.scrollLeft=cards[nxSwIdx].offsetLeft-sw.offsetLeft-(sw.clientWidth-cards[nxSwIdx].clientWidth)/2;});
+  if(nxSwIdx>0&&nxSwIdx<N)requestAnimationFrame(()=>{sw.scrollTop=cards[nxSwIdx].offsetTop-sw.offsetTop;});
   sw.querySelectorAll("[data-nid]").forEach(a=>a.onclick=()=>{const n=deck.find(x=>nxId(x)===a.dataset.nid);if(n)nxMarkRead(n);});
   sw.querySelectorAll(".sw-sh2").forEach(b=>b.onclick=async()=>{const n=deck[+b.dataset.k];try{if(navigator.share)await navigator.share({title:nxTi(n),url:n.url});else{await navigator.clipboard.writeText(nxTi(n)+"\n"+n.url);b.textContent="✓";}}catch(e){}});
-  document.onkeydown=e=>{if($("#v-news").hidden||!$("#sw"))return;if(e.key==="ArrowRight")go(nxSwIdx+1);if(e.key==="ArrowLeft")go(nxSwIdx-1);};
+  document.onkeydown=e=>{if($("#v-news").hidden||!$("#sw"))return;if(e.key==="ArrowDown"||e.key==="ArrowRight"){e.preventDefault();go(nxSwIdx+1);}if(e.key==="ArrowUp"||e.key==="ArrowLeft"){e.preventDefault();go(nxSwIdx-1);}};
 }
 function nxTi(n){return (n.t&&n.t[lang])||(lang==="ar"&&n.t&&n.t.en)||n.title;}
 function nxDs(n){return cleanDl((n.d&&n.d[lang])||(lang==="ar"&&n.d&&n.d.en)||n.desc);}
