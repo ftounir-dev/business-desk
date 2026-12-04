@@ -1120,6 +1120,7 @@ footer{color:var(--muted);font-size:.76rem;padding:30px 0 0}
 /* dark mode: brighter story borders */
 :root[data-theme="dark"] #sixty article.tc.lead{border:3px solid color-mix(in srgb,var(--cc) 55%,#fff)!important;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 0 18px color-mix(in srgb,var(--cc) 55%,transparent),0 12px 28px rgba(0,0,0,.45)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #sixty article.tc.lead{border:3px solid color-mix(in srgb,var(--cc) 55%,#fff)!important;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 0 18px color-mix(in srgb,var(--cc) 55%,transparent),0 12px 28px rgba(0,0,0,.45)}}
+.nx-sbar{display:flex;justify-content:flex-end}.nx-sbar .t10-s{width:auto;height:auto;padding:8px 14px;border-radius:999px;display:inline-flex;gap:8px;align-items:center;font:inherit;font-size:.85rem;font-weight:700}
 </style>
 </head>
 <body>
@@ -2230,12 +2231,7 @@ function renderNews(){ // v40: "Today's 15" — one short list, one next step, v
   const hm=d=>d.toLocaleTimeString((ar?"ar-u-nu-latn":fr?"fr-FR":"en-GB"),{hour:"2-digit",minute:"2-digit"}),nx=nxNext();
   const week=[...Array(7)].map((_,k)=>{const d=new Date(now-(6-k)*864e5),v=NX.days[dayKey(d)]||0;return `<i class="${v>=NX.goal?"ok":v?"part":""}"></i>`;}).join("");
   const goalTxt=todayN>=NX.goal?L("Streak kept for today ✓","Série gardée aujourd'hui ✓","حافظت على السلسلة اليوم ✓"):L(`Read ${NX.goal-todayN} more to keep your streak`,`Encore ${NX.goal-todayN} pour garder votre série`,`اقرأ ${NX.goal-todayN} لتحافظ على سلسلتك`);
-  $("#nx-habit").innerHTML=`<div class="t10 dk"><i class="h-orb a"></i><i class="h-orb b"></i>
-    <div class="t10-top"><div><h2>${L(`Today's ${total}`,`Les ${total} du jour`,`أهم ${total} اليوم`)}</h2><p>${done>=total&&total?L("All done for today","Terminé pour aujourd'hui","انتهيت لليوم"):L(`About ${mins} min · the stories that matter most`,`Environ ${mins} min · l'essentiel du jour`,`حوالي ${mins} د · الأهم اليوم`)}</p></div>
-      <button class="t10-s" id="nx-sbtn" type="button" aria-label="${L("Search","Rechercher","بحث")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/></svg></button></div>
-    <div class="t10-bar">${picks.map(n=>`<i class="${isR(n)?"on":""}"></i>`).join("")}</div>
-    <div class="t10-m"><b>${done}/${total} ${L("read","lus","مقروء")}</b><span>${st?`🔥 ${st} ${L(st>1?"days":"day",st>1?"jours":"jour","يوم")}`:""}</span></div>
-    <div class="t10-g"><span>${goalTxt}</span><span class="nx-week">${week}</span></div></div>`;
+  $("#nx-habit").innerHTML=`<div class="nx-sbar"><button class="t10-s" id="nx-sbtn" type="button" aria-label="${L("Search","Rechercher","بحث")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/></svg><span>${L("Search news","Rechercher","ابحث في الأخبار")}</span></button></div>`;
   const qi=$("#nx-q");qi.placeholder=L("Search: BEAC, oil, Eurobond…","Rechercher : BEAC, pétrole, Eurobond…","ابحث: BEAC، النفط، سندات اليورو…");
   const sb=$("#nx-sbox");
   $("#nx-sbtn").onclick=()=>{sb.hidden=!sb.hidden;if(!sb.hidden)qi.focus();};
