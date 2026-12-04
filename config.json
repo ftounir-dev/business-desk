@@ -70,7 +70,10 @@
       "ticker": "CC=F",
       "unit": "USD/t",
       "dp": 0,
-      "cost": 1
+      "cost": 1,
+      "te": "cocoa",
+      "te_name": "Cocoa",
+      "te_dp": 0
     },
     {
       "id": "soyoil",
@@ -79,7 +82,10 @@
       "ticker": "ZL=F",
       "unit": "US¢/lb",
       "dp": 2,
-      "cost": 1
+      "cost": 1,
+      "te": "soybean-oil",
+      "te_name": "Soybean oil",
+      "te_dp": 2
     },
     {
       "id": "palmoil",
@@ -88,7 +94,10 @@
       "fred": "PPOILUSDM",
       "unit": "USD/t · monthly, IMF",
       "dp": 0,
-      "cost": 1
+      "cost": 1,
+      "te": "palm-oil",
+      "te_name": "Palm oil",
+      "te_dp": 0
     },
     {
       "id": "sunoil",
@@ -97,7 +106,10 @@
       "fred": "PSUNOUSDM",
       "unit": "USD/t · monthly, IMF",
       "dp": 0,
-      "cost": 1
+      "cost": 1,
+      "te": "sunflower-oil",
+      "te_name": "Sunflower oil",
+      "te_dp": 0
     }
   ],
   "static_rates": [

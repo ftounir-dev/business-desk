@@ -31,6 +31,7 @@ async function get(url, kind = "json") {
 
 /* ---------- Prices (Yahoo Finance chart endpoint, daily closes, last month) ---------- */
 async function price(m) {
+  if (m.te) { try { return await tePrice(m); } catch (e) { log.push(`te ${m.id}: ${e.message} (using fallback)`); } }
   if (m.fred) return fredPrice(m);
   const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(m.ticker)}?range=1mo&interval=1d`;
   const j = await get(url);
@@ -49,6 +50,23 @@ async function price(m) {
     series: series.slice(-22),
     source: "Yahoo Finance", url: `https://finance.yahoo.com/quote/${encodeURIComponent(m.ticker)}`
   };
+}
+
+/* Trading Economics commodity page, read like a browser: "<Name> rose to 1,533.10 USD/T on December 4, 2026, up 0.13% from the previous day" */
+async function tePrice(m) {
+  const url = `https://tradingeconomics.com/commodity/${m.te}`;
+  const r = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36", "Accept": "text/html,application/xhtml+xml", "Accept-Language": "en-US,en;q=0.9" }, signal: AbortSignal.timeout(20000) });
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  const html = await r.text();
+  const meta = (html.match(/<meta[^>]+(?:name|property)="(?:description|og:description)"[^>]+content="([^"]+)"/i) || html.match(/<meta[^>]+content="([^"]+)"[^>]+name="description"/i) || [])[1] || "";
+  const txt = (meta + " " + html.replace(/<[^>]+>/g, " ")).replace(/&amp;/g, "&").replace(/\s+/g, " ");
+  const mm = txt.match(/(?:rose|fell|increased|decreased|climbed|dropped|was|traded|eased|jumped|declined|edged \w+) (?:to |at )?([\d,]+(?:\.\d+)?) ([A-Za-z]{3}\/[A-Za-z0-9 ]{1,12}?|USd\/Lbs|[A-Z]{3}\/T) on ([A-Z][a-z]+ \d{1,2},? \d{4})(?:, (up|down) ([\d.]+)%)?/);
+  if (!mm) throw new Error("price sentence not found");
+  const value = parseFloat(mm[1].replace(/,/g, "")), pct = mm[5] ? (mm[4] === "down" ? -1 : 1) * parseFloat(mm[5]) : null;
+  if (!isFinite(value)) throw new Error("bad value");
+  return { id: m.id, group: m.group, name: m.te_name || m.name, unit: mm[2].replace(/\/T$/, "/t"), dp: m.te_dp ?? m.dp, cost: m.cost,
+    value, prev: pct != null ? value / (1 + pct / 100) : null, change_pct: pct, date: new Date(mm[3]).toISOString().slice(0, 10),
+    series: [], source: "Trading Economics", url };
 }
 
 /* Monthly world prices (IMF primary commodity prices, published on FRED) — for markets with no free daily quote */
