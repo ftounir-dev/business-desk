@@ -456,7 +456,7 @@ section{padding-top:26px}
 .sc b{font-weight:800}.sc.hot{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
 .sc.up b{color:var(--relief)}.sc.down b{color:#e05a4f}.sc.quiet{color:var(--muted);cursor:default}
 /* v32: price tiles removed from Today (the ticker shows them) */
-#movers{display:none}
+
 /* v32: attractive News */
 .nsa,.sa{flex:none;display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;color:#fff;font-style:normal;font-size:.62rem;font-weight:800;line-height:1}
 .nk{display:flex;align-items:center;gap:6px;min-width:0;font-size:.72rem;color:var(--muted)}
@@ -894,6 +894,37 @@ footer{color:var(--muted);font-size:.76rem;padding:30px 0 0}
 @keyframes tcIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .mv{transition:transform .2s ease,box-shadow .2s ease}.mv:active{transform:scale(.97)}
 @media (prefers-reduced-motion: reduce){.tc,.tc-b,.h-prog i,.tc-im{animation:none!important;transition:none!important}}
+
+/* v51 Today: alive */
+.banner.hit{border-radius:999px;padding:10px 16px;align-items:center;animation:bnIn .5s cubic-bezier(.2,.8,.2,1) both;box-shadow:0 6px 18px rgba(180,30,30,.12)}
+.banner.hit .dot{animation:pulse 1.6s ease-in-out infinite;margin-top:0;align-self:center}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(200,40,40,.5)}50%{box-shadow:0 0 0 7px rgba(200,40,40,0)}}
+@keyframes bnIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.hero{background:linear-gradient(135deg,#0d1830,#16305a,#1d2c52,#0f1b33);background-size:300% 300%;animation:heroBg 16s ease infinite}
+@keyframes heroBg{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.h-orb{position:absolute;border-radius:50%;filter:blur(28px);pointer-events:none;z-index:0!important;opacity:.55}
+.h-orb.a{width:160px;height:160px;right:-40px;top:-50px;background:#d9a441;opacity:.28;animation:orbA 9s ease-in-out infinite}
+.h-orb.b{width:120px;height:120px;left:30%;bottom:-60px;background:#3b82f6;opacity:.3;animation:orbB 11s ease-in-out infinite}
+@keyframes orbA{50%{transform:translate(-30px,20px) scale(1.15)}}@keyframes orbB{50%{transform:translate(40px,-15px) scale(.9)}}
+.h-live{display:inline-flex;align-items:center;gap:6px}
+.h-live i{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.6);animation:live 2s ease-out infinite}
+@keyframes live{0%{box-shadow:0 0 0 0 rgba(74,222,128,.6)}100%{box-shadow:0 0 0 8px rgba(74,222,128,0)}}
+.h-hi{animation:hiIn .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes hiIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.h-go{box-shadow:0 6px 16px rgba(217,164,65,.35);position:relative;overflow:hidden;flex:0 0 auto!important;padding:11px 18px!important}
+.h-go::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);animation:shine 3.5s ease-in-out 1s infinite}
+@keyframes shine{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.movers{margin-top:14px}
+.mv{animation:tcIn .5s cubic-bezier(.2,.8,.2,1) both}.mv:nth-child(2){animation-delay:.08s}.mv:nth-child(3){animation-delay:.16s}
+.mv.big::after{content:"";right:10px;top:12px;width:7px;height:7px;border-radius:50%;background:var(--accent);animation:live 2s ease-out infinite}
+.tc-n{width:46px;height:46px;border-radius:14px;flex-direction:column;gap:0;line-height:1}
+.tc-n em{font-style:normal;font-size:1.25rem}.tc-n small{font-size:.62rem;opacity:.75;margin-top:2px}
+.tc:active{transform:scale(.99)}
+.tc.top{border-color:color-mix(in srgb,var(--cc) 40%,var(--line));background:linear-gradient(180deg,color-mix(in srgb,var(--cc) 8%,var(--surface)),var(--surface) 70%)}
+.tc.top h3{font-size:1.22rem}
+.tc-top{display:inline-block;margin:12px 0 -6px 18px;padding:3px 9px;border-radius:999px;background:var(--cc);color:#fff;font-size:.64rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+#sixty-h::after{content:"";display:block;width:36px;height:3px;border-radius:3px;margin-top:6px;background:linear-gradient(90deg,#d9a441,#f2c86b)}
+@media (prefers-reduced-motion: reduce){.hero,.h-orb,.h-live i,.h-go::after,.banner.hit .dot,.mv,.h-hi{animation:none!important}}
 </style>
 </head>
 <body>
@@ -912,6 +943,7 @@ footer{color:var(--muted);font-size:.76rem;padding:30px 0 0}
 <main class="wrap">
 <!-- TODAY -->
 <div class="view" id="v-today">
+  <div class="banner quiet" id="banner"><span class="dot"></span><div id="banner-text">Loading today's brief…</div></div>
   <div class="since" id="since" hidden></div>
   <div class="hero" id="hero"></div>
   <div class="movers" id="movers"></div>
@@ -920,7 +952,6 @@ footer{color:var(--muted);font-size:.76rem;padding:30px 0 0}
     <div id="sixty"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
   </section>
   <div class="quick" id="quick"></div>
-  <div class="banner quiet" id="banner"><span class="dot"></span><div id="banner-text">Loading today's brief…</div></div>
   <div id="wk5"></div>
   <div id="pushc"></div>
 </div>
@@ -1087,11 +1118,11 @@ function renderSixty(){
   if(!n){$("#sixty").innerHTML="";return;}
   const first=d=>{d=String(d||"").replace(/\s+/g," ").trim();const m=d.match(/^.{30,}?[.!?](\s|$)/);return (m?m[0]:d).trim();};
   $("#sixty").innerHTML=items.map((x,k)=>{const c=catOf(x),rd=!!NX.read[nxId(x)];
-    return `<article class="tc${rd?" rd":""}" style="--cc:${catColor(c)};--i:${k}">
+    return `<article class="tc${rd?" rd":""}${k===0?" top":""}" style="--cc:${catColor(c)};--i:${k}">${k===0?`<span class="tc-top">${ar?"الخبر الأبرز":fr?"À la une":"Top story"}</span>`:""}
       <button class="tc-h" type="button" aria-expanded="false" data-tc="${k}">
         <div class="tc-tx"><span class="tc-k"><b>${esc(catLabel(c))}</b>${x.source?` · ${esc(x.source)}`:""}${rd?` · <em>${ar?"مقروء":fr?"Lu":"Read"} ✓</em>`:""}</span>
           <h3>${esc(x.title)}</h3><p class="tc-g">${esc(x.gist&&lang==="en"?x.gist.charAt(0).toUpperCase()+x.gist.slice(1)+".":first(x.detail))}</p></div>
-        ${x.img?`<img class="tc-im" src="${esc(x.img)}" alt="" loading="lazy" onerror="this.remove()">`:`<span class="tc-n">${String(k+1).padStart(2,"0")}</span>`}
+        ${x.img?`<img class="tc-im" src="${esc(x.img)}" alt="" loading="lazy" onerror="this.remove()">`:`<span class="tc-n"><em>${(REEL_CATS[c]||REEL_CATS.worldwide)[0]}</em><small>${String(k+1).padStart(2,"0")}</small></span>`}
       </button>
       <div class="tc-b"><div class="tc-bi">
         <p>${esc(x.detail||"")}</p>
@@ -1532,21 +1563,20 @@ function renderHero(){
   const nextEd=edNext(),nextTxt=nextEd.toLocaleTimeString((lang==="ar"?"ar-u-nu-latn":fr?"fr-FR":"en-GB"),{hour:"2-digit",minute:"2-digit"});
   const cta=ed.done?((lang==="ar"?"مراجعة العدد":fr?"Revoir l'édition":"Review the edition")):seenN?((lang==="ar"?`متابعة · ${seenN} من ${n}`:fr?`Reprendre · ${seenN}/${n}`:`Continue · ${seenN} of ${n}`)):((lang==="ar"?"ابدأ العدد":fr?"Commencer l'édition":"Start the edition"));
   const read=items.filter(x=>NX.read[nxId(x)]).length;
-  $("#hero").innerHTML=`<div class="h-top"><span>${esc(edName)}</span><span>${esc(updTxt)}</span></div>
+  $("#hero").innerHTML=`<i class="h-orb a"></i><i class="h-orb b"></i><div class="h-top"><span>${esc(edName)}</span><span class="h-live"><i></i>${esc(updTxt)}</span></div>
     <h2 class="h-hi">${hi}</h2>
     <p class="h-sub">${n?`${n} ${lang==="ar"?"أخبار":fr?"sujets":"stories"} · ${read?`${read}/${n} ${lang==="ar"?"مقروء":fr?"lus":"read"}`:`${Math.max(2,Math.round(n*0.45))} min`}${est?` · 🔥 ${est}`:""}`:(lang==="ar"?"العدد قيد الإعداد":fr?"Édition en préparation":"Edition being prepared")}</p>
     <div class="h-prog"><i style="width:${n?Math.round(read/n*100):0}%"></i></div>
     <div class="h-acts">
       <a class="h-go" href="#stories">${lang==="ar"?"اقرأ الأخبار":fr?"Lire l'édition":"Read the edition"} <span>↓</span></a>
-      ${B.podcast&&B.podcast[lang]?`<button class="h-pod2" type="button" id="h-listen">🎧 ${lang==="ar"?"استمع":fr?"Écouter":"Listen"} · ${minTxt(podMins())}</button>`:""}
     </div>`;
   const hg=$("#hero .h-go");if(hg)hg.onclick=e=>{e.preventDefault();const t=$("#sixty");if(t)t.scrollIntoView({behavior:"smooth",block:"start"});};
-  const hl=$("#h-listen");if(hl)hl.onclick=()=>openPod();
   renderSince();
   const ids=["usdxaf","brent","gold"],ms=ids.map(id=>B.markets.find(m=>m.id===id)).filter(Boolean);
   const big=ms.reduce((a,m)=>Math.abs(m.change_pct||0)>Math.abs(a.change_pct||0)?m:a,ms[0]||{});
   $("#movers").innerHTML=ms.map(m=>{const ch=m.change_pct||0,e=effect(m);
     return `<a class="mv${m===big&&Math.abs(ch)>=0.5?" big":""}" href="#markets"><span class="n">${esc(m.id==="usdxaf"?"USD/XAF":m.name)}</span><span class="v">${fmt(m.value,m.dp)}</span><span class="c ${e==="relief"?"up":e==="pressure"?"down":""}">${ch>0?"▲":ch<0?"▼":"•"} ${fmt(Math.abs(ch),2)}%</span>${spark((m.series||[]).slice(-20),e)}</a>`;}).join("");
+  $("#movers").querySelectorAll(".v").forEach((v,i)=>{const m=ms[i];if(!m||matchMedia("(prefers-reduced-motion: reduce)").matches)return;const end=m.value,t0=performance.now(),f=now=>{const k=Math.min(1,(now-t0)/900),e=1-Math.pow(1-k,3);v.textContent=fmt(end*(0.985+0.015*e),m.dp);if(k<1)requestAnimationFrame(f);};requestAnimationFrame(f);});
   const unseen=(typeof NX!=="undefined")?B.news.filter(n=>!NX.read[nxId(n)]&&new Date(n.date).getTime()>NX.prev).length:0;
   const st=(typeof nxStreak==="function")?nxStreak():0,today=new Date().toISOString().slice(0,10),nx=(B.agenda||[]).find(a=>a.date>=today);
   const days=nx?Math.round((new Date(nx.date+"T00:00:00")-new Date(today+"T00:00:00"))/864e5):0;
