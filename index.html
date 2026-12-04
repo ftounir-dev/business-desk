@@ -752,6 +752,8 @@ a.h-listen{text-decoration:none;margin-top:-10px}
 /* Markets */
 .mgroup{margin-top:20px}
 .mgroup h3{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 8px;font-weight:700}
+.qrow{position:relative;padding-right:46px!important}.qdel{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--muted);font-size:1.3rem;cursor:pointer}
+.qform{display:grid;gap:8px;margin-top:8px}.qform select,.qform input{font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line,#2a3a52);background:var(--card,#101a2a);color:inherit}
 .mlist{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .mrow{display:grid;grid-template-columns:1fr 88px 96px;gap:10px;align-items:center;padding:12px 14px;border-top:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-bottom:0;width:100%;text-align:left}
 .mrow:first-child{border-top:0}
@@ -1607,8 +1609,35 @@ function renderMarkets(){
       const det=open===m.id?`<div class="detail">${m.static?(m.grade?`<dl class="mdl"><dt>${lang==="fr"?"Produit":lang==="ar"?"المنتج":"Product"}</dt><dd>${esc(m.grade)}</dd><dt>${lang==="fr"?"Région":lang==="ar"?"المنطقة":"Region"}</dt><dd>${esc(m.region||"")}</dd><dt>${lang==="fr"?"Prix":lang==="ar"?"السعر":"Price"}</dt><dd>${m.low?fmt(m.low,0)+"–"+fmt(m.high,0)+" ":""}${esc(m.unit)}${m.currency?" ("+esc(m.currency)+")":""}</dd><dt>${lang==="fr"?"Base":lang==="ar"?"الأساس":"Basis"}</dt><dd>${esc(m.basis||"")}</dd><dt>${lang==="fr"?"Période":lang==="ar"?"الفترة":"Period"}</dt><dd>${esc(m.period||"")}</dd></dl>`:"")+esc(m.note||"")+(m.url?` · <a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.source)} ↗</a>`:""):(m.why&&m.why.url?`<div class="mnews">${lang==="fr"?"Dans l'actualité":lang==="ar"?"في الأخبار":"In the news"}: <a href="${esc(m.why.url)}" target="_blank" rel="noopener">${esc(m.why[lang]||m.why.en)} ↗</a> <span>(${lang==="fr"?"pas nécessairement la cause du mouvement":lang==="ar"?"ليس بالضرورة سبب الحركة":"not necessarily the cause of the move"})</span></div>`:"")+`<div>${t("chart")}</div>${spark(m.series,e,600,90).replace("<svg",'<svg style="width:100%;height:90px"')}
         <div class="share" style="padding:0"><button class="btn" type="button" data-alert="${m.id}">${alerts[m.id]?`${t("alert")} ${alerts[m.id].dir==="above"?">":"<"} ${fmt(alerts[m.id].v,m.dp)}`:t("setalert")}</button>${m.url?`<a class="btn" href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.source)} ↗</a>`:""}</div>`}</div>`:"";
       return row+det;}).join("")}</div></div>`;}).join("");
+  $("#mk").insertAdjacentHTML("beforeend",quotesHTML());
   document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{open=open===b.dataset.m?null:b.dataset.m;renderMarkets();});
   document.querySelectorAll("[data-alert]").forEach(b=>b.onclick=e=>{e.stopPropagation();openSheet(b.dataset.alert);});
+  bindQuotes();
+}
+/* My quotes: supplier offers typed in by Rayan, compared with the market benchmark (kept on this phone) */
+const QB=[["pet_cn","PET bottle grade"],["sunoil","Sunflower oil"],["palmoil","Palm oil"],["soyoil","Soybean oil"],["cocoa","Cocoa"]];
+function getQ(){try{return JSON.parse(localStorage.getItem("bd_quotes")||"[]")}catch{return[]}}
+function setQ(a){try{localStorage.setItem("bd_quotes",JSON.stringify(a))}catch{}}
+let qForm=false;
+function quotesHTML(){
+  const q=getQ(),M=Object.fromEntries(B.markets.map(m=>[m.id,m]));
+  const L3=(e,f,a)=>lang==="fr"?f:lang==="ar"?a:e;
+  const rows=q.map((x,i)=>{const b=M[x.p];const gap=b&&b.value?(x.v/b.value-1)*100:null;const nm=(QB.find(k=>k[0]===x.p)||[0,x.p])[1];
+    return`<div class="mrow qrow"><div><div class="nm">${esc(nm)} · ${esc(x.note||"")}</div><div class="un">USD/t · ${fdate(x.d)}${b?` · ${L3("benchmark","référence","المرجع")} ${fmt(b.value,0)}`:""}</div></div><span></span>
+      <div class="px"><div class="v">${fmt(x.v,0)}</div><div class="c ${gap==null?"neutral":gap>0?"pressure":"relief"}">${gap==null?"":(gap>0?"+":"−")+fmt(Math.abs(gap),1)+"% "+L3("vs market","vs marché","مقابل السوق")}</div></div>
+      <button class="qdel" type="button" data-qdel="${i}" aria-label="Delete">×</button></div>`;}).join("");
+  const form=qForm?`<div class="qform"><select id="qp">${QB.map(([id,n])=>`<option value="${id}">${esc(n)}</option>`).join("")}</select>
+      <input id="qv" type="number" inputmode="decimal" placeholder="${L3("Price USD/t","Prix USD/t","السعر دولار/طن")}">
+      <input id="qn" type="text" placeholder="${L3("Supplier · origin · incoterm","Fournisseur · origine · incoterm","المورد · المنشأ · شروط التسليم")}">
+      <button class="btn" type="button" id="qsave">${L3("Save","Enregistrer","حفظ")}</button></div>`:"";
+  return`<div class="mgroup"><h3>${L3("My quotes","Mes cotations","عروض الأسعار")}</h3><div class="mlist">${rows||`<p class="empty" style="margin:6px 0">${L3("Add a supplier quote to compare it with the market.","Ajoutez une cotation fournisseur pour la comparer au marché.","أضف عرض سعر من مورد لمقارنته بالسوق.")}</p>`}${form}
+    <button class="btn" type="button" id="qadd" style="margin-top:8px">${qForm?L3("Cancel","Annuler","إلغاء"):"+ "+L3("Add a quote","Ajouter une cotation","أضف عرضًا")}</button></div></div>`;
+}
+function bindQuotes(){
+  const a=$("#qadd");if(a)a.onclick=()=>{qForm=!qForm;renderMarkets();};
+  const s=$("#qsave");if(s)s.onclick=()=>{const v=parseFloat($("#qv").value);if(!isFinite(v)||v<=0)return;
+    const q=getQ();q.unshift({p:$("#qp").value,v,note:$("#qn").value.trim().slice(0,60),d:new Date().toISOString().slice(0,10)});setQ(q.slice(0,30));qForm=false;renderMarkets();};
+  document.querySelectorAll("[data-qdel]").forEach(b=>b.onclick=()=>{const q=getQ();q.splice(+b.dataset.qdel,1);setQ(q);renderMarkets();});
 }
 let fIdx=0,fCat=null,fBusy=false,fPages=[];
 function buildPages(){

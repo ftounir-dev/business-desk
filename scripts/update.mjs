@@ -42,6 +42,7 @@ async function price(m) {
 }
 async function price0(m) {
   if (m.sina) return sinaPrice(m);
+  if (m.intratec) return intratecPrice(m);
   if (m.te) { try { return await tePrice(m); } catch (e) { log.push(`te ${m.id}: ${e.message} (using fallback)`); } }
   if (m.fred) return fredPrice(m);
   const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(m.ticker)}?range=1mo&interval=1d`;
@@ -78,6 +79,27 @@ async function tePrice(m) {
   return { id: m.id, group: m.group, name: m.te_name || m.name, unit: m.te_unit || mm[2].replace(/\/T$/, "/t"), dp: m.te_dp ?? m.dp, cost: m.cost,
     value, prev: pct != null ? value / (1 + pct / 100) : null, change_pct: pct, date: new Date(mm[3]).toISOString().slice(0, 10),
     series: [], source: "Trading Economics", url };
+}
+
+/* Intratec free monthly PET assessments by region (one page read per run, shared by all regions) */
+let intratecPage = null;
+async function intratecPrice(m) {
+  intratecPage = intratecPage || fetch("https://www.intratec.us/solutions/primary-commodity-prices/commodity/polyethylene-terephthalate-prices",
+    { headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36" }, signal: AbortSignal.timeout(20000) })
+    .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); }).then(h => h.replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " "));
+  const txt = await intratecPage;
+  const re = new RegExp(`price of PET \\(${m.intratec}\\) (?:increased|decreased|remained|was stable|fell|rose)[^0-9]*? during ([A-Z][a-z]+ \\d{4}) (?:to |at )?([\\d,]+) USD per metric ton`);
+  const mm = txt.match(re);
+  if (!mm) throw new Error("no figure for " + m.intratec);
+  const after = txt.slice(mm.index + mm[0].length, mm.index + mm[0].length + 160);
+  const pm = after.match(/^[^.]*?(rise|increase|decrease|drop|decline|fall) of ([\d.]+)% compared to the previous month/);
+  const value = parseFloat(mm[2].replace(/,/g, "")), pct = pm ? (/(decrease|drop|decline|fall)/.test(pm[1]) ? -1 : 1) * parseFloat(pm[2]) : null;
+  mm[2] = mm[1];
+  const d = new Date(mm[2] + " 15");
+  return { id: m.id, group: m.group, name: m.name, unit: "USD/t · monthly", dp: 0, cost: m.cost, historical: true,
+    value, prev: pct != null ? value / (1 + pct / 100) : null, change_pct: pct, date: d.toISOString().slice(0, 10),
+    period: d.toLocaleDateString("en-GB", { month: "short", year: "numeric" }), series: [], source: "Intratec (free monthly figure)",
+    url: "https://www.intratec.us/solutions/primary-commodity-prices/commodity/polyethylene-terephthalate-prices" };
 }
 
 /* China futures quote (Sina Finance public feed), e.g. nf_PR0 = Zhengzhou bottle-grade PET chips, main contract, RMB/t.
