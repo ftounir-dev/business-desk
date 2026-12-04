@@ -1144,7 +1144,6 @@ footer{color:var(--muted);font-size:.76rem;padding:30px 0 0}
     <div id="sixty"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
   </section>
   <div class="quick" id="quick"></div>
-  <div id="wk5"></div>
   <div id="pushc"></div>
 </div>
 
@@ -1708,7 +1707,7 @@ function renderOTD(){
 }
 /* ---------- The week in 5 (Friday evening to Monday morning) ---------- */
 function weekRange(w){const f=new Date(w.week+"T12:00:00Z"),a=new Date(f-4*864e5),lc=lang==="ar"?"ar-u-nu-latn":lang==="fr"?"fr-FR":"en-GB";return a.toLocaleDateString(lc,{day:"numeric"})+"–"+f.toLocaleDateString(lc,{day:"numeric",month:"short"});}
-function renderWeek(){
+function renderWeek(){if(!document.getElementById("wk5"))return;
   const W5=B.weekly,box=$("#wk5");if(!box)return;
   if(!W5||!W5.stories||!W5.stories.length||Date.now()-new Date(W5.at)>3.5*864e5){box.innerHTML="";return;}
   const fr=lang==="fr",ar=lang==="ar",L=(e,f,a)=>ar?a:fr?f:e,seen=store.get("wk_seen","")===W5.week;
