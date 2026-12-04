@@ -64,7 +64,7 @@ async function tePrice(m) {
   if (!mm) throw new Error("price sentence not found");
   const value = parseFloat(mm[1].replace(/,/g, "")), pct = mm[5] ? (mm[4] === "down" ? -1 : 1) * parseFloat(mm[5]) : null;
   if (!isFinite(value)) throw new Error("bad value");
-  return { id: m.id, group: m.group, name: m.te_name || m.name, unit: mm[2].replace(/\/T$/, "/t"), dp: m.te_dp ?? m.dp, cost: m.cost,
+  return { id: m.id, group: m.group, name: m.te_name || m.name, unit: m.te_unit || mm[2].replace(/\/T$/, "/t"), dp: m.te_dp ?? m.dp, cost: m.cost,
     value, prev: pct != null ? value / (1 + pct / 100) : null, change_pct: pct, date: new Date(mm[3]).toISOString().slice(0, 10),
     series: [], source: "Trading Economics", url };
 }
