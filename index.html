@@ -1075,6 +1075,45 @@ footer{color:var(--muted);font-size:.76rem;padding:30px 0 0}
 .tx-rd h4{margin:8px 0 0;font-family:var(--display);font-size:1.15rem;line-height:1.3}
 .tx-f{display:flex;justify-content:space-between;margin-top:10px;font-size:.8rem;color:var(--muted)}.tx-f b{color:#9a6a16}
 @media (prefers-reduced-motion: reduce){.gl,.gl-c,.tx-c{animation:none!important}}
+
+/* v57 Today stories */
+#sixty article.tc{padding:0;margin:0}
+.tc-cnt{display:inline-block;margin-left:10px;padding:2px 10px;border-radius:999px;font-family:var(--mono);font-size:.8rem;vertical-align:middle;background:linear-gradient(90deg,#b7791f,#d9a441);color:#fff}
+#sixty-h::after{display:none}
+.tc-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px}.tc-chips::-webkit-scrollbar{display:none}
+.tc-chip{flex:none;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font:inherit;font-size:.8rem;font-weight:700;color:var(--text);cursor:pointer;transition:all .2s ease}
+.tc-chip em{font-style:normal;font-size:.7rem;padding:0 6px;border-radius:999px;background:var(--sunk);color:var(--muted)}
+.tc-chip.on{background:var(--cc);border-color:var(--cc);color:#fff;box-shadow:0 4px 12px color-mix(in srgb,var(--cc) 35%,transparent)}.tc-chip.on em{background:rgba(255,255,255,.25);color:#fff}
+.tc-chip:active{transform:scale(.95)}
+.tc-dots{display:flex;gap:4px;margin:2px 0 2px}.tc-dots i{flex:1;height:5px;border-radius:5px;background:var(--sunk);transition:background .4s ease}.tc-dots i.on{background:var(--cc)}
+.tc-bd{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+.tc-bd b{font-size:.64rem;font-weight:800;padding:2px 7px;border-radius:999px;letter-spacing:.02em;background:var(--sunk);color:var(--muted)}
+.tc-bd .bg-top{background:linear-gradient(90deg,#b7791f,#d9a441);color:#fff}.tc-bd .bg-hot{background:rgba(220,60,40,.12);color:#c2410c}.tc-bd .bg-new{background:rgba(29,122,76,.14);color:var(--relief)}
+.tc-n{position:relative;overflow:hidden;width:64px!important;height:64px!important;border-radius:14px!important}
+.tc-n img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tc-top{display:none}
+/* lead story */
+.tc.lead{border:0;box-shadow:0 14px 32px rgba(15,27,51,.22)}
+.tc.lead::before{display:none}
+.tc.lead .tc-h{padding:0;display:block}
+.tc-lv{position:relative;min-height:290px;display:flex;align-items:flex-end;background:linear-gradient(150deg,color-mix(in srgb,var(--cc) 70%,#0d1830),#0d1830 75%);overflow:hidden}
+.tc-lv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 18s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.12) translate(-2%,-2%)}}
+.tc-wm{position:absolute;right:-10px;top:-14px;font-size:9rem;opacity:.18;transform:rotate(-12deg)}
+.tc-sh2{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,14,28,.05) 15%,rgba(8,14,28,.55) 55%,rgba(8,14,28,.92))}
+.tc-lt{position:relative;padding:18px;color:#fff}
+.tc-lt .tc-k{color:#cbd5e1}.tc-lt .tc-k b{color:#fff}
+.tc-lt h3{color:#fff!important;font-size:1.45rem;line-height:1.22;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.tc-lt .tc-g{color:#dbe3ee}
+.tc-lt .tc-bd b:not(.bg-top){background:rgba(255,255,255,.16);color:#fff}
+.tc.lead.open .tc-g{opacity:1;height:auto;margin:6px 0 0}
+.tc.lead .tc-bi{padding-top:0}.tc.lead.open .tc-bi{padding-top:14px}
+.tc-acts{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tc-sh{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 12px;font:inherit;font-size:.84rem;font-weight:700;color:var(--text);cursor:pointer}
+.tc-src{padding:7px 12px;border-radius:999px;background:color-mix(in srgb,var(--cc) 12%,transparent);color:var(--cc)!important}
+.tc-done{margin-top:4px;padding:20px;border-radius:18px;text-align:center;background:linear-gradient(135deg,color-mix(in srgb,var(--relief) 14%,var(--surface)),var(--surface));border:1px solid color-mix(in srgb,var(--relief) 30%,var(--line));animation:tcIn .5s ease both}
+.tc-done b{display:block;font-family:var(--display);font-size:1.25rem}.tc-done span{font-size:.85rem;color:var(--muted)}
+@media (prefers-reduced-motion: reduce){.tc-lv img{animation:none}}
 </style>
 </head>
 <body>
@@ -1262,31 +1301,56 @@ function bfStats(items){ // audio = what the voice actually reads; reading = hea
 function minTxt(m){return m+(lang==="ar"?" د":" min");}
 function figOf(t){const re=/(?:US\$|\$|€|USD\s?|EUR\s?)?\d[\d.,]*(?:\s?%|\s?(?:bn|billion|milliards?|trillion|millions?|Md)\b)?(?:\s?(?:FCFA|XAF|USD|dollars?|euros?))?/gi;
   for(const m of String(t||"").matchAll(re)){const f=m[0].trim().replace(/[.,]$/,"");if(/[%$€]|bn|billion|milliard|trillion|million|FCFA|XAF|USD|EUR|dollar|euro|Md/i.test(f)&&/\d/.test(f))return f;}return null;}
+let tcFilter="all";
 function renderSixty(){
-  const fr=lang==="fr",ar=lang==="ar",items=B.summary[lang]||B.summary.en||[],n=items.length;
-  $("#sixty-h").textContent=ar?"أخبار اليوم":fr?"L'édition du jour":"Today's stories";
-  $("#sixty-sub").textContent=n?(ar?"اضغط على خبر لقراءة التفاصيل":fr?"Touchez un sujet pour lire l'essentiel":"Tap a story to read the essentials"):"";
-  $("#bf-ring").innerHTML="";
+  const fr=lang==="fr",ar=lang==="ar",L=(e,f,a)=>ar?a:fr?f:e,items=B.summary[lang]||B.summary.en||[],n=items.length;
+  const isR=x=>!!NX.read[nxId(x)],read=items.filter(isR).length;
+  $("#sixty-h").innerHTML=`${L("Today's stories","L'édition du jour","أخبار اليوم")}<span class="tc-cnt">${read}/${n}</span>`;
+  $("#sixty-sub").textContent="";$("#bf-ring").innerHTML="";
   if(!n){$("#sixty").innerHTML="";return;}
+  const em=c=>(REEL_CATS[c]||REEL_CATS.worldwide)[0];
+  const cats=[...new Set(items.map(catOf))];
+  if(tcFilter!=="all"&&!cats.includes(tcFilter))tcFilter="all";
+  const chips=`<div class="tc-chips">${[["all","✨",L("All","Tout","الكل"),n],...cats.map(c=>[c,em(c),catLabel(c),items.filter(x=>catOf(x)===c).length])].map(([id,e,lb,k])=>`<button type="button" class="tc-chip${tcFilter===id?" on":""}" data-tf="${id}" style="--cc:${id==="all"?"#d9a441":catColor(id)}"><span>${e}</span>${esc(lb)}<em>${k}</em></button>`).join("")}</div>`;
+  const dots=`<div class="tc-dots">${items.map(x=>`<i class="${isR(x)?"on":""}" style="--cc:${catColor(catOf(x))}"></i>`).join("")}</div>`;
+  const fresh=x=>x.date&&Date.now()-new Date(x.date)<4*36e5,hot=x=>x.level==="high"||+x.score>=5;
+  const mins=x=>Math.max(1,Math.round(String(x.detail||"").split(/\s+/).length/200+0.6));
   const first=d=>{d=String(d||"").replace(/\s+/g," ").trim();const m=d.match(/^.{30,}?[.!?](\s|$)/);return (m?m[0]:d).trim();};
-  $("#sixty").innerHTML=items.map((x,k)=>{const c=catOf(x),rd=!!NX.read[nxId(x)];
-    return `<article class="tc${rd?" rd":""}${k===0?" top":""}" style="--cc:${catColor(c)};--i:${k}">${k===0?`<span class="tc-top">${ar?"الخبر الأبرز":fr?"À la une":"Top story"}</span>`:""}
+  const gist=x=>x.gist&&lang==="en"?x.gist.charAt(0).toUpperCase()+x.gist.slice(1)+".":first(x.detail);
+  const badges=(x,k)=>[k===0?`<b class="bg-top">⭐ ${L("Top story","À la une","الأبرز")}</b>`:"",hot(x)?`<b class="bg-hot">🔥 ${L("High impact","Fort impact","تأثير كبير")}</b>`:"",fresh(x)?`<b class="bg-new">🆕 ${L("New","Nouveau","جديد")}</b>`:"",`<b class="bg-t">⏱ ${mins(x)} min</b>`].join("");
+  const body=x=>`<div class="tc-b"><div class="tc-bi"><p>${esc(x.detail||"")}</p>
+        ${x.impact?`<p class="tc-w"><b>💡 ${L("Why it matters","Pourquoi c'est important","لماذا يهم")}</b> ${esc(String(x.impact).replace(/^\s*(?:impact[^:]{0,30}|الأثر|التأثير)\s*[:：]\s*/i,""))}</p>`:""}
+        <div class="tc-acts">${x.url?`<a class="tc-src" href="${esc(x.url)}" target="_blank" rel="noopener">${L("Read the source","Lire la source","اقرأ المصدر")} ↗</a>`:""}<button type="button" class="tc-sh" data-sh="${esc(x.url||"")}" data-st="${esc(x.title)}">${L("Share","Partager","مشاركة")} ⤴</button></div>
+      </div></div>`;
+  const list=items.map((x,k)=>({x,k})).filter(o=>tcFilter==="all"||catOf(o.x)===tcFilter);
+  let html=chips+dots;
+  html+=list.map(({x,k},j)=>{const c=catOf(x),rd=isR(x),lead=j===0;
+    if(lead)return `<article class="tc lead${rd?" rd":""}" style="--cc:${catColor(c)};--i:0">
       <button class="tc-h" type="button" aria-expanded="false" data-tc="${k}">
-        <div class="tc-tx"><span class="tc-k"><b>${esc(catLabel(c))}</b>${x.source?` · ${esc(x.source)}`:""}${rd?` · <em>${ar?"مقروء":fr?"Lu":"Read"} ✓</em>`:""}</span>
-          <h3>${esc(x.title)}</h3><p class="tc-g">${esc(x.gist&&lang==="en"?x.gist.charAt(0).toUpperCase()+x.gist.slice(1)+".":first(x.detail))}</p></div>
-        ${x.img?`<img class="tc-im" src="${esc(x.img)}" alt="" loading="lazy" onerror="this.remove()">`:`<span class="tc-n"><em>${(REEL_CATS[c]||REEL_CATS.worldwide)[0]}</em><small>${String(k+1).padStart(2,"0")}</small></span>`}
-      </button>
-      <div class="tc-b"><div class="tc-bi">
-        <p>${esc(x.detail||"")}</p>
-        ${x.impact?`<p class="tc-w"><b>${ar?"لماذا يهم":fr?"Pourquoi c'est important":"Why it matters"}</b> ${esc(String(x.impact).replace(/^\s*(?:impact[^:]{0,30}|الأثر|التأثير)\s*[:：]\s*/i,""))}</p>`:""}
-        ${x.url?`<a class="tc-src" href="${esc(x.url)}" target="_blank" rel="noopener">${ar?"اقرأ المصدر":fr?"Lire la source":"Read the source"} ↗</a>`:""}
-      </div></div></article>`;}).join("");
+        <div class="tc-lv"><span class="tc-wm">${em(c)}</span>${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy" onerror="this.remove()">`:""}<div class="tc-sh2"></div>
+          <div class="tc-lt"><div class="tc-bd">${badges(x,k)}</div><span class="tc-k"><b>${em(c)} ${esc(catLabel(c))}</b>${x.source?` · ${esc(x.source)}`:""}</span><h3>${esc(x.title)}</h3><p class="tc-g">${esc(gist(x))}</p></div></div>
+      </button>${body(x)}</article>`;
+    return `<article class="tc${rd?" rd":""}" style="--cc:${catColor(c)};--i:${j}">
+      <button class="tc-h" type="button" aria-expanded="false" data-tc="${k}">
+        <div class="tc-tx"><div class="tc-bd">${badges(x,k)}</div><span class="tc-k"><b>${esc(catLabel(c))}</b>${x.source?` · ${esc(x.source)}`:""}${rd?` · <em>✓</em>`:""}</span>
+          <h3>${esc(x.title)}</h3><p class="tc-g">${esc(gist(x))}</p></div>
+        <span class="tc-n"><em>${em(c)}</em><small>${String(k+1).padStart(2,"0")}</small>${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy" onerror="this.remove()">`:""}</span>
+      </button>${body(x)}</article>`;}).join("");
+  if(read>=n)html+=`<div class="tc-done"><b>🎉 ${L("You're all caught up","Vous êtes à jour","أنت على اطلاع كامل")}</b><span>${L("Next edition around","Prochaine édition vers","العدد التالي حوالي")} ${edNext().toLocaleTimeString(loc(),{hour:"2-digit",minute:"2-digit"})}</span></div>`;
+  $("#sixty").innerHTML=html;
+  $("#sixty").querySelectorAll("[data-tf]").forEach(b=>b.onclick=()=>{tcFilter=b.dataset.tf;renderSixty();});
+  $("#sixty").querySelectorAll("[data-sh]").forEach(b=>b.onclick=async e=>{e.stopPropagation();const u=b.dataset.sh,t=b.dataset.st;
+    try{if(navigator.share)await navigator.share({title:t,text:t,url:u});else{await navigator.clipboard.writeText(t+"\n"+u);b.textContent="✓";}}catch(err){}});
   $("#sixty").querySelectorAll("[data-tc]").forEach(b=>b.onclick=()=>{
     const art=b.parentElement,open=!art.classList.contains("open");
     $("#sixty").querySelectorAll(".tc.open").forEach(o=>{if(o!==art){o.classList.remove("open");o.querySelector(".tc-h").setAttribute("aria-expanded","false");}});
     art.classList.toggle("open",open);b.setAttribute("aria-expanded",String(open));
-    if(open){const x=items[+b.dataset.tc];NX.read[nxId(x)]=Date.now();store.set("nx_read",NX.read);const ed=edState();ed.seen[+b.dataset.tc]=1;if(Object.keys(ed.seen).length>=n){ed.done=true;const D=store.get("ed_days",{});D[dayKey(new Date())]=1;store.set("ed_days",D);}edSave(ed);
-      art.classList.add("rd");setTimeout(()=>art.scrollIntoView({behavior:"smooth",block:"nearest"}),260);renderHeroLite();}
+    if(open){const x=items[+b.dataset.tc],was=isR(x);NX.read[nxId(x)]=Date.now();store.set("nx_read",NX.read);const ed=edState();ed.seen[+b.dataset.tc]=1;if(Object.keys(ed.seen).length>=n){ed.done=true;const D=store.get("ed_days",{});D[dayKey(new Date())]=1;store.set("ed_days",D);}edSave(ed);
+      art.classList.add("rd");setTimeout(()=>art.scrollIntoView({behavior:"smooth",block:"nearest"}),260);
+      const r2=items.filter(isR).length;$("#sixty-h .tc-cnt").textContent=r2+"/"+n;
+      const di=$("#sixty .tc-dots").children[+b.dataset.tc];if(di)di.classList.add("on");
+      renderHeroLite();
+      if(!was&&r2>=n){try{rdBurst();}catch(e){}setTimeout(renderSixty,1300);}}
   });
 }
 function renderHeroLite(){try{renderGlance();}catch(e){}const items=B.summary[lang]||B.summary.en||[],n=items.length,read=items.filter(x=>NX.read[nxId(x)]).length;const i=$("#hero .h-prog i");if(i)i.style.width=(n?Math.round(read/n*100):0)+"%";}
