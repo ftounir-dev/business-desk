@@ -1116,6 +1116,10 @@ footer{color:var(--muted);font-size:.76rem;padding:30px 0 0}
 .tc-done{margin-top:4px;padding:20px;border-radius:18px;text-align:center;background:linear-gradient(135deg,color-mix(in srgb,var(--relief) 14%,var(--surface)),var(--surface));border:1px solid color-mix(in srgb,var(--relief) 30%,var(--line));animation:tcIn .5s ease both}
 .tc-done b{display:block;font-family:var(--display);font-size:1.25rem}.tc-done span{font-size:.85rem;color:var(--muted)}
 @media (prefers-reduced-motion: reduce){.tc-lv img{animation:none}}
+
+/* dark mode: brighter story borders */
+:root[data-theme="dark"] #sixty article.tc.lead{border:3px solid color-mix(in srgb,var(--cc) 55%,#fff)!important;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 0 18px color-mix(in srgb,var(--cc) 55%,transparent),0 12px 28px rgba(0,0,0,.45)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #sixty article.tc.lead{border:3px solid color-mix(in srgb,var(--cc) 55%,#fff)!important;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 0 18px color-mix(in srgb,var(--cc) 55%,transparent),0 12px 28px rgba(0,0,0,.45)}}
 </style>
 </head>
 <body>
