@@ -855,6 +855,45 @@ footer{color:var(--muted);font-size:.76rem;padding:30px 0 0}
 .skel{height:14px;border-radius:6px;background:var(--sunk);margin:10px 0}
 @media (max-width:370px){.fields{grid-template-columns:1fr}.mrow{grid-template-columns:1fr 92px}.mrow svg{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* v50 Today: cleaner hero, inline story cards that open smoothly */
+.h-sub{font-size:.95rem}
+.h-prog{margin:12px 16px 0 20px;height:4px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden}
+.h-prog i{display:block;height:100%;background:linear-gradient(90deg,#d9a441,#f2c86b);border-radius:4px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.h-acts{display:flex;gap:8px;margin:14px 16px 16px 20px}.h-acts>*{flex:1 1 auto;justify-content:center;font-size:.86rem!important;padding:10px 10px!important}
+.h-go,.h-pod2{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;white-space:nowrap;border-radius:999px;font:inherit;font-weight:700;font-size:.92rem;text-decoration:none;cursor:pointer;border:0;transition:transform .15s ease,background .2s ease}
+.h-go{background:#d9a441;color:#14110a}.h-go span{transition:transform .25s ease}.h-go:hover span{transform:translateY(2px)}
+.h-pod2{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.16)}
+.h-go:active,.h-pod2:active{transform:scale(.97)}
+#sixty{display:grid;gap:12px;margin-top:10px}
+.tc{border:1px solid var(--line);border-radius:18px;background:var(--surface);overflow:hidden;position:relative;box-shadow:0 1px 2px rgba(0,0,0,.04);
+  animation:tcIn .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*55ms);transition:box-shadow .25s ease,border-color .25s ease,transform .2s ease}
+.tc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--cc)}
+.tc.open{box-shadow:0 10px 28px rgba(15,27,51,.14);border-color:color-mix(in srgb,var(--cc) 45%,var(--line))}
+.tc-h{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:flex-start;width:100%;padding:14px 14px 14px 18px;cursor:pointer}
+.tc-h:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.tc-h:active{transform:scale(.995)}
+.tc-tx{flex:1;min-width:0}
+.tc-k{display:block;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.tc-k b{color:var(--cc)}.tc-k em{font-style:normal;color:var(--relief)}
+.tc h3{margin:0;font-family:var(--display);font-size:1.06rem;line-height:1.3;font-weight:700;color:var(--text)}
+.tc-g{margin:6px 0 0;font-size:.88rem;line-height:1.45;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;transition:opacity .2s ease}
+.tc.open .tc-g{opacity:0;height:0;margin:0}
+.tc-im{flex:none;width:76px;height:76px;border-radius:12px;object-fit:cover;background:var(--sunk);transition:transform .35s ease}
+.tc.open .tc-im{transform:scale(1.04)}
+.tc-n{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-family:var(--mono);font-weight:700;color:var(--cc);background:color-mix(in srgb,var(--cc) 12%,transparent)}
+.tc-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .38s cubic-bezier(.2,.8,.2,1)}
+.tc.open .tc-b{grid-template-rows:1fr}
+.tc-bi{overflow:hidden;padding:0 16px 0 18px}
+.tc.open .tc-bi{padding-bottom:16px}
+.tc-bi p{margin:0 0 10px;font-size:.95rem;line-height:1.55;color:var(--text)}
+.tc-w{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--cc) 9%,var(--surface));font-size:.9rem!important}
+.tc-w b{display:block;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--cc);margin-bottom:3px}
+.tc-src{display:inline-flex;gap:6px;font-weight:700;font-size:.88rem;color:var(--accent);text-decoration:none}
+.tc.rd:not(.open) h3{color:var(--muted)}
+@keyframes tcIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.mv{transition:transform .2s ease,box-shadow .2s ease}.mv:active{transform:scale(.97)}
+@media (prefers-reduced-motion: reduce){.tc,.tc-b,.h-prog i,.tc-im{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -875,15 +914,15 @@ footer{color:var(--muted);font-size:.76rem;padding:30px 0 0}
 <div class="view" id="v-today">
   <div class="since" id="since" hidden></div>
   <div class="hero" id="hero"></div>
-  <div id="wk5"></div>
-  <div id="pushc"></div>
   <div class="movers" id="movers"></div>
-  <div class="quick" id="quick"></div>
-  <div class="banner" id="banner"><span class="dot"></span><div id="banner-text">Loading today's brief…</div></div>
-  <section>
+  <section id="stories">
     <div class="bf-head"><div><h2 class="sec" id="sixty-h"></h2><p class="sub" id="sixty-sub"></p></div><div class="bf-ring" id="bf-ring"></div></div>
     <div id="sixty"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
   </section>
+  <div class="quick" id="quick"></div>
+  <div class="banner quiet" id="banner"><span class="dot"></span><div id="banner-text">Loading today's brief…</div></div>
+  <div id="wk5"></div>
+  <div id="pushc"></div>
 </div>
 
 <!-- EVENTS -->
@@ -1041,18 +1080,33 @@ function minTxt(m){return m+(lang==="ar"?" د":" min");}
 function figOf(t){const re=/(?:US\$|\$|€|USD\s?|EUR\s?)?\d[\d.,]*(?:\s?%|\s?(?:bn|billion|milliards?|trillion|millions?|Md)\b)?(?:\s?(?:FCFA|XAF|USD|dollars?|euros?))?/gi;
   for(const m of String(t||"").matchAll(re)){const f=m[0].trim().replace(/[.,]$/,"");if(/[%$€]|bn|billion|milliard|trillion|million|FCFA|XAF|USD|EUR|dollar|euro|Md/i.test(f)&&/\d/.test(f))return f;}return null;}
 function renderSixty(){
-  const fr=lang==="fr",items=B.summary[lang]||B.summary.en||[],n=items.length,ed=edState();
-  $("#sixty-h").textContent=(lang==="ar"?"في هذا العدد":fr?"Dans cette édition":"In this edition");
-  $("#sixty-sub").textContent=n?`${bfTitle(items)} · ${(lang==="ar"?"اضغط على خبر لفتحه":fr?"touchez un sujet pour l'ouvrir":"tap a story to open it")}`:"";
+  const fr=lang==="fr",ar=lang==="ar",items=B.summary[lang]||B.summary.en||[],n=items.length;
+  $("#sixty-h").textContent=ar?"أخبار اليوم":fr?"L'édition du jour":"Today's stories";
+  $("#sixty-sub").textContent=n?(ar?"اضغط على خبر لقراءة التفاصيل":fr?"Touchez un sujet pour lire l'essentiel":"Tap a story to read the essentials"):"";
   $("#bf-ring").innerHTML="";
   if(!n){$("#sixty").innerHTML="";return;}
-  $("#sixty").innerHTML=`<ol class="bf">${items.map((x,k)=>{const c=catOf(x),d=!!NX.read[nxId(x)],op=!!ed.seen[k];
-    return `<li class="bf-i${d?" done":""}" style="--cc:${catColor(c)}"><button class="bf-h" type="button" data-ed="${k}">
-      <span class="bf-n">${op?"✓":String(k+1).padStart(2,"0")}</span>
-      <span class="bf-t"><span class="bf-k">${esc(catLabel(c))}${d?`<em class="st rd">${(lang==="ar"?"مقروء":fr?"Lu":"Read")}</em>`:op?`<em class="st">${(lang==="ar"?"مفتوح":fr?"Ouvert":"Opened")}</em>`:""}</span><span class="bf-ti">${esc(x.title)}</span></span>
-      <span class="bf-ch" aria-hidden="true">›</span></button></li>`;}).join("")}</ol>`;
-  $("#sixty").querySelectorAll("[data-ed]").forEach(b=>b.onclick=()=>openEdition(+b.dataset.ed));
+  const first=d=>{d=String(d||"").replace(/\s+/g," ").trim();const m=d.match(/^.{30,}?[.!?](\s|$)/);return (m?m[0]:d).trim();};
+  $("#sixty").innerHTML=items.map((x,k)=>{const c=catOf(x),rd=!!NX.read[nxId(x)];
+    return `<article class="tc${rd?" rd":""}" style="--cc:${catColor(c)};--i:${k}">
+      <button class="tc-h" type="button" aria-expanded="false" data-tc="${k}">
+        <div class="tc-tx"><span class="tc-k"><b>${esc(catLabel(c))}</b>${x.source?` · ${esc(x.source)}`:""}${rd?` · <em>${ar?"مقروء":fr?"Lu":"Read"} ✓</em>`:""}</span>
+          <h3>${esc(x.title)}</h3><p class="tc-g">${esc(x.gist&&lang==="en"?x.gist.charAt(0).toUpperCase()+x.gist.slice(1)+".":first(x.detail))}</p></div>
+        ${x.img?`<img class="tc-im" src="${esc(x.img)}" alt="" loading="lazy" onerror="this.remove()">`:`<span class="tc-n">${String(k+1).padStart(2,"0")}</span>`}
+      </button>
+      <div class="tc-b"><div class="tc-bi">
+        <p>${esc(x.detail||"")}</p>
+        ${x.impact?`<p class="tc-w"><b>${ar?"لماذا يهم":fr?"Pourquoi c'est important":"Why it matters"}</b> ${esc(String(x.impact).replace(/^\s*(?:impact[^:]{0,30}|الأثر|التأثير)\s*[:：]\s*/i,""))}</p>`:""}
+        ${x.url?`<a class="tc-src" href="${esc(x.url)}" target="_blank" rel="noopener">${ar?"اقرأ المصدر":fr?"Lire la source":"Read the source"} ↗</a>`:""}
+      </div></div></article>`;}).join("");
+  $("#sixty").querySelectorAll("[data-tc]").forEach(b=>b.onclick=()=>{
+    const art=b.parentElement,open=!art.classList.contains("open");
+    $("#sixty").querySelectorAll(".tc.open").forEach(o=>{if(o!==art){o.classList.remove("open");o.querySelector(".tc-h").setAttribute("aria-expanded","false");}});
+    art.classList.toggle("open",open);b.setAttribute("aria-expanded",String(open));
+    if(open){const x=items[+b.dataset.tc];NX.read[nxId(x)]=Date.now();store.set("nx_read",NX.read);const ed=edState();ed.seen[+b.dataset.tc]=1;if(Object.keys(ed.seen).length>=n){ed.done=true;const D=store.get("ed_days",{});D[dayKey(new Date())]=1;store.set("ed_days",D);}edSave(ed);
+      art.classList.add("rd");setTimeout(()=>art.scrollIntoView({behavior:"smooth",block:"nearest"}),260);renderHeroLite();}
+  });
 }
+function renderHeroLite(){const items=B.summary[lang]||B.summary.en||[],n=items.length,read=items.filter(x=>NX.read[nxId(x)]).length;const i=$("#hero .h-prog i");if(i)i.style.width=(n?Math.round(read/n*100):0)+"%";}
 const catOf=x=>x.cat||((B.categories||[]).find(c=>c.en===x.owner||c.fr===x.owner)||{}).id||"worldwide";
 /* ---------- The Daily Edition ---------- */
 function edKey(){return (B&&B.summary_at)||"";}
@@ -1477,16 +1531,17 @@ function renderHero(){
   const ed=edState(),edName=edLabel(),seenN=items.filter((x,k)=>ed.seen[k]).length,est=edStreak();
   const nextEd=edNext(),nextTxt=nextEd.toLocaleTimeString((lang==="ar"?"ar-u-nu-latn":fr?"fr-FR":"en-GB"),{hour:"2-digit",minute:"2-digit"});
   const cta=ed.done?((lang==="ar"?"مراجعة العدد":fr?"Revoir l'édition":"Review the edition")):seenN?((lang==="ar"?`متابعة · ${seenN} من ${n}`:fr?`Reprendre · ${seenN}/${n}`:`Continue · ${seenN} of ${n}`)):((lang==="ar"?"ابدأ العدد":fr?"Commencer l'édition":"Start the edition"));
-  $("#hero").innerHTML=`<div class="h-top"><span>${esc(edName.split(" · ")[0])}</span><span>${esc(updTxt)}</span></div>
+  const read=items.filter(x=>NX.read[nxId(x)]).length;
+  $("#hero").innerHTML=`<div class="h-top"><span>${esc(edName)}</span><span>${esc(updTxt)}</span></div>
     <h2 class="h-hi">${hi}</h2>
-    ${(est||ed.done)?`<p class="h-sub">${[est?`🔥 ${est} ${lang==="ar"?"يوم":fr?(est>1?"jours":"jour"):(est>1?"days":"day")}`:"",ed.done?`${(lang==="ar"?"العدد التالي حوالي":fr?"Prochaine édition vers":"Next edition around")} ${nextTxt}`:""].filter(Boolean).join(" · ")}</p>`:""}
-    <div class="h-wk" aria-label="${lang==="ar"?"هذا الأسبوع":fr?"Cette semaine":"This week"}">${edWeek()}</div>
-    <div class="h-seg">${items.map((x,k)=>`<i class="${ed.seen[k]?"on":""}"></i>`).join("")}</div>
-    <button class="h-play" type="button" id="h-play" ${n?"":"disabled"}><span class="h-btn">${ed.done?"↺":"▶"}</span><span><b>${n?cta:((lang==="ar"?"العدد قيد الإعداد":fr?"Édition en préparation":"Edition being prepared"))}</b><span class="s">${ed.done?((lang==="ar"?"اكتمل العدد ✓":fr?"Édition terminée ✓":"Edition complete ✓")):((lang==="ar"?"خبر واحد في كل شاشة: ماذا حدث والأثر":fr?"Une histoire par écran : ce qui s'est passé et l'impact":"One story per screen: what happened and the impact"))}</span></span></button>
-    ${B.podcast&&B.podcast[lang]?`<button class="h-pod" type="button" id="h-listen"><span class="h-pi">🎧</span><span><b>${lang==="ar"?"موجز الصباح الصوتي":fr?"Le brief audio":"The Morning Brief"}</b><span class="s">${lang==="ar"?"استمع":fr?"À écouter":"Listen"} · ${minTxt(podMins())} · ${lang==="ar"?"الأسواق، 5 نقاط، رقم اليوم":fr?"Marchés, 5 points, le chiffre du jour":"Markets, 5 points, number of the day"}</span></span></button>`:""}`;
-  $("#h-play").onclick=()=>{if(n)openEdition(ed.done?0:Math.max(0,items.findIndex((x,k)=>!ed.seen[k])));};
+    <p class="h-sub">${n?`${n} ${lang==="ar"?"أخبار":fr?"sujets":"stories"} · ${read?`${read}/${n} ${lang==="ar"?"مقروء":fr?"lus":"read"}`:`${Math.max(2,Math.round(n*0.45))} min`}${est?` · 🔥 ${est}`:""}`:(lang==="ar"?"العدد قيد الإعداد":fr?"Édition en préparation":"Edition being prepared")}</p>
+    <div class="h-prog"><i style="width:${n?Math.round(read/n*100):0}%"></i></div>
+    <div class="h-acts">
+      <a class="h-go" href="#stories">${lang==="ar"?"اقرأ الأخبار":fr?"Lire l'édition":"Read the edition"} <span>↓</span></a>
+      ${B.podcast&&B.podcast[lang]?`<button class="h-pod2" type="button" id="h-listen">🎧 ${lang==="ar"?"استمع":fr?"Écouter":"Listen"} · ${minTxt(podMins())}</button>`:""}
+    </div>`;
+  const hg=$("#hero .h-go");if(hg)hg.onclick=e=>{e.preventDefault();const t=$("#sixty");if(t)t.scrollIntoView({behavior:"smooth",block:"start"});};
   const hl=$("#h-listen");if(hl)hl.onclick=()=>openPod();
-  if(B.alerts&&!$("#h-alert"))$("#hero").insertAdjacentHTML("beforeend",`<a class="h-listen" id="h-alert" href="${esc(B.alerts)}" target="_blank" rel="noopener">🔔 ${(lang==="ar"?"تنبيه عند صدور كل عدد":fr?"Recevoir une alerte à chaque édition":"Get an alert for each edition")}</a>`);
   renderSince();
   const ids=["usdxaf","brent","gold"],ms=ids.map(id=>B.markets.find(m=>m.id===id)).filter(Boolean);
   const big=ms.reduce((a,m)=>Math.abs(m.change_pct||0)>Math.abs(a.change_pct||0)?m:a,ms[0]||{});
@@ -1531,7 +1586,7 @@ function renderSince(){
   el.innerHTML=`<div class="si-k">${ar?"منذ زيارتك الأخيرة":fr?"Depuis votre dernière visite":"Since your last visit"} · <span>${esc(when)}</span></div>
     <div class="si-c">${ch.length?ch.join(""):`<span class="sc quiet">${ar?"لا جديد. كل شيء هادئ.":fr?"Rien de neuf, tout est calme.":"Nothing new. All quiet."}</span>`}</div>`;
   el.hidden=false;
-  const se=$("#sc-ed");if(se)se.onclick=()=>{const it=B.summary[lang]||B.summary.en||[];if(it.length)openEdition(0);};
+  const se=$("#sc-ed");if(se)se.onclick=()=>{const t=$("#sixty");if(t)t.scrollIntoView({behavior:"smooth",block:"start"});};
   visitSave();
 }
 const RD={read:store.get("rd_read",{}),topic:"all"};
