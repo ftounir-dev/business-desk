@@ -1009,6 +1009,42 @@ footer{color:var(--muted);font-size:.76rem;padding:30px 0 0}
 .ag-ic{margin-right:6px}
 .ag-in{font-weight:700;color:var(--accent)}
 @media (prefers-reduced-motion: reduce){.ag-hero,.ag-c,.agh-cd b{animation:none!important}}
+
+/* v55 Read: reading club */
+.rx{position:relative;overflow:hidden;padding:16px 18px;border-radius:20px;color:#eef2f8;background:linear-gradient(135deg,#0d1830,#16305a,#2a1f4a,#0f1b33);background-size:300% 300%;animation:heroBg 16s ease infinite;box-shadow:0 10px 26px rgba(15,27,51,.25)}
+.rx>*:not(.h-orb){position:relative;z-index:1}
+.rx-top{display:flex;justify-content:space-between;gap:8px;font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#d9a441}.rx-top span:last-child{color:#9fb0c8;letter-spacing:.03em;text-transform:none;font-weight:600}
+.rx-row{display:flex;gap:16px;align-items:center;margin-top:12px}
+.rx-ring{flex:none;width:92px;height:92px}.rx-ring circle{fill:none;stroke-width:7}.rx-ring .bg{stroke:rgba(255,255,255,.12)}
+.rx-ring .fg{stroke:#f2c86b;stroke-linecap:round;transform:rotate(-90deg);transform-origin:36px 36px;transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1);animation:ringIn 1.1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ringIn{from{stroke-dashoffset:188.5}}
+.rx-ring text{fill:#fff;font-family:var(--display);font-size:15px;font-weight:700}.rx-ring text.s{font-family:inherit;font-size:7px;fill:#9fb0c8;font-weight:600;text-transform:uppercase}
+.rx-lv{flex:1;min-width:0}.rx-k{font-size:.7rem;color:#9fb0c8;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.rx-n{font-family:var(--display);font-size:1.35rem;color:#fff;margin-top:2px}
+.rx-xp{height:8px;border-radius:8px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:8px}.rx-xp i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#d9a441,#f2c86b,#fde68a);background-size:200% 100%;animation:barIn .9s cubic-bezier(.2,.8,.2,1) both,xpShine 3s linear infinite;transform-origin:left}
+@keyframes xpShine{to{background-position:-200% 0}}
+.rx-s{font-size:.74rem;color:#b9c6d9;margin-top:5px}
+.rx-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.rx-stats div{padding:9px 6px;border-radius:12px;background:rgba(255,255,255,.07);text-align:center}.rx-stats b{display:block;font-size:1.05rem;color:#fff}.rx-stats span{font-size:.66rem;color:#9fb0c8}
+.rx-bd{display:flex;gap:8px;margin-top:12px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.rx-bd::-webkit-scrollbar{display:none}
+.rx-bd span{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;width:62px;opacity:.38;filter:grayscale(1);transition:opacity .3s,filter .3s}
+.rx-bd span.on{opacity:1;filter:none}.rx-bd span.on i{box-shadow:0 0 0 2px #d9a441,0 0 14px rgba(217,164,65,.5)}
+.rx-bd i{font-style:normal;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:1.2rem;background:rgba(255,255,255,.1)}
+.rx-bd small{font-size:.6rem;line-height:1.2;text-align:center;color:#cbd5e1}
+.rd2-hero{position:relative;box-shadow:0 10px 26px rgba(15,27,51,.12);border-color:color-mix(in srgb,#d9a441 45%,var(--line));animation:tcIn .5s cubic-bezier(.2,.8,.2,1) both}
+.rd2-hero::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#b7791f,#f2c86b,#b7791f);z-index:1}
+.rd2-k{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rd2-xp,.rd-xpc{font-size:.7rem;font-weight:800;color:#9a6a16;background:color-mix(in srgb,#d9a441 16%,transparent);padding:2px 8px;border-radius:999px}
+.rd-xpc{padding:1px 6px}
+.rd2-go{display:inline-flex;margin-top:12px;padding:10px 16px;border-radius:999px;background:#d9a441;color:#14110a;font-weight:700;font-size:.9rem;position:relative;overflow:hidden}
+.rd2-go::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);transform:translateX(-120%);animation:shine 3.5s ease-in-out 1s infinite}
+#more .t10-i{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:14px;margin-top:10px;animation:tcIn .45s cubic-bezier(.2,.8,.2,1) both}
+.rx-burst{position:fixed;left:50%;top:45%;z-index:9999;pointer-events:none}
+.rx-burst b{position:absolute;transform:translate(-50%,-50%);font-family:var(--display);font-size:1.8rem;color:#d9a441;text-shadow:0 2px 12px rgba(0,0,0,.25);animation:xpPop 1.3s cubic-bezier(.2,.8,.2,1) both;white-space:nowrap}
+.rx-burst i{position:absolute;font-style:normal;font-size:1.3rem;animation:burst 1.2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes burst{from{transform:translate(-50%,-50%) rotate(var(--a)) translateY(0) scale(.4);opacity:1}to{transform:translate(-50%,-50%) rotate(var(--a)) translateY(calc(-1*var(--d))) scale(1);opacity:0}}
+@keyframes xpPop{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}25%{opacity:1;transform:translate(-50%,-60%) scale(1.15)}100%{opacity:0;transform:translate(-50%,-140%) scale(1)}}
+@media (prefers-reduced-motion: reduce){.rx,.rx-ring .fg,.rx-xp i,.rd2-go::after,.rx-burst *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1716,6 +1752,9 @@ const RD_TOPICS=[
 const rdTopic=a=>RD_TOPICS.find(t=>t[4].test(a.title))||["idea","💡","Ideas","Idées"];
 const rdId=a=>(a.url||a.title).slice(-90);
 function rdMark(a){if(RD.read[rdId(a)])return;RD.read[rdId(a)]=Date.now();store.set("rd_read",RD.read);}
+function rdBurst(){const el=document.createElement("div");el.className="rx-burst";const E=["⭐","📚","🔥","✨","🎉","💡"];
+  el.innerHTML=`<b>+10 XP</b>`+[...Array(14)].map((_,i)=>`<i style="--a:${i*360/14}deg;--d:${60+Math.random()*50}px">${E[i%E.length]}</i>`).join("");
+  document.body.appendChild(el);setTimeout(()=>el.remove(),1400);try{navigator.vibrate&&navigator.vibrate(20);}catch(e){}}
 function renderRead(){ // v41: one pick, a short list, a weekly goal
   const R=B.read,fr=lang==="fr",ar=lang==="ar",L=(e,f,a)=>ar?a:fr?f:e;$("#aotd").innerHTML="";$("#more").innerHTML="";
   const goal=3,now=Date.now(),wk=now-7*864e5,nWeek=Object.values(RD.read).filter(t=>t>wk).length;
@@ -1729,19 +1768,30 @@ function renderRead(){ // v41: one pick, a short list, a weekly goal
   const p=R.pick,ai=p.ai||{},title=(fr&&ai.fr&&ai.fr.title)||(p.t&&p.t[lang])||p.title,why=(ai[lang]||{}).why;
   const more=(R.more||[]).slice(0,5),rest=(R.more||[]).slice(5);
   const list=[p,...more],done=list.filter(isR).length,nextI=list.findIndex(a=>!isR(a));
-  $("#rd-goal").innerHTML=`<div class="t10">
-    <div class="t10-top"><div><h2>${L("Today's reading","La lecture du jour","قراءة اليوم")}</h2><p>${L("One article worth your time, and five more if you want them","Un article qui vaut votre temps, et cinq autres si vous voulez","مقال يستحق وقتك، وخمسة أخرى إن أردت")}</p></div></div>
-    <div class="t10-bar">${[...Array(goal)].map((_,k)=>`<i class="${k<nWeek?"on":""}"></i>`).join("")}</div>
-    <div class="t10-m"><b>${Math.min(nWeek,goal)}/${goal} ${L("long reads this week","lectures cette semaine","قراءات هذا الأسبوع")}${nWeek>=goal?" ✓":""}</b><span>${wstreak?`🔥 ${wstreak} ${L(wstreak>1?"weeks":"week",wstreak>1?"semaines":"semaine","أسبوع")}`:""}</span></div></div>`;
+  const ts=Object.values(RD.read).sort((x,y)=>x-y),tot=ts.length,xp=tot*10;
+  const LV=[[0,"📖",L("Reader","Lecteur","قارئ")],[30,"🧠",L("Analyst","Analyste","محلل")],[80,"♟️",L("Strategist","Stratège","استراتيجي")],[160,"🏛️",L("Senior partner","Associé senior","شريك أول")],[300,"👑",L("CFO Sage","Sage du CFO","حكيم المالية")]];
+  let li=0;LV.forEach((l,i)=>{if(xp>=l[0])li=i;});const cur=LV[li],nxt=LV[li+1],into=nxt?(xp-cur[0])/(nxt[0]-cur[0]):1;
+  const days=new Set(ts.map(t=>dayKey(new Date(t))));let dstreak=0;{const d=new Date();if(!days.has(dayKey(d)))d.setDate(d.getDate()-1);while(days.has(dayKey(d))){dstreak++;d.setDate(d.getDate()-1);}}
+  const readToday=days.has(dayKey(new Date()));
+  const tcount={};(R.more||[]).concat([R.pick]).forEach(a=>{if(a&&isR(a)){const k=rdTopic(a)[0];tcount[k]=(tcount[k]||0)+1;}});
+  const BD=[["🌱",L("First read","Première lecture","أول قراءة"),tot>=1],["🎯",L("3 in a week","3 en une semaine","3 في أسبوع"),nWeek>=3],["🔥",L("3-day streak","Série de 3 jours","سلسلة 3 أيام"),dstreak>=3],["⚡",L("7-day streak","Série de 7 jours","سلسلة 7 أيام"),dstreak>=7],["📚",L("25 reads","25 lectures","25 قراءة"),tot>=25],["🧭",L("Explorer: 4 topics","Explorateur : 4 thèmes","مستكشف: 4 مواضيع"),Object.keys(tcount).length>=4]];
+  const C=2*Math.PI*30,ring=Math.min(1,nWeek/goal);
+  $("#rd-goal").innerHTML=`<div class="rx"><i class="h-orb a"></i><i class="h-orb b"></i>
+    <div class="rx-top"><span>${L("Your reading club","Votre club de lecture","نادي القراءة")}</span><span>${readToday?"✓ "+L("Read today","Lu aujourd'hui","قرأت اليوم"):L("Nothing read yet today","Rien lu aujourd'hui","لم تقرأ بعد اليوم")}</span></div>
+    <div class="rx-row"><svg class="rx-ring" viewBox="0 0 72 72"><circle cx="36" cy="36" r="30" class="bg"/><circle cx="36" cy="36" r="30" class="fg" style="stroke-dasharray:${C};stroke-dashoffset:${C*(1-ring)}"/><text x="36" y="34" text-anchor="middle">${Math.min(nWeek,goal)}/${goal}</text><text x="36" y="48" text-anchor="middle" class="s">${L("this week","semaine","الأسبوع")}</text></svg>
+      <div class="rx-lv"><div class="rx-k">${L("Level","Niveau","المستوى")} ${li+1}</div><div class="rx-n">${cur[1]} ${cur[2]}</div>
+        <div class="rx-xp"><i style="width:${Math.round(into*100)}%"></i></div><div class="rx-s">${xp} XP${nxt?` · ${nxt[0]-xp} XP ${L("to","pour","إلى")} ${nxt[1]} ${nxt[2]}`:" · "+L("top level","niveau max","أعلى مستوى")}</div></div></div>
+    <div class="rx-stats"><div><b>🔥 ${dstreak}</b><span>${L("day streak","jours d'affilée","أيام متتالية")}</span></div><div><b>${tot}</b><span>${L("articles read","articles lus","مقالات مقروءة")}</span></div><div><b>${wstreak}</b><span>${L("weeks at goal","semaines à l'objectif","أسابيع مكتملة")}</span></div></div>
+    <div class="rx-bd">${BD.map(([e,n,on])=>`<span class="${on?"on":""}" title="${esc(n)}"><i>${e}</i><small>${esc(n)}</small></span>`).join("")}</div></div>`;
   const pr=isR(p);
   $("#aotd").innerHTML=`<a class="rd2-hero${pr?" read":""}" href="${esc(p.url)}" target="_blank" rel="noopener" data-rid="pick">
     ${p.img?`<div class="rd2-ph"><img src="${esc(p.img)}" alt="" decoding="async" onerror="this.parentElement.remove()"></div>`:""}
-    <div class="rd2-b"><span class="t10-up">${pr?"✓ "+L("Read","Lu","مقروء"):L("Article of the day","Article du jour","مقال اليوم")}</span>
+    <div class="rd2-b"><div class="rd2-k"><span class="t10-up">${pr?"✓ "+L("Read","Lu","مقروء"):"⭐ "+L("Article of the day","Article du jour","مقال اليوم")}</span><span class="rd2-xp">${pr?L("+10 XP earned","+10 XP gagnés","+10 XP"):"+10 XP"}</span></div>
     <h3>${esc(title)}</h3>${why?`<p><b>${L("Why read it","Pourquoi le lire","لماذا تقرأه")}:</b> ${esc(why)}</p>`:""}
-    <div class="t10-src">${esc(p.source)} · ${ago(p.date)}${lock(p)}</div></div></a>`;
+    <div class="t10-src">${esc(p.source)} · ${ago(p.date)} · ⏱ ${p.mins||8} min${lock(p)}</div>${pr?"":`<span class="rd2-go">${L("Start reading","Commencer la lecture","ابدأ القراءة")} →</span>`}</div></a>`;
   let html=more.length?`<div class="t10-h">${L("If you have more time","Si vous avez plus de temps","إن كان لديك وقت أطول")}</div>`:"";
   html+=more.map((a,k)=>{const r=isR(a),nx=k+1===nextI;
-    return `<a class="t10-i${r?" read":""}${nx?" next":""}" href="${esc(a.url)}" target="_blank" rel="noopener" data-rid="${k}"><span class="t10-n">${r?"✓":k+1}</span><div class="t10-b">${nx?`<span class="t10-up">${L("Up next","À lire ensuite","التالي")}</span>`:""}${tp(a)}<h3>${esc((a.t&&a.t[lang])||a.title)}</h3><div class="t10-src">${esc(a.source)} · ${ago(a.date)}${lock(a)}</div></div></a>`;}).join("");
+    return `<a class="t10-i${r?" read":""}${nx?" next":""}" href="${esc(a.url)}" target="_blank" rel="noopener" data-rid="${k}"><span class="t10-n">${r?"✓":k+1}</span><div class="t10-b">${nx?`<span class="t10-up">${L("Up next","À lire ensuite","التالي")}</span>`:""}${tp(a)}<h3>${esc((a.t&&a.t[lang])||a.title)}</h3><div class="t10-src">${esc(a.source)} · ${ago(a.date)}${lock(a)} · <b class="rd-xpc">${r?"✓ +10 XP":"+10 XP"}</b></div></div></a>`;}).join("");
   if(done>=list.length)html+=`<div class="t10-done"><b>✅ ${L("All read for today","Tout lu pour aujourd'hui","قرأت كل شيء اليوم")}</b><span>${L("A new pick arrives tomorrow morning.","Un nouvel article arrive demain matin.","مقال جديد صباح الغد.")}</span></div>`;
   const H=R.history||[];
   if(rest.length||H.length)html+=`<details class="t10-more"><summary>${L("More to browse","Plus à parcourir","المزيد للتصفح")}</summary>
@@ -1751,7 +1801,7 @@ function renderRead(){ // v41: one pick, a short list, a weekly goal
   $("#more").innerHTML=html;
   document.querySelectorAll("#more details > summary").forEach(x=>{if(open.includes(x.textContent))x.parentElement.open=true;});
   const all=R.more||[];
-  document.querySelectorAll("#v-read [data-rid]").forEach(el=>el.onclick=()=>{const a=el.dataset.rid==="pick"?p:all[+el.dataset.rid];if(a){rdMark(a);setTimeout(renderRead,400);}});
+  document.querySelectorAll("#v-read [data-rid]").forEach(el=>el.onclick=()=>{const a=el.dataset.rid==="pick"?p:all[+el.dataset.rid];if(a){const was=isR(a);rdMark(a);if(!was)rdBurst();setTimeout(renderRead,900);}});
 }
 function renderAgenda(){
   const today=new Date().toISOString().slice(0,10),fr=lang==="fr",ar=lang==="ar",L=(e,f,a)=>ar?a:fr?f:e;
