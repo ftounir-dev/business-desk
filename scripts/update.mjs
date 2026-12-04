@@ -43,6 +43,8 @@ async function price(m) {
 async function price0(m) {
   if (m.sina) return sinaPrice(m);
   if (m.intratec) return intratecPrice(m);
+  if (m.chemportal) return chemportalPrice(m);
+  if (m.bizaq) return bizaqPrice(m);
   if (m.te) { try { return await tePrice(m); } catch (e) { log.push(`te ${m.id}: ${e.message} (using fallback)`); } }
   if (m.fred) return fredPrice(m);
   const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(m.ticker)}?range=1mo&interval=1d`;
@@ -79,6 +81,43 @@ async function tePrice(m) {
   return { id: m.id, group: m.group, name: m.te_name || m.name, unit: m.te_unit || mm[2].replace(/\/T$/, "/t"), dp: m.te_dp ?? m.dp, cost: m.cost,
     value, prev: pct != null ? value / (1 + pct / 100) : null, change_pct: pct, date: new Date(mm[3]).toISOString().slice(0, 10),
     series: [], source: "Trading Economics", url };
+}
+
+/* Chemportal weekly polymer report: PET bottle grade rows (price range min–max, weekly change), one read per run */
+let chemportalRows = null;
+async function chemportalPrice(m) {
+  chemportalRows = chemportalRows || fetch("https://www.chemportal.com.tr/markets/polymers.html", { headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36" }, signal: AbortSignal.timeout(20000) })
+    .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
+    .then(h => h.split(/<tr[\s>]/i).slice(1).map(tr => tr.split(/<\/t[dh]>/i).map(c => c.replace(/<[^>]+>/g, " ").replace(/&nbsp;|&#160;/g, " ").replace(/\s+/g, " ").trim()).filter(Boolean)));
+  const rows = await chemportalRows;
+  const row = rows.find(r => /PET bottle grade/i.test(r[0] || "") && (r[1] || "").toLowerCase().includes(m.chemportal.toLowerCase()));
+  if (!row) throw new Error("no row for " + m.chemportal);
+  const unit = row.find(c => /^(USD|EUR)\/MT$/i.test(c)) || "USD/MT", date = row.find(c => /^\d{4}-\d{2}-\d{2}$/.test(c));
+  const rng = row.find(c => /^\d[\d,.]*\s*[–-]\s*\d[\d,.]*$/.test(c)); if (!rng) throw new Error("no price for " + m.chemportal);
+  const [lo, hi] = rng.split(/[–-]/).map(x => parseFloat(x.replace(/,/g, "")));
+  const ch = row.find((c, i) => i > row.indexOf(rng) && /^[+-]?\d+(\.\d+)?\s*\/\s*[+-]?\d+(\.\d+)?$/.test(c));
+  const dch = ch ? ch.split("/").map(x => parseFloat(x)).reduce((a, b) => a + b) / 2 : null;
+  let f = 1; if (/^EUR/i.test(unit)) { const fx = await price0({ id: "fx", ticker: "EURUSD=X" }); f = fx.value; }
+  const mid = (lo + hi) / 2;
+  return { id: m.id, group: m.group, name: m.name, unit: "USD/t · weekly", dp: 0, cost: m.cost, value: mid * f, prev: dch != null ? (mid - dch) * f : null,
+    change_pct: dch != null && mid - dch ? (dch / (mid - dch)) * 100 : null, date, low: lo * f, high: hi * f, series: [],
+    source: "Chemportal weekly polymer report", url: "https://www.chemportal.com.tr/markets/polymers.html" };
+}
+
+/* businessanalytiq monthly PET index by region ("Middle East:US$0.85/KG, 1.2% up") */
+let bizaqPage = null;
+async function bizaqPrice(m) {
+  bizaqPage = bizaqPage || fetch("https://businessanalytiq.com/procurementanalytics/index/pet-price-index/", { headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36" }, signal: AbortSignal.timeout(20000) })
+    .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); }).then(h => h.replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " "));
+  const txt = await bizaqPage;
+  const mm = txt.match(new RegExp(`${m.bizaq}\\s*:\\s*US\\$([\\d.]+)\\s*/\\s*KG,\\s*(-?[\\d.]+)%\\s*(up|down)`, "i"));
+  if (!mm) throw new Error("no figure for " + m.bizaq);
+  const per = (txt.match(/price ([A-Z][a-z]+ \d{4}) and outlook/) || [])[1];
+  const value = parseFloat(mm[1]) * 1000, pct = (mm[3].toLowerCase() === "down" ? -1 : 1) * Math.abs(parseFloat(mm[2]));
+  const d = per ? new Date(per + " 15") : new Date();
+  return { id: m.id, group: m.group, name: m.name, unit: "USD/t · monthly", dp: 0, cost: m.cost, value, prev: value / (1 + pct / 100), change_pct: pct,
+    date: d.toISOString().slice(0, 10), period: per ? d.toLocaleDateString("en-GB", { month: "short", year: "numeric" }) : undefined, series: [],
+    source: "businessanalytiq PET index", url: "https://businessanalytiq.com/procurementanalytics/index/pet-price-index/" };
 }
 
 /* Intratec free monthly PET assessments by region (one page read per run, shared by all regions) */

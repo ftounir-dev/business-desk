@@ -126,19 +126,10 @@
       "cost": 1
     },
     {
-      "id": "pet_me",
+      "id": "pet_fea",
       "group": "pack",
-      "name": "PET bottle grade — Middle East",
-      "intratec": "Middle East",
-      "unit": "USD/t",
-      "dp": 0,
-      "cost": 1
-    },
-    {
-      "id": "pet_eu",
-      "group": "pack",
-      "name": "PET bottle grade — Europe",
-      "intratec": "Europe",
+      "name": "PET bottle grade — FOB Far East Asia",
+      "chemportal": "FOB Far East Asia",
       "unit": "USD/t",
       "dp": 0,
       "cost": 1
@@ -146,35 +137,44 @@
     {
       "id": "pet_sea",
       "group": "pack",
-      "name": "PET bottle grade — Southeast Asia",
-      "intratec": "Southeast Asia",
+      "name": "PET bottle grade — FOB Southeast Asia",
+      "chemportal": "FOB Southeast Asia",
       "unit": "USD/t",
       "dp": 0,
       "cost": 1
     },
     {
-      "id": "pet_nea",
+      "id": "pet_in",
       "group": "pack",
-      "name": "PET bottle grade — Northeast Asia",
-      "intratec": "Northeast Asia",
+      "name": "PET bottle grade — CFR India",
+      "chemportal": "CFR India",
       "unit": "USD/t",
       "dp": 0,
       "cost": 1
     },
     {
-      "id": "pet_us",
+      "id": "pet_eu",
       "group": "pack",
-      "name": "PET bottle grade — United States",
-      "intratec": "United States",
+      "name": "PET bottle grade — NW Europe delivered",
+      "chemportal": "FD Northwest Europe",
       "unit": "USD/t",
       "dp": 0,
       "cost": 1
     },
     {
-      "id": "pet_sa",
+      "id": "pet_me",
       "group": "pack",
-      "name": "PET bottle grade — South America",
-      "intratec": "South America",
+      "name": "PET bottle grade — Middle East",
+      "bizaq": "Middle East",
+      "unit": "USD/t",
+      "dp": 0,
+      "cost": 1
+    },
+    {
+      "id": "pet_af",
+      "group": "pack",
+      "name": "PET bottle grade — Africa",
+      "bizaq": "Africa",
       "unit": "USD/t",
       "dp": 0,
       "cost": 1
