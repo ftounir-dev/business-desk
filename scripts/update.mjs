@@ -41,6 +41,7 @@ async function price(m) {
   return { ...q, value: c(q.value), prev: c(q.prev), unit: "USD/t", dp: 0, series: (q.series || []).map(([d, v]) => [d, c(v)]) };
 }
 async function price0(m) {
+  if (m.sina) return sinaPrice(m);
   if (m.te) { try { return await tePrice(m); } catch (e) { log.push(`te ${m.id}: ${e.message} (using fallback)`); } }
   if (m.fred) return fredPrice(m);
   const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(m.ticker)}?range=1mo&interval=1d`;
@@ -77,6 +78,22 @@ async function tePrice(m) {
   return { id: m.id, group: m.group, name: m.te_name || m.name, unit: m.te_unit || mm[2].replace(/\/T$/, "/t"), dp: m.te_dp ?? m.dp, cost: m.cost,
     value, prev: pct != null ? value / (1 + pct / 100) : null, change_pct: pct, date: new Date(mm[3]).toISOString().slice(0, 10),
     series: [], source: "Trading Economics", url };
+}
+
+/* China futures quote (Sina Finance public feed), e.g. nf_PR0 = Zhengzhou bottle-grade PET chips, main contract, RMB/t.
+   Shown in USD/t without China's 13% VAT, closer to an export price. */
+async function sinaPrice(m) {
+  const r = await fetch(`https://hq.sinajs.cn/list=${m.sina}`, { headers: { "Referer": "https://finance.sina.com.cn/", "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(15000) });
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  const raw = new TextDecoder("gb18030").decode(await r.arrayBuffer());
+  const f = (raw.match(/="([^"]*)"/) || [])[1]?.split(",") || [];
+  const last = parseFloat(f[8]), prevSettle = parseFloat(f[10]) || parseFloat(f[5]), day = f[17] || new Date().toISOString().slice(0, 10);
+  if (!isFinite(last) || last <= 0) throw new Error("no quote for " + m.sina);
+  const fx = await price0({ id: "fx", ticker: "CNY=X" });
+  const usd = v => v / (m.vat || 1) / fx.value;
+  return { id: m.id, group: m.group, name: m.name, unit: "USD/t", dp: 0, cost: m.cost,
+    value: usd(last), prev: isFinite(prevSettle) ? usd(prevSettle) : null, change_pct: isFinite(prevSettle) ? (last / prevSettle - 1) * 100 : null,
+    date: day, series: [], local: { value: last, unit: "RMB/t" }, source: "Zhengzhou Commodity Exchange via Sina Finance", url: "https://finance.sina.com.cn/futures/quotes/PR0.shtml" };
 }
 
 /* Monthly world prices (IMF primary commodity prices, published on FRED) — for markets with no free daily quote */
