@@ -43,11 +43,11 @@
    }
   },
   "markets_ok": 11,
-  "markets_total": 11,
+  "markets_total": 17,
   "translate": "google",
   "static_days": 67
  },
- "generated_at": "2026-12-04T21:02:00.363Z",
+ "generated_at": "2026-12-04T21:12:37.589Z",
  "follow": [
   "BEAC",
   "CEMAC",
@@ -303,10 +303,10 @@
    "unit": "USD/bbl",
    "dp": 2,
    "cost": 1,
-   "value": 91.55000305175781,
+   "value": 91.62999725341797,
    "prev": 92.94000244140625,
    "date": "2026-12-04",
-   "change_pct": -1.4955878557510904,
+   "change_pct": -1.4095170578612426,
    "series": [
     [
      "2026-11-04",
@@ -394,7 +394,7 @@
     ],
     [
      "2026-12-04",
-     91.55000305175781
+     91.62999725341797
     ]
    ],
    "source": "Yahoo Finance",
@@ -416,10 +416,10 @@
    "unit": "USD/bbl",
    "dp": 2,
    "cost": 1,
-   "value": 83.16999816894531,
+   "value": 83.2300033569336,
    "prev": 84.36000061035156,
    "date": "2026-12-04",
-   "change_pct": -1.4106240312902862,
+   "change_pct": -1.3394941266504756,
    "series": [
     [
      "2026-11-04",
@@ -507,7 +507,7 @@
     ],
     [
      "2026-12-04",
-     83.16999816894531
+     83.2300033569336
     ]
    ],
    "source": "Yahoo Finance",
@@ -529,10 +529,10 @@
    "unit": "USD/oz",
    "dp": 0,
    "cost": 0,
-   "value": 3811.10009765625,
+   "value": 3809.699951171875,
    "prev": 3770.89990234375,
    "date": "2026-12-04",
-   "change_pct": 1.0660637076978396,
+   "change_pct": 1.0289334066918343,
    "series": [
     [
      "2026-11-04",
@@ -620,15 +620,15 @@
     ],
     [
      "2026-12-04",
-     3811.10009765625
+     3809.699951171875
     ]
    ],
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/GC%3DF",
    "why": {
-    "en": "Up 1.1%, moving with Silver (+1.0%): a broad rally rather than one-off news.",
-    "fr": "En hausse de 1,1%, comme l'argent (+1,0%) : un mouvement d'ensemble plutôt qu'une nouvelle isolée.",
-    "ar": "ارتفاع 1.1% بالتوازي مع Silver (+1.0%): حركة عامة وليست خبرًا منفردًا."
+    "en": "Up 1.0%, moving with Silver (+0.9%): a broad rally rather than one-off news.",
+    "fr": "En hausse de 1,0%, comme l'argent (+0,9%) : un mouvement d'ensemble plutôt qu'une nouvelle isolée.",
+    "ar": "ارتفاع 1.0% بالتوازي مع Silver (+0.9%): حركة عامة وليست خبرًا منفردًا."
    }
   },
   {
@@ -638,10 +638,10 @@
    "unit": "USD/oz",
    "dp": 2,
    "cost": 0,
-   "value": 46.380001068115234,
+   "value": 46.33000183105469,
    "prev": 45.92599868774414,
    "date": "2026-12-04",
-   "change_pct": 0.9885520039703444,
+   "change_pct": 0.8796828699521697,
    "series": [
     [
      "2026-11-04",
@@ -729,15 +729,15 @@
     ],
     [
      "2026-12-04",
-     46.380001068115234
+     46.33000183105469
     ]
    ],
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/SI%3DF",
    "why": {
-    "en": "Up 1.0%, moving with Gold (+1.1%): a broad rally rather than one-off news.",
-    "fr": "En hausse de 1,0%, comme l'or (+1,1%) : un mouvement d'ensemble plutôt qu'une nouvelle isolée.",
-    "ar": "ارتفاع 1.0% بالتوازي مع Gold (+1.1%): حركة عامة وليست خبرًا منفردًا."
+    "en": "Up 0.9%, moving with Gold (+1.0%): a broad rally rather than one-off news.",
+    "fr": "En hausse de 0,9%, comme l'or (+1,0%) : un mouvement d'ensemble plutôt qu'une nouvelle isolée.",
+    "ar": "ارتفاع 0.9% بالتوازي مع Gold (+1.0%): حركة عامة وليست خبرًا منفردًا."
    }
   },
   {
@@ -907,6 +907,108 @@
    },
    "source": "Zhengzhou Commodity Exchange via Sina Finance",
    "url": "https://finance.sina.com.cn/futures/quotes/PR0.shtml"
+  },
+  {
+   "id": "pet_me",
+   "group": "pack",
+   "name": "PET bottle grade — Middle East",
+   "unit": "USD/t · monthly",
+   "dp": 0,
+   "cost": 1,
+   "historical": true,
+   "value": 1380,
+   "prev": 1277.7777777777776,
+   "change_pct": 8,
+   "date": "2026-04-15",
+   "period": "Apr 2026",
+   "series": [],
+   "source": "Intratec (free monthly figure)",
+   "url": "https://www.intratec.us/solutions/primary-commodity-prices/commodity/polyethylene-terephthalate-prices"
+  },
+  {
+   "id": "pet_eu",
+   "group": "pack",
+   "name": "PET bottle grade — Europe",
+   "unit": "USD/t · monthly",
+   "dp": 0,
+   "cost": 1,
+   "historical": true,
+   "value": 1220,
+   "prev": 1161.904761904762,
+   "change_pct": 5,
+   "date": "2026-04-15",
+   "period": "Apr 2026",
+   "series": [],
+   "source": "Intratec (free monthly figure)",
+   "url": "https://www.intratec.us/solutions/primary-commodity-prices/commodity/polyethylene-terephthalate-prices"
+  },
+  {
+   "id": "pet_sea",
+   "group": "pack",
+   "name": "PET bottle grade — Southeast Asia",
+   "unit": "USD/t · monthly",
+   "dp": 0,
+   "cost": 1,
+   "historical": true,
+   "value": 1210,
+   "prev": 876.8115942028986,
+   "change_pct": 38,
+   "date": "2026-04-15",
+   "period": "Apr 2026",
+   "series": [],
+   "source": "Intratec (free monthly figure)",
+   "url": "https://www.intratec.us/solutions/primary-commodity-prices/commodity/polyethylene-terephthalate-prices"
+  },
+  {
+   "id": "pet_nea",
+   "group": "pack",
+   "name": "PET bottle grade — Northeast Asia",
+   "unit": "USD/t · monthly",
+   "dp": 0,
+   "cost": 1,
+   "historical": true,
+   "value": 1240,
+   "prev": 992,
+   "change_pct": 25,
+   "date": "2026-04-15",
+   "period": "Apr 2026",
+   "series": [],
+   "source": "Intratec (free monthly figure)",
+   "url": "https://www.intratec.us/solutions/primary-commodity-prices/commodity/polyethylene-terephthalate-prices"
+  },
+  {
+   "id": "pet_us",
+   "group": "pack",
+   "name": "PET bottle grade — United States",
+   "unit": "USD/t · monthly",
+   "dp": 0,
+   "cost": 1,
+   "historical": true,
+   "value": 1440,
+   "prev": 1210.0840336134454,
+   "change_pct": 19,
+   "date": "2026-04-15",
+   "period": "Apr 2026",
+   "series": [],
+   "source": "Intratec (free monthly figure)",
+   "url": "https://www.intratec.us/solutions/primary-commodity-prices/commodity/polyethylene-terephthalate-prices"
+  },
+  {
+   "id": "pet_sa",
+   "group": "pack",
+   "name": "PET bottle grade — South America",
+   "unit": "USD/t · monthly",
+   "dp": 0,
+   "cost": 1,
+   "historical": true,
+   "value": 1040,
+   "prev": 981.132075471698,
+   "change_pct": 6,
+   "date": "2026-04-15",
+   "period": "Apr 2026",
+   "series": [],
+   "source": "Intratec (free monthly figure)",
+   "url": "https://www.intratec.us/solutions/primary-commodity-prices/commodity/polyethylene-terephthalate-prices"
   }
  ],
  "static_rates": [
@@ -4237,6 +4339,43 @@
    "id": "n22-2026-12-04",
    "cat": "markets",
    "lang": "en",
+   "title": "Nvidia plunges but tech shares rebound, oil prices slump",
+   "source": "AFP.com",
+   "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBvemw1cUo3eW92QTZ3VmFPUGc5QU9TTnI1SjZ5R3p5bVJfX0lkUm1KLXAwZ3l6S0RoUmplNVhJMXRXZUpOcXZQU0trZw?oc=5",
+   "date": "2026-12-04T11:17:10.000Z",
+   "score": 4.9,
+   "t": {
+    "en": "Nvidia plunges but tech shares rebound, oil prices slump",
+    "fr": "Nvidia plonge mais les actions technologiques rebondissent et les prix du pétrole s'effondrent",
+    "ar": "تراجعت شركة Nvidia ولكن انتعشت أسهم التكنولوجيا وتراجعت أسعار النفط"
+   }
+  },
+  {
+   "id": "n23-2026-12-03",
+   "cat": "markets",
+   "lang": "en",
+   "title": "Canadian dollar weakens as investors weigh prospects of a hawkish Fed",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQNVZIRWpWY3BBcG14dFhVaTZQeHhTUkFwb1JFdWtVOUgza1FPSXhNNi1jM2RwYm9FS0xvREpWZm52Mmt2aVdSREpnVDZfektYcFVqZ0Vtc05UZ2xXenltYmFneVVsTHlYb1FOWlRKU20xTk54QWVudVRjUjlHSGE1cGdsdXBXSDl3YWRYRjUyd1U4NVBmVE1XMmVhYU0wdHBMT21lVnZNazVqVWkw?oc=5",
+   "date": "2026-12-03T19:49:55.000Z",
+   "score": 4.3,
+   "desc": "The Canadian dollar weakened against its US counterpart on Thursday as oil prices fell and investors weighed prospects of a hawkish tone from the Federal ...",
+   "img": "https://www.bing.com/th?id=ONUT.RTEKTTlU-3QSePn4joeTVw&pid=News&w=900&h=1200&c=7&rs=1",
+   "t": {
+    "en": "Canadian dollar weakens as investors weigh prospects of a hawkish Fed",
+    "fr": "Le dollar canadien s'affaiblit alors que les investisseurs évaluent les perspectives d'une Fed belliciste",
+    "ar": "يضعف الدولار الكندي حيث يدرس المستثمرون احتمالات وجود بنك الاحتياطي الفيدرالي المتشدد"
+   },
+   "d": {
+    "en": "The Canadian dollar weakened against its US counterpart on Thursday as oil prices fell and investors weighed prospects of a hawkish tone from the Federal ...",
+    "fr": "Le dollar canadien s'est affaibli par rapport à son homologue américain jeudi alors que les prix du pétrole ont chuté et que les investisseurs ont pesé sur la perspective d'un ton belliciste de la part du gouvernement fédéral...",
+    "ar": "تراجع الدولار الكندي مقابل نظيره الأمريكي يوم الخميس مع انخفاض أسعار النفط ودراسة المستثمرين لاحتمالات لهجة متشددة من البنك الفيدرالي."
+   }
+  },
+  {
+   "id": "n24-2026-12-04",
+   "cat": "markets",
+   "lang": "en",
    "title": "Oil falls after US employment declines, crude inventories build",
    "source": "Reuters",
    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOQXFxLXpxNXd0dFpjUmJrQXRvd3JGUko1MmhDalZrazNDOW9zaWg1QkN6cUtfVi1EdzF6TFFDcUhObVBoVGpQLW9ETTB4a2pWNFZYQXJxZWtMS21LSG15SEFackJZNWhERGQzME1rR2g5QzRRT2VQa0FfbU1KLXpZVU9jbjBDbjQ1UnlXZGxyQWdCNll0Z2lVYlAzcU04MDgybkV0bHN3dHoyVVlLVTA4eF9MWmduMXZGZDI0OFR1WndLcnJu?oc=5",
@@ -4250,7 +4389,7 @@
    }
   },
   {
-   "id": "n23-2026-12-04",
+   "id": "n25-2026-12-04",
    "cat": "markets",
    "lang": "en",
    "title": "Oil Sands Investor Rallies Shareholders Against Strathcona Deal",
@@ -4265,7 +4404,7 @@
    }
   },
   {
-   "id": "n24-2026-12-04",
+   "id": "n26-2026-12-04",
    "cat": "markets",
    "lang": "en",
    "title": "Oil Extends Decline as Glut Outweighs Renewed Mideast Attacks",
@@ -4281,7 +4420,7 @@
    }
   },
   {
-   "id": "n25-2026-12-04",
+   "id": "n27-2026-12-04",
    "cat": "markets",
    "lang": "en",
    "title": "Middle East Oil Recovery Suffers Setback From Attacks on Tankers",
@@ -4289,7 +4428,6 @@
    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQVlNuRkpNUnJIRTNhS04tM0hDTXRDbXd0c1lwZVVPbHdjeGxuczlYVjh3Qm1rZ3ZDSGpGSlR6Wk1BWVNPVGtQTHRRSGZkTk5WOWRlNFg0TTNzamdQb0R4c2UwbTUzODRSQURWNVlybGloNi12OWJEN21pY050T1JFSnZtVVNBY1Q5NG16UDJsajBDcnJHV1BnZlFTTGQ0VlJDQTRGZ0pqWF9RUVlOdEhnRW92Q0NqUQ?oc=5",
    "date": "2026-12-04T16:45:48.000Z",
    "score": 4.2,
-   "desc": "The recovery in oil flows from the Middle East, which had returned to pre-war levels and helped cool crude prices, lost momentum last month amid a wave of Iranian attacks on tankers in the Strait of ...",
    "img": "https://www.bing.com/th?id=ONUT.TGs5mQUbhmFkezA4ycPswg&pid=News&w=900&h=1200&c=7&rs=1",
    "t": {
     "en": "Middle East Oil Recovery Suffers Setback From Attacks on Tankers",
@@ -4303,44 +4441,29 @@
    }
   },
   {
-   "id": "n26-2026-12-04",
-   "cat": "markets",
+   "id": "n28-2026-12-04",
+   "cat": "bev",
    "lang": "en",
-   "title": "Brian Sullivan: Why oil could fall to $60 a barrel next year",
-   "source": "CNBC",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOTzJqT21EQ3hnTnQ4RUJoa01hc1h5NC14Smg1QXNlUjN0Y2pKTkdsSUZuVDJPOGZTZ2Zub2JMVlpXVnVFQ3VxTk1WTm9KU3ROT3ZjVW1hNGs1Qk0xcjRiRnQtVFVNZUJwZlZpSGVYUWlvTjE5NEJXY0RXWFNMR3VUek13RXZwN0xWV01XMl9LT0FDbDRWbk9vWUV3Z9IBoAFBVV95cUxPOXBKQXI0M0FKdWVHMW1IMnc0WGdvSHVnVUhYd1hTSFFiNVVvWmJOMFNxNTYtLVZSdW51REkzT3pBMExRNl81R3ZqWEJYZEtlUFBWSkJGOTV4NjFId09ld2ltRFdrOGsyTnFVOVV0emV0ZDZGb1V5OGNTdGw1c1dCRjc4YXhFbjl5NmktS21zb0t5R1Z1dTljWGNIMlJQRWNW?oc=5",
-   "date": "2026-12-04T15:15:11.000Z",
-   "score": 4.2,
-   "img": "https://www.bing.com/th?id=ONUT.z79QbNUkXBvOreAVEwDCXQ&pid=News&w=900&h=1200&c=7&rs=1",
+   "title": "Johnny Cash estate drops lawsuit against Coca-Cola over soundalike ad",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOQjJQbFZYVUlISnFVcl9ySDQ3TmhnN3JxNmdscVY3eTVIZTdHZ01PeVJSWXdobk12MlJpbXNEcUc3dXlJa0JNcGd6RzdUZVBEejhYZVZJMzBSWnAxS042aE01VzVaQnk0QTEydFphRnZ1eXpJMG9UUmpGRnBnX2R4Q1FsNG5LYVdJVHBKWW1yOUVTYldwakxmd1hvUllRSGNGdmREVUxDRl9XWjQtUVJTcXBnOUZhbG0zMmRxUVVhWXVMaG8?oc=5",
+   "date": "2026-12-04T20:45:46.000Z",
+   "score": 2.5,
+   "desc": "The estate of country singer Johnny Cash has agreed to drop its lawsuit ​against Coca-Cola for allegedly using a Cash soundalike ‌in a commercial, according to a filing in Nashville, Tennessee, ...",
+   "img": "https://www.bing.com/th?id=ONUT.rBP-sRkNQARlsGRBSZX4OQ&pid=News&w=900&h=1200&c=7&rs=1",
    "t": {
-    "en": "Brian Sullivan: Why oil could fall to $60 a barrel next year",
-    "fr": "Brian Sullivan : Pourquoi le pétrole pourrait chuter à 60 dollars le baril l'année prochaine",
-    "ar": "بريان سوليفان: لماذا قد ينخفض سعر النفط إلى 60 دولارًا للبرميل العام المقبل؟"
+    "en": "Johnny Cash estate drops lawsuit against Coca-Cola over soundalike ad",
+    "fr": "La succession de Johnny Cash abandonne le procès contre Coca-Cola pour une publicité sonore",
+    "ar": "شركة جوني كاش تسقط دعوى قضائية ضد شركة كوكا كولا بسبب إعلان مشابه"
    },
    "d": {
-    "en": "Between record U.S. production, a South American energy renewal, OPEC boosting output, and now non-OPEC member UAE raising volumes, 2027 is a year that could bring a lot of oil to market.",
-    "fr": "Entre une production américaine record, un renouveau énergétique en Amérique du Sud, une augmentation de la production de l’OPEP et l’augmentation des volumes des Émirats arabes unis, désormais non membres de l’OPEP, 2027 est une année qui pourrait apporter beaucoup de pétrole sur le marché.",
-    "ar": "بين الإنتاج الأمريكي القياسي، وتجديد الطاقة في أمريكا الجنوبية، وزيادة أوبك للإنتاج، وزيادة الإمارات العربية المتحدة غير العضو في أوبك، فإن عام 2027 هو العام الذي يمكن أن يجلب الكثير من النفط إلى السوق."
+    "en": "The estate of country singer Johnny Cash has agreed to drop its lawsuit ​against Coca-Cola for allegedly using a Cash soundalike ‌in a commercial, according to a filing in Nashville, Tennessee, ...",
+    "fr": "La succession du chanteur country Johnny Cash a accepté d'abandonner son procès contre Coca-Cola pour avoir prétendument utilisé un son similaire à Cash \"dans une publicité, selon un dossier déposé à Nashville, Tennessee, ...",
+    "ar": "وافقت ملكية مغني الكانتري جوني كاش على إسقاط الدعوى القضائية المرفوعة ضد شركة كوكا كولا بزعم استخدامها صوتًا مشابهًا لصوت كاش في إعلان تجاري، وفقًا لإيداع في ناشفيل، تينيسي، ..."
    }
   },
   {
-   "id": "n27-2026-12-04",
-   "cat": "markets",
-   "lang": "en",
-   "title": "Oil Rises Despite Growing Supply Buffer Against Middle East Disruptions",
-   "source": "WSJ",
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOckJjSE5rQ2p3VFQ4RURQLW1ISVRjdHZmaXhBM0JVUUQwZm5zY2twQlppSDByWEZfVkttTEt1WFdfb1VIU0hNWG1GTEp3SnhtMlNDdEIzLVpxWXBoa2VsOEljVzBYcUlUM3lmcVU1WXpmX2JrclF4QVE3TDZfOFBXa2pPSEFiSXFYdkFiaVV3cVB1aENXblhOaThoMkxMUTdxNTktOXZTXzhyRXZSLVE?oc=5",
-   "date": "2026-12-04T12:14:03.000Z",
-   "score": 4.2,
-   "img": "https://www.bing.com/th?id=ONUT.HPqaFNWgp1ql1_BxLzc-fw&pid=News&w=900&h=1200&c=7&rs=1",
-   "t": {
-    "en": "Oil Rises Despite Growing Supply Buffer Against Middle East Disruptions",
-    "fr": "Le pétrole augmente malgré une réserve d’approvisionnement croissante contre les perturbations au Moyen-Orient",
-    "ar": "النفط يرتفع على الرغم من تزايد مخزون الإمدادات في مواجهة الاضطرابات في الشرق الأوسط"
-   }
-  },
-  {
-   "id": "n28-2026-12-04",
+   "id": "n29-2026-12-04",
    "cat": "bev",
    "lang": "en",
    "title": "India finds expired flavouring at Reliance bottler of ex-cricketer Muralitharan",
@@ -4361,7 +4484,7 @@
    }
   },
   {
-   "id": "n29-2026-12-04",
+   "id": "n30-2026-12-04",
    "cat": "bev",
    "lang": "en",
    "title": "Coca-Cola gets revenge, snatches back 7,600 cinema screens from PepsiCo after KFC switch as $2.6 billion African bottling deal expands across 14 countries",
@@ -4377,14 +4500,14 @@
    }
   },
   {
-   "id": "n30-2026-12-03",
+   "id": "n31-2026-12-03",
    "cat": "bev",
    "lang": "en",
    "title": "Plastic Pyrolysis Plant Opens in Italy: Shell to Buy All Oil, but Oil Purity Limits Not Disclosed",
    "source": "Tech Times",
    "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOMWZ5Z0dReS1mdTlYeS0xZ2JlZEhJQWpCSkE1U19jTEoyRURLdkhoaG9RZUF2bFpxMW9aZEFGaTNJbklvRGRLM1hOTzNJcVRteVl6ZFA4ZlRxbVlOaUp1STRoOWlXZzBISzhKYnV5VUlsdUxZN1VYTVlVYlZzcmllc1VfQ0xITjg0VUtFbUtyRDVneTEzdG03aTY0VkMyUUM4M1dMMlNrTkJoR0tYTmVCMko3MXVhbGRfWW80cmViazNPOGxiM0ZiRW5McnFYZlBFQnpjajlSTQ?oc=5",
    "date": "2026-12-03T07:55:10.000Z",
-   "score": 2.4,
+   "score": 2.3,
    "desc": null,
    "t": {
     "en": "Plastic Pyrolysis Plant Opens in Italy: Shell to Buy All Oil, but Oil Purity Limits Not Disclosed",
@@ -4393,14 +4516,14 @@
    }
   },
   {
-   "id": "n31-2026-12-04",
+   "id": "n32-2026-12-04",
    "cat": "bev",
    "lang": "en",
    "title": "Alpek Polyester UK price rise sharpens tariff dispute in UK plastics market",
    "source": "Traders Union",
    "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNR0VnQUUtdGxaNXZfNDU5ZmtyZjJMUjVmNUhVSlVaVURDOTJUTEFRR1RRQ0ZyWUFNWlpIQUo4T2V2WWNyNnlKLVp5QU41Vl9raC1STTdBY0xIRVNma2doZ184djRfZG81TWc4TUwtaUkyQXNya1VUWXJ0NXNsdENMRG96NmQ3Z0RDeHdVcQ?oc=5",
    "date": "2026-12-04T05:26:36.000Z",
-   "score": 2.3,
+   "score": 2.2,
    "t": {
     "en": "Alpek Polyester UK price rise sharpens tariff dispute in UK plastics market",
     "fr": "La hausse des prix d’Alpek Polyester au Royaume-Uni aggrave le différend tarifaire sur le marché britannique des plastiques",
@@ -4408,7 +4531,7 @@
    }
   },
   {
-   "id": "n32-2026-12-04",
+   "id": "n33-2026-12-04",
    "cat": "bev",
    "lang": "en",
    "title": "'Golden girl' and world's sexiest racecar driver Lindsay Brewer leaves fans gasping in new beach selfie",
@@ -4424,7 +4547,7 @@
    }
   },
   {
-   "id": "n33-2026-12-04",
+   "id": "n34-2026-12-04",
    "cat": "bev",
    "lang": "en",
    "title": "Coca-Cola HBC AG Completion of CCBA acquisition",
@@ -4440,7 +4563,7 @@
    }
   },
   {
-   "id": "n34-2026-12-04",
+   "id": "n35-2026-12-04",
    "cat": "cfo",
    "lang": "en",
    "title": "Dollar General's CFO Ties Accelerating AI Plans to Higher SG&A",
@@ -4452,22 +4575,6 @@
     "en": "Dollar General's CFO Ties Accelerating AI Plans to Higher SG&A",
     "fr": "Le directeur financier de Dollar General associe l'accélération des projets d'IA à une augmentation des frais de vente et d'administration",
     "ar": "يربط المدير المالي لشركة Dollar General بين تسريع خطط الذكاء الاصطناعي وارتفاع SG&A"
-   }
-  },
-  {
-   "id": "n35-2026-12-04",
-   "cat": "cfo",
-   "lang": "en",
-   "title": "The CFO Who Restored AT&T’s Credibility on Wall Street",
-   "source": "WSJ",
-   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQbmdkUm1rRkkzT2NSU2V2VGJBdTJwcDVkd3ZjSFZxclY1dzlmWFFkbncxV2VuOVVXV0VSVmxMcURrTEFzUkRIaS1Pci01NVZLa21FdEZzUzZza05jSGtDWnVBc1lwM2UyeUZoejV1bkFtcDJRM2F1ajBveElyclZxbGdvdXBFNktuV0MtN0tKc0d1Sm9YVjhYMHNR?oc=5",
-   "date": "2026-12-04T19:31:59.000Z",
-   "score": 2.5,
-   "img": "https://www.bing.com/th?id=ONUT.ua0ZfOInDmP3QQjo61QMgw&pid=News&w=900&h=1200&c=7&rs=1",
-   "t": {
-    "en": "The CFO Who Restored AT&T’s Credibility on Wall Street",
-    "fr": "Le directeur financier qui a restauré la crédibilité d’AT&T à Wall Street",
-    "ar": "المدير المالي الذي أعاد مصداقية AT&T في وول ستريت"
    }
   },
   {
@@ -4544,7 +4651,23 @@
    }
   },
   {
-   "id": "n40-2026-12-04",
+   "id": "n40-2026-12-03",
+   "cat": "cfo",
+   "lang": "en",
+   "title": "The CFO Who Restored AT&T’s Credibility on Wall Street",
+   "source": "WSJ",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQbmdkUm1rRkkzT2NSU2V2VGJBdTJwcDVkd3ZjSFZxclY1dzlmWFFkbncxV2VuOVVXV0VSVmxMcURrTEFzUkRIaS1Pci01NVZLa21FdEZzUzZza05jSGtDWnVBc1lwM2UyeUZoejV1bkFtcDJRM2F1ajBveElyclZxbGdvdXBFNktuV0MtN0tKc0d1Sm9YVjhYMHNR?oc=5",
+   "date": "2026-12-03T10:30:00.000Z",
+   "score": 1.6,
+   "img": "https://www.bing.com/th?id=ONUT.ua0ZfOInDmP3QQjo61QMgw&pid=News&w=900&h=1200&c=7&rs=1",
+   "t": {
+    "en": "The CFO Who Restored AT&T’s Credibility on Wall Street",
+    "fr": "Le directeur financier qui a restauré la crédibilité d’AT&T à Wall Street",
+    "ar": "المدير المالي الذي أعاد مصداقية AT&T في وول ستريت"
+   }
+  },
+  {
+   "id": "n41-2026-12-04",
    "cat": "lebanon",
    "lang": "en",
    "title": "Lebanon sees drop in fuel prices",
@@ -4565,22 +4688,22 @@
    }
   },
   {
-   "id": "n41-2026-12-04",
+   "id": "n42-2026-12-04",
    "cat": "lebanon",
    "lang": "en",
-   "title": "Trump administration preparing additional support for Lebanon: Sources",
+   "title": "Trump administration preparing to announce new aid, support measures for Lebanon: Sources",
    "source": "Al Arabiya English",
    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPR3MzbU5wNzZoZTlFcUkyajhYazlWR1FqWXFOY2ZtQkpfNXBXSDhDRnRDTElGdjBId3o0M2ZRZXNqLVRsTnBNdWRjemV6TEx4OVcwUW9SNGNGay01U0o1dkg3VVk5QnpCQjN1cC0yMzk5UnhUcUFWRWtnX3l4RnBYRDlrc05rTjd6RTFlRWZiejZpVjd6V1d1VEhrX0VGY09LRzN5Um9iTHljNldPN082ak9UQlhOZ2ZuOTdfQXd3WGtpYWdIbVHSAcsBQVVfeXFMT0VOd0ljX3gydDVMbW1jLV9nTkpfWExHNTVjemdTRXVHTFZFc2FvM09ISVFDcTRtdTNoWlFnUHJrMVRoV1dXSVZsTWVlc3ktc1R1YkxwdlpPS3V6aWVCVzY1ZUdjX2VBc3ZIYVRmN0IyU1lvelBLYVowa3BRUWVucWJ4VzNieEI3cGp0clJzSl9RQnhWZTZrRklpMjNuV2kxbWo1ZUtkNmRSaEpmVzl5LUJSTHYtTTNQd2hpanlKaXN5TGZrTm5JdHJ0ODg?oc=5",
    "date": "2026-12-04T19:41:00.000Z",
    "score": 2,
    "t": {
-    "en": "Trump administration preparing additional support for Lebanon: Sources",
-    "fr": "L'administration Trump prépare un soutien supplémentaire au Liban (sources)",
-    "ar": "إدارة ترامب تحضر دعماً إضافياً للبنان: مصادر"
+    "en": "Trump administration preparing to announce new aid, support measures for Lebanon: Sources",
+    "fr": "L'administration Trump se prépare à annoncer de nouvelles aides et mesures de soutien au Liban (sources)",
+    "ar": "مصادر: إدارة ترامب تستعد للإعلان عن مساعدات وإجراءات دعم جديدة للبنان"
    }
   },
   {
-   "id": "n42-2026-12-04",
+   "id": "n43-2026-12-04",
    "cat": "lebanon",
    "lang": "en",
    "title": "Protesters gather across Lebanon as Hezbollah’s 'Day of Rage' protests unfold",
@@ -4601,7 +4724,7 @@
    }
   },
   {
-   "id": "n43-2026-12-04",
+   "id": "n44-2026-12-04",
    "cat": "lebanon",
    "lang": "en",
    "title": "Paul Morcos Condemns Attacks on Journalists in Lebanon",
@@ -4616,7 +4739,7 @@
    }
   },
   {
-   "id": "n44-2026-12-04",
+   "id": "n45-2026-12-04",
    "cat": "lebanon",
    "lang": "en",
    "title": "In Southern Lebanon, Losing Land Costs Women More Than Income",
@@ -4631,7 +4754,7 @@
    }
   },
   {
-   "id": "n45-2026-12-04",
+   "id": "n46-2026-12-04",
    "cat": "lebanon",
    "lang": "en",
    "title": "Syrian refugees in Lebanon still fearful of going home two years after Assad's ouster",
@@ -4647,7 +4770,7 @@
    }
   },
   {
-   "id": "n46-2026-12-04",
+   "id": "n47-2026-12-04",
    "cat": "lebanon",
    "lang": "en",
    "title": "The Clay Taboun Oven in Southern Lebanon... Amna Hammoud Revives the Heritage of the Ancestors",
@@ -4662,7 +4785,7 @@
    }
   },
   {
-   "id": "n47-2026-12-04",
+   "id": "n48-2026-12-04",
    "cat": "tech",
    "lang": "en",
    "title": "OpenAI Tells Staff to Target Revenue as ‘North Star’ Before IPO",
@@ -4678,7 +4801,29 @@
    }
   },
   {
-   "id": "n48-2026-12-04",
+   "id": "n49-2026-12-04",
+   "cat": "tech",
+   "lang": "en",
+   "title": "Nvidia, Micron and Broadcom are driving S&P 500 profits. What could go wrong?",
+   "source": "CNBC",
+   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE4xd21UbVh2c1MtY3dnNmtiM3M1ZjA3QnR6WF9ZeXlfaDQwcVUwSFZOMENaTDE5MzZERXpaNVpFdm0yVXNTNFhaVlhDZHBzeXVJWjR6YWtLQ0hMaGxZUFFNNDhKTENMRFYyVmNmTWdfOUhJQXpBRVg3TTdaMEhFUQ?oc=5",
+   "date": "2026-12-04T17:10:44.000Z",
+   "score": 3.2,
+   "desc": "The chip makers at the heart of AI are fueling nearly 40% of S&P profit growth. Why that could be a problem.",
+   "img": "https://www.bing.com/th?id=ONUT.pMOy5-_YMHnlv_XUgYPl6Q&pid=News&w=900&h=1200&c=7&rs=1",
+   "t": {
+    "en": "Nvidia, Micron and Broadcom are driving S&P 500 profits. What could go wrong?",
+    "fr": "Nvidia, Micron et Broadcom génèrent des bénéfices pour le S&P 500. Qu'est-ce qui pourrait mal se passer ?",
+    "ar": "تقود Nvidia وMicron وBroadcom أرباح مؤشر S&P 500. ما الخطأ الذي يمكن أن يحدث؟"
+   },
+   "d": {
+    "en": "The chip makers at the heart of AI are fueling nearly 40% of S&P profit growth. Why that could be a problem.",
+    "fr": "Les fabricants de puces au cœur de l’IA génèrent près de 40 % de la croissance des bénéfices de S&P. Pourquoi cela pourrait être un problème.",
+    "ar": "يعمل صانعو الرقائق في قلب الذكاء الاصطناعي على تغذية ما يقرب من 40٪ من نمو أرباح S&P. لماذا يمكن أن يكون ذلك مشكلة."
+   }
+  },
+  {
+   "id": "n50-2026-12-04",
    "cat": "tech",
    "lang": "en",
    "title": "Nvidia lawyer says Chinese tech giants gave US government feedback on planned chip sale guardrails",
@@ -4699,7 +4844,29 @@
    }
   },
   {
-   "id": "n49-2026-12-04",
+   "id": "n51-2026-12-04",
+   "cat": "tech",
+   "lang": "en",
+   "title": "Senator Warren calls Trump ownership of Nvidia stock 'huge corruption scandal'",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNbkRkZGp5SkcwR193c0RhZ0lROFVWMWJuZGdGQUFfQXJ5aWlTUDFiN1BSSEltSlg2emQwS1hnRFl4TkRJWnNNWTMtOVdKR2ljRzc5bWtadlAzUWxUcWxQR2txNDJRUlFnSFNsckU0ZjB5dl9odEJLcEtGaVZaTzNPNGNRUGM4d2hwWTFSWEFkdWk3Y2dzNWMtZmpUVG40cXFaTU5oN3RLQlNTeUVvVjlNOUlTbmhrNExHT3c?oc=5",
+   "date": "2026-12-04T08:10:18.000Z",
+   "score": 3.2,
+   "desc": "Democratic Senator Elizabeth Warren said Thursday that President Donald Trump's and other administration officials' ownership of shares in Nvidia was a \"huge corruption ...",
+   "img": "https://www.bing.com/th?id=ONUT.VfQRiY2TTnWqbZjPtN2VzQ&pid=News&w=900&h=1200&c=7&rs=1",
+   "t": {
+    "en": "Senator Warren calls Trump ownership of Nvidia stock 'huge corruption scandal'",
+    "fr": "Le sénateur Warren qualifie la propriété de Trump des actions Nvidia d'« énorme scandale de corruption »",
+    "ar": "السناتور وارن يصف ملكية ترامب لأسهم Nvidia بأنها \"فضيحة فساد ضخمة\""
+   },
+   "d": {
+    "en": "Democratic Senator Elizabeth Warren said Thursday that President Donald Trump's and other administration officials' ownership of shares in Nvidia was a \"huge corruption ...",
+    "fr": "La sénatrice démocrate Elizabeth Warren a déclaré jeudi que la détention d'actions de Nvidia par le président Donald Trump et d'autres responsables de l'administration constituait une « énorme corruption...",
+    "ar": "قالت السيناتور الديمقراطية إليزابيث وارن، الخميس، إن ملكية الرئيس دونالد ترامب ومسؤولين آخرين في الإدارة للأسهم في شركة إنفيديا كانت \"فسادًا كبيرًا..."
+   }
+  },
+  {
+   "id": "n52-2026-12-04",
    "cat": "tech",
    "lang": "fr",
    "title": "Bourse : Airtel Money intègre le FTSE 100",
@@ -4720,7 +4887,7 @@
    }
   },
   {
-   "id": "n50-2026-12-04",
+   "id": "n53-2026-12-04",
    "cat": "tech",
    "lang": "en",
    "title": "Pressure mounts on Lutnick ahead of US hearing on Nvidia, China chips",
@@ -4728,7 +4895,6 @@
    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNZE92NkhuNmtEY0Ryc0Rjd1lXbmhvTlpGRXRfdmEyWXhPaGVJcWJZUUZtY3JKTTNmcG9jbzNfSG5VcWQ4eXlNR2FwelJjLVR1OVI4SzRhMjZYWHVGTk9MOHdCOFdDY2Z2WXloeUc0YUhWdmNlbVRLam1hSnlldVZ1QmNtSTNpaTl5YkdVSks5S0pBS2UzVHJUTlR2clZlaGVrWklWVFpjc050UWVleGljNXZ3?oc=5",
    "date": "2026-12-04T20:26:10.000Z",
    "score": 2.5,
-   "desc": "US Commerce Secretary Howard Lutnick faces a grilling from lawmakers on December 17 over his relationship with chip designer Nvidia and accusations ...",
    "img": "https://www.bing.com/th?id=ORMS.bc784cdf8e96002980286ffd8d2f47a6&pid=News&w=900&h=1200&c=7&rs=1",
    "t": {
     "en": "Pressure mounts on Lutnick ahead of US hearing on Nvidia, China chips",
@@ -4742,29 +4908,7 @@
    }
   },
   {
-   "id": "n51-2026-12-04",
-   "cat": "tech",
-   "lang": "en",
-   "title": "Anthropic and OpenAI systems vulnerable to Chinese state hackers, FT reports",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQN2hOY2VaZ2lTelNBeEY2UW9VY2tBUEttVU9Mal9mdmFvTVdJaUdTaS01Z1dmZnhabmluc2JNcDNWQVpWb2VBWkVTS044SGRyeEpheHBFazJEbThvejZfZGxhWG56RDlEeXB2cWo5Ty1XS2x2eDluSXZFOFJ2cVhCazBJalk2a3VLMWFkTERHRFZFbUw2ZHF6TEhvUlZiTnl3SEszRFFPOGZSbGNtdmVibk91NmJKS3h0NUNPUDBR?oc=5",
-   "date": "2026-12-04T20:18:45.000Z",
-   "score": 2.5,
-   "desc": "Dec 4 (Reuters) - Anthropic and OpenAI's sophisticated AI models remain highly vulnerable to Chinese and other nation-state hackers, the Financial Times reported on Friday, citing security reviews ...",
-   "img": "https://www.bing.com/th?id=ONUT.73-acNAPIp2Cln_YVp0UCQ&pid=News&w=900&h=1200&c=7&rs=1",
-   "t": {
-    "en": "Anthropic and OpenAI systems vulnerable to Chinese state hackers, FT reports",
-    "fr": "Les systèmes Anthropic et OpenAI vulnérables aux pirates informatiques de l'État chinois, rapporte le FT",
-    "ar": "الأنظمة البشرية وأنظمة OpenAI معرضة لاختراق قراصنة الدولة الصينيين، حسبما ذكرت صحيفة فايننشال تايمز"
-   },
-   "d": {
-    "en": "Dec 4 (Reuters) - Anthropic and OpenAI's sophisticated AI models remain highly vulnerable to Chinese and other nation-state hackers, the Financial Times reported on Friday, citing security reviews ...",
-    "fr": "4 décembre (Reuters) - Les modèles d'IA sophistiqués d'Anthropic et d'OpenAI restent très vulnérables aux pirates informatiques chinois et d'autres États-nations, a rapporté vendredi le Financial Times, citant des analyses de sécurité...",
-    "ar": "4 ديسمبر (رويترز) - ذكرت صحيفة فايننشال تايمز يوم الجمعة نقلا عن مراجعات أمنية أن نماذج الذكاء الاصطناعي المتطورة الخاصة بشركة أوبن إيه آي لا تزال معرضة بشدة للقراصنة الصينيين وغيرهم من قراصنة الدولة."
-   }
-  },
-  {
-   "id": "n52-2026-12-04",
+   "id": "n54-2026-12-04",
    "cat": "tech",
    "lang": "en",
    "title": "Trump backs Nvidia's Jensen Huang despite bipartisan grilling",
@@ -4772,7 +4916,6 @@
    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQT3VzTkgwMHBnLUxQUWFjc1MtczRKTFZEZlRVVWhFcnQ4VzBmVnFBYkpOSDJadURIekFNbHczRkpmTm9rd2ZGdWdtYVo1c0ZPejYxaFlDc05pdjR1cWFsMUxILWNrTVAtanFId1BRX1ZwQTYxN1dJWTM1dGxveC1KRnd0SlhmX2lZeC1mYWwwOVN0Z3JQcGVyMTJoaDRLMTdaM2tWcU0talRocTFiZXc?oc=5",
    "date": "2026-12-04T20:16:52.000Z",
    "score": 2.5,
-   "desc": "By Trevor Hunnicutt and Humeyra Pamuk WASHINGTON, Dec 4 (Reuters) - President Donald Trump stood firmly behind Nvidia CEO Jensen Huang on Friday despite a bruising congressional hearing that raised ...",
    "img": "https://www.bing.com/th?id=ONUT.EVe_QAdjuzYgdQAo1xkehw&pid=News&w=900&h=1200&c=7&rs=1",
    "t": {
     "en": "Trump backs Nvidia's Jensen Huang despite bipartisan grilling",
@@ -4786,7 +4929,7 @@
    }
   },
   {
-   "id": "n53-2026-12-04",
+   "id": "n55-2026-12-04",
    "cat": "tech",
    "lang": "fr",
    "title": "Jensen Huang : Les plus grandes révélations de la semaine du dirigeant de NVIDIA à Washington",
@@ -4794,7 +4937,6 @@
    "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE50TGxIVFVmbjVqamNxWXhOeFp0UWFUN0J0QTZSQ0w0bHllVGt1YW5jM1QybktrUmcybGpaVnc4dG9wZzdKdU5VdFBvaFFWNERuZUNIbDVqMzZMR1J1bFNR0gFkQVVfeXFMT3ZRMUlvdkQ0dEJ3Q25la0Jsa0lhOVlwbU16SVhhRXo1YjdmVTB4T21VV0dlbzlkRE12M3dhVFRxTmNKblNjNzl0Zk9KZURxR0FYWTVQcTQ0VndEMzEyMHV1WXl5aQ?oc=5",
    "date": "2026-12-04T20:12:10.000Z",
    "score": 2.5,
-   "desc": "Le patron de Nvidia a été interrogé pendant de nombreuses heures par les parlementaires lors d&#x27;auditions publiques et privées.",
    "img": "https://ichef.bbci.co.uk/news/1200/branded_afrique/8c87/live/b8397c30-ef60-11f1-86a9-4990d1e92fdd.jpg",
    "t": {
     "fr": "Jensen Huang : Les plus grandes révélations de la semaine du dirigeant de NVIDIA à Washington",
@@ -4812,10 +4954,10 @@
   "te soyoil: price sentence not found (using fallback)",
   "bev: 138/284 on topic",
   "cfo: 54/113 on topic",
-  "photos: 41/58 {\"cached\":31,\"gnsig\":17,\"gnpage\":\"<!doctype html><html lang=\\\"en-US\\\" dir=\\\"ltr\\\"><head><base href\",\"othersrc\":79,\"nomatch\":48,\"empty\":21,\"sameStoryOtherOutlet\":5}",
-  "translated 18 new, reused 40, of 58",
-  "dedupe: 4 duplicates removed, 1 re-filed by region",
-  "edition kept (3.7 h old)"
+  "photos: 41/59 {\"cached\":35,\"othersrc\":60,\"nomatch\":44,\"empty\":22,\"gnsig\":8,\"gnpage\":\"<!doctype html><html lang=\\\"en-US\\\" dir=\\\"ltr\\\"><head><base href\",\"sameStoryOtherOutlet\":4}",
+  "translated 9 new, reused 50, of 59",
+  "dedupe: 3 duplicates removed, 1 re-filed by region",
+  "edition kept (3.8 h old)"
  ],
  "gn_cache": {
   "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9IV05ZV0ZYV2dLRzZGSGd6VE1FSGJmcmJVYV80Z1gtWDZoWTZzR3YzdDE3WUp1dDBaUy02RFY2aU1CM3VSbTh6VU05WXpDZmRtVUl6bWRneDlvNUE?oc=5": {
@@ -4836,7 +4978,7 @@
   "https://news.google.com/rss/articles/CBMihAFBVV95cUxOdVVaYVJlY295eXJYTXoyV21HWVZNM2x0SkVodTJxc3owNHJ0UXVOTi00NVlJQzVEbFlaZXBWTVJKNzNYb1I0YTBwWVBLM2FxYThwME0yN1pwQ2dKWDJFaThsNmhGN2syUDdBQXJLVVBnQzdMVm03VVgtbFFqSWQ5UDBIcXE?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1796417975797
+   "at": 1796418647011
   },
   "https://news.google.com/rss/articles/CBMitgFBVV95cUxPMkJDMldOWktGemgxNDVGTlp2SU1RNEhmSU9HM0xTNU9JbVZHTEFjOFBBNjlKVjhybFQ2WktQbkZPamhhNXo2aGNWc3hpR2lxblhMZUR5TXVYcmpiVTRabERFVGJvUnJ6WF81NEhZTU9WM1N2XzZjYjJmUlBVNnRmNFc0Tmh6eW41cjdYQVUwclM5YW9NWkNEekt2R2J2LU9EdHJlMWFiN2E1SUNnRGdmblgyUzdQdw?oc=5": {
    "v": 2,
@@ -4851,12 +4993,12 @@
   "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNSUJobGZ2RDlDbElEZkQ5NU1JYVNQOVBqeEZqdFotS3pKTWIwMldXRXhCRlFmb3BFT21JNjJxanJMN0s4RjBHc3pJbWV5N3VWUVhYSE1EUWJmZUNqYzdhNm1NR0xsMEd0dGFVVUdSR0lqSFdWSWxpNGRRNmczenY0akw2UmQtN0RlSy1IMlRnU01hbm9GVkwzdDBSXzhXRVZzc2FXcVMyTkE4UVVTSHVKTC15REdhdXZqMzJRV2FrYUY?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1796417975760
+   "at": 1796418647093
   },
   "https://news.google.com/rss/articles/CBMihAFBVV95cUxQZTJlUUlYdjZwakpGYkxZWUZDWUExVTlVRjR1eURvbkhFQU81WTFrYkhOVHhHcDM3eThOYmpHSk5pWFctV3h6aFd6X2dESkpCNnV0LUZUemRZbmhpTzNMNTdYY0h6U2RjRlpPdC02V1BtQnhMN2FqVmFhemlVTVNsRk15NU8?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1796417975890
+   "at": 1796418647080
   },
   "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQbHZXZi1ET3hEb2ZIN19lOVhieXNDTFB5d2hLM1plMS1MRnRCRDdRV1c1UnhCaWhEVm5BN1ZPcTdmb3d4MjYtbmRBcEk3d0JxQnlQZkw4MEhhNFpmcXRXdjVRS09tSHc0SnZRVDJXOXZndUp6NzQ5LWRuc0NxUmFDcDluTkdlSDE1Y3poRnc5WGZzT3g1N2lwUUhSUU1YbFZBQ1pyWG9WT2NMUURPalFlWkpzbGNmLVdNd2NGMWlzd0VmX3IxVy1GcENvM3FObllnbEE2SGdWZWxBRXJfX1AxZVl0Vmk?oc=5": {
    "v": 2,
@@ -4871,7 +5013,7 @@
   "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQVDI1Z3g2TS1kaTlFOTVsRk9uaW42RnpKaWZubUI0cEZraDZ4VU5ycldOSlVmbzR3LUVNZHpINjVGUWVaVV9IUnBPYlZMSGhEam11NV84cDRocVZTY1hvSHhUZDZQX3BiQ1IxSzZGaS1YOXBpUU1ITTloVm16ZlluQ2dFMWxDNlRidGVqYTV2V0pWN1dRMmhVQ3VVVjc1YjNPUUZ3eng3MFRGd3M?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1796417976037
+   "at": 1796418647046
   },
   "https://news.google.com/rss/articles/CBMipgFBVV95cUxPNEIwR3ZZQ2hlV3phMnY4WGxJYm1WcG1ZTk5EYUZrNUNDdmpzT3N1V2w1b0Y5Qk0tQzJNbGJYYXFXa04xbEdwM3Y3ZFFxYTFieWVzNVVNRkZXekFIcmxqamVaQ2U0WTBHbEdzcEltN011WVYyT2hZSUtPR3JrTzc5SUZXMG1yRzYtckZ2VF9JUEMxeXlFVnpQa2FINnBCbHhLN3NnSjhn?oc=5": {
    "v": 2,
@@ -4896,7 +5038,7 @@
   "https://news.google.com/rss/articles/CBMisAFBVV95cUxOV29aUkdUMy1BM2o4SUp5YjJpQjRvdi1OMFBYdXJSTE5TVUJ2TUhGbWhsNjkwS1JtOGhtTzlCWEhMTHZicXVRQTMwRVY4a3lMaFVFdnlQRWJRVWNpRmlfNEhMNEF6amt0TDZvVG56U1JDa1QyaEhoUXhFM3dhVGJyV0pBUTdFVzlsaUZ3d3NNMExDdjlKeTlUQVR0eDFWQmVWdlBNRXFaWjZyYUJDWGNQaw?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1796417976219
+   "at": 1796418647412
   },
   "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOczVhVWpDWU5lWnFKeWo4cW9WWktELVBnNXFiLTd3cG83ZGhNU3J2UjQtclQxLTBVLVpLQVl1d1RXTDQ4dzU4aHhkZVlGd1FrcjJKRGNCcFpkUG5nSHJaemlIZ0RHOUdDRVB1OGtFVlpDRURYazdnTW51a2lJTXdoek94QXlsVjU1SW9RRmtVQzZKeDU1d3A1dUlrQ2VGU1hWN3pFcTRtaFZNUWdIVDYtRVlwTFVFWGZGc19KcTVSbmo?oc=5": {
    "v": 2,
@@ -4916,7 +5058,7 @@
   "https://news.google.com/rss/articles/CBMixwFBVV95cUxNX2pHaGRsa0hMUWU2cmVZc2ZQSVN3TWhQSl9KZElWQUJCaHduQzVYOEZTRDVmSHIwWjFDbHNMN0NZbXlnWG9VM2E3VF9sR2pJdllqZ0NOakVac2lqZ2pHYXBRY2V0RG9JaTZFdElTcjVwQkN4STlYNDVqTFVQXzFuMFdabnpiZW9zYkp0MHo0WFg3UWFZLUdFWjdVTFdYY1BKSXdtcVI3U1BiZXE5ZF9PQjNLUGk5LTFYcW5vQV9QSXlDOEl3OHhz?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1796417976616
+   "at": 1796418647465
   },
   "https://news.google.com/rss/articles/CBMiswFBVV95cUxQOUtvY1BDS000WFoyZ2dONVZKamxjUUMwRUl5YWRUTTE5M3Z5SlZJaldvM1RPMVM2T0gwVmFPUWtxNGlMMWUzY3hmNEFocDBKdnVkZi1SZElpZUdBSmZoUEVwTUowUG1PajFxTVRfckwtdzFUYVJ6NmZPOW1uTV84SUIzQTFkWGkwMmVhZnB5S3FtR2I2Z0dmSVZmZ2hWU2VCNlRNRFEyNHhRVkE1UGtqckJqOA?oc=5": {
    "v": 2,
@@ -4928,6 +5070,16 @@
    "img": "https://www.bing.com/th?id=ONUT.FX3RHFHTn8zm3vdmhMRfqw&pid=News&w=900&h=1200&c=7&rs=1",
    "at": 1796367877476
   },
+  "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBvemw1cUo3eW92QTZ3VmFPUGc5QU9TTnI1SjZ5R3p5bVJfX0lkUm1KLXAwZ3l6S0RoUmplNVhJMXRXZUpOcXZQU0trZw?oc=5": {
+   "v": 2,
+   "img": null,
+   "at": 1796418647786
+  },
+  "https://news.google.com/rss/articles/CBMirAFBVV95cUxQNVZIRWpWY3BBcG14dFhVaTZQeHhTUkFwb1JFdWtVOUgza1FPSXhNNi1jM2RwYm9FS0xvREpWZm52Mmt2aVdSREpnVDZfektYcFVqZ0Vtc05UZ2xXenltYmFneVVsTHlYb1FOWlRKU20xTk54QWVudVRjUjlHSGE1cGdsdXBXSDl3YWRYRjUyd1U4NVBmVE1XMmVhYU0wdHBMT21lVnZNazVqVWkw?oc=5": {
+   "v": 2,
+   "img": "https://www.bing.com/th?id=ONUT.RTEKTTlU-3QSePn4joeTVw&pid=News&w=900&h=1200&c=7&rs=1",
+   "at": 1796418648831
+  },
   "https://news.google.com/rss/articles/CBMixAFBVV95cUxOQXFxLXpxNXd0dFpjUmJrQXRvd3JGUko1MmhDalZrazNDOW9zaWg1QkN6cUtfVi1EdzF6TFFDcUhObVBoVGpQLW9ETTB4a2pWNFZYQXJxZWtMS21LSG15SEFackJZNWhERGQzME1rR2g5QzRRT2VQa0FfbU1KLXpZVU9jbjBDbjQ1UnlXZGxyQWdCNll0Z2lVYlAzcU04MDgybkV0bHN3dHoyVVlLVTA4eF9MWmduMXZGZDI0OFR1WndLcnJu?oc=5": {
    "v": 2,
    "img": "https://www.bing.com/th?id=ONUT.30_M5cId4BrF57aO1kSsJA&pid=News&w=900&h=1200&c=7&rs=1",
@@ -4936,7 +5088,7 @@
   "https://news.google.com/rss/articles/CBMitAFBVV95cUxNYUVKOVByWW9HdzFGMTIzTGYyOHlXUGlxTUh6bWliU0VHU29UM2h2dFMycE94T2p6eE1oVTFua2ppTkJELVNXUFFmWmJ2Z0prNnpaTnIzTFdrNGwxak56a2hoVWdRcU1lVFV4clJPXzJhdVRBYUt3ODNTS1lscEN3ZVVlZkNNN3R4QTQ1bHBSbnlSdlNrQVI4ZmphU3B1X1FlRU4wMTQzbU1pTU1tUkMyV1Y5cHQ?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1796417976709
+   "at": 1796418647948
   },
   "https://news.google.com/rss/articles/CBMinAFBVV95cUxPN1pVeHJOdF91ZHNxYmNtNTkxbm1TckozNndGTVBuSWtsOTNiYWowLXJ5cE9OMlJRV0JTNEJHQWJ6a0c1eWhpaHZtUzZsYlAzU3d4MGtoN3FleFQ0aU9QbWZpdHFiUHpWZHJiOHhuR0hEcm96SGFZV3FRZ29QOW5JSWZFWm13U0ZaQWRYNkpJT0IyQUFHUjBTdHM4R0Q?oc=5": {
    "v": 2,
@@ -4948,15 +5100,10 @@
    "img": "https://www.bing.com/th?id=ONUT.TGs5mQUbhmFkezA4ycPswg&pid=News&w=900&h=1200&c=7&rs=1",
    "at": 1796417977633
   },
-  "https://news.google.com/rss/articles/CBMimwFBVV95cUxOTzJqT21EQ3hnTnQ4RUJoa01hc1h5NC14Smg1QXNlUjN0Y2pKTkdsSUZuVDJPOGZTZ2Zub2JMVlpXVnVFQ3VxTk1WTm9KU3ROT3ZjVW1hNGs1Qk0xcjRiRnQtVFVNZUJwZlZpSGVYUWlvTjE5NEJXY0RXWFNMR3VUek13RXZwN0xWV01XMl9LT0FDbDRWbk9vWUV3Z9IBoAFBVV95cUxPOXBKQXI0M0FKdWVHMW1IMnc0WGdvSHVnVUhYd1hTSFFiNVVvWmJOMFNxNTYtLVZSdW51REkzT3pBMExRNl81R3ZqWEJYZEtlUFBWSkJGOTV4NjFId09ld2ltRFdrOGsyTnFVOVV0emV0ZDZGb1V5OGNTdGw1c1dCRjc4YXhFbjl5NmktS21zb0t5R1Z1dTljWGNIMlJQRWNW?oc=5": {
+  "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOQjJQbFZYVUlISnFVcl9ySDQ3TmhnN3JxNmdscVY3eTVIZTdHZ01PeVJSWXdobk12MlJpbXNEcUc3dXlJa0JNcGd6RzdUZVBEejhYZVZJMzBSWnAxS042aE01VzVaQnk0QTEydFphRnZ1eXpJMG9UUmpGRnBnX2R4Q1FsNG5LYVdJVHBKWW1yOUVTYldwakxmd1hvUllRSGNGdmREVUxDRl9XWjQtUVJTcXBnOUZhbG0zMmRxUVVhWXVMaG8?oc=5": {
    "v": 2,
-   "img": "https://www.bing.com/th?id=ONUT.z79QbNUkXBvOreAVEwDCXQ&pid=News&w=900&h=1200&c=7&rs=1",
-   "at": 1796400820894
-  },
-  "https://news.google.com/rss/articles/CBMirgFBVV95cUxOckJjSE5rQ2p3VFQ4RURQLW1ISVRjdHZmaXhBM0JVUUQwZm5zY2twQlppSDByWEZfVkttTEt1WFdfb1VIU0hNWG1GTEp3SnhtMlNDdEIzLVpxWXBoa2VsOEljVzBYcUlUM3lmcVU1WXpmX2JrclF4QVE3TDZfOFBXa2pPSEFiSXFYdkFiaVV3cVB1aENXblhOaThoMkxMUTdxNTktOXZTXzhyRXZSLVE?oc=5": {
-   "v": 2,
-   "img": "https://www.bing.com/th?id=ONUT.HPqaFNWgp1ql1_BxLzc-fw&pid=News&w=900&h=1200&c=7&rs=1",
-   "at": 1796417977450
+   "img": "https://www.bing.com/th?id=ONUT.rBP-sRkNQARlsGRBSZX4OQ&pid=News&w=900&h=1200&c=7&rs=1",
+   "at": 1796418648752
   },
   "https://news.google.com/rss/articles/CBMivgFBVV95cUxQUzR2SXZWbC1LU2d4bnphZnVuVWg2Q2pqU3dsQ3JlSFRTNHhKeDdzTWRoZzRqS21LOHotNjZaQmg2NktGV0QtbUhjWDRyNWoxLTgyay1iVFpWTUVnUU55NGFOSURDZG5naDZTOGRlNnlIYUNtTEp1MkUyRW1UUkt0Sm9DSnRDUW9ROXpZR1dLandaZUNCZng1QUt2Nk1aNTFBR1pKRG1ud1AzQWd1UzY3LWx4M01fa0JUaVM3alp3?oc=5": {
    "v": 2,
@@ -4971,12 +5118,12 @@
   "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOMWZ5Z0dReS1mdTlYeS0xZ2JlZEhJQWpCSkE1U19jTEoyRURLdkhoaG9RZUF2bFpxMW9aZEFGaTNJbklvRGRLM1hOTzNJcVRteVl6ZFA4ZlRxbVlOaUp1STRoOWlXZzBISzhKYnV5VUlsdUxZN1VYTVlVYlZzcmllc1VfQ0xITjg0VUtFbUtyRDVneTEzdG03aTY0VkMyUUM4M1dMMlNrTkJoR0tYTmVCMko3MXVhbGRfWW80cmViazNPOGxiM0ZiRW5McnFYZlBFQnpjajlSTQ?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1796417977695
+   "at": 1796418648741
   },
   "https://news.google.com/rss/articles/CBMijAFBVV95cUxNR0VnQUUtdGxaNXZfNDU5ZmtyZjJMUjVmNUhVSlVaVURDOTJUTEFRR1RRQ0ZyWUFNWlpIQUo4T2V2WWNyNnlKLVp5QU41Vl9raC1STTdBY0xIRVNma2doZ184djRfZG81TWc4TUwtaUkyQXNya1VUWXJ0NXNsdENMRG96NmQ3Z0RDeHdVcQ?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1796417977381
+   "at": 1796418648349
   },
   "https://news.google.com/rss/articles/CBMifkFVX3lxTE1KV0FUM2VLQTI2Z2l2WTNoUlpfVklEUnBCdWk3a2ZtOWxkMG5OOWllQWRBVmkwdU5ScmVRa3NCMnQya1NoS2Q3cTM3QTdtbzFvVm5Pb1hBTjhXS3Z0ZWdrVkQtMEJjWkJUM3NvOW1NMnJVV0tsN0Y0ejN1bWlMdw?oc=5": {
    "v": 2,
@@ -4991,12 +5138,7 @@
   "https://news.google.com/rss/articles/CBMimAFBVV95cUxNTFg1ekdLTlRQUmRfdF9SdGY3ZzctcDFocklybW9NdldPSUJCSkJWV0hwRGZnems0R1B2Z3o1N1VXNlozY2ZIQXJrLUplXzN1WlowQUg3MEVOM0Nib005Rnp6LXkxTWU1X243dFpzWGRadmRDdF8xLXhRcmQ1Zm5EN1dzWlpmRFdYbTkxa1FQN2hSQ1dpNkNBQw?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1796417978057
-  },
-  "https://news.google.com/rss/articles/CBMimgFBVV95cUxQbmdkUm1rRkkzT2NSU2V2VGJBdTJwcDVkd3ZjSFZxclY1dzlmWFFkbncxV2VuOVVXV0VSVmxMcURrTEFzUkRIaS1Pci01NVZLa21FdEZzUzZza05jSGtDWnVBc1lwM2UyeUZoejV1bkFtcDJRM2F1ajBveElyclZxbGdvdXBFNktuV0MtN0tKc0d1Sm9YVjhYMHNR?oc=5": {
-   "v": 2,
-   "img": "https://www.bing.com/th?id=ONUT.ua0ZfOInDmP3QQjo61QMgw&pid=News&w=900&h=1200&c=7&rs=1",
-   "at": 1796414126593
+   "at": 1796418648786
   },
   "https://news.google.com/rss/articles/CBMizwFBVV95cUxPbmpHeWNTenBXR1NCQWtSdTlHTEhybFR5eGZpdFRORFJwTEZiVS02UHBTTXZqR2F6ODJFYW5DcU1zUFpSOHA1QUYzYmpTTENEWFh5dWVEYXFwWHR5VVNPYzdRZjBBY3VmRmstTFdXVDV3UktRWnlVZUNqMl8tMXNZN3dyamF6WldGM1NaYk5jNWY2bGhYWnJPQjBsM3YtTjJBLTVnVTYzUXVMRTlxSFBuLTdQY19IN2RCdEZPd1RKU3BuaFk1ZEc4ZnNROWNTekk?oc=5": {
    "v": 2,
@@ -5006,7 +5148,7 @@
   "https://news.google.com/rss/articles/CBMifkFVX3lxTE5idmdBcXByMldpMHF3b0Rkc1dzUDNLQnZsMjRFdVp5eEpvRzJTWWtoRU1XaHpDYTExWGxJb05aNDl4dS1JOWIzeVpldzBjcVRUT0RwdmhLNERSQ1BIZ1FyWE8tQ3A3M281dG1Ya0R3emZyVFRDbHN4N1VaZ1Vrdw?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1796417978055
+   "at": 1796418649245
   },
   "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNOXlIYzc0X0dzY1pKcUJSRjJyYUF2S3c0UHBidVp4VllpdFl3VEFFZjgwWk42OEN4U3dlMWtzX28tZ1E1bzN3V0ZkM29WNnM1N25qUVI3Um1KNVgtSnMzcS1hUlhqRm56aklULUJjdWpsMDV6Tnk4U0oxZHRDVFZaal9lcFgtZDIxbS1F?oc=5": {
    "v": 2,
@@ -5016,7 +5158,12 @@
   "https://news.google.com/rss/articles/CBMilAFBVV95cUxOY1FvejhHVFhqVzRHUUtyMkhKTUhjamtsb1ZhZXFtNXg3WHhjTXJDUmpSaUZXT0t0c3Z5eExYOURHM09rM29CXzFNcFdIVFRld0JVU2ZkbGFmbkYzbVl6WEl5Z1dWR04zUHA2c1lYLXhjUzYyem1nRHJVNnlPbjhLcVJXSlZZN3VFbW84cWtLTWtObm1w?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1796417979352
+   "at": 1796418650348
+  },
+  "https://news.google.com/rss/articles/CBMimgFBVV95cUxQbmdkUm1rRkkzT2NSU2V2VGJBdTJwcDVkd3ZjSFZxclY1dzlmWFFkbncxV2VuOVVXV0VSVmxMcURrTEFzUkRIaS1Pci01NVZLa21FdEZzUzZza05jSGtDWnVBc1lwM2UyeUZoejV1bkFtcDJRM2F1ajBveElyclZxbGdvdXBFNktuV0MtN0tKc0d1Sm9YVjhYMHNR?oc=5": {
+   "v": 2,
+   "img": "https://www.bing.com/th?id=ONUT.ua0ZfOInDmP3QQjo61QMgw&pid=News&w=900&h=1200&c=7&rs=1",
+   "at": 1796414126593
   },
   "https://news.google.com/rss/articles/CBMihgFBVV95cUxPYmdsZzZwb1oybERZRFB0bVhMWHJOZ0V6aDV0ZUFSXzY3d19xMXZQa3F3UWZGU3RNZWMzRl94M0RHQVp6S0piaTlONUNBU3hsWmh2TTBxcjJsbWhvY2tuRVRtLWROakVIcWJYV1JuSDY3anRDRmh4ZGY1bmlCV0xDOG5iNnNiZw?oc=5": {
    "v": 2,
@@ -5026,7 +5173,7 @@
   "https://news.google.com/rss/articles/CBMixgFBVV95cUxPR3MzbU5wNzZoZTlFcUkyajhYazlWR1FqWXFOY2ZtQkpfNXBXSDhDRnRDTElGdjBId3o0M2ZRZXNqLVRsTnBNdWRjemV6TEx4OVcwUW9SNGNGay01U0o1dkg3VVk5QnpCQjN1cC0yMzk5UnhUcUFWRWtnX3l4RnBYRDlrc05rTjd6RTFlRWZiejZpVjd6V1d1VEhrX0VGY09LRzN5Um9iTHljNldPN082ak9UQlhOZ2ZuOTdfQXd3WGtpYWdIbVHSAcsBQVVfeXFMT0VOd0ljX3gydDVMbW1jLV9nTkpfWExHNTVjemdTRXVHTFZFc2FvM09ISVFDcTRtdTNoWlFnUHJrMVRoV1dXSVZsTWVlc3ktc1R1YkxwdlpPS3V6aWVCVzY1ZUdjX2VBc3ZIYVRmN0IyU1lvelBLYVowa3BRUWVucWJ4VzNieEI3cGp0clJzSl9RQnhWZTZrRklpMjNuV2kxbWo1ZUtkNmRSaEpmVzl5LUJSTHYtTTNQd2hpanlKaXN5TGZrTm5JdHJ0ODg?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1796417979025
+   "at": 1796418649478
   },
   "https://news.google.com/rss/articles/CBMivwFBVV95cUxQazN2eUtUd3kweklleWVid1k2ZFlyV3lYa1I2VlZrZW13MEVtWkhFLVVTRTM0TWE4eXBiRG9hM2JJYXo0YkkyVkZGVkxudlNKNDU2NVJPZnR3aGV4Z2NQMFVHeWh1Z2UzcUoycnp0MDFjMFQxRGh4aE9PeGh2dzA5NURzSFVjR25PQ19JUnJnbjJSSlB5aUNIRjF4eF9uZHRSWkpUZ1Rlbnd6WWNXQjduWmJibFk0bzZmWmhNVHBIYw?oc=5": {
    "v": 2,
@@ -5036,12 +5183,12 @@
   "https://news.google.com/rss/articles/CBMivgFBVV95cUxNZXJ6THg4dHduTWprMV9DLXdKamlJbWs5S1E3M0ZSM1RuaWNjVGhMczgybGgtR3lGNEppelJrdnQzZzBWM0NxX3UyMlVpaDBKclZOTk1RRlNPOEZjczNIQWxUd0VBbDZDNDZWbEgtRThNTFprRkFUX05ZNW5XeVpZcnQteHlCNHZiWnN3TGYxZXFnZW1FeTl0TEdLWGFadlVURkV1MEVlNDNwdWRkTGUxVlhUbGFKb1NlbDVsYnFB?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1796417978769
+   "at": 1796418649709
   },
   "https://news.google.com/rss/articles/CBMirAFBVV95cUxQS2xuc0lKSlMxWXl3RVo4WTI0OWZ5TkNScGJaa3RYU1IxSWtsbG9jdWhyVlotZW40RVlUbHJpR0R5YXFRb1M3ZG56cWRkbnpLZExrMzFZOHFfbHNMclVTdTBraU95R21JRGFrc2Q3aWlXeTVfaUpHRVlqMUFBZmdhbHpVQXJuMmt4ZU83Szc3TzdqWnhYYWlpUC1SRWJPVTBtalFCTW5haldPTkVH?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1796417978913
+   "at": 1796418649989
   },
   "https://news.google.com/rss/articles/CBMixwFBVV95cUxPNzltb0tmRml4NUl3Vmc2YTAyLTlfREkxalI1R3k0M3JZbTlfaTBMT19yTDRpSVJWbzZKNk1KbVdrMHhXYTdYX29LV0V4ZkNlODhQc1IzLVFBT0tSeWpPUGQtbWMwNjJPbU5qZzBUbl9CX09zZjllOW85Vld0MFV0U1FIcUFUcVViWUxZdUk1X19sZVhDMGhOT2ctNFpzUXNpVDZzcnNzWTd1TkM2OFFMQTl2SzdWWlNuYW9ILVBRb2l4eU5LWkxZ?oc=5": {
    "v": 2,
@@ -5051,17 +5198,27 @@
   "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPNWZXeWNwOHpoaTc2VXFfY3c0UjlHSGliUWlheGRvczk2dHpsZkg3eW4xa1FNV1l5ZndFbG0wZnQxck00Tzl1LU0xSGdPUmUtMjRuQUc2cGVmOWZyUWxCQjU1UVRlTXZUTGVEZVQtbTdxdEdLOGtMYkliS2ZDdWRrTV9teE9QSkNtN3gtMHYxTm84Sm54ZGhLMGhIMXhvZWFwc1BuOENtbUdEZlktd2dWQk1vOVA4emVwTE91Ymd4bTM4azVBQS1DUGNTajc4c2NOaHl4NUtR?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1796417979385
+   "at": 1796418649957
   },
   "https://news.google.com/rss/articles/CBMisgFBVV95cUxOUllnRDZJa0JCcGZhYXBkbDlraXJDRWVFYjFobmNwcnNMRlhIQW5VNlhsTVo1dk8xMUozemJyYWstVmRrUnB5dElSNHpPWHhVZDJ3VEFjQ05pa0UyRmtERzlvOUdFVmdEcWNXbzluWXo2VzFzRUdTbGFaYWpCcThnQmpGZjJ6WEkySlZnVjBuaUEwZDQ5UUQ3SDM5cmlNMG03YXFBM1FXbC0zQlV0d1dwX2pR?oc=5": {
    "v": 2,
    "img": "https://www.bing.com/th?id=ONUT.yDfN8QhF3qYawnNdRVVFWQ&pid=News&w=900&h=1200&c=7&rs=1",
    "at": 1796413980154
   },
+  "https://news.google.com/rss/articles/CBMifkFVX3lxTE4xd21UbVh2c1MtY3dnNmtiM3M1ZjA3QnR6WF9ZeXlfaDQwcVUwSFZOMENaTDE5MzZERXpaNVpFdm0yVXNTNFhaVlhDZHBzeXVJWjR6YWtLQ0hMaGxZUFFNNDhKTENMRFYyVmNmTWdfOUhJQXpBRVg3TTdaMEhFUQ?oc=5": {
+   "v": 2,
+   "img": "https://www.bing.com/th?id=ONUT.pMOy5-_YMHnlv_XUgYPl6Q&pid=News&w=900&h=1200&c=7&rs=1",
+   "at": 1796418650417
+  },
   "https://news.google.com/rss/articles/CBMizAFBVV95cUxONElxajVGUFNITVIyUWQ1OU1keDlGMjZEY0dGa09sNVJ2LUd6b2gySDh3UWpDZVFmYjlqbGxtSzhrR0FaWDcwd2lnZllfMzMtc244MDZXMm8zS3ZWQjVILXdoRXhNSWdkWlZteVAzUEFzTS1MUzh6b2JQYklydGx5MXpBaUZLUXdsQkZETnMwaUpHQTVXWEpqcnh2Njl4dVhNYjJRRmtwd0hMUTRRM3hSS0Z2aWJVekNsbDBtTEx0ZUcwajBKZDdyV2plWlo?oc=5": {
    "v": 2,
    "img": "https://www.bing.com/th?id=ONUT.j0zBlztT10e07doArBMxPA&pid=News&w=900&h=1200&c=7&rs=1",
    "at": 1796414128406
+  },
+  "https://news.google.com/rss/articles/CBMiugFBVV95cUxNbkRkZGp5SkcwR193c0RhZ0lROFVWMWJuZGdGQUFfQXJ5aWlTUDFiN1BSSEltSlg2emQwS1hnRFl4TkRJWnNNWTMtOVdKR2ljRzc5bWtadlAzUWxUcWxQR2txNDJRUlFnSFNsckU0ZjB5dl9odEJLcEtGaVZaTzNPNGNRUGM4d2hwWTFSWEFkdWk3Y2dzNWMtZmpUVG40cXFaTU5oN3RLQlNTeUVvVjlNOUlTbmhrNExHT3c?oc=5": {
+   "v": 2,
+   "img": "https://www.bing.com/th?id=ONUT.VfQRiY2TTnWqbZjPtN2VzQ&pid=News&w=900&h=1200&c=7&rs=1",
+   "at": 1796418650478
   },
   "https://news.google.com/rss/articles/CBMidEFVX3lxTE5DSS1DLWt2Tk1tTVRFbGk0d0NZODlDQkJ4SXlPeFpMU2lUTExYSnpUNzZRNEJ0Vm4xNDZUQVJPOWphQlVhSG5MRG4zdEhfZ2RxdlQ1emZHSlh4QWVKWF8zdVZndmZCSDZwZm54TEZDT3lNdVVC?oc=5": {
    "v": 2,
@@ -5072,11 +5229,6 @@
    "v": 2,
    "img": "https://www.bing.com/th?id=ORMS.bc784cdf8e96002980286ffd8d2f47a6&pid=News&w=900&h=1200&c=7&rs=1",
    "at": 1796417980295
-  },
-  "https://news.google.com/rss/articles/CBMivgFBVV95cUxQN2hOY2VaZ2lTelNBeEY2UW9VY2tBUEttVU9Mal9mdmFvTVdJaUdTaS01Z1dmZnhabmluc2JNcDNWQVpWb2VBWkVTS044SGRyeEpheHBFazJEbThvejZfZGxhWG56RDlEeXB2cWo5Ty1XS2x2eDluSXZFOFJ2cVhCazBJalk2a3VLMWFkTERHRFZFbUw2ZHF6TEhvUlZiTnl3SEszRFFPOGZSbGNtdmVibk91NmJKS3h0NUNPUDBR?oc=5": {
-   "v": 2,
-   "img": "https://www.bing.com/th?id=ONUT.73-acNAPIp2Cln_YVp0UCQ&pid=News&w=900&h=1200&c=7&rs=1",
-   "at": 1796417979863
   },
   "https://news.google.com/rss/articles/CBMirgFBVV95cUxQT3VzTkgwMHBnLUxQUWFjc1MtczRKTFZEZlRVVWhFcnQ4VzBmVnFBYkpOSDJadURIekFNbHczRkpmTm9rd2ZGdWdtYVo1c0ZPejYxaFlDc05pdjR1cWFsMUxILWNrTVAtanFId1BRX1ZwQTYxN1dJWTM1dGxveC1KRnd0SlhmX2lZeC1mYWwwOVN0Z3JQcGVyMTJoaDRLMTdaM2tWcU0talRocTFiZXc?oc=5": {
    "v": 2,
