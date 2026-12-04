@@ -1078,6 +1078,7 @@ footer{color:var(--muted);font-size:.76rem;padding:30px 0 0}
 
 /* v57 Today stories */
 #sixty article.tc{padding:0;margin:0}
+#sixty article.tc.lead{border:0!important;background:#0d1830;line-height:0}#sixty .tc.lead>*{line-height:normal}#sixty .tc.lead .tc-b{background:var(--surface)}
 .tc-cnt{display:inline-block;margin-left:10px;padding:2px 10px;border-radius:999px;font-family:var(--mono);font-size:.8rem;vertical-align:middle;background:linear-gradient(90deg,#b7791f,#d9a441);color:#fff}
 #sixty-h::after{display:none}
 .tc-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px}.tc-chips::-webkit-scrollbar{display:none}
@@ -1103,6 +1104,7 @@ footer{color:var(--muted);font-size:.76rem;padding:30px 0 0}
 .tc-sh2{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,14,28,.05) 15%,rgba(8,14,28,.55) 55%,rgba(8,14,28,.92))}
 .tc-lt{position:relative;padding:18px;color:#fff}
 .tc-lt .tc-k{color:#cbd5e1}.tc-lt .tc-k b{color:#fff}
+.tc.lead.sub .tc-lv{min-height:230px}.tc.lead.sub .tc-lt h3{font-size:1.22rem}.tc.lead.rd:not(.open) .tc-lv{filter:saturate(.6) brightness(.85)}
 .tc-lt h3{color:#fff!important;font-size:1.45rem;line-height:1.22;text-shadow:0 2px 12px rgba(0,0,0,.35)}
 .tc-lt .tc-g{color:#dbe3ee}
 .tc-lt .tc-bd b:not(.bg-top){background:rgba(255,255,255,.16);color:#fff}
@@ -1141,7 +1143,6 @@ footer{color:var(--muted);font-size:.76rem;padding:30px 0 0}
     <div class="bf-head"><div><h2 class="sec" id="sixty-h"></h2><p class="sub" id="sixty-sub"></p></div><div class="bf-ring" id="bf-ring"></div></div>
     <div id="sixty"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
   </section>
-  <div id="tx"></div>
   <div class="quick" id="quick"></div>
   <div id="wk5"></div>
   <div id="pushc"></div>
@@ -1324,8 +1325,8 @@ function renderSixty(){
       </div></div>`;
   const list=items.map((x,k)=>({x,k})).filter(o=>tcFilter==="all"||catOf(o.x)===tcFilter);
   let html=chips+dots;
-  html+=list.map(({x,k},j)=>{const c=catOf(x),rd=isR(x),lead=j===0;
-    if(lead)return `<article class="tc lead${rd?" rd":""}" style="--cc:${catColor(c)};--i:0">
+  html+=list.map(({x,k},j)=>{const c=catOf(x),rd=isR(x),lead=true;
+    if(lead)return `<article class="tc lead${j?" sub":""}${rd?" rd":""}" style="--cc:${catColor(c)};--i:${j}">
       <button class="tc-h" type="button" aria-expanded="false" data-tc="${k}">
         <div class="tc-lv"><span class="tc-wm">${em(c)}</span>${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy" onerror="this.remove()">`:""}<div class="tc-sh2"></div>
           <div class="tc-lt"><div class="tc-bd">${badges(x,k)}</div><span class="tc-k"><b>${em(c)} ${esc(catLabel(c))}</b>${x.source?` · ${esc(x.source)}`:""}</span><h3>${esc(x.title)}</h3><p class="tc-g">${esc(gist(x))}</p></div></div>
@@ -1796,7 +1797,7 @@ function renderHero(){
   $("#movers").innerHTML=ms.map(m=>{const ch=m.change_pct||0,e=effect(m);
     return `<a class="mv${m===big&&Math.abs(ch)>=0.5?" big":""}" href="#markets"><span class="n">${esc(m.id==="usdxaf"?"USD/XAF":m.name)}</span><span class="v">${fmt(m.value,m.dp)}</span><span class="c ${e==="relief"?"up":e==="pressure"?"down":""}">${ch>0?"▲":ch<0?"▼":"•"} ${fmt(Math.abs(ch),2)}%</span>${spark((m.series||[]).slice(-20),e)}</a>`;}).join("");
   $("#movers").querySelectorAll(".v").forEach((v,i)=>{const m=ms[i];if(!m||matchMedia("(prefers-reduced-motion: reduce)").matches)return;const end=m.value,t0=performance.now(),f=now=>{const k=Math.min(1,(now-t0)/900),e=1-Math.pow(1-k,3);v.textContent=fmt(end*(0.985+0.015*e),m.dp);if(k<1)requestAnimationFrame(f);};requestAnimationFrame(f);});
-  try{renderGlance();renderTX();}catch(e){console.log(e)}
+  try{renderGlance();}catch(e){console.log(e)}
   const unseen=(typeof NX!=="undefined")?B.news.filter(n=>!NX.read[nxId(n)]&&new Date(n.date).getTime()>NX.prev).length:0;
   const st=(typeof nxStreak==="function")?nxStreak():0,today=new Date().toISOString().slice(0,10),nx=(B.agenda||[]).find(a=>a.date>=today);
   const days=nx?Math.round((new Date(nx.date+"T00:00:00")-new Date(today+"T00:00:00"))/864e5):0;
