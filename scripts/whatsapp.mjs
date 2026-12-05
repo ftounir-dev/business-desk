@@ -76,14 +76,15 @@ async function exampleHandle(buf, type, name) {   // a sample file Meta reviews 
 
 // Templates (variables can't contain line breaks and can't start or end the text)
 const T = {
-  daily: { name: "business_desk_report_part1", header: "VIDEO",
-    text: "☀️ *Good morning, Rayan!* · {{1}}\n\n💡 _{{2}}_\n\n📰 *TOP STORIES*\n\n1️⃣ *{{3}}*\n• {{4}}\n\n2️⃣ *{{5}}*\n• {{6}}\n\n3️⃣ *{{7}}*\n• {{8}}\n\n4️⃣ *{{9}}*\n• {{10}}\n\n5️⃣ *{{11}}*\n• {{12}}\n\n⬇️ More stories, markets and the calendar below",
-    example: ["Thursday 3 December", "Congo raises fresh funds while CEMAC debt keeps rising.",
-      "🇨🇬 Congo raises 18.2bn FCFA on the BEAC market", "The Treasury fell short of its 25bn target as banks stayed cautious.",
-      "🥤 Coca-Cola bets on emerging markets", "The group expects Africa and Asia to lead volume growth in 2027.",
-      "💻 Apple and Anthropic call for encryption overhaul", "They warn AI tools are making older encryption easier to break.",
-      "🏦 COBAC fines a bank 195m FCFA", "The regulator also dismissed two microfinance executives over compliance failures.",
-      "🇱🇧 Lebanon reconstruction bill tops $11bn", "The World Bank estimate covers housing, power and transport damage."] },
+  daily: { name: "business_desk_morning_brief", header: "VIDEO",
+    text: "☀️ *Good morning, Rayan!* · {{1}}\n\n📰 *TOP STORIES*\n\n1️⃣ *{{2}}*\n{{3}}\n\n2️⃣ *{{4}}*\n{{5}}\n\n3️⃣ *{{6}}*\n{{7}}\n\n4️⃣ *{{8}}*\n{{9}}\n\n5️⃣ *{{10}}*\n{{11}}\n\n📊 *MARKETS*\n💵 {{12}}\n💶 {{13}}\n🛢️ {{14}}\n🥇 {{15}}\n\n📲 Full stories and the audio brief are in Business Desk.",
+    example: ["Saturday 5 December",
+      "🇨🇬 Congo's E2C secures 60bn FCFA loan for grid modernization", "The state utility signed a 10-year loan at 7% from a five-bank syndicate led by BSCA. The money targets power upgrades to curb load shedding across the country.",
+      "📦 Alpek Polyester raises UK prices", "The major PET producer pushed through UK price increases. The move escalates a wider dispute over import tariffs on plastic resins.",
+      "💻 Nvidia delays its 10-Q filing", "Nvidia admitted its leadership failed to set the right tone at the top. It comes amid US scrutiny of export-control compliance and AI chip diversions.",
+      "🏦 Equatorial Guinea issues 52-week Treasury bills", "The government tapped the CEMAC debt market with 52-week bills. The operation is meant to plug immediate treasury gaps.",
+      "🥤 Coca-Cola HBC completes CCBA takeover", "The bottler finalized its full takeover of Coca-Cola Beverages Africa, consolidating bottling and distribution across key African markets.",
+      "USD/XAF 605.1 ▲ +0.4%", "EUR/USD 1.084 ▼ -0.4%", "Brent $91.6 ▼ -1.2%", "Gold $3,691 ▲ +1.7%"] },
   part2: { name: "business_desk_report_part2",
     text: "📰 *MORE STORIES*\n\n6️⃣ *{{1}}*\n• {{2}}\n\n7️⃣ *{{3}}*\n• {{4}}\n\n8️⃣ *{{5}}*\n• {{6}}\n\n9️⃣ *{{7}}*\n• {{8}}\n\n📊 *MARKETS*\n💵 {{9}}\n💶 {{10}}\n🛢️ {{11}}\n🥇 {{12}}\n\n🗓️ *COMING UP*\n📌 {{13}}\n📌 {{14}}\n\n📜 *ON THIS DAY*\n{{15}}\n\n📲 Full stories and the audio brief are in Business Desk.",
     example: ["🇨🇬 CAR cuts its budget deficit to 9.3% of GDP", "Growth slowed but spending cuts narrowed the gap.", "🥤 PET resin prices rise in Asia", "Feedstock costs pushed bottle-grade PET up 3% this month.",
@@ -102,6 +103,7 @@ const T = {
 };
 T.evening = { ...T.daily, name: "business_desk_evening_part1",
   text: T.daily.text.replace("☀️ *Good morning, Rayan!*", "🌙 *Good evening, Rayan!*").replace("📰 *TOP STORIES*", "📰 *TODAY'S STORIES*") };
+T.evening.name = "business_desk_evening_brief";
 // Two editions a day, each covering its own period
 const SLOTS = {
   morning: { at: 7 * 60 + 30, until: 11 * 60, key: "sentDay", tpl: T.daily, hhmm: "08:30" },
@@ -177,32 +179,35 @@ const bullet = (s, n) => {   // the first sentence, shortened at a natural break
 };
 const head = (s, n) => s ? `${EMO[s.cat] || "📰"} ${clean(s.title, n)}` : "—";
 
-// Two messages (WhatsApp allows 1,024 characters per message): 1) the video with stories 1-5, 2) stories 6-9, markets, calendar
+// The story text, enlarged: as many whole sentences of the summary as fit in n characters
+const para = (s, n) => {
+  const d = String(s && s.detail || "").replace(/\s+/g, " ").trim().replace(/^(On|As of|By) [A-Z][a-z]+ \d{1,2}(, \d{4})?, /, "").replace(/^./, c => c.toUpperCase());
+  if (d.length <= n) return d || "—";
+  let out = ""; for (const x of d.match(/[^.!?]+[.!?]+(\s|$)/g) || []) { if ((out + x).trim().length > n) break; out += x; }
+  return out.trim() || bullet(s, n);
+};
+
+// One message (WhatsApp allows 1,024 characters): the video with the top 5 stories and markets
 async function dailyPackage(slot) {
   const TPL = slot.tpl;
-  let n = 84, p1, p2, t1, t2;
-  for (; n >= 36; n -= 4) {
-    p1 = [day, clean(tk, 200), ...[0, 1, 2, 3, 4].flatMap(k => [head(S[k], n), S[k] ? bullet(S[k], n + 30) : "—"])];
-    p2 = [...[5, 6, 7, 8].flatMap(k => [head(S[k], n), S[k] ? bullet(S[k], n + 30) : "—"]), mUsd, mEur, mBrent, mGold, EV[0], EV[1], otdLine(n + 20)];
-    t1 = fill(TPL, p1); t2 = fill(T.part2, p2) + `\n${APP}`;
-    if (t1.length <= 1024 && t2.length <= 1024) break;
+  let n = 260, h = 72, p1, t1;
+  for (; n >= 60; n -= 5) {   // shorter headlines, more room for the story itself
+    p1 = [day, ...[0, 1, 2, 3, 4].flatMap(k => [head(S[k], h), S[k] ? para(S[k], n) : "—"]), mUsd, mEur, mBrent, mGold];
+    t1 = fill(TPL, p1);
+    if (t1.length <= 1024) break;
   }
   let buf = null; try { buf = await fs.readFile(VIDEO); } catch { console.log("whatsapp: no video, sending text only"); }
-  let s1 = "?", s2 = "?";
+  let s1 = "?";
   try { s1 = await templateStatus(TPL, buf && { buf, type: "video/mp4", name: "business-desk-report.mp4" }); } catch (e) { console.log("whatsapp: template: " + e.message); }
-  try { s2 = await templateStatus(T.part2); } catch (e) { console.log("whatsapp: template: " + e.message); }
   const id = buf ? await uploadMedia(buf, "video/mp4", "business-desk-report.mp4") : null;
-  if (s1 === "APPROVED" && s2 === "APPROVED" && id) {
+  if (s1 === "APPROVED" && id) {
     await msg({ type: "template", template: { name: TPL.name, language: { code: "en" }, components: [
       { type: "header", parameters: [{ type: "video", video: { id } }] },
       { type: "body", parameters: p1.map(text => ({ type: "text", text })) }] } });
-    await msg({ type: "template", template: { name: T.part2.name, language: { code: "en" }, components: [
-      { type: "body", parameters: p2.map(text => ({ type: "text", text })) }] } });
-    console.log("whatsapp: report sent (templates)");
+    console.log("whatsapp: report sent (template)");
   } else {
-    if (id) await msg({ type: "video", video: { id, caption: t1 } }); else await msg({ type: "text", text: { body: t1, preview_url: false } });
-    await msg({ type: "text", text: { body: t2, preview_url: false } });
-    console.log(`whatsapp: report sent as normal messages (templates ${s1}/${s2}, ${t1.length}+${t2.length} chars)`);
+    if (id) await msg({ type: "video", video: { id, caption: t1 } }); else await msg({ type: "text", text: { body: t1 + "\n\n" + APP, preview_url: false } });
+    console.log(`whatsapp: report sent as normal message (template ${s1}, ${t1.length} chars)`);
   }
   st.videoDay = today;
 }
@@ -280,9 +285,9 @@ try {
       if (process.env.BD_TEST_WEEKLY && await weeklyPackage()) console.log("whatsapp: test week in review sent");
     } else {
       await alerts();
-      for (const t of [T.notice, T.alert, T.part2]) await templateStatus(t).catch(e => console.log("whatsapp: " + e.message));
+      for (const t of [T.notice, T.alert]) await templateStatus(t).catch(e => console.log("whatsapp: " + e.message));
       const sts = [];
-      for (const t of [T.daily, T.evening, T.part2, T.alert, T.weekly]) sts.push(`${t.name}=${await templateStatus(t).catch(() => "?")}`);
+      for (const t of [T.daily, T.evening, T.alert, T.weekly]) sts.push(`${t.name}=${await templateStatus(t).catch(() => "?")}`);
       st.templates = sts.join(" "); st.templatesAt = new Date().toISOString();
       console.log("whatsapp: nothing to send now · templates: " + st.templates);
     }
