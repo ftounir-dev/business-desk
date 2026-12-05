@@ -797,6 +797,8 @@ label.f input{background:var(--bg);border:1px solid var(--line);border-radius:10
 .aotd .why b{color:var(--accent)}
 .aotd .btn{justify-self:start}
 .otd li{font-size:.9rem;line-height:1.45}
+.otl-c{display:inline-block;margin-top:6px;font-size:.8rem;font-weight:700;color:var(--accent)}
+.otl li.ft .otl-c{color:#f2c86b}
 .agenda .d{font-family:var(--mono);font-size:.82rem;color:var(--accent);font-weight:600}
 
 /* Tab bar */
@@ -1740,7 +1742,7 @@ function renderOTD(){
   let first=true;
   $("#otd").innerHTML=G.filter(([k])=>(g[k]||[]).length).map(([k,f,name,sub])=>{const l=g[k];
     return `<div class="otl-g"><h4 class="otl-h"><span class="otl-f">${f}</span>${name}${sub?`<small>${sub}</small>`:""}</h4><ol class="otl">${l.map((e,i)=>{const ft=first&&i===0;first=false;
-      return `<li class="${ft?"ft":""}" style="--i:${i}"><div class="otl-y"><b>${esc(lab(e))}</b>${ago(e.year)?`<span>${ago(e.year)}</span>`:""}</div><p>${esc(pre(e)+e.text.replace(/\s*\((pictured|illustré|en photo)\)/gi,""))}</p></li>`;}).join("")}</ol></div>`;}).join("");
+      return `<li class="${ft?"ft":""}" style="--i:${i}"><div class="otl-y"><b>${esc(lab(e))}</b>${ago(e.year)?`<span>${ago(e.year)}</span>`:""}</div>${k==="world"&&e.place?`<span class="otl-c">${esc(e.place.flag)} ${esc(e.place[lang]||e.place.en)}</span>`:""}<p>${esc(pre(e)+e.text.replace(/\s*\((pictured|illustré|en photo)\)/gi,""))}</p></li>`;}).join("")}</ol></div>`;}).join("");
 }
 /* ---------- The week in 5 (Friday evening to Monday morning) ---------- */
 function weekRange(w){const f=new Date(w.week+"T12:00:00Z"),a=new Date(f-4*864e5),lc=lang==="ar"?"ar-u-nu-latn":lang==="fr"?"fr-FR":"en-GB";return a.toLocaleDateString(lc,{day:"numeric"})+"–"+f.toLocaleDateString(lc,{day:"numeric",month:"short"});}
@@ -1885,7 +1887,7 @@ function renderTX(){
   // On this day teaser
   const O=B.on_this_day&&(B.on_this_day[lang]||B.on_this_day.en),g=Array.isArray(O)?{world:O}:(O||{}),e=(g.world||g.congo||g.lebanon||[])[0];
   if(e){const y=+String(e.year).match(/\d{3,4}/)?.[0];const ago=y?new Date().getFullYear()-y:0;
-    out.push(`<a class="tx-c tx-otd" href="#events"><span class="tx-k">🕰️ ${L("On this day","Ce jour-là","في مثل هذا اليوم")}</span><div class="tx-y">${esc(String(e.year))}${ago>0?`<small>${ar?`قبل ${ago} سنة`:fr?`il y a ${ago} ans`:`${ago} years ago`}</small>`:""}</div><p>${esc(String(e.text).slice(0,170))}${String(e.text).length>170?"…":""}</p></a>`);}
+    out.push(`<a class="tx-c tx-otd" href="#events"><span class="tx-k">🕰️ ${L("On this day","Ce jour-là","في مثل هذا اليوم")}</span><div class="tx-y">${esc(String(e.year))}${ago>0?`<small>${ar?`قبل ${ago} سنة`:fr?`il y a ${ago} ans`:`${ago} years ago`}</small>`:""}</div>${e.place?`<span class="otl-c">${esc(e.place.flag)} ${esc(e.place[lang]||e.place.en)}</span>`:""}<p>${esc(String(e.text).slice(0,170))}${String(e.text).length>170?"…":""}</p></a>`);}
   // Article of the day teaser
   const R=B.read&&B.read.pick;
   if(R){const rd=RD.read[rdId(R)];out.push(`<a class="tx-c tx-rd" href="#read"><span class="tx-k">📚 ${L("Article of the day","Article du jour","مقال اليوم")}</span><h4>${esc((R.t&&R.t[lang])||R.title)}</h4><div class="tx-f"><span>${esc(R.source||"")}</span><b>${rd?"✓ +10 XP":"+10 XP →"}</b></div></a>`);}

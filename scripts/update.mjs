@@ -539,6 +539,24 @@ async function onThisDay() {
   return out;
 }
 
+// Which country each worldwide event is about (flag + name in en/fr/ar), reused from the last run when the text is unchanged
+const OTD_PLACES = [["Australia","Australie","أستراليا","🇦🇺",/australi/i],["United States","États-Unis","الولايات المتحدة","🇺🇸",/united states|\bU\.?S\.?\b|american|américain|états-unis|new york|washington|california|texas/i],["United Kingdom","Royaume-Uni","المملكة المتحدة","🇬🇧",/britain|british|\bUK\b|england|english|scotland|wales|london|royaume-uni|britannique|angleterre|londres/i],["France","France","فرنسا","🇫🇷",/fran(ce|ç)|french|paris/i],["Germany","Allemagne","ألمانيا","🇩🇪",/german|allemand|berlin/i],["Soviet Union","Union soviétique","الاتحاد السوفيتي","🇷🇺",/soviet|soviéti|USSR|URSS/i],["Russia","Russie","روسيا","🇷🇺",/russi|moscow|moscou/i],["China","Chine","الصين","🇨🇳",/china|chinese|chine|chinois|beijing|pékin/i],["Japan","Japon","اليابان","🇯🇵",/japan|japon/i],["India","Inde","الهند","🇮🇳",/india|\binde\b|indien/i],["Italy","Italie","إيطاليا","🇮🇹",/ital/i],["Spain","Espagne","إسبانيا","🇪🇸",/spain|spanish|espagn/i],["Canada","Canada","كندا","🇨🇦",/canad/i],["Brazil","Brésil","البرازيل","🇧🇷",/brazil|brésil/i],["Egypt","Égypte","مصر","🇪🇬",/egypt|égypt/i],["South Africa","Afrique du Sud","جنوب أفريقيا","🇿🇦",/south africa|afrique du sud/i],["Nigeria","Nigeria","نيجيريا","🇳🇬",/nigeria/i],["Cameroon","Cameroun","الكاميرون","🇨🇲",/cameroo?n|cameroun/i],["Gabon","Gabon","الغابون","🇬🇦",/gabon/i],["Lebanon","Liban","لبنان","🇱🇧",/leban|liban|beirut|beyrouth/i],["Congo","Congo","الكونغو","🇨🇬",/brazzaville|congo/i],["Israel","Israël","إسرائيل","🇮🇱",/israel|israël/i],["Iran","Iran","إيران","🇮🇷",/\biran/i],["Turkey","Turquie","تركيا","🇹🇷",/turk|ottoman|ottoman/i],["Mexico","Mexique","المكسيك","🇲🇽",/mexic|mexique/i],["Poland","Pologne","بولندا","🇵🇱",/poland|polish|pologne|polonais/i],["Netherlands","Pays-Bas","هولندا","🇳🇱",/netherlands|dutch|pays-bas|néerlandais/i],["Belgium","Belgique","بلجيكا","🇧🇪",/belgi/i],["Sweden","Suède","السويد","🇸🇪",/swed|suède|suédois/i],["Norway","Norvège","النرويج","🇳🇴",/norw|norvè/i],["Finland","Finlande","فنلندا","🇫🇮",/finland|finlande/i],["Ireland","Irlande","أيرلندا","🇮🇪",/ireland|irish|irlande/i],["Greece","Grèce","اليونان","🇬🇷",/greece|greek|grèce|grec/i],["Korea","Corée","كوريا","🇰🇷",/korea|corée/i]];
+async function tagOtdCountries(otd) {
+  const cache = new Map();
+  for (const l of ["en", "fr"]) for (const e of ((prevBrief.on_this_day || {})[l] || {}).world || []) if (e.place) cache.set(e.text, e.place);
+  const todo = [];
+  for (const l of ["en", "fr"]) for (const e of (otd[l] && otd[l].world) || []) { if (cache.has(e.text)) e.place = cache.get(e.text); else todo.push(e); }
+  if (todo.length) {
+    try {
+      const t = await llm(`For each historical event below, name the ONE country it mainly happened in or is about, using today's country name (use "Soviet Union", "Ottoman Empire" etc. only if no modern country fits; "International" for global events or space). Return ONLY a JSON array, same order: [{"en":"English name","fr":"French name","ar":"Arabic name","flag":"emoji flag, or 🌐 for International"}]\n\n` + todo.map((e, i) => `${i + 1}. ${e.year}: ${e.text}`).join("\n"), 800);
+      const a = JSON.parse((t || "").match(/\[[\s\S]*\]/)[0]);
+      todo.forEach((e, i) => { const x = a[i]; if (x && x.en && x.flag) e.place = { en: String(x.en), fr: String(x.fr || x.en), ar: String(x.ar || x.en), flag: String(x.flag) }; });
+    } catch (err) { log.push("otd countries: " + err.message); }
+    for (const e of todo) if (!e.place) { const m = OTD_PLACES.find(c => c[4].test(e.text)); if (m) e.place = { en: m[0], fr: m[1], ar: m[2], flag: m[3] }; }
+  }
+  return otd;
+}
+
 /* ---------- Main ---------- */
 const markets = [];
 for (const m of cfg.markets) {
@@ -714,7 +732,7 @@ for (const m of markets) {
   if (!m.why.ar) m.why.ar = same.length ? `${up ? "ارتفاع" : "انخفاض"} ${pc(m.change_pct).slice(1)} بالتوازي مع ${same.map(p => p.name + " (" + pc(p.change_pct) + ")").join(" و")}: حركة عامة وليست خبرًا منفردًا.` : `${up ? "ارتفاع" : "انخفاض"} ${pc(m.change_pct).slice(1)} دون خبر محدد حتى الآن.`;
 }
 
-const otd = await onThisDay();
+const otd = await tagOtdCountries(await onThisDay());
 if (otd && otd.en && !MOCK) {
   const groups = Object.keys(otd.en), flat = groups.flatMap(g => otd.en[g] || []);
   const tr = flat.length ? await translateBatch(flat.map(x => x.text || "."), "en", "ar") : [];
