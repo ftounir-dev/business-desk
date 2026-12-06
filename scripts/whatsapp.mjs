@@ -76,8 +76,8 @@ async function exampleHandle(buf, type, name) {   // a sample file Meta reviews 
 
 // Templates (variables can't contain line breaks and can't start or end the text)
 const T = {
-  daily: { name: "business_desk_morning_brief", header: "VIDEO",
-    text: "☀️ *Good morning, Rayan!* · {{1}}\n\n📰 *TOP STORIES*\n\n1️⃣ *{{2}}*\n{{3}}\n\n2️⃣ *{{4}}*\n{{5}}\n\n3️⃣ *{{6}}*\n{{7}}\n\n4️⃣ *{{8}}*\n{{9}}\n\n5️⃣ *{{10}}*\n{{11}}\n\n📊 *MARKETS*\n💵 {{12}}\n💶 {{13}}\n🛢️ {{14}}\n🥇 {{15}}\n\n📲 Full stories and the audio brief are in Business Desk.",
+  daily: { name: "business_desk_morning_report", header: "VIDEO",
+    text: "☀️ *Good morning, Rayan!* · {{1}}\n\n📰 *TOP STORIES*\n\n1️⃣ *{{2}}*\n{{3}}\n\n2️⃣ *{{4}}*\n{{5}}\n\n3️⃣ *{{6}}*\n{{7}}\n\n4️⃣ *{{8}}*\n{{9}}\n\n5️⃣ *{{10}}*\n{{11}}\n\n📊 *MARKETS*\n💵 {{12}}\n💶 {{13}}\n🛢️ {{14}}\n🥇 {{15}}\n\n📲 That is your morning edition. The full stories, the audio brief, the markets and today's calendar are all waiting for you in Business Desk. Have a good day.",
     example: ["Saturday 5 December",
       "🇨🇬 Congo's E2C secures 60bn FCFA loan for grid modernization", "The state utility signed a 10-year loan at 7% from a five-bank syndicate led by BSCA. The money targets power upgrades to curb load shedding across the country.",
       "📦 Alpek Polyester raises UK prices", "The major PET producer pushed through UK price increases. The move escalates a wider dispute over import tariffs on plastic resins.",
@@ -103,7 +103,7 @@ const T = {
 };
 T.evening = { ...T.daily, name: "business_desk_evening_part1",
   text: T.daily.text.replace("☀️ *Good morning, Rayan!*", "🌙 *Good evening, Rayan!*").replace("📰 *TOP STORIES*", "📰 *TODAY'S STORIES*")
-    .replace("📲 Full stories and the audio brief are in Business Desk.", "🌙 That is your evening edition. The full stories, the audio brief, the markets and tomorrow's calendar are all waiting for you in Business Desk. See you in the morning.") };
+    .replace("📲 That is your morning edition.", "🌙 That is your evening edition.").replace("today's calendar", "tomorrow's calendar").replace("Have a good day.", "See you in the morning.") };
 T.evening.name = "business_desk_evening_brief";
 // Two editions a day, each covering its own period
 const SLOTS = {
@@ -297,7 +297,8 @@ try {
       await alerts();
       for (const t of [T.notice, T.alert]) await templateStatus(t).catch(e => console.log("whatsapp: " + e.message));
       const sts = [];
-      for (const t of [T.daily, T.evening, T.alert, T.weekly]) sts.push(`${t.name}=${await templateStatus(t).catch(() => "?")}`);
+      let vs = null; try { vs = { buf: await fs.readFile(VIDEO), type: "video/mp4", name: "business-desk-report.mp4" }; } catch {}
+      for (const t of [T.daily, T.evening, T.alert, T.weekly]) sts.push(`${t.name}=${await templateStatus(t, t.header === "VIDEO" ? vs : null).catch(e => "? " + e.message)}`);
       st.templates = sts.join(" "); st.templatesAt = new Date().toISOString();
       console.log("whatsapp: nothing to send now · templates: " + st.templates);
     }
