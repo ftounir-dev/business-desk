@@ -102,7 +102,8 @@ const T = {
     example: ["this morning's brief is delayed and will retry automatically."] }
 };
 T.evening = { ...T.daily, name: "business_desk_evening_part1",
-  text: T.daily.text.replace("☀️ *Good morning, Rayan!*", "🌙 *Good evening, Rayan!*").replace("📰 *TOP STORIES*", "📰 *TODAY'S STORIES*") };
+  text: T.daily.text.replace("☀️ *Good morning, Rayan!*", "🌙 *Good evening, Rayan!*").replace("📰 *TOP STORIES*", "📰 *TODAY'S STORIES*")
+    .replace("📲 Full stories and the audio brief are in Business Desk.", "🌙 That is your evening edition. The full stories, the audio brief, the markets and tomorrow's calendar are all waiting for you in Business Desk. See you in the morning.") };
 T.evening.name = "business_desk_evening_brief";
 // Two editions a day, each covering its own period
 const SLOTS = {
