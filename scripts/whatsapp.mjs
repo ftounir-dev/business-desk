@@ -200,6 +200,7 @@ async function dailyPackage(slot) {
   let buf = null; try { buf = await fs.readFile(VIDEO); } catch { console.log("whatsapp: no video, sending text only"); }
   let s1 = "?";
   try { s1 = await templateStatus(TPL, buf && { buf, type: "video/mp4", name: "business-desk-report.mp4" }); } catch (e) { console.log("whatsapp: template: " + e.message); }
+  if (buf) for (const o of [T.daily, T.evening]) if (o !== TPL) await templateStatus(o, { buf, type: "video/mp4", name: "business-desk-report.mp4" }).catch(e => console.log(`whatsapp: template ${o.name}: ${e.message}`));
   const id = buf ? await uploadMedia(buf, "video/mp4", "business-desk-report.mp4") : null;
   let done = false;
   if (s1 === "APPROVED" && id) {
