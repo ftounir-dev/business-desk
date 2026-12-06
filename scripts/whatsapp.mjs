@@ -201,12 +201,21 @@ async function dailyPackage(slot) {
   let s1 = "?";
   try { s1 = await templateStatus(TPL, buf && { buf, type: "video/mp4", name: "business-desk-report.mp4" }); } catch (e) { console.log("whatsapp: template: " + e.message); }
   const id = buf ? await uploadMedia(buf, "video/mp4", "business-desk-report.mp4") : null;
+  let done = false;
   if (s1 === "APPROVED" && id) {
-    await msg({ type: "template", template: { name: TPL.name, language: { code: "en" }, components: [
-      { type: "header", parameters: [{ type: "video", video: { id } }] },
-      { type: "body", parameters: p1.map(text => ({ type: "text", text })) }] } });
-    console.log("whatsapp: report sent (template)");
-  } else {
+    try {
+      await msg({ type: "template", template: { name: TPL.name, language: { code: "en" }, components: [
+        { type: "header", parameters: [{ type: "video", video: { id } }] },
+        { type: "body", parameters: p1.map(text => ({ type: "text", text })) }] } });
+      console.log("whatsapp: report sent (template)"); done = true;
+    } catch (e) {
+      console.log(`whatsapp: template send failed (${e.message}); sending as a normal message instead`);
+      try { const f = await api(`/${WABA}/message_templates?name=${TPL.name}&fields=name,status,components`);
+        const b = ((f.data || [])[0]?.components || []).find(c => c.type === "BODY");
+        console.log(`whatsapp: Meta's approved ${TPL.name} has ${((b && b.text) || "").match(/\{\{\d+\}\}/g)?.length || 0} fields, we sent ${p1.length}`); } catch {}
+    }
+  }
+  if (!done) {
     if (id) await msg({ type: "video", video: { id, caption: t1 } }); else await msg({ type: "text", text: { body: t1 + "\n\n" + APP, preview_url: false } });
     console.log(`whatsapp: report sent as normal message (template ${s1}, ${t1.length} chars)`);
   }
