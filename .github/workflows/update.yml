@@ -25,7 +25,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
@@ -85,7 +85,7 @@ jobs:
           fi
       - name: Send the Morning Brief on WhatsApp
         continue-on-error: true
-        timeout-minutes: 20
+        timeout-minutes: 38
         env:
           BD_TEST_WEEKLY: ${{ vars.BD_TEST_WEEKLY }}
           WA_TOKEN: ${{ secrets.WA_TOKEN }}
