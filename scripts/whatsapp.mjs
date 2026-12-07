@@ -299,7 +299,15 @@ try {
       console.log(`whatsapp: waiting ${Math.round(wait / 1000)} s for ${slot.hhmm}`); await new Promise(r => setTimeout(r, wait));
       m = slot.at;
     }
-    if (due && m >= slot.at && m < slot.until) {
+    // Another run may already have sent this edition (runs queue behind each other): check the latest saved state
+    let already = false;
+    if (due && m >= slot.at && m < slot.until) try {
+      const { execSync } = await import("node:child_process");
+      execSync("git fetch -q origin main", { cwd: ROOT, stdio: "ignore", timeout: 30000 });
+      const remote = JSON.parse(execSync("git show origin/main:data/wa.json", { cwd: ROOT, timeout: 10000 }).toString());
+      if (remote[slot.key] === today) { already = true; st[slot.key] = today; st[slot.key + "At"] = remote[slot.key + "At"]; console.log(`whatsapp: ${B.edition} report already sent by another run at ${remote[slot.key + "At"]}, skipping`); }
+    } catch (e) { console.log("whatsapp: could not check the saved state: " + e.message); }
+    if (due && !already && m >= slot.at && m < slot.until) {
       st[slot.key] = today; st[slot.key + "At"] = new Date().toISOString();   // marked first: never send twice
       await dailyPackage(slot); console.log(`whatsapp: ${B.edition} report done`);
       if (B.edition === "evening" && now.getUTCDay() === 5 && B.weekly && st.weekSent !== B.weekly.week && await weeklyPackage()) console.log("whatsapp: week in review sent");
