@@ -1,2 +1,12 @@
-Mon Dec  7 21:10:17 UTC 2026
+Mon Dec  7 22:00:06 UTC 2026
+whatsapp diag: number {"display_phone_number":"+1 555-635-6961","verified_name":"Test Number","name_status":"AVAILABLE_WITHOUT_REVIEW","quality_rating":"GREEN","messaging_limit_tier":"TIER_250","status":"CONNECTED","code_verification_status":"VERIFIED","platform_type":"CLOUD_API","throughput":{"level":"STANDARD"},"id":"1482861694911538"}
+whatsapp diag: templates ["business_desk_morning_report:APPROVED:MARKETING","business_desk_evening_brief:APPROVED:MARKETING","business_desk_evening_v5:APPROVED:MARKETING","business_desk_daily_v5:APPROVED:MARKETING","business_desk_evening_one:APPROVED:MARKETING","business_desk_evening_part1:APPROVED:MARKETING","business_desk_alert:APPROVED:MARKETING","business_desk_week_review:APPROVED:MARKETING","business_desk_report_part2:APPROVED:MARKETING","business_desk_report_part1:APPROVED:MARKETING","business_desk_daily_report_v3:APPROVED:MARKETING","business_desk_daily_report_v2:APPROVED:MARKETING","business_desk_daily_report:APPROVED:MARKETING","business_desk_video_brief:APPROVED:UTILITY","business_desk_markets_events:APPROVED:MARKETING","business_desk_morning_brief:APPROVED:MARKETING","business_desk_notice:APPROVED:MARKETING"]
+whatsapp: template business_desk_alert accepted -> wamid.HBgLOTYxNzA3OTIxNDAVAgARGBJGRTU3MzI5QkQ4RThGRkI5RDAA accepted to 96170792140
+whatsapp diag: alert template -> {"messaging_product":"whatsapp","contacts":[{"input":"96170792140","wa_id":"96170792140"}],"messages":[{"id":"wamid.HBgLOTYxNzA3OTIxNDAVAgARGBJGRTU3MzI5QkQ4RThGRkI5RDAA","message_status":"accepted"}]}
+whatsapp: no video, sending text only
+whatsapp: template business_desk_alert accepted -> wamid.HBgLOTYxNzA3OTIxNDAVAgARGBI5RUY0RjBEQkY5QjI1ODM5NUUA accepted to 96170792140
+whatsapp: report sent through the approved alert template
+whatsapp: text accepted -> wamid.HBgLOTYxNzA3OTIxNDAVAgARGBJGMUY4NkIzMEZCRjBFMEFBNjAA  to 96170792140
+whatsapp: report sent as normal message (template APPROVED, 1038 chars)
+whatsapp diag: report package sent
 whatsapp: nothing to send now · templates: business_desk_morning_report=APPROVED business_desk_evening_brief=APPROVED business_desk_alert=APPROVED business_desk_week_review=APPROVED
