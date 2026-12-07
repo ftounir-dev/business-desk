@@ -91,6 +91,9 @@ const T = {
       "💻 Nvidia keeps key tech abroad for Mellanox approval", "The concession cleared the way for Chinese approval.", "💼 BEAC injects 800bn FCFA into banks", "Banks keep bidding heavily for central bank liquidity.",
       "USD/XAF 605.1 ▲ +0.4%", "EUR/USD 1.084 ▼ -0.4%", "Brent $92.7 ▼ -2.2%", "Gold $3,691 ▲ +1.7%", "9 Dec · Fed rate decision (20:00 Brazzaville)", "BEAC policy committee · date to be announced",
       "1989 · Malaysia and the Malayan Communist Party sign a peace accord"] },
+  util: { name: "business_desk_scheduled_update", strict: true,
+    text: "Business Desk: your scheduled {{1}} report is ready.\n\nHeadlines on your watchlist:\n1. {{2}}\n2. {{3}}\n3. {{4}}\n4. {{5}}\n5. {{6}}\n\nRates: {{7}}\n\nThe full report, with video and audio, is available in your Business Desk account.",
+    example: ["morning (Tuesday 8 December)", "BEAC keeps its policy rate unchanged", "Brent crude edges lower on supply outlook", "PET resin prices steady in Asia", "Congo budget review scheduled for next week", "Euro holds firm against the dollar", "USD/XAF 605.2 · EUR/USD 1.084 · Brent 63.1 · Gold 4,210"] },
   alert: { name: "business_desk_alert",
     text: "🚨 *Business Desk alert*\n\n*{{1}}*\n{{2}}\n\nMore in Business Desk.",
     example: ["USD/XAF jumps 1.3% today", "The dollar is at 613.4 CFA francs, its strongest level this month."] },
@@ -121,7 +124,7 @@ async function templateStatus(t, sample) {
   }
   comps.push({ type: "BODY", text: t.text, example: { body_text: [t.example] } });
   comps.push({ type: "BUTTONS", buttons: [{ type: "URL", text: "Open Business Desk", url: APP }] });
-  await api(`/${WABA}/message_templates`, { name: t.name, language: "en", category: "UTILITY", components: comps });
+  await api(`/${WABA}/message_templates`, { name: t.name, language: "en", category: "UTILITY", ...(t.strict ? { allow_category_change: false } : {}), components: comps });
   console.log(`whatsapp: template ${t.name} submitted to Meta for approval`);
   return "PENDING";
 }
@@ -202,6 +205,13 @@ async function dailyPackage(slot) {
   try { s1 = await templateStatus(TPL, buf && { buf, type: "video/mp4", name: "business-desk-report.mp4" }); } catch (e) { console.log("whatsapp: template: " + e.message); }
   if (buf) for (const o of [T.daily, T.evening]) if (o !== TPL) await templateStatus(o, { buf, type: "video/mp4", name: "business-desk-report.mp4" }).catch(e => console.log(`whatsapp: template ${o.name}: ${e.message}`));
   const id = buf ? await uploadMedia(buf, "video/mp4", "business-desk-report.mp4") : null;
+  // Utility template = guaranteed delivery (marketing templates can be silently held back by Meta)
+  let su = "?"; try { su = await templateStatus(T.util); } catch (e) { console.log("whatsapp: utility template: " + e.message); }
+  if (su === "APPROVED") try {
+    const up = [`${slot === SLOTS.evening ? "evening" : "morning"} (${day})`, ...[0, 1, 2, 3, 4].map(k => S[k] ? clean(S[k].title, 110) : "—"), clean(`${mUsd} · ${mEur} · ${mBrent} · ${mGold}`, 200)];
+    await msg({ type: "template", template: { name: T.util.name, language: { code: "en" }, components: [{ type: "body", parameters: up.map(text => ({ type: "text", text })) }] } });
+    console.log("whatsapp: report sent (utility template)");
+  } catch (e) { console.log("whatsapp: utility send: " + e.message); }
   let done = false;
   if (s1 === "APPROVED" && id) {
     try {
@@ -334,7 +344,7 @@ try {
       for (const t of [T.notice, T.alert]) await templateStatus(t).catch(e => console.log("whatsapp: " + e.message));
       const sts = [];
       let vs = null; try { vs = { buf: await fs.readFile(VIDEO), type: "video/mp4", name: "business-desk-report.mp4" }; } catch {}
-      for (const t of [T.daily, T.evening, T.alert, T.weekly]) sts.push(`${t.name}=${await templateStatus(t, t.header === "VIDEO" ? vs : null).catch(e => "? " + e.message)}`);
+      for (const t of [T.util, T.daily, T.evening, T.alert, T.weekly]) sts.push(`${t.name}=${await templateStatus(t, t.header === "VIDEO" ? vs : null).catch(e => "? " + e.message)}`);
       st.templates = sts.join(" "); st.templatesAt = new Date().toISOString();
       console.log("whatsapp: nothing to send now · templates: " + st.templates);
     }
