@@ -32,7 +32,7 @@ const api = async (p, body) => {
   if (!r.ok) throw new Error((j.error && (j.error.error_user_msg || j.error.message)) || "HTTP " + r.status);
   return j;
 };
-const msg = (o) => api(`/${PHONE_ID}/messages`, { messaging_product: "whatsapp", to: TO, ...o });
+const msg = async (o) => { const r = await api(`/${PHONE_ID}/messages`, { messaging_product: "whatsapp", to: TO, ...o }); try { console.log(`whatsapp: ${o.type}${o.template ? " " + o.template.name : ""} accepted -> ${(r.messages || [])[0]?.id || "?"} ${(r.messages || [])[0]?.message_status || ""} to ${(r.contacts || [])[0]?.wa_id || "?"}`); } catch {} return r; };
 
 // The sending number must be registered with the Cloud API once (error #133010 otherwise)
 async function ensureRegistered() {
@@ -284,6 +284,21 @@ async function weeklyPackage() {
 try {
   await ensureRegistered();
   await ensureProfile();
+  // One-off check (file .github/diag pushed less than 40 min ago): account health, template categories, and a resend of the report
+  try {
+    const dg = (await fs.readFile(path.join(ROOT, ".github", "diag"), "utf8")).trim();
+    if (dg && Date.now() - new Date(dg) < 40 * 60000 && st.diagDone !== dg && !process.argv.includes("--failed")) {
+      st.diagDone = dg;
+      const ph = await api(`/${PHONE_ID}?fields=display_phone_number,verified_name,name_status,quality_rating,messaging_limit_tier,status,code_verification_status,platform_type,throughput`).catch(e => ({ error: e.message }));
+      console.log("whatsapp diag: number " + JSON.stringify(ph));
+      const tp = await api(`/${WABA}/message_templates?fields=name,status,category,quality_score,rejected_reason&limit=50`).catch(e => ({ error: e.message }));
+      console.log("whatsapp diag: templates " + JSON.stringify((tp.data || tp).filter ? (tp.data || []).filter(x => /business_desk/.test(x.name)).map(x => `${x.name}:${x.status}:${x.category}${x.rejected_reason && x.rejected_reason !== "NONE" ? ":" + x.rejected_reason : ""}`) : tp));
+      const slot2 = SLOTS[B.edition] || SLOTS.morning;
+      const r1 = await msg({ type: "template", template: { name: T.alert.name, language: { code: "en" }, components: [{ type: "body", parameters: [`${B.edition === "evening" ? "🌙 Evening" : "☀️ Morning"} report (resent)`, "Your report follows in the next message. Reply anything here if it does not arrive."].map(text => ({ type: "text", text })) }] } }).catch(e => ({ error: e.message }));
+      console.log("whatsapp diag: alert template -> " + JSON.stringify(r1));
+      try { await dailyPackage(slot2); console.log("whatsapp diag: report package sent"); } catch (e) { console.log("whatsapp diag: report package: " + e.message); }
+    }
+  } catch {}
   const manual = ["workflow_dispatch", "push"].includes((process.env.BD_EVENT || process.env.GITHUB_EVENT_NAME));
   const slot = SLOTS[B.edition] || SLOTS.morning;
   if (process.argv.includes("--failed")) {
