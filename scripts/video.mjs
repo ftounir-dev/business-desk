@@ -190,11 +190,15 @@ function groups(words) {   // subtitle lines: up to ~60 characters, breaking at 
 }
 let timed = 0;
 async function voice(s, k) {
-  s.mp3 = path.join(OUT, `a${k}.mp3`);
-  const got = await speak(s.say, s.mp3);
+  const mp3 = path.join(OUT, `a${k}.mp3`);
+  const got = await speak(s.say, mp3);
+  // Decode to PCM and measure the real length: the probed length of a headerless MP3 stream is only an
+  // estimate from its bitrate, and a small error on each of ~14 clips added up to a growing voice/picture drift
+  s.mp3 = path.join(OUT, `a${k}.wav`);
+  ff(["-i", mp3, "-ac", "1", "-ar", "44100", "-c:a", "pcm_s16le", s.mp3]);
   const d = dur(s.mp3);
   s.words = timings(s.say, got, d); s.groups = groups(s.words);
-  s.dur = +(d + (s.kind === "outro" ? 1.2 : 0.35)).toFixed(2);
+  s.dur = Math.ceil((d + (s.kind === "outro" ? 1.2 : 0.35)) * 25) / 25;   // whole video frames (25 fps), so cuts land exactly on a frame
   return got.length > 0;
 }
 for (const [k, s] of segs.entries()) if (await voice(s, k)) timed++;
@@ -225,9 +229,10 @@ await fs.writeFile(path.join(OUT, "plan.json"), JSON.stringify(plan));
 execFileSync("python3", [path.join(ROOT, "scripts", "render_tv.py"), path.join(OUT, "plan.json"), path.join(OUT, "video.mp4"), path.join(OUT, "music.wav")], { stdio: ["ignore", "inherit", "inherit"] });
 const ains = segs.flatMap(s => ["-i", s.mp3]);
 const n = segs.length;
-const af = segs.map((s, k) => `[${k}:a]aresample=44100,apad=whole_dur=${s.dur}[a${k}]`).join(";") + ";" + segs.map((s, k) => `[a${k}]`).join("") + `concat=n=${n}:v=0:a=1,volume=1.6[voice];` +
+// each voice clip is padded AND trimmed to exactly its segment's length, so no error can carry into the next one
+const af = segs.map((s, k) => `[${k}:a]aresample=44100,apad=whole_dur=${s.dur},atrim=end=${s.dur},asetpts=N/SR/TB[a${k}]`).join(";") + ";" + segs.map((s, k) => `[a${k}]`).join("") + `concat=n=${n}:v=0:a=1,volume=1.6[voice];` +
   `[${n}:a]aresample=44100,volume=0.22[music];[voice][music]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]`;
 ff([...ains, "-i", path.join(OUT, "music.wav"), "-filter_complex", af, "-map", "[a]", "-c:a", "aac", "-b:a", "128k", path.join(OUT, "audio.m4a")]);
-ff(["-i", path.join(OUT, "video.mp4"), "-i", path.join(OUT, "audio.m4a"), "-map", "0:v", "-map", "1:a", "-c", "copy", "-shortest", "-movflags", "+faststart", path.join(OUT, "brief.mp4")]);
+ff(["-i", path.join(OUT, "video.mp4"), "-i", path.join(OUT, "audio.m4a"), "-map", "0:v", "-map", "1:a", "-c", "copy", "-t", total.toFixed(2), "-movflags", "+faststart", path.join(OUT, "brief.mp4")]);
 const size = (await fs.stat(path.join(OUT, "brief.mp4"))).size;
 console.log(`video: ${Math.round(total)} s, ${(size / 1048576).toFixed(1)} MB, ${segs.filter(s => s.kind === "story" && s.img).length} photos, word timing ${timed}/${segs.length}`);

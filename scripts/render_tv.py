@@ -284,10 +284,10 @@ def render(si, t, tt):
 STING = 0.6
 ff = subprocess.Popen(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                        "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", OUT], stdin=subprocess.PIPE)
-frames = int(math.ceil(TOTAL * FPS)); si = 0
+frames = int(math.ceil(TOTAL * FPS - 1e-6)); si = 0
 for fi in range(frames):
     tt = fi / FPS
-    while si < len(segs) - 1 and tt >= starts[si + 1]: si += 1
+    while si < len(segs) - 1 and tt >= starts[si + 1] - 1e-6: si += 1
     t = tt - starts[si]
     img, layer = render(si, t, tt)
     d = ImageDraw.Draw(layer)
