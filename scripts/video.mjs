@@ -105,7 +105,7 @@ function fallbackScript() {
   return {
     intro: `${greet}, Rayan. This is your Business Desk report for ${weekday}.`,
     stories: S.map((s, i) => ({ text: `${LINKS[i]} ${i === 0 ? "with" : "—"} ${clean(s.title)}. ${sentence1(s.detail)}`, location: LOC[s.cat] || "" })),
-    markets: mk.length ? `On the markets ${B.edition === "evening" ? "this evening" : "this morning"}: ${mk.join(", ")}.` : "",
+    markets: mk.length ? `On the markets this morning: ${mk.join(", ")}.` : "",
     events: events.length ? `Looking ahead: ${events.map(e => e.say).join(". ")}.` : "",
     onthisday: otd ? `And on this day in ${otd.year}: ${otd.text}` : "",
     outro: "That's the report. Have a good day."
@@ -135,17 +135,10 @@ Return ONLY JSON: {"intro": "${WEEK ? "greet Rayan, say this is the week in revi
   }
   return null;
 }
-// Daily editions: markets + on this day only (no stories); the Friday week-in-review keeps its full format
-const LITE = !WEEK;
-const ai = LITE ? null : await aiScript().catch(() => null);
+const ai = await aiScript().catch(() => null);
 const SC = ai || fallbackScript();
 console.log("video: script by " + (ai ? "AI" : "template"));
-const segs = LITE ? [
-  { kind: "intro", say: `${greet}, Rayan. Here are the markets for ${weekday}${otd ? ", and a look back on this day" : ""}.` },
-  ...(tiles.length && SC.markets ? [{ kind: "markets", tiles, chart, chart_label: "USD / XAF · last 30 days", chart_last: usd ? usd.value.toFixed(1) : "", say: clean(SC.markets) }] : []),
-  ...(otd ? [{ kind: "otd", year: String(otd.year), text: otd.text, img: otd.img, say: clean(SC.onthisday) || `And on this day in ${otd.year}: ${otd.text}` }] : []),
-  { kind: "outro", say: B.edition === "evening" ? "That's the evening update. Good night." : "That's the update. Have a good day." }
-] : [
+const segs = [
   { kind: "intro", say: SC.intro },
   ...S.map((s, i) => ({ kind: "story", i, title: clean(s.title), source: s.source || "", kicker: KICK[s.cat] || String(s.cat || "").toUpperCase(), location: clean(SC.stories[i].location) || LOC[s.cat] || "",
     img: s.img || "", ...stat(s), say: clean(SC.stories[i].text) })),

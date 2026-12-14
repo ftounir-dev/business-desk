@@ -92,7 +92,7 @@ const T = {
       "USD/XAF 605.1 ▲ +0.4%", "EUR/USD 1.084 ▼ -0.4%", "Brent $92.7 ▼ -2.2%", "Gold $3,691 ▲ +1.7%", "9 Dec · Fed rate decision (20:00 Brazzaville)", "BEAC policy committee · date to be announced",
       "1989 · Malaysia and the Malayan Communist Party sign a peace accord"] },
   video: { name: "business_desk_markets_video", header: "VIDEO",
-    text: "Your Business Desk {{1}} video is ready: today's markets and on this day.",
+    text: "Your Business Desk {{1}} video report is ready.",
     example: ["morning (Monday 14 December)"] },
   util: { name: "business_desk_scheduled_update", strict: true,
     text: "Business Desk: your scheduled {{1}} report is ready.\n\nHeadlines on your watchlist:\n1. {{2}}\n2. {{3}}\n3. {{4}}\n4. {{5}}\n5. {{6}}\n\nRates: {{7}}\n\nThe full report, with video and audio, is available in your Business Desk account.",
@@ -195,19 +195,19 @@ const para = (s, n) => {
 };
 
 // One message (WhatsApp allows 1,024 characters): the video with the top 5 stories and markets
-// Video only (markets + on this day): the one WhatsApp message per edition
+// Video only: the one WhatsApp message per edition
 async function videoPackage(slot) {
   let buf = null; try { buf = await fs.readFile(VIDEO); } catch { console.log("whatsapp: no video this time, nothing sent"); return; }
-  const sample = { buf, type: "video/mp4", name: "business-desk-markets.mp4" };
+  const sample = { buf, type: "video/mp4", name: "business-desk-report.mp4" };
   let sv = "?"; try { sv = await templateStatus(T.video, sample); } catch (e) { console.log("whatsapp: video template: " + e.message); }
-  const id = await uploadMedia(buf, "video/mp4", "business-desk-markets.mp4");
+  const id = await uploadMedia(buf, "video/mp4", "business-desk-report.mp4");
   const label = `${slot === SLOTS.evening ? "evening" : "morning"} (${day})`;
   if (sv === "APPROVED") try {
     await msg({ type: "template", template: { name: T.video.name, language: { code: "en" }, components: [
       { type: "header", parameters: [{ type: "video", video: { id } }] }, { type: "body", parameters: [{ type: "text", text: label }] }] } });
     console.log("whatsapp: video sent (template)"); return;
   } catch (e) { console.log("whatsapp: video template send: " + e.message); }
-  await msg({ type: "video", video: { id, caption: `📊 Business Desk ${label}: markets and on this day` } });
+  await msg({ type: "video", video: { id, caption: `🎬 Business Desk ${label} video report` } });
   console.log(`whatsapp: video sent as normal message (template ${sv})`);
 }
 async function dailyPackage(slot) {
