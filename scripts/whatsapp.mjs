@@ -91,6 +91,9 @@ const T = {
       "💻 Nvidia keeps key tech abroad for Mellanox approval", "The concession cleared the way for Chinese approval.", "💼 BEAC injects 800bn FCFA into banks", "Banks keep bidding heavily for central bank liquidity.",
       "USD/XAF 605.1 ▲ +0.4%", "EUR/USD 1.084 ▼ -0.4%", "Brent $92.7 ▼ -2.2%", "Gold $3,691 ▲ +1.7%", "9 Dec · Fed rate decision (20:00 Brazzaville)", "BEAC policy committee · date to be announced",
       "1989 · Malaysia and the Malayan Communist Party sign a peace accord"] },
+  video: { name: "business_desk_markets_video", header: "VIDEO",
+    text: "Your Business Desk {{1}} video is ready: today's markets and on this day.",
+    example: ["morning (Monday 14 December)"] },
   util: { name: "business_desk_scheduled_update", strict: true,
     text: "Business Desk: your scheduled {{1}} report is ready.\n\nHeadlines on your watchlist:\n1. {{2}}\n2. {{3}}\n3. {{4}}\n4. {{5}}\n5. {{6}}\n\nRates: {{7}}\n\nThe full report, with video and audio, is available in your Business Desk account.",
     example: ["morning (Tuesday 8 December)", "BEAC keeps its policy rate unchanged", "Brent crude edges lower on supply outlook", "PET resin prices steady in Asia", "Congo budget review scheduled for next week", "Euro holds firm against the dollar", "USD/XAF 605.2 · EUR/USD 1.084 · Brent 63.1 · Gold 4,210"] },
@@ -192,6 +195,21 @@ const para = (s, n) => {
 };
 
 // One message (WhatsApp allows 1,024 characters): the video with the top 5 stories and markets
+// Video only (markets + on this day): the one WhatsApp message per edition
+async function videoPackage(slot) {
+  let buf = null; try { buf = await fs.readFile(VIDEO); } catch { console.log("whatsapp: no video this time, nothing sent"); return; }
+  const sample = { buf, type: "video/mp4", name: "business-desk-markets.mp4" };
+  let sv = "?"; try { sv = await templateStatus(T.video, sample); } catch (e) { console.log("whatsapp: video template: " + e.message); }
+  const id = await uploadMedia(buf, "video/mp4", "business-desk-markets.mp4");
+  const label = `${slot === SLOTS.evening ? "evening" : "morning"} (${day})`;
+  if (sv === "APPROVED") try {
+    await msg({ type: "template", template: { name: T.video.name, language: { code: "en" }, components: [
+      { type: "header", parameters: [{ type: "video", video: { id } }] }, { type: "body", parameters: [{ type: "text", text: label }] }] } });
+    console.log("whatsapp: video sent (template)"); return;
+  } catch (e) { console.log("whatsapp: video template send: " + e.message); }
+  await msg({ type: "video", video: { id, caption: `📊 Business Desk ${label}: markets and on this day` } });
+  console.log(`whatsapp: video sent as normal message (template ${sv})`);
+}
 async function dailyPackage(slot) {
   const TPL = slot.tpl;
   let n = 260, h = 72, p1, t1;
@@ -306,14 +324,14 @@ try {
       const slot2 = SLOTS[B.edition] || SLOTS.morning;
       const r1 = await msg({ type: "template", template: { name: T.alert.name, language: { code: "en" }, components: [{ type: "body", parameters: [`${B.edition === "evening" ? "🌙 Evening" : "☀️ Morning"} report (resent)`, "Your report follows in the next message. Reply anything here if it does not arrive."].map(text => ({ type: "text", text })) }] } }).catch(e => ({ error: e.message }));
       console.log("whatsapp diag: alert template -> " + JSON.stringify(r1));
-      try { await dailyPackage(slot2); console.log("whatsapp diag: report package sent"); } catch (e) { console.log("whatsapp diag: report package: " + e.message); }
+      try { await videoPackage(slot2); console.log("whatsapp diag: video sent"); } catch (e) { console.log("whatsapp diag: report package: " + e.message); }
     }
   } catch {}
   const manual = ["workflow_dispatch", "push"].includes((process.env.BD_EVENT || process.env.GITHUB_EVENT_NAME));
   const slot = SLOTS[B.edition] || SLOTS.morning;
   if (process.argv.includes("--failed")) {
     if (m >= slot.at && m < slot.until && st.failed !== today + B.edition && st[slot.key] !== today) {
-      await send(T.notice, [`the ${B.edition} report is delayed and will retry automatically.`]); st.failed = today + B.edition;
+      st.failed = today + B.edition;   // no WhatsApp notice any more (video only)
     }
   } else {
     const fresh = B.summary_at && Date.now() - new Date(B.summary_at) < 8 * 36e5;
@@ -334,17 +352,14 @@ try {
     } catch (e) { console.log("whatsapp: could not check the saved state: " + e.message); }
     if (due && !already && m >= slot.at && m < slot.until) {
       st[slot.key] = today; st[slot.key + "At"] = new Date().toISOString();   // marked first: never send twice
-      await dailyPackage(slot); console.log(`whatsapp: ${B.edition} report done`);
-      if (B.edition === "evening" && now.getUTCDay() === 5 && B.weekly && st.weekSent !== B.weekly.week && await weeklyPackage()) console.log("whatsapp: week in review sent");
+      await videoPackage(slot); console.log(`whatsapp: ${B.edition} video done`);
     } else if (manual && S.length && st.testNonce !== NONCE) {
-      st.testNonce = NONCE; await dailyPackage(slot); console.log(`whatsapp: test ${B.edition} report done`);
+      st.testNonce = NONCE; await videoPackage(slot); console.log(`whatsapp: test ${B.edition} report done`);
       if (process.env.BD_TEST_WEEKLY && await weeklyPackage()) console.log("whatsapp: test week in review sent");
     } else {
-      await alerts();
-      for (const t of [T.notice, T.alert]) await templateStatus(t).catch(e => console.log("whatsapp: " + e.message));
       const sts = [];
       let vs = null; try { vs = { buf: await fs.readFile(VIDEO), type: "video/mp4", name: "business-desk-report.mp4" }; } catch {}
-      for (const t of [T.util, T.daily, T.evening, T.alert, T.weekly]) sts.push(`${t.name}=${await templateStatus(t, t.header === "VIDEO" ? vs : null).catch(e => "? " + e.message)}`);
+      for (const t of [T.video]) sts.push(`${t.name}=${await templateStatus(t, t.header === "VIDEO" ? vs : null).catch(e => "? " + e.message)}`);
       st.templates = sts.join(" "); st.templatesAt = new Date().toISOString();
       console.log("whatsapp: nothing to send now · templates: " + st.templates);
     }
