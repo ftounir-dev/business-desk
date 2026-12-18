@@ -121,7 +121,7 @@ if (!WEEK && prevQ && prevQ.asked_at && Date.now() - new Date(prevQ.asked_at) < 
     const up = x.value > prevQ.value, same = Math.abs(x.value - prevQ.value) < Math.pow(10, -prevQ.dp) / 2;
     const fmtv = (v) => v.toLocaleString("en-US", { maximumFractionDigits: prevQ.dp, minimumFractionDigits: prevQ.dp });
     answer = { q: `Will ${prevQ.name} be above ${fmtv(prevQ.value)} ${prevQ.unit}?`, a: same ? "UNCHANGED" : up ? "YES" : "NO", line: `${prevQ.name.charAt(0).toUpperCase() + prevQ.name.slice(1)} is at ${fmtv(x.value)} ${prevQ.unit}`,
-      say: `First, the answer to last edition's question: would ${prevQ.name} be above ${fmtv(prevQ.value)} ${prevQ.unit}? ${same ? "It hasn't moved" : up ? "Yes" : "No"}: it is at ${fmtv(x.value)}.` };
+      say: `The answer to last edition's question: would ${prevQ.name} be above ${fmtv(prevQ.value)} ${prevQ.unit}? ${same ? "It hasn't moved" : up ? "Yes" : "No"}: it is at ${fmtv(x.value)}.` };
   }
 }
 if (!WEEK) {
@@ -139,11 +139,11 @@ if (!WEEK) {
 // The report: a flowing script written by the AI (falls back to a fixed template)
 const LOC = { lebanon: "Beirut, Lebanon", bev: "Consumer goods", cfo: "Finance", congo: "Brazzaville, Congo", cemac: "CEMAC region", africa: "Africa", worldwide: "World", tech: "Technology", markets: "Markets" };
 const KICK = { lebanon: "LEBANON", bev: "FMCG", cfo: "TREASURY", congo: "CONGO", cemac: "CEMAC", africa: "AFRICA", worldwide: "WORLD", tech: "TECH", markets: "MARKETS" };
-const LINKS = ["We begin", "Also this morning", "Meanwhile", "In the region", "Elsewhere", "In business", "In technology", "On the global stage", "And finally"];
+const LINKS = ["Now to the news", "Also this morning", "Meanwhile", "In the region", "Elsewhere", "In business", "In technology", "On the global stage", "And finally"];
 function fallbackScript() {
   return {
     intro: "",
-    stories: S.map((s, i) => ({ text: `${LINKS[i]} ${i === 0 ? "with" : "—"} ${clean(s.title)}. ${sentence1(s.detail)}`, location: LOC[s.cat] || "" })),
+    stories: S.map((s, i) => ({ text: `${LINKS[i]} ${i === 0 ? "—" : "—"} ${clean(s.title)}. ${sentence1(s.detail)}`, location: LOC[s.cat] || "" })),
     markets: mk.length ? `On the markets this morning: ${mk.join(", ")}.` : "",
     events: events.length ? `Looking ahead: ${events.map(e => e.say).join(". ")}.` : "",
     onthisday: otd ? `And on this day in ${otd.year}: ${otd.text}` : "",
@@ -160,7 +160,7 @@ MARKETS${WEEK ? " (change over the week)" : ""}: ${mk.join("; ")}
 COMING UP: ${events.map(e => e.say).join("; ") || "none"}
 ON THIS DAY: ${otd ? otd.year + ": " + otd.text : "none"}
 
-Return ONLY JSON: {"intro": "${WEEK ? "one sentence on the week's big theme, no greeting" : "one sentence teasing the main story, no greeting"}", "stories": [{"text": "${WEEK ? "35-42" : "25-32"} words for story 1", "location": "short place tag, e.g. Brazzaville, Congo"}, ... one per story, same order, ${S.length} items], "markets": "20-30 words", "events": "15-25 words", "onthisday": "one sentence, 15-25 words, starting \"And on this day in <year>\"", "outro": "short sign-off"}
+Return ONLY JSON: {"intro": "${WEEK ? "one sentence on the week's big theme, no greeting" : "one short sentence saying we start with the markets, then the news, no greeting"}", "stories": [{"text": "${WEEK ? "35-42" : "25-32"} words for story 1", "location": "short place tag, e.g. Brazzaville, Congo"}, ... one per story, same order, ${S.length} items], "markets": "20-30 words, opening the report (start with We start with the markets)", "events": "15-25 words", "onthisday": "one sentence, 15-25 words, starting \"And on this day in <year>\"", "outro": "short sign-off"}
 Rules: never mention any person's name, never greet, and never mention a weekday or a date (the opening line is added separately).`;
   for (const model of [process.env.GEMINI_MODEL, "gemini-flash-latest", "gemini-flash-lite-latest"].filter(Boolean)) {
     try {
@@ -184,14 +184,15 @@ const SC = ai || fallbackScript();
   SC.intro = `${greet}. This is Business Desk${WEEK ? ", the week in review" : ""}, ${weekday} ${dm}. ${keep(SC.intro || "")}`.trim();
   SC.outro = keep(SC.outro || "") || (WEEK ? "That was the week. See you Monday." : B.edition === "evening" ? "That's the evening edition. Good night." : "That's the report. Have a good day."); }
 console.log("video: script by " + (ai ? "AI" : "template"));
+// Order: opening, markets (with the number of the day and last edition's answer), the news, the week ahead,
+// on this day, then the question for the next edition
 const segs = [
-  ...(!WEEK ? [{ kind: "cold", tease: tease.map(x => ({ ...x, kicker: KICK[x.cat] || "" })), say: `Today on Business Desk: ${tease.map(x => x.title).slice(0, 2).join(". ")}. And ${tease[2] ? tease[2].title : ""}.` }] : []),
   { kind: "intro", say: SC.intro },
+  ...(tiles.length && SC.markets ? [{ kind: "markets", tiles, chart, chart_label: "USD / XAF · last 30 days", chart_last: usd ? usd.value.toFixed(1) : "", say: clean(SC.markets) }] : []),
+  ...(number ? [{ kind: "number", ...number }] : []),
   ...(answer ? [{ kind: "answer", ...answer }] : []),
   ...S.map((s, i) => ({ kind: "story", i, title: clean(s.title), source: s.source || "", kicker: KICK[s.cat] || String(s.cat || "").toUpperCase(), location: clean(SC.stories[i].location) || LOC[s.cat] || "",
     img: s.img || "", ...stat(s), why: sentence1(String(s.impact || "").replace(/^\s*(?:impact[^:]{0,30})\s*:\s*/i, "")).slice(0, 170), say: clean(SC.stories[i].text) })),
-  ...(tiles.length && SC.markets ? [{ kind: "markets", tiles, chart, chart_label: "USD / XAF · last 30 days", chart_last: usd ? usd.value.toFixed(1) : "", say: clean(SC.markets) }] : []),
-  ...(number ? [{ kind: "number", ...number }] : []),
   ...(events.length && SC.events ? [{ kind: "events", events, say: clean(SC.events) }] : []),
   ...(otd && !WEEK ? [{ kind: "otd", year: String(otd.year), text: otd.text, img: otd.img, say: clean(SC.onthisday) || `And on this day in ${otd.year}: ${otd.text}` }] : []),
   ...(question ? [{ kind: "question", ...question }] : []),
