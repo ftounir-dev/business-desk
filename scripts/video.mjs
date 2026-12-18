@@ -13,7 +13,7 @@ const WEEK = !!process.env.BD_WEEKLY;
 const OUT = WEEK ? "/tmp/bd-week" : "/tmp/bd-video";
 const B = JSON.parse(await fs.readFile(path.join(ROOT, "data", "brief.json"), "utf8"));
 const S = WEEK ? ((B.weekly && B.weekly.stories) || []).slice(0, 5).map(x => ({ cat: x.cat, title: (x.t && x.t.en) || "", detail: (x.why && x.why.en) || "", impact: "", source: x.source || "", img: x.img || "" }))
-               : ((B.summary && B.summary.en) || []).slice(0, 9);
+               : ((B.summary && B.summary.en) || []).slice(0, 5);   // the top 5 in the video, the rest stay in the app
 if (S.length < 3) { console.log("video: not enough stories"); process.exit(1); }
 // Only when WhatsApp is about to send: the morning edition (once a day, from 08:00 Brazzaville) or a manual / run-now test
 {
@@ -192,7 +192,7 @@ const segs = [
   ...(number ? [{ kind: "number", ...number }] : []),
   ...(answer ? [{ kind: "answer", ...answer }] : []),
   ...S.map((s, i) => ({ kind: "story", i, title: clean(s.title), source: s.source || "", kicker: KICK[s.cat] || String(s.cat || "").toUpperCase(), location: clean(SC.stories[i].location) || LOC[s.cat] || "",
-    img: s.img || "", ...stat(s), why: sentence1(String(s.impact || "").replace(/^\s*(?:impact[^:]{0,30})\s*:\s*/i, "")).slice(0, 170), say: clean(SC.stories[i].text) })),
+    img: s.img || "", url: s.url || "", ...stat(s), why: sentence1(String(s.impact || "").replace(/^\s*(?:impact[^:]{0,30})\s*:\s*/i, "")).slice(0, 170), say: clean(SC.stories[i].text) })),
   ...(events.length && SC.events ? [{ kind: "events", events, say: clean(SC.events) }] : []),
   ...(otd && !WEEK ? [{ kind: "otd", year: String(otd.year), text: otd.text, img: otd.img, say: clean(SC.onthisday) || `And on this day in ${otd.year}: ${otd.text}` }] : []),
   ...(question ? [{ kind: "question", ...question }] : []),
@@ -254,7 +254,7 @@ async function voice(s, k) {
 }
 for (const [k, s] of segs.entries()) if (await voice(s, k)) timed++;
 // Keep it to about a minute: the longest stories lose their extra sentence until it fits
-const LIMIT = 170, sum = () => segs.reduce((a, s) => a + s.dur, 0);
+const LIMIT = WEEK ? 170 : 120, sum = () => segs.reduce((a, s) => a + s.dur, 0);
 while (sum() > LIMIT) {
   const st = segs.filter(s => s.kind === "story" && !s.short).sort((a, b) => b.dur - a.dur)[0];
   if (!st) break;
@@ -263,15 +263,35 @@ while (sum() > LIMIT) {
 }
 const total = sum();
 
-// Story photos
+// Story photos: the image itself (as a browser from the article's site would ask for it), else the article page's own
+// share image (og:image / twitter:image), else the first large image of the page
+const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36";
+async function grab(u, ref) {
+  try {
+    const r = await fetch(u, { signal: AbortSignal.timeout(15000), headers: { "user-agent": UA, accept: "image/avif,image/webp,image/*,*/*;q=0.8", ...(ref ? { referer: ref } : {}) } });
+    if (!r.ok || !/image\//.test(r.headers.get("content-type") || "image/")) return null;
+    const b = Buffer.from(await r.arrayBuffer()); return b.length > 8000 ? b : null;
+  } catch { return null; }
+}
+async function getPhoto(img, url) {
+  let ref = ""; try { ref = url ? new URL(url).origin + "/" : ""; } catch {}
+  if (img) { const b = await grab(img, ref) || await grab(img, ""); if (b) return b; }
+  if (!url) return null;
+  try {
+    const r = await fetch(url, { signal: AbortSignal.timeout(15000), headers: { "user-agent": UA, accept: "text/html" }, redirect: "follow" });
+    if (!r.ok) return null;
+    const html = (await r.text()).slice(0, 400000);
+    const cands = [...html.matchAll(/<meta[^>]+(?:property|name)=["'](?:og:image(?::secure_url)?|twitter:image(?::src)?)["'][^>]*>/gi)].map(m => (m[0].match(/content=["']([^"']+)["']/i) || [])[1])
+      .concat([...html.matchAll(/<img[^>]+src=["']([^"']+\.(?:jpe?g|webp|png)[^"']*)["']/gi)].map(m => m[1]).slice(0, 4)).filter(Boolean);
+    for (const c of cands) { let u2; try { u2 = new URL(c.replace(/&amp;/g, "&"), r.url).href; } catch { continue; } if (/logo|icon|sprite|avatar|placeholder/i.test(u2)) continue; const b = await grab(u2, new URL(r.url).origin + "/"); if (b) return b; }
+  } catch {}
+  return null;
+}
 for (const [k, s] of segs.entries()) {
   if (s.kind === "cold") continue;
-  if (!["story", "otd"].includes(s.kind) || !s.img) continue;
-  try {
-    const r = await fetch(s.img, { signal: AbortSignal.timeout(15000), headers: { "user-agent": "Mozilla/5.0" } });
-    const buf = r.ok ? Buffer.from(await r.arrayBuffer()) : null;
-    if (buf && buf.length > 5000) { s.img = path.join(OUT, `img${k}`); await fs.writeFile(s.img, buf); } else s.img = "";
-  } catch { s.img = ""; }
+  if (!["story", "otd"].includes(s.kind) || !(s.img || s.url)) continue;
+  const buf = await getPhoto(s.img, s.url);
+  if (buf) { s.img = path.join(OUT, `img${k}`); await fs.writeFile(s.img, buf); } else s.img = "";
 }
 
 // Cold open reuses the first story photos
