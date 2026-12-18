@@ -1,4 +1,5 @@
-// Business Desk — the animated 1-minute video brief for WhatsApp: top 5 stories, markets, what's coming up.
+// Business Desk — the TV-style video report for WhatsApp: headlines tease, last question answered, stories with "why it matters",
+// markets, number of the day, week ahead, on this day, and a question answered in the next edition.
 // Narration: Microsoft Edge neural voice (same as the audio brief) with word timings for live captions.
 // Frames: scripts/render_video.py (Pillow) → ffmpeg. Output: /tmp/bd-video/brief.mp4 (not committed).
 import fs from "node:fs/promises";
@@ -97,6 +98,44 @@ const OTDS = [...(O.congo || []), ...(O.world || []), ...(O.business || [])];
 const otdRaw = OTDS[B.edition === "evening" && OTDS.length > 1 ? 1 : 0];
 const otd = otdRaw ? { year: otdRaw.year, text: clean(String(otdRaw.text).replace(/\s*\((pictured|illustrated)\)/gi, "")), img: otdRaw.img || "" } : null;
 
+// ---- Habit hooks: headlines tease, number of the day, a question answered in the next edition ----
+const EVE0 = B.edition === "evening";
+const nextEd = WEEK ? "Monday morning" : EVE0 ? "tomorrow morning" : "tonight";
+const shortT = (s) => clean(s.short || s.title).replace(/[.!?]+$/, "");
+const tease = S.slice(0, 3).map(s => ({ title: shortT(s), kicker: "", img: s.img || "", cat: s.cat }));
+// Number of the day: the market that moved most, else the key figure of the lead story
+const NUMS = [["usdxaf", "USD / XAF", "the dollar against the CFA franc", 1], ["eurusd", "EUR / USD", "the euro against the dollar", 3], ["brent", "BRENT", "Brent crude, dollars a barrel", 1], ["gold", "GOLD", "gold, dollars an ounce", 0], ["cocoa", "COCOA", "cocoa, dollars a tonne", 0], ["palmoil", "PALM OIL", "palm oil, dollars a tonne", 0]]
+  .map(([id, label, what, dp]) => M[id] && isFinite(M[id].change_pct) && !M[id].static ? { id, label, what, dp, v: M[id].value, c: M[id].change_pct } : null).filter(Boolean);
+const top = NUMS.slice().sort((a, b) => Math.abs(b.c) - Math.abs(a.c))[0];
+const number = WEEK ? null : top && Math.abs(top.c) >= 0.3 ? { big: `${top.c > 0 ? "+" : "−"}${Math.abs(top.c).toFixed(1)}%`, label: top.label, line: `${top.what.split(", ")[1] ? top.what.split(", ")[1].charAt(0).toUpperCase() + top.what.split(", ")[1].slice(1) + ", now at " : "Now at "}${top.v.toLocaleString("en-US", { maximumFractionDigits: top.dp, minimumFractionDigits: top.dp })}`,
+    say: `Today's number: ${Math.abs(top.c).toFixed(1)} percent. That is how far ${top.what.split(",")[0]} ${top.c > 0 ? "rose" : "fell"}, the biggest move on our board.` }
+  : (() => { const st = stat(S[0]).stat; return st ? { big: st, label: "THE KEY FIGURE", line: shortT(S[0]), say: `Today's number: ${st}. It comes from our lead story: ${shortT(S[0])}.` } : null; })();
+// The question: asked now, answered at the start of the next edition
+const QF = path.join(ROOT, "data", "video-q.json");
+let prevQ = null; try { prevQ = JSON.parse(await fs.readFile(QF, "utf8")); } catch {}
+const QS = [["brent", "Brent crude", "dollars a barrel", 1], ["usdxaf", "the dollar", "CFA francs", 1], ["gold", "gold", "dollars an ounce", 0], ["eurusd", "the euro", "dollars", 3]];
+let answer = null, question = null;
+if (!WEEK && prevQ && prevQ.asked_at && Date.now() - new Date(prevQ.asked_at) < 30 * 36e5 && Date.now() - new Date(prevQ.asked_at) > 3 * 36e5) {
+  const x = M[prevQ.id];
+  if (x && isFinite(x.value)) {
+    const up = x.value > prevQ.value, same = Math.abs(x.value - prevQ.value) < Math.pow(10, -prevQ.dp) / 2;
+    const fmtv = (v) => v.toLocaleString("en-US", { maximumFractionDigits: prevQ.dp, minimumFractionDigits: prevQ.dp });
+    answer = { q: `Will ${prevQ.name} be above ${fmtv(prevQ.value)} ${prevQ.unit}?`, a: same ? "UNCHANGED" : up ? "YES" : "NO", line: `${prevQ.name.charAt(0).toUpperCase() + prevQ.name.slice(1)} is at ${fmtv(x.value)} ${prevQ.unit}`,
+      say: `First, the answer to last edition's question: would ${prevQ.name} be above ${fmtv(prevQ.value)} ${prevQ.unit}? ${same ? "It hasn't moved" : up ? "Yes" : "No"}: it is at ${fmtv(x.value)}.` };
+  }
+}
+if (!WEEK) {
+  const pick = QS.filter(([id]) => M[id] && isFinite(M[id].value));
+  const dayN = Math.floor(Date.now() / 864e5) * 2 + (EVE0 ? 1 : 0);
+  const q = pick.length ? pick[dayN % pick.length] : null;
+  if (q) {
+    const [id, name, unit, dp] = q, v = M[id].value, fmtv = v.toLocaleString("en-US", { maximumFractionDigits: dp, minimumFractionDigits: dp });
+    question = { q: `Will ${name} be above ${fmtv} ${unit} ${nextEd}?`, name, unit, v: fmtv, when: nextEd.toUpperCase(),
+      say: `And the question for ${nextEd}: will ${name} still be above ${fmtv} ${unit}? Make your call. The answer opens the next edition.` };
+    if (!process.env.BD_FAKE_TTS) await fs.writeFile(QF, JSON.stringify({ id, name, unit, dp, value: v, edition: B.edition, asked_at: new Date().toISOString() }) + "\n");
+  }
+}
+
 // The report: a flowing script written by the AI (falls back to a fixed template)
 const LOC = { lebanon: "Beirut, Lebanon", bev: "Consumer goods", cfo: "Finance", congo: "Brazzaville, Congo", cemac: "CEMAC region", africa: "Africa", worldwide: "World", tech: "Technology", markets: "Markets" };
 const KICK = { lebanon: "LEBANON", bev: "FMCG", cfo: "TREASURY", congo: "CONGO", cemac: "CEMAC", africa: "AFRICA", worldwide: "WORLD", tech: "TECH", markets: "MARKETS" };
@@ -139,12 +178,16 @@ const ai = await aiScript().catch(() => null);
 const SC = ai || fallbackScript();
 console.log("video: script by " + (ai ? "AI" : "template"));
 const segs = [
+  ...(!WEEK ? [{ kind: "cold", tease: tease.map(x => ({ ...x, kicker: KICK[x.cat] || "" })), say: `Today on Business Desk: ${tease.map(x => x.title).slice(0, 2).join(". ")}. And ${tease[2] ? tease[2].title : ""}.` }] : []),
   { kind: "intro", say: SC.intro },
+  ...(answer ? [{ kind: "answer", ...answer }] : []),
   ...S.map((s, i) => ({ kind: "story", i, title: clean(s.title), source: s.source || "", kicker: KICK[s.cat] || String(s.cat || "").toUpperCase(), location: clean(SC.stories[i].location) || LOC[s.cat] || "",
-    img: s.img || "", ...stat(s), say: clean(SC.stories[i].text) })),
+    img: s.img || "", ...stat(s), why: sentence1(String(s.impact || "").replace(/^\s*(?:impact[^:]{0,30})\s*:\s*/i, "")).slice(0, 170), say: clean(SC.stories[i].text) })),
   ...(tiles.length && SC.markets ? [{ kind: "markets", tiles, chart, chart_label: "USD / XAF · last 30 days", chart_last: usd ? usd.value.toFixed(1) : "", say: clean(SC.markets) }] : []),
+  ...(number ? [{ kind: "number", ...number }] : []),
   ...(events.length && SC.events ? [{ kind: "events", events, say: clean(SC.events) }] : []),
   ...(otd && !WEEK ? [{ kind: "otd", year: String(otd.year), text: otd.text, img: otd.img, say: clean(SC.onthisday) || `And on this day in ${otd.year}: ${otd.text}` }] : []),
+  ...(question ? [{ kind: "question", ...question }] : []),
   { kind: "outro", say: clean(SC.outro) || "That's the report." }
 ];
 const tickerText = () => tiles.map(m => `${m.label} ${pyfmt(m.fmt, m.value)}${m.chg == null ? "" : (m.chg >= 0 ? "  ▲ +" : "  ▼ ") + m.chg.toFixed(1) + "%"}`);
@@ -214,6 +257,7 @@ const total = sum();
 
 // Story photos
 for (const [k, s] of segs.entries()) {
+  if (s.kind === "cold") continue;
   if (!["story", "otd"].includes(s.kind) || !s.img) continue;
   try {
     const r = await fetch(s.img, { signal: AbortSignal.timeout(15000), headers: { "user-agent": "Mozilla/5.0" } });
@@ -222,6 +266,8 @@ for (const [k, s] of segs.entries()) {
   } catch { s.img = ""; }
 }
 
+// Cold open reuses the first story photos
+{ const c = segs.find(x => x.kind === "cold"); if (c) { const st = segs.filter(x => x.kind === "story"); c.tease.forEach((x, k) => { x.img = st[k] && st[k].img && !/^https?:/.test(st[k].img) ? st[k].img : ""; }); } }
 // Render frames, then add the narration
 const EVE = B.edition === "evening";
 const plan = { edition_label: WEEK ? "WEEK IN REVIEW" : EVE ? "EVENING EDITION" : "MORNING EDITION", time_label: WEEK ? "FRIDAY EVENING" : EVE ? "19:30 BRAZZAVILLE" : "08:30 BRAZZAVILLE", next: WEEK ? "Back Monday at 08:30" : EVE ? "Back tomorrow at 08:30" : "Back tonight at 19:30", fonts: { bold: fontFile(true), regular: fontFile(false) }, day, day_short: dayShort, n: S.length, ticker: tickerText(), segments: segs.map(({ mp3, say, ...x }) => x) };

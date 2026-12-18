@@ -40,18 +40,32 @@ def cover(im, w, h):
     return im.crop((l, t, l + w, t + h))
 
 # ---- backgrounds ---------------------------------------------------------------------------------
-def studio_bg():
-    g = Image.new("RGB", (W, H)); d = ImageDraw.Draw(g)
+def studio_bg(WW=W):
+    g = Image.new("RGB", (WW, H)); d = ImageDraw.Draw(g)
     for y in range(H):
-        k = y / H; d.line([(0, y), (W, y)], fill=(int(8 + 14 * (1 - k)), int(20 + 30 * (1 - k)), int(46 + 60 * (1 - k))))
-    for k in range(9):                                       # light streaks
+        k = y / H; d.line([(0, y), (WW, y)], fill=(int(8 + 14 * (1 - k)), int(20 + 30 * (1 - k)), int(46 + 60 * (1 - k))))
+    for k in range(int(WW / 190) + 3):                       # light streaks
         x = -200 + k * 190
         d.polygon([(x, 0), (x + 60, 0), (x + 360, H), (x + 300, H)], fill=(30, 70, 140))
     g = g.filter(ImageFilter.GaussianBlur(18))
     d = ImageDraw.Draw(g)
-    for y in range(470, H, 22): d.line([(0, y), (W, y)], fill=(22, 48, 96))   # floor lines
+    for y in range(470, H, 22): d.line([(0, y), (WW, y)], fill=(22, 48, 96))   # floor lines
     return g
 STUDIO = studio_bg()
+WIDE = studio_bg(W + 380)
+ORB = Image.new("L", (520, 520)); _od = ImageDraw.Draw(ORB)
+for r in range(260, 0, -4): _od.ellipse((260 - r, 260 - r, 260 + r, 260 + r), fill=int(70 * (1 - r / 260) ** 1.6))
+ORB_C = Image.new("RGB", (520, 520), (90, 160, 255)); ORB_G = Image.new("RGB", (520, 520), (255, 200, 90))
+VIG = Image.new("L", (W, H)); _vd = ImageDraw.Draw(VIG)
+for k in range(60): _vd.rectangle((k * 3, k * 2, W - k * 3, H - k * 2), outline=int(150 * (1 - k / 60) ** 2))
+VIG = VIG.filter(ImageFilter.GaussianBlur(30))
+NOW = {"tt": 0.0}
+def studio(img):
+    """moving studio: the backdrop drifts slowly and two soft lights float across it"""
+    tt = NOW["tt"]; ox = int(190 + 185 * math.sin(tt * 0.11))
+    img.paste(WIDE.crop((ox, 0, ox + W, H)))
+    img.paste(ORB_C, (int(W * 0.65 + 260 * math.sin(tt * 0.23)) - 260, int(140 + 60 * math.cos(tt * 0.17)) - 260), ORB)
+    img.paste(ORB_G, (int(W * 0.25 + 220 * math.cos(tt * 0.19)) - 260, int(520 + 50 * math.sin(tt * 0.29)) - 260), ORB)
 SHADE = Image.new("L", (W, H)); sd = ImageDraw.Draw(SHADE)
 for y in range(H):
     k = y / H; sd.line([(0, y), (W, y)], fill=int(255 * clamp(0.75 * ((k - 0.55) / 0.45) ** 1.3 if k > 0.55 else 0)))
@@ -124,12 +138,17 @@ def captions(d, s, t):
         if w["t"] <= t + 0.05: cur = k
     if cur < 0 or t > words[-1]["t"] + words[-1]["d"] + 0.5: return
     g = next((x for x in s["groups"] if x[0] <= cur <= x[1]), s["groups"][-1])
-    txt = " ".join(words[k]["w"] for k in range(g[0], g[1] + 1))
-    f = F(24, False); tw = f.getlength(txt)
-    if tw > W - 200: f = F(24 * (W - 200) / tw, False); tw = f.getlength(txt)
+    ws = [words[k]["w"] for k in range(g[0], g[1] + 1)]
+    txt = " ".join(ws)
+    f = F(25); tw = f.getlength(txt)
+    if tw > W - 200: f = F(25 * (W - 200) / tw); tw = f.getlength(txt)
     y = CAP["y"]
-    d.rectangle(((W - tw) / 2 - 12, y - 4, (W + tw) / 2 + 12, y + 34), fill=(0, 0, 0, 170))
-    T(d, (W / 2, y + 15), txt, f, WHITE, 1, "mm")
+    d.rounded_rectangle(((W - tw) / 2 - 16, y - 6, (W + tw) / 2 + 16, y + 36), radius=10, fill=(0, 0, 0, 175))
+    x = (W - tw) / 2
+    for k, w in enumerate(ws):
+        idx = g[0] + k
+        col = GOLD if idx == cur else (WHITE if idx < cur else (215, 222, 235))
+        T(d, (x, y + 15), w, f, col, 1, "lm"); x += f.getlength(w + " ")
 
 def stinger(d, x):
     """logo wipe: a red and a blue band sweep across; x in [0,1] over 0.6 s"""
@@ -141,7 +160,7 @@ def stinger(d, x):
 
 # ---- segments ------------------------------------------------------------------------------------
 def seg_intro(img, d, s, t):
-    img.paste(STUDIO)
+    studio(img)
     for k in range(4):                                      # sweeping bands
         p = ease((t - 0.1 * k) / 0.9); col = [RED, BLUE, GOLD, BLUE][k]
         y = 250 + k * 34
@@ -154,10 +173,11 @@ def seg_intro(img, d, s, t):
     T(d, (W / 2 - 128 * sc, 352), plan.get("edition_label", "MORNING EDITION"), F(30 * sc), GOLD, ease((t - 0.9) / 0.5), "lm")
     T(d, (W / 2, 460), plan["day"], F(30, False), WHITE, ease((t - 1.2) / 0.5), "mm")
     T(d, (W / 2, 505), "Congo · CEMAC · Lebanon · Business · Technology", F(20, False), MUTED, ease((t - 1.5) / 0.5), "mm")
+    T(d, (W / 2, 560), "KNOW FIRST.", F(22), GOLD, ease((t - 1.9) / 0.5), "mm")
 
 def studio_shot(img, d, s, t):
     """the anchor shot: story on the studio's big screen, headline beside it"""
-    img.paste(STUDIO)
+    studio(img)
     a = ease(t / 0.6)
     x0, y0 = 600, 130
     if s["panel"] is not None:
@@ -172,8 +192,12 @@ def studio_shot(img, d, s, t):
         T(d, (x0 + 310, y0 + 175), s.get("kicker", ""), F(60), WHITE, 0.6, "mm")
     d.rectangle((60, 170, 66, 170 + 230 * a), fill=RED + (255,))
     T(d, (84, 168), s.get("kicker", ""), F(22), GOLD, a)
+    wi = 0
     for k, ln in enumerate(wrap(s["title"], F(40), 480)[:4]):
-        T(d, (84, 205 + k * 52), ln, F(40), WHITE, ease((t - 0.3 - 0.12 * k) / 0.5))
+        x = 84
+        for w in ln.split():
+            a2 = ease((t - 0.25 - 0.07 * wi) / 0.35); wi += 1
+            T(d, (x, 205 + k * 52 + 14 * (1 - a2)), w, F(40), WHITE, a2); x += F(40).getlength(w + " ")
     if s.get("location"): T(d, (84, 205 + min(4, len(wrap(s["title"], F(40), 480))) * 52 + 16), "● " + s["location"].upper(), F(18), MUTED, ease((t - 0.8) / 0.5))
 
 def report_shot(img, d, s, t, t0):
@@ -185,12 +209,13 @@ def report_shot(img, d, s, t, t0):
         dx = 0.3 + 0.4 * inout(u) if k % 3 != 1 else 0.7 - 0.4 * inout(u)
         ox, oy = int((ph.width - cw) * dx), int((ph.height - ch) * 0.45)
         img.paste(ph.crop((ox, oy, ox + cw, oy + ch)).resize((W, H), Image.BILINEAR))
-        img.paste(BLACK, (0, 0), SHADE)
-    else: img.paste(STUDIO)
+        img.paste(BLACK, (0, 0), SHADE); img.paste(BLACK, (0, 0), VIG)
+    else: studio(img)
     sub = " · ".join(x for x in [s.get("location", ""), s.get("source", "")] if x)
     lower_third(d, s.get("kicker", ""), s["title"], sub, t - t0)
     if s.get("stat"):
-        a = ease((t - t0 - 1.2) / 0.5) * (1 - ease((t - s["dur"] + 0.8) / 0.4))
+        mid = t0 + (s["dur"] - t0) * (0.5 if s.get("why") else 1.0)
+        a = ease((t - t0 - 1.2) / 0.5) * (1 - ease((t - mid + 0.8) / 0.4))
         if a > 0:
             x = W - 60 - 300 * a
             d.rectangle((x, 130, x + 300, 250), fill=NAVY + (int(225 * a),))
@@ -198,13 +223,25 @@ def report_shot(img, d, s, t, t0):
             T(d, (x + 20, 150), "KEY FIGURE", F(16), GOLD, a)
             T(d, (x + 20, 178), s["stat"], F(min(52, 420 / max(3, len(s["stat"])))), WHITE, a)
 
+def why_card(d, s, t, t0):
+    if not s.get("why"): return
+    st = t0 + (s["dur"] - t0) * (0.5 if s.get("stat") else 0.3)
+    a = ease((t - st) / 0.5) * (1 - ease((t - s["dur"] + 0.7) / 0.4))
+    if a <= 0: return
+    lines = wrap(s["why"], F(22, False), 380)[:4]
+    x = W - 60 - 440 * a; h = 58 + len(lines) * 30
+    d.rectangle((x, 120, x + 440, 120 + h), fill=NAVY + (int(232 * a),))
+    d.rectangle((x, 120, x + 6, 120 + h), fill=GOLD + (int(255 * a),))
+    T(d, (x + 26, 140), "WHY IT MATTERS FOR US", F(16), GOLD, a)
+    for k, ln in enumerate(lines): T(d, (x + 26, 172 + k * 30), ln, F(22, False), WHITE, ease((t - st - 0.2 - 0.12 * k) / 0.4) * a)
+
 def seg_story(img, d, s, t):
     t0 = min(4.5, s["dur"] * 0.38)
     if t < t0: studio_shot(img, d, s, t)
-    else: report_shot(img, d, s, t, t0)
+    else: report_shot(img, d, s, t, t0); why_card(d, s, t, t0)
 
 def seg_markets(img, d, s, t):
-    img.paste(STUDIO)
+    studio(img)
     T(d, (60, 120), "MARKETS", F(20), GOLD, ease(t / 0.4))
     T(d, (60, 146), "The numbers this morning", F(40), WHITE, ease(t / 0.5))
     ser = s.get("chart") or []
@@ -233,7 +270,7 @@ def seg_markets(img, d, s, t):
             T(d, (W - 80, y + 42), ("▲ +" if up else "▼ ") + f"{m['chg']:.1f}%", F(24), GREEN if up else DOWN, a, "rm")
 
 def seg_events(img, d, s, t):
-    img.paste(STUDIO)
+    studio(img)
     T(d, (60, 120), "THE WEEK AHEAD", F(20), GOLD, ease(t / 0.4))
     T(d, (60, 146), "On the calendar", F(40), WHITE, ease(t / 0.5))
     ev = s["events"][:3]; n = len(ev); cw = (W - 120 - 30 * (n - 1)) / max(1, n)
@@ -253,30 +290,92 @@ def seg_otd(img, d, s, t):
         ph = s["photo"]; z = 1 + 0.08 * inout(t / s["dur"]); cw, ch = int(ph.width / z), int(ph.height / z)
         img.paste(ph.crop(((ph.width - cw) // 2, (ph.height - ch) // 2, (ph.width - cw) // 2 + cw, (ph.height - ch) // 2 + ch)).resize((W, H), Image.BILINEAR))
         img.paste(BLACK, (0, 0), SHADE)
-    else: img.paste(STUDIO)
+    else: studio(img)
     T(d, (60, 140), "ON THIS DAY", F(22), GOLD, ease(t / 0.5), stroke=2)
     T(d, (60, 170), s["year"], F(120), WHITE, ease((t - 0.2) / 0.6), stroke=3)
     lower_third(d, "ARCHIVE", s["text"], "", t, 0.8)
 
 def seg_outro(img, d, s, t):
-    img.paste(STUDIO)
+    studio(img)
     a = ease(t / 0.6)
     d.rectangle((W / 2 - 290, 270, W / 2 - 210, 350), fill=RED + (int(255 * a),))
     T(d, (W / 2 - 250, 310), "BD", F(40), WHITE, a, "mm")
     T(d, (W / 2 - 190, 290), "BUSINESS DESK", F(48), WHITE, a, "lm")
     T(d, (W / 2 - 188, 338), plan.get("next", "Back tomorrow at 08:30"), F(24, False), GOLD, ease((t - 0.4) / 0.5), "lm")
     T(d, (W / 2, 420), "Every story, chart and the full audio in the app", F(22, False), MUTED, ease((t - 0.8) / 0.5), "mm")
+    T(d, (W / 2, 470), "KNOW FIRST.", F(24), GOLD, ease((t - 1.1) / 0.5), "mm")
 
-SEG = {"intro": seg_intro, "story": seg_story, "markets": seg_markets, "events": seg_events, "otd": seg_otd, "outro": seg_outro}
+def seg_cold(img, d, s, t):
+    """cold open: three headlines, each a quick full-screen card"""
+    te = s.get("tease") or []
+    if not te: studio(img); return
+    part = s["dur"] / len(te); k = min(len(te) - 1, int(t / part)); u = (t - k * part) / part; x = te[k]
+    ph = x.get("_ph")
+    if ph is None and x.get("img"):
+        try: ph = x["_ph"] = ImageEnhance.Color(cover(Image.open(x["img"]).convert("RGB"), int(W * 1.15), int(H * 1.15))).enhance(1.05)
+        except Exception: x["img"] = ""; ph = None
+    if ph is not None:
+        z = 1 + 0.10 * u; cw, ch = int(ph.width / z), int(ph.height / z)
+        ox, oy = (ph.width - cw) // 2, (ph.height - ch) // 2
+        img.paste(ph.crop((ox, oy, ox + cw, oy + ch)).resize((W, H), Image.BILINEAR)); img.paste(BLACK, (0, 0), SHADE); img.paste(BLACK, (0, 0), VIG)
+    else: studio(img)
+    a = ease(u / 0.18)
+    T(d, (60, 60), "TODAY ON BUSINESS DESK", F(20), GOLD, ease(t / 0.3), stroke=2)
+    if x.get("kicker"):
+        kw = F(20).getlength(x["kicker"]) + 28
+        d.rectangle((60, H - 250, 60 + kw * a, H - 214), fill=RED + (255,)); T(d, (60 + kw / 2, H - 232), x["kicker"], F(20), WHITE, a, "mm")
+    for j, ln in enumerate(wrap(x["title"], F(58), W - 140)[:2]):
+        T(d, (60 + 40 * (1 - a), H - 200 + j * 70), ln, F(58), WHITE, a, stroke=2)
+    fl = 1 - ease(u / 0.12) if k > 0 else 0          # white flash between cards
+    if fl > 0: d.rectangle((0, 0, W, H), fill=(255, 255, 255, int(160 * fl)))
+
+def seg_answer(img, d, s, t):
+    studio(img)
+    T(d, (W / 2, 150), "LAST EDITION'S QUESTION", F(22), GOLD, ease(t / 0.4), "mm")
+    for j, ln in enumerate(wrap(s["q"], F(44), 1000)[:2]): T(d, (W / 2, 215 + j * 56), ln, F(44), WHITE, ease((t - 0.2) / 0.5), "mm")
+    a = ease((t - 1.6) / 0.35)
+    if a > 0:
+        col = GREEN if s["a"] == "YES" else DOWN if s["a"] == "NO" else MUTED
+        sc = 1.6 - 0.6 * a
+        d.rounded_rectangle((W / 2 - 160 * sc, 360 - 60 * sc, W / 2 + 160 * sc, 360 + 60 * sc), radius=int(20 * sc), fill=col + (int(255 * a),))
+        T(d, (W / 2, 360), s["a"], F(80 * sc), WHITE, a, "mm")
+        T(d, (W / 2, 470), s["line"], F(28, False), (220, 228, 240), ease((t - 2.1) / 0.5), "mm")
+
+def seg_number(img, d, s, t):
+    studio(img)
+    T(d, (W / 2, 140), "NUMBER OF THE DAY", F(24), GOLD, ease(t / 0.4), "mm")
+    a = ease((t - 0.3) / 0.6); sc = 0.7 + 0.3 * a + 0.015 * math.sin(t * 3)
+    f = F(min(190, 1000 / max(3, len(s["big"]))) * sc)
+    for g2 in (10, 6):                                    # soft glow
+        T(d, (W / 2, 330), s["big"], f, GOLD, a * 0.12, "mm", stroke=g2)
+    T(d, (W / 2, 330), s["big"], f, WHITE, a, "mm")
+    T(d, (W / 2, 470), s["label"], F(30), GOLD, ease((t - 0.8) / 0.5), "mm")
+    for j, ln in enumerate(wrap(s["line"], F(26, False), 900)[:2]): T(d, (W / 2, 515 + j * 34), ln, F(26, False), (220, 228, 240), ease((t - 1.0) / 0.5), "mm")
+
+def seg_question(img, d, s, t):
+    studio(img)
+    T(d, (W / 2, 140), "QUESTION FOR " + s.get("when", "NEXT EDITION"), F(22), GOLD, ease(t / 0.4), "mm")
+    for j, ln in enumerate(wrap(s["q"], F(46), 1040)[:3]): T(d, (W / 2, 210 + j * 58), ln, F(46), WHITE, ease((t - 0.2 - 0.15 * j) / 0.5), "mm")
+    for k2, (lab, col) in enumerate((("▲  ABOVE", GREEN), ("▼  BELOW", DOWN))):
+        a = ease((t - 1.0 - 0.25 * k2) / 0.4)
+        if a <= 0: continue
+        pulse = 1 + 0.04 * math.sin(t * 4 + k2 * 3)
+        cx = W / 2 + (-190 if k2 == 0 else 190); wv, hv = 150 * pulse, 44 * pulse
+        d.rounded_rectangle((cx - wv, 440 - hv, cx + wv, 440 + hv), radius=int(hv), fill=col + (int(235 * a),))
+        T(d, (cx, 440), lab, F(32), WHITE, a, "mm")
+    T(d, (W / 2, 540), "Make your call. The answer opens the next edition.", F(24, False), MUTED, ease((t - 1.8) / 0.5), "mm")
+
+SEG = {"cold": seg_cold, "answer": seg_answer, "number": seg_number, "question": seg_question, "intro": seg_intro, "story": seg_story, "markets": seg_markets, "events": seg_events, "otd": seg_otd, "outro": seg_outro}
 
 def render(si, t, tt):
     s = segs[si]
     img = Image.new("RGB", (W, H), NAVY)
     layer = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(layer)
-    CAP["y"] = H - 92
+    CAP["y"] = H - 92; NOW["tt"] = tt
     SEG[s["kind"]](img, d, s, t)
-    full = s["kind"] not in ("intro", "outro")
-    if s["kind"] != "intro": captions(d, s, t)
+    NOW["tt"] = tt
+    full = s["kind"] not in ("intro", "outro", "cold")
+    if s["kind"] not in ("intro", "cold"): captions(d, s, t)
     bug(d, full);
     if full: ticker(d, tt)
     return img, layer
@@ -322,6 +421,11 @@ try:
             for h in range(2): add(tick, at + b * BEAT + h * BEAT / 2)
             add((np.sin(2 * np.pi * hz(ch[1 + b % 3] + 12) * pk)) * np.exp(-pk * 8) * 0.05, at + b * BEAT + BEAT / 2)
         at += bar; k += 1
+    # a soft whoosh on every cut
+    wd = np.arange(int(0.5 * SR)) / SR; rng = np.random.default_rng(7)
+    nz = rng.standard_normal(len(wd)); nz = np.convolve(nz, np.ones(9) / 9, mode="same")
+    whoosh = nz * np.sin(np.pi * wd / wd[-1]) ** 2 * 0.06
+    for st0 in starts[1:]: add(whoosh, max(0, st0 - 0.3))
     # opening sting
     sd = np.arange(int(1.5 * SR)) / SR
     add(sum(np.sin(2 * np.pi * hz(m + 12) * sd) for m in prog[0]) * np.exp(-sd * 2.2) * 0.08, 0.4)

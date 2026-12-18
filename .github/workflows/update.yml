@@ -102,6 +102,7 @@ jobs:
           if [ -s /tmp/bd-run.log ]; then { date -u; cat /tmp/bd-run.log; } > data/run-log.txt; git add data/run-log.txt; fi
           if [ -f data/push.enc ]; then git add data/push.enc; fi
           if [ -f data/wa.json ]; then git add data/wa.json; fi
+          if [ -f data/video-q.json ]; then git add data/video-q.json; fi
           git diff --cached --quiet && echo "No change" && exit 0
           git commit -m "Brief $(date -u +'%Y-%m-%d %H:%M') UTC"
           for i in 1 2 3; do git pull --rebase --autostash -q -X theirs && git push && exit 0; sleep 5; done
