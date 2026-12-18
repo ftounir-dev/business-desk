@@ -39,7 +39,7 @@ const fontFile = (bold) => {
 };
 const sentence1 = (s) => { s = String(s || "").replace(/\s+/g, " ").trim(); const m = s.match(/^.{30,}?[.!?](\s|$)/); return (m ? m[0] : s).trim(); };
 const clean = (s) => String(s || "").replace(/\s+/g, " ").trim();
-const tz = "Africa/Brazzaville", when = new Date(B.summary_at || Date.now());
+const tz = "Africa/Brazzaville", when = new Date();   // the day the video is sent, for both the picture and the voice
 const day = when.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: tz });
 const dayShort = when.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: tz });
 const weekday = when.toLocaleDateString("en-GB", { weekday: "long", timeZone: tz });
@@ -142,7 +142,7 @@ const KICK = { lebanon: "LEBANON", bev: "FMCG", cfo: "TREASURY", congo: "CONGO",
 const LINKS = ["We begin", "Also this morning", "Meanwhile", "In the region", "Elsewhere", "In business", "In technology", "On the global stage", "And finally"];
 function fallbackScript() {
   return {
-    intro: `${greet}, Rayan. This is your Business Desk report for ${weekday}.`,
+    intro: "",
     stories: S.map((s, i) => ({ text: `${LINKS[i]} ${i === 0 ? "with" : "—"} ${clean(s.title)}. ${sentence1(s.detail)}`, location: LOC[s.cat] || "" })),
     markets: mk.length ? `On the markets this morning: ${mk.join(", ")}.` : "",
     events: events.length ? `Looking ahead: ${events.map(e => e.say).join(". ")}.` : "",
@@ -160,7 +160,8 @@ MARKETS${WEEK ? " (change over the week)" : ""}: ${mk.join("; ")}
 COMING UP: ${events.map(e => e.say).join("; ") || "none"}
 ON THIS DAY: ${otd ? otd.year + ": " + otd.text : "none"}
 
-Return ONLY JSON: {"intro": "${WEEK ? "greet Rayan, say this is the week in review, one sentence on the week's big theme" : "greet Rayan by name, name the day (${weekday}), one sentence teasing the main story"}", "stories": [{"text": "${WEEK ? "35-42" : "25-32"} words for story 1", "location": "short place tag, e.g. Brazzaville, Congo"}, ... one per story, same order, ${S.length} items], "markets": "20-30 words", "events": "15-25 words", "onthisday": "one sentence, 15-25 words, starting \"And on this day in <year>\"", "outro": "short sign-off"}`;
+Return ONLY JSON: {"intro": "${WEEK ? "one sentence on the week's big theme, no greeting" : "one sentence teasing the main story, no greeting"}", "stories": [{"text": "${WEEK ? "35-42" : "25-32"} words for story 1", "location": "short place tag, e.g. Brazzaville, Congo"}, ... one per story, same order, ${S.length} items], "markets": "20-30 words", "events": "15-25 words", "onthisday": "one sentence, 15-25 words, starting \"And on this day in <year>\"", "outro": "short sign-off"}
+Rules: never mention any person's name, never greet, and never mention a weekday or a date (the opening line is added separately).`;
   for (const model of [process.env.GEMINI_MODEL, "gemini-flash-latest", "gemini-flash-lite-latest"].filter(Boolean)) {
     try {
       const r = await fetch("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", { method: "POST", signal: AbortSignal.timeout(60000),
@@ -176,6 +177,12 @@ Return ONLY JSON: {"intro": "${WEEK ? "greet Rayan, say this is the week in revi
 }
 const ai = await aiScript().catch(() => null);
 const SC = ai || fallbackScript();
+// Fixed opening line: the day comes from the calendar, never from the AI, and no names
+{ const WD = /\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|rayan)\b/i;
+  const keep = (t) => clean(t).split(/(?<=[.!?])\s+/).filter(x => x && !WD.test(x)).join(" ");
+  const dm = when.toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: tz });
+  SC.intro = `${greet}. This is Business Desk${WEEK ? ", the week in review" : ""}, ${weekday} ${dm}. ${keep(SC.intro || "")}`.trim();
+  SC.outro = keep(SC.outro || "") || (WEEK ? "That was the week. See you Monday." : B.edition === "evening" ? "That's the evening edition. Good night." : "That's the report. Have a good day."); }
 console.log("video: script by " + (ai ? "AI" : "template"));
 const segs = [
   ...(!WEEK ? [{ kind: "cold", tease: tease.map(x => ({ ...x, kicker: KICK[x.cat] || "" })), say: `Today on Business Desk: ${tease.map(x => x.title).slice(0, 2).join(". ")}. And ${tease[2] ? tease[2].title : ""}.` }] : []),
