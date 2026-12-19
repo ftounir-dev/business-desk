@@ -44,10 +44,10 @@
   },
   "markets_ok": 11,
   "markets_total": 11,
-  "translate": "google",
+  "translate": "fallback",
   "static_days": 82
  },
- "generated_at": "2026-12-19T18:41:03.830Z",
+ "generated_at": "2026-12-19T18:50:47.855Z",
  "follow": [
   "BEAC",
   "CEMAC",
@@ -3571,7 +3571,7 @@
    "world": [
     {
      "year": 2013,
-     "text": "تم إطلاق المركبة الفضائية التابعة لوكالة الفضاء الأوروبية غايا بهدف إنشاء أكبر وأدق كتالوج للنجوم على الإطلاق.",
+     "text": "The European Space Agency's spacecraft Gaia was launched with the goal of constructing the largest and most precise star catalogue ever made.",
      "url": "https://en.wikipedia.org/wiki/European_Space_Agency",
      "img": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/c8/ESA_Patch_2026.svg/330px-ESA_Patch_2026.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
      "place": {
@@ -3583,7 +3583,7 @@
     },
     {
      "year": 1997,
-     "text": "تم إصدار فيلم تيتانيك، وهو رابع أعلى الأفلام ربحًا على الإطلاق بإجمالي إجمالي يزيد عن 2.2 مليار دولار أمريكي، في الولايات المتحدة.",
+     "text": "Titanic, the fourth-highest-grossing film of all time with a worldwide total of more than US$2.2 billion, was released in the United States.",
      "url": "https://en.wikipedia.org/wiki/Titanic_(1997_film)",
      "img": "https://upload.wikimedia.org/wikipedia/en/1/18/Titanic_%281997_film%29_poster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
      "place": {
@@ -3595,7 +3595,7 @@
     },
     {
      "year": 1985,
-     "text": "تم اختطاف رحلة إيروفلوت رقم 101/435 من قبل مساعد الطيار؛ وسقطت في مرعى للأبقار في الصين، حيث تم القبض عليه.",
+     "text": "Aeroflot Flight 101/435 was hijacked by its co-pilot; it landed in a cow pasture in China, where he was apprehended.",
      "url": "https://en.wikipedia.org/wiki/Aeroflot_Flight_101%2F435",
      "img": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Antonov_An-24B%2C_Aeroflot_AN1089475.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
      "place": {
@@ -3607,7 +3607,7 @@
     },
     {
      "year": 1984,
-     "text": "وقعت الصين والمملكة المتحدة على الإعلان الصيني البريطاني المشترك، حيث وافقتا على نقل سيادة هونغ كونغ إلى الصين في 1 يوليو 1997.",
+     "text": "China and the United Kingdom signed the Sino-British Joint Declaration, agreeing to the transfer of sovereignty of Hong Kong to China on 1 July 1997.",
      "url": "https://en.wikipedia.org/wiki/Sino-British_Joint_Declaration",
      "img": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Great_Hall_of_the_People_%E4%BA%BA%E6%B0%91%E5%A4%A7%E4%BC%9A%E5%A0%82_%28Tomoaki_INABA%29_-_Flickr.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
      "place": {
@@ -3621,7 +3621,7 @@
    "congo": [
     {
      "year": 2002,
-     "text": "حرب الكونغو الثانية: وقعت الأطراف الكونغولية المشاركة في الحوار الكونغولي اتفاق سلام ينص على الحكم الانتقالي وإجراء الانتخابات التشريعية والرئاسية في غضون عامين.",
+     "text": "Second Congo War: The Congolese parties of the Inter Congolese Dialogue sign a peace accord which makes provision for transitional governance and legislative and presidential elections within two years.",
      "kind": "event",
      "md": "12-17",
      "url": "https://en.wikipedia.org/wiki/Second_Congo_War"
@@ -3630,14 +3630,14 @@
    "lebanon": [
     {
      "year": 1992,
-     "text": "ترحيل أعضاء حماس: بدأت السلطات الإسرائيلية بترحيل مئات الفلسطينيين المشتبه في انتمائهم لحركة حماس عبر الحدود اللبنانية.",
+     "text": "Deportation of Hamas members: Israeli authorities began deporting hundreds of Palestinians suspected to be members of Hamas across the Lebanese border.",
      "kind": "event",
      "md": "12-16",
      "url": "https://en.wikipedia.org/wiki/1992_deportation_of_Hamas_members"
     },
     {
      "year": 2009,
-     "text": "غرق السفينة MV Danny F II قبالة سواحل لبنان، مما أدى إلى نفوق 44 شخصًا وأكثر من 28000 حيوان.",
+     "text": "MV Danny F II sinks off the coast of Lebanon, resulting in the deaths of 44 people and over 28,000 animals.",
      "kind": "event",
      "md": "12-17",
      "url": "https://en.wikipedia.org/wiki/MV_Danny_F_II"
@@ -4122,7 +4122,7 @@
    "source": "The Nation Newspaper",
    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOZUFYVENDamFiNUxmMnlQUWNwVUFrdlJ2MU1CbVU2RDlxYlRMYnRwZDU3alpiRkZjT1ExQlVVZVFTZWFuWm1CWWttRXZvNW12bW1PNFVZYnpodThuU0Y2OU9KQWpHcTNBbDJxWDBmckM1bGFFdUd1YWViRG5feGlTeHFrSEJ5ZEVpRFozb2NLbjFzMUZfSUswMlJn0gGfAUFVX3lxTE40ZzVhLWh6aHk0akFZdWJuZ2lqdEFYM1A2dl83UnVNRUJENFRfcXYxR3VNU0M0SXpOUlUzSkpTSTJFYkgzZHh3d3hZQkhpY3l5cDgyTC1FaDFTRmgwZm1XTGhBTFZpQ3JXX2k4eDhJTkhXdDZwa0tQM3oxMUphVzFJVmZLRUVSbUtUQ2lweENoQTVuclJHYVVVa0pZWE03NA?oc=5",
    "date": "2026-12-19T00:47:22.000Z",
-   "score": 3.2,
+   "score": 3.1,
    "t": {
     "en": "Beyond oil and gas: Can renewable energy rescue Nigeria’s economy?",
     "fr": "Au-delà du pétrole et du gaz : les énergies renouvelables peuvent-elles sauver l’économie du Nigeria ?",
@@ -4423,7 +4423,7 @@
    "source": "CEOWORLD magazine",
    "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPSEFLemhiaGlvV2U0T0xrMkpscjZNT2ZFZWktc0FJOHc3Yi1VVGduWEtNN1RkNWxRaDRYVzB5OVhKdlc1M3g4UlpfQ3kyWFVUZ2NyeTFlbUJkOER5NDcwalZaazhDU2pVcDRyaElBUUtfTnZmb1c0WHVUS0lFMkxhXy1FZWlSQzhuc01J?oc=5",
    "date": "2026-12-19T05:37:02.000Z",
-   "score": 4,
+   "score": 3.9,
    "img": "https://cdn.ceoworld.biz/wp-content/uploads/2026/12/Crude-tanker.jpg",
    "t": {
     "en": "Oil Prices Diverge as Brent Ends the Week Above $90",
@@ -4437,7 +4437,29 @@
    }
   },
   {
-   "id": "n28-2026-12-18",
+   "id": "n28-2026-12-19",
+   "cat": "markets",
+   "lang": "en",
+   "title": "Natural Gas, WTI Oil, Brent Oil Forecasts – Oil Tests New Highs As Iran Attacks Tankers",
+   "source": "FXEmpire",
+   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPYkNhYUJVSFFjVHhKSEc4VjAxaFdYVEZDaE9LUFE2OVBVLXR4Smt2TlZVM0JNT1p0VmN6SE9nME4tQXA3cXNoNW14X29QVDRnby1GelF1TmZkQ1NNZUJiZEZSR2NYdmM3Z1VOcl9kRGVXenROVGwyRVFBTnp3U2g1TW1oS2Flbl84RmpCMERqZW5zR2xSYkxfdDFaZlZmbWxwX05iWkNfc0FiaUd4dXd4QjZkb2U5NmJQZEptNFBBUzBrS280eU15STFfZEk2OHM?oc=5",
+   "date": "2026-12-19T03:12:00.000Z",
+   "score": 3.8,
+   "desc": "The nearest resistance level for WTI oil is located in the $82.50 – $83.00 range. In case WTI oil manages to settle above the $83.00 level, it will head towards the next resistance at $87.00 – $87.50.",
+   "img": "https://responsive.fxempire.com/v7/_fxempire_/2026/12/crude-oil-market-illustration-13-5.jpg?width=1201",
+   "t": {
+    "en": "Natural Gas, WTI Oil, Brent Oil Forecasts – Oil Tests New Highs As Iran Attacks Tankers",
+    "fr": "Natural Gas, WTI Oil, Brent Oil Forecasts – Oil Tests New Highs As Iran Attacks Tankers",
+    "ar": "Natural Gas, WTI Oil, Brent Oil Forecasts – Oil Tests New Highs As Iran Attacks Tankers"
+   },
+   "d": {
+    "en": "The nearest resistance level for WTI oil is located in the $82.50 – $83.00 range. In case WTI oil manages to settle above the $83.00 level, it will head towards the next resistance at $87.00 – $87.50.",
+    "fr": "The nearest resistance level for WTI oil is located in the $82.50 – $83.00 range. In case WTI oil manages to settle above the $83.00 level, it will head towards the next resistance at $87.00 – $87.50.",
+    "ar": "The nearest resistance level for WTI oil is located in the $82.50 – $83.00 range. In case WTI oil manages to settle above the $83.00 level, it will head towards the next resistance at $87.00 – $87.50."
+   }
+  },
+  {
+   "id": "n29-2026-12-18",
    "cat": "bev",
    "lang": "fr",
    "title": "Dans la bataille pour le contrôle du géant des boissons Castel, de nouveaux acteurs familiaux montent au créneau",
@@ -4453,7 +4475,7 @@
    }
   },
   {
-   "id": "n29-2026-12-18",
+   "id": "n30-2026-12-18",
    "cat": "bev",
    "lang": "en",
    "title": "Blair McDougall rejects provisional 65% PET import safeguard over inflation risk",
@@ -4468,7 +4490,7 @@
    }
   },
   {
-   "id": "n30-2026-12-19",
+   "id": "n31-2026-12-19",
    "cat": "bev",
    "lang": "en",
    "title": "This day in history: First woman president of Spokane NAACP said minorities faced employment, housing discrimination. Will of Spokane brewer directed fortune to Jewish charities.",
@@ -4483,7 +4505,7 @@
    }
   },
   {
-   "id": "n31-2026-12-18",
+   "id": "n32-2026-12-18",
    "cat": "bev",
    "lang": "en",
    "title": "Carlsberg India IPO To Value Brewer At $2.65 Bn; Price Band Fixed At Rs 404-Rs 425",
@@ -4498,7 +4520,7 @@
    }
   },
   {
-   "id": "n32-2026-12-18",
+   "id": "n33-2026-12-18",
    "cat": "bev",
    "lang": "en",
    "title": "Government rejects 65 per cent tariff on imported PET plastic",
@@ -4519,7 +4541,7 @@
    }
   },
   {
-   "id": "n33-2026-12-18",
+   "id": "n34-2026-12-18",
    "cat": "bev",
    "lang": "fr",
    "title": "Groupe Castel : Gregory Clerc dévoile ses ambitions pour 2027",
@@ -4535,7 +4557,7 @@
    }
   },
   {
-   "id": "n34-2026-12-18",
+   "id": "n35-2026-12-18",
    "cat": "cfo",
    "lang": "fr",
    "title": "Cemac : le Cameroun et le Gabon se concertent sur le cadre réglementaire des Caisses des dépôts",
@@ -4556,7 +4578,23 @@
    }
   },
   {
-   "id": "n35-2026-12-18",
+   "id": "n36-2026-12-18",
+   "cat": "cfo",
+   "lang": "fr",
+   "title": "CEMAC : le Cameroun et le Gabon font front sur l’avenir des Caisses des dépôts, un enjeu de 525 milliards FCFA",
+   "source": "Cameroun24",
+   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQd1lITFE1V1RvakQ1NXFQVG9FclBPSFpyTEVYODZ6b0djRWdaNHM2eUFrWHNfM05DbVpXdkhoeGJ4MnVrYWh1M2pLcktIeHZSU0lNTkNFT01vVmhmS2lhcDlaTy01b2dJdXhJVURHdmVBMFF6MDlCeURZUHNkbzdBdElBRkkxbGxUa2ZrNFNhZEVHNWJwXzB3YjJOTUM5Yk41cFVvTDFZTGN4SkVwaG5QUk05NENZZGcwbDZDMnlxbnpuM3NMeFNPakliZWxxOUpOQnpfcC1OS2pKb0dhNzQ4ZXF3?oc=5",
+   "date": "2026-12-18T07:46:15.000Z",
+   "score": 2.4,
+   "desc": null,
+   "t": {
+    "fr": "CEMAC : le Cameroun et le Gabon font front sur l’avenir des Caisses des dépôts, un enjeu de 525 milliards FCFA",
+    "en": "CEMAC : le Cameroun et le Gabon font front sur l’avenir des Caisses des dépôts, un enjeu de 525 milliards FCFA",
+    "ar": "CEMAC : le Cameroun et le Gabon font front sur l’avenir des Caisses des dépôts, un enjeu de 525 milliards FCFA"
+   }
+  },
+  {
+   "id": "n37-2026-12-18",
    "cat": "cfo",
    "lang": "fr",
    "title": "CEMAC : le Gabon fait figure de bon élève face aux difficultés financières de la Communauté",
@@ -4577,7 +4615,7 @@
    }
   },
   {
-   "id": "n36-2026-12-18",
+   "id": "n38-2026-12-18",
    "cat": "cfo",
    "lang": "en",
    "title": "Unitree Plans Cash Management for Up to $525 Million in Idle IPO Funds",
@@ -4598,7 +4636,7 @@
    }
   },
   {
-   "id": "n37-2026-12-19",
+   "id": "n39-2026-12-19",
    "cat": "lebanon",
    "lang": "en",
    "title": "Hezbollah Leads Protests Against Lebanon Government Crackdown",
@@ -4613,7 +4651,7 @@
    }
   },
   {
-   "id": "n38-2026-12-19",
+   "id": "n40-2026-12-19",
    "cat": "lebanon",
    "lang": "en",
    "title": "Syrian, Lebanese economy ministers discuss trade, investment cooperation",
@@ -4629,7 +4667,7 @@
    }
   },
   {
-   "id": "n39-2026-12-17",
+   "id": "n41-2026-12-17",
    "cat": "lebanon",
    "lang": "en",
    "title": "Oil Prices Rise as US, Iran Trade Strikes, Israel Moves Further Into Lebanon",
@@ -4644,7 +4682,7 @@
    }
   },
   {
-   "id": "n40-2026-12-19",
+   "id": "n42-2026-12-19",
    "cat": "lebanon",
    "lang": "en",
    "title": "Lebanon Workers: Maternity & Paternity Leave Now",
@@ -4659,7 +4697,7 @@
    }
   },
   {
-   "id": "n41-2026-12-19",
+   "id": "n43-2026-12-19",
    "cat": "lebanon",
    "lang": "en",
    "title": "Uprooted olive trees, unbroken roots: Southern Lebanon’s struggle to preserve land and memory amid Israeli aggression",
@@ -4674,7 +4712,7 @@
    }
   },
   {
-   "id": "n42-2026-12-19",
+   "id": "n44-2026-12-19",
    "cat": "lebanon",
    "lang": "en",
    "title": "The End of Lebanon",
@@ -4689,7 +4727,7 @@
    }
   },
   {
-   "id": "n43-2026-12-19",
+   "id": "n45-2026-12-19",
    "cat": "lebanon",
    "lang": "en",
    "title": "Recovery efforts gather pace in Lebanon’s Nabatieh Al-Fawqa to bring displaced residents home",
@@ -4704,23 +4742,29 @@
    }
   },
   {
-   "id": "n44-2026-12-19",
+   "id": "n46-2026-12-18",
    "cat": "lebanon",
    "lang": "en",
-   "title": "Israeli army says 3 rockets fired from Lebanon",
-   "source": "Yeni Safak English",
-   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPZ1h3WmI3eGwzYk90bVlqNmdUNDlvdHdfbllJYk5yRDlxWldXekhWUVlyTVB2SFhlYUQ4SDlwRWY5Szg4dldHZ3hNRFBzNk9JNWxKSzJYcm1qdzE5UG1qRVI5QnlYS2puSWJvMkwyam1vRmZNQjdHanYzOEpFV3pTX0FTS0tLbkVIblZVdl9B?oc=5",
-   "date": "2026-12-19T04:43:24.000Z",
-   "score": 1.9,
-   "img": "https://www.bing.com/th?id=ONUT.-eYG9hAIW8W5k7eyAqrpVg&pid=News&w=900&h=1200&c=7&rs=1",
+   "title": "Iran's economy is under siege, but resisting collapse",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPaHJCZkhaOTl3eGE0YVoyX0ZwLXhqd1UzaTcyblJnaFdiRFpuZVNkbEczRGtoWlNkaW1hS1JWMlk5aS1heDBpR3NtdHNPMEZSMllWZkt6MGg2UThrZkRWUk9zOGgxNDNncVJUVEFDUFk5YWoxXzZDcE5FdV9xaHlWdGU2YnQyMmt0a0lIT1VTMVlmMHRwRXBLU0UzRkRKY1NGRmpv?oc=5",
+   "date": "2026-12-18T18:22:31.000Z",
+   "score": 2,
+   "desc": "Iran’s economy has survived some of the most punishing sanctions in its history, nearly 10 months of war and a US naval blockade that has all but choked off ...",
+   "img": "https://www.bing.com/th?id=ONUT.UcZjdLdhx0jf6EVgXyYdog&pid=News&w=900&h=1200&c=7&rs=1",
    "t": {
-    "en": "Israeli army says 3 rockets fired from Lebanon",
-    "fr": "L'armée israélienne affirme que trois roquettes ont été tirées depuis le Liban",
-    "ar": "الجيش الإسرائيلي يقول إن ثلاثة صواريخ أطلقت من لبنان"
+    "en": "Iran's economy is under siege, but resisting collapse",
+    "fr": "Iran's economy is under siege, but resisting collapse",
+    "ar": "Iran's economy is under siege, but resisting collapse"
+   },
+   "d": {
+    "en": "Iran’s economy has survived some of the most punishing sanctions in its history, nearly 10 months of war and a US naval blockade that has all but choked off ...",
+    "fr": "Iran’s economy has survived some of the most punishing sanctions in its history, nearly 10 months of war and a US naval blockade that has all but choked off ...",
+    "ar": "Iran’s economy has survived some of the most punishing sanctions in its history, nearly 10 months of war and a US naval blockade that has all but choked off ..."
    }
   },
   {
-   "id": "n45-2026-12-18",
+   "id": "n47-2026-12-18",
    "cat": "tech",
    "lang": "en",
    "title": "See How Much Nvidia Stock Is Held by Members of Congress",
@@ -4736,7 +4780,7 @@
    }
   },
   {
-   "id": "n46-2026-12-19",
+   "id": "n48-2026-12-19",
    "cat": "tech",
    "lang": "en",
    "title": "Brokers Are Selling a Chance to Collect Google’s Monopoly Money",
@@ -4751,7 +4795,7 @@
    }
   },
   {
-   "id": "n47-2026-12-19",
+   "id": "n49-2026-12-19",
    "cat": "tech",
    "lang": "en",
    "title": "Nvidia board consulted US national security officials before Huang's return",
@@ -4772,7 +4816,7 @@
    }
   },
   {
-   "id": "n48-2026-12-19",
+   "id": "n50-2026-12-19",
    "cat": "tech",
    "lang": "fr",
    "title": "L'« apocalypse des hackers » de l'IA est en marche — découvrez comment vous y préparer",
@@ -4793,7 +4837,7 @@
    }
   },
   {
-   "id": "n49-2026-12-19",
+   "id": "n51-2026-12-19",
    "cat": "tech",
    "lang": "fr",
    "title": "« Nous pensions qu’elle allait mourir » : Le bébé sauvé par de minuscules poumons de donneur",
@@ -4814,7 +4858,7 @@
    }
   },
   {
-   "id": "n50-2026-12-19",
+   "id": "n52-2026-12-19",
    "cat": "tech",
    "lang": "en",
    "title": "Second Google engineer resigns publicly amid AI concerns",
@@ -4830,7 +4874,7 @@
    }
   },
   {
-   "id": "n51-2026-12-19",
+   "id": "n53-2026-12-19",
    "cat": "tech",
    "lang": "en",
    "title": "Nvidia Selloff Puts Palo Alto Networks Stock And AI Software Growth Back On Watch",
@@ -4851,7 +4895,7 @@
    }
   },
   {
-   "id": "n52-2026-12-19",
+   "id": "n54-2026-12-19",
    "cat": "tech",
    "lang": "en",
    "title": "BANKING BOOM! Equity group hits 25 million customers, Uganda contributes 2.5 million as bank smashes 2026 target early!",
@@ -4859,7 +4903,6 @@
    "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPWFEtVEZfZ0l2X2xPTnhnTzhNWmpUWkxLQTVScGVKTXNIMEFDQkhVTjNEelM2eGh0QXhVSXJTNUlxN3l0cUY1SUN2czNwalJjZjkyODZMLUJLalprNGZGX09xVXUxa0RFbWtZRlR1eEVQSkJueElIdUo2TWRXTm40RVR6VTF4T1ZfNDF4ZWRCTjJMUTJhTmQwMWxoTlcxZjhrR1BGN2c0Z3JTWE82SnY2T2x6NndoWXp5OTcyT09xYmtnNV9BVFZRNTk0ajVGeEdqT2RJazdRTEd5VnBxQ3dlXzZB?oc=5",
    "date": "2026-12-19T13:02:26.000Z",
    "score": 2.4,
-   "desc": "Growing customer trust, digital innovation, and regional expansion drive milestone as Equity accelerates its transition from financial inclusion to economic inclusion, creating opportunities for ...",
    "img": "https://www.bing.com/th?id=ONUT.0cskJBMVKTaKEidRzd0lMA&pid=News&w=900&h=1200&c=7&rs=1",
    "t": {
     "en": "BANKING BOOM! Equity group hits 25 million customers, Uganda contributes 2.5 million as bank smashes 2026 target early!",
@@ -4877,12 +4920,13 @@
   "te soyoil: price sentence not found (using fallback)",
   "price pet_fea: fetch failed",
   "price pet_eu: fetch failed",
-  "bev: 142/238 on topic",
+  "bev: 141/238 on topic",
   "cfo: 72/111 on topic",
-  "photos: 33/54 {\"cached\":32,\"gnsig\":3,\"gnpage\":\"<!doctype html><html lang=\\\"en-US\\\" dir=\\\"ltr\\\"><head><base href\",\"othersrc\":116,\"nomatch\":41,\"empty\":22}",
-  "translated 3 new, reused 51, of 54",
-  "dedupe: 1 duplicates removed, 2 re-filed by region",
-  "edition kept (1.0 h old)"
+  "photos: 34/55 {\"cached\":32,\"othersrc\":125,\"nomatch\":43,\"empty\":20,\"gnsig\":3,\"gnpage\":\"<!doctype html><html lang=\\\"en-US\\\" dir=\\\"ltr\\\"><head><base href\"}",
+  "translate: Google unavailable, using MyMemory",
+  "translated 0 new, reused 52, of 55",
+  "dedupe: 0 duplicates removed, 2 re-filed by region",
+  "edition kept (1.2 h old)"
  ],
  "gn_cache": {
   "https://news.google.com/rss/articles/CBMitAFBVV95cUxOQ3loRTJaMm9DQmlfV1VwLXRqZzVGb3FqdEFWTURHQ0dDaUZNUnNxNHpyM1pMblQ1ekVqanotZ3hsX0FBMVVfRlFDVHJtR0g0Yl9NVzQ3amowNUlIT0ZQeXFVX2x0TVpZeTZmdy10Zlpra2RINDNxMXVhRm5qT1JQTFFuaFZqWXRMcVpUWFZFMHNpVWozSXlVWDZRM3MwS1c3RmxzYlJrbEtpbVEycE9xdGZqeDc?oc=5": {
@@ -4903,7 +4947,7 @@
   "https://news.google.com/rss/articles/CBMitgFBVV95cUxQdWEwMjRFNjFVUlVVWjNoZGxrVndiX2Q0YjJwZUFfVDN2QzNZbjJ1RzFDeXRGcUdROXVEbC05TUI2NkxidDN0SzhsUHdiN0hVRy1QRVNoNERSOFA0VTJTMlFLSXJUUmhBNUM4YUxFSnAtTWNvdzFiandCVGxJckFYYzZwaEhfRkdZT083cHducHlFUEJlcFV3Y1p1amFnQVJSZXNNaW1ZQjhYd0EwSVBWZU5TcFlvdw?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1797705570438
+   "at": 1797706162033
   },
   "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQenZPcUJlRmgzYTVxQkZoUjNaeHpuazJwN2FkdV8taVFVMWtYYmM2VnRzMU9kTk83LXIydE90OS1haVVwYWtvU01aS0ZFUmR4bXhrOXI2eUc0S2VzM25pX1JURVNpeUQzSGh1RGdTM2ZzNHl3VzlrSXNaQ2NpQWhTUlJDR0tNYklk?oc=5": {
    "v": 2,
@@ -4913,7 +4957,7 @@
   "https://news.google.com/rss/articles/CBMihAFBVV95cUxOZktWbTdQM1ZJaWlwOHZpU3dXWjlnOGMtc1VHRWtzbG5lXzRXUU1NcVhURzlxeEowRTFIWm1tY1d0SGdKSm9JVDIxWHZBdC1XbU1HRmNpb2x3Ungwb3B6MHdFUWc4ejFRdXVYaHZrRTliTTQ2ODFTQjdHY1M2cFNDd3U2N2E?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1797705570709
+   "at": 1797706162108
   },
   "https://news.google.com/rss/articles/CBMirAFBVV95cUxNeTZoQmU0dFVoRGNpbnRSMmV6aHZYRUpBWU1Yanc3eE1rUmVvRWN2VXFMNlhmdHp1U2FNSmE0VnRvZzNHdVNFcVZadU5RZ3BLR2lzamhoYTRfVWE1SUREOEstZ1h2RXBIdXBvbERvRXNLTGdsaDlveEpNYlpYUGQtWkpZUmlsOFhhcXlxT0dORThIbjFpT0tZNVhYMlVGWFNfbWh6am81WkczaXE2?oc=5": {
    "v": 2,
@@ -4928,17 +4972,17 @@
   "https://news.google.com/rss/articles/CBMigAFBVV95cUxQbVBwQTJ1a2YwU3ZrUG54R3RJRnVzYWk1YkdGM2c2U2dsUzZKYjhmUWdkYTZTanJYOWtvY1RxVEY0SWd0ck16YUdrZnRlNnBFVUxwckdUNnB5VUhkVGxJNkltN1JuVzF1SlM2SVdGcGFycHFqV1VYcVJqNThrOEJwRg?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1797705570588
+   "at": 1797706161969
   },
   "https://news.google.com/rss/articles/CBMi8wFBVV95cUxNUHJtaHBVT083VnVYQkhMTGtvdU1UWENZY0FWLXVKTC1GbmZJT25IaXpXWWVRc0lfdjZ4WHpveXlCR2ZEU2tvcjJYWnBFM0R3Z1FMWVFMbWREdFk2UnNQbGprQ0wwc1g1Y3J0NU94eXlJQjZndFl2Z214U04tVDY1SlA3U1NhMGoyOHhHWTU1ckJTQzZtNEZEMUE5bVBzZ29aOHBPd2JnTVpUV1hGN0VsbGYzT3M3Q3hwSkRtMzNudWZ6Y1JXTTdlSmpJOVVIbkFoY0dCY3NrOU1yNldhYll0dEoxd3F6Rk9qQkwyNm0weGVIT0E?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1797705570519
+   "at": 1797706162085
   },
   "https://news.google.com/rss/articles/CBMimgFBVV95cUxOZUFYVENDamFiNUxmMnlQUWNwVUFrdlJ2MU1CbVU2RDlxYlRMYnRwZDU3alpiRkZjT1ExQlVVZVFTZWFuWm1CWWttRXZvNW12bW1PNFVZYnpodThuU0Y2OU9KQWpHcTNBbDJxWDBmckM1bGFFdUd1YWViRG5feGlTeHFrSEJ5ZEVpRFozb2NLbjFzMUZfSUswMlJn0gGfAUFVX3lxTE40ZzVhLWh6aHk0akFZdWJuZ2lqdEFYM1A2dl83UnVNRUJENFRfcXYxR3VNU0M0SXpOUlUzSkpTSTJFYkgzZHh3d3hZQkhpY3l5cDgyTC1FaDFTRmgwZm1XTGhBTFZpQ3JXX2k4eDhJTkhXdDZwa0tQM3oxMUphVzFJVmZLRUVSbUtUQ2lweENoQTVuclJHYVVVa0pZWE03NA?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1797705571148
+   "at": 1797706162705
   },
   "https://news.google.com/rss/articles/CBMilwFBVV95cUxQSWdIZWdHYk1udnNjSTU5QU5Gdzl3RFRXV3ExRWIzSEhRZ3N1em8xUDltcHpmbnAzV082eUJxeU9jR2J1VUcySDA3MXN5MmM1WnZTWGpWTndCa3l2UG5XeF8yRWFrNW1EYWpNd3pmX0ctWElQaXowcHZSdUhjbC1fOEVBU2hlaXUtRnJhTTRiUlVTaTlXMDNj?oc=5": {
    "v": 2,
@@ -4958,7 +5002,7 @@
   "https://news.google.com/rss/articles/CBMiswFBVV95cUxOaW1KWkVkeGxqc0NKNC1hdFEtVjVnZG00QndsRzBjYS1MYnc4aklPb2hEN1poenF0dUViTENXY0RhMFZ0QTJEX0hpQVZfMTJ1ajhza0lSNHZBTXhOVU9oSUZVa1hSUGU2WUwtMlh5QVdiQ3kzVlpLSlFuVUNnSUlFZlJvZ1IxQkd2dUNXeWFCdjZXbE5BeExpdExEZjNQUFVHZDhDUWVKYXlXbEIydldRc19TUQ?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1797705571030
+   "at": 1797706162598
   },
   "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOUW44aDZ0N2podG1oQ3NZd1gzSTg2V2FSaENtcmNELTZybzM0dzJqMHc3djkzRDlRaTVodkVCWlE4RkpQa3JKVy1CektockNlUTlOTGFwUEFXUVBpNUpQMzJwZ25jM25LUk0zbF8xbW42eGNhRkhGSG5wVEUwSFJMMk9QVTZBdkdEbEZ4LVRGVXpaZUpzbTBhaG5SckZvdFBWeGdGU280Mkprb3VrNjFXNWU5YUNsRGFEWWh5VURZT1F4QjFFWk9Mc3UydjQwWnFjbmxERG14cWxKNkhTWHhNUg?oc=5": {
    "v": 2,
@@ -4978,7 +5022,7 @@
   "https://news.google.com/rss/articles/CBMifkFVX3lxTE1vVnFabTVieXpsQU0zb050ZHpoM2ZmX0NKSlZYUHJwRDJGdXFGT3BvRUl5eVBMZndSVjltSklSal9mZ3VMVnQ3ZG5NaXRyQnZ0UFFsOUVaU25MUkt2Q3pLbi02dVdIN01zeDU5cXE3Um9ZUW93bGpYcmk0VXBfUQ?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1797705571064
+   "at": 1797706162584
   },
   "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOanYyMjlMUTR6eGNHMXUzVm9WdWZWOU5MVlRKUkNwdHJ5dENOa0ZfZFlRWUcwT1pEOFlQSUVkT3VGaHBtSTE1NzJMUHpfY1ZIV18xN3ZYLTdwVmpnNms1cWhLTjByV191dS1pSlo2cXhlZDdTRFVPbU5hQlR4QkJSOFNLRzhhdFNQR3NGYmMwMUtHbldIaGx6LWI4YWtTRjVYR0dnY0RPNDZQemwwTHh5cTFIalJvWmNrYzRTdU50NmVTZlV4cFhIZg?oc=5": {
    "v": 2,
@@ -4998,7 +5042,7 @@
   "https://news.google.com/rss/articles/CBMimwFBVV95cUxNYmlZU1Z1OFZWXzhWek9lRXZlLVp5VDl5N0JqQUZzZ2xORGdnS04zSVJWaGExVEphX3dMQnB4NFlxLXhFUTlwS05LOFR0QTRPNHpXOGlrYTZ4Yjg3Zmt5bkdYYzJNMHh4WkJ1N3pBWHFfMkxpdEZiZkl5Y2REeE1tQ0ljWVZPWEVoZTBIOUlxR3V3aVFwMWNqZzZxSQ?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1797705571468
+   "at": 1797706162760
   },
   "https://news.google.com/rss/articles/CBMiogFBVV95cUxPM29ZQmJ6Y1lUZVBKUE8tWmFtY09JQjlUZ1duNkNZMTVDeTNzM1l3LUdiNEhYTTVlZ2JNeE5na2tWMUpHYWFsaC1pZUFlWmZ5eTNtLVRGazRNa2VvVzNUN2pIdVRVeU1ZRDdZRm01SzJqM3hLdm81TWxyTjFSbGZ5bVdwbktkWThSb25XRnF2bW5YcEEyYmpNZHBDNE9lelA5ZGc?oc=5": {
    "v": 2,
@@ -5013,17 +5057,22 @@
   "https://news.google.com/rss/articles/CBMijgFBVV95cUxNd2s5ZjRyT20xRlFWZ0tKaUdPdGhZN1VfR2d4STAtUmZuRzA5SHp6VzNjZEpoUU93ZE1sb2swcmp3UG1WZHh6T044X3R2STZpdERUVmZSbkxhZE1nQllTWlFjZXFlMnhCZDNfMWlVUHhOUGdxMHUyV0xnbnpiR3RLYWVWREhUdjZvbm5QS1dR?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1797705571561
+   "at": 1797706163075
   },
   "https://news.google.com/rss/articles/CBMiygFBVV95cUxOaDVIOVh5aEstNXVOTE9vNF9pN0RkVVV3NVFIY1lMZzVaY2h2RU1hWWpOY28zMFJUME5COUFOQmVlWjZ3V0JpOEF5N29XRTVNRURJSGl5QUs5bWNaUmt6LXdBUUR1a1VWT1pLajFyUXFNbUx2c1owT0hPT0YybUZha3UwZWJpSWZXdU5QZHgtbGh6blhqTjNta19tR1RYMklYQWxraUZ2YkZHYlJEZE13YkhpVlVQUmt4SU1scFVfZUlqS1doVUpsWUZR?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1797705571734
+   "at": 1797706163204
   },
   "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPSEFLemhiaGlvV2U0T0xrMkpscjZNT2ZFZWktc0FJOHc3Yi1VVGduWEtNN1RkNWxRaDRYVzB5OVhKdlc1M3g4UlpfQ3kyWFVUZ2NyeTFlbUJkOER5NDcwalZaazhDU2pVcDRyaElBUUtfTnZmb1c0WHVUS0lFMkxhXy1FZWlSQzhuc01J?oc=5": {
    "v": 2,
    "img": "https://cdn.ceoworld.biz/wp-content/uploads/2026/12/Crude-tanker.jpg",
    "at": 1797673523640
+  },
+  "https://news.google.com/rss/articles/CBMizwFBVV95cUxPYkNhYUJVSFFjVHhKSEc4VjAxaFdYVEZDaE9LUFE2OVBVLXR4Smt2TlZVM0JNT1p0VmN6SE9nME4tQXA3cXNoNW14X29QVDRnby1GelF1TmZkQ1NNZUJiZEZSR2NYdmM3Z1VOcl9kRGVXenROVGwyRVFBTnp3U2g1TW1oS2Flbl84RmpCMERqZW5zR2xSYkxfdDFaZlZmbWxwX05iWkNfc0FiaUd4dXd4QjZkb2U5NmJQZEptNFBBUzBrS280eU15STFfZEk2OHM?oc=5": {
+   "v": 2,
+   "img": "https://responsive.fxempire.com/v7/_fxempire_/2026/12/crude-oil-market-illustration-13-5.jpg?width=1201",
+   "at": 1797706163214
   },
   "https://news.google.com/rss/articles/CBMi-AFBVV95cUxOa3hmUGVrNVlDS2sxNmRBZWFmd1VEUzBqVU5jMzAxMExEbi10MWFnbDA3MldNdS1sZ2c1V091ckFrV2V0eTR0NVhHalp3d0VfeFFMOFNGTk9iQnUwU0VzWXVNZ0R0eDJxeGM4WWpXOGYtQm5NLThJTDFmLWwtQVQteFd5bGxiMFcwdjBoN1FNUmVOVmVkdzkwOWNaTXY2NFFwZUswRmgzYl8tNUhhUlVzand0b0Vha1RBLTR4T1dFc2lyVzlPOUpvUEszWTUyMEVPVTBMQTdCSE41U0UxYzMzUEUwMEJyMy12RkVzcnlqLVhIS0h6WFRmLQ?oc=5": {
    "v": 2,
@@ -5033,17 +5082,17 @@
   "https://news.google.com/rss/articles/CBMirAFBVV95cUxPLWh2dV8wVHNLVkV2YzhHWkFNVkdvdWNxMGZIb3lLdEN1RWRVSzB5T0p1eWp5N0lJRVJkOWcxTkVZNjQzdC03MHdCeGphR29RenNYeE1DOUxyVWlqUjdaWHd1YUt3RGVHMVJDU0NIbzM4cmRaZ0JyRlVSRWJHeGRDTFhkSUpQT3RQQVc2MzZwNThpSFdVcmZpX29RdGhVT2RCT0tZOEN3bDBSNXN1?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1797705571851
+   "at": 1797706163251
   },
   "https://news.google.com/rss/articles/CBMingFBVV95cUxOUG44ZzFiVVVaS3dXWmxHZE1Jc1ZGN1QyZHZyZkVpZkhfbGVuT2VpSkE0bEFlMUkzVGtxSUd1cFFWZ2FEVTgtWVpiRGxhVS0xM0FOYnp2SmxVaTFiUXBNb0hsUlJJX25sVmVKb1RjVF9OdFdHZjdJRXl0MmtLT09WRkhENlFpTVFVMmFMMWhUVTh5ZkNOd3BXWG41dVE4Zw?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1797705572075
+   "at": 1797706163534
   },
   "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNRlg3dXMwb3paSzYtZjc1cWxCTUY5azZhT1J3cDBRZnAtbmxZTFpiOHZLUzhQSVdZU0w0OXhUS0JZVjkxdFhJMEhCdFh1N3FWa1hkWDNVOHdYbUwxdnpDR0NzYVVudzZELURnY2RzZDluVFo1S2NaTmlXWlUxT0s4Y0VkVXFSR09qN2lFVERvQVYyaUw5T2VraXBMYWRxelRTbHlONzQxeGFodUZYMkMxaXpGSHBWNDNXV28tdmxJOThXOFFlU3RqVjRsS2k0ck5jakJv?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1797705572170
+   "at": 1797706163685
   },
   "https://news.google.com/rss/articles/CBMid0FVX3lxTE52ZWktNHlablF3VWhYdGdsU0hiNUYyankzWE5kOTI2enhUa0U2MkM3LWxQWE1QMzBBUUFGbW1xNkk1R1hJSUxNVFAyOFhocnluYUFyUVA2NUJjZjd5QnVReWtSc0FnNU5rRzJfclVHTDZlSjJNR18w?oc=5": {
    "v": 2,
@@ -5060,6 +5109,11 @@
    "img": "https://www.investiraucameroun.com/media/k2/items/cache/959cc3a3aa19b271a848d58117e50cfe_L.jpg",
    "at": 1797582581248
   },
+  "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQd1lITFE1V1RvakQ1NXFQVG9FclBPSFpyTEVYODZ6b0djRWdaNHM2eUFrWHNfM05DbVpXdkhoeGJ4MnVrYWh1M2pLcktIeHZSU0lNTkNFT01vVmhmS2lhcDlaTy01b2dJdXhJVURHdmVBMFF6MDlCeURZUHNkbzdBdElBRkkxbGxUa2ZrNFNhZEVHNWJwXzB3YjJOTUM5Yk41cFVvTDFZTGN4SkVwaG5QUk05NENZZGcwbDZDMnlxbnpuM3NMeFNPakliZWxxOUpOQnpfcC1OS2pKb0dhNzQ4ZXF3?oc=5": {
+   "v": 2,
+   "img": null,
+   "at": 1797706164278
+  },
   "https://news.google.com/rss/articles/CBMiugFBVV95cUxQWU1TYkhxYTBzWFA5eEtEN0xMblR6RVR1Vm4xXzJaYklQZkNQQUZUdmNxZ0E0QWxXQXdJNlNwVHFlbUV6MzZMcDg1M2taSXdWaXU3bjRpWUg4V3E2aDEycGwxdTBSR0psUDFBX3M4UXZlNVhCQjJ6N3RJWlZVNTNteEVyaEhUZ0ZCTHV3WmVmWFNqeWVwSnZSdS1Ua0w5bU4wQkpNdVBoTXVvMkdyRDU5WHc2aWtzaXVhREE?oc=5": {
    "v": 2,
    "img": "https://www.gabonreview.com/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-18-at-06.29.39-1.jpeg",
@@ -5073,7 +5127,7 @@
   "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE4yb1BlemozZ3ZsYWtJWEpTSVhlRFRlREhPY1FZdTJscG9YWTV2Q0ItX3JsckNvQ3dsMVBiaXZnZUZLbWdLWFNhdERmbTh0bEd5SWJSVTNaTXdFbEh1QnlYbkU1YXBILW8?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1797705572717
+   "at": 1797706163835
   },
   "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5lZUhwbGZ2eEVIMmREUEhPT3JJMFA1WS0tSVhNRnR2bzZzaGU2V0VTUktLSnh2VE9jRkc4dzR3dTlyOE5jUkd6bGt0SG0?oc=5": {
    "v": 2,
@@ -5083,32 +5137,32 @@
   "https://news.google.com/rss/articles/CBMipwFBVV95cUxQOVJQY1ltUFNqWkdiSGxyTHluMk91TzRuQS1keU8xWEE5dHFEZ29BMnlYTUJ6azl1WlN1REQ3cWg4dTBmaHVZRWFqYXV6UloycThYSHRPdGh3ei14VXV3eC1XZDdJRnNGNU9qalhkSWtwVWprZjRTcmJ3VXk3ZktBQnhXc0JzSzVLSGp5djhWamE1WXZHTnQ4QUNvNS1mX284RE96cW1uUQ?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1797705572709
+   "at": 1797706164196
   },
   "https://news.google.com/rss/articles/CBMivgFBVV95cUxNQzA3YVdHRjk2dGpzenNFT0FXdnEydUlXMGNFenpNRkZBcnI2NHVkRWh1Sl9rZ1pNeTczdlZEQkh2eklmdTU5ZkVhSHNhRUF5M2prUmd1dUtMcC1NOXdyUEprV2kyX29sVkhuWHB1LVlRQTdySVRxcW5TVnVxenlOenRHc3E4Zk1RMkQ5NlpON0VZT0IxZWRiNmxaeDk4V2lPRVhRMEllTFN0bUtiV0t5aTlJcjFDbDVuMzRNcVl3?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1797705572935
+   "at": 1797706164222
   },
   "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQRVZXUVFzbjF0SnlScWEtUXZGamNaSTdIVkJkWGhuZVZiVGVEa25ic3k0dk55aG5BSllVTUtCS1F5SXFoTy04WTQyTVBJOEZTQ2hGaklzTDlyYmpXRHQtUE9iUmpuYU1QWmlCdXJ6ek55V0pqQ1h3NWhLTFk4b21Fd0ZHTXdrYzdhMlIzeXkzRzVzbndRcEVaVy1MTmRTcXVvblZfaDZ1c1NGaXBsSDBTZzJWaXpxOUZLUk9HUkpGSGdEVXMxNGtQNnltei1kNWlnSDNIc2F2LXNidllmQVRoXw?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1797705573249
+   "at": 1797706164342
   },
   "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9RSDhIbkJURGZiaWRtaFJ1TWNpb1UyN2QwcHVKdWlHeFJ4QlVPRE9YdFhhUHYyalFRLV9MR3hROG42OUZLVndwb18wSzJOa1VwYW1xUXZEMllOSjkydVZXaUhxMA?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1797705573302
+   "at": 1797706164674
   },
   "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQeG9QTEgtMXRobEdMMGpfWF9MNGVqYVpYcjhOWGNhS0t4T0VESHlYc0w5SzJHZ2JnaWFZQXl0aGRMT0YxNjlaVUZKLXNrMHZicndwSVlYTlMxYmxIcDBNV2lHTndnWFFsMVhNMndrZGhQbGViNFlRX1JBSEtIYl93LS12aVpDZnZCWDlPa0d0T0hRYXpHc2dWQi00eUd1SlR0OC1oQ1BxOUZ1MGZQSWFaMFNVVXV1bG9oblk1bUNVVFhzUThxbmM3YW51akF5N1pqYkF2WG9tTGs1c2c?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1797705573497
+   "at": 1797706164701
   },
-  "https://news.google.com/rss/articles/CBMijgFBVV95cUxPZ1h3WmI3eGwzYk90bVlqNmdUNDlvdHdfbllJYk5yRDlxWldXekhWUVlyTVB2SFhlYUQ4SDlwRWY5Szg4dldHZ3hNRFBzNk9JNWxKSzJYcm1qdzE5UG1qRVI5QnlYS2puSWJvMkwyam1vRmZNQjdHanYzOEpFV3pTX0FTS0tLbkVIblZVdl9B?oc=5": {
+  "https://news.google.com/rss/articles/CBMiowFBVV95cUxPaHJCZkhaOTl3eGE0YVoyX0ZwLXhqd1UzaTcyblJnaFdiRFpuZVNkbEczRGtoWlNkaW1hS1JWMlk5aS1heDBpR3NtdHNPMEZSMllWZkt6MGg2UThrZkRWUk9zOGgxNDNncVJUVEFDUFk5YWoxXzZDcE5FdV9xaHlWdGU2YnQyMmt0a0lIT1VTMVlmMHRwRXBLU0UzRkRKY1NGRmpv?oc=5": {
    "v": 2,
-   "img": "https://www.bing.com/th?id=ONUT.-eYG9hAIW8W5k7eyAqrpVg&pid=News&w=900&h=1200&c=7&rs=1",
-   "at": 1797703460411
+   "img": "https://www.bing.com/th?id=ONUT.UcZjdLdhx0jf6EVgXyYdog&pid=News&w=900&h=1200&c=7&rs=1",
+   "at": 1797706164751
   },
   "https://news.google.com/rss/articles/CBMiowFBVV95cUxQSEFtcDRjclVUY3g0SmowNTJVN2hfSzZzREVRdTBaVk5WU3ZaVE5idUhuMl9LeGN3QlJ4SVRkckpUb0FYTFdPZDB4UVdkeVZ1MzE3N0tKamIxRng2WDg5OXVvMFl6NFlLbHgyMFdnb0FyaXExLTZuTFdHYkJNSHNaR1pJR2V1b0Ezb3JYWWVscm9pcG5vMk5NUnM1dnBQQVltdHJZ?oc=5": {
    "v": 2,
@@ -5118,7 +5172,7 @@
   "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQa3BEVDNmdWJtbWhVX1J3Z0dnLTM0aUdPc0h6SngtczdvX2U0UHlvVnI4NW9ZZGdyT2pSQm9tR1lDOGx3NjloNFBzU0xyMFFNQXlPMHpWTXVZeExRalFBeWI1WFh1bE02TUZGcTR4bnZvdHJWaWI1amg0aXdYdzA2bnlsLVVVX3VaQmhmZkdpclk3X1ZXZFJVc2tsUUhWQ0NONElpblZUUVotejhuOWRWTjZqcVF5TnNT?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1797705573884
+   "at": 1797706164831
   },
   "https://news.google.com/rss/articles/CBMivwFBVV95cUxPZ2J2X3lSUzFUUGRYT1d5U1ZuTGx1YjJEMWJvV3VqNThaYzloZ0pEbUVUV2dndDdodUVqQnlRZXJhTzB1TWZuTnU0bTg3ZWlKZVBmTzRlUzE5c1l4dXFLWHJ2cmh4ZDdDSktWR0dFMVFCeHpVN3NHMmM4TVluVzA4QnMtSC1MUjJhUVFJdEo3WWM3bnZGY1NGUDNrTUUwWll3WjF5WWJab0w2bWJDX2VRYzVWQXg5VU84VDdqUFJpNA?oc=5": {
    "v": 2,
