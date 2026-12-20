@@ -22,8 +22,8 @@
     "ok": true
    },
    "bev": {
-    "fresh": 1,
-    "total": 4,
+    "fresh": 2,
+    "total": 5,
     "ok": false
    },
    "cfo": {
@@ -43,11 +43,11 @@
    }
   },
   "markets_ok": 11,
-  "markets_total": 11,
+  "markets_total": 13,
   "translate": "google",
   "static_days": 83
  },
- "generated_at": "2026-12-20T18:49:28.005Z",
+ "generated_at": "2026-12-20T19:28:44.063Z",
  "follow": [
   "BEAC",
   "CEMAC",
@@ -883,6 +883,40 @@
    },
    "source": "Zhengzhou Commodity Exchange via Sina Finance",
    "url": "https://finance.sina.com.cn/futures/quotes/PR0.shtml"
+  },
+  {
+   "id": "pet_fea",
+   "group": "pack",
+   "name": "PET bottle grade — FOB Far East Asia",
+   "unit": "USD/t · weekly",
+   "dp": 0,
+   "cost": 1,
+   "value": 1170,
+   "prev": 1110,
+   "change_pct": 5.405405405405405,
+   "date": "2026-12-02",
+   "low": 1150,
+   "high": 1190,
+   "series": [],
+   "source": "Chemportal weekly polymer report",
+   "url": "https://www.chemportal.com.tr/markets/polymers.html"
+  },
+  {
+   "id": "pet_eu",
+   "group": "pack",
+   "name": "PET bottle grade — NW Europe delivered",
+   "unit": "USD/t · weekly",
+   "dp": 0,
+   "cost": 1,
+   "value": 1493.6520099639893,
+   "prev": 1493.6520099639893,
+   "change_pct": 0,
+   "date": "2026-12-04",
+   "low": 1488.3175384998322,
+   "high": 1498.9864814281464,
+   "series": [],
+   "source": "Chemportal weekly polymer report",
+   "url": "https://www.chemportal.com.tr/markets/polymers.html"
   }
  ],
  "static_rates": [
@@ -3955,28 +3989,7 @@
    }
   },
   {
-   "id": "n4-2026-12-19",
-   "cat": "worldwide",
-   "lang": "en",
-   "title": "In an AI Debt Deluge, Hedge Funds Gain More Sway: Credit Weekly",
-   "source": "Bloomberg",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQcmFDYU52ZThZQ1NjdGdsYWFuZHRyMVE2ak9aVjJSVnI1dmlFRUV2bXNrNEVIZ2lBUVpGeEN1LUd6SGZyeklOREZ3eTBmc2RzWVV2RXdUTC1xU1FxREpUTmMyZlpQWnlvNjBTbnVmQlZ2UllmZ2FXTEFPTEJ5WjFkMk1RUlB1LXd0SkVScnZYekZtY3VhbDFNS0Z5SjcwbXpVZDZCZGVnSjZNb0Zza0JhOUdB?oc=5",
-   "date": "2026-12-19T20:00:00.000Z",
-   "score": 3.5,
-   "img": "https://www.bing.com/th?id=ONUT.gehl9mOJ4jTWGL0gSgoCtQ&pid=News&w=900&h=1200&c=7&rs=1",
-   "t": {
-    "en": "In an AI Debt Deluge, Hedge Funds Gain More Sway: Credit Weekly",
-    "fr": "Dans un déluge de dettes liées à l’IA, les hedge funds gagnent en influence : Credit Weekly",
-    "ar": "في طوفان ديون الذكاء الاصطناعي، تكتسب صناديق التحوط المزيد من التأثير: Credit Weekly"
-   },
-   "d": {
-    "en": "Hedge funds are taking a bigger role in purchasing high-grade corporate bonds as Wall Street increasingly leans on fast-money buyers to absorb an unprecedented wave of AI debt.",
-    "fr": "Les hedge funds jouent un rôle plus important dans l’achat d’obligations d’entreprises de première qualité, alors que Wall Street s’appuie de plus en plus sur des acheteurs à court terme pour absorber une vague sans précédent de dettes liées à l’IA.",
-    "ar": "تلعب صناديق التحوط دورا أكبر في شراء سندات الشركات عالية الجودة، حيث تعتمد وول ستريت بشكل متزايد على مشتري الأموال السريعة لاستيعاب موجة غير مسبوقة من ديون الذكاء الاصطناعي."
-   }
-  },
-  {
-   "id": "n5-2026-12-20",
+   "id": "n4-2026-12-20",
    "cat": "worldwide",
    "lang": "en",
    "title": "Global Monetary Tightening — Central Banks Accelerate Rate Hikes Amid Persistent Inflation",
@@ -3991,7 +4004,7 @@
    }
   },
   {
-   "id": "n6-2026-12-20",
+   "id": "n5-2026-12-20",
    "cat": "worldwide",
    "lang": "en",
    "title": "Global rate decisions, crude oil, US inflation data likely to steer markets next week",
@@ -4007,19 +4020,46 @@
    }
   },
   {
+   "id": "n6-2026-12-19",
+   "cat": "worldwide",
+   "lang": "en",
+   "title": "In an AI Debt Deluge, Hedge Funds Gain More Sway: Credit Weekly",
+   "source": "Bloomberg",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQcmFDYU52ZThZQ1NjdGdsYWFuZHRyMVE2ak9aVjJSVnI1dmlFRUV2bXNrNEVIZ2lBUVpGeEN1LUd6SGZyeklOREZ3eTBmc2RzWVV2RXdUTC1xU1FxREpUTmMyZlpQWnlvNjBTbnVmQlZ2UllmZ2FXTEFPTEJ5WjFkMk1RUlB1LXd0SkVScnZYekZtY3VhbDFNS0Z5SjcwbXpVZDZCZGVnSjZNb0Zza0JhOUdB?oc=5",
+   "date": "2026-12-19T20:00:00.000Z",
+   "score": 3.4,
+   "img": "https://www.bing.com/th?id=ONUT.gehl9mOJ4jTWGL0gSgoCtQ&pid=News&w=900&h=1200&c=7&rs=1",
+   "t": {
+    "en": "In an AI Debt Deluge, Hedge Funds Gain More Sway: Credit Weekly",
+    "fr": "Dans un déluge de dettes liées à l’IA, les hedge funds gagnent en influence : Credit Weekly",
+    "ar": "في طوفان ديون الذكاء الاصطناعي، تكتسب صناديق التحوط المزيد من التأثير: Credit Weekly"
+   },
+   "d": {
+    "en": "Hedge funds are taking a bigger role in purchasing high-grade corporate bonds as Wall Street increasingly leans on fast-money buyers to absorb an unprecedented wave of AI debt.",
+    "fr": "Les hedge funds jouent un rôle plus important dans l’achat d’obligations d’entreprises de première qualité, alors que Wall Street s’appuie de plus en plus sur des acheteurs à court terme pour absorber une vague sans précédent de dettes liées à l’IA.",
+    "ar": "تلعب صناديق التحوط دورا أكبر في شراء سندات الشركات عالية الجودة، حيث تعتمد وول ستريت بشكل متزايد على مشتري الأموال السريعة لاستيعاب موجة غير مسبوقة من ديون الذكاء الاصطناعي."
+   }
+  },
+  {
    "id": "n7-2026-12-19",
    "cat": "worldwide",
    "lang": "en",
-   "title": "IMF Boosts Congo Loan Programs by $530 Million to Fight Ebola",
-   "source": "Bloomberg",
-   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNdkREXzBPNjZaSlMzN0o3U1BfVlJkVnhjZy1uTE9VNHI2cmpNZ2tPdEJfb0hJSUl2RDJnR0gzRm5jT2c3QlpzQzB2XzhqZnFaTXVmUkF5bzBFSHZpd3EtdjdXNUNBSGJmbHViQWgxOGY3RkNsM0hsd3RuVW1vbTVDZ3l6QWtOSWRjRmRjQldCT1EwQk8xWkxEVVNJZHd0dUlqM1hGQWY0RWdITFZQZzlXSQ?oc=5",
-   "date": "2026-12-19T10:57:43.000Z",
-   "score": 3.4,
-   "img": "https://www.bing.com/th?id=ONUT.-ysAz-7sr-w0KGhOG0jC6Q&pid=News&w=900&h=1200&c=7&rs=1",
+   "title": "Hernández de Cos to Take Over ECB Amid Economic Tensions Over Inflation, Debt and Global Crisis",
+   "source": "International Business Times",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5VWkczUGNWOFlGSWE0c29RNlRCSmxBclp6RlpOZHFVWkF4TFNMRFF3bGJzY2FLcHBmdnlsbnlFZ0dER0JPaXEtWWNNendreW1CcGxNTHk5dU5SLXJiYUJWeHZFRHpVYWVPOWNOcS1zbnE?oc=5",
+   "date": "2026-12-19T14:44:51.000Z",
+   "score": 3.3,
+   "desc": "The European Council has approved Pablo Hern&aacute;ndez de Cos as the next president of the European Central Bank, beginning in February 2027, as the eurozone faces inflation and mounting concerns over",
+   "img": "https://d.mx.ibtimes.com/en/full/1009384/pablo-hernandez-de-cos.jpg",
    "t": {
-    "en": "IMF Boosts Congo Loan Programs by $530 Million to Fight Ebola",
-    "fr": "Le FMI augmente les programmes de prêts au Congo de 530 millions de dollars pour lutter contre Ebola",
-    "ar": "صندوق النقد الدولي يعزز برامج قروض الكونغو بمبلغ 530 مليون دولار لمكافحة الإيبولا"
+    "en": "Hernández de Cos to Take Over ECB Amid Economic Tensions Over Inflation, Debt and Global Crisis",
+    "fr": "Hernández de Cos va prendre la tête de la BCE dans un contexte de tensions économiques liées à l'inflation, à la dette et à la crise mondiale",
+    "ar": "هيرنانديز دي كوس يتولى رئاسة البنك المركزي الأوروبي وسط توترات اقتصادية بشأن التضخم والديون والأزمة العالمية"
+   },
+   "d": {
+    "en": "The European Council has approved Pablo Hern&aacute;ndez de Cos as the next president of the European Central Bank, beginning in February 2027, as the eurozone faces inflation and mounting concerns over",
+    "fr": "Le Conseil européen a approuvé Pablo Hernández de Cos comme prochain président de la Banque centrale européenne, à compter de février 2027, alors que la zone euro est confrontée à l'inflation et aux inquiétudes croissantes concernant",
+    "ar": "وافق المجلس الأوروبي على تعيين بابلو هيرنانديز دي كوس رئيسًا مقبلًا للبنك المركزي الأوروبي، بدءًا من فبراير 2027، حيث تواجه منطقة اليورو التضخم والمخاوف المتزايدة بشأن"
    }
   },
   {
@@ -4044,28 +4084,7 @@
    }
   },
   {
-   "id": "n9-2026-12-20",
-   "cat": "africa",
-   "lang": "fr",
-   "title": "Les groupes bancaires panafricains les plus performants (version 2026)",
-   "source": "Jeune Afrique",
-   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxORkxDTVNpZGEzOTNDUHNTdjBDMnptanp3SjFldEowamtvajI5X0d4ck9KU05nRUJybzJtRk5uNkNFeEdGcmg5UHZKZDRnMmU2RUFDekl3MmNlTl9TOU51RTZ2RVlpSTdfY0tvVEVqcjhtR1hRSFBDRFA0alh6RnJCWXBpUFFfczZQZnZR?oc=5",
-   "date": "2026-12-20T09:14:09.000Z",
-   "score": 3.2,
-   "img": "https://prod.cdn-medias.jeuneafrique.com/cdn-cgi/image/q=auto,f=auto,metadata=none,width=1280,height=720,fit=cover,gravity=0.1311x0.2799/https://prod.cdn-medias.jeuneafrique.com/medias/2026/10/28/jad20261028-300-finance-ouverture-groupes-panafricains-plus-performants.jpg",
-   "t": {
-    "fr": "Les groupes bancaires panafricains les plus performants (version 2026)",
-    "en": "The best performing pan-African banking groups (2026 version)",
-    "ar": "أفضل المجموعات المصرفية الأفريقية أداءً (إصدار 2026)"
-   },
-   "d": {
-    "fr": "Réglementation resserrée, insécurité au Sahel, taux d’épargne négatif… La hiérarchie de notre classement 2026 des 22 groupes bancaires panafricains a été dictée par la capacité des directions générales à s’adapter aux vents…",
-    "en": "Tightened regulations, insecurity in the Sahel, negative savings rate... The hierarchy of our 2026 ranking of the 22 pan-African banking groups was dictated by the ability of general management to adapt to the winds...",
-    "ar": "تشديد اللوائح، وانعدام الأمن في منطقة الساحل، ومعدل الادخار السلبي... تم تحديد التسلسل الهرمي لتصنيفنا لعام 2026 للمجموعة المصرفية الأفريقية الـ 22 من خلال قدرة الإدارة العامة على التكيف مع الرياح..."
-   }
-  },
-  {
-   "id": "n10-2026-12-19",
+   "id": "n9-2026-12-19",
    "cat": "africa",
    "lang": "fr",
    "title": "Europe-Maghreb : le prix de l’asymétrie",
@@ -4086,7 +4105,7 @@
    }
   },
   {
-   "id": "n11-2026-12-19",
+   "id": "n10-2026-12-19",
    "cat": "africa",
    "lang": "en",
    "title": "IMPI Lauds Nigeria’s 4.99% Q3 GDP Surge, 53% Dollar Rebound",
@@ -4101,7 +4120,7 @@
    }
   },
   {
-   "id": "n12-2026-12-20",
+   "id": "n11-2026-12-20",
    "cat": "africa",
    "lang": "fr",
    "title": "Côte d’Ivoire : le banquier Tidjane Thiam rattrapé par le contentieux de sa nationalité",
@@ -4117,7 +4136,7 @@
    }
   },
   {
-   "id": "n13-2026-12-20",
+   "id": "n12-2026-12-20",
    "cat": "africa",
    "lang": "fr",
    "title": "Kenya : face à William Ruto, Rigathi Gachagua fait monter les enchères",
@@ -4125,6 +4144,8 @@
    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOZDlxNk1fbkdSWlFUR0xoSlFnTHgyUGFZZktrcTB6LXJkRkRHWm5QTEUzYTBGcTB0NDllUTNIRlBZelNDVnhzRno5dnVlc1I0UnAxWVZmTXl5M19QR1BCck12MHJQOWhqQWVXQ2NDcDlrbVRnYzlXekJ0ZzdaOHFzWUpRTjc3QkxlS2NnYnUwazlBSUZtN0paLXI4NFZ1cHBwTTkwaEx2cjY0MW5BZkFZVTZvaXV1UQ?oc=5",
    "date": "2026-12-20T13:02:54.000Z",
    "score": 2.5,
+   "desc": "Entre espoir d’inverser sa destitution et émergence de nouvelles figures, Rigathi Gachagua retarde la désignation du candidat de l’opposition. L’ancien vice-président entend garder la main en vue de la présidentielle de 2027.",
+   "img": "https://prod.cdn-medias.jeuneafrique.com/cdn-cgi/image/q=auto,f=auto,metadata=none,width=1280,height=720,fit=cover/https://prod.cdn-medias.jeuneafrique.com/medias/2026/12/17/jad20261217-ass-rigathi-gachagua.jpg",
    "t": {
     "fr": "Kenya : face à William Ruto, Rigathi Gachagua fait monter les enchères",
     "en": "Kenya: against William Ruto, Rigathi Gachagua raises the stakes",
@@ -4132,7 +4153,7 @@
    }
   },
   {
-   "id": "n14-2026-12-20",
+   "id": "n13-2026-12-20",
    "cat": "africa",
    "lang": "fr",
    "title": "Guinée : comment le fer de Simandou peut redessiner la structure des exportations",
@@ -4153,7 +4174,7 @@
    }
   },
   {
-   "id": "n15-2026-12-20",
+   "id": "n14-2026-12-20",
    "cat": "africa",
    "lang": "fr",
    "title": "De Niamey à Moscou, qui est resté fidèle à Kemi Seba après son incarcération en Afrique du Sud ?",
@@ -4168,6 +4189,28 @@
    }
   },
   {
+   "id": "n15-2026-12-20",
+   "cat": "africa",
+   "lang": "fr",
+   "title": "En Guinée équatoriale, libération de Ruslan Obiang Nsue",
+   "source": "Jeune Afrique",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPaW9SSUdxZzJCaTlOV2l4X0pXLUpYUzRjaTh6YkUwSHdEd0lSaGxUYkFSQ0hyVDduaUlRM3J4cF9BanFVNVR3Z1VEVkFjclZnUG5fN1F4SkhoRHZRdVREMzJ3THE0angxcWt4WkRIZEtqMUpaMVdnbnRBLURzVHhTWTRsc0Q4Mzh3Ujg5OW5EdnBrQUdjVENUZGhKM2dDcWdIRHdxZw?oc=5",
+   "date": "2026-12-20T10:07:35.000Z",
+   "score": 2.5,
+   "desc": "Le fils du président Obiang avait été condamné à six ans d’emprisonnement en août 2025 pour avoir vendu illégalement un avion de la compagnie nationale, Ceiba Intercontinental. Incarcérés dans le cadr ...",
+   "img": "https://www.bing.com/th?id=ONUT.qx30XHoo7nFGMfKw9s13kg&pid=News&w=900&h=1200&c=7&rs=1",
+   "t": {
+    "fr": "En Guinée équatoriale, libération de Ruslan Obiang Nsue",
+    "en": "In Equatorial Guinea, release of Ruslan Obiang Nsue",
+    "ar": "وفي غينيا الاستوائية، إطلاق سراح رسلان أوبيانغ نسو"
+   },
+   "d": {
+    "fr": "Le fils du président Obiang avait été condamné à six ans d’emprisonnement en août 2025 pour avoir vendu illégalement un avion de la compagnie nationale, Ceiba Intercontinental. Incarcérés dans le cadr ...",
+    "en": "President Obiang's son was sentenced to six years' imprisonment in August 2025 for illegally selling a plane from the national airline, Ceiba Intercontinental. Incarcerated within the framework...",
+    "ar": "حُكم على نجل الرئيس أوبيانغ بالسجن لمدة ست سنوات في أغسطس/آب 2025 بتهمة بيع طائرة تابعة لشركة الطيران الوطنية سيبا إنتركونتيننتال بشكل غير قانوني. مسجون في إطار..."
+   }
+  },
+  {
    "id": "n16-2026-12-19",
    "cat": "congo",
    "lang": "fr",
@@ -4175,7 +4218,7 @@
    "source": "Sika Finance",
    "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOUW44aDZ0N2podG1oQ3NZd1gzSTg2V2FSaENtcmNELTZybzM0dzJqMHc3djkzRDlRaTVodkVCWlE4RkpQa3JKVy1CektockNlUTlOTGFwUEFXUVBpNUpQMzJwZ25jM25LUk0zbF8xbW42eGNhRkhGSG5wVEUwSFJMMk9QVTZBdkdEbEZ4LVRGVXpaZUpzbTBhaG5SckZvdFBWeGdGU280Mkprb3VrNjFXNWU5YUNsRGFEWWh5VURZT1F4QjFFWk9Mc3UydjQwWnFjbmxERG14cWxKNkhTWHhNUg?oc=5",
    "date": "2026-12-19T10:58:28.000Z",
-   "score": 4.1,
+   "score": 4,
    "img": "https://www.sikafinance.com/i/info/b/BRVMC0_3fffb83f-12b6-404a-9af9-6b7e6e161a03_b.jpg",
    "t": {
     "fr": "CEMAC : La collecte de la taxe communautaire plafonne à 17 milliards FCFA sur 50 milliards attendus en 2026",
@@ -4405,16 +4448,16 @@
    "id": "n28-2026-12-20",
    "cat": "bev",
    "lang": "en",
-   "title": "The Coca-Cola Company (KO.SN) Analyst insights, Price targets and Recommendations",
-   "source": "Yahoo Finance Australia",
-   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5wNXFFME4tSnR5OVk0ZW54cDVrWVVHMzJHRXdUZEtfcV8tbHhtdlBBMU1FdmktZ3pTNGh1aVpGM3lROTkyd3lVTUZoTFJ3cENDQ0psWWNzczBIZHZ6QzFFejY1ZjNkdGg4VXc?oc=5",
-   "date": "2026-12-20T08:14:46.000Z",
+   "title": "The Coca-Cola Company (KO.SN) Analyst Insights, Price Targets & Recommendations - Yahoo Finance",
+   "source": "Yahoo! Finance Canada",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5ZcEpVSUZrZjVVZFcwZHdCclZ3N1U4b2QtZ2xOd1BHVFgyaTF5d0xEYmdCS2FCZmdXWXNTcGxvXzVsWnFsX1ZjVEdSb093MDR5Q0tJNXVZMVAyVWFONVBQZUpPOWV3M1hOTEE?oc=5",
+   "date": "2026-12-20T08:08:42.000Z",
    "score": 1.7,
    "desc": "Coca-Cola's latest analyst update includes a slightly higher fair value estimate, with the core valuation moving from US$97.42 to US$99.64. Many recent research notes link this uplift to Q3 2026 ...",
    "t": {
-    "en": "The Coca-Cola Company (KO.SN) Analyst insights, Price targets and Recommendations",
-    "fr": "The Coca-Cola Company (KO.SN) Perspectives des analystes, objectifs de prix et recommandations",
-    "ar": "رؤى محلل شركة كوكا كولا (KO.SN) وأهداف الأسعار والتوصيات"
+    "en": "The Coca-Cola Company (KO.SN) Analyst Insights, Price Targets & Recommendations - Yahoo Finance",
+    "fr": "The Coca-Cola Company (KO.SN) Perspectives, objectifs de prix et recommandations des analystes - Yahoo Finance",
+    "ar": "رؤى المحللين لشركة Coca-Cola (KO.SN) وأهداف الأسعار والتوصيات - Yahoo Finance"
    },
    "d": {
     "en": "Coca-Cola's latest analyst update includes a slightly higher fair value estimate, with the core valuation moving from US$97.42 to US$99.64. Many recent research notes link this uplift to Q3 2026 ...",
@@ -4455,34 +4498,34 @@
    "img": "https://thumb.spokesman.com/_WabPgOjRdHMd5k_xNTZET89oJk=/2400x1260/smart/filters:format(jpeg):fill(white)/media.spokesman.com/photos/2026/12/15/6b21d4b0d0e97.image.png"
   },
   {
-   "id": "n31-2026-12-19",
+   "id": "n31-2026-12-20",
+   "cat": "cfo",
+   "lang": "en",
+   "title": "Colony Bankcorp CFO buys $8,350 in company stock By Investing.com",
+   "source": "Investing.com UK",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQSktaYmkxT1BpQ2hyeUFjWUd1ODJnVXlZcXB3QWxWVmo3dEVZT0NTbmJHbFVrR21mck1rVVJSTkRpaE9rS0JFWFdGWTktRW5OUkRjQ0NYd0FwYmNFYVNIVjlQeUdLWDNXUl9Rd0dCclUxLWc2V0l6bUpNYWhBSGFnTlZacERTblEzWmlETGViS2VJc3FocTFjS0U0Mk4wcUxsemxmRGxST1d3dWM?oc=5",
+   "date": "2026-12-20T14:32:00.000Z",
+   "score": 2.4,
+   "t": {
+    "en": "Colony Bankcorp CFO buys $8,350 in company stock By Investing.com",
+    "fr": "Le directeur financier de Colony Bankcorp achète pour 8 350 $ d'actions de la société Par Investing.com",
+    "ar": "المدير المالي لشركة Colony Bankcorp يشتري 8,350 دولارًا أمريكيًا من أسهم الشركة بواسطة Investing.com"
+   }
+  },
+  {
+   "id": "n32-2026-12-19",
    "cat": "cfo",
    "lang": "fr",
    "title": "Banque mondiale : Ajay Banga ouvre la succession de Makhtar Diop à la SFI",
    "source": "Financial Afrik",
    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNWUlEc0stb2pOOUdVc3M1MnRBRGpXMmdNWXBjQmlNakk4STFNZGE4Y1c3V0ZNVEhTbkU0VHhJWE56RXRsNUNZeEtmN2dwTnVTWGxrMWt6RERYd09Jc0pSTDhpVWs5bGdjQ1p4OV9fZXVKdjNxSUxfRVhRR3dwUjBYOXJucWdTeTZMNWNyWmpSYlVJazhTXzYzMFo0TnN2WHNVdzFZLWJ5X3A3bmdJcUVCMDVaTEI?oc=5",
    "date": "2026-12-19T13:14:59.000Z",
-   "score": 2.5,
+   "score": 2.4,
    "img": "https://www.financialafrik.com/wp-content/uploads/2026/12/IMG_7670-1200x675.jpeg",
    "t": {
     "fr": "Banque mondiale : Ajay Banga ouvre la succession de Makhtar Diop à la SFI",
     "en": "World Bank: Ajay Banga opens the succession of Makhtar Diop to the IFC",
     "ar": "البنك الدولي: أجاي بانجا يفتتح خلافة مختار ديوب في مؤسسة التمويل الدولية"
-   }
-  },
-  {
-   "id": "n32-2026-12-20",
-   "cat": "cfo",
-   "lang": "en",
-   "title": "Colony Bankcorp CFO buys $8,350 in company stock",
-   "source": "Investing.com",
-   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQUEFXa1BJTjNGMFZkaXFwemFJaGxHZ0VkTURHVUhMdGx3anZXcFR5Q2xxR3NOdTM3aEhvT2ExVEs4VFdGRXd0LU8yRWhpVDU4Q1BFNDFlcjQ1RWpOQmhQRVRxTVFGa0VRTDcyN1F5aE5TeDJ2VWVEVy1tV3NwWlpXaXRwVEJpYjJqeXdSZ1ZWUE5MV3FfNzM0YlNRcWl6TUo2b3ZmTDNuZmtCUWNGenV1dw?oc=5",
-   "date": "2026-12-20T14:49:37.000Z",
-   "score": 2.4,
-   "t": {
-    "en": "Colony Bankcorp CFO buys $8,350 in company stock",
-    "fr": "Le directeur financier de Colony Bankcorp achète pour 8 350 $ d'actions de la société",
-    "ar": "يشتري المدير المالي لشركة Colony Bankcorp ما قيمته 8,350 دولارًا من أسهم الشركة"
    }
   },
   {
@@ -4517,29 +4560,7 @@
    }
   },
   {
-   "id": "n35-2026-12-20",
-   "cat": "lebanon",
-   "lang": "en",
-   "title": "Strait of Hormuz energy flows recover to 80%, Iranian oil remains blocked: Rubio",
-   "source": "The Economic Times",
-   "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxNSkNkejZCTEpHd1kzLXZtX2Npb3puZXdRRFJhenhTaGc2cE12OVhCWElSNVJyZk5sREtsQUpyWnpsTWJLZzcxbVFOSmw1UWtQX3ZzUFZ3bk1VM01URTM1UXVsNlFjU0t4QlI1OWJjM1Z0Q0ZuWFpkdnZSdUdhUDBROUFLMFFEVVItanhNRDFwb2QwaGFEY0JDNWRSbFRLSWF1Z3U5am80Q01jRGR5OGlISTk1YXh1blJqWks1c3Nzc1BhLUVsUlJaYlR1OTc4ODdtRVhxVTN5RExxQlJVbVJMZGZKTlN1U3NWZFpxLUVHNGJ0UWRZaWtPWEFR0gH_AUFVX3lxTE8xRkgtN1dZUkpkbkplSEN5cWxFUzhqOXBIUXY1Mlo0MG5uWkh6R0tQMGxxMGk2VlJhemZldmNNanhqY1Z2RWoyRUpaQkYwX1VaVnNjbDhHYkVyb2UtT25wUThpSEdTX2ptYzZlQVRuUnhXS0FqR3RPcUVXQXNQR2pXUHlfYUhuMEdXelZKdWRaYTV5WDVBVFpjUlMxRk9GX1BvVzZqLU1vaXNfb2NqcVlmTEFFaWtXaTlYX01QRGtTaURQS0tkd2QxRW5ZRXBJOU5kTzFXOGt3V1QydllzQ2pHWkVfXy1uN3MzUTMyV1VyWFFzeVp3UTVYTjJQSTh6UQ?oc=5",
-   "date": "2026-12-20T05:47:50.000Z",
-   "score": 2.7,
-   "desc": "Marco Rubio said Strait of Hormuz energy shipments had recovered to 80% of normal levels. Iranian oil remained unable to leave, while other supplies continued moving freely through the waterway. Rubio credited Trump and US…",
-   "img": "https://img.etimg.com/thumb/width-1200,height-900,imgsize-79044,resizemode-75,msid-136890241/news/international/world-news/rubio-says-strait-of-hormuz-energy-flows-recover-to-80-iranian-oil-remains-blocked.jpg",
-   "t": {
-    "en": "Strait of Hormuz energy flows recover to 80%, Iranian oil remains blocked: Rubio",
-    "fr": "Les flux énergétiques du détroit d'Ormuz reviennent à 80%, le pétrole iranien reste bloqué (Rubio)",
-    "ar": "تدفقات الطاقة في مضيق هرمز تتعافى إلى 80% والنفط الإيراني لا يزال محجوبا: روبيو"
-   },
-   "d": {
-    "en": "Marco Rubio said Strait of Hormuz energy shipments had recovered to 80% of normal levels. Iranian oil remained unable to leave, while other supplies continued moving freely through the waterway. Rubio credited Trump and US…",
-    "fr": "Marco Rubio a déclaré que les expéditions d'énergie du détroit d'Ormuz étaient revenues à 80 % des niveaux normaux. Le pétrole iranien n’a toujours pas pu sortir, tandis que d’autres approvisionnements ont continué à circuler librement par la voie navigable. Rubio a crédité Trump et les États-Unis…",
-    "ar": "وقال ماركو روبيو إن شحنات الطاقة في مضيق هرمز تعافت إلى 80% من مستوياتها الطبيعية. وظل النفط الإيراني غير قادر على المغادرة، بينما استمرت الإمدادات الأخرى في التحرك بحرية عبر الممر المائي. ونسب روبيو الفضل إلى ترامب والولايات المتحدة..."
-   }
-  },
-  {
-   "id": "n36-2026-12-19",
+   "id": "n35-2026-12-19",
    "cat": "lebanon",
    "lang": "en",
    "title": "Egypt's foreign minister sent on regional tour amid Lebanon crisis",
@@ -4554,7 +4575,7 @@
    }
   },
   {
-   "id": "n37-2026-12-20",
+   "id": "n36-2026-12-20",
    "cat": "lebanon",
    "lang": "en",
    "title": "What will the end of the UN mission in Lebanon mean?",
@@ -4569,22 +4590,29 @@
    }
   },
   {
-   "id": "n38-2026-12-20",
+   "id": "n37-2026-12-20",
    "cat": "lebanon",
    "lang": "en",
-   "title": "Southern Lebanese Shi'ite desires peace between Israel, Lebanon",
+   "title": "I’m a Shi'ite from southern Lebanon, I want peace with Israel - opinion",
    "source": "The Jerusalem Post",
    "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE8xVHFrWUw1SHdWOTJRbmxkUUNNNHh2YjY1anpSbzEyVXhEeVZVZHFGUDZQMDkzSXBtbnhreTlCaHkyOU11Y2JpUlhZOUxlTWxGcV9RSEVsRQ?oc=5",
    "date": "2026-12-20T17:48:23.000Z",
    "score": 2,
+   "desc": "The false equivalence between Iran and Israel.",
+   "img": "https://www.bing.com/th?id=ONUT.53nQtThgL7dwcWHDepq4EA&pid=News&w=900&h=1200&c=7&rs=1",
    "t": {
-    "en": "Southern Lebanese Shi'ite desires peace between Israel, Lebanon",
-    "fr": "Les chiites du sud du Liban souhaitent la paix entre Israël et le Liban",
-    "ar": "الشيعة في جنوب لبنان يرغبون في السلام بين إسرائيل ولبنان"
+    "en": "I’m a Shi'ite from southern Lebanon, I want peace with Israel - opinion",
+    "fr": "Je suis chiite du sud du Liban, je veux la paix avec Israël - opinion",
+    "ar": "أنا شيعي من جنوب لبنان، أريد السلام مع إسرائيل - رأي"
+   },
+   "d": {
+    "en": "The false equivalence between Iran and Israel.",
+    "fr": "La fausse équivalence entre l’Iran et Israël.",
+    "ar": "التكافؤ الزائف بين إيران وإسرائيل."
    }
   },
   {
-   "id": "n39-2026-12-20",
+   "id": "n38-2026-12-20",
    "cat": "lebanon",
    "lang": "en",
    "title": "75,000 rally in Lebanon against Hezbollah disarmament",
@@ -4599,7 +4627,7 @@
    }
   },
   {
-   "id": "n40-2026-12-20",
+   "id": "n39-2026-12-20",
    "cat": "lebanon",
    "lang": "en",
    "title": "Lebanon opens northern airport, reopens Syria border crossing to boost trade and travel",
@@ -4620,7 +4648,7 @@
    }
   },
   {
-   "id": "n41-2026-12-20",
+   "id": "n40-2026-12-20",
    "cat": "lebanon",
    "lang": "en",
    "title": "Security Council Adopts Resolution to Draw Down and Withdraw UNIFIL from Lebanon",
@@ -4636,7 +4664,7 @@
    }
   },
   {
-   "id": "n42-2026-12-20",
+   "id": "n41-2026-12-20",
    "cat": "lebanon",
    "lang": "en",
    "title": "Anti-Hezbollah media voices push to split Lebanon into sectarian regions",
@@ -4651,6 +4679,21 @@
    }
   },
   {
+   "id": "n42-2026-12-20",
+   "cat": "lebanon",
+   "lang": "en",
+   "title": "Engin Özer: Lebanon faces sweeping changes and risks sliding back into civil war - EXCLUSIVE",
+   "source": "Latest news from Azerbaijan",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPeWwyVEQ2Z2FYRV9haENNN2NtZkxocUd4c0ZjY3ZyRkwzRVI3NVZqSk8xZFF5N1BrT2E0aXZicFQzMVBmM2hnb0tNWWMtN3FSelREeXNWNDNWUFVMTE5YQktQTFNidDZZb3Rzd1FiRnFpVC1HQnJqaExkRWN2aUlqSE5abWxHd0M2WV9TOGNuOHlIcVM2bFI2b0NGT2RPbUdjcGd1VmYwdk0zQXhPb1ZR?oc=5",
+   "date": "2026-12-20T12:56:11.000Z",
+   "score": 2,
+   "t": {
+    "en": "Engin Özer: Lebanon faces sweeping changes and risks sliding back into civil war - EXCLUSIVE",
+    "fr": "Engin Özer : Le Liban est confronté à des changements radicaux et risque de retomber dans la guerre civile - EXCLUSIF",
+    "ar": "إنجين أوزر: لبنان يواجه تغييرات جذرية ومخاطر الانزلاق من جديد إلى الحرب الأهلية - حصري"
+   }
+  },
+  {
    "id": "n43-2026-12-19",
    "cat": "tech",
    "lang": "en",
@@ -4659,7 +4702,6 @@
    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQTGtXTExOQzZrRjQtVDNxLTNyM0U3NUp0N19GNDl3SUctRHpkekdzQnlLMjBERExrQmdtLV9FcVFzYVlyZ09JZWJySmVPV0JxZ2FvYU9QX0phNVZZem5ueGdmY0h5YzFSR3JjZXpzOWx4RnZiVVNCSmthdS1DQ0VYM3N3Wk5WVThNRmVJRGdfN1N3SUh0UERPY1VEaHVEUUpWQ0JVU2h2QU4wYUpT?oc=5",
    "date": "2026-12-19T18:29:41.000Z",
    "score": 4,
-   "desc": "Nigeria&#x27;s telecommunications giant shares how innovation, AI and infrastructure investment are unlocking new opportunities in one of Africa&#x27; dynamic economies.",
    "img": "https://www.bing.com/th?id=ONUT.6JfQu8nxFK9xoA5tjf61zQ&pid=News&w=900&h=1200&c=7&rs=1",
    "t": {
     "en": "Focus On: Telecoms Investment Accelerating GDP Growth in Nigeria",
@@ -4717,7 +4759,6 @@
    "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1tZUpSaUMzMEVvS1F0aHNSdHI2QmZiOHdiVk9ENHZrWnRtNXIwYnFUQmxrTDhZNDFlOE5XVkMyOG5qdE9BcEZ6NGlscnFzODJPd1ZjSjlQVzVJTm15REdyWncyUmxVdWM2WmlFa0hXa2F5WjdUQ0ZYNFVn?oc=5",
    "date": "2026-12-20T18:13:00.000Z",
    "score": 2.7,
-   "desc": "OpenAI said it solved the Birch and Swinnerton-Dyer conjecture, one of math&#x27;s seven Millennium Problems.",
    "img": "https://i.insider.com/6b2803d355deaf2aeb0a8dc4?width=1200&format=jpeg",
    "t": {
     "en": "OpenAI claims another million-dollar math problem",
@@ -4755,7 +4796,6 @@
    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNQzBoOEhwU1U1anVYS2lGeEVYQU9fSzRzN2VyemlNUFhfbXZxa0M5STBzOFdISVBzTFV4RjliOTdDVlFPdWFnWHBRanRzM3MwT0pFWU1uZmVTM3NkRHNhZmJBdy0wSUJjeVJjQnBWdTRUa3pEMnI5cFB4ZDlVUnR1QnpOaWtRSlVGVVJUNF82RXBUVjZCRThqSjBVSmdNSkdtYW8yQm5NZFhHOHFRYmc?oc=5",
    "date": "2026-12-20T18:24:08.000Z",
    "score": 2.5,
-   "desc": "Republican senators stepped up their criticism of Commerce Secretary Howard Lutnick on Sunday over his department’s handling of chip export controls, questioning his explanation of how advanced Nvidia Corp. chips ended up in…",
    "img": "https://news-cdn.bindg.com/indg/assets/news/images/Fallback-image.webp",
    "t": {
     "en": "Lutnick Faces Fresh Republican Criticism Over Nvidia Chips",
@@ -4792,15 +4832,13 @@
  ],
  "log": [
   "te soyoil: price sentence not found (using fallback)",
-  "price pet_fea: fetch failed",
-  "price pet_eu: fetch failed",
-  "bev: 107/178 on topic",
+  "bev: 104/172 on topic",
   "reused 3 earlier bev stories",
-  "cfo: 77/108 on topic",
-  "photos: 33/53 {\"cached\":25,\"gnsig\":11,\"gnpage\":\"<!doctype html><html lang=\\\"en-US\\\" dir=\\\"ltr\\\"><head><base href\",\"othersrc\":105,\"nomatch\":45,\"empty\":25,\"sameStoryOtherOutlet\":3}",
+  "cfo: 76/108 on topic",
+  "photos: 34/53 {\"cached\":28,\"gnsig\":9,\"gnpage\":\"<!doctype html><html lang=\\\"en-US\\\" dir=\\\"ltr\\\"><head><base href\",\"othersrc\":75,\"nomatch\":33,\"empty\":25}",
   "translated 10 new, reused 44, of 54",
   "dedupe: 4 duplicates removed, 1 re-filed by region",
-  "edition kept (1.0 h old)"
+  "edition kept (1.7 h old)"
  ],
  "gn_cache": {
   "https://news.google.com/rss/articles/CBMirgFBVV95cUxPcEhmNDlQY1pEd2xBelRNYkxqSmFuTE91ZU9fVFFlcTNYd3FrNlkxaXNSd0Z4MFpPU3B2ZWlWb1RCcUtFUDBWbklKOVYxNHluVGVQMlR1REowVkxVNEkwZXU5aUNFU0Z6MFF4SExMdERYWUpTNHpUUHd1cG1IbTVodmMyLWxvMVU5emlxSm1CMDFSY1JoajZvTGFJQWJTTHhQWld1c0pJNlZsZ0NXS1E?oc=5": {
@@ -4821,37 +4859,32 @@
   "https://news.google.com/rss/articles/CBMihAFBVV95cUxQX05OeFJaZURzdEJZd0FxTHptaFAwLWVmQVhwN2Y2bDRUblVNeHUxYXlDUWVHX0VNSFlTX29GM1duamY2ZWFrYzUzWElhbUVYSHc1dkxjVk44U1V4bXk4cnVfeHRvb1d0NkZheXRHN0FsV3ZnMlFVT2d2UjlQamF3ZHdOZDM?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1797792437394
-  },
-  "https://news.google.com/rss/articles/CBMisgFBVV95cUxQcmFDYU52ZThZQ1NjdGdsYWFuZHRyMVE2ak9aVjJSVnI1dmlFRUV2bXNrNEVIZ2lBUVpGeEN1LUd6SGZyeklOREZ3eTBmc2RzWVV2RXdUTC1xU1FxREpUTmMyZlpQWnlvNjBTbnVmQlZ2UllmZ2FXTEFPTEJ5WjFkMk1RUlB1LXd0SkVScnZYekZtY3VhbDFNS0Z5SjcwbXpVZDZCZGVnSjZNb0Zza0JhOUdB?oc=5": {
-   "v": 2,
-   "img": "https://www.bing.com/th?id=ONUT.gehl9mOJ4jTWGL0gSgoCtQ&pid=News&w=900&h=1200&c=7&rs=1",
-   "at": 1797737962413
+   "at": 1797794787368
   },
   "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5SOWlwRUg2UWdubXZBejdOMTg4MUF5WWJ5ZGZQQWVnUUtVOGgtQmlZeUdCdlg5d0hWdU9HdHVOcV9mdHItdDJaa2gwUVlyazNFcHphVXN2MldsLXJBbnRlY3VFRQ?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1797792437405
+   "at": 1797794787371
   },
   "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPb29CSEdxT2gwTHhDUmJ2UDFoelJFajZpSWZtUXMyeFlkR0RjLXVhcW43dHNuZUU5bDZoQ0tpNm5QRkFIRS1vTl90SmFqUnJ5WVAzRng5TzR3ZUkyU2hWTy1oMU95UUlBS2R5ajdLaUNYWExhN25LYjlQSENocmczWVU4TzdpT2tpbTVCTkVKT0RLU0pnUlozeTdXTUtwQXZPUl9HZF83bzRBVlNIWHZRQTBOX0h3d2ZYN2JDVXZvOE9kQVdUZmFJZ0ctQThMb0pHSzRQWlMweUNWWU4w0gHiAUFVX3lxTE5rVVVibnJ5WWFrd184VFN2Mk1WVjNfOEdUbnF0LVlNTTF0Q2l1QW1TR19Tb0ZUV0p4aEVkVWQ1OUE1clcyRm1RNE1WalppMjdobDZZdWhMR0VCczJLLU5nMGxTdVM2V0xrWGxtWFF3UWRRRlhmYzJ4cjVDTnpLdldaM0FVSzBLZVBmaUJyYlRaeEs4aDBjOUtTLXJwUi0tOGlRbThqakdZWTRsMnRlblYyMENVckM3Wk4zZ09qWGZJM3gtVzdUR2FMby1QdU0ybWg0eXlvYmQwaEVVVGh3Ykw3dGc?oc=5": {
    "v": 2,
    "img": "https://www.bing.com/th?id=ONUT.NoTd_8eevE8zi-FNQyfwiQ&pid=News&w=900&h=1200&c=7&rs=1",
    "at": 1797792437460
   },
-  "https://news.google.com/rss/articles/CBMisAFBVV95cUxNdkREXzBPNjZaSlMzN0o3U1BfVlJkVnhjZy1uTE9VNHI2cmpNZ2tPdEJfb0hJSUl2RDJnR0gzRm5jT2c3QlpzQzB2XzhqZnFaTXVmUkF5bzBFSHZpd3EtdjdXNUNBSGJmbHViQWgxOGY3RkNsM0hsd3RuVW1vbTVDZ3l6QWtOSWRjRmRjQldCT1EwQk8xWkxEVVNJZHd0dUlqM1hGQWY0RWdITFZQZzlXSQ?oc=5": {
+  "https://news.google.com/rss/articles/CBMisgFBVV95cUxQcmFDYU52ZThZQ1NjdGdsYWFuZHRyMVE2ak9aVjJSVnI1dmlFRUV2bXNrNEVIZ2lBUVpGeEN1LUd6SGZyeklOREZ3eTBmc2RzWVV2RXdUTC1xU1FxREpUTmMyZlpQWnlvNjBTbnVmQlZ2UllmZ2FXTEFPTEJ5WjFkMk1RUlB1LXd0SkVScnZYekZtY3VhbDFNS0Z5SjcwbXpVZDZCZGVnSjZNb0Zza0JhOUdB?oc=5": {
    "v": 2,
-   "img": "https://www.bing.com/th?id=ONUT.-ysAz-7sr-w0KGhOG0jC6Q&pid=News&w=900&h=1200&c=7&rs=1",
-   "at": 1797792437540
+   "img": "https://www.bing.com/th?id=ONUT.gehl9mOJ4jTWGL0gSgoCtQ&pid=News&w=900&h=1200&c=7&rs=1",
+   "at": 1797737962413
+  },
+  "https://news.google.com/rss/articles/CBMicEFVX3lxTE5VWkczUGNWOFlGSWE0c29RNlRCSmxBclp6RlpOZHFVWkF4TFNMRFF3bGJzY2FLcHBmdnlsbnlFZ0dER0JPaXEtWWNNendreW1CcGxNTHk5dU5SLXJiYUJWeHZFRHpVYWVPOWNOcS1zbnE?oc=5": {
+   "v": 2,
+   "img": "https://d.mx.ibtimes.com/en/full/1009384/pablo-hernandez-de-cos.jpg",
+   "at": 1797794787314
   },
   "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNR3NEbFE2N3FuTEZDNzM2cjRiUnlFVUlfTkNabUlvTkRuaUJDWmJKMmx2UHR0SWkzME5QeTNFVGZJaU1hREVITTZiemlyS2FzOHJMd0hUM1NsQTRlUlNXcHZBOXc1eGxiWEtxZFFrUDJ3UFRLZ0xzaXp3czVLcUJoaVdxcjVhQW85WERYWEE0cnRkOGJTRm8wUmMzSnR0Z0tHdkJ4cXZ5eE5mNlNRNDBtT2ZwbHNabEJ4U3FDYUZXT0V0VTBVeHhWS3lUSmdqVU9iSURUbEd4NWZIMVFuYmY0R2dNWWRUNVU?oc=5": {
    "v": 2,
    "img": "https://prod.cdn-medias.jeuneafrique.com/cdn-cgi/image/q=auto,f=auto,metadata=none,width=1280,height=720,fit=cover/https://prod.cdn-medias.jeuneafrique.com/medias/2026/12/17/afp__20250531__48qt2np__v1__midres__icoastpoliticselection.jpg",
    "at": 1797666508051
-  },
-  "https://news.google.com/rss/articles/CBMiiwFBVV95cUxORkxDTVNpZGEzOTNDUHNTdjBDMnptanp3SjFldEowamtvajI5X0d4ck9KU05nRUJybzJtRk5uNkNFeEdGcmg5UHZKZDRnMmU2RUFDekl3MmNlTl9TOU51RTZ2RVlpSTdfY0tvVEVqcjhtR1hRSFBDRFA0alh6RnJCWXBpUFFfczZQZnZR?oc=5": {
-   "v": 2,
-   "img": "https://prod.cdn-medias.jeuneafrique.com/cdn-cgi/image/q=auto,f=auto,metadata=none,width=1280,height=720,fit=cover,gravity=0.1311x0.2799/https://prod.cdn-medias.jeuneafrique.com/medias/2026/10/28/jad20261028-300-finance-ouverture-groupes-panafricains-plus-performants.jpg",
-   "at": 1797789864039
   },
   "https://news.google.com/rss/articles/CBMijAFBVV95cUxOcEFXR2xKdUI3TGxjR0tDX2J3TmRhNmN4c2hTS0Y3QTIwbnM2bUNlQWhfOG4wa2xOSFhzQnFpN3JYa2NCS1lDT3lweF82VWRRRDZqdlg5QnhkV0NDVDB4ZTBPdFdiZDFaek90YmN0aENNVFZBNjNOSjhfNUtmeFppR0lyX2pVQm8xclRULQ?oc=5": {
    "v": 2,
@@ -4861,7 +4894,7 @@
   "https://news.google.com/rss/articles/CBMigAFBVV95cUxQbVBwQTJ1a2YwU3ZrUG54R3RJRnVzYWk1YkdGM2c2U2dsUzZKYjhmUWdkYTZTanJYOWtvY1RxVEY0SWd0ck16YUdrZnRlNnBFVUxwckdUNnB5VUhkVGxJNkltN1JuVzF1SlM2SVdGcGFycHFqV1VYcVJqNThrOEJwRg?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1797792437954
+   "at": 1797794787444
   },
   "https://news.google.com/rss/articles/CBMixgFBVV95cUxPRHJ5YmFWV0pxbXUzT0FDT0dOUFQ1OURDemxhcFlTamQyMjAyV3lFa2NldjFLbHNSTWtzb0JlNzk1aTkxcFkyU0Q0QXdTQm5sbjMzQjBYU0Q0UmxjbHJKNDg2V2NSVm1nY2FGczdhVU91NjN2YlpxMENIS1J3cVRIMGcyNFZBWHhLQTRVbXctOWhtUGpXVl9DRnVYWmloWkpIdTR4MFhTbDdMNENzNll1eXlrSU9nNDJpUlJFdTV0ajlTeGpBR0E?oc=5": {
    "v": 2,
@@ -4870,8 +4903,8 @@
   },
   "https://news.google.com/rss/articles/CBMitgFBVV95cUxOZDlxNk1fbkdSWlFUR0xoSlFnTHgyUGFZZktrcTB6LXJkRkRHWm5QTEUzYTBGcTB0NDllUTNIRlBZelNDVnhzRno5dnVlc1I0UnAxWVZmTXl5M19QR1BCck12MHJQOWhqQWVXQ2NDcDlrbVRnYzlXekJ0ZzdaOHFzWUpRTjc3QkxlS2NnYnUwazlBSUZtN0paLXI4NFZ1cHBwTTkwaEx2cjY0MW5BZkFZVTZvaXV1UQ?oc=5": {
    "v": 2,
-   "img": null,
-   "at": 1797792438123
+   "img": "https://prod.cdn-medias.jeuneafrique.com/cdn-cgi/image/q=auto,f=auto,metadata=none,width=1280,height=720,fit=cover/https://prod.cdn-medias.jeuneafrique.com/medias/2026/12/17/jad20261217-ass-rigathi-gachagua.jpg",
+   "at": 1797794787747
   },
   "https://news.google.com/rss/articles/CBMiywFBVV95cUxOb3p4T1RPcV9oZ005RWZMdjRlYlhqVUtPM01XU0RPVTdOSEZ1bUl3djVmQjhWT21kSDE4Vjl2SEgtMDBnQ29qYzVjUDdZMzdFRXVCcFlKQUNOSlFEQkV5RkpBbVdxOHZucnpieU5Gd1RIOXNXeG5USmxZQVRjTnRDcmVVVUVmSE5TSTNGSG1HOXJlV3ZlOFItakxYQ0ZjTVE5RV9POWlzQ0RxRURLVWZybUU4bThicEZYSTIwZjI1c0xYWlBqb3BzbWFEbw?oc=5": {
    "v": 2,
@@ -4881,7 +4914,12 @@
   "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOaTZyd2tua1o5YVFQdW5mYTZxMlFWRE00SXlRYUV6RmhiZlYxdExLdTZ1RGZ1SmE2NE03Sko5VlAtQkRWNGFtLW1PVlJ2ekIyYnYydTdvZTVOUERydVhoOXZQTVAtYUZCblJLYy1oWHZLWnN6QUoxbVRxLVNDLWdVeXFwMWV3aEpCam1BNl9xWk04NUtEWHBCSzBnekJkUkk1cTd3cl9FWlJWUXllNEN5bkFyN21WQlBEY0JNbThYRDFjLXM0WEp2LWNLR2hjZHl2VXVsZXJ0RGk?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1797792438169
+   "at": 1797794788005
+  },
+  "https://news.google.com/rss/articles/CBMipAFBVV95cUxPaW9SSUdxZzJCaTlOV2l4X0pXLUpYUzRjaTh6YkUwSHdEd0lSaGxUYkFSQ0hyVDduaUlRM3J4cF9BanFVNVR3Z1VEVkFjclZnUG5fN1F4SkhoRHZRdVREMzJ3THE0angxcWt4WkRIZEtqMUpaMVdnbnRBLURzVHhTWTRsc0Q4Mzh3Ujg5OW5EdnBrQUdjVENUZGhKM2dDcWdIRHdxZw?oc=5": {
+   "v": 2,
+   "img": "https://www.bing.com/th?id=ONUT.qx30XHoo7nFGMfKw9s13kg&pid=News&w=900&h=1200&c=7&rs=1",
+   "at": 1797794788046
   },
   "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOUW44aDZ0N2podG1oQ3NZd1gzSTg2V2FSaENtcmNELTZybzM0dzJqMHc3djkzRDlRaTVodkVCWlE4RkpQa3JKVy1CektockNlUTlOTGFwUEFXUVBpNUpQMzJwZ25jM25LUk0zbF8xbW42eGNhRkhGSG5wVEUwSFJMMk9QVTZBdkdEbEZ4LVRGVXpaZUpzbTBhaG5SckZvdFBWeGdGU280Mkprb3VrNjFXNWU5YUNsRGFEWWh5VURZT1F4QjFFWk9Mc3UydjQwWnFjbmxERG14cWxKNkhTWHhNUg?oc=5": {
    "v": 2,
@@ -4891,7 +4929,7 @@
   "https://news.google.com/rss/articles/CBMi7gFBVV95cUxPQzFDaTFXLU1MSmRERnZ3WTVDbXg2Z0h3MjdKcjh3MWszbmJVbkoydDJTTm8wcktrZ3FYR3ItS19mZ3ZyVEFOTXJ2OGs0VDlGMlpzWmFGeDRMdTFIYnNPTTRQOGxYUWkzYzhCMlFTN1p3aGd6R25HMXZabWRHV2ZlZFNIRHZuV1kyVkZDUGpSZVludU9neU8tWGRlYXRsUjFIal9jSDg3QkVTdFREZVlCQk91SGplMkNsbllDWEdkV3kxNzJzSzZXSmFTSXBCLS0tRllONnZwbXYtTkw2ZlBuUUpLZU9PakZYQ1BrVG1n0gHuAUFVX3lxTE9DMUNpMVctTUxKZERGdndZNUNteDZnSHcyN0pyOHcxazNuYlVuSjJ0MlNObzByS2tncVhHci1LX2ZndnJUQU5NcnY4azRUOUYyWnNaYUZ4NEx1MUhic09NNFA4bFhRaTNjOEIyUVM3WndoZ3pHbkcxdlptZEdXZmVkU0hEdm5XWTJWRkNQalJlWW51T2d5Ty1YZGVhdGxSMUhqX2NIODdCRVN0VERlWUJCT3VIamUyQ2xuWUNYR2RXeTE3MnNLNldKYVNJcEItLS1GWU42dnBtdi1OTDZmUG5RSktlT09qRlhDUGtUbWc?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1797792438251
+   "at": 1797794788251
   },
   "https://news.google.com/rss/articles/CBMi9wFBVV95cUxPcXlreVBtUXdlMV9jdmd0anhOcDNBMlRtX0Y4OVFCQ1NKV3I5bk83di15cGduV2MwS2tCZ2ZCblp5UDlQanFTbmZGblR3VWZiQUVGQXNsQ1hnajhvUmE1alZNN3JoQVlyU2JpSTlidC13aWxrSmRBa0FJbk1CMnByVTk2X0R5M2t3aDlkdXU5dU9YblpNQTJFcmxjTFZMV2pZVU1EOVRGMkRvQTNUd19YZkVuUnpaWl9Ic3ZlNzA4Y3BLcFFWN0tJdzd1MUp4ZHZCdWt4R0JncWx0WkZHd0hWcWpydm9LYVBDSkEyYUlqNzN5TTE2WjA0?oc=5": {
    "v": 2,
@@ -4931,7 +4969,7 @@
   "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNYkhwVGxKUl9RVk00OUh6OVVLUjdUeGtCNVcxUlRDZzZaYW1TUlBhQU1OZW9meVI3RzU3TE9QTmlITHFwNHpBeVlWZlI5MEZXZXpfTFI0d29fS2p3RzJBRWlia1pYWXBwVkZYNHdzV2JwOVNPUXBWMXE0T0hNX19RS2JpQV9CWExiaDVKSnB4QkVkM3JycEhhVWFHOGdSS3RndG9nUVRjNmctYlpWV2dSRzBnLWxlRzM0Q1FROG1UN2k1eUtfNnYtSHktOFl5dkxxUVdaWlNXbEJpMGlIcTBGaHc2U1dXTkNlTm5v?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1797792438819
+   "at": 1797794788922
   },
   "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOOGdpMF9FTzJqcHFndWNnbGk5RURGTnJVMlB0c1BTLTM3RTBTRWNKLS12Z0pHSGd3UzZOZlJRalZ0YWpkZHgxaWJEal92NDJxNTJrS213ckV0WkpEZjJQa1RySHltQWl6WU84MUJuaVhwakVVNmVGRHk1YzJIb2hFYWNPbm8xQS15OHNqdUJwczhDV25zSHhVend2UTNKTHFqYUVreVJ0YTNFRnVBcTJna2tFbHlLVjZ5Z0Z0SjB6eGdjU0xVTGlGZWpMNl9vMjlYRURoYnA3cjM?oc=5": {
    "v": 2,
@@ -4941,67 +4979,62 @@
   "https://news.google.com/rss/articles/CBMiW0FVX3lxTE00eXhXRDFjd0ZHdDd1RlZPbmtuNlZCSDlmQWYyRWF2bDhudzUyY1h3NDZPdFVSdXFPQ2FhZmhqV3o1MTgtTk15bU5CUTdmVGZ1eVBMb2ZzanVGTXc?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1797792438791
+   "at": 1797794788777
   },
-  "https://news.google.com/rss/articles/CBMiakFVX3lxTE5wNXFFME4tSnR5OVk0ZW54cDVrWVVHMzJHRXdUZEtfcV8tbHhtdlBBMU1FdmktZ3pTNGh1aVpGM3lROTkyd3lVTUZoTFJ3cENDQ0psWWNzczBIZHZ6QzFFejY1ZjNkdGg4VXc?oc=5": {
+  "https://news.google.com/rss/articles/CBMiakFVX3lxTE5ZcEpVSUZrZjVVZFcwZHdCclZ3N1U4b2QtZ2xOd1BHVFgyaTF5d0xEYmdCS2FCZmdXWXNTcGxvXzVsWnFsX1ZjVEdSb093MDR5Q0tJNXVZMVAyVWFONVBQZUpPOWV3M1hOTEE?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1797792439844
+   "at": 1797794790620
   },
   "https://news.google.com/rss/articles/CBMivwFBVV95cUxPZWl3MWpiZWxZWGwxMDgxd3dzMHFRQ0puSDlyU2NiTlpnUzg3QUs0S29YQnFqV0tvdFVDNDZ3WktXN1ZqbjJ6RHljcWVkaUVwU19iVEhpeS1TS25IZGhnbDZUS19qS1RTUXhqT0U1TkJtXzdTXzJ6dURBTWlUX0NFcXVoTmttaDIybmZUWW5pZ0VkNnVCV3BqRnROVjFsSFVqZ1JtVlQ0YVBTZUxBRjVtaFkzeVlRLXJCOTYyaEgySQ?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1797792439418
+   "at": 1797794789709
   },
   "https://news.google.com/rss/articles/CBMingFBVV95cUxOUG44ZzFiVVVaS3dXWmxHZE1Jc1ZGN1QyZHZyZkVpZkhfbGVuT2VpSkE0bEFlMUkzVGtxSUd1cFFWZ2FEVTgtWVpiRGxhVS0xM0FOYnp2SmxVaTFiUXBNb0hsUlJJX25sVmVKb1RjVF9OdFdHZjdJRXl0MmtLT09WRkhENlFpTVFVMmFMMWhUVTh5ZkNOd3BXWG41dVE4Zw?oc=5": {
    "v": 2,
    "img": "https://thumb.spokesman.com/_WabPgOjRdHMd5k_xNTZET89oJk=/2400x1260/smart/filters:format(jpeg):fill(white)/media.spokesman.com/photos/2026/12/15/6b21d4b0d0e97.image.png",
    "at": 1797766893944
   },
+  "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQSktaYmkxT1BpQ2hyeUFjWUd1ODJnVXlZcXB3QWxWVmo3dEVZT0NTbmJHbFVrR21mck1rVVJSTkRpaE9rS0JFWFdGWTktRW5OUkRjQ0NYd0FwYmNFYVNIVjlQeUdLWDNXUl9Rd0dCclUxLWc2V0l6bUpNYWhBSGFnTlZacERTblEzWmlETGViS2VJc3FocTFjS0U0Mk4wcUxsemxmRGxST1d3dWM?oc=5": {
+   "v": 2,
+   "img": null,
+   "at": 1797794789862
+  },
   "https://news.google.com/rss/articles/CBMitAFBVV95cUxNWUlEc0stb2pOOUdVc3M1MnRBRGpXMmdNWXBjQmlNakk4STFNZGE4Y1c3V0ZNVEhTbkU0VHhJWE56RXRsNUNZeEtmN2dwTnVTWGxrMWt6RERYd09Jc0pSTDhpVWs5bGdjQ1p4OV9fZXVKdjNxSUxfRVhRR3dwUjBYOXJucWdTeTZMNWNyWmpSYlVJazhTXzYzMFo0TnN2WHNVdzFZLWJ5X3A3bmdJcUVCMDVaTEI?oc=5": {
    "v": 2,
    "img": "https://www.financialafrik.com/wp-content/uploads/2026/12/IMG_7670-1200x675.jpeg",
    "at": 1797688021591
   },
-  "https://news.google.com/rss/articles/CBMisAFBVV95cUxQUEFXa1BJTjNGMFZkaXFwemFJaGxHZ0VkTURHVUhMdGx3anZXcFR5Q2xxR3NOdTM3aEhvT2ExVEs4VFdGRXd0LU8yRWhpVDU4Q1BFNDFlcjQ1RWpOQmhQRVRxTVFGa0VRTDcyN1F5aE5TeDJ2VWVEVy1tV3NwWlpXaXRwVEJpYjJqeXdSZ1ZWUE5MV3FfNzM0YlNRcWl6TUo2b3ZmTDNuZmtCUWNGenV1dw?oc=5": {
-   "v": 2,
-   "img": null,
-   "at": 1797792439471
-  },
   "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPQUxtUC13RUFvd1VUZzZsNlFiZXprSHpqMHhsRDNJUS1MZnlfTldJSjJ5bDEyZmg5QU9ZVkZNQVhPRzA2Sm9Nb1pnalgzcW1QV2tlUjFSd09hakhNYXZ4WW1yWDVaUnJRclQ3S2YwV1c5a25DUlFreTVNT0lGbmpCMlp0LU5HdFdEMmpFQjFBbEh0UWw1UENBZEZ3VVItTWhrWjUzeWJfUjdLVUhxUnQ5UFliTmRCeW5jRnJVWW55M1NuMjA?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1797792440095
+   "at": 1797794790987
   },
   "https://news.google.com/rss/articles/CBMivwFBVV95cUxQMmQ0REtkenN3UU4yWThJNVhLSDJnLTA2ZHd4bjdKSzh3SDRwWUZFZ3lRa2Y3RHBzRjNEU3RaYTRNNF9DTEJ6MHotVjVoM21GQWVLRmYwa0NUakk5QThBT2pldUVYWkNIbEcyNHFQazhEVG1uRURXc1FUTFByR3k1U0NOY0d4cUdxZzkxSlZWR2VnUmRuakMzZ3JNTnpUZHVNLVQ2bEVSWE1ISkhUcjN6T3VBRG9VUU5qNGxHZjRjRQ?oc=5": {
    "v": 2,
    "img": "https://www.bing.com/th?id=ONUT.i5Wyk5LDsOMHqsyi3yYHsg&pid=News&w=900&h=1200&c=7&rs=1",
    "at": 1797788703555
   },
-  "https://news.google.com/rss/articles/CBMi-gFBVV95cUxNSkNkejZCTEpHd1kzLXZtX2Npb3puZXdRRFJhenhTaGc2cE12OVhCWElSNVJyZk5sREtsQUpyWnpsTWJLZzcxbVFOSmw1UWtQX3ZzUFZ3bk1VM01URTM1UXVsNlFjU0t4QlI1OWJjM1Z0Q0ZuWFpkdnZSdUdhUDBROUFLMFFEVVItanhNRDFwb2QwaGFEY0JDNWRSbFRLSWF1Z3U5am80Q01jRGR5OGlISTk1YXh1blJqWks1c3Nzc1BhLUVsUlJaYlR1OTc4ODdtRVhxVTN5RExxQlJVbVJMZGZKTlN1U3NWZFpxLUVHNGJ0UWRZaWtPWEFR0gH_AUFVX3lxTE8xRkgtN1dZUkpkbkplSEN5cWxFUzhqOXBIUXY1Mlo0MG5uWkh6R0tQMGxxMGk2VlJhemZldmNNanhqY1Z2RWoyRUpaQkYwX1VaVnNjbDhHYkVyb2UtT25wUThpSEdTX2ptYzZlQVRuUnhXS0FqR3RPcUVXQXNQR2pXUHlfYUhuMEdXelZKdWRaYTV5WDVBVFpjUlMxRk9GX1BvVzZqLU1vaXNfb2NqcVlmTEFFaWtXaTlYX01QRGtTaURQS0tkd2QxRW5ZRXBJOU5kTzFXOGt3V1QydllzQ2pHWkVfXy1uN3MzUTMyV1VyWFFzeVp3UTVYTjJQSTh6UQ?oc=5": {
-   "v": 2,
-   "img": "https://img.etimg.com/thumb/width-1200,height-900,imgsize-79044,resizemode-75,msid-136890241/news/international/world-news/rubio-says-strait-of-hormuz-energy-flows-recover-to-80-iranian-oil-remains-blocked.jpg",
-   "at": 1797792440917
-  },
   "https://news.google.com/rss/articles/CBMipwFBVV95cUxPOTNzYVZNRzRNNGI1emV5U0UtRDdUZ3ZrQVVacVRpZHJnQy1CbFQ4N1YwSlJ5QUZzb0lxYTNzNUdOaXNZU2xMSzE4NjRXNTU0bnQ3a2llT09LU0d0T3JpdGlTOVlzUFpiVVZtbzBDVzZIMTcxcWFyT3dwS2hIRjI3WVJ0R3lkei1sZmFkckJYSEJMdUZZN0JCOTNsMHFjYkpXUGJfZUo3MA?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1797792440849
+   "at": 1797794790652
   },
   "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9TT2lkclZRQkpYYUZfVDc2RFdDZFJVVGdmekNvYjZlYXc3Yl9lSTF1bC10ZE01MlAzODNzRXp4Mko5R2dTRTZ3RDY1Z0R3SVZGcGlZSmxNX3NUTUs2QVkyMDhwS2RmQjTSAVxBVV95cUxPajd4ZmpuQTBLN1pSdTVuN0Z2VFIwTGthYTlkZnhRejVWN3BzMlNxWU5KNk9iYlpqWURiZzBLcEkzZ1pHX3dvYWtDODhyMUxhaE5Uc3VkNXpwOUVrVw?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1797792441028
+   "at": 1797794791291
   },
   "https://news.google.com/rss/articles/CBMiV0FVX3lxTE8xVHFrWUw1SHdWOTJRbmxkUUNNNHh2YjY1anpSbzEyVXhEeVZVZHFGUDZQMDkzSXBtbnhreTlCaHkyOU11Y2JpUlhZOUxlTWxGcV9RSEVsRQ?oc=5": {
    "v": 2,
-   "img": null,
-   "at": 1797792440952
+   "img": "https://www.bing.com/th?id=ONUT.53nQtThgL7dwcWHDepq4EA&pid=News&w=900&h=1200&c=7&rs=1",
+   "at": 1797794791035
   },
   "https://news.google.com/rss/articles/CBMic0FVX3lxTE5WTWtoYUpTcHg0bE43ZERpNWE3M01Idnp4U250eUFtM0JEY1AzbDgzbnUwTDRDajlnU3UzN3I2cUROWHlhajN2d2FTamZQbmgwdkVWUkFpcEpmRmZ5dmdkSGJtN0l1c09MYmVKS1pXWlRTbGs?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1797792441544
+   "at": 1797794791292
   },
   "https://news.google.com/rss/articles/CBMiywFBVV95cUxPc1pxdmtaZkhYck44Z3Z2R0JmS2JRTEdOX0RMRVNmQ0p5UlpWcEs1d2VESjNFSVZWNmU5LTktSkhtb2hPMG5KTFBmWGtTaFpKcWFvelBtUnc0SFRLVnp2V2VXQUk4c0xra1lRd2NSU0F2bFV2SGxoSDJqTXp6dU9EUDg4dnQzTDhkbndacXZUbzB0Q0EwUEZ4Nm4yUzFYVXJ6cW9JTXNjMDVKRTc2Rm9NOEx0bVdTNnZibUtWdGFkT1RMQUI5NEhjYW5Wbw?oc=5": {
    "v": 2,
@@ -5016,7 +5049,12 @@
   "https://news.google.com/rss/articles/CBMiowFBVV95cUxOTEFWeG9QdGEwWVA4OWlCbE9XVktfd0wxazVFM0VqUDNMX0lCZFRvNXR0V1VsNjBVal9lZ0FuSzlHQW5oYUZYOVFwYVU0TFNfNDVRQ1hHeklITW9WYzg4NDZMeU93Nmp3OEt0TEJ6RlE0a0t0RGJldW41aEg5Rkl5MzQ4eXFBSzh6ZmszMHlMN0hadUZKRE1wUlA3SEZKaUVVUGxN?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1797792441750
+   "at": 1797794791570
+  },
+  "https://news.google.com/rss/articles/CBMirwFBVV95cUxPeWwyVEQ2Z2FYRV9haENNN2NtZkxocUd4c0ZjY3ZyRkwzRVI3NVZqSk8xZFF5N1BrT2E0aXZicFQzMVBmM2hnb0tNWWMtN3FSelREeXNWNDNWUFVMTE5YQktQTFNidDZZb3Rzd1FiRnFpVC1HQnJqaExkRWN2aUlqSE5abWxHd0M2WV9TOGNuOHlIcVM2bFI2b0NGT2RPbUdjcGd1VmYwdk0zQXhPb1ZR?oc=5": {
+   "v": 2,
+   "img": null,
+   "at": 1797794791946
   },
   "https://news.google.com/rss/articles/CBMirAFBVV95cUxQTGtXTExOQzZrRjQtVDNxLTNyM0U3NUp0N19GNDl3SUctRHpkekdzQnlLMjBERExrQmdtLV9FcVFzYVlyZ09JZWJySmVPV0JxZ2FvYU9QX0phNVZZem5ueGdmY0h5YzFSR3JjZXpzOWx4RnZiVVNCSmthdS1DQ0VYM3N3Wk5WVThNRmVJRGdfN1N3SUh0UERPY1VEaHVEUUpWQ0JVU2h2QU4wYUpT?oc=5": {
    "v": 2,
@@ -5031,7 +5069,7 @@
   "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQWmh4N29LTFdrZkItcUFrX2RqVE15cjJubnZfdElyQ0ZoVVZ4bGM1d3Rkbm56MEZfdkpoSmJXRVhpT1ZFQlJzUXgyVGpJc2wyaTB4LUxKTUFlbi1WU0hzNFVPQ2E2RzF3Rm83c256MVhmN1JiYXpHQnFSRUlDLWFmdG5qeXppR1hLaTRLMHhQQ2cxdFd2cUJaRVRNYmNsZDQtQ2Q4ZlA3UlRrQzg?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1797792441838
+   "at": 1797794791883
   },
   "https://news.google.com/rss/articles/CBMiekFVX3lxTE1tZUpSaUMzMEVvS1F0aHNSdHI2QmZiOHdiVk9ENHZrWnRtNXIwYnFUQmxrTDhZNDFlOE5XVkMyOG5qdE9BcEZ6NGlscnFzODJPd1ZjSjlQVzVJTm15REdyWncyUmxVdWM2WmlFa0hXa2F5WjdUQ0ZYNFVn?oc=5": {
    "v": 2,
