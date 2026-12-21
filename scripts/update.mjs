@@ -560,7 +560,16 @@ async function tagOtdCountries(otd) {
 /* ---------- Main ---------- */
 const markets = [];
 for (const m of cfg.markets) {
-  try { markets.push(await price(m)); } catch (e) { log.push("price " + m.id + ": " + e.message); }
+  try { markets.push(await price(m)); } catch (e) {
+    log.push("price " + m.id + ": " + e.message);
+    // A source that fails now and then (Trading Economics often does) must not make the row vanish:
+    // keep the last good value for up to 10 days, marked with its own date
+    try {
+      const pb = JSON.parse(await fs.readFile(path.join(ROOT, "data", "brief.json"), "utf8"));
+      const last = (pb.markets || []).find(x => x.id === m.id);
+      if (last && last.date && (Date.now() - new Date(last.date)) / 864e5 <= 10) { markets.push({ ...last, carried: true }); log.push("price " + m.id + ": kept last value from " + last.date); }
+    } catch {}
+  }
 }
 const eurusd = markets.find(m => m.id === "eurusd");
 if (!eurusd) { console.error("EUR/USD unavailable; keeping previous brief.", log); process.exit(1); }
