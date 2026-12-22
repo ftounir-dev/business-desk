@@ -202,11 +202,24 @@ const pyfmt = (f, v) => f.includes(",.0f") ? Math.round(v).toLocaleString("en-US
 const FAKE = process.env.BD_FAKE_TTS;
 const { MsEdgeTTS, OUTPUT_FORMAT } = FAKE ? {} : await import("msedge-tts");
 async function speak(text, file, vo = { voice: "en-GB-RyanNeural", rate: "+4%", pitch: "+0Hz" }) {
+  for (const v of [{ ...vo, ssml: true }, vo, { voice: "en-GB-RyanNeural", rate: "+4%", pitch: "+0Hz" }]) {
+    try { return await speak1(text, file, v); } catch (e) { console.log(`tts ${v.voice} ${v.rate} ${v.pitch}: ${e.message.slice(0, 80)}`); }
+  }
+  throw new Error("tts failed");
+}
+async function speak1(text, file, vo) {
   if (FAKE) { ff(["-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", String((text.split(/\s+/).length / 2.8).toFixed(2)), "-c:a", "libmp3lame", file]); return []; }
   const tts = new MsEdgeTTS();
   try { await tts.setMetadata(vo.voice, OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3, { wordBoundaryEnabled: true }); }
   catch { await tts.setMetadata("en-GB-RyanNeural", OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3, { wordBoundaryEnabled: true }); }
-  const { audioStream, metadataStream } = tts.toStream(text.replace(/[<>&]/g, " "), { rate: vo.rate, pitch: vo.pitch });
+  // Intonation: each sentence gets its own pitch and pace, with a short breath between sentences
+  let body = text.replace(/[<>&]/g, " ");
+  if (vo.ssml) {
+    const sents = body.split(/(?<=[.!?])\s+/).filter(Boolean);
+    const PV = [["+5%", "-3%"], ["-2%", "+4%"], ["+2%", "+0%"], ["-3%", "+6%"], ["+3%", "-1%"]];
+    body = sents.map((x, k) => `<prosody pitch="${PV[k % PV.length][0]}" rate="${PV[k % PV.length][1]}">${x}</prosody>`).join(' <break time="220ms"/> ');
+  }
+  const { audioStream, metadataStream } = tts.toStream(body, { rate: vo.rate, pitch: vo.pitch });
   const chunks = [], meta = [];
   if (metadataStream) metadataStream.on("data", c => meta.push(c.toString()));
   await new Promise((res, rej) => { audioStream.on("data", c => chunks.push(c)); audioStream.on("end", res); audioStream.on("close", res); audioStream.on("error", rej); setTimeout(() => rej(new Error("tts timeout")), 45000); });
@@ -239,7 +252,7 @@ function groups(words) {   // subtitle lines: up to ~60 characters, breaking at 
 }
 // Voices: a warm anchor for the desk, two reporters taking turns on the stories (like a real bulletin),
 // each line delivered a little differently so it never sounds flat
-const ANCHOR = "en-US-AndrewMultilingualNeural", REP = ["en-GB-SoniaNeural", "en-US-BrianMultilingualNeural"];
+const ANCHOR = "en-US-GuyNeural", REP = ["en-GB-SoniaNeural", "en-US-ChristopherNeural"];
 function VOICE(s) {
   if (s.kind === "story") { const r = s.i % 2; return { voice: REP[r], rate: ["+6%", "+3%", "+8%", "+4%", "+5%"][s.i % 5], pitch: ["+2Hz", "-1Hz", "+3Hz", "+0Hz", "+1Hz"][s.i % 5] }; }
   if (s.kind === "intro") return { voice: ANCHOR, rate: "+8%", pitch: "+3Hz" };
