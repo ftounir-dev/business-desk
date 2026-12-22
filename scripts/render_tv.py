@@ -4,7 +4,7 @@ story on the big screen, full-screen reports with broadcast lower-thirds, logo s
 a full-width markets ticker, data-desk and week-ahead graphics, and a soft news music bed (generated here).
 Usage: python3 render_tv.py plan.json out_video.mp4 out_music.wav
 """
-import json, math, subprocess, sys, wave
+import subprocess, json, math, subprocess, sys, wave
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
 
 plan = json.load(open(sys.argv[1])); OUT, MUSIC = sys.argv[2], sys.argv[3]
@@ -200,9 +200,30 @@ def studio_shot(img, d, s, t):
             T(d, (x, 205 + k * 52 + 14 * (1 - a2)), w, F(40), WHITE, a2); x += F(40).getlength(w + " ")
     if s.get("location"): T(d, (84, 205 + min(4, len(wrap(s["title"], F(40), 480))) * 52 + 16), "● " + s["location"].upper(), F(18), MUTED, ease((t - 0.8) / 0.5))
 
+class Clip:
+    """real video footage, read frame by frame from ffmpeg (loops if the clip is shorter than the story)"""
+    def __init__(self, path): self.path = path; self.p = None
+    def _open(self):
+        self.p = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-i", self.path, "-vf", f"scale={W}:{H}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+    def frame(self):
+        for _ in range(2):
+            if self.p is None: self._open()
+            b = self.p.stdout.read(W * H * 3)
+            if len(b) == W * H * 3: return Image.frombytes("RGB", (W, H), b)
+            self.p.kill(); self.p = None
+        return None
+CLIPS = {}
+
 def report_shot(img, d, s, t, t0):
     ph = s["photo"]
-    if ph is not None:
+    fr = None
+    if s.get("clip"):
+        c = CLIPS.get(id(s))
+        if c is None: c = CLIPS[id(s)] = Clip(s["clip"])
+        fr = c.frame()
+    if fr is not None:
+        img.paste(fr); img.paste(BLACK, (0, 0), SHADE); img.paste(BLACK, (0, 0), VIG)
+    elif ph is not None:
         u = (t - t0) / max(1, s["dur"] - t0); k = s.get("i", 0)
         z = 1.0 + (0.12 * inout(u) if k % 2 == 0 else 0.12 * (1 - inout(u)))
         cw, ch = int(ph.width / z), int(ph.height / z)

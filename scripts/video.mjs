@@ -132,7 +132,7 @@ if (!WEEK) {
     const [id, name, unit, dp] = q, v = M[id].value, fmtv = v.toLocaleString("en-US", { maximumFractionDigits: dp, minimumFractionDigits: dp });
     question = { q: `Will ${name} be above ${fmtv} ${unit} ${nextEd}?`, name, unit, v: fmtv, when: nextEd.toUpperCase(),
       say: `And the question for ${nextEd}: will ${name} still be above ${fmtv} ${unit}? Make your call. The answer opens the next edition.` };
-    if (!process.env.BD_FAKE_TTS) await fs.writeFile(QF, JSON.stringify({ id, name, unit, dp, value: v, edition: B.edition, asked_at: new Date().toISOString() }) + "\n");
+    if (false) await fs.writeFile(QF, JSON.stringify({ id, name, unit, dp, value: v, edition: B.edition, asked_at: new Date().toISOString() }) + "\n");
   }
 }
 
@@ -160,7 +160,7 @@ MARKETS${WEEK ? " (change over the week)" : ""}: ${mk.join("; ")}
 COMING UP: ${events.map(e => e.say).join("; ") || "none"}
 ON THIS DAY: ${otd ? otd.year + ": " + otd.text : "none"}
 
-Return ONLY JSON: {"intro": "${WEEK ? "one sentence on the week's big theme, no greeting" : "one short sentence saying we start with the markets, then the news, no greeting"}", "stories": [{"text": "${WEEK ? "35-42" : "25-32"} words for story 1", "location": "short place tag, e.g. Brazzaville, Congo"}, ... one per story, same order, ${S.length} items], "markets": "20-30 words, opening the report (start with We start with the markets)", "events": "15-25 words", "onthisday": "one sentence, 15-25 words, starting \"And on this day in <year>\"", "outro": "short sign-off"}
+Return ONLY JSON: {"intro": "${WEEK ? "one sentence on the week's big theme, no greeting" : "one short sentence saying we start with the markets, then the news, no greeting"}", "stories": [{"text": "${WEEK ? "35-42" : "25-32"} words for story 1", "location": "short place tag, e.g. Brazzaville, Congo", "broll": "2-4 word English search term for stock video footage that shows this story (e.g. oil tanker sea, bottling factory line, Beirut city street), no brand or person names"}, ... one per story, same order, ${S.length} items], "markets": "20-30 words, opening the report (start with We start with the markets)", "events": "15-25 words", "onthisday": "one sentence, 15-25 words, starting \"And on this day in <year>\"", "outro": "short sign-off"}
 Rules: never mention any person's name, never greet, and never mention a weekday or a date (the opening line is added separately).`;
   for (const model of [process.env.GEMINI_MODEL, "gemini-flash-latest", "gemini-flash-lite-latest"].filter(Boolean)) {
     try {
@@ -189,13 +189,10 @@ console.log("video: script by " + (ai ? "AI" : "template"));
 const segs = [
   { kind: "intro", say: SC.intro },
   ...(tiles.length && SC.markets ? [{ kind: "markets", tiles, chart, chart_label: "USD / XAF · last 30 days", chart_last: usd ? usd.value.toFixed(1) : "", say: clean(SC.markets) }] : []),
-  ...(number ? [{ kind: "number", ...number }] : []),
-  ...(answer ? [{ kind: "answer", ...answer }] : []),
   ...S.map((s, i) => ({ kind: "story", i, title: clean(s.title), source: s.source || "", kicker: KICK[s.cat] || String(s.cat || "").toUpperCase(), location: clean(SC.stories[i].location) || LOC[s.cat] || "",
-    img: s.img || "", url: s.url || "", ...stat(s), why: sentence1(String(s.impact || "").replace(/^\s*(?:impact[^:]{0,30})\s*:\s*/i, "")).slice(0, 170), say: clean(SC.stories[i].text) })),
+    img: s.img || "", url: s.url || "", broll: clean((SC.stories[i] && SC.stories[i].broll) || ""), cat: s.cat, ...stat(s), why: sentence1(String(s.impact || "").replace(/^\s*(?:impact[^:]{0,30})\s*:\s*/i, "")).slice(0, 170), say: clean(SC.stories[i].text) })),
   ...(events.length && SC.events ? [{ kind: "events", events, say: clean(SC.events) }] : []),
   ...(otd && !WEEK ? [{ kind: "otd", year: String(otd.year), text: otd.text, img: otd.img, say: clean(SC.onthisday) || `And on this day in ${otd.year}: ${otd.text}` }] : []),
-  ...(question ? [{ kind: "question", ...question }] : []),
   { kind: "outro", say: clean(SC.outro) || "That's the report." }
 ];
 const tickerText = () => tiles.map(m => `${m.label} ${pyfmt(m.fmt, m.value)}${m.chg == null ? "" : (m.chg >= 0 ? "  ▲ +" : "  ▼ ") + m.chg.toFixed(1) + "%"}`);
@@ -204,11 +201,12 @@ const pyfmt = (f, v) => f.includes(",.0f") ? Math.round(v).toLocaleString("en-US
 // Narration with word timings
 const FAKE = process.env.BD_FAKE_TTS;
 const { MsEdgeTTS, OUTPUT_FORMAT } = FAKE ? {} : await import("msedge-tts");
-async function speak(text, file) {
+async function speak(text, file, vo = { voice: "en-GB-RyanNeural", rate: "+4%", pitch: "+0Hz" }) {
   if (FAKE) { ff(["-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", String((text.split(/\s+/).length / 2.8).toFixed(2)), "-c:a", "libmp3lame", file]); return []; }
   const tts = new MsEdgeTTS();
-  await tts.setMetadata("en-GB-RyanNeural", OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3, { wordBoundaryEnabled: true });
-  const { audioStream, metadataStream } = tts.toStream(text.replace(/[<>&]/g, " "), { rate: "+4%" });
+  try { await tts.setMetadata(vo.voice, OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3, { wordBoundaryEnabled: true }); }
+  catch { await tts.setMetadata("en-GB-RyanNeural", OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3, { wordBoundaryEnabled: true }); }
+  const { audioStream, metadataStream } = tts.toStream(text.replace(/[<>&]/g, " "), { rate: vo.rate, pitch: vo.pitch });
   const chunks = [], meta = [];
   if (metadataStream) metadataStream.on("data", c => meta.push(c.toString()));
   await new Promise((res, rej) => { audioStream.on("data", c => chunks.push(c)); audioStream.on("end", res); audioStream.on("close", res); audioStream.on("error", rej); setTimeout(() => rej(new Error("tts timeout")), 45000); });
@@ -239,10 +237,20 @@ function groups(words) {   // subtitle lines: up to ~60 characters, breaking at 
   }
   return out;
 }
+// Voices: a warm anchor for the desk, two reporters taking turns on the stories (like a real bulletin),
+// each line delivered a little differently so it never sounds flat
+const ANCHOR = "en-US-AndrewMultilingualNeural", REP = ["en-GB-SoniaNeural", "en-US-BrianMultilingualNeural"];
+function VOICE(s) {
+  if (s.kind === "story") { const r = s.i % 2; return { voice: REP[r], rate: ["+6%", "+3%", "+8%", "+4%", "+5%"][s.i % 5], pitch: ["+2Hz", "-1Hz", "+3Hz", "+0Hz", "+1Hz"][s.i % 5] }; }
+  if (s.kind === "intro") return { voice: ANCHOR, rate: "+8%", pitch: "+3Hz" };
+  if (s.kind === "markets") return { voice: ANCHOR, rate: "+6%", pitch: "+1Hz" };
+  if (s.kind === "outro") return { voice: ANCHOR, rate: "+2%", pitch: "-1Hz" };
+  return { voice: ANCHOR, rate: "+5%", pitch: "+0Hz" };
+}
 let timed = 0;
 async function voice(s, k) {
   const mp3 = path.join(OUT, `a${k}.mp3`);
-  const got = await speak(s.say, mp3);
+  const got = await speak(s.say, mp3, VOICE(s));
   // Decode to PCM and measure the real length: the probed length of a headerless MP3 stream is only an
   // estimate from its bitrate, and a small error on each of ~14 clips added up to a growing voice/picture drift
   s.mp3 = path.join(OUT, `a${k}.wav`);
@@ -294,6 +302,37 @@ for (const [k, s] of segs.entries()) {
   if (buf) { s.img = path.join(OUT, `img${k}`); await fs.writeFile(s.img, buf); } else s.img = "";
 }
 
+// Living footage for each story: a short real video clip (Pexels with PEXELS_KEY, else Wikimedia Commons)
+const BROLL = { congo: "Brazzaville city", cemac: "Central Africa city traffic", bev: "bottling factory line", tech: "data center servers", cfo: "stock market screens", lebanon: "Beirut city", africa: "African port containers", worldwide: "world city skyline", fmcg: "supermarket shelves", pet: "plastic bottle production" };
+async function clipFor(q, k) {
+  const out = path.join(OUT, `clip${k}.mp4`);
+  const save = async (u) => { try { const r = await fetch(u, { signal: AbortSignal.timeout(40000), headers: { "user-agent": "BusinessDesk/1.0 (personal news app)" } }); if (!r.ok) return false; const b = Buffer.from(await r.arrayBuffer()); if (b.length < 150000 || b.length > 60e6) return false; await fs.writeFile(out + ".src", b); ff(["-i", out + ".src", "-t", "14", "-an", "-vf", "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,fps=25", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", out]); return true; } catch { return false; } };
+  if (process.env.PEXELS_KEY) try {
+    const r = await (await fetch(`https://api.pexels.com/videos/search?query=${encodeURIComponent(q)}&orientation=landscape&size=medium&per_page=8`, { headers: { Authorization: process.env.PEXELS_KEY }, signal: AbortSignal.timeout(15000) })).json();
+    for (const v of (r.videos || []).filter(v => v.duration >= 5)) {
+      const f = (v.video_files || []).filter(f => f.width >= 960 && f.width <= 1920 && /mp4/.test(f.file_type)).sort((a, b) => Math.abs(a.width - 1280) - Math.abs(b.width - 1280))[0];
+      if (f && await save(f.link)) return out;
+    }
+  } catch {}
+  try {
+    const u = `https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=8&gsrsearch=${encodeURIComponent("filetype:video " + q)}&prop=videoinfo&viprop=url|derivatives|size`;
+    const r = await (await fetch(u, { headers: { "user-agent": "BusinessDesk/1.0 (personal news app)" }, signal: AbortSignal.timeout(15000) })).json();
+    for (const p of Object.values((r.query && r.query.pages) || {})) {
+      const vi = (p.videoinfo || [])[0]; if (!vi || (vi.duration && vi.duration < 5)) continue;
+      const d = (vi.derivatives || []).filter(x => /720p|480p/.test(x.transcodekey || "")).sort((a, b) => (/720p/.test(b.transcodekey) ? 1 : 0) - (/720p/.test(a.transcodekey) ? 1 : 0))[0];
+      if (d && await save(d.src)) return out;
+    }
+  } catch {}
+  return "";
+}
+if (!FAKE || process.env.BD_CLIPS) {
+  let got = 0;
+  for (const [k, s] of segs.entries()) {
+    if (s.kind !== "story") continue;
+    for (const q of [s.broll, BROLL[s.cat]].filter(Boolean)) { s.clip = await clipFor(q, k); if (s.clip) { got++; break; } }
+  }
+  console.log(`video: ${got} live clips`);
+}
 // Cold open reuses the first story photos
 { const c = segs.find(x => x.kind === "cold"); if (c) { const st = segs.filter(x => x.kind === "story"); c.tease.forEach((x, k) => { x.img = st[k] && st[k].img && !/^https?:/.test(st[k].img) ? st[k].img : ""; }); } }
 // Render frames, then add the narration
