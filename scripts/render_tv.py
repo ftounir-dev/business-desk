@@ -290,6 +290,52 @@ def seg_markets(img, d, s, t):
             up = m["chg"] >= 0
             T(d, (W - 80, y + 42), ("▲ +" if up else "▼ ") + f"{m['chg']:.1f}%", F(24), GREEN if up else DOWN, a, "rm")
 
+def seg_drivers(img, d, s, t):
+    """why the euro, gold and oil moved: one card each, lit up as the voice reaches it"""
+    studio(img)
+    T(d, (60, 120), "MARKETS", F(20), GOLD, ease(t / 0.4))
+    T(d, (60, 146), "Why the moves", F(40), WHITE, ease(t / 0.5))
+    dr = s["drivers"]; n = len(dr); part = s["dur"] / max(1, n)
+    for k, m in enumerate(dr):
+        a = ease((t - 0.4 - 0.3 * k) / 0.5)
+        if a <= 0: continue
+        y = 225 + k * 128; x = 60 + 40 * (1 - a); on = int(t / part) == k
+        d.rectangle((x, y, W - 60, y + 112), fill=NAVY + (int((245 if on else 200) * a),))
+        d.rectangle((x, y, x + 8, y + 112), fill=(GOLD if on else MUTED) + (int(255 * a),))
+        T(d, (x + 28, y + 30), m["label"], F(22), GOLD if on else MUTED, a, "lm")
+        T(d, (x + 330, y + 30), m["fmt"].format(m["value"]), F(30), WHITE, a, "rm")
+        if m.get("chg") is not None:
+            up = m["chg"] >= 0
+            T(d, (x + 470, y + 30), ("▲ +" if up else "▼ ") + f"{m['chg']:.1f}%", F(24), GREEN if up else DOWN, a, "rm")
+        for j, ln in enumerate(wrap(m["why"][0].upper() + m["why"][1:], F(23, False), W - 220)[:2]):
+            T(d, (x + 28, y + 68 + j * 28), ln, F(23, False), WHITE if on else (200, 208, 222), a, "lm")
+
+def seg_oils(img, d, s, t):
+    """edible oils: palm, sunflower, soybean, US dollars a tonne"""
+    studio(img)
+    T(d, (60, 120), "FOOD COMMODITIES", F(20), GOLD, ease(t / 0.4))
+    T(d, (60, 146), "Edible oils · US$ per tonne", F(40), WHITE, ease(t / 0.5))
+    oils = s["oils"]; n = len(oils); cw = (W - 120 - 30 * (n - 1)) / max(1, n)
+    for k, o in enumerate(oils):
+        a = ease((t - 0.5 - 0.35 * k) / 0.5)
+        if a <= 0: continue
+        x = 60 + k * (cw + 30); y = 240 + 40 * (1 - a)
+        d.rectangle((x, y, x + cw, y + 330), fill=NAVY + (int(230 * a),))
+        d.rectangle((x, y, x + cw, y + 6), fill=GOLD + (int(255 * a),))
+        T(d, (x + 24, y + 40), o["label"].upper(), F(22), GOLD, a, "lm")
+        T(d, (x + 24, y + 110), f"{o['value']:,.0f}", F(64), WHITE, a, "lm")
+        if o.get("chg") is not None:
+            c = o["chg"]
+            if abs(c) < 0.05: T(d, (x + 24, y + 175), "● unchanged", F(28), MUTED, a, "lm")
+            else: T(d, (x + 24, y + 175), ("▲ +" if c > 0 else "▼ ") + f"{c:.1f}%", F(28), GREEN if c > 0 else DOWN, a, "lm")
+        ser = o.get("series") or []
+        if len(ser) > 2:
+            lo, hi = min(ser), max(ser); r = (hi - lo) or 1
+            q = inout((t - 0.8 - 0.35 * k) / 2.0); m2 = max(2, int(len(ser) * q))
+            pts = [(x + 24 + (cw - 48) * j / (len(ser) - 1), y + 300 - 80 * (v - lo) / r) for j, v in enumerate(ser)]
+            if q > 0: d.line(pts[:m2], fill=GOLD + (int(255 * a),), width=3, joint="curve")
+            T(d, (x + 24, y + 214), "last 30 days", F(16, False), MUTED, a, "lm")
+
 def seg_events(img, d, s, t):
     studio(img)
     T(d, (60, 120), "THE WEEK AHEAD", F(20), GOLD, ease(t / 0.4))
@@ -386,7 +432,7 @@ def seg_question(img, d, s, t):
         T(d, (cx, 440), lab, F(32), WHITE, a, "mm")
     T(d, (W / 2, 540), "Make your call. The answer opens the next edition.", F(24, False), MUTED, ease((t - 1.8) / 0.5), "mm")
 
-SEG = {"cold": seg_cold, "answer": seg_answer, "number": seg_number, "question": seg_question, "intro": seg_intro, "story": seg_story, "markets": seg_markets, "events": seg_events, "otd": seg_otd, "outro": seg_outro}
+SEG = {"drivers": seg_drivers, "oils": seg_oils, "cold": seg_cold, "answer": seg_answer, "number": seg_number, "question": seg_question, "intro": seg_intro, "story": seg_story, "markets": seg_markets, "events": seg_events, "otd": seg_otd, "outro": seg_outro}
 
 def render(si, t, tt):
     s = segs[si]

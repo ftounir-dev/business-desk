@@ -63,6 +63,7 @@ function stat(s) {
 }
 
 // Markets
+const FAKE0 = !!process.env.BD_FAKE_TTS;
 const M = Object.fromEntries((B.markets || []).map(x => [x.id, x]));
 const tiles = [];
 const tile = (id, label, fmt) => { const x = M[id]; if (x && isFinite(x.value)) tiles.push({ label, value: x.value, prev: isFinite(x.prev) ? x.prev : null, chg: isFinite(x.change_pct) ? x.change_pct : null, fmt, series: (x.series || []).slice(-30).map(p => p[1]) }); };
@@ -73,6 +74,19 @@ const mk = [];
 if (M.usdxaf) mk.push(`the dollar at ${Math.round(M.usdxaf.value)} CFA francs${dirw(M.usdxaf.change_pct)}`);
 if (M.brent) mk.push(`Brent crude at ${M.brent.value.toFixed(0)} dollars a barrel${dirw(M.brent.change_pct)}`);
 if (M.gold) mk.push(`gold at ${Math.round(M.gold.value).toLocaleString("en-US")} dollars an ounce`);
+// Why the euro, gold and oil moved: today's headlines about each, handed to the scriptwriter (it may only use these)
+async function heads(q) {
+  try {
+    const r = await fetch(`https://news.google.com/rss/search?q=${encodeURIComponent(q + " when:1d")}&hl=en-US&gl=US&ceid=US:en`, { signal: AbortSignal.timeout(15000), headers: { "user-agent": "Mozilla/5.0" } });
+    const x = await r.text();
+    return [...x.matchAll(/<item>[\s\S]*?<title>([\s\S]*?)<\/title>/g)].map(m => m[1].replace(/<!\[CDATA\[|\]\]>/g, "").replace(/&amp;/g, "&").replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/\s+-\s+[^-]+$/, "").trim()).slice(0, 5);
+  } catch { return []; }
+}
+const DRV = [["eurusd", "the euro", "euro dollar exchange rate"], ["gold", "gold", "gold price"], ["brent", "Brent crude", "oil prices Brent"]].filter(([id]) => M[id] && isFinite(M[id].value));
+const DH = {}; if (!FAKE0) for (const [id, , q] of DRV) DH[id] = await heads(q);
+// Edible oils (US dollars a tonne)
+const OILS = [["palmoil", "Palm oil"], ["sunoil", "Sunflower oil"], ["soyoil", "Soybean oil"]].map(([id, label]) => M[id] && isFinite(M[id].value) ? { id, label, value: M[id].value, chg: isFinite(M[id].change_pct) ? M[id].change_pct : null, date: M[id].date || "", series: (M[id].series || []).slice(-30).map(p => p[1]) } : null).filter(Boolean);
+const oilSay = OILS.length ? "In edible oils, in dollars a tonne: " + OILS.map(o => `${o.label.toLowerCase()} at ${Math.round(o.value).toLocaleString("en-US")}${dirw(o.chg)}`).join("; ") + "." : "";
 if (WEEK) {   // the week's moves instead of today's
   const W = Object.fromEntries(((B.weekly && B.weekly.moves) || []).map(x => [x.id, x]));
   for (const t of tiles) { const id = { "USD / XAF": "usdxaf", "EUR / USD": "eurusd", "Brent ($/bbl)": "brent", "Gold ($/oz)": "gold" }[t.label]; const w = W[id]; if (w) { t.prev = w.from; t.value = w.to; t.chg = w.pct; } }
@@ -157,10 +171,12 @@ async function aiScript() {
 
 STORIES:\n${facts}
 MARKETS${WEEK ? " (change over the week)" : ""}: ${mk.join("; ")}
+HEADLINES ABOUT THE MARKET MOVES (use ONLY these to explain why; if they don't explain it, leave that one empty):
+${DRV.map(([id, name]) => `${name} (${dirw(M[id].change_pct).replace(/^, /, "") || "no change"}): ${(DH[id] || []).join(" | ") || "no headlines"}`).join("\n")}
 COMING UP: ${events.map(e => e.say).join("; ") || "none"}
 ON THIS DAY: ${otd ? otd.year + ": " + otd.text : "none"}
 
-Return ONLY JSON: {"intro": "${WEEK ? "one sentence on the week's big theme, no greeting" : "one short sentence saying we start with the markets, then the news, no greeting"}", "stories": [{"text": "${WEEK ? "35-42" : "25-32"} words for story 1", "location": "short place tag, e.g. Brazzaville, Congo", "broll": "2-4 word English search term for stock video footage that shows this story (e.g. oil tanker sea, bottling factory line, Beirut city street), no brand or person names"}, ... one per story, same order, ${S.length} items], "markets": "20-30 words, opening the report (start with We start with the markets)", "events": "15-25 words", "onthisday": "one sentence, 15-25 words, starting \"And on this day in <year>\"", "outro": "short sign-off"}
+Return ONLY JSON: {"intro": "${WEEK ? "one sentence on the week's big theme, no greeting" : "one short sentence saying we start with the markets, then the news, no greeting"}", "stories": [{"text": "${WEEK ? "35-42" : "25-32"} words for story 1", "location": "short place tag, e.g. Brazzaville, Congo", "broll": "2-4 word English search term for stock video footage that shows this story (e.g. oil tanker sea, bottling factory line, Beirut city street), no brand or person names"}, ... one per story, same order, ${S.length} items], "markets": "20-30 words, opening the report (start with We start with the markets)", "why": {"eurusd": "one short clause, 8-16 words, why the euro moved, from the headlines only, or empty", "gold": "same for gold", "brent": "same for Brent crude"}, "events": "15-25 words", "onthisday": "one sentence, 15-25 words, starting \"And on this day in <year>\"", "outro": "short sign-off"}
 Rules: never mention any person's name, never greet, and never mention a weekday or a date (the opening line is added separately).`;
   for (const model of [process.env.GEMINI_MODEL, "gemini-flash-latest", "gemini-flash-lite-latest"].filter(Boolean)) {
     try {
@@ -177,6 +193,9 @@ Rules: never mention any person's name, never greet, and never mention a weekday
 }
 const ai = await aiScript().catch(() => null);
 const SC = ai || fallbackScript();
+const WHY = (SC.why && typeof SC.why === "object") ? SC.why : {};
+const drivers = WEEK ? [] : DRV.map(([id, name]) => { const why = clean(WHY[id] || "").replace(/[.]+$/, ""); const x = M[id]; const c = x.change_pct;
+  return why && why.split(/\s+/).length >= 4 ? { id, name: name.charAt(0).toUpperCase() + name.slice(1), why, value: x.value, chg: isFinite(c) ? c : null, label: { eurusd: "EUR / USD", gold: "GOLD ($/oz)", brent: "BRENT ($/bbl)" }[id], fmt: { eurusd: "{:.3f}", gold: "{:,.0f}", brent: "{:.1f}" }[id], dirw: !isFinite(c) || Math.abs(c) < 0.05 ? "held steady" : c > 0 ? `rose ${Math.abs(c).toFixed(1)} percent` : `fell ${Math.abs(c).toFixed(1)} percent` } : null; }).filter(Boolean);
 // Fixed opening line: the day comes from the calendar, never from the AI, and no names
 { const WD = /\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|rayan)\b/i;
   const keep = (t) => clean(t).split(/(?<=[.!?])\s+/).filter(x => x && !WD.test(x)).join(" ");
@@ -189,6 +208,8 @@ console.log("video: script by " + (ai ? "AI" : "template"));
 const segs = [
   { kind: "intro", say: SC.intro },
   ...(tiles.length && SC.markets ? [{ kind: "markets", tiles, chart, chart_label: "USD / XAF · last 30 days", chart_last: usd ? usd.value.toFixed(1) : "", say: clean(SC.markets) }] : []),
+  ...(drivers.length ? [{ kind: "drivers", drivers, say: "Why the moves? " + drivers.map((d, k) => `${k === drivers.length - 1 && k ? "And " : ""}${d.name} ${d.dirw}: ${d.why}`).join(". ") + "." }] : []),
+  ...(OILS.length ? [{ kind: "oils", oils: OILS, say: oilSay }] : []),
   ...S.map((s, i) => ({ kind: "story", i, title: clean(s.title), source: s.source || "", kicker: KICK[s.cat] || String(s.cat || "").toUpperCase(), location: clean(SC.stories[i].location) || LOC[s.cat] || "",
     img: s.img || "", url: s.url || "", broll: clean((SC.stories[i] && SC.stories[i].broll) || ""), cat: s.cat, ...stat(s), why: sentence1(String(s.impact || "").replace(/^\s*(?:impact[^:]{0,30})\s*:\s*/i, "")).slice(0, 170), say: clean(SC.stories[i].text) })),
   ...(events.length && SC.events ? [{ kind: "events", events, say: clean(SC.events) }] : []),
@@ -291,7 +312,7 @@ async function voice(s, k) {
 }
 for (const [k, s] of segs.entries()) if (await voice(s, k)) timed++;
 // Keep it to about a minute: the longest stories lose their extra sentence until it fits
-const LIMIT = WEEK ? 170 : 120, sum = () => segs.reduce((a, s) => a + s.dur, 0);
+const LIMIT = WEEK ? 170 : 150, sum = () => segs.reduce((a, s) => a + s.dur, 0);
 while (sum() > LIMIT) {
   const st = segs.filter(s => s.kind === "story" && !s.short).sort((a, b) => b.dur - a.dur)[0];
   if (!st) break;
