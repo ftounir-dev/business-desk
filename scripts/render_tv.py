@@ -264,7 +264,7 @@ def seg_story(img, d, s, t):
 def seg_markets(img, d, s, t):
     studio(img)
     T(d, (60, 120), "MARKETS", F(20), GOLD, ease(t / 0.4))
-    T(d, (60, 146), "The numbers this morning", F(40), WHITE, ease(t / 0.5))
+    T(d, (60, 146), "The numbers this evening" if "EVENING" in plan.get("edition_label", "") else ("The numbers of the week" if "WEEK" in plan.get("edition_label", "") else "The numbers this morning"), F(40), WHITE, ease(t / 0.5))
     ser = s.get("chart") or []
     x0, y0, cw, ch = 60, 220, 640, 380
     d.rectangle((x0, y0, x0 + cw, y0 + ch), fill=NAVY + (220,))
