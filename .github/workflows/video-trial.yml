@@ -1,0 +1,28 @@
+name: Video trial
+# Builds the video from the current edition and keeps it as a downloadable file. Sends nothing.
+on: workflow_dispatch
+jobs:
+  trial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Build the video
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          PEXELS_KEY: ${{ secrets.PEXELS_KEY }}
+        run: |
+          npm install --no-save --no-audit --no-fund msedge-tts@2.1.1 >/dev/null 2>&1
+          sudo apt-get update -qq >/dev/null; sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-dejavu-core >/dev/null
+          pip install -q --break-system-packages pillow numpy >/dev/null 2>&1 || pip install -q pillow numpy >/dev/null 2>&1
+          node scripts/video.mjs 2>&1 | tail -25
+          git checkout -- data 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video-trial
+          path: /tmp/bd-video/brief.mp4
+          retention-days: 3
