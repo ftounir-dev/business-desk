@@ -1,6 +1,8 @@
 name: Video trial
 # Builds the video from the current edition and keeps it as a downloadable file. Sends nothing.
 on: workflow_dispatch
+permissions:
+  contents: write
 jobs:
   trial:
     runs-on: ubuntu-latest
@@ -21,6 +23,12 @@ jobs:
           pip install -q --break-system-packages pillow numpy >/dev/null 2>&1 || pip install -q pillow numpy >/dev/null 2>&1
           node scripts/video.mjs 2>&1 | tail -25
           git checkout -- data 2>/dev/null || true
+      - name: Keep the video on the "trial" branch
+        run: |
+          mkdir -p /tmp/t && cp /tmp/bd-video/brief.mp4 /tmp/t/trial.mp4 && cd /tmp/t
+          git init -q && git checkout -q -b trial && git add trial.mp4
+          git -c user.name=bd-bot -c user.email=bd-bot@users.noreply.github.com commit -qm "video trial"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" trial
       - uses: actions/upload-artifact@v4
         with:
           name: video-trial
