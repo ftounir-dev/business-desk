@@ -202,7 +202,23 @@ const pyfmt = (f, v) => f.includes(",.0f") ? Math.round(v).toLocaleString("en-US
 const FAKE = process.env.BD_FAKE_TTS;
 const { MsEdgeTTS, OUTPUT_FORMAT } = FAKE ? {} : await import("msedge-tts");
 async function speak(text, file, vo = { voice: "en-GB-RyanNeural", rate: "+4%", pitch: "+0Hz" }) {
-  for (const v of [{ ...vo, ssml: true }, vo, { voice: "en-GB-RyanNeural", rate: "+4%", pitch: "+0Hz" }]) {
+  // Intonation: each sentence is voiced on its own with a different pitch and pace, then joined with a short breath
+  const sents = text.split(/(?<=[.!?])\s+/).filter(Boolean);
+  if (!FAKE && sents.length > 1) try {
+    const PV = [["+4%", "-2%"], ["-2%", "+4%"], ["+2%", "+1%"], ["-3%", "+6%"], ["+3%", "-1%"]];
+    const parts = [], all = []; let off = 0;
+    for (const [k, x] of sents.entries()) {
+      const f = `${file}.${k}.mp3`, w = `${file}.${k}.wav`;
+      const pr = (a, b) => `${(parseFloat(a) + parseFloat(b)) >= 0 ? "+" : ""}${parseFloat(a) + parseFloat(b)}${a.replace(/[-+\d.]/g, "")}`;
+      const got = await speak1(x, f, { ...vo, pitch: pr(vo.pitch === "+0Hz" ? "+0%" : "+0%", PV[k % 5][0]), rate: pr(vo.rate, PV[k % 5][1]) });
+      ff(["-i", f, "-ac", "1", "-ar", "24000", "-af", "apad=pad_dur=0.2", "-c:a", "pcm_s16le", w]);
+      for (const g of got) all.push({ ...g, t: g.t + off });
+      off += dur(w); parts.push(w);
+    }
+    ff([...parts.flatMap(w => ["-i", w]), "-filter_complex", parts.map((_, k) => `[${k}:a]`).join("") + `concat=n=${parts.length}:v=0:a=1[a]`, "-map", "[a]", "-c:a", "libmp3lame", "-b:a", "64k", file]);
+    return all;
+  } catch (e) { console.log("tts per sentence: " + e.message.slice(0, 80)); }
+  for (const v of [vo, { voice: "en-GB-RyanNeural", rate: "+4%", pitch: "+0Hz" }]) {
     try { return await speak1(text, file, v); } catch (e) { console.log(`tts ${v.voice} ${v.rate} ${v.pitch}: ${e.message.slice(0, 80)}`); }
   }
   throw new Error("tts failed");
