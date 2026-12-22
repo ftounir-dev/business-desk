@@ -261,21 +261,11 @@
       "label_en": "Worldwide",
       "label_fr": "Monde",
       "queries": [
-        {
-          "q": "global economy OR central bank OR interest rates OR inflation OR recession",
-          "hl": "en",
-          "gl": "US"
-        },
-        {
-          "q": "banking OR banks OR bond markets OR IMF OR \"World Bank\" OR \"Wall Street\"",
-          "hl": "en",
-          "gl": "GB"
-        },
-        {
-          "q": "(site:reuters.com OR site:ft.com OR site:bloomberg.com OR site:economist.com) (economy OR markets OR banks)",
-          "hl": "en",
-          "gl": "US"
-        }
+        "global economy OR world economy OR central bank OR interest rates OR inflation OR recession",
+        "Federal Reserve OR ECB OR \"European Central Bank\" OR \"Bank of England\" OR \"People's Bank of China\" rates",
+        "oil prices OR OPEC OR commodities OR \"trade war\" OR tariffs economy",
+        "IMF OR \"World Bank\" OR G20 OR \"global growth\" OR \"China economy\" OR \"euro zone economy\"",
+        "(site:reuters.com OR site:ft.com OR site:bloomberg.com OR site:economist.com) (economy OR markets OR central bank)"
       ]
     },
     {
@@ -443,11 +433,8 @@
       "label_en": "Lebanon",
       "label_fr": "Liban",
       "queries": [
-        {
-          "q": "Lebanon economy",
-          "hl": "en",
-          "gl": "US"
-        },
+        "Lebanon economy OR \"Banque du Liban\" OR Lebanese banks OR \"Lebanon IMF\"",
+        "Lebanon government OR Beirut OR \"south Lebanon\" OR Hezbollah news",
         {
           "q": "\"Lebanese businessman\" OR \"Lebanese-owned\" OR \"Lebanese diaspora\" OR \"Lebanese group\" Africa",
           "hl": "en",
