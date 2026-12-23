@@ -25,8 +25,8 @@ jobs:
           git checkout -- data 2>/dev/null || true
       - name: Keep the video on the "trial" branch
         run: |
-          mkdir -p /tmp/t && cp /tmp/bd-video/brief.mp4 /tmp/t/trial.mp4 && cd /tmp/t
-          git init -q && git checkout -q -b trial && git add trial.mp4
+          mkdir -p /tmp/t/seg && cp /tmp/bd-video/brief.mp4 /tmp/t/trial.mp4 && cp /tmp/bd-video/plan.json /tmp/t/ && cp /tmp/bd-video/a*.wav /tmp/t/seg/ 2>/dev/null; cd /tmp/t
+          git init -q && git checkout -q -b trial && git add -A .
           git -c user.name=bd-bot -c user.email=bd-bot@users.noreply.github.com commit -qm "video trial"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" trial
       - uses: actions/upload-artifact@v4
