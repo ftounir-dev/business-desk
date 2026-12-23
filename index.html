@@ -2031,15 +2031,14 @@ function mkPulse(rows){const L=(e,f,a)=>lang==="fr"?f:lang==="ar"?a:e;
 /* What is driving prices: euro, gold, oil, edible oils, PET */
 function mkDrivers(rows){
   const fr=lang==="fr",L=(e,f,a)=>lang==="ar"?a:fr?f:e;
-  const order=["eurusd","gold","brent","palmoil","sunoil","soyoil","pet_cn"];
-  const list=order.map(id=>rows.find(m=>m.id===id)).filter(m=>m&&m.drivers&&((m.drivers.en||m.drivers.fr)||(m.drivers.heads||[]).length));
+  const list=GROUPS.flatMap(g=>rows.filter(m=>(m.group||"commod")===g)).filter(m=>m&&m.drivers&&((m.drivers.en||m.drivers.fr)||(m.drivers.heads||[]).length));
   if(!list.length)return"";
-  const nm=m=>m.id==="pet_cn"?L("PET bottle grade","PET qualité bouteille","PET للعبوات"):m.id==="eurusd"?"EUR / USD":mkName(m);
-  const ic={eurusd:"💶",gold:"🥇",brent:"🛢️",palmoil:"🌴",sunoil:"🌻",soyoil:"🫘",pet_cn:"🧴"};
+  const nm=m=>m.static?(m.name||mkName(m)):m.id==="pet_cn"?L("PET · China futures","PET · contrats Chine","PET · الصين"):m.id==="eurusd"?"EUR / USD":(m.group==="pack"?"PET · "+mkName(m):mkName(m));
+  const ic={usdxaf:"💵",eurusd:"💶",brent:"🛢️",wti:"🛢️",gold:"🥇",silver:"🥈",cocoa:"🍫",palmoil:"🌴",sunoil:"🌻",soyoil:"🫘"};
   const ago=d=>{const h=Math.round((Date.now()-new Date(d))/36e5);return h<1?L("just now","à l'instant","الآن"):h<24?h+" h":Math.round(h/24)+" "+L("d","j","ي");};
   return`<div class="drv"><div class="drv-h"><h3>${L("What's driving prices","Ce qui fait bouger les prix","ما الذي يحرّك الأسعار")}</h3><span>${L("from today's news","d'après l'actualité du jour","من أخبار اليوم")}</span></div>
   <div class="drv-row">${list.map(m=>{const d=m.drivers,c=m.change_pct||0,txt=(fr&&d.fr)||d.en||"",tags=(fr&&d.tags_fr&&d.tags_fr.length?d.tags_fr:d.tags)||[];
-    return`<div class="drv-c ${c>0.05?"up":c<-0.05?"dn":"fl"}"><div class="drv-t"><span class="drv-i">${ic[m.id]||"•"}</span><b>${esc(nm(m))}</b><em>${Math.abs(c)<0.05?"=":(c>0?"▲ +":"▼ ")+fmt(Math.abs(c),1)+"%"}</em></div>
+    return`<div class="drv-c ${c>0.05?"up":c<-0.05?"dn":"fl"}"><div class="drv-t"><span class="drv-i">${ic[m.id]||MK_IC[m.group||"commod"]||"•"}</span><b>${esc(nm(m))}</b><em>${m.static?L("ref.","réf.","مرجع"):Math.abs(c)<0.05?"=":(c>0?"▲ +":"▼ ")+fmt(Math.abs(c),1)+"%"}</em></div>
       ${tags.length?`<div class="drv-tags">${tags.map(t2=>`<span>${esc(t2)}</span>`).join("")}</div>`:""}
       ${txt?`<p>${esc(txt)}</p>`:`<p class="mut">${L("No explanation yet, the headlines are below.","Pas encore d'explication, voici les titres.","لا تفسير بعد، العناوين أدناه.")}</p>`}
       ${(d.heads||[]).length?`<ul>${d.heads.slice(0,2).map(h=>`<li><a href="${esc(h.url)}" target="_blank" rel="noopener">${esc(h.title)}</a><small>${esc(h.source)} · ${ago(h.date)}</small></li>`).join("")}</ul>`:""}
