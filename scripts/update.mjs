@@ -40,6 +40,17 @@ async function price(m) {
   const c = v => v == null ? v : v * f;
   return { ...q, value: c(q.value), prev: c(q.prev), unit: "USD/t", dp: 0, series: (q.series || []).map(([d, v]) => [d, c(v)]) };
 }
+// Long history in a few numbers, for the outlook: changes over 1w/1m/3m/6m/1y, 1-year range, moving averages, volatility
+function histStats(series) {
+  const v = series.map(p => p[1]), n = v.length, last = v[n - 1];
+  const ch = (d) => n > d ? +((last / v[n - 1 - d] - 1) * 100).toFixed(1) : null;
+  const ma = (d) => n >= d ? +(v.slice(-d).reduce((a, b) => a + b, 0) / d).toPrecision(6) : null;
+  const y = v.slice(-252), r = []; for (let i = Math.max(1, n - 60); i < n; i++) r.push(Math.log(v[i] / v[i - 1]));
+  const sd = r.length > 5 ? Math.sqrt(r.reduce((a, b) => a + b * b, 0) / r.length - (r.reduce((a, b) => a + b, 0) / r.length) ** 2) : null;
+  const yr = series.slice(-252);
+  return { w1: ch(5), m1: ch(21), m3: ch(63), m6: ch(126), y1: ch(252), hi52: Math.max(...y), lo52: Math.min(...y), hi52_date: yr[y.indexOf(Math.max(...y))]?.[0], lo52_date: yr[y.indexOf(Math.min(...y))]?.[0],
+    ma20: ma(20), ma50: ma(50), ma200: ma(200), vol_ann: sd ? +(sd * Math.sqrt(252) * 100).toFixed(1) : null, y2: n > 400 ? +((last / v[0] - 1) * 100).toFixed(1) : null, since: series[0][0] };
+}
 async function price0(m) {
   if (m.sina) return sinaPrice(m);
   if (m.intratec) return intratecPrice(m);
@@ -47,7 +58,7 @@ async function price0(m) {
   if (m.bizaq) return bizaqPrice(m);
   if (m.te) { try { return await tePrice(m); } catch (e) { log.push(`te ${m.id}: ${e.message} (using fallback)`); } }
   if (m.fred) return fredPrice(m);
-  const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(m.ticker)}?range=1mo&interval=1d`;
+  const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(m.ticker)}?range=2y&interval=1d`;
   const j = await get(url);
   const res = j?.chart?.result?.[0];
   if (!res) throw new Error("no data " + m.ticker);
@@ -61,7 +72,7 @@ async function price0(m) {
     id: m.id, group: m.group, name: m.name, unit: m.unit, dp: m.dp, cost: m.cost,
     value: last[1], prev: prev[1], date: last[0],
     change_pct: (last[1] / prev[1] - 1) * 100,
-    series: series.slice(-22),
+    series: series.slice(-22), hist: histStats(series),
     source: "Yahoo Finance", url: `https://finance.yahoo.com/quote/${encodeURIComponent(m.ticker)}`
   };
 }
@@ -1004,7 +1015,28 @@ Return ONLY JSON: {"<id>": {"en": "1-2 sentences, max 40 words: the main drivers
         tags: a && Array.isArray(a.tags) ? a.tags.slice(0, 3).map(String) : [], tags_fr: a && Array.isArray(a.tags_fr) ? a.tags_fr.slice(0, 3).map(String) : [],
         heads: (H[id] || []).slice(0, 3).map(h => ({ title: h.title, source: h.source, url: h.url, date: h.date })) };
     }
-    log.push(`drivers: ${ids.length} markets, ${ai ? "explained by AI" : "headlines only"}`);
+    // Second pass: a plain explanation and a short / medium-term outlook for each item, as an independent analyst
+    let ol = null;
+    try {
+      const facts = ids.map(id => { const m = M(id), h = m.hist || {}, d = m.drivers || {};
+        return `\n[${id}] ${m.name} — now ${m.value ?? ((m.low ?? "") + "-" + (m.high ?? ""))} ${m.unit || ""} (${m.period || m.date || ""})${id.startsWith("s:") ? " · reference rate" : ` · day ${(m.change_pct || 0).toFixed(2)}%`}
+History: ${m.hist ? `1w ${h.w1}% · 1m ${h.m1}% · 3m ${h.m3}% · 6m ${h.m6}% · 1y ${h.y1}%${h.y2 != null ? " · 2y " + h.y2 + "%" : ""} · 52-week range ${h.lo52} (${h.lo52_date}) to ${h.hi52} (${h.hi52_date}) · MA20 ${h.ma20} · MA50 ${h.ma50} · MA200 ${h.ma200} · annualised volatility ${h.vol_ann}%` : (m.series && m.series.length > 2 ? "last weeks: " + m.series.slice(-8).map(p => p[1]).join(", ") : "no history in the feed")}
+${DQ[id][1] ? "Note: " + DQ[id][1] + "\n" : ""}Today's drivers: ${d.en || "none found"}
+Headlines: ${(H[id] || []).slice(0, 4).map(x => x.title).join(" | ") || "none"}`; }).join("\n");
+      const t2 = await llm(`You are an independent markets analyst with the judgement of a seasoned CFO and commodity/FX trader. Your reader is the CFO of a beverage and FMCG manufacturer in Brazzaville (Republic of Congo): he pays suppliers in USD and EUR, earns in XAF (pegged to the euro), buys PET resin, sugar and edible oils, and uses Brent as a proxy for freight and energy costs.
+For each item below, using the history figures, today's drivers and headlines, and your knowledge of how this market behaves (seasonality, cycles, central-bank and OPEC patterns, mean reversion after extremes, momentum when price is above/below the 50- and 200-day averages, typical volatility), write:
+- a plain-language explanation anyone can follow: what this price is, what has been moving it lately, and what it means for his business;
+- an outlook for the next 2 weeks and for the next 3 months: direction (up, down or sideways), a likely range in the item's own unit sized to its volatility, your confidence (low, medium or high), and the one or two reasons that decide it;
+- 2-3 signposts to watch that would change the view;
+- one practical takeaway for his treasury or purchasing (e.g. buy forward, wait, hedge, lock a contract), stated as a consideration, not an order.
+Be honest about uncertainty; never invent news; if history is missing, say the outlook is based on fundamentals only and lower your confidence.
+${facts}
+
+Return ONLY JSON with every id above as a key: {"<id>": {"simple": "3-5 short sentences", "short": {"dir": "up|down|sideways", "range": "e.g. 1.060-1.085", "conf": "low|medium|high", "why": "max 25 words"}, "medium": {"dir": "...", "range": "...", "conf": "...", "why": "max 25 words"}, "watch": ["...", "..."], "action": "max 30 words"}}`, 14000);
+      ol = JSON.parse(t2.slice(t2.indexOf("{"), t2.lastIndexOf("}") + 1));
+    } catch (e) { log.push("outlook AI: " + e.message.slice(0, 120)); }
+    for (const id of ids) { const m = M(id), o = ol && ol[id]; if (o && o.simple) m.drivers.outlook = { ...o, at: new Date().toISOString() }; else if (prev[id] && prev[id].outlook) m.drivers.outlook = prev[id].outlook; }
+    log.push(`drivers: ${ids.length} markets, ${ai ? "explained by AI" : "headlines only"}, outlook ${ol ? "by AI" : "kept/none"}`);
   }
 } catch (e) { log.push("drivers: " + e.message); }
 await fs.writeFile(path.join(ROOT, "data", "brief.json"), JSON.stringify(brief, null, 1));
