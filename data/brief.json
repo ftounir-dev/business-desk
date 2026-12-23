@@ -47,7 +47,7 @@
   "translate": "google",
   "static_days": 86
  },
- "generated_at": "2026-12-23T18:47:00.672Z",
+ "generated_at": "2026-12-23T19:38:56.681Z",
  "follow": [
   "BEAC",
   "CEMAC",
@@ -72,8 +72,8 @@
  "summary_mode": "ai",
  "peg": 655.957,
  "fx": {
-  "eurusd": 1.0676915645599365,
-  "usdxaf": 614.3693757385463,
+  "eurusd": 1.0675777196884155,
+  "usdxaf": 614.4348911585082,
   "usdxaf_prev": 612.6638390224931,
   "date": "2026-12-23"
  },
@@ -85,10 +85,10 @@
    "unit": "XAF per USD",
    "dp": 1,
    "cost": 1,
-   "value": 614.3693757385463,
+   "value": 614.4348911585082,
    "prev": 612.6638390224931,
    "date": "2026-12-23",
-   "change_pct": 0.27838050941186854,
+   "change_pct": 0.2890740440697259,
    "series": [
     [
      "2026-11-24",
@@ -176,7 +176,7 @@
     ],
     [
      "2026-12-23",
-     614.3693757385463
+     614.4348911585082
     ]
    ],
    "source": "655.957 ÷ EUR/USD",
@@ -191,17 +191,17 @@
     "related": true
    },
    "drivers": {
-    "at": "2026-12-23T18:48:19.430Z",
-    "chg": 0.27838050941186854,
-    "en": "Set by the fixed euro peg (655.957 XAF per EUR); moves inversely to EUR/USD as driven by dollar firmness.",
-    "fr": "Fixé par la parité fixe avec l'euro (655.957 XAF pour 1 EUR) ; évolue à l'inverse de l'EUR/USD sous l'effet du dollar.",
+    "at": "2026-12-23T19:39:27.552Z",
+    "chg": 0.2890740440697259,
+    "en": "The XAF is pegged to the euro, meaning USD/XAF moves inversely to EUR/USD. The headlines note a firm dollar and a retreating euro.",
+    "fr": "Le XAF est arrimé à l'euro, ce qui fait que l'USD/XAF évolue inversement à l'EUR/USD. Les titres notent un dollar ferme et un euro en recul.",
     "tags": [
-     "Euro Peg",
-     "Dollar Strength"
+     "Euro peg",
+     "Dollar firm"
     ],
     "tags_fr": [
-     "Parité Euro",
-     "Force du Dollar"
+     "Parité euro",
+     "Dollar ferme"
     ],
     "heads": [
      {
@@ -224,26 +224,26 @@
      }
     ],
     "outlook": {
-     "simple": "The USD/XAF exchange rate determines how many Central African Francs you need to buy US dollars, moving inversely to the euro because of the fixed EUR peg. Lately, dollar strength driven by US capital inflows has pushed USD up against the XAF. For your business, this raises the local currency cost of settling USD-denominated import invoices.",
+     "simple": "This is the exchange rate between the US dollar and Central African CFA franc, which is pegged to the euro at 655.957. Because EUR/USD is slipping, USD/XAF has climbed back toward 614.5. This directly increases your local XAF cost when settling imported dollar invoices for raw materials or packaging. With the dollar staying firm into year-end, currency translation pressure on your operating margins remains elevated.",
      "short": {
       "dir": "up",
-      "range": "610-620",
+      "range": "610.0-618.0",
       "conf": "medium",
-      "why": "Dollar momentum remains resilient near-term."
+      "why": "Broad dollar resilience and a weak euro keep USD/XAF pinned near top of its recent range over year-end liquidity thinness."
      },
      "medium": {
       "dir": "sideways",
-      "range": "600-630",
-      "conf": "low",
-      "why": "EUR/USD mean-reversion forces will likely balance US strength over time."
+      "range": "600.0-625.0",
+      "conf": "medium",
+      "why": "US economic momentum sustains dollar strength, but extreme oversold euro conditions may cap further sharp upside in the exchange rate."
      },
      "watch": [
-      "US macroeconomic data releases",
-      "ECB policy announcements",
-      "EUR/USD breaking key support"
+      "EUR/USD breaking decisively below key psychological support at 1.0600.",
+      "Federal Reserve rate guidance contrasting with European Central Bank growth concerns.",
+      "BEAC FX allocation and commercial bank dollar liquidity access in Brazzaville."
      ],
-     "action": "Maintain a dynamic hedging strategy for upcoming USD payables. Consider locking forward covers if USD strength accelerates past recent highs.",
-     "at": "2026-12-23T18:52:27.139Z"
+     "action": "Cover near-term USD supplier payables on dips toward 610 rather than waiting for an elusive euro rally.",
+     "at": "2026-12-23T19:40:55.543Z"
     }
    }
   },
@@ -254,10 +254,10 @@
    "unit": "USD per EUR",
    "dp": 4,
    "cost": -1,
-   "value": 1.0676915645599365,
+   "value": 1.0675777196884155,
    "prev": 1.0706638097763062,
    "date": "2026-12-23",
-   "change_pct": -0.27760770367223353,
+   "change_pct": -0.2882408146900328,
    "series": [
     [
      "2026-11-24",
@@ -345,7 +345,7 @@
     ],
     [
      "2026-12-23",
-     1.0676915645599365
+     1.0675777196884155
     ]
    ],
    "hist": {
@@ -358,7 +358,7 @@
     "lo52": 1.0671675205230713,
     "hi52_date": "2026-01-28",
     "lo52_date": "2026-12-17",
-    "ma20": 1.08121,
+    "ma20": 1.0812,
     "ma50": 1.10027,
     "ma200": 1.1408,
     "vol_ann": 5.7,
@@ -377,24 +377,24 @@
     "related": true
    },
    "drivers": {
-    "at": "2026-12-23T18:48:19.430Z",
-    "chg": -0.27760770367223353,
-    "en": "Pressured by weak European PMIs undermining the euro, AI capital inflows into the US, and a firm dollar.",
-    "fr": "Mis sous pression par des PMI européens faibles, des flux de capitaux vers les USA et un dollar ferme.",
+    "at": "2026-12-23T19:39:27.552Z",
+    "chg": -0.2882408146900328,
+    "en": "The euro faces downward pressure driven by AI inflows into the US, a firm dollar, and weak PMIs undermining the currency.",
+    "fr": "L'euro subit une pression à la baisse en raison des flux d'IA vers les États-Unis, d'un dollar ferme et de PMI faibles.",
     "tags": [
      "Weak PMIs",
-     "Dollar Firmness"
+     "US AI inflows"
     ],
     "tags_fr": [
-     "PMI Faibles",
-     "Fermeté du Dollar"
+     "PMI faibles",
+     "Flux IA US"
     ],
     "heads": [
      {
-      "title": "EUR/USD forecast: euro stays vulnerable as dollar holds firm | FOREX Friday",
+      "title": "EUR/USD Analysis: Is the Dollar Back in Control?",
       "source": "Forex.com",
-      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPNjVVcFZ3OVZ0U2NmZ1l0NFJtYlBVMU1neXhIRXFFb1ZCQUxFLTdueExYUFQwTnFFd2JmUUY1TklERkFRV3N6UFk1TmVPUHh5R2gtWlZ4d0oyY1Y5cy16ZFlnTFVfZnhLdTVzeUJLUVRiellUMWE0TU14SVh2SUVncW41RjdVVHh3SzVORzRRYnJtRVlJN1Brem1KVlBVVEktLXFyNjg2aHZJeXNkTUZ0Z2pNZFVROEdsMGhZ?oc=5",
-      "date": "2026-12-22T19:30:18.000Z"
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQWGtfS2hMTURWVndrRkdrV2J3R214N2otUU5yZU1DeHBzTXl1U1JOQUZsdFV2b3haYlRYXzZQdmZpSURBem1fYUVCbjIzUXBNbF80UTA1M1F1WkJLeENfaGY5UjJtRmVlbGk5dUN3QXhTVnpNQVdnWjN4NUZkemhCbkR6LWdXMXNxSnkwYUN5SWZiYkY5bS1DaQ?oc=5",
+      "date": "2026-12-23T16:57:39.000Z"
      },
      {
       "title": "EUR/USD Forecast: Pressure on the Euro Continues to Build",
@@ -403,33 +403,33 @@
       "date": "2026-12-22T20:26:16.000Z"
      },
      {
-      "title": "EUR/USD Analysis: Is the Dollar Back in Control?",
+      "title": "EUR/USD forecast: euro stays vulnerable as dollar holds firm | FOREX Friday",
       "source": "Forex.com",
-      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQWGtfS2hMTURWVndrRkdrV2J3R214N2otUU5yZU1DeHBzTXl1U1JOQUZsdFV2b3haYlRYXzZQdmZpSURBem1fYUVCbjIzUXBNbF80UTA1M1F1WkJLeENfaGY5UjJtRmVlbGk5dUN3QXhTVnpNQVdnWjN4NUZkemhCbkR6LWdXMXNxSnkwYUN5SWZiYkY5bS1DaQ?oc=5",
-      "date": "2026-12-23T16:57:39.000Z"
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPNjVVcFZ3OVZ0U2NmZ1l0NFJtYlBVMU1neXhIRXFFb1ZCQUxFLTdueExYUFQwTnFFd2JmUUY1TklERkFRV3N6UFk1TmVPUHh5R2gtWlZ4d0oyY1Y5cy16ZFlnTFVfZnhLdTVzeUJLUVRiellUMWE0TU14SVh2SUVncW41RjdVVHh3SzVORzRRYnJtRVlJN1Brem1KVlBVVEktLXFyNjg2aHZJeXNkTUZ0Z2pNZFVROEdsMGhZ?oc=5",
+      "date": "2026-12-22T19:30:18.000Z"
      }
     ],
     "outlook": {
-     "simple": "This tracks the euro's value against the US dollar, currently trading near yearly lows around 1.068 due to weak European economic data and strong US capital inflows. Because your revenues are in XAF pegged to the euro, a weaker euro makes your European imports relatively stable in EUR but hurts your purchasing power when converting to USD.",
+     "simple": "EUR/USD is trading at 1.0676, hovering right above its 52-week low. Weak European PMI surveys and persistent capital flows into US markets continue to punish the euro. The pair trades well below its 20-, 50-, and 200-day moving averages, confirming strong downward momentum. For your Brazzaville business, European procurement remains cost-stable, but foreign exchange conversion into dollars is increasingly expensive.",
      "short": {
       "dir": "down",
-      "range": "1.060-1.075",
+      "range": "1.0550-1.0750",
       "conf": "medium",
-      "why": "Bearish technical momentum and weak Eurozone PMIs."
+      "why": "Technical momentum is firmly bearish and US dollar demand remains dominant against soft European growth indicators."
      },
      "medium": {
       "dir": "sideways",
-      "range": "1.050-1.090",
-      "conf": "low",
-      "why": "Oversold conditions increase the risk of a technical bounce back toward moving averages."
+      "range": "1.0450-1.0900",
+      "conf": "medium",
+      "why": "Deeply oversold indicators should slow the descent, but sluggish Eurozone fundamentals will cap sustained medium-term recovery attempts."
      },
      "watch": [
-      "Eurozone inflation prints",
-      "US tech sector capital flows",
-      "ECB interest rate signals"
+      "Eurozone composite PMI releases confirming or escaping contraction territory.",
+      "US inflation prints altering market bets for upcoming Federal Reserve meetings.",
+      "A sustained technical break below the 1.0650 multi-month base."
      ],
-     "action": "Protect EUR supplier terms where possible, and monitor the 1.065 support level closely to time any spot conversions.",
-     "at": "2026-12-23T18:52:27.139Z"
+     "action": "Favor EUR-denominated vendor contracts where possible; hedge existing USD exposures using forward contracts while the euro remains weak.",
+     "at": "2026-12-23T19:40:55.543Z"
     }
    }
   },
@@ -440,10 +440,10 @@
    "unit": "USD/bbl",
    "dp": 2,
    "cost": 1,
-   "value": 88.52999877929688,
+   "value": 88.33000183105469,
    "prev": 93.9000015258789,
    "date": "2026-12-23",
-   "change_pct": -5.7188526723314865,
+   "change_pct": -5.931841964122997,
    "series": [
     [
      "2026-11-23",
@@ -531,24 +531,24 @@
     ],
     [
      "2026-12-23",
-     88.52999877929688
+     88.33000183105469
     ]
    ],
    "hist": {
-    "w1": 2.7,
-    "m1": -0.9,
-    "m3": -17,
-    "m6": 17.6,
-    "y1": 42.6,
+    "w1": 2.5,
+    "m1": -1.2,
+    "m3": -17.1,
+    "m6": 17.4,
+    "y1": 42.3,
     "hi52": 118.3499984741211,
     "lo52": 59.959999084472656,
     "hi52_date": "2026-03-31",
     "lo52_date": "2026-01-07",
-    "ma20": 90.627,
-    "ma50": 97.5978,
-    "ma200": 96.2975,
-    "vol_ann": 47.4,
-    "y2": 21.9,
+    "ma20": 90.617,
+    "ma50": 97.5938,
+    "ma200": 96.2965,
+    "vol_ann": 47.5,
+    "y2": 21.6,
     "since": "2024-12-23"
    },
    "source": "Yahoo Finance",
@@ -563,17 +563,17 @@
     "related": true
    },
    "drivers": {
-    "at": "2026-12-23T18:48:19.431Z",
-    "chg": -5.7188526723314865,
-    "en": "Pushed lower by oversupply concerns and easing Middle East tensions, despite ongoing geopolitical risks.",
-    "fr": "Poussé à la baisse par des craintes de surabondance et l'apaisement des tensions au Moyen-Orient.",
+    "at": "2026-12-23T19:39:27.552Z",
+    "chg": -5.931841964122997,
+    "en": "Brent prices dropped due to oversupply concerns and shifting market dynamics following the Iran war, despite geopolitical risks.",
+    "fr": "Les prix du Brent ont chuté en raison des craintes de surapprovisionnement et de la dynamique du marché après la guerre en Iran.",
     "tags": [
      "Oversupply",
-     "Middle East Tensions"
+     "Iran conflict"
     ],
     "tags_fr": [
-     "Surabondance",
-     "Tensions au Moyen-Orient"
+     "Surapprovisionnement",
+     "Conflit Iran"
     ],
     "heads": [
      {
@@ -596,26 +596,26 @@
      }
     ],
     "outlook": {
-     "simple": "Brent is the global oil benchmark guiding your freight and energy delivery costs, currently dropping sharply toward $88.50 on easing Middle East supply fears and oversupply concerns. Lower Brent prices are a welcome relief for your logistics and transport overheads in Brazzaville.",
+     "simple": "Brent dropped nearly 6% today to $88.33/bbl after concerns over Middle East war supply disruptions eased alongside reports of inventory builds. Despite today's slide, oil has had a volatile year with high annualized volatility near 48%. Crude is currently trading well below its 50-day and 200-day moving averages. For your factory, this drop offers relief on oceanic container freight rates, domestic trucking, and diesel generator running costs.",
      "short": {
-      "dir": "down",
-      "range": "85.00-91.00",
+      "dir": "sideways",
+      "range": "83.00-92.00",
       "conf": "medium",
-      "why": "Oversupply concerns and receding geopolitical risk premiums."
+      "why": "Sharp geopolitical risk unwinds face support near $83, keeping spot prices consolidating around the $88 mark."
      },
      "medium": {
-      "dir": "sideways",
-      "range": "80.00-98.00",
+      "dir": "down",
+      "range": "78.00-95.00",
       "conf": "low",
-      "why": "OPEC+ production adjustments could step in if prices drift too far below historical averages."
+      "why": "Rising non-OPEC supply and softening global consumption outweigh lingering Middle East flashpoints over a multi-month horizon."
      },
      "watch": [
-      "OPEC+ output decisions",
-      "Middle East geopolitical headlines",
-      "Global manufacturing demand data"
+      "OPEC+ extraordinary policy statements or unscheduled quota compliance meetings.",
+      "Re-escalation of maritime security incidents or tanker blockades around Iran.",
+      "Weekly US commercial crude inventory and refinery utilization reports."
      ],
-     "action": "Enjoy the current freight cost relief, but avoid locking long-term fixed transport contracts until the downward trend stabilizes.",
-     "at": "2026-12-23T18:52:27.139Z"
+     "action": "Use this retreat to negotiate lower bunker surcharges with freight carriers and lock diesel delivery contracts for Q1.",
+     "at": "2026-12-23T19:40:55.543Z"
     }
    }
   },
@@ -626,10 +626,10 @@
    "unit": "USD/bbl",
    "dp": 2,
    "cost": 1,
-   "value": 81.16999816894531,
+   "value": 81.05000305175781,
    "prev": 84.33999633789062,
    "date": "2026-12-23",
-   "change_pct": -3.7585941505681064,
+   "change_pct": -3.900869609896751,
    "series": [
     [
      "2026-11-23",
@@ -717,24 +717,24 @@
     ],
     [
      "2026-12-23",
-     81.16999816894531
+     81.05000305175781
     ]
    ],
    "hist": {
-    "w1": 3.6,
-    "m1": 1.2,
-    "m3": -14.2,
-    "m6": 12.9,
-    "y1": 39.9,
+    "w1": 3.5,
+    "m1": 1.1,
+    "m3": -14.3,
+    "m6": 12.7,
+    "y1": 39.7,
     "hi52": 112.94999694824219,
     "lo52": 55.9900016784668,
     "hi52_date": "2026-04-07",
     "lo52_date": "2026-01-07",
-    "ma20": 81.861,
-    "ma50": 88.6146,
-    "ma200": 89.5768,
+    "ma20": 81.855,
+    "ma50": 88.6122,
+    "ma200": 89.5762,
     "vol_ann": 44.5,
-    "y2": 17.2,
+    "y2": 17.1,
     "since": "2024-12-23"
    },
    "source": "Yahoo Finance",
@@ -749,16 +749,16 @@
     "related": true
    },
    "drivers": {
-    "at": "2026-12-23T18:48:19.431Z",
-    "chg": -3.7585941505681064,
-    "en": "Fell as easing Iran attack concerns and rising U.S. crude inventories outweighed potential supply blockade risks.",
-    "fr": "En baisse car l'apaisement des craintes d'attaque en Iran et la hausse des stocks américains ont pesé.",
+    "at": "2026-12-23T19:39:27.552Z",
+    "chg": -3.900869609896751,
+    "en": "WTI prices fell as easing concerns over Iran attacks and rising U.S. crude inventories weighed on the market.",
+    "fr": "Les prix du WTI ont chuté alors que l'apaisement des craintes d'attaques en Iran et la hausse des stocks américains ont pesé sur le marché.",
     "tags": [
-     "Rising Inventories",
-     "Iran Easing"
+     "Inventory rise",
+     "Easing Iran fears"
     ],
     "tags_fr": [
-     "Hausse des Stocks",
+     "Hausse stocks",
      "Apaisement Iran"
     ],
     "heads": [
@@ -782,26 +782,26 @@
      }
     ],
     "outlook": {
-     "simple": "WTI is the US crude benchmark moving in tandem with Brent, recently trading lower around $81.17 due to rising domestic inventories and cooling geopolitical tensions. While less directly tied to your African logistics than Brent, it confirms the broader softening energy cost environment.",
+     "simple": "WTI crude declined 3.9% to $81.05/bbl as rising US inventories and cooling tensions in the Middle East spurred profit-taking. WTI trades below its 20-, 50-, and 200-day moving averages, reflecting an unwinding of previous geopolitical risk premia. Because packaging inputs like PET resin track petrochemical feedstocks, cheaper WTI provides downward cost momentum for your bottle preforms and closures.",
      "short": {
-      "dir": "down",
-      "range": "78.00-84.00",
+      "dir": "sideways",
+      "range": "77.00-85.00",
       "conf": "medium",
-      "why": "Rising US crude inventories and easing supply disruption fears."
+      "why": "Holiday trading volume and conflicting supply headlines will likely trap WTI in an $8-wide consolidation band."
      },
      "medium": {
-      "dir": "sideways",
-      "range": "75.00-90.00",
-      "conf": "low",
-      "why": "Prices sit below key moving averages, inviting consolidation near current levels."
+      "dir": "down",
+      "range": "72.00-88.00",
+      "conf": "medium",
+      "why": "Expanding US shale output and swelling stockpiles should keep upward price spikes contained despite regional conflicts."
      },
      "watch": [
-      "US weekly inventory reports",
-      "OPEC+ quota compliance",
-      "North American refining demand"
+      "US Energy Information Administration (EIA) crude and distillate inventory builds.",
+      "Geopolitical headlines regarding Iranian crude exports and sanctions enforcement.",
+      "Asian petrochemical cracker run rates and PET resin spot quotes."
      ],
-     "action": "Use the softer energy trend to negotiate temporary fuel surcharges down with your local logistics providers.",
-     "at": "2026-12-23T18:52:27.139Z"
+     "action": "Delay multi-month fixed commitments for PET resin and plastic film; negotiate spot discounts reflecting lower US feedstock benchmarks.",
+     "at": "2026-12-23T19:40:55.543Z"
     }
    }
   },
@@ -812,10 +812,10 @@
    "unit": "USD/oz",
    "dp": 0,
    "cost": 0,
-   "value": 3619.300048828125,
+   "value": 3621.300048828125,
    "prev": 3607.300048828125,
    "date": "2026-12-23",
-   "change_pct": 0.33265877075843164,
+   "change_pct": 0.38810189921816285,
    "series": [
     [
      "2026-11-23",
@@ -903,49 +903,45 @@
     ],
     [
      "2026-12-23",
-     3619.300048828125
+     3621.300048828125
     ]
    ],
    "hist": {
     "w1": -0.5,
-    "m1": -0.9,
-    "m3": -15.8,
-    "m6": -10.6,
+    "m1": -0.8,
+    "m3": -15.7,
+    "m6": -10.5,
     "y1": -19,
     "hi52": 5318.39990234375,
     "lo52": 3515.39990234375,
     "hi52_date": "2026-01-29",
     "lo52_date": "2026-11-20",
-    "ma20": 3695.87,
-    "ma50": 3859.08,
-    "ma200": 4288.33,
+    "ma20": 3695.97,
+    "ma50": 3859.12,
+    "ma200": 4288.34,
     "vol_ann": 25.7,
-    "y2": 37.7,
+    "y2": 37.8,
     "since": "2024-12-23"
    },
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/GC%3DF",
    "why": {
-    "en": "Gold rises as softer oil offsets caution before key U.S. inflation data",
-    "fr": "L'or augmente alors que la faiblesse du pétrole compense la prudence avant les données clés sur l'inflation aux États-Unis",
-    "ar": "الذهب يرتفع مع تغلب تراجع أسعار النفط على الحذر قبل بيانات التضخم الرئيسية في الولايات المتحدة",
-    "source": "CNBC",
-    "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNTjZOUnU3ZXc5dHNWTTJzMnZvcUJkVms2SXYxb3hPOWhDVG93dF9LT2FoQVBGdk1HeVVNaW1YU3dEUDJUZS1xeW1pT19mUzZnYmlnRndEZTRfRXZtWFhCVks0SkFKYlE1dktxbEdhZVpNb1lNcTUxSndZTDNuYzgwYUhB0gGHAUFVX3lxTE5ycTVWOGFZaHRxUXFoTlNjNjlnUkRuUzVuSW1hbXl2Y1JQQ3Q5YzZYT0R2aGZkWEJsZ09XMG9pU040UmJvVWJTZ1JSWlhodU9YM0xXNEJwRmR5M1hraGpNdDBwaWJiS19XMnhWOTVuU29rWGx6YXJmd3UxZUZncklET2lpSV9kOA?oc=5",
-    "date": "2026-12-23T04:46:00.000Z",
-    "related": true
+    "en": "Up 0.4%, moving with Silver (+2.1%): a broad rally rather than one-off news.",
+    "fr": "En hausse de 0,4%, comme l'argent (+2,1%) : un mouvement d'ensemble plutôt qu'une nouvelle isolée.",
+    "ar": "ارتفاع 0.4% بالتوازي مع Silver (+2.1%): حركة عامة وليست خبرًا منفردًا."
    },
    "drivers": {
-    "at": "2026-12-23T18:48:19.431Z",
-    "chg": 0.33265877075843164,
-    "en": "Fell despite soft inflation and a durable goods drop, pressured by persistent U.S. rate-hike bets.",
-    "fr": "En recul malgré une inflation douce et une baisse des biens durables, freiné par des paris de hausse des taux.",
+    "at": "2026-12-23T19:39:27.552Z",
+    "chg": 0.38810189921816285,
+    "en": "Gold struggles as persistent US rate-hike bets and falling new home sales create a mixed environment.",
+    "fr": "L'or est à la peine alors que les paris persistants sur une hausse des taux américains et la baisse des ventes de logements créent un climat mitigé.",
     "tags": [
-     "Rate-Hike Bets",
-     "Soft Inflation"
+     "Rate-hike bets",
+     "Soft sales"
     ],
     "tags_fr": [
-     "Paris de Hausse des Taux",
-     "Inflation Douce"
+     "Paris taux",
+     "Ventes faibles"
     ],
     "heads": [
      {
@@ -964,30 +960,30 @@
       "title": "Gold Price Today on December 23, 2026",
       "source": "USA Today",
       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQZEJWOXNTbGg1dmcyR094cEpHMU9saUhpN05BYlB5SElzai0yQ2ZZSldvQy04MkxENkQ1dzVyd1FXUWg2aWV1REdiQ3BQLWNTSFd0RjdyRUxkZ0NkMEhFZDYwTUNGdUFaM2g5WFFtZ18yb3o5TGFXRElCcTBYbnVCSWtjMDVmOUtnMGhVUW5lZXdqa2t2cnQwT2xRb3AtM00xQlJJ?oc=5",
-      "date": "2026-12-23T17:09:00.000Z"
+      "date": "2026-12-23T19:09:00.000Z"
      }
     ],
     "outlook": {
-     "simple": "Gold is a premier safe-haven asset, trading near $3,619 per ounce and weighed down by persistent US rate-hike expectations despite soft inflation data. While you don't trade gold directly, it serves as a macro barometer for global liquidity and inflation sentiment.",
+     "simple": "Gold edged up slightly today to $3,621/oz, consolidating after a steep multi-month correction from its $5,300 peak. Sticky US interest rate expectations and strong risk-on equities have reduced demand for non-yielding bullion. While gold is not an operational ingredient for your FMCG line, it serves as a reliable pulse on global geopolitical panic and sovereign debt stress. Its current lull signals that financial markets are not in an acute panic phase.",
      "short": {
-      "dir": "down",
-      "range": "3550-3650",
+      "dir": "sideways",
+      "range": "3550-3700",
       "conf": "medium",
-      "why": "Strong US equity markets and lingering rate-hike bets."
+      "why": "Year-end book squaring and balanced inflation inputs keep bullion trading rangebound near the 20-day moving average."
      },
      "medium": {
-      "dir": "sideways",
-      "range": "3500-3850",
+      "dir": "down",
+      "range": "3400-3800",
       "conf": "low",
-      "why": "Deep discount to the 200-day average suggests eventual mean-reversion buying pressure."
+      "why": "Persistent US monetary tightening narrative and strong dollar headwinds prevent a major return of speculative capital."
      },
      "watch": [
-      "US Federal Reserve rate signals",
-      "Global equity market highs",
-      "Inflation prints"
+      "Yield movements on US 10-year Treasury Inflation-Protected Securities (TIPS).",
+      "Central bank gold reserve reserve-buying bulletins from emerging markets.",
+      "A breach of the critical technical support shelf at $3,515/oz."
      ],
-     "action": "No direct operational impact; monitor gold purely as an indicator of broader risk sentiment and currency volatility.",
-     "at": "2026-12-23T18:52:27.139Z"
+     "action": "Treat gold stability as confirmation of steady global supply chains; maintain standard cash reserves rather than allocating surplus to hedges.",
+     "at": "2026-12-23T19:40:55.543Z"
     }
    }
   },
@@ -998,10 +994,10 @@
    "unit": "USD/oz",
    "dp": 2,
    "cost": 0,
-   "value": 41.79999923706055,
+   "value": 41.84000015258789,
    "prev": 40.97700119018555,
    "date": "2026-12-23",
-   "change_pct": 2.0084389364054323,
+   "change_pct": 2.1060569034735632,
    "series": [
     [
      "2026-11-23",
@@ -1089,45 +1085,45 @@
     ],
     [
      "2026-12-23",
-     41.79999923706055
+     41.84000015258789
     ]
    ],
    "hist": {
-    "w1": 1,
-    "m1": -3.1,
+    "w1": 1.1,
+    "m1": -3,
     "m3": -34.1,
-    "m6": -28.4,
+    "m6": -28.3,
     "y1": -38.4,
     "hi52": 115.08000183105469,
     "lo52": 40.051998138427734,
     "hi52_date": "2026-01-26",
     "lo52_date": "2026-11-25",
-    "ma20": 43.191,
-    "ma50": 47.9254,
-    "ma200": 63.1283,
+    "ma20": 43.193,
+    "ma50": 47.9262,
+    "ma200": 63.1285,
     "vol_ann": 47.4,
-    "y2": 39.9,
+    "y2": 40,
     "since": "2024-12-23"
    },
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/SI%3DF",
    "why": {
-    "en": "Up 2.0%, moving with Gold (+0.3%): a broad rally rather than one-off news.",
-    "fr": "En hausse de 2,0%, comme l'or (+0,3%) : un mouvement d'ensemble plutôt qu'une nouvelle isolée.",
-    "ar": "ارتفاع 2.0% بالتوازي مع Gold (+0.3%): حركة عامة وليست خبرًا منفردًا."
+    "en": "Up 2.1%, moving with Gold (+0.4%): a broad rally rather than one-off news.",
+    "fr": "En hausse de 2,1%, comme l'or (+0,4%) : un mouvement d'ensemble plutôt qu'une nouvelle isolée.",
+    "ar": "ارتفاع 2.1% بالتوازي مع Gold (+0.4%): حركة عامة وليست خبرًا منفردًا."
    },
    "drivers": {
-    "at": "2026-12-23T18:48:19.431Z",
-    "chg": 2.0084389364054323,
-    "en": "Shed ground due to a bearish technical setup and as it lost ground to an eight-week dollar run.",
-    "fr": "En recul en raison d'une configuration technique baissière et face à la vigueur continue du dollar.",
+    "at": "2026-12-23T19:39:27.552Z",
+    "chg": 2.1060569034735632,
+    "en": "Silver gains despite a bearish technical setup and a strong dollar run, influenced by broader macroeconomic data.",
+    "fr": "L'argent progresse malgré une configuration technique baissière et un dollar fort, influencé par des données macroéconomiques.",
     "tags": [
-     "Dollar Run",
-     "Bearish Setup"
+     "Dollar run",
+     "Bearish setup"
     ],
     "tags_fr": [
-     "Hausse du Dollar",
-     "Configuration Baissière"
+     "Hausse dollar",
+     "Contexte baissier"
     ],
     "heads": [
      {
@@ -1150,26 +1146,26 @@
      }
     ],
     "outlook": {
-     "simple": "Silver is both a precious and industrial metal, sliding to around $41.80 amid a bearish technical setup and a resilient US dollar. For an FMCG manufacturer, it acts as a secondary indicator of industrial demand and broader commodity weakness.",
+     "simple": "Silver rose 2.1% to $41.84/oz, showing a technical bounce after collapsing nearly 40% over the past twelve months. The metal remains entrenched below its key medium-term moving averages ($47.90 50-day and $63.13 200-day). As an industrial and investment hybrid metal, its sluggishness points to soft worldwide manufacturing activity. For your plant, this echoes general disinflation across base metals, electrical spares, and equipment replacement parts.",
      "short": {
-      "dir": "down",
-      "range": "40.00-43.00",
+      "dir": "sideways",
+      "range": "40.00-44.00",
       "conf": "medium",
-      "why": "Bearish technical momentum and strong dollar headwinds."
+      "why": "Technical rebound faces heavy overhead resistance from moving averages, confining moves to a tight trading channel."
      },
      "medium": {
-      "dir": "sideways",
-      "range": "39.00-48.00",
-      "conf": "low",
-      "why": "Deeply oversold relative to its 200-day average, signaling potential basing patterns."
+      "dir": "down",
+      "range": "37.00-46.00",
+      "conf": "medium",
+      "why": "Sluggish industrial recovery in major manufacturing hubs keeps structural demand muted despite occasional short-covering spikes."
      },
      "watch": [
-      "Industrial manufacturing PMIs",
-      "US dollar index trajectory",
-      "Silver inventory levels"
+      "Global manufacturing PMIs and solar/electronics industrial order rates.",
+      "Gold/silver ratio breaks signaling broader precious metals trend reversals.",
+      "US dollar index strength continuing to cap raw commodity advances."
      ],
-     "action": "Disregard for direct purchasing, but note the industrial weakness embedded in the broader metals complex.",
-     "at": "2026-12-23T18:52:27.139Z"
+     "action": "Capitalize on subdued industrial metal prices to contract required plant maintenance, wiring, and machinery spare parts without rush premiums.",
+     "at": "2026-12-23T19:40:55.543Z"
     }
    }
   },
@@ -1180,67 +1176,67 @@
    "unit": "USD/t",
    "dp": 0,
    "cost": 1,
-   "value": 5742.54,
-   "prev": 5751.742788461539,
+   "value": 5743,
+   "prev": 5752.203525641026,
    "change_pct": -0.16,
    "date": "2026-12-23",
    "series": [],
    "source": "Trading Economics",
    "url": "https://tradingeconomics.com/commodity/cocoa",
    "drivers": {
-    "at": "2026-12-23T18:48:19.431Z",
+    "at": "2026-12-23T19:39:27.552Z",
     "chg": -0.16,
-    "en": "Prices mixed, driven by West African weather concerns, higher Nigerian exports, and El Nino supply threats.",
-    "fr": "Prix mixtes influencés par la météo en Afrique de l'Ouest, les exportations nigérianes et les menaces d'El Niño.",
+    "en": "Cocoa prices are mixed, pressured by West African weather risks and higher Nigerian cocoa exports.",
+    "fr": "Les prix du cacao sont mitigés, sous la pression des risques climatiques en Afrique de l'Ouest et de la hausse des exportations nigérianes.",
     "tags": [
-     "Weather Concerns",
-     "El Nino"
+     "Weather risks",
+     "Nigerian exports"
     ],
     "tags_fr": [
-     "Préoccupations Météo",
-     "El Niño"
+     "Risques météo",
+     "Exportations Nigeria"
     ],
     "heads": [
      {
       "title": "Cocoa Prices Mixed on West African Weather and Higher Nigerian Cocoa Exports",
+      "source": "Nasdaq",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNMEpnVVZlbldhQWpfYkI3SEd0SW4tOVhuVnVCU2tIMjBkU2QwcGRQLUZseUVpYWxqbERPcFA4dlc1YjhOaEZvRUZlY1Y5MmViRFJxcGEzZHZsb28xVnFQTGpMSk9YM2ltc0NWbGhRWWxGMk9vdVVlVDhKMkVVXzBwNWtNeWdPSHNiaXY4NFZxaTdJRnFPbnl0QTVSVFFkSF9qR0wxUGFPc2k?oc=5",
+      "date": "2026-12-23T18:54:00.000Z"
+     },
+     {
+      "title": "Cocoa Prices Mixed on Weather Risks and Higher Nigerian Cocoa Exports",
       "source": "Barchart.com",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQUnBCR1dzeEtibzJFa2VGYjRfYzJzdWVRRFV2eFhRR0J5aXFINmdja2lwQzBIeGVmT3BZUFJlYnpJMU9nWGhoajlFZ3Z4YUlLR1M4aTBHcGUxX0pDZ290c3diV04xM2toVDJvNXJiNG51MEoxTlNEdkRKb092MlRUYV9KdG42UDBxblpFNHU4YnlPSi1HLS1QOUpURWNkUVNpZ19VcFZ3Z0RyVGJ3cHozUmJjOFgxLVBQRjFUdA?oc=5",
-      "date": "2026-12-23T17:08:15.000Z"
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxONTN6djRnTUNsajFYMlZSMjQxeHdielVaZF85LVp4aFFhTFZCQmQ0bWpBWXFHcFpiOXkzd0gtWHRteWVkVFZNQWlZdGFoWEh3X21MSktkMld0RWRQTGFxWldfcVo0clVDT2NDZEZNeEMxX3VjeGpPdEJndU5FbU9HMFpmcHVNLVZjMU5IeVZEVjlkRGFYQkRVdGR1N3RGN0c2Q0NneWpwYnpYY0JLRTBRaDRmOA?oc=5",
+      "date": "2026-12-23T19:20:37.000Z"
      },
      {
       "title": "London cocoa prices ease while sugar futures rise",
       "source": "TradingView",
       "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNLWV5TG0tQ3VaMjJsdzN1bUczLUJOaHhES0JpQkVfeXFPaERMTnJJb0daSnpaUm14elpBcllSbmNHdXZqS0JqaTZxVkdzNUFkcXltdW4xYm95dVAyNXlBSU5MdW5BUEJnaVQwUUJzNVppTkxNMVMzaWx5WGlTZFpnN1BQVm5lNy03d0JmSFNsbHZLSVlvQWtvdVlZVjJ4ZFh1T1VhTXFnbXVJNGg1cF9SY2lVWGhmR1ZhWm5v?oc=5",
       "date": "2026-12-23T11:54:52.000Z"
-     },
-     {
-      "title": "Cocoa Prices: Dennis Aboagye Challenges Government Over Farmer Payments | Ghana News",
-      "source": "Modern Ghana",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBWNTMxcXFzNkNfUFItQUQtTlFnTmFyQXVFdVZrbVdZRmtsTElsOFB6WGZEUFhNMU9FdzVlQy10V2FHdVlBaWFoVi1ZVTJfM0QtU3FXTDYtVmtvaV9La2ZrOENQdw?oc=5",
-      "date": "2026-12-23T14:40:00.000Z"
      }
     ],
     "outlook": {
-     "simple": "Cocoa prices hover near $5,742 per ton, driven by mixed signals from West African weather patterns and shifting export volumes. Although cocoa may not be your primary input, it heavily influences regional agricultural cost trends and consumer purchasing power.",
+     "simple": "Cocoa trades at $5,743/t, holding steady today amid balancing supply factors. While erratic West African weather continues to create structural production anxiety, rising export volumes from Nigeria have temporarily eased spot tightness. Cocoa prices directly influence confectionery flavorings, chocolate formulations, and competing agricultural freight across West and Central Africa. The market remains sensitive to regional logistics and harvest updates.",
      "short": {
       "dir": "sideways",
-      "range": "5500-6000",
+      "range": "5500-6050",
       "conf": "low",
-      "why": "Conflicting reports on West African weather and export flows."
+      "why": "Conflicting signals between West African weather risks and improved Nigerian port arrivals balance near-term market expectations."
      },
      "medium": {
       "dir": "up",
-      "range": "5300-6500",
-      "conf": "medium",
-      "why": "El Nino supply threats and structural supply deficits in West Africa."
+      "range": "5300-6600",
+      "conf": "low",
+      "why": "Structural regional deficit risks and persistent crop disease in Côte d'Ivoire/Ghana threaten sudden renewed supply shortages."
      },
      "watch": [
-      "West African weather updates",
-      "Ghana and Nigeria export data",
-      "Grinding demand figures"
+      "Harmattan wind severity and rainfall totals across the West African cocoa belt.",
+      "Weekly port arrival data from Côte d'Ivoire, Ghana, and Nigeria.",
+      "Regional transport and shipping tariff changes at Central African ports."
      ],
-     "action": "Keep a close eye on regional agricultural trends if you plan to expand your beverage portfolio into chocolate or flavored lines.",
-     "at": "2026-12-23T18:52:27.139Z"
+     "action": "Secure physical cocoa powder and butter inventories through forward contracts with suppliers to insulate against regional weather shocks.",
+     "at": "2026-12-23T19:40:55.543Z"
     }
    }
   },
@@ -1251,10 +1247,10 @@
    "unit": "USD/t",
    "dp": 0,
    "cost": 1,
-   "value": 1285.293443180084,
+   "value": 1290.1436340919495,
    "prev": 1275.3726363601684,
    "date": "2026-12-23",
-   "change_pct": 0.7778751509228687,
+   "change_pct": 1.1581711345114432,
    "series": [
     [
      "2026-11-23",
@@ -1342,42 +1338,50 @@
     ],
     [
      "2026-12-23",
-     1285.293443180084
+     1290.1436340919495
     ]
    ],
    "hist": {
-    "w1": 4.1,
-    "m1": -1.8,
-    "m3": -12.9,
-    "m6": -17.7,
-    "y1": 20.1,
+    "w1": 4.5,
+    "m1": -1.4,
+    "m3": -12.6,
+    "m6": -17.4,
+    "y1": 20.5,
     "hi52": 79.08999633789062,
     "lo52": 48.06999969482422,
     "hi52_date": "2026-06-01",
     "lo52_date": "2025-12-31",
-    "ma20": 57.926,
-    "ma50": 61.5892,
-    "ma200": 68.384,
-    "vol_ann": 23,
-    "y2": 44.9,
+    "ma20": 57.937,
+    "ma50": 61.5936,
+    "ma200": 68.3851,
+    "vol_ann": 23.1,
+    "y2": 45.5,
     "since": "2024-12-23"
    },
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/ZL%3DF",
    "drivers": {
-    "at": "2026-12-23T18:48:19.431Z",
-    "chg": 0.7778751509228687,
-    "en": "Soybean oil rose, driven upward by a sharp increase in general oil prices.",
-    "fr": "L'huile de soja a augmenté, portée par une forte hausse des prix généraux du pétrole.",
+    "at": "2026-12-23T19:39:27.552Z",
+    "chg": 1.1581711345114432,
+    "en": "Soybean oil rose, driven by a sharp increase in overall oil prices and its close correlation with crude oil markets.",
+    "fr": "L'huile de soja a augmenté, portée par la forte hausse des prix pétroliers et sa corrélation avec les marchés du brut.",
     "tags": [
-     "oil prices",
-     "vegetable oils"
+     "crude oil",
+     "vegetable oils",
+     "prices up"
     ],
     "tags_fr": [
-     "prix du pétrole",
-     "huiles végétales"
+     "pétrole brut",
+     "huiles végétales",
+     "hausse des prix"
     ],
     "heads": [
+     {
+      "title": "How Soybean Oil Prices Came to Follow Crude Instead of Grain",
+      "source": "www.stonex.com",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPWDJQLXJRcF8tTEJlVmN6U0p3ZVhyUjVBa0xkU0JaSkg4N2tkckN5MW1wY3JBdFBNSEpFSVZUdWhud19VMm1rWnhwRElYV1lvVHdoMVptZDVRYnpRM2txYkZmZlozYU42LTgyc0VNdy1CUUNmcTdmbk1VNGhHbkNFWVNhOElFczJWOUFZdTNtV1V6MkJRQmhTNnhtT3hESHg4?oc=5",
+      "date": "2026-12-23T11:44:00.000Z"
+     },
      {
       "title": "Rising palm and soybean oil prices have yet to support sunflower oil prices",
       "source": "УкрАгроКонсалт",
@@ -1389,34 +1393,28 @@
       "source": "CMB News",
       "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQRVNfTXRCT2h4U0dIcXp3NTR6dmNXYTA0aUVNb0JRR25hNXJzSmFuTWxhQmNuNkh2R041dVhBMlU5OHdBREo2eGFpbFRnbmN4MFNVZFhpOW9VdDA0N05yOG1LWW1zajFuWWw3dHVEbW80MGhxLWYyYkJiQ0xxRXIycDZmRC0wUWRxOG1GZVY3R2xETEE?oc=5",
       "date": "2026-12-23T07:14:47.000Z"
-     },
-     {
-      "title": "Sharp rise in oil prices pushed up vegetable oil prices",
-      "source": "електронна зернова біржа України",
-      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxObUN6LTZhSl80OURUQ09FU051ODhUemdYeV9VRDR5TF91Zjc5MVUyX1FlaC1EemJ1M0VGR05wNXpaUXB3QjNDSFlpZllmWTB4N3A4cXJ1eHFfd05HbmFhNmxHUEhLdHVzRXNsSVhaeXJSYkZwb0daNFFYcTRGNm9PRGdNTEJTN2FPTWMxU3I4NFo0R0t0Mm9MaXE5Q1g4Z3d2Y3pLLTVXU29sOVRZU21TZ3FqSl9aTGpyaVJVd0RB?oc=5",
-      "date": "2026-12-23T08:47:54.000Z"
      }
     ],
     "outlook": {
-     "simple": "This tracks global soybean oil, an alternative edible oil input and key price anchor for the vegoil complex. Prices rebounded 0.8% today, tracking broader gains in energy and vegetable oil complexes. However, soy oil sits well below its 50-day and 200-day moving averages, pointing to an established medium-term downtrend after summer highs. For your treasury, the medium-term slide has created favorable procurement terms relative to early 2026.",
+     "simple": "Soybean oil trades closely with global energy markets rather than just agriculture, currently sitting well below its 200-day average. It recently ticked up alongside broader energy gains, meaning your raw material costs remain tied to fossil fuel volatility. Managing this exposure is vital for your cost-plus pricing models.",
      "short": {
       "dir": "up",
-      "range": "1250-1330",
+      "range": "1,250-1,330 USD/t",
       "conf": "medium",
-      "why": "Short-term momentum is positive (+4.1% over the week) as broad vegoil and energy markets rebound."
+      "why": "Recent upward momentum driven by strong correlation with surging crude oil prices provides short-term bullish impulse."
      },
      "medium": {
       "dir": "down",
-      "range": "1150-1300",
+      "range": "1,150-1,350 USD/t",
       "conf": "medium",
-      "why": "Price remains well below MA50 and MA200, signaling broader cyclical correction despite the short-term technical bounce."
+      "why": "Trading significantly below its 200-day moving average (68.38) points to a broader structural downtrend over the medium term."
      },
      "watch": [
-      "South American soybean crop weather and harvest progress",
-      "Crude oil price direction impacting global biofuel demand"
+      "Crude oil benchmark movements",
+      "South American soybean crop weather and yield forecasts"
      ],
-     "action": "Take advantage of temporary price dips to secure 30- to 60-day rolling requirements without chasing the current short-term bounce.",
-     "at": "2026-12-23T18:52:27.139Z"
+     "action": "Use current price rallies to scale into hedges or forward covers, respecting the broader medium-term downward trend.",
+     "at": "2026-12-23T19:40:55.543Z"
     }
    }
   },
@@ -1435,32 +1433,32 @@
    "source": "Trading Economics",
    "url": "https://tradingeconomics.com/commodity/palm-oil",
    "drivers": {
-    "at": "2026-12-23T18:48:19.431Z",
+    "at": "2026-12-23T19:39:27.552Z",
     "chg": -1.02,
-    "en": "Palm oil fell due to declining crude oil prices in Malaysia, despite firming prices in Indonesia.",
-    "fr": "L'huile de palme a baissé en raison de la chute des prix du pétrole brut en Malaisie.",
+    "en": "Palm oil fell due to declining crude oil prices and lower prices in Malaysia, though 2027 biodiesel demand offers upward potential.",
+    "fr": "L'huile de palme a baissé en raison de la chute du brut et des prix en Malaysia, malgré un potentiel de hausse lié au biodiesel en 2027.",
     "tags": [
      "crude oil",
-     "Malaysia",
-     "Indonesia"
+     "malaysia",
+     "biodiesel"
     ],
     "tags_fr": [
      "pétrole brut",
-     "Malaisie",
-     "Indonésie"
+     "malaisie",
+     "biodiesel"
     ],
     "heads": [
+     {
+      "title": "Palm Oil Prices Fall in Malaysia, 23 Dec 2026",
+      "source": "CMB News",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPa3BhRXVKWXl0Yk9hQ2RPSUo2TFY5SkxKcGdfMEV0Z1BnUHlyRDkxT1FtcU9xT2ZsMEJNLV9WcGJWVHZPT2FYUXdEWl9MY19GRTU2MVBjZ05CWk00OEwtdmJYTjI0VEtodzNhbWxPenlkXzR6VHJaVl9UQURjdXZhajhyUUttUFZCdUZiYUZlLVZXNVN1X3ZtdXlQTGltZDRXU1Z0Qzl0Q1BhSHNv?oc=5",
+      "date": "2026-12-23T19:04:41.000Z"
+     },
      {
       "title": "Palm oil prices in Malaysia fall amid declining crude oil prices",
       "source": "УкрАгроКонсалт",
       "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPcWM1NF9lOUJFWjE4YWxudVdEM0J3U20zWWRva28wUXo2b3U3WE5fR2EySnhLVFEwR3JodGZ3R1drS2VyeUl5QXRRNlhOalEyOHNxd0k4WHY5LVZRSWpaSUxGVWVjZ3V2eC1oMkhPejhDY2Q3amR5a3dvZzEwbkJ5Q0tXSUNtenFjUjladTFPN3RQOGZtenBVY0cxcThxVWdDcUE?oc=5",
       "date": "2026-12-23T14:33:32.000Z"
-     },
-     {
-      "title": "Palm Oil Prices Firm in Indonesia, 23 Dec 2026",
-      "source": "CMB News",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNVVdYQ21nMm5IVVJtYVFtdnJSUEQ0eFNESUMzLXRYbXNLMUl1MXc2VF9Ebl9ObEljMWNjQkR1S1FkNzNiQnptSUdYcHM1ZmtzQnVfaHNRZlhjb1RXQkoydHgtbjJqWF9MSTRzY1dYQlZPNFRQVTNqNHdvdkx5cTV6SFZ0NUZFZGNRbU1ESkM0UzRwWjBZNDRCd01CQ2stVVU?oc=5",
-      "date": "2026-12-23T06:54:53.000Z"
      },
      {
       "title": "Indonesia’s palm oil prices may rise in 2027 as biodiesel demand tightens supplies: CGS",
@@ -1470,25 +1468,25 @@
      }
     ],
     "outlook": {
-     "simple": "This is the global benchmark price for crude palm oil, a primary input for food manufacturing and frying fats. Prices eased around 1% today following weaker crude oil in Malaysia, although domestic pricing in Indonesia remains firm. For your operations in Brazzaville, lower prices offer slight relief on import bills, though Indonesian biodiesel mandates loom as a medium-term upward pressure. Because you settle imported vegetable oils in USD while selling in XAF, monitor freight and dollar trends alongside physical prices.",
+     "simple": "Palm oil is a key edible oil used in your FMCG products, priced internationally in USD. It recently dipped due to softer crude oil markets and Malaysian pricing, though future biodiesel mandates offer underlying support. For your factory in Brazzaville, cheaper feedstock is welcome, but global energy ties keep it volatile.",
      "short": {
-      "dir": "sideways",
-      "range": "1080-1160",
-      "conf": "low",
-      "why": "Missing historical data and conflicting regional cues between weak Malaysian trading and firm Indonesian cash markets keep prices bound."
+      "dir": "down",
+      "range": "1,080-1,150 USD/t",
+      "conf": "medium",
+      "why": "Near-term momentum remains pressured by declining crude oil prices and softer regional export values."
      },
      "medium": {
       "dir": "up",
-      "range": "1100-1250",
-      "conf": "medium",
-      "why": "Indonesian biodiesel expansion in 2027 is expected to tighten export availability and lift international export parity."
+      "range": "1,050-1,200 USD/t",
+      "conf": "low",
+      "why": "Tightening supplies from anticipated 2027 biodiesel mandates should eventually lift prices despite current macro headwinds."
      },
      "watch": [
-      "Implementation updates on Indonesia's 2027 biodiesel mandates",
-      "Malaysian export levy and output figures from MPOB"
+      "Malaysian export data and inventory levels",
+      "Crude oil price trajectory (Brent/WTI)"
      ],
-     "action": "Cover immediate processing needs hand-to-mouth, but explore locking Q1/Q2 2027 forward volumes if Indonesian biodiesel rules trigger export restrictions.",
-     "at": "2026-12-23T18:52:27.139Z"
+     "action": "Maintain hand-to-mouth purchasing for the next two weeks to benefit from near-term softness before locking medium-term needs.",
+     "at": "2026-12-23T19:40:55.543Z"
     }
    }
   },
@@ -1507,17 +1505,19 @@
    "source": "Trading Economics",
    "url": "https://tradingeconomics.com/commodity/sunflower-oil",
    "drivers": {
-    "at": "2026-12-23T18:48:19.431Z",
+    "at": "2026-12-23T19:39:27.552Z",
     "chg": -0.13,
-    "en": "Sunflower oil slipped slightly as rising palm and soybean prices have not yet provided support.",
-    "fr": "L'huile de tournesol a légèrement reculé, les hausses du palmier et du soja ne soutenant pas encore les prix.",
+    "en": "Sunflower oil was steady to lower, pressured by reduced crushing from Russian attacks in Ukraine, despite rising demand.",
+    "fr": "L'huile de tournesol est restée stable ou en baisse, pressée par la réduction du triturage due aux attaques russes en Ukraine.",
     "tags": [
-     "weak demand",
-     "competing oils"
+     "ukraine crushing",
+     "russian attacks",
+     "demand"
     ],
     "tags_fr": [
-     "demande faible",
-     "huiles concurrentes"
+     "triturage ukrainien",
+     "attaques russes",
+     "demande"
     ],
     "heads": [
      {
@@ -1540,25 +1540,25 @@
      }
     ],
     "outlook": {
-     "simple": "Sunflower oil is a premium edible oil used for consumer-facing bottled oils and packaged foods. The market is holding steady around 1,410 USD/t, softening marginally despite recent firmness across competing vegetable oils. Black Sea seed prices, notably in Ukraine, are seeing domestic demand support, which keeps a floor under regional export values. For your business, sunflower oil remains pricey relative to palm and soy, requiring careful margin assessment for retail retail packs.",
+     "simple": "Sunflower oil is a premium edible oil, priced in USD, heavily influenced by Black Sea supply dynamics. Ongoing disruptions in Ukraine have squeezed local crushing capacity, keeping prices elevated despite broader vegetable oil weakness. This impacts your finished goods margins if you cannot easily substitute oils.",
      "short": {
       "dir": "sideways",
-      "range": "1380-1440",
+      "range": "1,380-1,450 USD/t",
       "conf": "low",
-      "why": "Stable Ukrainian seed demand is offset by sluggish global import demand and lack of immediate pass-through from competing oils."
+      "why": "Steady demand battles against localized production constraints in Ukraine, preventing a clear directional break."
      },
      "medium": {
-      "dir": "sideways",
-      "range": "1340-1460",
+      "dir": "up",
+      "range": "1,350-1,500 USD/t",
       "conf": "low",
-      "why": "High substitution friction against cheaper palm and soyoil limits upside, while Black Sea crushing margins maintain a solid price floor."
+      "why": "Persistent war-related damage to crushing facilities in Ukraine will gradually constrain supply as global demand holds firm."
      },
      "watch": [
-      "Black Sea export corridor logistics and freight charges into Pointe-Noire",
-      "Price spread dynamics between sunoil and soyoil"
+      "Black Sea shipping corridor security and export volumes",
+      "Ukrainian crush and harvest reports"
      ],
-     "action": "Maintain short forward coverage and consider reformulating or promoting soy/palm blends where local consumer elasticity resists premium sunflower pricing.",
-     "at": "2026-12-23T18:52:27.139Z"
+     "action": "Secure bilateral supply agreements with regional producers where possible to insulate your inventory from Black Sea logistics shocks.",
+     "at": "2026-12-23T19:40:55.543Z"
     }
    }
   },
@@ -1569,8 +1569,8 @@
    "unit": "USD/t",
    "dp": 0,
    "cost": 1,
-   "value": 1023.4110067633364,
-   "prev": 1042.9750508089285,
+   "value": 1023.258169552976,
+   "prev": 1042.8192918849109,
    "change_pct": -1.8757921419518375,
    "date": "2026-12-23",
    "series": [],
@@ -1581,15 +1581,17 @@
    "source": "Zhengzhou Commodity Exchange via Sina Finance",
    "url": "https://finance.sina.com.cn/futures/quotes/PR0.shtml",
    "drivers": {
-    "at": "2026-12-23T18:48:19.431Z",
+    "at": "2026-12-23T19:39:27.552Z",
     "chg": -1.8757921419518375,
-    "en": "No clear trigger in today's news.",
-    "fr": "Aucun déclencheur clair dans l'actualité d'aujourd'hui.",
+    "en": "No clear trigger in today's news",
+    "fr": "Aucun déclencheur clair dans les actualités d'aujourd'hui",
     "tags": [
-     "no news"
+     "no news",
+     "china futures"
     ],
     "tags_fr": [
-     "aucun déclencheur"
+     "pas d'actualité",
+     "contrats chine"
     ],
     "heads": [
      {
@@ -1600,25 +1602,25 @@
      }
     ],
     "outlook": {
-     "simple": "This is the Chinese domestic futures benchmark for bottle-grade polyethylene terephthalate, the raw plastic resin for your beverage bottles. The contract dropped nearly 1.9% today, settling near 1,023 USD/t amid muted industrial momentum. China sets the marginal price floor for global virgin PET, so softer Chinese prices translate into cheaper resin supplies landed in Central Africa. A weaker Chinese market helps protect your bottling margins against domestic inflation.",
+     "simple": "Chinese PET bottle resin prices represent the baseline cost for plastic packaging feedstock in Asia, denominated in USD. Prices softened recently in a quiet market, offering potential relief for your bottle-blowing operations. However, Asian export pricing heavily influences what you ultimately pay including freight.",
      "short": {
-      "dir": "down",
-      "range": "990-1045",
+      "dir": "sideways",
+      "range": "1,000-1,050 USD/t",
       "conf": "low",
-      "why": "Recent daily weakness and absence of bullish upstream feedstock signals suggest continued soft demand through year-end."
+      "why": "Lack of strong immediate drivers and holiday-thinned trading keep prices range-bound near current levels."
      },
      "medium": {
-      "dir": "sideways",
-      "range": "960-1080",
+      "dir": "down",
+      "range": "970-1,070 USD/t",
       "conf": "low",
-      "why": "Structural polyester overcapacity in China limits price spikes, while basic paraxylene and PTA production costs provide an absolute floor."
+      "why": "Abundant regional production capacity and weak feedstock PTA/MEG trends point to mild downward pressure."
      },
      "watch": [
-      "Upstream crude oil and paraxylene (PX) pricing trends",
-      "Container shipping rates and transit times from East Asian ports to Pointe-Noire"
+      "upstream feedstock (PTA and MEG) prices in Asia",
+      "Chinese export demand and logistics rates"
      ],
-     "action": "Defer large-scale forward commitments; procure Asian resin on short delivery cycles to capture spot price weakness.",
-     "at": "2026-12-23T18:52:27.139Z"
+     "action": "Monitor Asian spot offers closely; do not over-lock contracts right now given the flat-to-soft medium-term bias.",
+     "at": "2026-12-23T19:40:55.543Z"
     }
    }
   },
@@ -1639,15 +1641,17 @@
    "source": "Chemportal weekly polymer report",
    "url": "https://www.chemportal.com.tr/markets/polymers.html",
    "drivers": {
-    "at": "2026-12-23T18:48:19.431Z",
+    "at": "2026-12-23T19:39:27.552Z",
     "chg": -2.564102564102564,
-    "en": "No clear trigger in today's news.",
-    "fr": "Aucun déclencheur clair dans l'actualité d'aujourd'hui.",
+    "en": "No clear trigger in today's news",
+    "fr": "Aucun déclencheur clair dans les actualités d'aujourd'hui",
     "tags": [
-     "no news"
+     "no news",
+     "far east asia"
     ],
     "tags_fr": [
-     "aucun déclencheur"
+     "pas d'actualité",
+     "asie extrême-orient"
     ],
     "heads": [
      {
@@ -1656,7 +1660,28 @@
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBLM3dnOHJEdGc5cXVNMWpHa1hWUlNLVER4MGhzeXhBa2RGeVZPbG9Qd3I5N2g0R0k5YWpuMWRHWnZERUZaM1FETndlUXpwcFdDUmlfM2xhNzR1eWM?oc=5",
       "date": "2026-12-21T18:30:00.000Z"
      }
-    ]
+    ],
+    "outlook": {
+     "simple": "Far East Asia FOB PET resin prices reflect export-ready packaging material costs loaded at Asian ports, paid in USD. The recent weekly dip mirrors sluggish regional demand. As a beverage manufacturer, this dictates your baseline import cost before adding maritime freight to Africa.",
+     "short": {
+      "dir": "down",
+      "range": "1,110-1,150 USD/t",
+      "conf": "medium",
+      "why": "Recent weekly momentum is negative, driven by subdued export demand out of major Asian shipping hubs."
+     },
+     "medium": {
+      "dir": "sideways",
+      "range": "1,100-1,180 USD/t",
+      "conf": "low",
+      "why": "Seasonal demand lulls balanced against steady feedstock costs should stabilize prices over a three-month horizon."
+     },
+     "watch": [
+      "Container freight rates from Asia to West Africa",
+      "Asian plant maintenance schedules"
+     ],
+     "action": "Factor stable-to-softer FOB resin costs into your Q1 packaging budget, but keep an eye on volatile maritime freight surcharges.",
+     "at": "2026-12-23T19:40:55.543Z"
+    }
    }
   },
   {
@@ -1666,25 +1691,27 @@
    "unit": "USD/t · weekly",
    "dp": 0,
    "cost": 1,
-   "value": 1473.4143590927124,
-   "prev": 1484.0912747383118,
+   "value": 1473.2572531700134,
+   "prev": 1483.9330303668976,
    "change_pct": -0.7194244604316548,
    "date": "2026-12-18",
-   "low": 1468.0759012699127,
-   "high": 1478.752816915512,
+   "low": 1467.9193645715714,
+   "high": 1478.5951417684555,
    "series": [],
    "source": "Chemportal weekly polymer report",
    "url": "https://www.chemportal.com.tr/markets/polymers.html",
    "drivers": {
-    "at": "2026-12-23T18:48:19.431Z",
+    "at": "2026-12-23T19:39:27.552Z",
     "chg": -0.7194244604316548,
-    "en": "No clear trigger in today's news.",
-    "fr": "Aucun déclencheur clair dans l'actualité d'aujourd'hui.",
+    "en": "No clear trigger in today's news",
+    "fr": "Aucun déclencheur clair dans les actualités d'aujourd'hui",
     "tags": [
-     "no news"
+     "no news",
+     "europe delivery"
     ],
     "tags_fr": [
-     "aucun déclencheur"
+     "pas d'actualité",
+     "livraison europe"
     ],
     "heads": [
      {
@@ -1695,25 +1722,25 @@
      }
     ],
     "outlook": {
-     "simple": "This is the delivered price of bottle-grade PET resin in Northwest Europe, paid in EUR. The European price dipped slightly to around 1,473 USD/t, remaining at a substantial premium over Asian material due to energy and regulatory costs. Because your domestic revenue is pegged to the euro, European sourcing carries zero currency risk, but the price premium over Asia remains steep. It serves primarily as a pricing ceiling or emergency backup for your packaging supply chain.",
+     "simple": "Northwest European delivered PET resin prices reflect local European market conditions, priced in USD or EUR. They trade at a significant premium to Asian material due to local energy costs, compliance, and delivery. If you source packaging containers or preforms via European supply chains, this is your benchmark.",
      "short": {
       "dir": "sideways",
-      "range": "1440-1500",
-      "conf": "low",
-      "why": "Sluggish regional industrial demand and year-end inventory destocking keep European delivered pricing subdued."
+      "range": "1,450-1,490 USD/t",
+      "conf": "medium",
+      "why": "Recent modest declines reflect sluggish European industrial demand moving into year-end closures."
      },
      "medium": {
-      "dir": "sideways",
-      "range": "1420-1530",
+      "dir": "down",
+      "range": "1,400-1,520 USD/t",
       "conf": "low",
-      "why": "High conversion and energy costs counter soft consumer demand, keeping European quotes in a stable range."
+      "why": "European industrial stagnation and cheaper import alternatives cap any significant upside for regional resin producers."
      },
      "watch": [
-      "European natural gas prices impacting petrochemical conversion costs",
-      "EUR/USD exchange rate shifts altering the landed competitiveness versus Asian imports"
+      "European energy (gas and electricity) prices",
+      " EU regulatory announcements on recycled content mandates"
      ],
-     "action": "Prioritize Asian imports for volume procurement, reserving European suppliers strictly for short-lead emergency orders where FX predictability outweighs the price premium.",
-     "at": "2026-12-23T18:52:27.139Z"
+     "action": "Evaluate the cost differential between European and Asian PET sources; arbitrage may favor Asian imports despite longer lead times.",
+     "at": "2026-12-23T19:40:55.543Z"
     }
    }
   }
@@ -1730,40 +1757,60 @@
    "source": "Sika Finance (BEAC data)",
    "url": "https://www.sikafinance.com/marches/cemac-la-soif-de-liquidite-des-banques-ne-faiblit-pas-la-beac-remet-800-milliards-fcfa-sur-la-table_65651",
    "drivers": {
-    "at": "2026-12-23T18:48:19.431Z",
+    "at": "2026-12-23T19:39:27.552Z",
     "chg": null,
-    "en": "Determined by BEAC liquidity operations and interbank conditions. No clear trigger in today's news to suggest immediate rate movement.",
-    "fr": "Fixé par les opérations de liquidité de la BEAC et le marché interbancaire. Aucun facteur clair dans l'actualité pour faire bouger le taux.",
+    "en": "Set by BEAC liquidity operations and interbank demand. Headlines show record bank liquidity requests of nearly 2 billion USD, pushing up short-term money market pressure.",
+    "fr": "Fixé par les opérations de liquidité de la BEAC et la demande interbancaire. Les titres montrent des demandes record de liquidité bancaire frôlant 2 milliards USD, accentuant la pression sur le marché monétaire.",
     "tags": [
-     "BEAC liquidity",
-     "Interbank market"
+     "liquidity demand",
+     "record requests",
+     "BEAC operations"
     ],
     "tags_fr": [
-     "Liquidité BEAC",
-     "Marché interbancaire"
+     "demande de liquidité",
+     "demandes record",
+     "opérations BEAC"
     ],
-    "heads": [],
+    "heads": [
+     {
+      "title": "Cemac : la demande hebdomadaire de liquidité des banques atteint 1000 milliards de FCFA, une première depuis 32 ans",
+      "source": "Investir au Cameroun",
+      "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxQWnlzcVNyNjFyV3hrTy1UQ2JpN04wcFBOUkNDeVlpNHpJVGpUT0xqVnpPUjZybzNMN2pLaHpvVkZ5SjFtQkhnS0hNLVBxWFF5U1ZlTVVQaFZaYlJ2cExsVUJzZXBfQ2ZZRmNvZFlRMUNkRV85WkF6SE1rYnJqenp3TktyMkR6TThoSWplUlpTTmtpVEZRNHNPWGd3bS1zbUVLNHZDQUsxaGxsOUFGSkxKU0gyaE5kWDZxdWhaY2RmdjNNb1hLdmhRUl9HdDZmRjRkTUo4U0VqWlpPMUh1TlZQdWdZcTVLb0o1VzVsOGROQWd0bzFmOFRxT3Vn?oc=5",
+      "date": "2026-12-04T08:00:00.000Z"
+     },
+     {
+      "title": "Marché monétaire CEMAC : 1 096 milliards FCFA appelés en une semaine",
+      "source": "Africtelegraph",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOMUQ0YV9kWklIbHN0WTI2bU0wdDVYZzNSQjgxbVJGNW95MW9vZWJSWUwwQWlJVEdaX29rNkp3S3JTSW54VmRCX05OYzVpSEdNZG9LUWJHZXFNdzF2b2Y3MXZ6SmJvM0NXM0FqajlDb2tKMklDYkJLS3VrZ3ZUTlNiQWN6NkRIQWZMMUVkckJFVUJBaE5YOExTbjNCVThubm41?oc=5",
+      "date": "2026-12-08T05:16:28.000Z"
+     },
+     {
+      "title": "CEMAC : les banques réclament un record de près de 2 milliards USD à la BEAC",
+      "source": "Financial Afrik",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxORUNoZGsxRFhYQ3ZXVjFwcmJBLTh5VkE0V2w4dUJnbEZudS1TTDVHUkhWeGRCWTQtMU9HSnRYaFp2c051WFNLOHZXX2U2bDB6aFZXVzdKRUtmc015NzBLRDM5T01tQzhESHJKR0ZJYkZlaWZpNmo3dDNINFBXZUQ1QW0yc25UQXNLWXVhaG10V2wxVDd6b0NiWmlFNnZRS2k0dVh3WEdXZW9DYjR0aGZzMlVrcUliMFZk?oc=5",
+      "date": "2026-12-07T19:11:59.000Z"
+     }
+    ],
     "outlook": {
-     "simple": "The TIMP is the CEMAC weighted average 7-day interbank lending rate, reflecting local liquidity conditions among commercial banks. At 5.61%, it trades just below the BEAC marginal lending ceiling, indicating relatively tight cash conditions across the zone. For your Brazzaville business, this sets the floor for short-term working capital and overdraft facilities from local banks. Stable interbank rates mean your domestic borrowing costs should not face sudden jumps in the near term.",
+     "simple": "The 7-day interbank rate is the cost at which banks lend to each other in the CEMAC zone, currently sitting at 5.61%. Record liquidity requests approaching 2 billion USD are putting upward pressure on short-term money markets. For your business, this signals a tightening local credit environment as commercial banks face high funding pressures.",
      "short": {
-      "dir": "sideways",
-      "range": "5.50 - 5.70 %",
+      "dir": "up",
+      "range": "5.50% - 5.80%",
       "conf": "medium",
-      "why": "BEAC policy rates are on hold and CEMAC banking liquidity remains structurally steady without near-term intervention changes."
+      "why": "Unprecedented liquidity demand from commercial banks heading to the central bank."
      },
      "medium": {
       "dir": "sideways",
-      "range": "5.40 - 5.75 %",
+      "range": "5.40% - 5.90%",
       "conf": "medium",
-      "why": "Steady growth outlook at 3.2% and stable monetary policy anchor interbank rates near current levels."
+      "why": "BEAC liquidity injections will likely cap extreme spikes while structural shortages persist."
      },
      "watch": [
-      "BEAC liquidity injection and absorption auction volumes",
-      "CEMAC sovereign debt rollover pressures impacting bank liquidity",
-      "Foreign exchange reserve trends at BEAC"
+      "BEAC weekly liquidity auction volumes",
+      "Commercial bank reserve announcements"
      ],
-     "action": "Maintain active lines with tier-one banks in Brazzaville and negotiate credit facility spreads pegged to TIMP rather than fixed terms.",
-     "at": "2026-12-23T18:52:27.139Z"
+     "action": "Maintain close contact with your local relationship banks to secure credit lines early, as local borrowing costs could drift higher.",
+     "at": "2026-12-23T19:40:55.543Z"
     }
    }
   },
@@ -1778,39 +1825,60 @@
    "source": "BEAC",
    "url": "https://www.beac.int/",
    "drivers": {
-    "at": "2026-12-23T18:48:19.431Z",
+    "at": "2026-12-23T19:39:27.552Z",
     "chg": null,
-    "en": "Set by the BEAC Monetary Policy Committee; nothing in current headlines moves it.",
-    "fr": "Fixé par le Comité de politique monétaire de la BEAC ; aucun élément d'actualité ne l'affecte.",
+    "en": "The BEAC policy rate is set by its Monetary Policy Committee and was maintained at 4.5% due to slowing growth.",
+    "fr": "Le taux directeur de la BEAC est fixé par son Comité de politique monétaire et maintenu à 4,5 % face au ralentissement de la croissance.",
     "tags": [
-     "BEAC rate",
-     "monetary policy"
+     "beac rate",
+     "monetary policy",
+     "cemac"
     ],
     "tags_fr": [
-     "taux BEAC",
-     "politique monétaire"
+     "taux beac",
+     "politique monétaire",
+     "cemac"
     ],
-    "heads": [],
+    "heads": [
+     {
+      "title": "CEMAC : la BEAC maintient son taux directeur à 4,5 % et se penche sur le risque souverain bancaire",
+      "source": "AGENCE ECOFIN",
+      "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOcy1CbDN3b0JuVzJCeHRIUzk2TG9DaHRBRjVFYU8tVFNPc3dEYzdBOXVjeUk0QThZTVVnQndFeUlDZnRhOGY5LWlSRUxTVFNmTzVlTTV2SWhZLWJJZGVqTl8wNmVCaXkzNlp6LVlGNEtPVVJHOWNDd0hjSUlkbzFHUnd5dXdHajRLbF9FUUdadlh2VGdhcHNkUUVrUUNZalZIRG9UUGJTc0VYMmJydW50ZURXYWxydG9Vc1pEZ053OTNuZ3hTSFpCREVUOHpjekdBN050a2VVY0VxMEU0N0dMY0tMa2wtZUZVcUE?oc=5",
+      "date": "2026-12-16T08:36:00.000Z"
+     },
+     {
+      "title": "CEMAC : la BEAC maintient son taux directeur à 4,5 % pour la deuxième fois consécutive",
+      "source": "EcoMatin",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNMVhtcnFqZXduM1hLME5BTGNya3VaMkJIRFJhNzZKOHFEWEVsbzJ6TmZSMzk2WXFQOWVjODFueENOd3JLT1gwT1ZWU1RKS3BRTFItSDhCR2VZanU1c0Jqb01ZamsyWkV4Mjk3OHRtaWUySGpWa3ZKTmE3Qm1FM2V5eWJfX0hubzlsVlg3Zy1yUmFVTEI0Ni1Gb3VVSEhrVGlHNFRKNg?oc=5",
+      "date": "2026-12-15T08:00:00.000Z"
+     },
+     {
+      "title": "CEMAC : la BEAC maintient son taux directeur à 4,50 % malgré les incertitudes économiques mondiales",
+      "source": "Actu Cameroun",
+      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOLWExSlVUMnY3TWlFSmJBVnNjUENlRUJlOWxUQkN1akhSWGNwVmZsZ2ZSSUxVRVV6WjZyS1VkSFVzRkx5NVFmYXNNOEk1WlRqRHBVdGdBZlRGdnhkaG9sRGxWa0poZTkzNmExOEZfX0IyRDZwUnhwQUhzZFpUMkNXQmVCNFVXaFMybHVDeWxUTGVKN3E3TzdYMHE0dHVESk1FN0lwZk9YUDhQaFJ5NDNTZkZLWmx1U24xN3NYbXFhRW0xZlk5UVNEZW9xNA?oc=5",
+      "date": "2026-12-15T11:32:56.000Z"
+     }
+    ],
     "outlook": {
-     "simple": "The TIAO is the central policy rate of the BEAC, governing borrowing costs and bank liquidity across the CEMAC zone, including Republic of Congo. The rate remains steady at 4.50%, reflecting regional monetary stability and defense of the XAF's fixed peg to the euro. For your treasury in Brazzaville, this determines local overdraft and credit facility costs used for working capital. Stable rates mean local financing costs will stay steady into the next quarter.",
+     "simple": "The BEAC policy rate (TIAO) is the central bank benchmark for the Central African Economic and Monetary Community (CEMAC), holding steady at 4.5%. Because the XAF is pegged to the EUR, your local borrowing costs and liquidity are anchored by this rate and Eurozone monetary policy. Slower regional growth justifies the central bank's cautious stance.",
      "short": {
       "dir": "sideways",
-      "range": "4.50-4.50",
+      "range": "4.50% (fixed)",
       "conf": "high",
-      "why": "BEAC Monetary Policy Committee meetings occur quarterly with no emergency rate adjustments signaled between scheduled sessions."
+      "why": "BEAC explicitly maintained the rate at 4.5% at its recent committee meeting, signaling no immediate monetary shift."
      },
      "medium": {
       "dir": "sideways",
-      "range": "4.25-4.75",
+      "range": "4.50%-4.75%",
       "conf": "medium",
-      "why": "Adequate foreign exchange reserves and ECB rate trajectory suggest BEAC will keep borrowing rates anchored."
+      "why": "Slowing regional economic growth and sovereign banking risks argue for policy stability, though inflation watch remains active."
      },
      "watch": [
-      "Regional CEMAC foreign exchange reserve levels at BEAC",
-      "European Central Bank monetary policy decisions affecting the euro peg"
+      "BEAC Monetary Policy Committee communiqués",
+      "CEMAC foreign exchange reserves and commercial bank liquidity"
      ],
-     "action": "Review local bank credit line spreads over TIAO to ensure working capital facilities remain optimized ahead of annual banking reviews.",
-     "at": "2026-12-23T18:52:27.139Z"
+     "action": "Maintain existing local currency credit lines at current rates, but review working capital financing structures for any tightening.",
+     "at": "2026-12-23T19:40:55.543Z"
     }
    }
   },
@@ -1825,17 +1893,19 @@
    "source": "BEAC",
    "url": "https://www.beac.int/",
    "drivers": {
-    "at": "2026-12-23T18:48:19.431Z",
+    "at": "2026-12-23T19:39:27.552Z",
     "chg": null,
-    "en": "Set directly by BEAC monetary policy. Headlines confirm BEAC maintained its key policy rate at 4.5%, signaling a steady policy stance and unchanged marginal lending conditions.",
-    "fr": "Fixé par la politique monétaire de la BEAC. Les actualités confirment le maintien du taux directeur à 4,5 %, indiquant une politique stable sans modification du taux de prêt marginal.",
+    "en": "Set by the Bank of Central African States (BEAC) monetary policy. Headlines show the central bank maintained its main policy rate at 4.5% amid economic uncertainties.",
+    "fr": "Fixé par la politique monétaire de la BEAC. Les titres indiquent que la banque centrale a maintenu son taux directeur à 4,5 % malgré les incertitudes économiques.",
     "tags": [
-     "BEAC policy rate",
-     "Rate hold"
+     "rate unchanged",
+     "BEAC policy",
+     "economic outlook"
     ],
     "tags_fr": [
-     "Taux directeur BEAC",
-     "Maintien des taux"
+     "taux inchangé",
+     "politique BEAC",
+     "perspectives économiques"
     ],
     "heads": [
      {
@@ -1858,26 +1928,25 @@
      }
     ],
     "outlook": {
-     "simple": "The marginal lending facility is the emergency ceiling rate at which commercial banks borrow overnight funds from the BEAC. It currently stands at 5.75%, directly anchored to the central bank's key policy rate of 4.50%. The BEAC Monetary Policy Committee recently confirmed a pause in its cycle, citing steady CEMAC regional growth projected at 3.2%. This gives you predictability over your local bank borrowing ceilings and trade finance caps.",
+     "simple": "The marginal lending facility rate is the ceiling rate at which the BEAC lends overnight funds to commercial banks, held steady at 5.75%. The central bank is keeping policy anchored to balance economic growth forecasts of 3.2% against sovereign banking risks. For you, it means baseline domestic borrowing costs remain stable for now.",
      "short": {
       "dir": "sideways",
-      "range": "5.75 - 5.75 %",
+      "range": "5.75% - 5.75%",
       "conf": "high",
-      "why": "The BEAC Monetary Policy Committee has recently maintained its policy corridor with no interim meetings planned."
+      "why": "BEAC recently maintained its policy rates and shows no immediate inclination to shift."
      },
      "medium": {
       "dir": "sideways",
-      "range": "5.50 - 6.00 %",
-      "conf": "high",
-      "why": "Central bank prioritizes currency peg stability and growth, keeping policy settings unchanged absent major oil revenue shocks."
+      "range": "5.50% - 6.00%",
+      "conf": "medium",
+      "why": "Monetary policy remains anchored, but rising liquidity strains could prompt subtle tightening."
      },
      "watch": [
-      "BEAC Monetary Policy Committee quarterly communiqués",
-      "Brent crude revenue windfalls or shortfalls for CEMAC states",
-      "Regional inflation prints across Gabon, Cameroon, and Congo"
+      "BEAC Monetary Policy Committee communiqués",
+      "CEMAC inflation and foreign exchange reserve reports"
      ],
-     "action": "Use the stable BEAC corridor as leverage to cap interest spreads on local CFA franc overdrafts and inventory financing lines.",
-     "at": "2026-12-23T18:52:27.139Z"
+     "action": "No immediate treasury action required on local lending benchmarks, but factor potential bank fee adjustments into your domestic opex.",
+     "at": "2026-12-23T19:40:55.543Z"
     }
    }
   },
@@ -1899,19 +1968,19 @@
    "source": "IMARC",
    "url": "https://www.imarcgroup.com/pet-resin-price-trend",
    "drivers": {
-    "at": "2026-12-23T18:48:19.431Z",
+    "at": "2026-12-23T19:39:27.552Z",
     "chg": null,
-    "en": "Rebounding Chinese crude oil imports push feedstock costs upward, while tighter virgin PET supply adds upward pressure. Potential tariff risks create market uncertainty.",
-    "fr": "Le rebond des importations chinoises de brut pousse les coûts de matière première à la hausse, tandis que l'offre restreinte de PET vierge soutient les prix face aux incertitudes tarifaires.",
+    "en": "Driven by proposed tariffs causing uncertainty for resin producers and processors, alongside China's crude oil imports rebounding to pre-war levels, pushing costs higher.",
+    "fr": "Propulsé par des propositions de tarifs douaniers créant de l'incertitude pour les producteurs et transformateurs, ainsi que par le rebond des importations de pétrole brut en Chine, haussant les coûts.",
     "tags": [
-     "Crude rebound",
-     "Tight supply",
-     "Tariff risk"
+     "tariffs uncertainty",
+     "oil imports rebound",
+     "resin risks"
     ],
     "tags_fr": [
-     "Rebond du brut",
-     "Offre restreinte",
-     "Risque tarifaire"
+     "incertitude tarifs",
+     "rebond importations pétrole",
+     "risques résine"
     ],
     "heads": [
      {
@@ -1934,26 +2003,25 @@
      }
     ],
     "outlook": {
-     "simple": "This is the export price of virgin bottle-grade PET resin from Chinese ports, the world's benchmark low-cost packaging source. The market is trading around 875 USD/t, supported by rising Chinese crude intake that firms upstream feedstock costs like PTA and MEG. For your bottling lines, Chinese resin remains your most price-competitive import option, though it requires USD outlays. Rising feedstock and tariff risks mean Chinese resin prices are likely grinding higher.",
+     "simple": "Virgin PET from China is priced at 875 USD per ton, driven by rebounding Chinese crude imports and trade policy uncertainties regarding proposed tariffs. Since you pay imports in USD, rising Chinese resin input costs directly threaten your packaging margins. Higher feedstock costs in Asia typically flow through to global bottle-grade resin pricing.",
      "short": {
       "dir": "up",
       "range": "860 - 900 USD/t",
-      "conf": "low",
-      "why": "Firming Chinese crude imports and feedstock cost pass-through provide near-term price support despite broader demand caution."
+      "conf": "medium",
+      "why": "Rebounding crude oil inputs and tariff-related supply chain jitters provide upward momentum."
      },
      "medium": {
-      "dir": "up",
-      "range": "850 - 930 USD/t",
+      "dir": "sideways",
+      "range": "840 - 920 USD/t",
       "conf": "low",
-      "why": "Tighter virgin PET supplies and potential trade re-routing offset high capacity additions in Asia."
+      "why": "Global demand shifts and fluctuating freight rates will create choppy sideways trading."
      },
      "watch": [
-      "Paraxylene (PX) and PTA feedstock pricing in Northeast Asia",
-      "Container shipping rates and transit times from Asia to Pointe-Noire",
-      "US and global tariff actions against Chinese plastics"
+      "Chinese crude oil import and processing data",
+      "US and international tariff policy announcements"
      ],
-     "action": "Secure 60-day rolling forward orders with Chinese resin converters to hedge against creeping USD feedstock prices and ocean freight delays.",
-     "at": "2026-12-23T18:52:27.139Z"
+     "action": "Consider locking in short-term supply contracts now if your Asian suppliers signal further cost-push increases from feedstock rallies.",
+     "at": "2026-12-23T19:40:55.543Z"
     }
    }
   },
@@ -1975,17 +2043,19 @@
    "source": "IMARC",
    "url": "https://www.imarcgroup.com/pet-resin-price-trend",
    "drivers": {
-    "at": "2026-12-23T18:48:19.431Z",
+    "at": "2026-12-23T19:39:27.552Z",
     "chg": null,
-    "en": "Tighter virgin PET supply exerts upward price pressure, alongside UK trade safeguard and anti-dumping debates. However, no clear direct trigger explains European virgin PET price moves in today's news.",
-    "fr": "L'offre restreinte de PET vierge exerce une pression haussière, parallèlement aux débats sur les mesures de sauvegarde britanniques. Aucun facteur direct clair dans l'actualité pour l'Europe.",
+    "en": "Driven by proposed UK safeguard rules drawing strong opposition and industry consultations on anti-dumping duties, alongside discussions on strict PFAS chemical restrictions.",
+    "fr": "Porté par les propositions de mesures de sauvegarde britanniques contestées, les consultations sur les droits antidumping et les discussions sur de strictes restrictions des produits chimiques PFAS.",
     "tags": [
-     "Tight virgin supply",
-     "Trade safeguards"
+     "UK safeguard opposition",
+     "anti-dumping duties",
+     "PFAS restrictions"
     ],
     "tags_fr": [
-     "Offre vierge restreinte",
-     "Sauvegardes commerciales"
+     "opposition sauvegarde RU",
+     "droits antidumping",
+     "restrictions PFAS"
     ],
     "heads": [
      {
@@ -2008,26 +2078,25 @@
      }
     ],
     "outlook": {
-     "simple": "This is the spot price for virgin bottle-grade PET resin produced in Europe, priced in US dollars. At 1281 USD/t, it trades at a steep premium of over 400 USD/t to Asian material due to European energy and regulatory costs. While purchasing in Europe aligns with your XAF/EUR currency peg and avoids USD FX risk, the absolute price gap is wide. European supply is tightening amid trade defence investigations and safeguard debates.",
+     "simple": "European virgin PET stands at 1281 USD per ton, influenced by proposed UK safeguard rules, anti-dumping debates, and strict chemical regulations. European resin is significantly more expensive than Chinese supply, impacting import parity. For your procurement, European regulatory hurdles continue to keep regional resin prices at a premium.",
      "short": {
       "dir": "sideways",
-      "range": "1250 - 1310 USD/t",
-      "conf": "low",
-      "why": "Tighter regional availability is counterbalanced by sluggish European consumer demand and resistance to high resin premiums."
+      "range": "1260 - 1300 USD/t",
+      "conf": "medium",
+      "why": "Market is absorbing regulatory consultations and anti-dumping debates without sharp demand shocks."
      },
      "medium": {
       "dir": "up",
-      "range": "1240 - 1350 USD/t",
+      "range": "1250 - 1330 USD/t",
       "conf": "low",
-      "why": "Trade safeguards, anti-dumping actions, and structural domestic supply cuts should sustain high European premiums."
+      "why": "Pending PFAS restrictions and trade safeguards threaten to tighten regional availability further."
      },
      "watch": [
-      "European and UK anti-dumping and safeguard duty outcomes on imported PET",
-      "European ethylene and paraxylene contract settlements",
-      "EUR/USD exchange rate shifts impacting European export competitiveness"
+      "EU and UK trade defense and anti-dumping rulings",
+      "PFAS chemical restriction legislative updates"
      ],
-     "action": "Compare total landed cost at Pointe-Noire between European EUR-pegged resin and Asian USD resin plus FX conversion fees before committing.",
-     "at": "2026-12-23T18:52:27.139Z"
+     "action": "Diversify your sourcing mix between Asian and European suppliers to avoid paying localized European regulatory premiums.",
+     "at": "2026-12-23T19:40:55.543Z"
     }
    }
   },
@@ -2051,19 +2120,17 @@
    "source": "Argus Media",
    "url": "https://view.argusmedia.com/rs/584-BUW-606/images/CHE-Sample-CN-Argus-Recycled-Polymers.pdf?version=0",
    "drivers": {
-    "at": "2026-12-23T18:48:19.431Z",
+    "at": "2026-12-23T19:39:27.552Z",
     "chg": null,
-    "en": "Record rPET consumption and tighter virgin PET supply push prices upward, while industry opposition against UK trade safeguards adds regulatory uncertainty.",
-    "fr": "L'utilisation record de rPET et le resserrement de l'offre de PET vierge soutiennent les prix, tandis que l'opposition aux mesures de sauvegarde britanniques crée une incertitude réglementaire.",
+    "en": "No clear trigger in today's news.",
+    "fr": "Aucun déclencheur clair dans l'actualité d'aujourd'hui.",
     "tags": [
-     "High rPET demand",
-     "Tight virgin supply",
-     "UK trade measures"
+     "no clear trigger",
+     "stable trends"
     ],
     "tags_fr": [
-     "Forte demande rPET",
-     "Offre vierge restreinte",
-     "Mesures commerciales UK"
+     "aucun déclencheur",
+     "tendances stables"
     ],
     "heads": [
      {
@@ -2086,26 +2153,25 @@
      }
     ],
     "outlook": {
-     "simple": "This is the price for food-grade recycled PET pellets in Northwest Europe, denominated in euros. At 1400 EUR/t, it commands a notable premium over virgin resin due to mandatory recycled-content mandates across Europe. Record rPET consumption in Western markets is colliding with declining bottle collection rates, keeping supply persistently tight. For your operations, sourcing European food-grade rPET is a high-cost route, relevant primarily if you have strict brand sustainability mandates.",
+     "simple": "Recycled PET pellets in Northwest Europe are priced at 1400 EUR per ton, serving as a high-end sustainable packaging option. Although specific fresh triggers are absent, tight virgin PET markets indirectly support recycled alternatives. Since your revenue is in XAF (pegged to the EUR), movements here directly impact your euro-denominated sustainability packaging outlays.",
      "short": {
-      "dir": "up",
-      "range": "1380 - 1440 EUR/t",
-      "conf": "low",
-      "why": "Record regional consumption and tight feedstock collection rates provide immediate upward pressure on pellet converters."
+      "dir": "sideways",
+      "range": "1380 - 1420 EUR/t",
+      "conf": "medium",
+      "why": "Steady demand coupled with firm feedstock costs keeps prices range-bound."
      },
      "medium": {
       "dir": "up",
-      "range": "1360 - 1480 EUR/t",
+      "range": "1350 - 1460 EUR/t",
       "conf": "low",
-      "why": "Structural shortages of deposit-scheme feedstock and regulatory recycled-content targets sustain high European pellet prices."
+      "why": "Stricter corporate and regulatory recycling targets continue to structurally underpin long-term demand."
      },
      "watch": [
-      "European bottle collection rates and deposit-return scheme performance",
-      "Regulatory enforcement dates for minimum recycled content under EU PPWR",
-      "Virgin PET price movements setting the economic substitution ceiling"
+      "European collection rate statistics",
+      "Brand-owner recycled content target announcements"
      ],
-     "action": "Avoid spot purchases of European food-grade rPET; fulfill bottle packaging needs with cheaper virgin PET unless mandated by multinational brand licensors.",
-     "at": "2026-12-23T18:52:27.139Z"
+     "action": "Evaluate long-term volume agreements for recycled pellets to hedge against regulatory-driven spikes in sustainable packaging.",
+     "at": "2026-12-23T19:40:55.543Z"
     }
    }
   },
@@ -2129,17 +2195,19 @@
    "source": "Argus Media",
    "url": "https://www.argusmedia.com/en/news-and-insights/latest-market-news/2798903-nwe-vpet-outstrips-rpet-for-first-time-in-2-years",
    "drivers": {
-    "at": "2026-12-23T18:48:19.431Z",
+    "at": "2026-12-23T19:39:27.552Z",
     "chg": null,
-    "en": "Tighter virgin PET availability supports alternative demand, but today's headlines show mixed signals and no clear trigger directly impacting European rPET flake price levels.",
-    "fr": "La moindre disponibilité du PET vierge soutient la demande alternative, mais l'actualité montre des signaux mitigés sans facteur clair direct sur les cours européens du flocon.",
+    "en": "Driven by concerns over domestic polyolefin and recycled supply falling short of upcoming regulatory targets, alongside global demand shifts.",
+    "fr": "Poussé par les craintes d'un déficit d'approvisionnement en polyoléfines et matières recyclées par rapport aux objectifs réglementaires, ainsi que par l'évolution de la demande mondiale.",
     "tags": [
-     "Virgin PET tightness",
-     "Mixed market signals"
+     "supply shortfall",
+     "regulatory targets",
+     "market demand"
     ],
     "tags_fr": [
-     "Tension PET vierge",
-     "Signaux mitigés"
+     "déficit d'offre",
+     "objectifs réglementaires",
+     "demande du marché"
     ],
     "heads": [
      {
@@ -2162,26 +2230,25 @@
      }
     ],
     "outlook": {
-     "simple": "This is the price of clear washed post-consumer recycled PET flake in Northwest Europe, the precursor to food-grade pellets. At 970 EUR/t, flake is significantly cheaper than pellets but requires internal decontamination or solid-state polycondensation to use in beverage bottles. Tighter virgin resin availability supports demand for flakes across sheet and packaging sectors, but downstream margins are pressured. It represents a potential European blend-in feedstock if you operate suitable extrusion equipment.",
+     "simple": "Northwest European rPET flakes are valued at 970 EUR per ton, acting as the raw input for pellets and lower-grade packaging. Prices are supported by concerns that domestic recycled supply will fall short of upcoming regulatory mandates like the PPWR. For your packaging line, flake costs dictate the baseline affordability of regional rPET adoption.",
      "short": {
-      "dir": "sideways",
-      "range": "950 - 1000 EUR/t",
-      "conf": "low",
-      "why": "Mixed demand signals from mechanical recyclers offset support from tighter virgin PET supply."
+      "dir": "up",
+      "range": "950 - 990 EUR/t",
+      "conf": "medium",
+      "why": "Concerns over domestic supply falling short of regulatory targets sustain buying interest."
      },
      "medium": {
       "dir": "sideways",
-      "range": "920 - 1030 EUR/t",
+      "range": "930 - 1010 USD/t",
       "conf": "low",
-      "why": "Baler supply constraints balance against margin compression among non-food downstream packaging processors."
+      "why": "Seasonality in bottle collection balanced against escalating regulatory compliance demands."
      },
      "watch": [
-      "Bale collection volumes entering Northwest European sorting facilities",
-      "Spread between hot-washed clear flake and virgin resin prices",
-      "Capacity additions in European recycling and chemical depolymerization"
+      "Post-consumer bottle collection rates in Europe",
+      "PPWR regulatory implementation milestones"
      ],
-     "action": "Only consider importing European rPET flake if local processing costs and shipping justify blending against virgin Asian resin.",
-     "at": "2026-12-23T18:52:27.139Z"
+     "action": "Lock in flake supply volumes for your secondary packaging lines now before regulatory compliance deadlines trigger further scrambling.",
+     "at": "2026-12-23T19:40:55.543Z"
     }
    }
   }
@@ -4635,10 +4702,10 @@
      }
     },
     {
-     "year": 1482,
-     "text": "la signature du traité d'Arras par le roi de France Louis XI et le futur empereur romain germanique, Maximilien Ier, met fin à la guerre de Succession de Bourgogne.",
-     "url": "https://fr.wikipedia.org/wiki/Trait%C3%A9_d'Arras_(1482)",
-     "img": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Biens_Marguerite_Autriche.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+     "year": 1588,
+     "text": "en France, au château de Blois, le roi Henri III fait assassiner son rival, le duc Henri Ier de Guise.",
+     "url": "https://fr.wikipedia.org/wiki/Royaume_de_France",
+     "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Kingdom_of_France_%281789%29.svg/langfr-500px-Kingdom_of_France_%281789%29.svg.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
      "place": {
       "en": "France",
       "fr": "France",
@@ -5097,7 +5164,7 @@
    "source": "Jeune Afrique",
    "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxNZ2c1eWl2aU5MMHdBbUdsOW9idnZKU2RfcGxUY3pPdWFHQnNCRjhWQ0pucy1BRkI5WXlyS0ZreWdvNXptTWFxYVdXdEQ3SVloVUp2SmJWVkpsYmNrN0RSRW1WX2ZNY3FUM0RTR3J2MW9LWnQtaUZSWmtWc3BOUUx4NjVUTUwxVUhCSmpESmxaUmRWa054S3hZSk1RaDJ1TjEwbVBQTjk5RDJXdEg1OW1lcURORTc5NEstclVzZDRTQWxiT1RMaHpYU3lVbkpFaEZZbXZCbDRzVzBtQkJteXlTZTlsY2R4a01jLTJhc2ZCLUZNRWxtbVI5Y2EyOWYxNHlR?oc=5",
    "date": "2026-12-22T11:03:21.000Z",
-   "score": 3.4,
+   "score": 3.3,
    "img": "https://www.bing.com/th?id=ONUT.Ga1lvWzo1CXI9Vmf4Wb14Q&pid=News&w=900&h=1200&c=7&rs=1",
    "t": {
     "fr": "Le FMI approuve le prêt de 2 milliards de dollars au Sénégal : « une étape importante » mais le plus dur reste à faire",
@@ -5106,28 +5173,7 @@
    }
   },
   {
-   "id": "n4-2026-12-22",
-   "cat": "africa",
-   "lang": "fr",
-   "title": "Éthiopie : le FMI ouvre la voie à un financement climatique de 599 millions de dollars",
-   "source": "AGENCE ECOFIN",
-   "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNVGVIX3pURmFJWm84cjZEY19jMnpHZ3pLNWpua3hleGIyTUlaVG5hd3ZqRmVxa2p3NS1CUWt0UFN3VnV5eFhJNlVpUjNJdmRJUjdncUwwSTBGMXRnYUlzdGw0TlBzZjBqQjE2M0N1d2lITGFYNW1kc3ZDSFFBLXA5bTlNa29DNjhLYkRZUGxNWE5iUEdidmhUenhEekZBZUx3NWlkUkYzUU0zNnJ6MEFZcnNkcUtMc3pzWnJDMVl6X20yU2Q3NE5pZ2pCblJjRi1lY2RqV3AycUhsOGNP?oc=5",
-   "date": "2026-12-22T08:36:00.000Z",
-   "score": 3.3,
-   "img": "https://www.bing.com/th?id=ONUT.0ljf8VohWH-c7sZ94Ewqtw&pid=News&w=900&h=1200&c=7&rs=1",
-   "t": {
-    "fr": "Éthiopie : le FMI ouvre la voie à un financement climatique de 599 millions de dollars",
-    "en": "Ethiopia: IMF paves the way for $599 million in climate financing",
-    "ar": "إثيوبيا: صندوق النقد الدولي يمهد الطريق للحصول على تمويل بقيمة 599 مليون دولار للمناخ"
-   },
-   "d": {
-    "fr": "Alors que les aléas climatiques menacent les activités agricoles et l’équilibre économique de l’Éthiopie, le programme du FMI, conclu sur 18 mois, ...",
-    "en": "While climatic hazards threaten agricultural activities and the economic balance of Ethiopia, the IMF program, concluded over 18 months, ...",
-    "ar": "في حين تهدد المخاطر المناخية الأنشطة الزراعية والتوازن الاقتصادي في إثيوبيا، فإن برنامج صندوق النقد الدولي، الذي اختتم على مدى 18 شهرا، ..."
-   }
-  },
-  {
-   "id": "n5-2026-12-23",
+   "id": "n4-2026-12-23",
    "cat": "congo",
    "lang": "fr",
    "title": "Tchad : le FMI ouvre la voie à un décaissement de 93 millions $ au titre de la FEC",
@@ -5135,7 +5181,6 @@
    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQSldLMGlxc1lDTXllZUEzallrNUZZM3F0R3Nka3JBM2JTMFItYjByT0E0RlVkMEpoc2VXaDVIUURYNmRyQVByUlYzMWJ0RGtJQVFyVWNqa2hBNERaZVdoTDJQeThkQURlWDhGVVBRSnUwSGJrM2M5NHhrRWVkbUptWFNHb3RNVU54QjFIdHlZNjBwTUdaSlNXVmxSUjVJSk1IMWlISXZyeTQzRVRBTXFjTXVyTG5nblJJel9iQU1UTURnT3Z4WTBDUDV3?oc=5",
    "date": "2026-12-23T18:13:00.000Z",
    "score": 3.2,
-   "desc": "Après une réduction du déficit primaire hors pétrole en 2025, le pays pourrait obtenir 93,2 millions de dollars supplémentaires du FMI. L'institution ...",
    "img": "https://www.bing.com/th?id=ONUT.PrNSKnl6YsaK3N-RSWeBBg&pid=News&w=900&h=1200&c=7&rs=1",
    "t": {
     "fr": "Tchad : le FMI ouvre la voie à un décaissement de 93 millions $ au titre de la FEC",
@@ -5144,7 +5189,7 @@
    }
   },
   {
-   "id": "n6-2026-12-23",
+   "id": "n5-2026-12-23",
    "cat": "africa",
    "lang": "fr",
    "title": "Sénégal : Cheikh Diba dévoile les orientations économiques après la validation de l’accord avec le FMI",
@@ -5162,6 +5207,27 @@
     "fr": "Au lendemain de l'accord validé avec le Fonds monétaire international (FMI), le ministre de l'Économie, des Finances et du Plan, Cheikh Diba a ...",
     "en": "Following the agreement validated with the International Monetary Fund (IMF), the Minister of Economy, Finance and Planning, Cheikh Diba...",
     "ar": "بعد الاتفاقية المصادق عليها مع صندوق النقد الدولي، وقع وزير الاقتصاد والمالية والتخطيط الشيخ دبا..."
+   }
+  },
+  {
+   "id": "n6-2026-12-22",
+   "cat": "africa",
+   "lang": "fr",
+   "title": "Éthiopie : le FMI ouvre la voie à un financement climatique de 599 millions de dollars",
+   "source": "AGENCE ECOFIN",
+   "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNVGVIX3pURmFJWm84cjZEY19jMnpHZ3pLNWpua3hleGIyTUlaVG5hd3ZqRmVxa2p3NS1CUWt0UFN3VnV5eFhJNlVpUjNJdmRJUjdncUwwSTBGMXRnYUlzdGw0TlBzZjBqQjE2M0N1d2lITGFYNW1kc3ZDSFFBLXA5bTlNa29DNjhLYkRZUGxNWE5iUEdidmhUenhEekZBZUx3NWlkUkYzUU0zNnJ6MEFZcnNkcUtMc3pzWnJDMVl6X20yU2Q3NE5pZ2pCblJjRi1lY2RqV3AycUhsOGNP?oc=5",
+   "date": "2026-12-22T08:36:00.000Z",
+   "score": 3.2,
+   "img": "https://www.bing.com/th?id=ONUT.0ljf8VohWH-c7sZ94Ewqtw&pid=News&w=900&h=1200&c=7&rs=1",
+   "t": {
+    "fr": "Éthiopie : le FMI ouvre la voie à un financement climatique de 599 millions de dollars",
+    "en": "Ethiopia: IMF paves the way for $599 million in climate financing",
+    "ar": "إثيوبيا: صندوق النقد الدولي يمهد الطريق للحصول على تمويل بقيمة 599 مليون دولار للمناخ"
+   },
+   "d": {
+    "fr": "Alors que les aléas climatiques menacent les activités agricoles et l’équilibre économique de l’Éthiopie, le programme du FMI, conclu sur 18 mois, ...",
+    "en": "While climatic hazards threaten agricultural activities and the economic balance of Ethiopia, the IMF program, concluded over 18 months, ...",
+    "ar": "في حين تهدد المخاطر المناخية الأنشطة الزراعية والتوازن الاقتصادي في إثيوبيا، فإن برنامج صندوق النقد الدولي، الذي اختتم على مدى 18 شهرا، ..."
    }
   },
   {
@@ -5242,6 +5308,28 @@
    "id": "n11-2026-12-23",
    "cat": "congo",
    "lang": "fr",
+   "title": "Budget 2027 : N'Djamena en voie d'obtenir 15 % de son besoin de financement du FMI",
+   "source": "EcoMatin",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPdjd3ams0YnI2UXJZWDQ3Ykk4WGVSNkE3cmpGa1hGWEx0MTRmdW1jTDRPdnQ1cUJsU0owVldmQUxSVmxZOUJVYlNlaDlsbmNpY2kwRXFqTHlmN090S3FSUUxQcHV5SG4yb2lXdTdpNU56U3pNVEZBY3o3S2p2WjhJTVN0QjN6VDA2TGlHYVBVSFVhcG9qaDRhaGlhS0Fydw?oc=5",
+   "date": "2026-12-23T03:21:50.000Z",
+   "score": 3.7,
+   "desc": "Après plus d'un an d'attente, le Tchad devrait enfin bénéficier d'un nouveau décaissement du FMI, institution dont il espère tirer près de 40 % de ses ressources de financement en 2027.",
+   "img": "https://www.bing.com/th?id=ONUT.peBDb6vd-C6M5xKg2Gjf7A&pid=News&w=900&h=1200&c=7&rs=1",
+   "t": {
+    "fr": "Budget 2027 : N'Djamena en voie d'obtenir 15 % de son besoin de financement du FMI",
+    "en": "Budget 2027: N'Djamena on track to obtain 15% of its financing needs from the IMF",
+    "ar": "ميزانية 2027: نجامينا في طريقها للحصول على 15% من احتياجاتها التمويلية من صندوق النقد الدولي"
+   },
+   "d": {
+    "fr": "Après plus d'un an d'attente, le Tchad devrait enfin bénéficier d'un nouveau décaissement du FMI, institution dont il espère tirer près de 40 % de ses ressources de financement en 2027.",
+    "en": "After more than a year of waiting, Chad should finally benefit from a new disbursement from the IMF, an institution from which it hopes to draw nearly 40% of its financing resources in 2027.",
+    "ar": "وبعد أكثر من عام من الانتظار، من المفترض أن تستفيد تشاد أخيرا من دفعة جديدة من صندوق النقد الدولي، وهي المؤسسة التي تأمل في سحب ما يقرب من 40٪ من مواردها التمويلية في عام 2027."
+   }
+  },
+  {
+   "id": "n12-2026-12-23",
+   "cat": "congo",
+   "lang": "fr",
    "title": "Congo : L’ONEC-C déclare la guerre aux faux experts-comptables et aux bilans fictifs",
    "source": "Les Echos du Congo Brazzaville",
    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQUTZBVFBwYTZ2eHRLejdGVTRWME9OZ2JkbnVHR3hHcENRS0NSQXZRdG5sZHkwQ1RzLTVEU0N6NjNvVTB5UlpiLWROdFRwS3VWblZPaEVURVBlQmFZaXIyYUdzdEp6Rm5KaG1NWGx6aUwxQzNablVPU2dJcW5QOXZuTkhqVk1tUzFBdjAyNWNBM1lidVJWYlR2QWFfX3ZMVVVxZ2JCdEpJU2hVTjEtZjRKYWUzR0hnVnFzd0JNdW0tcmlJWXNmVTc4VUFB?oc=5",
@@ -5254,7 +5342,7 @@
    }
   },
   {
-   "id": "n12-2026-12-22",
+   "id": "n13-2026-12-22",
    "cat": "africa",
    "lang": "fr",
    "title": "Fidelity Bank signe la plus grosse entrée en Bourse d’une banque au Ghana",
@@ -5275,7 +5363,29 @@
    }
   },
   {
-   "id": "n13-2026-12-23",
+   "id": "n14-2026-12-22",
+   "cat": "congo",
+   "lang": "fr",
+   "title": "Cameroun : la BAD et ATIDI garantissent un emprunt de 361 milliards de FCFA",
+   "source": "Financial Afrik",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPdllEcjFsUGh2aWFwU0VJa0s2M1dHOEkxSkRtVWhyUVo4ZGRCQkRPdldxVjRPUVNXSnF6dFlLQXNENVpacXR4RTl3VE1PamdFNGdrVlpSNG05ZGJac3FOVDVKTmtoZjhkV0t6a3Vmbmk0N3ZEZTBHZW5lcDh1TFRzNUFRa0NwX2lQaE5wMHlGTnVvcmlBbzRjemhWYW1HLVRqYllLWmItLVBWREdPZFJGS1JfVnVCOWM?oc=5",
+   "date": "2026-12-22T17:20:13.000Z",
+   "score": 3.3,
+   "desc": "Au Cameroun, la Banque africaine de développement (BAD) et l’African Trade and Investment Development Insurance&nbsp;(ATIDI) ont inauguré un nouveau",
+   "img": "https://www.financialafrik.com/wp-content/uploads/2025/11/douala.webp",
+   "t": {
+    "fr": "Cameroun : la BAD et ATIDI garantissent un emprunt de 361 milliards de FCFA",
+    "en": "Cameroon: the AfDB and ATIDI guarantee a loan of 361 billion FCFA",
+    "ar": "الكاميرون: يضمن بنك التنمية الأفريقي وATIDI قرضًا بقيمة 361 مليار فرنك أفريقي"
+   },
+   "d": {
+    "fr": "Au Cameroun, la Banque africaine de développement (BAD) et l’African Trade and Investment Development Insurance&nbsp;(ATIDI) ont inauguré un nouveau",
+    "en": "In Cameroon, the African Development Bank (AfDB) and the African Trade and Investment Development Insurance (ATIDI) inaugurated a new",
+    "ar": "وفي الكاميرون، افتتح بنك التنمية الأفريقي (AfDB) والصندوق الأفريقي لتأمين تنمية التجارة والاستثمار (ATIDI) مركزًا جديدًا."
+   }
+  },
+  {
+   "id": "n15-2026-12-23",
    "cat": "markets",
    "lang": "en",
    "title": "Dollar gains as inflation, growth data back Fed hike bets",
@@ -5296,7 +5406,7 @@
    }
   },
   {
-   "id": "n14-2026-12-23",
+   "id": "n16-2026-12-23",
    "cat": "markets",
    "lang": "en",
    "title": "Oil prices to fall in 2027 as Middle East exports return, Wall Street banks forecast",
@@ -5312,7 +5422,7 @@
    }
   },
   {
-   "id": "n15-2026-12-23",
+   "id": "n17-2026-12-23",
    "cat": "markets",
    "lang": "en",
    "title": "Oil prices drop about 3% after Trump rules out immediate military action against Iran",
@@ -5328,7 +5438,7 @@
    }
   },
   {
-   "id": "n16-2026-12-23",
+   "id": "n18-2026-12-23",
    "cat": "markets",
    "lang": "en",
    "title": "European shares hit two-week high, lifted by banks, industrials; oil slips",
@@ -5349,7 +5459,7 @@
    }
   },
   {
-   "id": "n17-2026-12-23",
+   "id": "n19-2026-12-23",
    "cat": "markets",
    "lang": "en",
    "title": "U.S. oil prices down 3% as crude stocks rise, Trump says no Iran attack plan",
@@ -5370,35 +5480,14 @@
    }
   },
   {
-   "id": "n18-2026-12-23",
-   "cat": "markets",
-   "lang": "en",
-   "title": "Gold rises as softer oil offsets caution before key U.S. inflation data",
-   "source": "CNBC",
-   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNTjZOUnU3ZXc5dHNWTTJzMnZvcUJkVms2SXYxb3hPOWhDVG93dF9LT2FoQVBGdk1HeVVNaW1YU3dEUDJUZS1xeW1pT19mUzZnYmlnRndEZTRfRXZtWFhCVks0SkFKYlE1dktxbEdhZVpNb1lNcTUxSndZTDNuYzgwYUhB0gGHAUFVX3lxTE5ycTVWOGFZaHRxUXFoTlNjNjlnUkRuUzVuSW1hbXl2Y1JQQ3Q5YzZYT0R2aGZkWEJsZ09XMG9pU040UmJvVWJTZ1JSWlhodU9YM0xXNEJwRmR5M1hraGpNdDBwaWJiS19XMnhWOTVuU29rWGx6YXJmd3UxZUZncklET2lpSV9kOA?oc=5",
-   "date": "2026-12-23T04:46:00.000Z",
-   "score": 4.8,
-   "img": "https://image.cnbcfm.com/api/v1/image/108134744-1745330034653-gettyimages-2210132769-AUSTRALIA_GOLD.jpeg?v=1797822238&w=1920&h=1080",
-   "t": {
-    "en": "Gold rises as softer oil offsets caution before key U.S. inflation data",
-    "fr": "L'or augmente alors que la faiblesse du pétrole compense la prudence avant les données clés sur l'inflation aux États-Unis",
-    "ar": "الذهب يرتفع مع تغلب تراجع أسعار النفط على الحذر قبل بيانات التضخم الرئيسية في الولايات المتحدة"
-   },
-   "d": {
-    "en": "Gold prices rose on Monday, rebounding from a ‌one-year low hit in the previous session, supported by a retreat in oil prices that tempered inflation worries, while investors awaited U.S. midterm ...",
-    "fr": "Les prix de l'or ont augmenté lundi, rebondissant après un plus bas d'un an atteint lors de la séance précédente, soutenus par un recul des prix du pétrole qui a atténué les inquiétudes inflationnistes, tandis que les investisseurs attendaient les États-Unis à mi-parcours...",
-    "ar": "ارتفعت أسعار الذهب اليوم الاثنين، منتعشة من أدنى مستوياتها في عام الذي سجلته في الجلسة السابقة، بدعم من تراجع أسعار النفط الذي خفف المخاوف من التضخم، بينما يترقب المستثمرون نتائج الانتخابات الأمريكية في منتصف المدة."
-   }
-  },
-  {
-   "id": "n19-2026-12-22",
+   "id": "n20-2026-12-22",
    "cat": "markets",
    "lang": "en",
    "title": "Oil Prices Rise as Middle East Shipping Risks Escalate",
    "source": "WSJ",
    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNOE95TlZNZHJDdm1xUEZ5YW1NeXJyQ05Da2NDNmtOTkRGWm91aHpYdGxnRkh0bGlIS3pGaEFDcVloUUE2RDlUVnFDTW44T1ZleC1jT2FDYldjZl9WaFJqNEx2VlAyYTdJQ0doWTZxekJHRVFUVnR5b3JYMHBOZlJ5Nnp5d2dBR01xVTlYR1hjNFZMaEZpRnV4NmtWQjNlZjVEblFLYjluTm9yNzhkaXJ4NzR1aGwwZmIxMlpQNA?oc=5",
    "date": "2026-12-22T20:10:00.000Z",
-   "score": 4.5,
+   "score": 4.4,
    "img": "https://www.bing.com/th?id=ONUT.pz4jvnk22BhGR_j1WjDNcg&pid=News&w=900&h=1200&c=7&rs=1",
    "t": {
     "en": "Oil Prices Rise as Middle East Shipping Risks Escalate",
@@ -5407,7 +5496,7 @@
    }
   },
   {
-   "id": "n20-2026-12-23",
+   "id": "n21-2026-12-23",
    "cat": "bev",
    "lang": "en",
    "title": "Kenyan court order delays Guinness maker’s $3 billion African asset sale to Japanese brewing giant",
@@ -5428,7 +5517,7 @@
    }
   },
   {
-   "id": "n21-2026-12-23",
+   "id": "n22-2026-12-23",
    "cat": "bev",
    "lang": "en",
    "title": "Alcohol’s Next Growth Idea Is Already in the Soft Drink Aisle",
@@ -5443,7 +5532,7 @@
    }
   },
   {
-   "id": "n22-2026-12-23",
+   "id": "n23-2026-12-23",
    "cat": "bev",
    "lang": "fr",
    "title": "Immobilier, téléphones, eau minérale… Les mesures fiscales censées rapporter 77,2 milliards de FCFA en 2027",
@@ -5464,7 +5553,7 @@
    }
   },
   {
-   "id": "n23-2026-12-23",
+   "id": "n24-2026-12-23",
    "cat": "bev",
    "lang": "en",
    "title": "London cocoa prices ease while sugar futures rise",
@@ -5479,7 +5568,7 @@
    }
   },
   {
-   "id": "n24-2026-12-22",
+   "id": "n25-2026-12-22",
    "cat": "bev",
    "lang": "en",
    "title": "Diageo East African Sale to Asahi Now Seen in First Half of 2027",
@@ -5500,7 +5589,7 @@
    }
   },
   {
-   "id": "n25-2026-12-23",
+   "id": "n26-2026-12-23",
    "cat": "bev",
    "lang": "en",
    "title": "Asahi Group Holdings Delays Diageo East Africa Acquisition by Six Months as Kenyan Court Injunction Remains in Effect",
@@ -5515,7 +5604,7 @@
    }
   },
   {
-   "id": "n26-2026-12-22",
+   "id": "n27-2026-12-22",
    "cat": "bev",
    "lang": "fr",
    "title": "Après le retrait de Castel, le défi de la relance de l’industrie sucrière au Cameroun",
@@ -5536,7 +5625,22 @@
    }
   },
   {
-   "id": "n27-2026-12-22",
+   "id": "n28-2026-12-23",
+   "cat": "cfo",
+   "lang": "en",
+   "title": "Working capital per share of TPG Mortgage Investment Trust, Inc. 8.250% Series E Floating Rate Cumulative Redeemable Preferred Stock – BOATS:MITT/PE",
+   "source": "TradingView",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPd3poQW56LVNhUmZBVkFSc2RKZk92X1daVno0Y1dtYTF4Nk4yaENPdlZZbWM3RG5WRndYLVhaTGpIRzhIT1VQbXRtNVJYa2c4OS1mWll1dVJUT2c5djhXblVwWjBDT0szZkJEQkZUOWc5MkNmMjk4NlZtNHoybkQ2d2lHTWdpdFFpZFRHeXZxeU5DTElfYlp6cU12V0FUY1VQQTFGZjRGVmV2bGNrUGc?oc=5",
+   "date": "2026-12-23T03:30:15.000Z",
+   "score": 2.2,
+   "t": {
+    "en": "Working capital per share of TPG Mortgage Investment Trust, Inc. 8.250% Series E Floating Rate Cumulative Redeemable Preferred Stock – BOATS:MITT/PE",
+    "fr": "Fonds de roulement par action de TPG Mortgage Investment Trust, Inc. 8,250 % d'actions privilégiées cumulatives rachetables à taux variable de série E – BOATS : MITT/PE",
+    "ar": "رأس المال العامل للسهم الواحد في TPG Mortgage Investment Trust, Inc. 8.250% من الفئة E ذات المعدل العائم، الأسهم المفضلة التراكمية القابلة للاسترداد - القوارب: MITT/PE"
+   }
+  },
+  {
+   "id": "n29-2026-12-22",
    "cat": "cfo",
    "lang": "fr",
    "title": "Gabon : la FMCT mobilise 12,2 milliards FCFA pour financer le développement de la Baie des Rois",
@@ -5557,7 +5661,7 @@
    }
   },
   {
-   "id": "n28-2026-12-23",
+   "id": "n30-2026-12-23",
    "cat": "cfo",
    "lang": "en",
    "title": "Arm (ARM) CFO Child Sold $22M of Stock; Now Worth $19.8M",
@@ -5572,7 +5676,7 @@
    }
   },
   {
-   "id": "n29-2026-12-23",
+   "id": "n31-2026-12-23",
    "cat": "cfo",
    "lang": "en",
    "title": "GM’s CFO Has Sold More Than a Third of His Stock Since November",
@@ -5593,7 +5697,7 @@
    }
   },
   {
-   "id": "n30-2026-12-23",
+   "id": "n32-2026-12-23",
    "cat": "cfo",
    "lang": "fr",
    "title": "Avis de recrutement à AFG Bank ; Contrat CDI – 23 décembre 2026",
@@ -5608,7 +5712,7 @@
    }
   },
   {
-   "id": "n31-2026-12-23",
+   "id": "n33-2026-12-23",
    "cat": "cfo",
    "lang": "en",
    "title": "At $525m, Farmers largest cat bond yet supports \"financial resilience\" of the Exchanges: CFO",
@@ -5629,7 +5733,7 @@
    }
   },
   {
-   "id": "n32-2026-12-23",
+   "id": "n34-2026-12-23",
    "cat": "cfo",
    "lang": "en",
    "title": "Binghatti Holding Limited Wins Honours, Shehzad Janab Awarded as Real Estate CFO of the Year at the 2026 Global Banking & Finance Review Awards",
@@ -5650,36 +5754,14 @@
    }
   },
   {
-   "id": "n33-2026-12-23",
-   "cat": "cfo",
-   "lang": "en",
-   "title": "Aflac (AFL) Stock May Be 35% Undervalued After CFO Change",
-   "source": "Yahoo Finance",
-   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNaUJUZEZGelphTE1XZEVaMmlOU3hweHFaVnl3ajlGSkk0NE40Z3pBMDJzVUM1Z3dWNXR3VnZCOEd6OE0tX1VQTzM0THdyaVdXTUN2ZlAxUDM3X1JJRW9ENlJDem1UM01SV2RYN3EwdTFsTE5GbnNiUm40VHRFMVkxUFppalQ5ZFRDRGZwSjNnM1k?oc=5",
-   "date": "2026-12-23T06:08:00.000Z",
-   "score": 1.7,
-   "desc": "Aflac has rewarded patient shareholders over the past few years, and that kind of track record naturally raises a question for anyone looking at the ticker today. Is the current share price still ...",
-   "img": "https://www.bing.com/th?id=ONUT.pjrwgrE7Ym-stZDeMjGbZQ&pid=News&w=900&h=1200&c=7&rs=1",
-   "t": {
-    "en": "Aflac (AFL) Stock May Be 35% Undervalued After CFO Change",
-    "fr": "Les actions d'Aflac (AFL) pourraient être sous-évaluées de 35 % après le changement du directeur financier",
-    "ar": "قد تكون أسهم Aflac (AFL) مقومة بأقل من قيمتها بنسبة 35٪ بعد تغيير المدير المالي"
-   },
-   "d": {
-    "en": "Aflac has rewarded patient shareholders over the past few years, and that kind of track record naturally raises a question for anyone looking at the ticker today. Is the current share price still ...",
-    "fr": "Aflac a récompensé les actionnaires patients au cours des dernières années, et ce genre de bilan soulève naturellement une question pour quiconque regarde le téléscripteur aujourd'hui. Le cours actuel de l'action est-il toujours...",
-    "ar": "لقد كافأت شركة Aflac المساهمين الصبورين على مدى السنوات القليلة الماضية، وهذا النوع من السجل الحافل يثير بطبيعة الحال سؤالاً لأي شخص ينظر إلى المؤشر اليوم. هل لا يزال سعر السهم الحالي..."
-   }
-  },
-  {
-   "id": "n34-2026-12-22",
+   "id": "n35-2026-12-22",
    "cat": "lebanon",
    "lang": "fr",
    "title": "Diaspora libanaise d’Afrique : les dépôts bancaires et le Sud au premier plan",
    "source": "Libnanews",
    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPWGhicmw4N0tVOGxveURJYzVCanI5UElJbVByVVZuWnZoSHU4R1l1dHM2Ulh0cE44WG02TkxLVEJoOUJjdXpIZC0yak1qMzVySHdCS1IweHpGb3JETWlDbEtSV3pHVnlvTmNGbm5EVlhLdHhnT1hFcGtESUUzbGIzUDdTLU9KRzdZUDVqTGtuaUFpb2lMREVnNEcyNktEQQ?oc=5",
    "date": "2026-12-22T15:48:00.000Z",
-   "score": 2.1,
+   "score": 2,
    "img": "https://libnanews.com/wp-content/uploads/2026/12/2018-11-11-tyr-avenue-senegal-diaspora-afrique-libnanews.png",
    "t": {
     "fr": "Diaspora libanaise d’Afrique : les dépôts bancaires et le Sud au premier plan",
@@ -5688,7 +5770,7 @@
    }
   },
   {
-   "id": "n35-2026-12-23",
+   "id": "n36-2026-12-23",
    "cat": "tech",
    "lang": "en",
    "title": "What Nvidia's credit rating downgrade means for OpenAI",
@@ -5709,7 +5791,7 @@
    }
   },
   {
-   "id": "n36-2026-12-23",
+   "id": "n37-2026-12-23",
    "cat": "tech",
    "lang": "en",
    "title": "S&P 500, Nasdaq end lower on chip-export curbs, Nvidia downgrade",
@@ -5725,28 +5807,73 @@
    }
   },
   {
-   "id": "n37-2026-12-23",
+   "id": "n38-2026-12-23",
    "cat": "tech",
    "lang": "en",
-   "title": "How Nvidia's downgrade in credit could hurt OpenAI's bottom line",
+   "title": "The S&P 500 and Nvidia are flashing warning signs heading into 2027, says Todd Gordon",
    "source": "CNBC",
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOTXRoN3F3Q2FjdmlydXprQVRrdEYyWFJITE5mam5HWFRhLW5idk5JWG1lVEFmSUgxeW9RMjNpaUdrWnJNZXEzWTJzOGV1VHVyT2FTblcyT0lIZmQ4Wk9wSXRoLVNnOEhFYVpObGI2UllhUHg5YU1OX1E0NzJCVTM3dGpWWlhWQ2lmRWE5di1uTDlIdnRtMlNZVFhoY3FTUTkxWFY1YjlNakY?oc=5",
-   "date": "2026-12-23T15:05:52.000Z",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQVU0wbVNlZFlTeWxTa25WY0ZQZ0hIX01jLWRfS1FNNndKX1RJWFVnS1RWZUhLS19Sa2xWQk9RRDg4eHo5Y1dQb1NtaXZSb0JCMldqdlJSdkNreTFoRHBVU3h4eExqUlR6MV92UjNoRHc5Uzk0bk9ZY21QcFFFallwWkRNMnJTYjNXUzJ4UlR2SnBkczVRaUZKWWRVTzBOb1NlVW9MeF9qa2tkd0xsOTN4NUN4SS12T1FQZ2FMcy00bGRLSng0?oc=5",
+   "date": "2026-12-23T18:58:20.000Z",
    "score": 3.2,
-   "img": "https://image.cnbcfm.com/api/v1/image/108565063-1796422733490-gettyimages-2307622710-nvidia_banking_TW_028_120326.jpeg?v=1796768857&w=1920&h=1080",
+   "desc": "Todd Gordon, founder of Inside Edge Capital, imparts one of the methods he uses to measure the movements of the market, using Nvidia as his key example.",
+   "img": "https://image.cnbcfm.com/api/v1/image/108530214-1793936515931-gettyimages-2282619452-miniseries20260315__n8a9107.jpeg?v=1793936910&w=1920&h=1080",
    "t": {
-    "en": "How Nvidia's downgrade in credit could hurt OpenAI's bottom line",
-    "fr": "Comment la dégradation du crédit de Nvidia pourrait nuire aux résultats d'OpenAI",
-    "ar": "كيف يمكن أن يؤدي تخفيض تصنيف Nvidia في الائتمان إلى الإضرار بالنتيجة النهائية لـ OpenAI"
+    "en": "The S&P 500 and Nvidia are flashing warning signs heading into 2027, says Todd Gordon",
+    "fr": "Le S&P 500 et Nvidia lancent des signaux d’avertissement à l’approche de 2027, déclare Todd Gordon",
+    "ar": "يقول تود جوردون إن مؤشري S&P 500 وNvidia يصدران إشارات تحذيرية قبل عام 2027"
    },
    "d": {
-    "en": "S&P Global Ratings has Nvidia’s AA rating on CreditWatch as it reviews governance concerns around CEO Jensen Huang. Nvidia bond yields and credit default swap spreads remain elevated. Credit analysts ...",
-    "fr": "S&P Global Ratings a la note AA de Nvidia sur CreditWatch car il examine les problèmes de gouvernance autour du PDG Jensen Huang. Les rendements des obligations Nvidia et les spreads des swaps sur défaut de crédit restent élevés. Analystes de crédit...",
-    "ar": "حصلت وكالة S&P Global Ratings على تصنيف AA من Nvidia على CreditWatch حيث تقوم بمراجعة مخاوف الحوكمة حول الرئيس التنفيذي Jensen Huang. تظل عوائد سندات Nvidia وفروق أسعار مقايضة العجز الائتماني مرتفعة. محللو الائتمان..."
+    "en": "Todd Gordon, founder of Inside Edge Capital, imparts one of the methods he uses to measure the movements of the market, using Nvidia as his key example.",
+    "fr": "Todd Gordon, fondateur d'Inside Edge Capital, présente l'une des méthodes qu'il utilise pour mesurer les mouvements du marché, en prenant Nvidia comme exemple clé.",
+    "ar": "يقدم تود جوردون، مؤسس شركة Inside Edge Capital، إحدى الطرق التي يستخدمها لقياس تحركات السوق، مستخدمًا Nvidia كمثال رئيسي له."
    }
   },
   {
-   "id": "n38-2026-12-23",
+   "id": "n39-2026-12-23",
+   "cat": "tech",
+   "lang": "en",
+   "title": "How Nvidia's credit rating cut could impact OpenAI",
+   "source": "CNBC",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOT0doT01EVC1fV2VpSFZhXy1KeXUxaDREUUdydlR2c2RHWTBITHYyejZLRGhmc3FvZ2o5Sm91c1RNNVNiWXhvWEZIUFVYVHlnM25QVjdVMTllQVdKQjVMVmZKTHEzQk5fZ0ZLcXRGZDNXeUwxRHRiak1vQjMxeUREMFJQSGJ2c0g1YVUyZlVndi1UbXY2T2pF?oc=5",
+   "date": "2026-12-23T18:53:23.000Z",
+   "score": 3.2,
+   "desc": "CNBC’s MacKenzie Sigalos reports on how Nvidia’s credit downgrade may impact OpenAI.",
+   "img": "https://www.bing.com/th?id=ONUT.eq1wrRitBsXLed_-5TOWRQ&pid=News&w=900&h=1200&c=7&rs=1",
+   "t": {
+    "en": "How Nvidia's credit rating cut could impact OpenAI",
+    "fr": "Comment la baisse de la note de crédit de Nvidia pourrait avoir un impact sur OpenAI",
+    "ar": "كيف يمكن أن يؤثر خفض التصنيف الائتماني لـ Nvidia على OpenAI"
+   },
+   "d": {
+    "en": "CNBC’s MacKenzie Sigalos reports on how Nvidia’s credit downgrade may impact OpenAI.",
+    "fr": "MacKenzie Sigalos de CNBC rapporte comment la dégradation du crédit de Nvidia pourrait avoir un impact sur OpenAI.",
+    "ar": "تقرير MacKenzie Sigalos من CNBC حول كيفية تأثير تخفيض التصنيف الائتماني لـ Nvidia على OpenAI."
+   }
+  },
+  {
+   "id": "n40-2026-12-23",
+   "cat": "tech",
+   "lang": "en",
+   "title": "DCLA's Sarat Sethi on holding Nvidia stock: They are still in the sweet spot",
+   "source": "CNBC",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOdkY2emxsS3k5YnZ1T2ZIbDdVUzlyTTQ2SFdaYVk2SElrakJzSF81SXdFTzBFNGJqTGRDUHZTa2dVR003dG9RZVg1RWMzUkRIc0lFcFdveHRzckNnT2YwNWJFMkhYcjB0S1pWR05DOWZpOFNVckN3LXliS1hhNmlDZEQtanpRSXU3UFNYWE9BeWRoTTZmRmZBdzhJMUgwUUZxaVN2ZGgwUy05NXA0bEtBUTJJazFaQ0ho?oc=5",
+   "date": "2026-12-23T18:15:02.000Z",
+   "score": 3.2,
+   "desc": "Sarat Sethi, DCLA managing partner, joins &#x27;The Exchange&#x27; to discuss why he&#x27;s holding onto Nvidia shares.",
+   "img": "https://image.cnbcfm.com/api/v1/image/108576937-17980492861798049282-50426542642-1080pnbcnews.jpg?v=1798049285&w=1920&h=1080",
+   "t": {
+    "en": "DCLA's Sarat Sethi on holding Nvidia stock: They are still in the sweet spot",
+    "fr": "Sarat Sethi de DCLA sur la détention d'actions Nvidia : ils sont toujours dans la bonne position",
+    "ar": "Sarat Sethi من DCLA يتحدث عن حيازة أسهم Nvidia: ما زالوا في المكان المناسب"
+   },
+   "d": {
+    "en": "Sarat Sethi, DCLA managing partner, joins &#x27;The Exchange&#x27; to discuss why he&#x27;s holding onto Nvidia shares.",
+    "fr": "Sarat Sethi, associé directeur de DCLA, rejoint « The Exchange » pour expliquer pourquoi il conserve les actions Nvidia.",
+    "ar": "ينضم Sarat Sethi، الشريك الإداري لـ DCLA، إلى \"The Exchange\" لمناقشة سبب احتفاظه بأسهم Nvidia."
+   }
+  },
+  {
+   "id": "n41-2026-12-23",
    "cat": "tech",
    "lang": "en",
    "title": "OpenAI exposed to Nvidia downgrade: Here's what to know",
@@ -5765,74 +5892,17 @@
     "fr": "La note de crédit à long terme de Nvidia a été abaissée d'un cran de AA à AA par S&P Global Ratings, une décision qui pourrait avoir un impact sur la structure financière derrière son accord de centre de données avec OpenAI. CNBC...",
     "ar": "تم تخفيض التصنيف الائتماني طويل الأجل لشركة Nvidia بدرجة واحدة إلى AA- من AA بواسطة S&P Global Ratings، في خطوة قد تؤثر على الهيكل المالي وراء صفقة مركز البيانات الخاصة بها مع OpenAI. سي ان بي سي ..."
    }
-  },
-  {
-   "id": "n39-2026-12-23",
-   "cat": "tech",
-   "lang": "en",
-   "title": "Nvidia’s $70 billion investment spree in 2026 deepens AI companies’ reliance on chipmaker",
-   "source": "CNBC",
-   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1BR21aVHV4dExpV3ppaUo0TGZPWmpCclY5Z3ZHbXJzZ0pOb215MjlvN2I1ZVR4RE9fY2xTYlRWaDBDSDZ0WWtzRWZGYWdUeEp3clhucjY2TnlQU3NkNnFkUVZjT0FVbW1NY2FaeE9tU2hlUnfSAXhBVV95cUxOZXBtY2pTZzNxeHZOTy1nVjQxUUFiZFJqeG5uaElSaFZyZmoyNVBsbnQwREcyZnc3Q292TTg2NnNHd1FBVVdhWXNWWnVhR2ZJc2s5RE9lbzNDQ05OTjdPTUppLWdwUGMwZ1oyLUlJUlVRZnZQVFhxTkQ?oc=5",
-   "date": "2026-12-23T06:00:01.000Z",
-   "score": 3.2,
-   "img": "https://www.bing.com/th?id=ONUT.z8Hba024sisGUCV82P2Xxw&pid=News&w=900&h=1200&c=7&rs=1",
-   "t": {
-    "en": "Nvidia’s $70 billion investment spree in 2026 deepens AI companies’ reliance on chipmaker",
-    "fr": "La frénésie d’investissement de 70 milliards de dollars de Nvidia en 2026 renforce la dépendance des entreprises d’IA à l’égard du fabricant de puces",
-    "ar": "إن فورة استثمار Nvidia البالغة 70 مليار دولار في عام 2026 تعمق اعتماد شركات الذكاء الاصطناعي على صانع الرقائق"
-   },
-   "d": {
-    "en": "The chip giant has been given the nickname the \"central bank of AI.\" ...",
-    "fr": "Le géant des puces a reçu le surnom de « banque centrale de l’IA ». ...",
-    "ar": "وقد حصل عملاق الرقائق على لقب \"البنك المركزي للذكاء الاصطناعي\". ..."
-   }
-  },
-  {
-   "id": "n40-2026-12-23",
-   "cat": "tech",
-   "lang": "en",
-   "title": "Testing Africa’s Billion-Dollar Fintech Valuations (Marks or Prices?) | by Luke | Dec, 2026",
-   "source": "DataDrivenInvestor",
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOQTJlM3ZmQWpYaXB3SG9zZXdVQWQwWktDVFo3anFTMHRFNHd1QVo4Y0NwcmQ5T0JfOTZ2ZWs5VmZUNFJiMFdKRzk5WmZiWnd1a2JwajVPaFhnUGp6Tmt5bmFXb1B1Q3BMbVk1bUNUaEV3VFhtUmhaQkNlakJHLWQ3NlUxT2lCYVphT3JTMkItamJ6SWU3a20wNGlLX0JNRlkyRXJNNHAxcVNuWTlQNF8tampiSDBTNTg?oc=5",
-   "date": "2026-12-23T01:25:26.000Z",
-   "score": 3.2,
-   "t": {
-    "en": "Testing Africa’s Billion-Dollar Fintech Valuations (Marks or Prices?) | by Luke | Dec, 2026",
-    "fr": "Tester les valorisations fintech d’un milliard de dollars en Afrique (marques ou prix ?) | par Luc | décembre 2026",
-    "ar": "اختبار تقييمات التكنولوجيا المالية في أفريقيا بمليارات الدولارات (العلامات أم الأسعار؟) | بواسطة لوقا | ديسمبر 2026"
-   }
-  },
-  {
-   "id": "n41-2026-12-22",
-   "cat": "tech",
-   "lang": "en",
-   "title": "S&P downgrades Nvidia by one notch amid governance concerns, export scrutiny",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNTHY0MV9sMHRpdVFMSUtKWl92cnpqSjJmc1dLVHVGN1dhLUNNNEpqMEY1eWxKaHowb3IwOW1Ha3lhQXVuUUp2LWpseHRHRVdlNDY2NUotX29YU0UtVlRTaHI1Zm1TR01uNkR0b2RESEF6ZG1hNWJrX1JSc2JNd1JPLTFPdGs?oc=5",
-   "date": "2026-12-22T21:15:11.000Z",
-   "score": 2.8,
-   "desc": "Dec 22 (Reuters) - S&P Global Ratings cut Nvidia's long-term issuer credit rating by one notch to \"AA-\" from \"AA\" on Tuesday, citing management oversight failures as the chipmaker faces investigations ...",
-   "img": "https://www.bing.com/th?id=ONUT.ua5rUtx_Z7lkRkhLclnJbQ&pid=News&w=900&h=1200&c=7&rs=1",
-   "t": {
-    "en": "S&P downgrades Nvidia by one notch amid governance concerns, export scrutiny",
-    "fr": "S&P abaisse la note de Nvidia d'un cran en raison de problèmes de gouvernance et de contrôle des exportations",
-    "ar": "قامت وكالة S&P بتخفيض تصنيف Nvidia بدرجة واحدة وسط مخاوف تتعلق بالحوكمة وتدقيق الصادرات"
-   },
-   "d": {
-    "en": "Dec 22 (Reuters) - S&P Global Ratings cut Nvidia's long-term issuer credit rating by one notch to \"AA-\" from \"AA\" on Tuesday, citing management oversight failures as the chipmaker faces investigations ...",
-    "fr": "22 décembre (Reuters) - S&P Global Ratings a abaissé mardi d'un cran la note de crédit à long terme de Nvidia, passant de \"AA\" à \"AA-\", invoquant des échecs de surveillance de la direction alors que le fabricant de puces fait l'objet d'enquêtes...",
-    "ar": "22 ديسمبر (رويترز) - خفضت وكالة ستاندرد آند بورز جلوبال للتصنيفات الائتمانية التصنيف الائتماني طويل الأجل لشركة Nvidia بمقدار درجة واحدة إلى \"AA-\" من \"AA\" يوم الثلاثاء، مشيرة إلى إخفاقات الرقابة الإدارية حيث تواجه شركة صناعة الرقائق تحقيقات."
-   }
   }
  ],
  "log": [
   "te soyoil: price sentence not found (using fallback)",
-  "bev: 134/250 on topic",
-  "cfo: 53/108 on topic",
-  "photos: 39/47 {\"cached\":31,\"gnsig\":8,\"gnpage\":\"<!doctype html><html lang=\\\"en-US\\\" dir=\\\"ltr\\\"><head><base href\",\"empty\":14,\"nomatch\":18,\"othersrc\":60,\"sameStoryOtherOutlet\":2}",
-  "translated 8 new, reused 39, of 47",
-  "dedupe: 5 duplicates removed, 4 re-filed by region",
-  "edition kept (0.2 h old)"
+  "bev: 134/252 on topic",
+  "cfo: 53/107 on topic",
+  "photos: 40/48 {\"cached\":30,\"gnsig\":11,\"gnpage\":\"<!doctype html><html lang=\\\"en-US\\\" dir=\\\"ltr\\\"><head><base href\",\"empty\":14,\"othersrc\":60,\"nomatch\":17,\"sameStoryOtherOutlet\":2}",
+  "translated 11 new, reused 37, of 48",
+  "dedupe: 6 duplicates removed, 4 re-filed by region",
+  "ai: gemini gemini-flash-latest",
+  "edition kept (1.1 h old)"
  ],
  "gn_cache": {
   "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQcDNlMmZEWVJXSDgtMXdwckt4S0RET3ZiS3UtY0tUSEVMNnc1bG9ZMXJMWVNVeVF2bkpDZDR5cjlUMEhUam5fUTR1VlFUdC1lZzdPTW4xeDZURkhvd3F3bkhOck9aeTI2bG9oemNUdTNOMGFrNTk3ekhHUmpReG1QTk51VFBYUkZOVndr?oc=5": {
@@ -5843,7 +5913,7 @@
   "https://news.google.com/rss/articles/CBMijwFBVV95cUxQa1V5c2ZpSHU4bDlqQXVFa1llal8waENaNjAxamdSV0x2YUcxOHZFVEJ3bWFmSlY1VE5MQW14Qk1IR0gxMmxjckZNeEhmWGNsRFlwcnFIZWFGQzdsWmM0bDVVUXB2dmRTMTFVN3dUeHpDdEM2RFEyUFdzTk5kUFpzc2Z1QXZRTzVVamxuSGlCZw?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798051611419
+   "at": 1798054551772
   },
   "https://news.google.com/rss/articles/CBMiswFBVV95cUxPMnpJc0hDZGFCdFJpSl8yXzQxaE9jMV93RzlXVGNNYjFrc3FPZ1ZzOWpwQXlsYmRWa2lnLVZJS2JzUVcxcl9xazk5SnhNeUpRVkZXWlBLUS1wTldnR2pLYUZzQ0FzYWlDZW5tT1U3Sm9WUFNRRTJLbEoxLTU2WjZacWhoX2RxcmNJQmMySjBVTjFsckxZODRRRUc0c1JrRWFUVVlHNTAyYVcyOS15akdVa2tkSQ?oc=5": {
    "v": 2,
@@ -5855,11 +5925,6 @@
    "img": "https://www.bing.com/th?id=ONUT.Ga1lvWzo1CXI9Vmf4Wb14Q&pid=News&w=900&h=1200&c=7&rs=1",
    "at": 1798038866270
   },
-  "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNVGVIX3pURmFJWm84cjZEY19jMnpHZ3pLNWpua3hleGIyTUlaVG5hd3ZqRmVxa2p3NS1CUWt0UFN3VnV5eFhJNlVpUjNJdmRJUjdncUwwSTBGMXRnYUlzdGw0TlBzZjBqQjE2M0N1d2lITGFYNW1kc3ZDSFFBLXA5bTlNa29DNjhLYkRZUGxNWE5iUEdidmhUenhEekZBZUx3NWlkUkYzUU0zNnJ6MEFZcnNkcUtMc3pzWnJDMVl6X20yU2Q3NE5pZ2pCblJjRi1lY2RqV3AycUhsOGNP?oc=5": {
-   "v": 2,
-   "img": "https://www.bing.com/th?id=ONUT.0ljf8VohWH-c7sZ94Ewqtw&pid=News&w=900&h=1200&c=7&rs=1",
-   "at": 1797933621403
-  },
   "https://news.google.com/rss/articles/CBMiygFBVV95cUxQSldLMGlxc1lDTXllZUEzallrNUZZM3F0R3Nka3JBM2JTMFItYjByT0E0RlVkMEpoc2VXaDVIUURYNmRyQVByUlYzMWJ0RGtJQVFyVWNqa2hBNERaZVdoTDJQeThkQURlWDhGVVBRSnUwSGJrM2M5NHhrRWVkbUptWFNHb3RNVU54QjFIdHlZNjBwTUdaSlNXVmxSUjVJSk1IMWlISXZyeTQzRVRBTXFjTXVyTG5nblJJel9iQU1UTURnT3Z4WTBDUDV3?oc=5": {
    "v": 2,
    "img": "https://www.bing.com/th?id=ONUT.PrNSKnl6YsaK3N-RSWeBBg&pid=News&w=900&h=1200&c=7&rs=1",
@@ -5869,6 +5934,11 @@
    "v": 2,
    "img": "https://www.sikafinance.com/i/info/x/BRVMC0_928bee26-353b-43a9-8bd6-873f707528fe_x.jpg",
    "at": 1798019259101
+  },
+  "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNVGVIX3pURmFJWm84cjZEY19jMnpHZ3pLNWpua3hleGIyTUlaVG5hd3ZqRmVxa2p3NS1CUWt0UFN3VnV5eFhJNlVpUjNJdmRJUjdncUwwSTBGMXRnYUlzdGw0TlBzZjBqQjE2M0N1d2lITGFYNW1kc3ZDSFFBLXA5bTlNa29DNjhLYkRZUGxNWE5iUEdidmhUenhEekZBZUx3NWlkUkYzUU0zNnJ6MEFZcnNkcUtMc3pzWnJDMVl6X20yU2Q3NE5pZ2pCblJjRi1lY2RqV3AycUhsOGNP?oc=5": {
+   "v": 2,
+   "img": "https://www.bing.com/th?id=ONUT.0ljf8VohWH-c7sZ94Ewqtw&pid=News&w=900&h=1200&c=7&rs=1",
+   "at": 1797933621403
   },
   "https://news.google.com/rss/articles/CBMiZEFVX3lxTE95cDU3ZHhVcDRxV244dDRLaTBZQ3QxLUU4N2hTQlAxS19iVThERUlOQVg1RVRFYmxzdUU5NHlPdDItX0d6TzY3SEtaZ2llaVVubExSNnRGM3R5X3lRMHlqQlpqLUTSAVxBVV95cUxQc0FPQXB3bFlCcDI1U2hKMnhxY0w5ZzIwTzRELTY0Y01hUE9DWWZhaHo1MU5hYUVLTVNBSFlWOVJzcTUwRUZzd3p2MXBuSjVZNWVDeEFaRzR4c2N5cA?oc=5": {
    "v": 2,
@@ -5890,15 +5960,25 @@
    "img": "https://www.financialafrik.com/wp-content/uploads/2025/06/BEAC.jpg",
    "at": 1797980217397
   },
+  "https://news.google.com/rss/articles/CBMingFBVV95cUxPdjd3ams0YnI2UXJZWDQ3Ykk4WGVSNkE3cmpGa1hGWEx0MTRmdW1jTDRPdnQ1cUJsU0owVldmQUxSVmxZOUJVYlNlaDlsbmNpY2kwRXFqTHlmN090S3FSUUxQcHV5SG4yb2lXdTdpNU56U3pNVEZBY3o3S2p2WjhJTVN0QjN6VDA2TGlHYVBVSFVhcG9qaDRhaGlhS0Fydw?oc=5": {
+   "v": 2,
+   "img": "https://www.bing.com/th?id=ONUT.peBDb6vd-C6M5xKg2Gjf7A&pid=News&w=900&h=1200&c=7&rs=1",
+   "at": 1798054557579
+  },
   "https://news.google.com/rss/articles/CBMiygFBVV95cUxQUTZBVFBwYTZ2eHRLejdGVTRWME9OZ2JkbnVHR3hHcENRS0NSQXZRdG5sZHkwQ1RzLTVEU0N6NjNvVTB5UlpiLWROdFRwS3VWblZPaEVURVBlQmFZaXIyYUdzdEp6Rm5KaG1NWGx6aUwxQzNablVPU2dJcW5QOXZuTkhqVk1tUzFBdjAyNWNBM1lidVJWYlR2QWFfX3ZMVVVxZ2JCdEpJU2hVTjEtZjRKYWUzR0hnVnFzd0JNdW0tcmlJWXNmVTc4VUFB?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798051611661
+   "at": 1798054551789
   },
   "https://news.google.com/rss/articles/CBMizgFBVV95cUxPSWFFMnFSUXBRVXV3d0I0Um05Uy1zOHQwcFZHTDdWU2Y4MXpHSnlUbDVHQi1hbEZVam5vNlFZNldrU09jNGZTenluRW9UbEVvU1FSOWxQTDI3YjFRZlRxY3VKSXJpbnBCSXM0cmpHQ1RiTTdZUk5UTXV5YWdiNFJXcHk1azk2aVRac2FjX1NSazJyS2s0MGd0Y0RyRURXMzVnTDlDUGhsTUFrNkYta1pHVGZTNWtBZzFtNS01QnhlN0lWTnlTcmJ2aGtMWFNkdw?oc=5": {
    "v": 2,
    "img": "https://www.bing.com/th?id=ONUT.nHvfC3frkGJcQ-yZYlw6WA&pid=News&w=900&h=1200&c=7&rs=1",
    "at": 1797933622960
+  },
+  "https://news.google.com/rss/articles/CBMitwFBVV95cUxPdllEcjFsUGh2aWFwU0VJa0s2M1dHOEkxSkRtVWhyUVo4ZGRCQkRPdldxVjRPUVNXSnF6dFlLQXNENVpacXR4RTl3VE1PamdFNGdrVlpSNG05ZGJac3FOVDVKTmtoZjhkV0t6a3Vmbmk0N3ZEZTBHZW5lcDh1TFRzNUFRa0NwX2lQaE5wMHlGTnVvcmlBbzRjemhWYW1HLVRqYllLWmItLVBWREdPZFJGS1JfVnVCOWM?oc=5": {
+   "v": 2,
+   "img": "https://www.financialafrik.com/wp-content/uploads/2025/11/douala.webp",
+   "at": 1798054553243
   },
   "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPWlZzZGxpOENaekJiaExsSTJXMDJHclFyYy10UHR5WDRpMTgtb2pobGcwTmFRSGU0aThZOV9EVlJlS3FNa0ZXd1prSnlRZDk2VzY4SWlXRVlydXI5Yi01WTNGN0JZS2ZLYjBzcEpkT3RLeGZrY291eEdObXVOT3llVllqZlpMeHc3WU5QZkhVQW1VdTFlOGg0d2xJVWtKbVQ1YzVQXzJsZjdUZkE?oc=5": {
    "v": 2,
@@ -5925,11 +6005,6 @@
    "img": "https://image.cnbcfm.com/api/v1/image/107027965-1646858656508-gettyimages-1210853067-AFP_1QS615.jpeg?v=1797997333&w=1920&h=1080",
    "at": 1798050650177
   },
-  "https://news.google.com/rss/articles/CBMiggFBVV95cUxNTjZOUnU3ZXc5dHNWTTJzMnZvcUJkVms2SXYxb3hPOWhDVG93dF9LT2FoQVBGdk1HeVVNaW1YU3dEUDJUZS1xeW1pT19mUzZnYmlnRndEZTRfRXZtWFhCVks0SkFKYlE1dktxbEdhZVpNb1lNcTUxSndZTDNuYzgwYUhB0gGHAUFVX3lxTE5ycTVWOGFZaHRxUXFoTlNjNjlnUkRuUzVuSW1hbXl2Y1JQQ3Q5YzZYT0R2aGZkWEJsZ09XMG9pU040UmJvVWJTZ1JSWlhodU9YM0xXNEJwRmR5M1hraGpNdDBwaWJiS19XMnhWOTVuU29rWGx6YXJmd3UxZUZncklET2lpSV9kOA?oc=5": {
-   "v": 2,
-   "img": "https://image.cnbcfm.com/api/v1/image/108134744-1745330034653-gettyimages-2210132769-AUSTRALIA_GOLD.jpeg?v=1797822238&w=1920&h=1080",
-   "at": 1798050649986
-  },
   "https://news.google.com/rss/articles/CBMivAFBVV95cUxNOE95TlZNZHJDdm1xUEZ5YW1NeXJyQ05Da2NDNmtOTkRGWm91aHpYdGxnRkh0bGlIS3pGaEFDcVloUUE2RDlUVnFDTW44T1ZleC1jT2FDYldjZl9WaFJqNEx2VlAyYTdJQ0doWTZxekJHRVFUVnR5b3JYMHBOZlJ5Nnp5d2dBR01xVTlYR1hjNFZMaEZpRnV4NmtWQjNlZjVEblFLYjluTm9yNzhkaXJ4NzR1aGwwZmIxMlpQNA?oc=5": {
    "v": 2,
    "img": "https://www.bing.com/th?id=ONUT.pz4jvnk22BhGR_j1WjDNcg&pid=News&w=900&h=1200&c=7&rs=1",
@@ -5943,7 +6018,7 @@
   "https://news.google.com/rss/articles/CBMilgFBVV95cUxQRXo3T2Zhd2N1Z0o1anhEWUpQNEFvSlpJTFFQRV94WmpXQlU1NF9GQ2JwQ3pGOHRTVkFwMjZ5MXgzSFFUM0FMSndBRmxYN3JTWDJzQmdBaVpMZ2Qxck9mYTZxWmRDVEFLV09LWlJWTHNrakpBQVhHWjJ6ZExDak1OanBQZGVRMjNJUG5ucldCVm9hZ1JwdXc?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798051612086
+   "at": 1798054553748
   },
   "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQVXZFYlBxQ0RxZ3VFaWcwcm9QeHNYZTh4QXY0bVY4cndlVWpCR3d3Mm1BV3NpVnVmWnlVOUxYcGRITHh1eGU2V3FuU1NNNHBsVW9pQ1VCazl5ZkNsalBpSUJvYlF0NDl2a05OQzlvVHpqVlN2YmhaaG9zUjhrNVh4ekJGTXBJQ1otS09lOEI2TnUzaFJCdkRVT0FaUEp1Vl9KM0lpUTRDNGo1QjdoN0tvM2dHSGZQQ0hwVEdjTWhaN3VRMjdtUVZWQ0MwR2tMUGw3WGdETjJGR2hDUQ?oc=5": {
    "v": 2,
@@ -5953,7 +6028,7 @@
   "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNLWV5TG0tQ3VaMjJsdzN1bUczLUJOaHhES0JpQkVfeXFPaERMTnJJb0daSnpaUm14elpBcllSbmNHdXZqS0JqaTZxVkdzNUFkcXltdW4xYm95dVAyNXlBSU5MdW5BUEJnaVQwUUJzNVppTkxNMVMzaWx5WGlTZFpnN1BQVm5lNy03d0JmSFNsbHZLSVlvQWtvdVlZVjJ4ZFh1T1VhTXFnbXVJNGg1cF9SY2lVWGhmR1ZhWm5v?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798051612636
+   "at": 1798054553970
   },
   "https://news.google.com/rss/articles/CBMitgFBVV95cUxNNG5BZEFfTEtRNU02bndvcG41dU9vQWo4NVl3a3VhSTJhQTQ1RnlZU3NuTXZoOEtWakZzRXlQNU10T0lNcDRUcGp6d194bUlkS3h4RmJNTWtQcG8xZnpxNmpJVldmTkNtQXhSOFB5SGZ5YWZhUnhiX3lST1pNa25OUVdRaTAzNnU5TTc3b1RnQXNjazVFRUxUYll5bDhockQxaHhnYU5GUEcxcWZsY001bkpiTnRGUQ?oc=5": {
    "v": 2,
@@ -5963,12 +6038,17 @@
   "https://news.google.com/rss/articles/CBMidkFVX3lxTE5BQ21IN2Q4RFJQeEdVWlBGT2hacm4td3lxSi05by1nRi1xNnBZdHZ0YTlVYVJUSEpSbFhib29kM0lzbFhHeUxfWUs1SHl5cFMteUlLTkphd2dteGI4cnl3RV8tMVdsV1k4Z0VUaXVQX3BkSkpCZVE?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798051613245
+   "at": 1798054553919
   },
   "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPdmdxU05kYzM0VEhiWjhnVjRSVG5GWmlUeXA1TnZIRnhta1ptdVZ0amt4NkhvOEw3czNUb1RBWVRNZEdLZi1KTmVpUkpaNV9MeEFPeUxHQTgxSTFvUXBuZ2ZLNHZLVHFYWjJiTkJSZjgtNk5vSGRpcFA3Rmgtd29SVVA2eVctMi1vNDhSU2VkMXlaSWNicmZwZkdRaFlFQWtqUXI4WW9wUVpVemZ5dzNUM1lmUzFsWGpLN0ZwSkYybF85NHl4Rm5rU0QwVmtHWE1idVE?oc=5": {
    "v": 2,
    "img": "https://www.bing.com/th?id=ONUT.4GNq1pne9SflD4AAFn3f0g&pid=News&w=900&h=1200&c=7&rs=1",
    "at": 1797933624579
+  },
+  "https://news.google.com/rss/articles/CBMirgFBVV95cUxPd3poQW56LVNhUmZBVkFSc2RKZk92X1daVno0Y1dtYTF4Nk4yaENPdlZZbWM3RG5WRndYLVhaTGpIRzhIT1VQbXRtNVJYa2c4OS1mWll1dVJUT2c5djhXblVwWjBDT0szZkJEQkZUOWc5MkNmMjk4NlZtNHoybkQ2d2lHTWdpdFFpZFRHeXZxeU5DTElfYlp6cU12V0FUY1VQQTFGZjRGVmV2bGNrUGc?oc=5": {
+   "v": 2,
+   "img": null,
+   "at": 1798054554761
   },
   "https://news.google.com/rss/articles/CBMiswFBVV95cUxOVWVHN2ZGWElsdGxobEhiSThOTjRrZVBLdjBxMTNxejkxZHBZcVFVWDV1OGRQV1YwRVhhdGFlTUVWMnhoZGdEclZTZGJkYjlKMnIyMEw4SXl4SlREclZQU2s0SEdfakVfUkdGOVBBeGdiaFY5UFBVQzZaMmoxVndsOFJjaVVJUUsxNU9zSTdwZ0hycTR4UDc0UFY2ZktuNnlqeW1aYzlCYWhUNEJvaDlkODNycw?oc=5": {
    "v": 2,
@@ -5978,7 +6058,7 @@
   "https://news.google.com/rss/articles/CBMigAFBVV95cUxNRUJtX05QZE42V3R2RGYxTERudHJJbjNxSFRBbElsOWdGMzBLOTVsdmhCOG9UbjN5TFZjY2xRMjFZWnlkM0M3ZWFpdF93UUVlZFN5ZzJldGJ2SUNMbmJIbnpfU3cxTkVZTmxUMHdCMEIzaHhLajlhSlRSLV9SN2swdQ?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798051613159
+   "at": 1798054554685
   },
   "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNRmw4LUJuLWhOU3FmYmpqU3Y5ZXY1c0hURGpJTU1ZcHhWMTY3bDFCNWVqNGpMSUpfQzlBWEN6d0xFSzBjOXc2WjBsbXpVel8zWlJuWnF5YjlReUxJYTFaOUNYT1hkU01XYnctNGp1LWpJU1pxVHpEdTRPWEp6UllnUl9DVXp3VWJabWI5UkR6VmZNZGlkaE1kZWQ4dWg4UXF0dXMwLU5qZ2oxUQ?oc=5": {
    "v": 2,
@@ -5988,7 +6068,7 @@
   "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPcWp6OGJHeXRwZmZKaDl2RE45WGJLaXdQdFJobnQ2VEJiOHFUbmkzdUlTQVZPOXE5dnItaHVQVWVBeDUxR0traS1kaXpGQ3hGblZhOEFKakd0QXlObUlVTF82NFEwXzRXSDJNSjUyaGVVaHl5ZHhRWHI0NElnS0lSSDJROWJHLTJkMXAw?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798051613269
+   "at": 1798054555038
   },
   "https://news.google.com/rss/articles/CBMitwFBVV95cUxPX2Zpcmo5RGpmSjN0aVZaWDZYV0dqanJKMUExdlpXbUd5YmpuUWVDcDFJSlByOThlc19VV1FyckkzZnRuMThwNllVM0kyU0dYcnhQUGxKeFNhYXpLc1lITkd0SURHQ0NOTmhleVlicGc2TnpZVVVHWEFBdGhFeDg5Q2owQVJPUElGUGg3UzZzQUZQbi1EcEhiamRFXzRCWWVTdS05SUdhS3JOTTdWcmd4SDN5clpxQXc?oc=5": {
    "v": 2,
@@ -5999,11 +6079,6 @@
    "v": 2,
    "img": "https://www.globalbankingandfinance.com/i/cloud-6060747e-0ff3-431a-81c0-d191aa0f5556/width=1200,height=630,quality=80,format=auto,fit=cover/",
    "at": 1798019260851
-  },
-  "https://news.google.com/rss/articles/CBMikAFBVV95cUxNaUJUZEZGelphTE1XZEVaMmlOU3hweHFaVnl3ajlGSkk0NE40Z3pBMDJzVUM1Z3dWNXR3VnZCOEd6OE0tX1VQTzM0THdyaVdXTUN2ZlAxUDM3X1JJRW9ENlJDem1UM01SV2RYN3EwdTFsTE5GbnNiUm40VHRFMVkxUFppalQ5ZFRDRGZwSjNnM1k?oc=5": {
-   "v": 2,
-   "img": "https://www.bing.com/th?id=ONUT.pjrwgrE7Ym-stZDeMjGbZQ&pid=News&w=900&h=1200&c=7&rs=1",
-   "at": 1798051613799
   },
   "https://news.google.com/rss/articles/CBMingFBVV95cUxPWGhicmw4N0tVOGxveURJYzVCanI5UElJbVByVVZuWnZoSHU4R1l1dHM2Ulh0cE44WG02TkxLVEJoOUJjdXpIZC0yak1qMzVySHdCS1IweHpGb3JETWlDbEtSV3pHVnlvTmNGbm5EVlhLdHhnT1hFcGtESUUzbGIzUDdTLU9KRzdZUDVqTGtuaUFpb2lMREVnNEcyNktEQQ?oc=5": {
    "v": 2,
@@ -6020,30 +6095,25 @@
    "img": "https://www.bing.com/th?id=ONUT.-Kv-FK_Q5MNXCplDPGuaTg&pid=News&w=900&h=1200&c=7&rs=1",
    "at": 1797969310163
   },
-  "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOTXRoN3F3Q2FjdmlydXprQVRrdEYyWFJITE5mam5HWFRhLW5idk5JWG1lVEFmSUgxeW9RMjNpaUdrWnJNZXEzWTJzOGV1VHVyT2FTblcyT0lIZmQ4Wk9wSXRoLVNnOEhFYVpObGI2UllhUHg5YU1OX1E0NzJCVTM3dGpWWlhWQ2lmRWE5di1uTDlIdnRtMlNZVFhoY3FTUTkxWFY1YjlNakY?oc=5": {
+  "https://news.google.com/rss/articles/CBMixAFBVV95cUxQVU0wbVNlZFlTeWxTa25WY0ZQZ0hIX01jLWRfS1FNNndKX1RJWFVnS1RWZUhLS19Sa2xWQk9RRDg4eHo5Y1dQb1NtaXZSb0JCMldqdlJSdkNreTFoRHBVU3h4eExqUlR6MV92UjNoRHc5Uzk0bk9ZY21QcFFFallwWkRNMnJTYjNXUzJ4UlR2SnBkczVRaUZKWWRVTzBOb1NlVW9MeF9qa2tkd0xsOTN4NUN4SS12T1FQZ2FMcy00bGRLSng0?oc=5": {
    "v": 2,
-   "img": "https://image.cnbcfm.com/api/v1/image/108565063-1796422733490-gettyimages-2307622710-nvidia_banking_TW_028_120326.jpeg?v=1796768857&w=1920&h=1080",
-   "at": 1798038869372
+   "img": "https://image.cnbcfm.com/api/v1/image/108530214-1793936515931-gettyimages-2282619452-miniseries20260315__n8a9107.jpeg?v=1793936910&w=1920&h=1080",
+   "at": 1798054555793
+  },
+  "https://news.google.com/rss/articles/CBMilwFBVV95cUxOT0doT01EVC1fV2VpSFZhXy1KeXUxaDREUUdydlR2c2RHWTBITHYyejZLRGhmc3FvZ2o5Sm91c1RNNVNiWXhvWEZIUFVYVHlnM25QVjdVMTllQVdKQjVMVmZKTHEzQk5fZ0ZLcXRGZDNXeUwxRHRiak1vQjMxeUREMFJQSGJ2c0g1YVUyZlVndi1UbXY2T2pF?oc=5": {
+   "v": 2,
+   "img": "https://www.bing.com/th?id=ONUT.eq1wrRitBsXLed_-5TOWRQ&pid=News&w=900&h=1200&c=7&rs=1",
+   "at": 1798054555593
+  },
+  "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOdkY2emxsS3k5YnZ1T2ZIbDdVUzlyTTQ2SFdaYVk2SElrakJzSF81SXdFTzBFNGJqTGRDUHZTa2dVR003dG9RZVg1RWMzUkRIc0lFcFdveHRzckNnT2YwNWJFMkhYcjB0S1pWR05DOWZpOFNVckN3LXliS1hhNmlDZEQtanpRSXU3UFNYWE9BeWRoTTZmRmZBdzhJMUgwUUZxaVN2ZGgwUy05NXA0bEtBUTJJazFaQ0ho?oc=5": {
+   "v": 2,
+   "img": "https://image.cnbcfm.com/api/v1/image/108576937-17980492861798049282-50426542642-1080pnbcnews.jpg?v=1798049285&w=1920&h=1080",
+   "at": 1798054557012
   },
   "https://news.google.com/rss/articles/CBMinAFBVV95cUxQRFpWY3dybEllclM5ajY2M2dHWFlNRlNfV09tUEllOWZyMWs1LWltWlJBUzlGdFF0U1dlaGtIWkRvNXBsZWRpVGpJSlY5Mkx0djItUm93eUplazBEYmt4RnlCZ08zeVo4MnNKbTQ4OFpLUjZlM0pJREh1Nm91ZVJOaU8zWEhwYU94S1RXVGpDTXFkRURQN2RDMEhCel8?oc=5": {
    "v": 2,
    "img": "https://www.bing.com/th?id=ONUT.VQ26wUG0EpahqjRByeK8Dg&pid=News&w=900&h=1200&c=7&rs=1",
    "at": 1798037330492
-  },
-  "https://news.google.com/rss/articles/CBMic0FVX3lxTE1BR21aVHV4dExpV3ppaUo0TGZPWmpCclY5Z3ZHbXJzZ0pOb215MjlvN2I1ZVR4RE9fY2xTYlRWaDBDSDZ0WWtzRWZGYWdUeEp3clhucjY2TnlQU3NkNnFkUVZjT0FVbW1NY2FaeE9tU2hlUnfSAXhBVV95cUxOZXBtY2pTZzNxeHZOTy1nVjQxUUFiZFJqeG5uaElSaFZyZmoyNVBsbnQwREcyZnc3Q292TTg2NnNHd1FBVVdhWXNWWnVhR2ZJc2s5RE9lbzNDQ05OTjdPTUppLWdwUGMwZ1oyLUlJUlVRZnZQVFhxTkQ?oc=5": {
-   "v": 2,
-   "img": "https://www.bing.com/th?id=ONUT.z8Hba024sisGUCV82P2Xxw&pid=News&w=900&h=1200&c=7&rs=1",
-   "at": 1798050652661
-  },
-  "https://news.google.com/rss/articles/CBMitwFBVV95cUxOQTJlM3ZmQWpYaXB3SG9zZXdVQWQwWktDVFo3anFTMHRFNHd1QVo4Y0NwcmQ5T0JfOTZ2ZWs5VmZUNFJiMFdKRzk5WmZiWnd1a2JwajVPaFhnUGp6Tmt5bmFXb1B1Q3BMbVk1bUNUaEV3VFhtUmhaQkNlakJHLWQ3NlUxT2lCYVphT3JTMkItamJ6SWU3a20wNGlLX0JNRlkyRXJNNHAxcVNuWTlQNF8tampiSDBTNTg?oc=5": {
-   "v": 2,
-   "img": null,
-   "at": 1798051614020
-  },
-  "https://news.google.com/rss/articles/CBMihAFBVV95cUxNTHY0MV9sMHRpdVFMSUtKWl92cnpqSjJmc1dLVHVGN1dhLUNNNEpqMEY1eWxKaHowb3IwOW1Ha3lhQXVuUUp2LWpseHRHRVdlNDY2NUotX29YU0UtVlRTaHI1Zm1TR01uNkR0b2RESEF6ZG1hNWJrX1JSc2JNd1JPLTFPdGs?oc=5": {
-   "v": 2,
-   "img": "https://www.bing.com/th?id=ONUT.ua5rUtx_Z7lkRkhLclnJbQ&pid=News&w=900&h=1200&c=7&rs=1",
-   "at": 1798051614074
   }
  }
 }
