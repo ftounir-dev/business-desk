@@ -193,6 +193,18 @@ Rules: never mention any person's name, never greet, and never mention a weekday
 }
 const ai = await aiScript().catch(() => null);
 const SC = ai || fallbackScript();
+// Each AI story text must be about its own story (an AI that skips or reorders one would put the voice on the
+// wrong pictures for every story after it): if a text shares too few words with its story, use the plain version
+{ const FB = fallbackScript().stories, STOP = new Set("the a an of to in on for and or with by at from as is are was were be its it this that will has have after over into new says said".split(" "));
+  const kw = (t) => new Set(String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").match(/[a-z0-9%]{3,}/g)?.filter(w => !STOP.has(w)) || []);
+  SC.stories = S.map((st, i) => {
+    const a = SC.stories && SC.stories[i]; if (!a || !a.text) return FB[i];
+    const k1 = kw(st.title + " " + st.detail), k2 = kw(a.text); let hit = 0; for (const w of k2) if (k1.has(w)) hit++;
+    const own = hit >= Math.max(3, k2.size * 0.25);
+    const other = S.some((o, j) => { if (j === i) return false; const ko = kw(o.title); let h = 0; for (const w of kw(st.title)) if (ko.has(w)) h++; let h2 = 0; for (const w of ko) if (k2.has(w)) h2++; return h2 > hit && h2 >= 3; });
+    if (!own || other) { console.log(`video: story ${i + 1} script did not match its story, using the plain text`); return { ...FB[i], broll: a.broll || "" }; }
+    return a;
+  }); }
 const WHY = (SC.why && typeof SC.why === "object") ? SC.why : {};
 const drivers = WEEK ? [] : DRV.map(([id, name]) => { const why = clean(WHY[id] || "").replace(/[.]+$/, ""); const x = M[id]; const c = x.change_pct;
   return why && why.split(/\s+/).length >= 4 ? { id, name: name.charAt(0).toUpperCase() + name.slice(1), why, value: x.value, chg: isFinite(c) ? c : null, label: { eurusd: "EUR / USD", gold: "GOLD ($/oz)", brent: "BRENT ($/bbl)" }[id], fmt: { eurusd: "{:.3f}", gold: "{:,.0f}", brent: "{:.1f}" }[id], dirw: !isFinite(c) || Math.abs(c) < 0.05 ? "held steady" : c > 0 ? `rose ${Math.abs(c).toFixed(1)} percent` : `fell ${Math.abs(c).toFixed(1)} percent` } : null; }).filter(Boolean);
@@ -318,6 +330,15 @@ while (sum() > LIMIT) {
   if (!st) break;
   st.short = true; st.say = `${st.title}.`;
   await voice(st, segs.indexOf(st));
+}
+// "Why the moves": each card lights up when the voice reaches it
+for (const sg of segs.filter(x => x.kind === "drivers")) {
+  let from = 0;
+  for (const d of sg.drivers) {
+    const key = d.name.toLowerCase().split(/\s+/).pop();
+    const k = (sg.words || []).findIndex((w, j) => j >= from && String(w.w).toLowerCase().replace(/[^a-z]/g, "") === key.replace(/[^a-z]/g, ""));
+    if (k >= 0) { d.at = sg.words[k].t; from = k + 1; }
+  }
 }
 const total = sum();
 

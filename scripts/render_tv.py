@@ -299,7 +299,10 @@ def seg_drivers(img, d, s, t):
     for k, m in enumerate(dr):
         a = ease((t - 0.4 - 0.3 * k) / 0.5)
         if a <= 0: continue
-        y = 225 + k * 128; x = 60 + 40 * (1 - a); on = int(t / part) == k
+        ats = [m2.get("at") for m2 in dr]
+        if all(x2 is not None for x2 in ats): cur = max([j for j, x2 in enumerate(ats) if t >= x2 - 0.15] or [0])
+        else: cur = min(n - 1, int(t / part))
+        y = 225 + k * 128; x = 60 + 40 * (1 - a); on = cur == k
         d.rectangle((x, y, W - 60, y + 112), fill=NAVY + (int((245 if on else 200) * a),))
         d.rectangle((x, y, x + 8, y + 112), fill=(GOLD if on else MUTED) + (int(255 * a),))
         T(d, (x + 28, y + 30), m["label"], F(22), GOLD if on else MUTED, a, "lm")
