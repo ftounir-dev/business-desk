@@ -961,6 +961,44 @@ const brief = {
   gn_cache: Object.fromEntries(headlines.filter(h => h.url && GN[h.url]).map(h => [h.url, GN[h.url]]))
 };
 await fs.mkdir(path.join(ROOT, "data"), { recursive: true });
+/* ---------- What is driving prices: euro, gold, oil, edible oils, PET ----------
+   Fresh headlines for each market (last 3 days) + one AI pass that names the main triggers, using ONLY those headlines.
+   Refreshed every 6 hours (or when a price moves a lot); in between the last explanation is kept. */
+try {
+  const DQ = {
+    eurusd: "EUR/USD euro dollar", gold: "gold price", brent: "oil prices Brent OPEC",
+    palmoil: "palm oil prices", sunoil: "sunflower oil prices", soyoil: "soybean oil prices",
+    pet_cn: "PET resin prices OR \"bottle grade PET\" OR paraxylene OR \"polyester chips\""
+  };
+  let prev = {}; try { const pb = JSON.parse(await fs.readFile(path.join(ROOT, "data", "brief.json"), "utf8")); for (const m of pb.markets || []) if (m.drivers) prev[m.id] = m.drivers; } catch {}
+  const ids = Object.keys(DQ).filter(id => brief.markets.find(m => m.id === id));
+  const stale = ids.some(id => { const p = prev[id], m = brief.markets.find(x => x.id === id); return !p || Date.now() - new Date(p.at || 0) > 6 * 36e5 || (p.chg != null && Math.abs((m.change_pct || 0) - p.chg) > 1); });
+  if (!stale) { for (const id of ids) brief.markets.find(m => m.id === id).drivers = prev[id]; }
+  else {
+    const H = {};
+    for (const id of ids) {
+      try { H[id] = (await newsQuery("drivers", { q: DQ[id].replace(/ when:\d+d$/, ""), hl: "en-US", gl: "US" })).filter(x => Date.now() - new Date(x.date) < 3 * 864e5).slice(0, 6); } catch { H[id] = []; }
+    }
+    const M = (id) => brief.markets.find(m => m.id === id);
+    let ai = null;
+    try {
+      const t = await llm(`You explain to a CFO in Brazzaville (who buys PET resin and edible oils and pays in USD/EUR) what is driving these prices right now. For each market, using ONLY the headlines given for it, name the main triggers. If the headlines do not explain the move, say so plainly ("No clear trigger in today's news"). Never invent facts or numbers.
+${ids.map(id => { const m = M(id); return `\n[${id}] ${m.name}: ${m.value} ${m.unit}, ${m.change_pct > 0 ? "+" : ""}${(m.change_pct || 0).toFixed(2)}% (${m.period || "last close"})\nHeadlines:\n${(H[id] || []).map(h => `- ${h.title} (${h.source}, ${h.date.slice(0, 10)})`).join("\n") || "- none"}`; }).join("\n")}
+
+Return ONLY JSON: {"<id>": {"en": "1-2 sentences, max 40 words: the main drivers and which way they push", "fr": "same in French", "tags": ["2-3 very short driver labels in English, e.g. Fed rate-cut bets, Strong dollar, OPEC+ supply, Indonesian export levy"], "tags_fr": ["same in French"]}, ...}`, 2200);
+      ai = JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1));
+    } catch (e) { log.push("drivers AI: " + e.message.slice(0, 120)); }
+    for (const id of ids) {
+      const m = M(id), a = ai && ai[id];
+      const keep = !a && prev[id] && Date.now() - new Date(prev[id].at || 0) < 24 * 36e5 ? prev[id] : null;
+      m.drivers = keep || { at: new Date().toISOString(), chg: m.change_pct ?? null,
+        en: a && a.en ? String(a.en).trim() : "", fr: a && a.fr ? String(a.fr).trim() : "",
+        tags: a && Array.isArray(a.tags) ? a.tags.slice(0, 3).map(String) : [], tags_fr: a && Array.isArray(a.tags_fr) ? a.tags_fr.slice(0, 3).map(String) : [],
+        heads: (H[id] || []).slice(0, 3).map(h => ({ title: h.title, source: h.source, url: h.url, date: h.date })) };
+    }
+    log.push(`drivers: ${ids.length} markets, ${ai ? "explained by AI" : "headlines only"}`);
+  }
+} catch (e) { log.push("drivers: " + e.message); }
 await fs.writeFile(path.join(ROOT, "data", "brief.json"), JSON.stringify(brief, null, 1));
 console.log(`brief.json written: ${markets.length} markets, ${headlines.length} headlines, summary=${summaryMode}`);
 // Phone alert when a new edition is ready (ntfy app, free)
