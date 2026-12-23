@@ -972,73 +972,12 @@ const brief = {
   gn_cache: Object.fromEntries(headlines.filter(h => h.url && GN[h.url]).map(h => [h.url, GN[h.url]]))
 };
 await fs.mkdir(path.join(ROOT, "data"), { recursive: true });
-/* ---------- What is driving prices: euro, gold, oil, edible oils, PET ----------
-   Fresh headlines for each market (last 3 days) + one AI pass that names the main triggers, using ONLY those headlines.
-   Refreshed every 6 hours (or when a price moves a lot); in between the last explanation is kept. */
+/* Market drivers and outlooks are written by scripts/drivers.mjs (own step); keep the last ones meanwhile */
 try {
-  // every item in Markets: live prices and the reference rates (keyed "s:<id>" for the reference rates)
-  const DQ = {
-    usdxaf: ["dollar euro exchange rate", "XAF is pegged to the euro (655.957 XAF per EUR), so USD/XAF moves inversely to EUR/USD"],
-    eurusd: ["EUR/USD euro dollar"], brent: ["oil prices Brent OPEC"], wti: ["oil prices WTI crude"],
-    gold: ["gold price"], silver: ["silver price"], cocoa: ["cocoa prices"],
-    palmoil: ["palm oil prices"], sunoil: ["sunflower oil prices"], soyoil: ["soybean oil prices"],
-    pet_cn: ["PET resin prices China OR paraxylene OR \"polyester chips\""], pet_fea: ["PET resin prices Asia OR \"bottle grade PET\""], pet_eu: ["PET resin prices Europe"],
-    "s:beac": ["BEAC taux directeur OR \"politique monétaire\" BEAC", "", "fr", "CM"], "s:beac_timp": ["BEAC marché monétaire OR liquidité banques CEMAC", "", "fr", "CM"], "s:beac_fpm": ["BEAC facilité de prêt marginal OR taux BEAC", "", "fr", "CM"],
-    "s:pet_cn": ["PET resin prices China"], "s:pet_eu": ["PET resin prices Europe"], "s:rpet_eu_fgp": ["recycled PET rPET prices Europe"], "s:rpet_eu_flake": ["rPET flake prices Europe recycling"]
-  };
-  const item = (id) => id.startsWith("s:") ? (brief.static_rates || []).find(r => r.id === id.slice(2)) : brief.markets.find(m => m.id === id);
-  let prev = {}; try { const pb = JSON.parse(await fs.readFile(path.join(ROOT, "data", "brief.json"), "utf8")); for (const m of pb.markets || []) if (m.drivers) prev[m.id] = m.drivers; for (const r of pb.static_rates || []) if (r.drivers) prev["s:" + r.id] = r.drivers; } catch {}
-  const ids = Object.keys(DQ).filter(id => item(id));
-  const stale = ids.some(id => { const p = prev[id], m = item(id); return !p || Date.now() - new Date(p.at || 0) > 6 * 36e5 || (p.chg != null && Math.abs((m.change_pct || 0) - p.chg) > 1); });
-  if (!stale) { for (const id of ids) item(id).drivers = prev[id]; }
-  else {
-    const H = {};
-    for (const id of ids) {
-      const [q, , hl, gl] = DQ[id];
-      try { H[id] = (await newsQuery("drivers", { q, hl: hl || "en-US", gl: gl || "US" })).filter(x => Date.now() - new Date(x.date) < (id.startsWith("s:") ? 30 : 3) * 864e5).slice(0, 6); } catch { H[id] = []; }
-    }
-    const M = item;
-    let ai = null;
-    try {
-      const t = await llm(`You explain to a CFO in Brazzaville (who buys PET resin and edible oils and pays in USD/EUR) what is driving these prices right now. For each market, using ONLY the headlines given for it, name the main triggers. If the headlines do not explain the move, say so plainly ("No clear trigger in today's news"). Never invent facts or numbers.
-Reference rates (ids starting with s:) change rarely: explain what sets them and anything in the headlines that could move them.
-${ids.map(id => { const m = M(id); return `\n[${id}] ${m.name}: ${m.value ?? ((m.low ?? "") + "-" + (m.high ?? ""))} ${m.unit || ""}, ${id.startsWith("s:") ? "reference rate" : (m.change_pct > 0 ? "+" : "") + (m.change_pct || 0).toFixed(2) + "%"} (${m.period || m.date || "last close"})${DQ[id][1] ? "\nNote: " + DQ[id][1] : ""}\nHeadlines:\n${(H[id] || []).map(h => `- ${h.title} (${h.source}, ${h.date.slice(0, 10)})`).join("\n") || "- none"}`; }).join("\n")}
-
-Return ONLY JSON: {"<id>": {"en": "1-2 sentences, max 40 words: the main drivers and which way they push", "fr": "same in French", "tags": ["2-3 very short driver labels in English, e.g. Fed rate-cut bets, Strong dollar, OPEC+ supply, Indonesian export levy"], "tags_fr": ["same in French"]}, ...} with every id above as a key.`, 5000);
-      ai = JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1));
-    } catch (e) { log.push("drivers AI: " + e.message.slice(0, 120)); }
-    for (const id of ids) {
-      const m = M(id), a = ai && ai[id];
-      const keep = !a && prev[id] && Date.now() - new Date(prev[id].at || 0) < 24 * 36e5 ? prev[id] : null;
-      m.drivers = keep || { at: new Date().toISOString(), chg: m.change_pct ?? null,
-        en: a && a.en ? String(a.en).trim() : "", fr: a && a.fr ? String(a.fr).trim() : "",
-        tags: a && Array.isArray(a.tags) ? a.tags.slice(0, 3).map(String) : [], tags_fr: a && Array.isArray(a.tags_fr) ? a.tags_fr.slice(0, 3).map(String) : [],
-        heads: (H[id] || []).slice(0, 3).map(h => ({ title: h.title, source: h.source, url: h.url, date: h.date })) };
-    }
-    // Second pass: a plain explanation and a short / medium-term outlook for each item, as an independent analyst
-    let ol = null;
-    try {
-      const facts = ids.map(id => { const m = M(id), h = m.hist || {}, d = m.drivers || {};
-        return `\n[${id}] ${m.name} — now ${m.value ?? ((m.low ?? "") + "-" + (m.high ?? ""))} ${m.unit || ""} (${m.period || m.date || ""})${id.startsWith("s:") ? " · reference rate" : ` · day ${(m.change_pct || 0).toFixed(2)}%`}
-History: ${m.hist ? `1w ${h.w1}% · 1m ${h.m1}% · 3m ${h.m3}% · 6m ${h.m6}% · 1y ${h.y1}%${h.y2 != null ? " · 2y " + h.y2 + "%" : ""} · 52-week range ${h.lo52} (${h.lo52_date}) to ${h.hi52} (${h.hi52_date}) · MA20 ${h.ma20} · MA50 ${h.ma50} · MA200 ${h.ma200} · annualised volatility ${h.vol_ann}%` : (m.series && m.series.length > 2 ? "last weeks: " + m.series.slice(-8).map(p => p[1]).join(", ") : "no history in the feed")}
-${DQ[id][1] ? "Note: " + DQ[id][1] + "\n" : ""}Today's drivers: ${d.en || "none found"}
-Headlines: ${(H[id] || []).slice(0, 4).map(x => x.title).join(" | ") || "none"}`; }).join("\n");
-      const t2 = await llm(`You are an independent markets analyst with the judgement of a seasoned CFO and commodity/FX trader. Your reader is the CFO of a beverage and FMCG manufacturer in Brazzaville (Republic of Congo): he pays suppliers in USD and EUR, earns in XAF (pegged to the euro), buys PET resin, sugar and edible oils, and uses Brent as a proxy for freight and energy costs.
-For each item below, using the history figures, today's drivers and headlines, and your knowledge of how this market behaves (seasonality, cycles, central-bank and OPEC patterns, mean reversion after extremes, momentum when price is above/below the 50- and 200-day averages, typical volatility), write:
-- a plain-language explanation anyone can follow: what this price is, what has been moving it lately, and what it means for his business;
-- an outlook for the next 2 weeks and for the next 3 months: direction (up, down or sideways), a likely range in the item's own unit sized to its volatility, your confidence (low, medium or high), and the one or two reasons that decide it;
-- 2-3 signposts to watch that would change the view;
-- one practical takeaway for his treasury or purchasing (e.g. buy forward, wait, hedge, lock a contract), stated as a consideration, not an order.
-Be honest about uncertainty; never invent news; if history is missing, say the outlook is based on fundamentals only and lower your confidence.
-${facts}
-
-Return ONLY JSON with every id above as a key: {"<id>": {"simple": "3-5 short sentences", "short": {"dir": "up|down|sideways", "range": "e.g. 1.060-1.085", "conf": "low|medium|high", "why": "max 25 words"}, "medium": {"dir": "...", "range": "...", "conf": "...", "why": "max 25 words"}, "watch": ["...", "..."], "action": "max 30 words"}}`, 14000);
-      ol = JSON.parse(t2.slice(t2.indexOf("{"), t2.lastIndexOf("}") + 1));
-    } catch (e) { log.push("outlook AI: " + e.message.slice(0, 120)); }
-    for (const id of ids) { const m = M(id), o = ol && ol[id]; if (o && o.simple) m.drivers.outlook = { ...o, at: new Date().toISOString() }; else if (prev[id] && prev[id].outlook) m.drivers.outlook = prev[id].outlook; }
-    log.push(`drivers: ${ids.length} markets, ${ai ? "explained by AI" : "headlines only"}, outlook ${ol ? "by AI" : "kept/none"}`);
-  }
-} catch (e) { log.push("drivers: " + e.message); }
+  const pb = JSON.parse(await fs.readFile(path.join(ROOT, "data", "brief.json"), "utf8"));
+  for (const m of brief.markets) { const o = (pb.markets || []).find(x => x.id === m.id); if (o && o.drivers) m.drivers = o.drivers; }
+  for (const r of brief.static_rates || []) { const o = (pb.static_rates || []).find(x => x.id === r.id); if (o && o.drivers) r.drivers = o.drivers; }
+} catch {}
 await fs.writeFile(path.join(ROOT, "data", "brief.json"), JSON.stringify(brief, null, 1));
 console.log(`brief.json written: ${markets.length} markets, ${headlines.length} headlines, summary=${summaryMode}`);
 // Phone alert when a new edition is ready (ntfy app, free)

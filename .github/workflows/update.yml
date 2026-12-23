@@ -50,6 +50,17 @@ jobs:
         run: |
           node scripts/checks.mjs
           node scripts/update.mjs
+      - name: Explain market moves (drivers and outlook, every 6 hours)
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_MODEL: ${{ vars.GROQ_MODEL }}
+        run: node scripts/drivers.mjs
       - name: Check the new brief (relevance, events, packaging, summaries)
         continue-on-error: true
         run: node scripts/checks.mjs --brief

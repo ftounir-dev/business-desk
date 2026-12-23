@@ -1,0 +1,134 @@
+// Business Desk — what is moving each market, and where it may go.
+// For every item in Markets (live prices and reference rates): fresh headlines (Google News, last days),
+// then AI in small batches: (1) the main triggers, from those headlines only; (2) a plain explanation and a
+// 2-week / 3-month outlook, as an independent analyst using the price history.
+// Runs as its own step after the build, refreshes every 6 hours (or after a big move), keeps the last result otherwise.
+import fs from "node:fs/promises";
+import path from "node:path";
+import { execSync } from "node:child_process";
+
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const FILE = path.join(ROOT, "data", "brief.json");
+const T0 = Date.now(), BUDGET = 10 * 60e3, left = () => BUDGET - (Date.now() - T0);
+const log = (x) => console.log(`[${Math.round((Date.now() - T0) / 1000)}s] drivers: ${x}`);
+
+const B = JSON.parse(await fs.readFile(FILE, "utf8"));
+let P = {}; try { P = JSON.parse(execSync("git show HEAD:data/brief.json", { cwd: ROOT, maxBuffer: 64e6 }).toString()); } catch {}
+
+// [search, note for the analyst, language, country]
+const DQ = {
+  usdxaf: ["dollar euro exchange rate", "XAF is pegged to the euro (655.957 XAF per EUR), so USD/XAF moves inversely to EUR/USD"],
+  eurusd: ["EUR/USD euro dollar"], brent: ["oil prices Brent OPEC"], wti: ["oil prices WTI crude"],
+  gold: ["gold price"], silver: ["silver price"], cocoa: ["cocoa prices"],
+  palmoil: ["palm oil prices"], sunoil: ["sunflower oil prices"], soyoil: ["soybean oil prices"],
+  pet_cn: ["PET resin prices China OR paraxylene OR \"polyester chips\""], pet_fea: ["PET resin prices Asia OR \"bottle grade PET\""], pet_eu: ["PET resin prices Europe"],
+  "s:beac": ["BEAC taux directeur OR \"politique monétaire\" BEAC", "BEAC policy rate (TIAO), set by the BEAC Monetary Policy Committee", "fr", "CM"],
+  "s:beac_timp": ["BEAC marché monétaire OR liquidité banques CEMAC", "CEMAC interbank rate, follows BEAC liquidity operations", "fr", "CM"],
+  "s:beac_fpm": ["BEAC facilité de prêt marginal OR taux BEAC", "BEAC marginal lending facility rate", "fr", "CM"],
+  "s:pet_cn": ["PET resin prices China"], "s:pet_eu": ["PET resin prices Europe"],
+  "s:rpet_eu_fgp": ["recycled PET rPET prices Europe"], "s:rpet_eu_flake": ["rPET flake prices Europe recycling"]
+};
+const item = (b, id) => id.startsWith("s:") ? (b.static_rates || []).find(r => r.id === id.slice(2)) : (b.markets || []).find(m => m.id === id);
+const ids = Object.keys(DQ).filter(id => item(B, id));
+const prev = Object.fromEntries(ids.map(id => [id, item(P, id) && item(P, id).drivers]).filter(([, d]) => d));
+
+const force = process.argv.includes("--force");
+const stale = force || ids.some(id => { const p = prev[id], m = item(B, id); return !p || !p.outlook || Date.now() - new Date(p.at || 0) > 6 * 36e5 || (p.chg != null && Math.abs((m.change_pct || 0) - p.chg) > 1); });
+if (!stale) { for (const id of ids) item(B, id).drivers = prev[id]; await fs.writeFile(FILE, JSON.stringify(B, null, 1)); log("still fresh, kept"); process.exit(0); }
+
+// ---- Headlines ----
+const tag = (b, t) => { const m = b.match(new RegExp(`<${t}[^>]*>([\\s\\S]*?)</${t}>`)); return m ? m[1].replace(/<!\[CDATA\[|\]\]>/g, "").replace(/&amp;/g, "&").replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/<[^>]+>/g, "").trim() : ""; };
+async function heads(q, hl = "en-US", gl = "US", days = 3) {
+  try {
+    const r = await fetch(`https://news.google.com/rss/search?q=${encodeURIComponent(q + " when:" + days + "d")}&hl=${hl}&gl=${gl}&ceid=${gl}:${hl.split("-")[0]}`, { signal: AbortSignal.timeout(15000), headers: { "user-agent": "Mozilla/5.0" } });
+    const x = await r.text();
+    return [...x.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(m => m[1]).map(b => { const source = tag(b, "source"); let title = tag(b, "title"); if (source && title.endsWith(" - " + source)) title = title.slice(0, -(source.length + 3));
+      return { title, source: source || "Google News", url: tag(b, "link"), date: new Date(tag(b, "pubDate") || Date.now()).toISOString() }; }).filter(h => h.title).slice(0, 6);
+  } catch { return []; }
+}
+const H = {};
+await Promise.all(ids.map(async id => { const [q, , hl, gl] = DQ[id]; H[id] = await heads(q, hl, gl, id.startsWith("s:") ? 30 : 3); }));
+
+// ---- AI ----
+async function llm(prompt, maxTokens) {
+  if (process.env.ANTHROPIC_API_KEY) {
+    const r = await fetch("https://api.anthropic.com/v1/messages", { method: "POST", signal: AbortSignal.timeout(Math.min(150e3, left())),
+      headers: { "x-api-key": process.env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
+      body: JSON.stringify({ model: process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5", max_tokens: maxTokens, messages: [{ role: "user", content: prompt }] }) });
+    if (!r.ok) throw new Error("Anthropic " + r.status);
+    return (await r.json()).content?.map(c => c.text || "").join("");
+  }
+  const C = process.env.GEMINI_API_KEY ? { url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", key: process.env.GEMINI_API_KEY, models: [process.env.GEMINI_MODEL, "gemini-flash-latest", "gemini-flash-lite-latest"] }
+    : process.env.GROQ_API_KEY ? { url: "https://api.groq.com/openai/v1/chat/completions", key: process.env.GROQ_API_KEY, models: [process.env.GROQ_MODEL, "openai/gpt-oss-120b", "llama-3.3-70b-versatile"] } : null;
+  if (!C) throw new Error("no AI key");
+  let last = "";
+  for (let round = 0; round < 3; round++) for (const model of C.models.filter(Boolean)) {
+    if (left() < 25e3) throw new Error("time budget used up");
+    try {
+      const r = await fetch(C.url, { method: "POST", signal: AbortSignal.timeout(Math.min(150e3, left())), headers: { authorization: "Bearer " + C.key, "content-type": "application/json" },
+        body: JSON.stringify({ model, max_tokens: maxTokens, messages: [{ role: "user", content: prompt }], ...(C.models[1] === "gemini-flash-latest" ? { reasoning_effort: "low" } : {}) }) });
+      if (r.ok) { const t = (await r.json()).choices?.[0]?.message?.content || ""; if (t) return t; }
+      last = model + " " + r.status;
+    } catch (e) { last = model + " " + e.message; }
+    await new Promise(res => setTimeout(res, 4000 * (round + 1)));
+  }
+  throw new Error(last);
+}
+// JSON that may be cut short: keep every complete "<id>": {...} entry
+function loose(t) {
+  const s = t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1);
+  try { return JSON.parse(s); } catch {}
+  const out = {};
+  for (const m of s.matchAll(/"([a-z_:0-9]+)"\s*:\s*\{/g)) {
+    let depth = 0, i = m.index + m[0].length - 1, inStr = false;
+    for (; i < s.length; i++) { const c = s[i]; if (inStr) { if (c === "\\") i++; else if (c === '"') inStr = false; } else if (c === '"') inStr = true; else if (c === "{") depth++; else if (c === "}") { depth--; if (!depth) break; } }
+    try { const v = JSON.parse(s.slice(m.index + m[0].length - 1, i + 1)); if (!(m[1] in out) && ids.includes(m[1])) out[m[1]] = v; } catch {}
+  }
+  return out;
+}
+const fmtItem = (id) => { const m = item(B, id); return `${m.name}: ${m.value ?? ((m.low ?? "") + "-" + (m.high ?? ""))} ${m.unit || ""}${id.startsWith("s:") ? " (reference rate)" : `, day ${(m.change_pct || 0) > 0 ? "+" : ""}${(m.change_pct || 0).toFixed(2)}%`} (${m.period || m.date || ""})`; };
+const chunks = []; for (let i = 0; i < ids.length; i += 7) chunks.push(ids.slice(i, i + 7));
+
+const WHY = {};
+for (const ch of chunks) {
+  try {
+    const t = await llm(`You explain to a CFO in Brazzaville (who buys PET resin and edible oils, pays suppliers in USD/EUR and earns in XAF) what is driving these prices right now. For each item, using ONLY the headlines given for it, name the main triggers and which way they push. Reference rates (ids starting with s:) change rarely: say what sets them and whether anything in the headlines could move them. If the headlines do not explain the move, say plainly "No clear trigger in today's news". Never invent facts or numbers.
+${ch.map(id => `\n[${id}] ${fmtItem(id)}${DQ[id][1] ? "\nNote: " + DQ[id][1] : ""}\nHeadlines:\n${(H[id] || []).map(h => `- ${h.title} (${h.source}, ${h.date.slice(0, 10)})`).join("\n") || "- none"}`).join("\n")}
+
+Return ONLY JSON with these keys: ${ch.join(", ")}. Each: {"en": "1-2 sentences, max 40 words", "fr": "same in French", "tags": ["2-3 very short driver labels"], "tags_fr": ["same in French"]}`, 4000);
+    Object.assign(WHY, loose(t));
+  } catch (e) { log("why: " + e.message.slice(0, 120)); }
+}
+for (const id of ids) {
+  const m = item(B, id), a = WHY[id], p = prev[id];
+  m.drivers = a && a.en ? { at: new Date().toISOString(), chg: m.change_pct ?? null, en: String(a.en).trim(), fr: String(a.fr || "").trim(), tags: (a.tags || []).slice(0, 3).map(String), tags_fr: (a.tags_fr || []).slice(0, 3).map(String) }
+    : p && Date.now() - new Date(p.at || 0) < 36 * 36e5 ? { ...p } : { at: new Date().toISOString(), chg: m.change_pct ?? null, en: "", fr: "", tags: [], tags_fr: [] };
+  m.drivers.heads = (H[id] || []).slice(0, 3).map(h => ({ title: h.title, source: h.source, url: h.url, date: h.date }));
+  if (!m.drivers.heads.length && p && p.heads) m.drivers.heads = p.heads;
+}
+
+const OUT = {};
+for (const ch of chunks) {
+  try {
+    const facts = ch.map(id => { const m = item(B, id), h = m.hist || {};
+      return `\n[${id}] ${fmtItem(id)}
+History: ${m.hist ? `1w ${h.w1}% · 1m ${h.m1}% · 3m ${h.m3}% · 6m ${h.m6}% · 1y ${h.y1}%${h.y2 != null ? " · 2y " + h.y2 + "%" : ""} · 52-week range ${h.lo52} (${h.lo52_date}) to ${h.hi52} (${h.hi52_date}) · MA20 ${h.ma20} · MA50 ${h.ma50} · MA200 ${h.ma200} · annualised volatility ${h.vol_ann}%` : (m.series && m.series.length > 2 ? "recent closes: " + m.series.slice(-10).map(p => p[1]).join(", ") : "no history in the feed")}
+${DQ[id][1] ? "Note: " + DQ[id][1] + "\n" : ""}Today's drivers: ${m.drivers.en || "none found"}
+Headlines: ${(H[id] || []).slice(0, 4).map(x => x.title).join(" | ") || "none"}`; }).join("\n");
+    const t = await llm(`You are an independent markets analyst with the judgement of a seasoned CFO and commodity/FX trader. Your reader is the CFO of a beverage and FMCG manufacturer in Brazzaville (Republic of Congo): he pays suppliers in USD and EUR, earns in XAF (pegged to the euro), buys PET resin, sugar and edible oils, and watches Brent as a guide to freight and energy costs.
+For each item, using the history figures, today's drivers and headlines, and what you know of how this market behaves (seasonality, cycles, central-bank and OPEC patterns, mean reversion after extremes, momentum when price is above or below its 50- and 200-day averages, typical volatility), write:
+- a plain-language explanation anyone can follow: what this price is, what has been moving it lately, and what it means for his business;
+- an outlook for the next 2 weeks and the next 3 months: direction (up, down or sideways), a likely range in the item's own unit sized to its volatility, your confidence (low, medium or high), and the reason that decides it;
+- 2-3 signposts that would change the view;
+- one practical consideration for his treasury or purchasing (e.g. buy forward, wait, hedge, lock a contract), never an order.
+Be honest about uncertainty and never invent news. If history is missing, base the outlook on fundamentals and lower your confidence.
+${facts}
+
+Return ONLY JSON with these keys: ${ch.join(", ")}. Each: {"simple": "3-5 short sentences", "short": {"dir": "up|down|sideways", "range": "e.g. 1.060-1.085", "conf": "low|medium|high", "why": "max 25 words"}, "medium": {"dir": "...", "range": "...", "conf": "...", "why": "max 25 words"}, "watch": ["...", "..."], "action": "max 30 words"}`, 6000);
+    Object.assign(OUT, loose(t));
+  } catch (e) { log("outlook: " + e.message.slice(0, 120)); }
+}
+for (const id of ids) { const m = item(B, id), o = OUT[id]; if (o && o.simple) m.drivers.outlook = { ...o, at: new Date().toISOString() }; else if (prev[id] && prev[id].outlook) m.drivers.outlook = prev[id].outlook; }
+
+await fs.writeFile(FILE, JSON.stringify(B, null, 1));
+log(`${ids.length} items · why ${Object.keys(WHY).length} · outlook ${Object.keys(OUT).length}`);
