@@ -1,0 +1,30 @@
+name: Market prices (every 15 minutes)
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: business-desk-prices
+  cancel-in-progress: false
+jobs:
+  prices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Refresh prices
+        env:
+          BD_PRICES_ONLY: "1"
+        run: node scripts/update.mjs
+      - name: Save
+        run: |
+          git config user.name "business-desk-bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/brief.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "Prices $(date -u +'%H:%M') UTC"
+          for i in 1 2 3 4; do git pull -q --rebase --autostash -X theirs && git push -q && exit 0; sleep $((i*5)); done

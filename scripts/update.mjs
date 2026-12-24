@@ -598,6 +598,15 @@ markets.unshift({ id: "usdxaf", group: "fx", name: "USD/XAF", unit: "XAF per USD
 
 let prevBrief = {};
 try { prevBrief = JSON.parse(await fs.readFile(path.join(ROOT, "data", "brief.json"), "utf8")); } catch {}
+// Quick price refresh (every 15 minutes): new prices into the current brief, everything else untouched
+if (process.env.BD_PRICES_ONLY) {
+  const B0 = prevBrief; if (!B0.markets) { console.log("prices-only: no brief yet"); process.exit(0); }
+  const old = Object.fromEntries((B0.markets || []).map(m => [m.id, m]));
+  B0.markets = markets.map(m => { const o = old[m.id] || {}; return { ...o, ...m, drivers: o.drivers, hist: m.hist || o.hist, long: m.long || o.long, why: o.why }; });
+  B0.prices_at = new Date().toISOString();
+  await fs.writeFile(path.join(ROOT, "data", "brief.json"), JSON.stringify(B0, null, 1));
+  console.log(`prices-only: ${markets.length} prices refreshed`); process.exit(0);
+}
 let headlines = [];
 const health = { sections: {}, markets_ok: 0, markets_total: 0 };
 for (const n of cfg.news) {
