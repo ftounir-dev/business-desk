@@ -1,30 +1,43 @@
-name: Market prices (every 15 minutes)
+name: Market prices (continuous)
+# GitHub's own timer often skips frequent schedules, so this run keeps itself alive:
+# it refreshes prices every 10 minutes for ~5h45, then starts the next run itself.
 on:
   schedule:
-    - cron: "*/15 * * * *"
-  workflow_dispatch:
+    - cron: "*/30 * * * *"    # restarts the loop if it ever stops
+  workflow_dispatch: {}
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: business-desk-prices
   cancel-in-progress: false
 jobs:
   prices:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - name: Refresh prices
+      - name: Refresh prices every 10 minutes
         env:
           BD_PRICES_ONLY: "1"
-        run: node scripts/update.mjs
-      - name: Save
         run: |
           git config user.name "business-desk-bot"; git config user.email "bot@users.noreply.github.com"
-          git add data/brief.json
-          git diff --cached --quiet && exit 0
-          git commit -qm "Prices $(date -u +'%H:%M') UTC"
-          for i in 1 2 3 4; do git pull -q --rebase --autostash -X theirs && git push -q && exit 0; sleep $((i*5)); done
+          end=$(( $(date +%s) + 345*60 ))
+          while [ $(date +%s) -lt $end ]; do
+            git pull -q --rebase --autostash -X theirs || true
+            timeout 300 node scripts/update.mjs || echo "price refresh failed, retrying next round"
+            git add data/brief.json
+            if ! git diff --cached --quiet; then
+              git commit -qm "Prices $(date -u +'%H:%M') UTC"
+              for i in 1 2 3 4; do git pull -q --rebase --autostash -X theirs && git push -q && break; sleep $((i*5)); done
+            fi
+            sleep 600
+          done
+      - name: Start the next run
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST repos/${{ github.repository }}/actions/workflows/prices.yml/dispatches -f ref=main
