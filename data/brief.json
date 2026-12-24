@@ -32,8 +32,8 @@
     "ok": true
    },
    "lebanon": {
-    "fresh": 6,
-    "total": 6,
+    "fresh": 5,
+    "total": 5,
     "ok": true
    },
    "tech": {
@@ -44,10 +44,10 @@
   },
   "markets_ok": 11,
   "markets_total": 13,
-  "translate": "fallback",
+  "translate": "google",
   "static_days": 87
  },
- "generated_at": "2026-12-24T01:06:07.892Z",
+ "generated_at": "2026-12-24T01:16:12.389Z",
  "follow": [
   "BEAC",
   "CEMAC",
@@ -72,8 +72,8 @@
  "summary_mode": "ai",
  "peg": 655.957,
  "fx": {
-  "eurusd": 1.0679197311401367,
-  "usdxaf": 614.2381125402418,
+  "eurusd": 1.0680338144302368,
+  "usdxaf": 614.1725019726392,
   "usdxaf_prev": 612.873739932368,
   "date": "2026-12-24"
  },
@@ -85,10 +85,10 @@
    "unit": "XAF per USD",
    "dp": 1,
    "cost": 1,
-   "value": 614.2381125402418,
+   "value": 614.1725019726392,
    "prev": 612.873739932368,
    "date": "2026-12-24",
-   "change_pct": 0.22261887220429433,
+   "change_pct": 0.21191347510083336,
    "series": [
     [
      "2026-11-25",
@@ -176,7 +176,7 @@
     ],
     [
      "2026-12-24",
-     614.2381125402418
+     614.1725019726392
     ]
    ],
    "source": "655.957 ÷ EUR/USD",
@@ -209,45 +209,45 @@
     ],
     [
      "2026-12-24",
-     614.2381125402418
+     614.1725019726392
     ]
    ],
    "drivers": {
-    "at": "2026-12-24T01:09:33.096Z",
-    "chg": 0.22261887220429433,
-    "move": "Up 0.22% for the day to 614.24 XAF per USD",
-    "move_fr": "En hausse de 0,22 % sur la journée à 614,24 XAF pour un USD",
+    "at": "2026-12-24T01:16:55.597Z",
+    "chg": 0.21191347510083336,
+    "move": "Up 0.21% on the day, moving to 614.17",
+    "move_fr": "En hausse de 0,21 % sur la journée, à 614,17",
     "points": [
      {
       "dir": "up",
-      "text": "The euro weakened against the dollar, lifting the USD/XAF exchange rate."
+      "text": "The dollar held firm, lifting the USD/XAF exchange rate through the euro peg."
      },
      {
       "dir": "up",
-      "text": "Persistent dollar strength abroad pushed the dollar higher against the pegged franc."
+      "text": "Normal daily currency market movements caused minor dollar appreciation against the euro."
      }
     ],
     "points_fr": [
      {
       "dir": "up",
-      "text": "L'euro s'est affaibli face au dollar, faisant monter le taux de change USD/XAF."
+      "text": "Le dollar est resté ferme, entraînant la hausse du taux USD/XAF via l'arrimage à l'euro."
      },
      {
       "dir": "up",
-      "text": "La vigueur persistante du dollar a poussé la devise américaine à la hausse face au franc."
+      "text": "Les mouvements habituels du marché des changes ont provoqué une légère appréciation du dollar."
      }
     ],
-    "en": "The dollar gained ground against the CFA franc today as the euro softened. Because your earnings are in XAF pegged to the euro, a stronger dollar makes your USD-priced imports like PET resin and oils costlier.",
-    "fr": "Le dollar a progressé face au franc CFA aujourd'hui alors que l'euro s'affaiblissait. Vos revenus étant en XAF arrimés à l'euro, un dollar plus fort renchérit vos importations facturées en USD.",
+    "en": "The dollar gained ground against the euro today, which pushes the USD/XAF rate up since your local currency is pegged to the euro. No specific news drove this daily tick, reflecting normal currency market fluctuations. For your business, a stronger dollar makes importing raw materials slightly more expensive in XAF terms.",
+    "fr": "Le dollar a progressé face à l'euro aujourd'hui, ce qui fait monter le taux USD/XAF puisque votre monnaie locale est arrimée à l'euro. Aucune actualité spécifique n'a motivé cette variation journalière, qui reflète les fluctuations normales du marché des changes. Pour votre entreprise, un dollar plus fort renchérit légèrement vos importations de matières premières en XAF.",
     "tags": [
-     "USD Strength",
-     "EUR Softness",
-     "CFA Peg"
+     "USD/XAF",
+     "FX Peg",
+     "Exchange Rate"
     ],
     "tags_fr": [
-     "Force du USD",
-     "Faiblesse de l'EUR",
-     "Parité CFA"
+     "USD/XAF",
+     "Parité fixe",
+     "Taux de change"
     ],
     "heads": [
      {
@@ -272,23 +272,24 @@
     "outlook": {
      "short": {
       "dir": "up",
-      "range": "610.0-618.0",
+      "base": "614.50",
+      "range": "607.00-621.00",
       "conf": "medium",
-      "why": "Firm US dollar momentum and weak euro sentiment keep USD/XAF pushing near the upper end of its recent range."
+      "why": "Persistent dollar strength and weak euro keep USD/XAF elevated near recent highs."
      },
      "medium": {
       "dir": "up",
-      "range": "600.0-630.0",
+      "base": "620.00",
+      "range": "597.00-631.00",
       "conf": "medium",
-      "why": "Persistent EUR/USD weakness below key moving averages increases XAF conversion costs for USD import commitments into Q1."
+      "why": "Structural US capital inflows and sluggish European activity favor the greenback over the euro peg."
      },
      "watch": [
-      "EUR/USD break below 1.060 (driving USD/XAF toward 619+)",
-      "ECB monetary policy surprises or stronger Eurozone growth prints",
-      "BEAC foreign-currency reserve regulations or transfer processing delays"
+      "US inflation prints",
+      "ECB policy shifts"
      ],
-     "action": "Cover near-term USD requirements for imported packaging and edible oils on minor dips toward 610 rather than waiting.",
-     "at": "2026-12-24T01:11:52.595Z"
+     "action": "Lock forward USD purchases or hedge EUR/USD conversion now to protect against further euro erosion before supplier settlements.",
+     "at": "2026-12-24T01:20:08.127Z"
     }
    }
   },
@@ -299,10 +300,10 @@
    "unit": "USD per EUR",
    "dp": 4,
    "cost": -1,
-   "value": 1.0679197311401367,
+   "value": 1.0680338144302368,
    "prev": 1.070297122001648,
    "date": "2026-12-24",
-   "change_pct": -0.2221243814115037,
+   "change_pct": -0.21146535152578583,
    "series": [
     [
      "2026-11-25",
@@ -390,7 +391,7 @@
     ],
     [
      "2026-12-24",
-     1.0679197311401367
+     1.0680338144302368
     ]
    ],
    "long": [
@@ -752,7 +753,7 @@
     ],
     [
      "2026-12-24",
-     1.06792
+     1.06803
     ]
    ],
    "hist": {
@@ -765,8 +766,8 @@
     "lo52": 1.0671675205230713,
     "hi52_date": "2026-01-28",
     "lo52_date": "2026-12-17",
-    "ma20": 1.07988,
-    "ma50": 1.09929,
+    "ma20": 1.07989,
+    "ma50": 1.0993,
     "ma200": 1.14042,
     "vol_ann": 5.7,
     "y2": 2.6,
@@ -784,41 +785,41 @@
     "related": true
    },
    "drivers": {
-    "at": "2026-12-24T01:09:33.096Z",
-    "chg": -0.2221243814115037,
-    "move": "Down 2.6% over the month, moving from ~1.096 to 1.067",
-    "move_fr": "En baisse de 2,6 % sur un mois, passant de ~1,096 à 1,067",
+    "at": "2026-12-24T01:16:55.597Z",
+    "chg": -0.21146535152578583,
+    "move": "Down 2.6% in a month, from ~1.097 to 1.068",
+    "move_fr": "En baisse de 2,6 % en un mois, de ~1,097 à 1,068",
     "points": [
      {
       "dir": "down",
-      "text": "Strong capital inflows and tech investments into the US boosted the dollar."
+      "text": "Strong US capital inflows and a firm dollar kept heavy pressure on the euro."
      },
      {
       "dir": "down",
-      "text": "Weak European PMI figures undermined confidence in the euro."
+      "text": "Weak European business activity data (PMIs) further undermined confidence in the euro."
      }
     ],
     "points_fr": [
      {
       "dir": "down",
-      "text": "De forts flux de capitaux vers les États-Unis ont soutenu le dollar."
+      "text": "Les flux de capitaux vers les États-Unis et la fermeté du dollar ont pesé sur l'euro."
      },
      {
       "dir": "down",
-      "text": "De faibles chiffres PMI en Europe ont sapé la confiance dans l'euro."
+      "text": "La faiblesse des indicateurs d'activité (PMI) en Europe a miné la confiance dans la monnaie."
      }
     ],
-    "en": "The euro has steadily drifted lower over the past month, pressured by a firm US dollar. Weak European economic data and strong capital inflows into the US are keeping the shared currency under persistent pressure.",
-    "fr": "L'euro a régulièrement baissé au cours du dernier mois, sous la pression d'un dollar américain ferme. De faibles données économiques européennes et de forts flux de capitaux vers les États-Unis maintiennent la monnaie unique sous pression.",
+    "en": "The euro has drifted lower over the past month, pressured by a persistently firm US dollar and weak European business activity data. AI-driven capital inflows into the United States have continued to support the greenback. Since you earn in XAF, a weaker euro means buying US dollars for your supplier payments costs more.",
+    "fr": "L'euro a reculé au cours du dernier mois, sous la pression d'un dollar américain fort et de données moroses sur l'activité en Europe. Les flux de capitaux vers les États-Unis liés à l'intelligence artificielle continuent de soutenir le billet vert. Puisque vous gagnez des XAF, un euro plus faible renchérit l'achat de dollars pour vos fournisseurs.",
     "tags": [
-     "US Inflows",
-     "Weak PMIs",
-     "Dollar Firmness"
+     "EUR/USD",
+     "Strong Dollar",
+     "Weak PMIs"
     ],
     "tags_fr": [
-     "Flux aux USA",
-     "PMI faibles",
-     "Fermeté du USD"
+     "EUR/USD",
+     "Dollar fort",
+     "PMI faibles"
     ],
     "heads": [
      {
@@ -842,24 +843,25 @@
     ],
     "outlook": {
      "short": {
-      "dir": "down",
-      "range": "1.058-1.075",
+      "dir": "sideways",
+      "base": "1.068",
+      "range": "1.056-1.080",
       "conf": "medium",
-      "why": "Trading below 20-day, 50-day, and 200-day moving averages alongside persistent US capital inflows keeps downward pressure intact."
+      "why": "Holiday thin liquidity meets entrenched downtrend and AI-driven USD inflows."
      },
      "medium": {
       "dir": "down",
-      "range": "1.040-1.090",
+      "base": "1.060",
+      "range": "1.038-1.098",
       "conf": "medium",
-      "why": "Widening economic divergence and higher US rate expectations sustain dollar dominance over the struggling European economy."
+      "why": "Persistent growth divergence between US and Eurozone keeps the euro under sustained structural pressure."
      },
      "watch": [
-      "Sustained breakdown below the 1.067 52-week low",
-      "Federal Reserve rate-hike repricing or hawkish communications",
-      "Eurozone manufacturing and inflation data surprises"
+      "US tech capital flows",
+      "Eurozone PMI data"
      ],
-     "action": "Prioritize EUR-denominated supplier contracts where feasible to eliminate direct FX drag on your pegged XAF revenue.",
-     "at": "2026-12-24T01:11:52.595Z"
+     "action": "Buy currency options or forward contracts for upcoming USD supplier invoices to limit downside euro risk.",
+     "at": "2026-12-24T01:20:08.128Z"
     }
    }
   },
@@ -870,10 +872,10 @@
    "unit": "USD/bbl",
    "dp": 2,
    "cost": 1,
-   "value": 88.30000305175781,
+   "value": 88.27999877929688,
    "prev": 90.6500015258789,
    "date": "2026-12-24",
-   "change_pct": -2.5923865797732093,
+   "change_pct": -2.6144541717469716,
    "series": [
     [
      "2026-11-24",
@@ -961,7 +963,7 @@
     ],
     [
      "2026-12-24",
-     88.30000305175781
+     88.27999877929688
     ]
    ],
    "long": [
@@ -1323,25 +1325,29 @@
     ],
     [
      "2026-12-24",
-     88.3
+     88.28
     ]
    ],
    "hist": {
     "w1": -1.5,
     "m1": -3.4,
     "m3": -15.4,
-    "m6": 22.7,
-    "y1": 41.6,
+    "m6": 22.6,
+    "y1": 41.5,
     "hi52": 118.3499984741211,
     "lo52": 59.959999084472656,
     "hi52_date": "2026-03-31",
     "lo52_date": "2026-01-07",
-    "ma20": 90.4175,
-    "ma50": 97.285,
-    "ma200": 96.2897,
+    "ma20": 90.4165,
+    "ma50": 97.2846,
+    "ma200": 96.2896,
     "vol_ann": 46.6,
-    "y2": 21.6,
-    "since": "2024-12-23"
+    "y2": 21.5,
+    "since": "2024-12-23",
+    "hi3m": 117.64,
+    "hi3m_date": "2026-10-30",
+    "lo3m": 83.17,
+    "lo3m_date": "2026-12-15"
    },
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/BZ%3DF",
@@ -1355,41 +1361,41 @@
     "related": true
    },
    "drivers": {
-    "at": "2026-12-24T01:09:33.096Z",
-    "chg": -5.995745251676987,
-    "move": "Down 17.2% over 3 months, dropping from ~107 to 88.27 USD/bbl",
-    "move_fr": "En baisse de 17,2 % sur 3 mois, chutant de ~107 à 88,27 USD/bbl",
+    "at": "2026-12-24T01:16:55.597Z",
+    "chg": -2.6144541717469716,
+    "move": "Down 3.4% in a month, from ~91 to 88.28 USD/bbl",
+    "move_fr": "En baisse de 3,4 % en un mois, de ~91 à 88,28 USD/bbl",
     "points": [
      {
       "dir": "down",
-      "text": "Fears of severe supply disruptions in the Middle East began to ease."
+      "text": "Growing concerns over oil oversupply weighed heavily on market prices."
      },
      {
       "dir": "down",
-      "text": "Market questions regarding OPEC's ability to control output weighed on prices."
+      "text": "De-escalation signals and shifting geopolitical dynamics eased some supply disruption fears."
      }
     ],
     "points_fr": [
      {
       "dir": "down",
-      "text": "Les craintes de perturbations de l'offre au Moyen-Orient se sont apaisées."
+      "text": "Les craintes croissantes de surabondance de pétrole ont pesé lourdement sur les prix."
      },
      {
       "dir": "down",
-      "text": "Les doutes sur le contrôle de l'OPEP ont pesé sur les prix."
+      "text": "Les signaux de détente géopolitique ont atténué les craintes de rupture d'approvisionnement."
      }
     ],
-    "en": "Brent crude tumbled significantly over the quarter, dropping 6% today alone. Easing fears of a wider Middle East war and questions over OPEC's market control have quickly stripped away the risk premium.",
-    "fr": "Le Brent a chuté de manière significative sur le trimestre, baissant de 6 % rien qu'aujourd'hui. L'apaisement des craintes de guerre au Moyen-Orient et les doutes sur le contrôle de l'OPEP ont rapidement réduit la prime de risque.",
+    "en": "Brent crude prices slipped over the past month, dropping 2.6% on the day alone. Markets are weighing rising oversupply concerns against ongoing geopolitical tensions in the Middle East. For your packaging resin and logistics costs, this easing trend offers some welcome relief.",
+    "fr": "Les cours du Brent ont reflué au cours du mois écoulé, chutant de 2,6 % sur la seule journée. Les marchés pèsent les craintes d'une surabondance de l'offre face aux tensions géopolitiques persistantes au Moyen-Orient. Pour vos coûts de résine d'emballage et de transport, cette détente offre un répit bienvenu.",
     "tags": [
-     "OPEC Control",
-     "Geopolitical Calm",
-     "Supply Fears"
+     "Brent",
+     "Oversupply",
+     "Geopolitics"
     ],
     "tags_fr": [
-     "Contrôle OPEP",
-     "Calme Géopolitique",
-     "Craintes Offre"
+     "Brent",
+     "Surproduction",
+     "Géopolitique"
     ],
     "heads": [
      {
@@ -1413,24 +1419,25 @@
     ],
     "outlook": {
      "short": {
-      "dir": "down",
-      "range": "82.0-92.0",
+      "dir": "sideways",
+      "base": "88.00",
+      "range": "80.00-96.00",
       "conf": "medium",
-      "why": "Sharp 6% drop broke below 20-day MA as Middle East war premia unwind and oversupply fears mount."
+      "why": "Oversupply worries offset by Middle East geopolitical risks, leading to range-bound holiday trading."
      },
      "medium": {
       "dir": "down",
-      "range": "75.0-95.0",
+      "base": "84.00",
+      "range": "68.00-109.00",
       "conf": "low",
-      "why": "Price sits well beneath 50-day and 200-day MAs, signaling weakening global demand and softening OPEC+ pricing control."
+      "why": "Weakening OPEC discipline and rising non-OPEC production point to structural oversupply."
      },
      "watch": [
-      "Escalation in Iranian shipping threats or Strait of Hormuz disruptions",
-      "Emergency OPEC+ output cuts or quota non-compliance news",
-      "Spot container freight rate adjustments at Pointe-Noire port"
+      "Middle East conflict escalations",
+      "OPEC+ quota compliance"
      ],
-     "action": "Hold off on locking long-term energy and maritime freight surcharges; let recent crude weakness filter through shipping invoices.",
-     "at": "2026-12-24T01:11:52.595Z"
+     "action": "Wait for a dip toward $80 before locking logistics or energy surcharges; keep floating where possible.",
+     "at": "2026-12-24T01:20:08.128Z"
     }
    }
   },
@@ -1441,10 +1448,10 @@
    "unit": "USD/bbl",
    "dp": 2,
    "cost": 1,
-   "value": 81.19999694824219,
+   "value": 81.16000366210938,
    "prev": 81.29000091552734,
    "date": "2026-12-24",
-   "change_pct": -0.11071960422128768,
+   "change_pct": -0.15991788898250814,
    "series": [
     [
      "2026-11-24",
@@ -1532,7 +1539,7 @@
     ],
     [
      "2026-12-24",
-     81.19999694824219
+     81.16000366210938
     ]
    ],
    "long": [
@@ -1894,73 +1901,73 @@
     ],
     [
      "2026-12-24",
-     81.2
+     81.16
     ]
    ],
    "hist": {
     "w1": -0.4,
-    "m1": -1,
-    "m3": -12.1,
-    "m6": 17.3,
-    "y1": 39.1,
+    "m1": -1.1,
+    "m3": -12.2,
+    "m6": 17.2,
+    "y1": 39,
     "hi52": 112.94999694824219,
     "lo52": 55.9900016784668,
     "hi52_date": "2026-04-07",
     "lo52_date": "2026-01-07",
-    "ma20": 81.743,
-    "ma50": 88.3392,
-    "ma200": 89.5471,
+    "ma20": 81.741,
+    "ma50": 88.3384,
+    "ma200": 89.5469,
     "vol_ann": 44.4,
-    "y2": 17.3,
-    "since": "2024-12-23"
+    "y2": 17.2,
+    "since": "2024-12-23",
+    "hi3m": 104.12,
+    "hi3m_date": "2026-10-30",
+    "lo3m": 76.08,
+    "lo3m_date": "2026-12-15"
    },
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/CL%3DF",
    "why": {
-    "en": "Russia's oil and gas revenue seen at six-year low despite price surge",
-    "fr": "Les revenus pétroliers et gaziers de la Russie au plus bas depuis six ans malgré la flambée des prix",
-    "ar": "عائدات النفط والغاز في روسيا تشهد أدنى مستوياتها منذ ست سنوات على الرغم من ارتفاع الأسعار",
-    "source": "Reuters",
-    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQRkFiN0VIdlpNY2JUeXlIRFR2ekllUWhGUmotSzhaaC13QkJNMkpib0IwVkRHU19pSG9CcjFPenJFcGNkT3BMLVU2RVdwbFNBN0JlR2NGbDc2dU5WMkZNMjlOZVVLVWdyTWlXaWxKZ1pyT1BOUHhOeWRyUzE2VkRubWMyNE8xaDh2OUhuNTJIaG0zdHN3YXRla1h1d3BWWXJ5X3czOTZLNU9XcU5IZ1N6aUxJSQ?oc=5",
-    "date": "2026-12-23T14:43:12.000Z",
-    "related": true
+    "en": "Little change since the previous close.",
+    "fr": "Peu de variation depuis la clôture précédente.",
+    "ar": "تغيّر طفيف منذ الإغلاق السابق."
    },
    "drivers": {
-    "at": "2026-12-24T01:09:33.096Z",
-    "chg": -3.7585941505681064,
-    "move": "Down 14.2% over 3 months, falling from ~95 to 81.17 USD/bbl",
-    "move_fr": "En baisse de 14,2 % sur 3 mois, chutant de ~95 à 81,17 USD/bbl",
+    "at": "2026-12-24T01:16:55.597Z",
+    "chg": -0.15991788898250814,
+    "move": "Down 1.1% in a month, from ~82 to 81.16 USD/bbl",
+    "move_fr": "En baisse de 1,1 % en un mois, de ~82 à 81,16 USD/bbl",
     "points": [
      {
       "dir": "down",
-      "text": "U.S. crude inventories rose, signaling ample domestic supply."
+      "text": "An increase in US crude inventories expanded domestic supply, pushing prices down."
      },
      {
       "dir": "down",
-      "text": "Political leaders eased concerns over potential attacks and supply blocks involving Iran."
+      "text": "Political de-escalation signals helped ease immediate fears of oil supply blockades."
      }
     ],
     "points_fr": [
      {
       "dir": "down",
-      "text": "Les stocks de brut américains ont augmenté, signalant une offre abondante."
+      "text": "La hausse des stocks de brut aux États-Unis a accru l'offre intérieure, pesant sur les prix."
      },
      {
       "dir": "down",
-      "text": "L'apaisement des tensions politiques a réduit les craintes de blocus en Iran."
+      "text": "Les signaux de détente politique ont atténué les craintes immédiates de blocus pétrolier."
      }
     ],
-    "en": "WTI oil followed global markets lower, dropping 3.76% today. The decline was driven by rising US crude inventories and fading concerns over potential supply blockades in Iran.",
-    "fr": "Le pétrole WTI a suivi la baisse des marchés mondiaux, chutant de 3,76 % aujourd'hui. Ce recul a été motivé par la hausse des stocks de brut américains et la baisse des inquiétudes concernant des blocus d'approvisionnement en Iran.",
+    "en": "WTI crude moved lower over the month, pressured by rising US crude inventories and easing political concerns regarding attacks. While Middle East conflict risks still create daily volatility, growing domestic supplies pushed prices down. Lower energy costs generally help temper broader manufacturing and freight inflation.",
+    "fr": "Le brut WTI a reculé sur un mois, pénalisé par la hausse des stocks américains et l'apaisement des craintes politiques. Bien que les risques au Moyen-Orient créent de la volatilité, l'abondance des stocks intérieurs a poussé les prix vers le bas. Des coûts énergétiques plus bas aident généralement à tempérer l'inflation manufacturière.",
     "tags": [
+     "WTI",
      "US Inventories",
-     "Iran Escalation Easing",
-     "Supply Rise"
+     "De-escalation"
     ],
     "tags_fr": [
-     "Stocks Américains",
-     "Détente Iran",
-     "Hausse de l'Offre"
+     "WTI",
+     "Stocks US",
+     "Détente"
     ],
     "heads": [
      {
@@ -1984,24 +1991,25 @@
     ],
     "outlook": {
      "short": {
-      "dir": "down",
-      "range": "76.0-85.0",
+      "dir": "sideways",
+      "base": "81.00",
+      "range": "74.00-88.00",
       "conf": "medium",
-      "why": "Rising US commercial inventories and deflated geopolitical risk sentiment maintain immediate downside pressure on benchmark crude."
+      "why": "High US inventories and easing geopolitical risk cap upside near-term."
      },
      "medium": {
       "dir": "down",
-      "range": "70.0-90.0",
-      "conf": "medium",
-      "why": "Trading beneath both 50-day ($88.6) and 200-day ($89.6) moving averages confirms intermediate bearish momentum and loose supply."
+      "base": "77.00",
+      "range": "63.00-99.00",
+      "conf": "low",
+      "why": "Expanding domestic US output weighs heavily on prices despite occasional geopolitical spikes."
      },
      "watch": [
-      "EIA inventory weekly build or draw surprises",
-      "US production adjustments or rig count changes",
-      "Shifts in petrochemical feedstock costs like paraxylene and MEG"
+      "US EIA inventory reports",
+      "Middle East headlines"
      ],
-     "action": "Use softer crude benchmarks to negotiate lower forward contract pricing on polymer resin and PET preform procurements.",
-     "at": "2026-12-24T01:11:52.595Z"
+     "action": "Monitor US inventory builds; hold off on long-term fuel hedging until deeper support tests materialize.",
+     "at": "2026-12-24T01:20:08.128Z"
     }
    }
   },
@@ -2012,10 +2020,10 @@
    "unit": "USD/oz",
    "dp": 0,
    "cost": 0,
-   "value": 3628.5,
+   "value": 3628.10009765625,
    "prev": 3618.60009765625,
    "date": "2026-12-24",
-   "change_pct": 0.2735837637920291,
+   "change_pct": 0.2625324640363802,
    "series": [
     [
      "2026-11-24",
@@ -2103,7 +2111,7 @@
     ],
     [
      "2026-12-24",
-     3628.5
+     3628.10009765625
     ]
    ],
    "long": [
@@ -2465,11 +2473,11 @@
     ],
     [
      "2026-12-24",
-     3628.5
+     3628.1
     ]
    ],
    "hist": {
-    "w1": -2.8,
+    "w1": -2.9,
     "m1": 1.9,
     "m3": -16,
     "m6": -11.4,
@@ -2478,56 +2486,60 @@
     "lo52": 3515.39990234375,
     "hi52_date": "2026-01-29",
     "lo52_date": "2026-11-20",
-    "ma20": 3700.47,
+    "ma20": 3700.45,
     "ma50": 3849.47,
     "ma200": 4280.57,
     "vol_ann": 25.7,
-    "y2": 38.1,
-    "since": "2024-12-23"
+    "y2": 38,
+    "since": "2024-12-23",
+    "hi3m": 4216.3,
+    "hi3m_date": "2026-10-09",
+    "lo3m": 3515.4,
+    "lo3m_date": "2026-11-20"
    },
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/GC%3DF",
    "why": {
-    "en": "Up 0.6%, moving with Silver (+2.7%): a broad rally rather than one-off news.",
-    "fr": "En hausse de 0,6%, comme l'argent (+2,7%) : un mouvement d'ensemble plutôt qu'une nouvelle isolée.",
-    "ar": "ارتفاع 0.6% بالتوازي مع Silver (+2.7%): حركة عامة وليست خبرًا منفردًا."
+    "en": "Up 0.3%, moving with Silver (+1.4%): a broad rally rather than one-off news.",
+    "fr": "En hausse de 0,3%, comme l'argent (+1,4%) : un mouvement d'ensemble plutôt qu'une nouvelle isolée.",
+    "ar": "ارتفاع 0.3% بالتوازي مع Silver (+1.4%): حركة عامة وليست خبرًا منفردًا."
    },
    "drivers": {
-    "at": "2026-12-24T01:09:33.096Z",
-    "chg": 0.6043314538031641,
-    "move": "Down 15.6% over 3 months, sliding from ~4,300 to 3,629 USD/oz",
-    "move_fr": "En baisse de 15,6 % sur 3 mois, glissant de ~4 300 à 3 629 USD/oz",
+    "at": "2026-12-24T01:16:55.597Z",
+    "chg": 0.2625324640363802,
+    "move": "Down 2.9% over the week, from ~3,736 to 3,628 USD/oz",
+    "move_fr": "En baisse de 2,9 % sur la semaine, de ~3 736 à 3 628 USD/oz",
     "points": [
      {
       "dir": "down",
-      "text": "Persistent bets on US interest rate hikes raised the opportunity cost of holding gold."
+      "text": "Broader weekly selling pressure pulled prices down from previous higher levels."
      },
      {
-      "dir": "down",
-      "text": "Strong performance in stock markets, like the Dow Jones, drew investor interest away."
+      "dir": "up",
+      "text": "No clear news trigger today; the small daily rise points to technical market positioning."
      }
     ],
     "points_fr": [
      {
       "dir": "down",
-      "text": "Les paris persistants sur des hausses de taux aux USA ont pénalisé l'or."
+      "text": "La pression vendeuse hebdomadaire a entraîné les cours en baisse par rapport aux sommets."
      },
      {
-      "dir": "down",
-      "text": "La bonne santé des marchés boursiers a détourné l'intérêt des investisseurs."
+      "dir": "up",
+      "text": "Pas d'actualité claire aujourd'hui ; la petite hausse journalière évoque un positionnement technique."
      }
     ],
-    "en": "Gold ticked up slightly today by 0.60%, but remains under pressure over the broader quarter. Persistent expectations of US interest rate hikes and strong equity markets continue to attract investors away from bullion.",
-    "fr": "L'or a légèrement progressé de 0,60 % aujourd'hui, mais reste sous pression sur l'ensemble du trimestre. Les attentes persistantes de hausses de taux aux USA et la vigueur des marchés boursiers détournent les investisseurs du métal jaune.",
+    "en": "Gold prices retreated over the past week despite a slight daily bounce. With no direct news headlines driving today's minor gain, the move likely reflects technical consolidation after recent pullbacks. As a CFO, you can view this as a quiet period in precious metals with minimal direct impact on your soft commodity imports.",
+    "fr": "Les cours de l'or ont reculé sur la semaine malgré un léger rebond journalier. En l'absence d'actualité directe pour expliquer la hausse du jour, il s'agit probablement d'une consolidation technique après de récentes baisses. Pour vous, c'est une période calme sur les métaux précieux sans impact direct sur vos achats de matières premières.",
     "tags": [
-     "Rate Hikes",
-     "Equity Rally",
-     "Opportunity Cost"
+     "Gold",
+     "Technical Correction",
+     "Quiet Markets"
     ],
     "tags_fr": [
-     "Hausse des Taux",
-     "Bourse",
-     "Coût d'Opportunité"
+     "Or",
+     "Correction technique",
+     "Marché calme"
     ],
     "heads": [
      {
@@ -2552,23 +2564,24 @@
     "outlook": {
      "short": {
       "dir": "sideways",
-      "range": "3550-3720",
-      "conf": "medium",
-      "why": "Consolidating near recent lows after a deep quarterly selloff, constrained by persistent US rate-hike bets and strong equities."
+      "base": "3630.00",
+      "range": "3442.00-3814.00",
+      "conf": "low",
+      "why": "Technical consolidation following recent sell-offs with minimal macro catalysts during holidays."
      },
      "medium": {
       "dir": "down",
-      "range": "3400-3850",
-      "conf": "medium",
-      "why": "Trading substantially below its 200-day average ($4288) reflects broad institutional rotation away from non-yielding safe-haven assets."
+      "base": "3500.00",
+      "range": "3162.00-4094.00",
+      "conf": "low",
+      "why": "Higher real yields and strong dollar reduce safe-haven appeal."
      },
      "watch": [
-      "US 10-year Treasury yield trajectory and Fed rate hike bets",
-      "Major equity market corrections prompting flight-to-safety liquidity",
-      "Central bank physical gold reserve purchase updates"
+      "US real yields",
+      "Central bank reserve buying"
      ],
-     "action": "Monitor gold solely as an indicator of global liquidity and systemic risk; avoid holding balance-sheet liquidity in precious metals.",
-     "at": "2026-12-24T01:11:52.595Z"
+     "action": "Irrelevant for core FMCG operations; ignore unless deploying excess corporate treasury liquidity into bullion.",
+     "at": "2026-12-24T01:20:08.128Z"
     }
    }
   },
@@ -2579,10 +2592,10 @@
    "unit": "USD/oz",
    "dp": 2,
    "cost": 0,
-   "value": 42.095001220703125,
+   "value": 42.060001373291016,
    "prev": 41.46099853515625,
    "date": "2026-12-24",
-   "change_pct": 1.5291544052159711,
+   "change_pct": 1.4447380895248996,
    "series": [
     [
      "2026-11-24",
@@ -2670,7 +2683,7 @@
     ],
     [
      "2026-12-24",
-     42.095001220703125
+     42.060001373291016
     ]
    ],
    "long": [
@@ -3032,67 +3045,79 @@
     ],
     [
      "2026-12-24",
-     42.095
+     42.06
     ]
    ],
    "hist": {
-    "w1": -2.8,
-    "m1": 3.3,
+    "w1": -2.9,
+    "m1": 3.2,
     "m3": -34.5,
-    "m6": -28.9,
+    "m6": -29,
     "y1": -40.3,
     "hi52": 115.08000183105469,
     "lo52": 40.051998138427734,
     "hi52_date": "2026-01-26",
     "lo52_date": "2026-11-25",
-    "ma20": 43.2762,
-    "ma50": 47.6495,
-    "ma200": 62.9118,
+    "ma20": 43.2744,
+    "ma50": 47.6488,
+    "ma200": 62.9116,
     "vol_ann": 47.4,
-    "y2": 40.8,
-    "since": "2024-12-23"
+    "y2": 40.7,
+    "since": "2024-12-23",
+    "hi3m": 61.22,
+    "hi3m_date": "2026-09-28",
+    "lo3m": 40.052,
+    "lo3m_date": "2026-11-25"
    },
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/SI%3DF",
    "why": {
-    "en": "Up 2.7%, moving with Gold (+0.6%): a broad rally rather than one-off news.",
-    "fr": "En hausse de 2,7%, comme l'or (+0,6%) : un mouvement d'ensemble plutôt qu'une nouvelle isolée.",
-    "ar": "ارتفاع 2.7% بالتوازي مع Gold (+0.6%): حركة عامة وليست خبرًا منفردًا."
+    "en": "Up 1.4%, moving with Gold (+0.3%): a broad rally rather than one-off news.",
+    "fr": "En hausse de 1,4%, comme l'or (+0,3%) : un mouvement d'ensemble plutôt qu'une nouvelle isolée.",
+    "ar": "ارتفاع 1.4% بالتوازي مع Gold (+0.3%): حركة عامة وليست خبرًا منفردًا."
    },
    "drivers": {
-    "at": "2026-12-24T01:09:33.096Z",
-    "chg": 2.6795508232966725,
-    "move": "Down 33.7% over 3 months, from ~63 to 42 USD",
-    "move_fr": "En baisse de 33,7 % sur 3 mois, de ~63 à 42 USD",
+    "at": "2026-12-24T01:16:55.597Z",
+    "chg": 1.4447380895248996,
+    "move": "Down 34.5% over 3 months, from ~64 to 42 USD",
+    "move_fr": "En baisse de 34,5 % sur 3 mois, de ~64 à 42 USD",
     "points": [
      {
       "dir": "down",
-      "text": "An eight-week dollar rally made silver more expensive, pushing prices lower."
+      "text": "An eight-week dollar run steadily eroded silver's purchasing power and price."
      },
      {
       "dir": "down",
-      "text": "Bearish technical setups kept downside risks intact and capped gains."
+      "text": "A bearish technical setup kept downside risks intact, weighing on market sentiment."
+     },
+     {
+      "dir": "up",
+      "text": "Despite broader losses, the metal found some slight upward traction on the day."
      }
     ],
     "points_fr": [
      {
       "dir": "down",
-      "text": "La hausse continue du dollar a renchéri l'argent, pesant sur les cours."
+      "text": "Une hausse prolongée du dollar a érodé le pouvoir d'achat et les prix de l'argent."
      },
      {
       "dir": "down",
-      "text": "Des configurations techniques baissières ont maintenu la pression sur les prix."
+      "text": "Une configuration technique baissière a maintenu les risques de baisse sur le marché."
+     },
+     {
+      "dir": "up",
+      "text": "Malgré des pertes globales, le métal a trouvé un léger soutien journalier."
      }
     ],
-    "en": "Silver has fallen sharply over the past three months, though it ticked up 2.7% on the day. The broader slide is driven by a persistent eight-week dollar rally that makes the metal costlier for global buyers. Meanwhile, bearish technical setups keep downside pressure intact, despite forecasts that silver could eventually outperform gold.",
-    "fr": "L'argent a fortement chuté sur trois mois, malgré un rebond de 2,7 % sur la journée. Cette baisse globale s'explique par la vigueur du dollar qui pèse sur la demande, conjuguée à des signaux techniques baissiers persistants.",
+    "en": "Silver has fallen sharply over the past three months, pressured by an eight-week dollar run and a bearish technical setup. On the day, it managed a slight rebound of 1.44%. For your business, dollar strength remains the key macro headwind to watch.",
+    "fr": "L'argent a chuté fortement sur trois mois, sous la pression d'une hausse du dollar et d'une configuration technique baissière. Sur la journée, il a rebondi de 1,44 %. Pour votre entreprise, la force du dollar reste le principal défi à surveiller.",
     "tags": [
-     "Strong Dollar",
-     "Technical Pressure"
+     "US Dollar",
+     "Technical Setup"
     ],
     "tags_fr": [
-     "Dollar fort",
-     "Pression technique"
+     "Dollar US",
+     "Configuration Technique"
     ],
     "heads": [
      {
@@ -3116,24 +3141,25 @@
     ],
     "outlook": {
      "short": {
-      "dir": "sideways",
-      "range": "40.0-44.0 USD/oz",
+      "dir": "down",
+      "base": "41.50",
+      "range": "38.00-45.00",
       "conf": "medium",
-      "why": "Trading below key moving averages with persistent dollar strength, but finding near-term support around the 40 level after a steep multi-month drop."
+      "why": "Bearish technical setup, strong dollar headwinds, and price trading well below both MA20 and MA50 keep downside pressure dominant."
      },
      "medium": {
       "dir": "down",
-      "range": "35.0-45.0 USD/oz",
+      "base": "36.00",
+      "range": "32.00-50.00",
       "conf": "medium",
-      "why": "Bearish technical alignment and a strong 200-day average overhead point to continued macro headwinds despite potential long-term value appeal."
+      "why": "Distance to MA200 and continued macro dollar strength suggest mean reversion remains incomplete despite recent steep losses."
      },
      "watch": [
-      "US Dollar Index (DXY) trajectory",
-      "Break below the 40 support floor",
-      "Shift in industrial demand forecasts"
+      "US Dollar Index strength and Fed rate expectations",
+      "Break below the 40 support level"
      ],
-     "action": "As an FMCG manufacturer with no direct industrial need for silver, ignore price swings unless structuring broader hedging facilities.",
-     "at": "2026-12-24T01:11:52.595Z"
+     "action": "Avoid immediate purchases; wait for stabilization near the 40 floor before locking any forward USD-denominated industrial requirements.",
+     "at": "2026-12-24T01:20:08.128Z"
     }
    }
   },
@@ -3174,39 +3200,47 @@
     ]
    ],
    "drivers": {
-    "at": "2026-12-24T01:09:33.097Z",
+    "at": "2026-12-24T01:16:55.597Z",
     "chg": -0.16,
-    "move": "Up 6.1% over a month, from ~5,413 to 5,743 USD",
-    "move_fr": "En hausse de 6,1 % sur un mois, de ~5 413 à 5 743 USD",
+    "move": "Up 6.1% over a month, from ~5,413 to 5,743 USD/t",
+    "move_fr": "En hausse de 6,1 % sur un mois, de ~5 413 à 5 743 USD/t",
     "points": [
      {
       "dir": "up",
-      "text": "West African weather concerns threatened crop yields and pushed prices higher."
+      "text": "West African weather concerns and El Nino threats pushed cocoa prices higher."
+     },
+     {
+      "dir": "up",
+      "text": "Shoppers face soaring chocolate costs as market supply risks tighten."
      },
      {
       "dir": "down",
-      "text": "Higher Nigerian cocoa exports and mixed regional data helped ease some pressure."
+      "text": "London prices eased slightly on the day amid mixed export and harvest reports."
      }
     ],
     "points_fr": [
      {
       "dir": "up",
-      "text": "Des inquiétudes météo en Afrique de l'Ouest ont menacé les récoltes et poussé les prix."
+      "text": "Les inquiétudes météo en Afrique de l'Ouest et les menaces d'El Niño ont poussé les prix à la hausse."
+     },
+     {
+      "dir": "up",
+      "text": "Les consommateurs font face à la hausse des coûts du chocolat."
      },
      {
       "dir": "down",
-      "text": "La hausse des exportations nigérianes a contribué à modérer la tendance."
+      "text": "Les cours ont légèrement reflué sur la journée dans un marché partagé."
      }
     ],
-    "en": "Cocoa prices rose over the past month as West African weather concerns threatened crops, pushing up costs for shoppers. Higher Nigerian exports and mixed regional updates offered some offset, leaving the daily price relatively flat.",
-    "fr": "Les cours du cacao ont progressé sur un mois en raison de craintes climatiques en Afrique de l'Ouest pesant sur les récoltes. La hausse des exportations nigérianes a toutefois modéré ces pressions, stabilisant les prix à court terme.",
+    "en": "Cocoa prices rose over the past month, driven primarily by persistent West African weather concerns and looming El Nino risks. On the day, prices eased slightly by 0.16%. As you manage costs, expect ongoing volatility in agricultural inputs heading into early 2027.",
+    "fr": "Les prix du cacao ont augmenté sur un mois, portés par des craintes météo en Afrique de l'Ouest et les risques d'El Niño. Sur la journée, les prix ont légèrement cédé 0,16 %. Attendez-vous à une volatilité persistante sur les intrants agricoles début 2027.",
     "tags": [
      "Weather Risks",
-     "Supply Flows"
+     "El Nino"
     ],
     "tags_fr": [
-     "Risques météo",
-     "Flux d'offre"
+     "Risques Météo",
+     "El Niño"
     ],
     "heads": [
      {
@@ -3231,23 +3265,24 @@
     "outlook": {
      "short": {
       "dir": "up",
-      "range": "5,500-6,000 USD/t",
-      "conf": "medium",
-      "why": "Persistent West African weather risks and holiday demand support prices near current elevated levels, despite some offsetting Nigerian export flows."
+      "base": "5850",
+      "range": "5500-6100",
+      "conf": "low",
+      "why": "Persistent West African weather concerns and looming El Nino risks continue to underpin prices despite minor daily pullbacks."
      },
      "medium": {
-      "dir": "sideways",
-      "range": "5,200-6,200 USD/t",
+      "dir": "up",
+      "base": "6000",
+      "range": "5200-6800",
       "conf": "low",
-      "why": "Mid-term direction depends heavily on upcoming mid-crop updates and how high retail price resistance compresses global chocolate demand."
+      "why": "Structural supply deficits from top growers point to firm pricing heading into early 2027 despite lack of deep historical data feed."
      },
      "watch": [
-      "West African mid-crop weather reports",
-      "Origin port arrivals data",
-      "Consumer demand destruction signals"
+      "West African mid-crop weather updates",
+      "Export shipment data from Nigeria and Ivory Coast"
      ],
-     "action": "Consider covering near-term ingredient requirements via physical forward contracts to protect margins against potential West African supply shocks.",
-     "at": "2026-12-24T01:11:52.595Z"
+     "action": "Cover 50% of your upcoming chocolate/cocoa input requirements now via forward contracts to hedge against potential El Nino weather spikes.",
+     "at": "2026-12-24T01:20:08.128Z"
     }
    }
   },
@@ -3729,44 +3764,56 @@
     "ma200": 68.3403,
     "vol_ann": 23.2,
     "y2": 46,
-    "since": "2024-12-23"
+    "since": "2024-12-23",
+    "hi3m": 69.58,
+    "hi3m_date": "2026-10-06",
+    "lo3m": 54.37,
+    "lo3m_date": "2026-12-15"
    },
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/ZL%3DF",
    "drivers": {
-    "at": "2026-12-24T01:09:33.097Z",
-    "chg": 1.1581711345114432,
-    "move": "Up 20.5% over a year, from ~1,071 to 1,290 USD",
-    "move_fr": "En hausse de 20,5 % sur un an, de ~1 071 à 1 290 USD",
+    "at": "2026-12-24T01:16:55.597Z",
+    "chg": 1.4335025811466506,
+    "move": "Up 21.6% over a year, from ~1,065 to 1,295 USD/t",
+    "move_fr": "En hausse de 21,6 % sur un an, de ~1 065 à 1 295 USD/t",
     "points": [
      {
       "dir": "up",
-      "text": "Sharp rises in crude oil prices pulled soybean oil higher alongside energy."
+      "text": "A sharp rise in crude oil prices pushed up vegetable oil markets broadly over the year."
      },
      {
       "dir": "up",
-      "text": "Strong broader vegetable oil demand lifted prices over the past week."
+      "text": "Soybean oil prices increasingly follow energy trends instead of traditional grain supply."
+     },
+     {
+      "dir": "up",
+      "text": "Strong daily momentum of 1.43% reinforced the positive monthly trend."
      }
     ],
     "points_fr": [
      {
       "dir": "up",
-      "text": "La forte hausse du pétrole brut a entraîné l'huile de soja dans son sillage."
+      "text": "Une forte hausse du pétrole brut a entraîné l'ensemble des marchés des huiles sur l'année."
      },
      {
       "dir": "up",
-      "text": "Une demande soutenue pour les huiles végétales a stimulé les prix cette semaine."
+      "text": "L'huile de soja suit de plus près les tendances énergétiques que l'offre de grains."
+     },
+     {
+      "dir": "up",
+      "text": "Un élan journalier de 1,43 % a renforcé la tendance positive du mois."
      }
     ],
-    "en": "Soybean oil jumped 4.5% over the past week and gained 1.2% on the day, building on strong yearly gains. The move was heavily driven by surging crude oil prices, as vegetable oils increasingly track energy markets rather than grains.",
-    "fr": "L'huile de soja a progressé de 4,5 % sur une semaine et de 1,2 % sur la journée, prolongeant sa forte hausse annuelle. Cette progression est principalement liée à la flambée du pétrole brut, les huiles végétales suivant désormais de près les marchés énergétiques.",
+    "en": "Soybean oil shows a strong gain over the past year, increasingly tracking broader energy and crude markets rather than grains alone. On the day, prices rose 1.43%. Higher vegetable oil markets continue to influence your overall edible oil budgeting.",
+    "fr": "L'huile de soja affiche une forte hausse sur un an, suivant de près les marchés de l'énergie et du brut plutôt que les seuls grains. Sur la journée, les prix ont progressé de 1,43 %. La fermeté des huiles pèse sur votre budget global en huiles alimentaires.",
     "tags": [
      "Energy Link",
-     "Vegetable Oil Demand"
+     "Vegetable Oils"
     ],
     "tags_fr": [
-     "Lien énergie",
-     "Demande huiles"
+     "Lien Énergétique",
+     "Huiles Végétales"
     ],
     "heads": [
      {
@@ -3791,23 +3838,24 @@
     "outlook": {
      "short": {
       "dir": "up",
-      "range": "1,250-1,330 USD/t",
+      "base": "1310",
+      "range": "1235-1355",
       "conf": "medium",
-      "why": "Recent momentum driven by surging crude oil prices as vegetable oils increasingly trade as energy proxies rather than simple grains."
+      "why": "Positive momentum over the past week and close correlation with firmer energy markets support a near-term upward bias."
      },
      "medium": {
-      "dir": "sideways",
-      "range": "1,180-1,350 USD/t",
+      "dir": "up",
+      "base": "1350",
+      "range": "1145-1445",
       "conf": "medium",
-      "why": "Prices remain well below their 200-day moving average despite recent bounces, suggesting broader range-bound behavior dictated by energy swings."
+      "why": "Strong yearly gains and energy-linkage keep the broader trend constructive despite trading below longer-term moving averages."
      },
      "watch": [
-      "Crude oil price stability",
-      "South American soybean crop weather",
-      "Global biofuel policy updates"
+      "Global crude oil price movements",
+      "South American soybean crop weather reports"
      ],
-     "action": "Monitor crude oil correlation closely; use any sudden energy-led pullbacks to secure short-term edible oil inventory needs.",
-     "at": "2026-12-24T01:11:52.595Z"
+     "action": "Maintain a balanced hedge across your edible oil inputs, scaling into soybean oil purchases on any dips toward the 1,235 level.",
+     "at": "2026-12-24T01:20:08.128Z"
     }
    }
   },
@@ -3844,43 +3892,51 @@
     ],
     [
      "2026-12-23",
-     1127.4698536086978
+     1127.6057646562936
     ]
    ],
    "drivers": {
-    "at": "2026-12-24T01:09:33.097Z",
+    "at": "2026-12-24T01:16:55.597Z",
     "chg": -1.02,
-    "move": "Up 10.3% over a month, from ~1,022 to 1,127 USD",
-    "move_fr": "En hausse de 10,3 % sur un mois, de ~1 022 à 1 127 USD",
+    "move": "Up 10.3% over a month, from ~1,022 to 1,128 USD/t",
+    "move_fr": "En hausse de 10,3 % sur un mois, de ~1 022 à 1 128 USD/t",
     "points": [
      {
+      "dir": "up",
+      "text": "Strong export demand and tightening biodiesel supplies in Indonesia drove monthly gains."
+     },
+     {
       "dir": "down",
-      "text": "Declining crude oil prices dragged palm oil values down on the day."
+      "text": "Declining crude oil prices dragged palm oil lower on the day."
      },
      {
       "dir": "up",
-      "text": "Strong export demand and tightening biodiesel supplies drove the broader monthly gains."
+      "text": "Longer-term expectations point to rising prices due to future regulatory and demand pressures."
      }
     ],
     "points_fr": [
      {
+      "dir": "up",
+      "text": "La forte demande à l'export et le resserrement du biodiesel en Indonésie ont porté le mois."
+     },
+     {
       "dir": "down",
-      "text": "La baisse des cours du pétrole brut a entraîné le repli journalier de l'huile de palme."
+      "text": "La baisse des prix du pétrole brut a entraîné l'huile de palme à la baisse sur la journée."
      },
      {
       "dir": "up",
-      "text": "Une forte demande à l'export et les biocarburants ont soutenu la hausse mensuelle."
+      "text": "Les perspectives à long terme indiquent des prix plus élevés en raison des pressions réglementaires."
      }
     ],
-    "en": "Palm oil gained notably over the month, though it dipped 1.0% on the day. The recent pullback follows declining crude oil prices and profit-taking in Malaysia, even as strong future biodiesel demand and export trends support the broader uptrend.",
-    "fr": "L'huile de palme a nettement progressé sur un mois, malgré un repli journalier de 1,0 %. Cette baisse récente reflète la chute des cours du pétrole brut et des prises de bénéfices en Malaisie, dans un marché globalement soutenu par la demande de biocarburants.",
+    "en": "Palm oil gained significantly over the past month, supported by strong export demand and tightening future biodiesel supplies. On the day, prices fell 1.02% as they tracked declining crude oil markets. For your edible oils basket, watch energy price swings closely.",
+    "fr": "L'huile de palme a progressé sur un mois, soutenue par la demande à l'exportation et le resserrement des stocks de biodiesel. Sur la journée, les prix ont baissé de 1,02 % en suivit du pétrole brut. Surveillez de près les variations énergétiques pour vos achats.",
     "tags": [
-     "Crude Correlation",
+     "Crude Oil",
      "Export Demand"
     ],
     "tags_fr": [
-     "Corrélation pétrole",
-     "Demande export"
+     "Pétrole Brut",
+     "Demande à l'Export"
     ],
     "heads": [
      {
@@ -3905,23 +3961,24 @@
     "outlook": {
      "short": {
       "dir": "sideways",
-      "range": "1,100-1,160 USD/t",
+      "base": "1120",
+      "range": "1050-1200",
       "conf": "medium",
-      "why": "Recent profit-taking and softer crude oil prices counter strong fundamental biodiesel demand and tight Malaysian inventory trends."
+      "why": "Strong export demand counterbalanced by recent downward pull from softening crude oil markets."
      },
      "medium": {
       "dir": "up",
-      "range": "1,080-1,250 USD/t",
+      "base": "1180",
+      "range": "1000-1300",
       "conf": "medium",
-      "why": "Mandated biodiesel policies in Indonesia for 2027 will likely tighten global export supplies, underpinning a steady structural uptrend."
+      "why": "Tightening biodiesel mandates in Indonesia and Malaysia for 2027 will structurally constrain supplies and support higher averages."
      },
      "watch": [
-      "Malaysian production and inventory data",
-      "Indonesian biodiesel mandate implementation",
-      "Crude oil price correlation"
+      "Crude oil price direction (Brent)",
+      "Malaysian Palm Oil Board inventory reports"
      ],
-     "action": "Lock in a portion of your Q1 palm oil needs now to hedge against upcoming tightening caused by Southeast Asian biodiesel mandates.",
-     "at": "2026-12-24T01:11:52.595Z"
+     "action": "Lock in 3-month forward contracts on palm oil to insulate your edible oils basket from expected 2027 biodiesel regulatory tightening.",
+     "at": "2026-12-24T01:20:08.128Z"
     }
    }
   },
@@ -3958,39 +4015,47 @@
     ]
    ],
    "drivers": {
-    "at": "2026-12-24T01:09:33.097Z",
+    "at": "2026-12-24T01:16:55.597Z",
     "chg": -0.61,
-    "move": "Down 6.6% over a month, from ~1,501 to 1,402 USD",
-    "move_fr": "En baisse de 6,6 % sur un mois, de ~1 501 à 1 402 USD",
+    "move": "Down 6.6% over a month, from ~1,501 to 1,402 USD/t",
+    "move_fr": "En baisse de 6,6 % sur un mois, de ~1 501 à 1 402 USD/t",
     "points": [
      {
       "dir": "down",
-      "text": "Sunflower oil lagged behind rising palm and soybean oil markets due to weak demand."
+      "text": "Prices drifted lower over the month, failing to follow gains in palm and soybean oils."
      },
      {
-      "dir": "up",
-      "text": "Higher local demand and processing costs in Ukraine kept pressure on crushers."
+      "dir": "down",
+      "text": "No clear news trigger on the day; the slight drop reflects quiet technical correction."
+     },
+     {
+      "dir": "down",
+      "text": "Softer demand relative to other oilseeds kept downward pressure on the market."
      }
     ],
     "points_fr": [
      {
       "dir": "down",
-      "text": "L'huile de tournesol a sous-performé face au soja et au palme en raison d'une demande plus faible."
+      "text": "Les prix ont baissé sur le mois, faute de suivre la hausse des huiles concurrentes."
      },
      {
-      "dir": "up",
-      "text": "La demande locale et les coûts de trituration en Ukraine ont maintenu la pression."
+      "dir": "down",
+      "text": "Aucun catalyseur d'actualité clair ce jour ; la baisse reflète une correction technique."
+     },
+     {
+      "dir": "down",
+      "text": "Une demande plus faible par rapport aux autres oléagineux a pesé sur le marché."
      }
     ],
-    "en": "Sunflower oil prices declined over the past month, easing 0.6% on the day. While local Ukrainian demand and tight processor margins added cost pressures, the market lagged behind rising palm and soybean oil prices due to softer overall demand.",
-    "fr": "L'huile de tournesol a reculé sur un mois, baissant de 0,6 % sur la journée. Bien que la demande locale en Ukraine et les coûts de trituration pèsent sur les producteurs, l'huile est restée à la zîne des autres huiles végétales.",
+    "en": "Sunflower oil retreated over the past month, losing ground despite rising trends in competing vegetable oils. On the day, prices edged down another 0.61% with no clear news trigger. This divergence offers a relative relief for your edible oil input costs.",
+    "fr": "L'huile de tournesol a reculé sur un mois, perdant du terrain malgré la hausse des huiles concurrentes. Sur la journée, les prix ont cédé 0,61 % sans actualité particulière. Cette divergence offre un répit relatif pour vos coûts d'approvisionnement.",
     "tags": [
-     "Lagging Demand",
-     "Ukrainian Costs"
+     "Vegetable Oils",
+     "Quiet Trading"
     ],
     "tags_fr": [
-     "Demande faible",
-     "Coûts ukrainiens"
+     "Huiles Végétales",
+     "Marché Calme"
     ],
     "heads": [
      {
@@ -4014,24 +4079,25 @@
     ],
     "outlook": {
      "short": {
-      "dir": "sideways",
-      "range": "1,350-1,450 USD/t",
+      "dir": "down",
+      "base": "1380",
+      "range": "1300-1480",
       "conf": "low",
-      "why": "Tight processor margins and local Ukrainian demand support prices, but lagging demand relative to palm and soybean oil caps upside."
+      "why": "Recent monthly retreat and divergence from stronger competing vegetable oils provide a temporary discount for buyers."
      },
      "medium": {
-      "dir": "down",
-      "range": "1,300-1,480 USD/t",
+      "dir": "sideways",
+      "base": "1390",
+      "range": "1250-1550",
       "conf": "low",
-      "why": "Lackluster relative demand could force sunflower oil to discount further if competing tropical and oilseed oils remain abundantly supplied."
+      "why": "Lack of clear fundamental news triggers suggests range-bound trading while tracking broader edible oil complexes loosely."
      },
      "watch": [
-      "Black Sea export logistics",
-      "Ukrainian crushing margins",
-      "Spread differentials against soybean and palm oil"
+      "Black Sea export corridor developments",
+      "Divergence spread against soybean and palm oils"
      ],
-     "action": "Keep purchase commitments flexible and compare discount spreads against palm oil before committing to bulk sunflower oil purchases.",
-     "at": "2026-12-24T01:11:52.595Z"
+     "action": "Take advantage of sunflower oil's recent underperformance relative to palm and soy by increasing spot allocation for current production cycles.",
+     "at": "2026-12-24T01:20:08.128Z"
     }
    }
   },
@@ -4072,35 +4138,35 @@
     ],
     [
      "2026-12-24",
-     1023.1129259863538
+     1026.8083803113818
     ]
    ],
    "drivers": {
-    "at": "2026-12-24T01:09:33.097Z",
-    "chg": -1.7490494296577896,
-    "move": "Down 1.75% on the day, settling at 1,023 USD/t",
-    "move_fr": "En baisse de 1,75 % sur la journée, à 1 023 USD/t",
+    "at": "2026-12-24T01:16:55.597Z",
+    "chg": -1.3941698352344711,
+    "move": "Down 1.4% on the day, to 1,027 USD/t",
+    "move_fr": "En baisse de 1,4 % sur la journée, à 1 027 USD/t",
     "points": [
      {
       "dir": "down",
-      "text": "No clear news trigger; likely driven by technical profit-taking"
+      "text": "No clear news trigger; likely routine profit-taking and technical adjustments."
      }
     ],
     "points_fr": [
      {
       "dir": "down",
-      "text": "Pas d'actualité marquante ; probablement lié à des prises de bénéfices techniques"
+      "text": "Aucun catalyseur d'actualité clair ; probablement des prises de bénéfices de routine."
      }
     ],
-    "en": "Chinese PET futures fell on the day. No clear news trigger was reported, so this likely reflects routine technical profit-taking and shifting buyer sentiment. For your imports, it signals a slight easing in spot pricing pressure from Asia.",
-    "fr": "Les contrats à terme sur le PET en Chine ont baissé sur la journée. Aucun événement majeur n'a été signalé, ce qui reflète probablement des prises de bénéfices techniques. Pour vos importations, cela signale un léger répit sur les prix asiatiques.",
+    "en": "Chinese PET prices edged lower in quiet trading. With no fresh fundamental news, this move reflects normal daily market fluctuations and minor profit-taking. For your importing business, this offers a slight relief on dollar-denominated feedstock costs.",
+    "fr": "Les prix du PET chinois ont légèrement baissé dans un marché calme. En l'absence de nouvelles fondamentales, ce mouvement reflète des fluctuations normales et de légères prises de bénéfices. Pour vos importations, cela offre un léger répit sur les coûts en dollars.",
     "tags": [
-     "China Futures",
-     "Technical Move"
+     "Profit-taking",
+     "Quiet trading"
     ],
     "tags_fr": [
-     "Futures Chine",
-     "Mouvement technique"
+     "Prises de bénéfices",
+     "Marché calme"
     ],
     "heads": [
      {
@@ -4112,23 +4178,25 @@
     ],
     "outlook": {
      "short": {
-      "dir": "down",
-      "range": "990-1045 USD/t",
+      "dir": "sideways",
+      "base": "1025",
+      "range": "1010-1040",
       "conf": "low",
-      "why": "Technical selling and soft downstream conversion demand heading into late-year inventory management point to gentle near-term easing."
+      "why": "Quiet trading and minor profit-taking keep Chinese PET range-bound near current levels with no major fundamental catalysts."
      },
      "medium": {
-      "dir": "sideways",
-      "range": "970-1080 USD/t",
+      "dir": "down",
+      "base": "1000",
+      "range": "970-1030",
       "conf": "low",
-      "why": "Ample Chinese PTA/MEG feedstock capacity balances post-holiday seasonal bottling re-stocking, capping major directional swings."
+      "why": "Subdued spot demand and long-term capacity expansion should exert slight downward pressure on export prices over the next quarter."
      },
      "watch": [
-      "Feedstock paraxylene (PX) and PTA spread margins in China",
-      "Pre-Lunar New Year manufacturing operating rates and inventory builds"
+      "Significant shifts in feedstock PTA and MEG futures in China",
+      "Export volume data and port inventory levels in East China"
      ],
-     "action": "Avoid speculative forward buying; cover immediate preform needs on spot dips while tracking container freight to Pointe-Noire.",
-     "at": "2026-12-24T01:11:52.595Z"
+     "action": "Maintain current stock levels without chasing spot purchases; wait for further dips toward 1,000 USD/t before locking in Q2 import volumes.",
+     "at": "2026-12-24T01:20:08.128Z"
     }
    }
   },
@@ -4152,31 +4220,39 @@
     "w1": 0
    },
    "drivers": {
-    "at": "2026-12-24T01:09:33.097Z",
+    "at": "2026-12-24T01:16:55.597Z",
     "chg": -2.564102564102564,
-    "move": "Flat over the week, easing 2.56% on the day to 1,140 USD/t",
-    "move_fr": "Stable sur la semaine, en baisse de 2,56 % sur la journée à 1 140 USD/t",
+    "move": "Flat over the week at 1,140 USD/t, down 2.6% on the day",
+    "move_fr": "Stable sur la semaine à 1 140 USD/t, en baisse de 2,6 % sur la journée",
     "points": [
      {
       "dir": "down",
-      "text": "No clear news trigger; likely minor adjustment in quiet spot trading"
+      "text": "No clear news trigger for the daily drop; likely cautious buyer behavior."
+     },
+     {
+      "dir": "up",
+      "text": "Broader industry growth forecasts supported underlying medium-term market value."
      }
     ],
     "points_fr": [
      {
       "dir": "down",
-      "text": "Pas d'actualité marquante ; probablement un ajustement mineur sur un marché calme"
+      "text": "Aucun catalyseur clair pour la baisse journalière ; prudence probable des acheteurs."
+     },
+     {
+      "dir": "up",
+      "text": "Les prévisions de croissance sectorielle ont soutenu la valeur à moyen terme."
      }
     ],
-    "en": "Prices in the Far East Asia export market held steady over the week despite a single-day dip. With no fresh news headlines, the move points to quiet spot trading. This gives you a stable baseline for your forward sourcing.",
-    "fr": "Les prix à l'exportation en Extrême-Orient sont restés stables sur la semaine malgré un repli journalier. En l'absence d'actualité, le mouvement traduit un marché au comptant calme, offrant une base stable pour vos approvisionnements.",
+    "en": "Prices in the Far East held steady overall over the week despite a single-day dip. General industry reports point to long-term sector growth, but immediate spot demand remained subdued. Keep an eye on Asian export pricing as a baseline for your packaging inputs.",
+    "fr": "Les prix en Extrême-Orient sont restés stables sur la semaine malgré un recul ponctuel. Les rapports sectoriels indiquent une croissance à long terme, mais la demande au comptant reste modérée. Surveillez les prix à l'exportation en Asie comme référence pour vos emballages.",
     "tags": [
-     "Asia Export",
-     "Spot Quiet"
+     "Steady demand",
+     "Sector outlook"
     ],
     "tags_fr": [
-     "Export Asie",
-     "Marché calme"
+     "Demande stable",
+     "Perspectives sectorielles"
     ],
     "heads": [
      {
@@ -4189,22 +4265,24 @@
     "outlook": {
      "short": {
       "dir": "sideways",
-      "range": "1110-1160 USD/t",
-      "conf": "low",
-      "why": "Quiet spot trading and balanced Asian export order books maintain a steady baseline, despite minor day-to-day volatility."
+      "base": "1140",
+      "range": "1120-1160",
+      "conf": "medium",
+      "why": "Prices held steady week-on-week despite minor dips, reflecting balanced regional supply and subdued spot demand."
      },
      "medium": {
-      "dir": "sideways",
-      "range": "1080-1190 USD/t",
+      "dir": "down",
+      "base": "1110",
+      "range": "1080-1140",
       "conf": "low",
-      "why": "Adequate regional supply limits upside, while crude and container logistics costs set an effective floor for export parity."
+      "why": "Extended regional overcapacity and sluggish immediate demand suggest a gradual drift lower as spring buying cycles approach."
      },
      "watch": [
-      "Asia-to-West Africa ocean freight and blank sailings",
-      "South Korean and Taiwanese export run rates and PTA pricing"
+      "Asian operating rates and cracker maintenance schedules",
+      "Freights rates from Far East Asia to West Africa"
      ],
-     "action": "Layer in Q1 Asian supply via standard 30- to 45-day rolling contracts rather than committing to extended fixed-price volumes.",
-     "at": "2026-12-24T01:11:52.595Z"
+     "action": "Keep spot inquiries open with Asian suppliers to leverage competitive FOB pricing, but delay large volume commitments.",
+     "at": "2026-12-24T01:20:08.128Z"
     }
    }
   },
@@ -4215,12 +4293,12 @@
    "unit": "USD/t · weekly",
    "dp": 0,
    "cost": 1,
-   "value": 1473.7292289733887,
-   "prev": 1484.40842628479,
+   "value": 1473.8866639137268,
+   "prev": 1484.5670020580292,
    "change_pct": -0.7194244604316548,
    "date": "2026-12-18",
-   "low": 1468.389630317688,
-   "high": 1479.0688276290894,
+   "low": 1468.5464948415756,
+   "high": 1479.226832985878,
    "series": [],
    "source": "Chemportal weekly polymer report",
    "url": "https://www.chemportal.com.tr/markets/polymers.html",
@@ -4228,31 +4306,39 @@
     "w1": -1.3
    },
    "drivers": {
-    "at": "2026-12-24T01:09:33.097Z",
+    "at": "2026-12-24T01:16:55.597Z",
     "chg": -0.7194244604316548,
-    "move": "Down 1.3% over the week to 1,474 USD/t",
-    "move_fr": "En baisse de 1,3 % sur la semaine à 1 474 USD/t",
+    "move": "Down 1.3% over the week, to 1,474 USD/t",
+    "move_fr": "En baisse de 1,3 % sur la semaine, à 1 474 USD/t",
     "points": [
      {
       "dir": "down",
-      "text": "Recycling plant investment news highlights long-term capacity growth"
+      "text": "No clear news trigger for the price dip; likely balanced regional spot supply."
+     },
+     {
+      "dir": "down",
+      "text": "Investments in German chemical recycling point to future structural supply changes."
      }
     ],
     "points_fr": [
      {
       "dir": "down",
-      "text": "L'annonce d'une usine de recyclage souligne la croissance future des capacités"
+      "text": "Aucun catalyseur clair pour la baisse ; offre régionale probablement équilibrée."
+     },
+     {
+      "dir": "down",
+      "text": "Les investissements dans le recyclage en Allemagne annoncent des changements structurels."
      }
     ],
-    "en": "European delivered PET prices drifted lower over the week. While an engineering contract was awarded for a German recycling plant, regional supply costs continue to face gradual downward pressure. This helps moderate your import expenses in Europe.",
-    "fr": "Les prix du PET livré en Europe ont légèrement baissé sur la semaine. Bien qu'un contrat d'ingénierie ait été attribué pour une usine de recyclage en Allemagne, les coûts régionaux subissent une pression à la baisse, modérant vos coûts d'importation.",
+    "en": "European PET prices softened over the week alongside a minor daily decrease. Announcements regarding new chemical recycling plants in Germany show long-term supply shifts, though spot prices eased on mild demand. This reduces local procurement costs for your regional operations.",
+    "fr": "Les prix européens du PET ont faibli sur la semaine avec une légère baisse journalière. Les annonces de nouvelles usines de recyclage en Allemagne montrent des évolutions de l'offre à long terme, bien que les prix au comptant aient baissé. Cela réduit vos coûts d'approvisionnement locaux.",
     "tags": [
-     "Europe",
-     "Recycling News"
+     "Recycling investments",
+     "Soft demand"
     ],
     "tags_fr": [
-     "Europe",
-     "Actualité recyclage"
+     "Investissements recyclage",
+     "Demande molle"
     ],
     "heads": [
      {
@@ -4265,22 +4351,24 @@
     "outlook": {
      "short": {
       "dir": "down",
-      "range": "1440-1490 USD/t",
-      "conf": "low",
-      "why": "Weak European industrial demand and softening regional delivered prices exert continued downward pressure in quiet year-end markets."
+      "base": "1460",
+      "range": "1440-1490",
+      "conf": "medium",
+      "why": "Mild spot demand and softening trends pushed European delivered prices lower over the past week."
      },
      "medium": {
-      "dir": "down",
-      "range": "1390-1480 USD/t",
+      "dir": "sideways",
+      "base": "1450",
+      "range": "1410-1490",
       "conf": "low",
-      "why": "Persistent import competition from Asia and subdued European beverage packaging consumption prevent producers from lifting margins."
+      "why": "Incremental recycling capacity additions in Europe balance out persistent energy cost floors, keeping prices relatively stable."
      },
      "watch": [
-      "European energy costs and cracker operating rates",
-      "EU anti-dumping actions or trade barrier updates on Asian polymer imports"
+      "European energy price volatility affecting local polymer production costs",
+      "Announcements regarding European PET import tariff adjustments"
      ],
-     "action": "Exploit the EUR/XAF peg to negotiate spot euro-denominated European parcels, but push suppliers for discounts toward Asian import-parity.",
-     "at": "2026-12-24T01:11:52.595Z"
+     "action": "Use European suppliers only for urgent local top-ups given the premium over Asian origins; favor FOB Far East for bulk.",
+     "at": "2026-12-24T01:20:08.128Z"
     }
    }
   }
@@ -4297,41 +4385,39 @@
    "source": "Sika Finance (BEAC data)",
    "url": "https://www.sikafinance.com/marches/cemac-la-soif-de-liquidite-des-banques-ne-faiblit-pas-la-beac-remet-800-milliards-fcfa-sur-la-table_65651",
    "drivers": {
-    "at": "2026-12-24T01:09:33.097Z",
+    "at": "2026-12-24T01:16:55.597Z",
     "chg": null,
-    "move": "Steady at 5.61%, underpinned by record bank liquidity demand",
-    "move_fr": "Stable à 5,61 %, soutenu par une demande record de liquidité bancaire",
+    "move": "Stable around 5.61%",
+    "move_fr": "Stable autour de 5,61 %",
     "points": [
      {
       "dir": "up",
-      "text": "Commercial banks' weekly liquidity demand at the BEAC reached historic highs"
+      "text": "Commercial banks requested record liquidity volumes exceeding 1,000 billion FCFA from BEAC."
      },
      {
       "dir": "flat",
-      "text": "Interbank rate reflects tight cash conditions across regional banks"
+      "text": "High demand reflects tight cash management needs ahead of regional debt maturities."
      }
     ],
     "points_fr": [
      {
       "dir": "up",
-      "text": "La demande hebdomadaire de liquidité des banques auprès de la BEAC a atteint des sommets"
+      "text": "Les banques ont demandé un volume record de liquidités dépassant 1 000 milliards de FCFA."
      },
      {
       "dir": "flat",
-      "text": "Le taux interbancaire reflète des tensions de trésorerie dans les banques régionales"
+      "text": "Forte demande liée aux besoins de trésorerie face aux échéances de dette régionale."
      }
     ],
-    "en": "The 7-day interbank rate remains anchored near recent levels, influenced by heavy liquidity requests by commercial banks to the central bank. Record liquidity needs reflect tight cash conditions in the banking system. Keep a close eye on your local banking fees.",
-    "fr": "Le taux interbancaire à 7 jours reste ancré près des niveaux récents, influencé par de fortes demandes de liquidité des banques auprès de la BEAC. Ces besoins record traduisent des tensions de trésorerie. Surveillez de près vos frais bancaires locaux.",
+    "en": "Interbank lending rates remain influenced by record liquidity demand from commercial banks seeking substantial refinancing from the central bank. High liquidity demand can tighten local credit conditions, so monitor your local bank lines closely for working capital.",
+    "fr": "Les taux interbancaires restent influencés par une demande record de liquidités des banques commerciales auprès de la banque centrale. Cette forte demande peut durcir les conditions de crédit local, surveillez de près vos lignes bancaires pour votre fonds de roulement.",
     "tags": [
-     "Interbank",
-     "Liquidity",
-     "CEMAC"
+     "Interbank liquidity",
+     "High demand"
     ],
     "tags_fr": [
-     "Interbancaire",
-     "Liquidité",
-     "CEMAC"
+     "Liquidité interbancaire",
+     "Forte demande"
     ],
     "heads": [
      {
@@ -4356,22 +4442,24 @@
     "outlook": {
      "short": {
       "dir": "up",
-      "range": "5.50-5.85 %",
+      "base": "5.65",
+      "range": "5.50-5.85",
       "conf": "medium",
-      "why": "Record commercial bank refinancing bids at BEAC auctions signal tight systemic liquidity, keeping interbank rates firmly elevated."
+      "why": "Record liquidity demand near 1,000 billion FCFA keeps interbank lending rates elevated under tight refinancing conditions."
      },
      "medium": {
-      "dir": "sideways",
-      "range": "5.30-5.90 %",
-      "conf": "low",
-      "why": "Persistent bank reliance on central bank liquidity windows will keep short-term borrowing spreads elevated above the TIAO."
+      "dir": "up",
+      "base": "5.70",
+      "range": "5.50-6.00",
+      "conf": "medium",
+      "why": "Structural liquidity deficit among commercial banks will likely sustain high TIMP rates over the next quarter."
      },
      "watch": [
-      "Total allotment volumes at weekly BEAC liquidity injections",
-      "Sovereign bond issuance yields and bank subscription ratios in Brazzaville"
+      "Weekly BEAC liquidity injection volumes and allotment rates",
+      "Local commercial bank deposit mobilization and credit growth"
      ],
-     "action": "Anticipate aggressive bank spreads on short-term overdrafts; secure committed working capital credit lines early to safeguard import financing.",
-     "at": "2026-12-24T01:11:52.595Z"
+     "action": "Secure short-term working capital lines early with your local banking partners to hedge against rising interbank funding costs.",
+     "at": "2026-12-24T01:20:08.128Z"
     }
    }
   },
@@ -4386,41 +4474,39 @@
    "source": "BEAC",
    "url": "https://www.beac.int/",
    "drivers": {
-    "at": "2026-12-24T01:09:33.097Z",
+    "at": "2026-12-24T01:16:55.597Z",
     "chg": null,
-    "move": "Held steady at 4.5% by the central bank",
-    "move_fr": "Maintenu stable à 4,5 % par la banque centrale",
+    "move": "Held steady at 4.5%",
+    "move_fr": "Maintenu stable à 4,5 %",
     "points": [
      {
       "dir": "flat",
-      "text": "BEAC maintained policy rate at 4.5% amid slowing regional growth"
+      "text": "The BEAC Monetary Policy Committee kept the TIAO rate unchanged at 4.5%."
      },
      {
       "dir": "flat",
-      "text": "Decision responds to global economic uncertainties and banking risks"
+      "text": "Decisions prioritize managing regional sovereign banking risks and global uncertainties."
      }
     ],
     "points_fr": [
      {
       "dir": "flat",
-      "text": "La BEAC maintient son taux à 4,5 % face au ralentissement de la croissance"
+      "text": "Le Comité de politique monétaire de la BEAC a maintenu le taux TIAO à 4,5 %."
      },
      {
       "dir": "flat",
-      "text": "La décision répond aux incertitudes mondiales et aux risques bancaires"
+      "text": "Priorité à la gestion des risques bancaires souverains et des incertitudes mondiales."
      }
     ],
-    "en": "The BEAC kept its policy rate unchanged at 4.5% as expected. The central bank is balancing global economic uncertainties and slowing regional growth. This preserves your baseline borrowing costs in the CEMAC zone.",
-    "fr": "La BEAC a maintenu son taux directeur à 4,5 %, équilibrant incertitudes mondiales et ralentissement régional. Cela préserve vos coûts de financement de base dans la zone CEMAC.",
+    "en": "The central bank kept its policy rate unchanged at 4.5% to navigate global economic uncertainties and regional banking risks. Because your XAF earnings are pegged to the euro, this local monetary stability helps anchor your domestic financing costs.",
+    "fr": "La banque centrale a maintenu son taux directeur à 4,5 % pour faire face aux incertitudes mondiales et aux risques bancaires. Vos revenus en XAF étant arrimés à l'euro, cette stabilité monétaire locale aide à ancrer vos coûts de financement.",
     "tags": [
-     "BEAC",
-     "Policy Rate",
-     "CEMAC"
+     "BEAC policy",
+     "Rate hold"
     ],
     "tags_fr": [
-     "BEAC",
-     "Taux directeur",
-     "CEMAC"
+     "Politique BEAC",
+     "Maintien des taux"
     ],
     "heads": [
      {
@@ -4445,22 +4531,24 @@
     "outlook": {
      "short": {
       "dir": "sideways",
-      "range": "4.50-4.50 %",
+      "base": "4.5",
+      "range": "4.5-4.5",
       "conf": "high",
-      "why": "The BEAC Monetary Policy Committee maintains a neutral stance, balancing foreign reserve protection against sluggish CEMAC economic expansion."
+      "why": "The BEAC Monetary Policy Committee maintains the TIAO rate unchanged at 4.5% to anchor regional stability."
      },
      "medium": {
       "dir": "sideways",
-      "range": "4.25-4.75 %",
+      "base": "4.5",
+      "range": "4.5-4.75",
       "conf": "medium",
-      "why": "Inflation stabilizing across the zone suggests the central bank will keep rates unchanged before considering any gradual easing."
+      "why": "Persistent regional banking risks and global uncertainties make any near-term rate hikes unlikely, though tightening remains a tail risk."
      },
      "watch": [
-      "BEAC pooled foreign exchange reserves level",
-      "Regional headline inflation reports from Cameroon and Republic of Congo"
+      "BEAC Monetary Policy Committee communiqués on inflation and foreign reserves",
+      "CEMAC zone commercial bank liquidity metrics"
      ],
-     "action": "Model local debt at current base rates; prioritize XAF credit facilities over USD lines to eliminate currency mismatch risks.",
-     "at": "2026-12-24T01:11:52.595Z"
+     "action": "Enjoy stable central bank refinancing anchors for domestic debt, but monitor commercial bank transmission of rates.",
+     "at": "2026-12-24T01:20:08.128Z"
     }
    }
   },
@@ -4475,41 +4563,39 @@
    "source": "BEAC",
    "url": "https://www.beac.int/",
    "drivers": {
-    "at": "2026-12-24T01:09:33.097Z",
+    "at": "2026-12-24T01:16:55.597Z",
     "chg": null,
-    "move": "Stable at 5.75% as central bank holds rates",
+    "move": "Stable at 5.75% as the central bank holds rates",
     "move_fr": "Stable à 5,75 % alors que la banque centrale maintient ses taux",
     "points": [
      {
-      "dir": "up",
-      "text": "The central bank kept its main policy rates unchanged at recent meetings."
+      "dir": "down",
+      "text": "BEAC kept its main policy rate unchanged at 4.5%"
      },
      {
       "dir": "up",
-      "text": "Regional growth forecasts were revised up slightly, supporting monetary stability."
+      "text": "Central bank raised regional growth forecast for 2026 to 3.2%"
      }
     ],
     "points_fr": [
      {
-      "dir": "up",
-      "text": "La banque centrale a maintenu ses principaux taux directeurs inchangés lors des récentes réunions."
+      "dir": "down",
+      "text": "La BEAC a maintenu son principal taux directeur inchangé à 4,5 %"
      },
      {
       "dir": "up",
-      "text": "Les prévisions de croissance régionale ont été légèrement révisées à la hausse, soutenant la stabilité monétaire."
+      "text": "La banque centrale a relevé sa prévision de croissance régionale pour 2026 à 3,2 %"
      }
     ],
-    "en": "The BEAC marginal lending rate is set directly by the central bank's monetary policy committee. Recent headlines show the bank chose to keep its key rates steady, citing regional economic conditions and growth forecasts. This keeps borrowing costs for local banks unchanged.",
-    "fr": "Le taux de prêt marginal de la BEAC est fixé directement par le comité de politique monétaire de la banque centrale. Les actualités récentes montrent que la banque a choisi de maintenir ses taux directeurs stables, invoquant les conditions économiques régionales et les prévisions de croissance. Cela maintient les coûts d'emprunt pour les banques locales inchangés.",
+    "en": "The BEAC kept its key interest rates steady, led by a 4.5% policy rate, while noting improved regional growth. For your XAF cash flows and borrowing costs, this means stability with no immediate change in monetary policy pressure.",
+    "fr": "La BEAC a maintenu ses taux directeurs stables, avec un taux directeur à 4,5 %, tout en constatant une croissance régionale améliorée. Pour vos flux en XAF et vos coûts d'emprunt, cela signifie de la stabilité sans pression immédiate de politique monétaire.",
     "tags": [
-     "Central Bank",
      "Interest Rates",
-     "CEMAC"
+     "Monetary Policy"
     ],
     "tags_fr": [
-     "Banque centrale",
      "Taux d'intérêt",
-     "CEMAC"
+     "Politique monétaire"
     ],
     "heads": [
      {
@@ -4534,22 +4620,24 @@
     "outlook": {
      "short": {
       "dir": "sideways",
-      "range": "5.75-5.75 %",
+      "base": "5.75",
+      "range": "5.75-5.75",
       "conf": "high",
-      "why": "BEAC monetary policy committee meets quarterly and recently opted to maintain policy rates amid stable reserves and growth projections."
+      "why": "BEAC held policy and marginal lending rates steady at recent meetings; no near-term monetary shifts expected."
      },
      "medium": {
       "dir": "sideways",
-      "range": "5.50-6.00 %",
+      "base": "5.75",
+      "range": "5.75-6.00",
       "conf": "medium",
-      "why": "Improving regional growth of 3.2% limits urgency to cut, while external reserve stabilization reduces pressure for immediate rate hikes."
+      "why": "Stable regional growth forecasts support monetary status quo, though sovereign banking risks bear monitoring."
      },
      "watch": [
-      "CEMAC foreign exchange reserve import cover dropping below 3 months",
-      "Substantial shift in regional inflation or BEAC policy rate changes"
+      "BEAC policy rate announcements",
+      "CEMAC regional commercial bank liquidity updates"
      ],
-     "action": "Maintain tight local XAF cash balances; high marginal lending costs mean relying on short-term bank liquidity will remain expensive.",
-     "at": "2026-12-24T01:11:52.595Z"
+     "action": "Maintain current local currency working capital lines at existing rates; no immediate need to restructure short-term XAF borrowing.",
+     "at": "2026-12-24T01:20:08.128Z"
     }
    }
   },
@@ -4571,41 +4659,31 @@
    "source": "IMARC",
    "url": "https://www.imarcgroup.com/pet-resin-price-trend",
    "drivers": {
-    "at": "2026-12-24T01:09:33.097Z",
+    "at": "2026-12-24T01:16:55.597Z",
     "chg": null,
-    "move": "Flat at 875 USD/t amid balanced global resin markets",
-    "move_fr": "Stable à 875 USD/t dans un contexte de marchés mondiaux de résine équilibrés",
+    "move": "Flat at 875 USD/t with no new market drivers",
+    "move_fr": "Stable à 875 USD/t sans nouveaux moteurs de marché",
     "points": [
      {
-      "dir": "down",
-      "text": "Resin buyers weighed potential trade risks and proposed tariffs heading into 2027."
-     },
-     {
       "dir": "up",
-      "text": "China's crude oil imports rebounded, providing underlying cost support for feedstock."
+      "text": "No clear news trigger, pointing to steady market equilibrium"
      }
     ],
     "points_fr": [
      {
-      "dir": "down",
-      "text": "Les acheteurs de résine ont évalué les risques commerciaux potentiels et les tarifs douaniers proposés pour 2027."
-     },
-     {
       "dir": "up",
-      "text": "Les importations de pétrole brut de la Chine ont rebondi, offrant un soutien de coût sous-jacent pour la matière première."
+      "text": "Aucun catalyseur d'actualité clair, suggérant un équilibre de marché stable"
      }
     ],
-    "en": "Virgin PET prices in China held steady as buyers weighed potential trade risks and tariffs heading into 2027. Meanwhile, upstream crude oil imports rebounded, but overall resin demand remained subdued, keeping prices range-bound.",
-    "fr": "Les prix du PET vierge en Chine sont restés stables alors que les acheteurs pesaient les risques commerciaux potentiels et les tarifs douaniers à l'approche de 2027. Pendant ce temps, les importations de pétrole brut en amont ont rebondi, mais la demande globale de résine est restée modérée, maintenant les prix dans une fourchette étroite.",
+    "en": "No clear news trigger. Prices held steady as supply and demand remained in balance without fresh market impulses.",
+    "fr": "Aucun catalyseur d'actualité clair. Les prix sont restés stables alors que l'offre et la demande sont restées en équilibre sans nouvelles impulsions de marché.",
     "tags": [
-     "Virgin PET",
-     "China",
-     "Feedstock"
+     "PET Resin",
+     "China Supply"
     ],
     "tags_fr": [
-     "PET vierge",
-     "Chine",
-     "Matière première"
+     "Résine PET",
+     "Offre Chine"
     ],
     "heads": [
      {
@@ -4630,22 +4708,24 @@
     "outlook": {
      "short": {
       "dir": "sideways",
-      "range": "860-890 USD/t",
-      "conf": "low",
-      "why": "Crude rebound is offset by subdued downstream demand and trade uncertainties, pinning export offers near current levels."
+      "base": "875",
+      "range": "860-890",
+      "conf": "medium",
+      "why": "Prices remain anchored with supply and demand in balance and absence of fresh macroeconomic catalysts."
      },
      "medium": {
-      "dir": "up",
-      "range": "850-930 USD/t",
+      "dir": "sideways",
+      "base": "875",
+      "range": "840-910",
       "conf": "low",
-      "why": "Rising feedstock costs and potential pre-emptive restocking ahead of tariff implementations could push prices moderately higher."
+      "why": "Lack of historical trend data and flat spot markers suggest range-bound trading barring feedstock cost shocks."
      },
      "watch": [
-      "Upstream paraxylene (PX) and PTA spread expansions in Asia",
-      "Implementation of new tariffs or shifts in US-China trade policy"
+      "Asian paraxylene and MEG feedstock costs",
+      "Chinese export demand and ocean freight rate shifts"
      ],
-     "action": "Secure 1-2 months of forward packaging needs now in USD to hedge potential feedstock price increases.",
-     "at": "2026-12-24T01:11:52.595Z"
+     "action": "Cover near-term import requirements at spot; avoid locking long-term contracts while Asian virgin PET consolidates.",
+     "at": "2026-12-24T01:20:08.128Z"
     }
    }
   },
@@ -4667,41 +4747,31 @@
    "source": "IMARC",
    "url": "https://www.imarcgroup.com/pet-resin-price-trend",
    "drivers": {
-    "at": "2026-12-24T01:09:33.097Z",
+    "at": "2026-12-24T01:16:55.597Z",
     "chg": null,
-    "move": "Flat at 1,281 USD/t as European resin markets await 2027 risks",
-    "move_fr": "Stable à 1 281 USD/t alors que les marchés européens de la résine attendent les risques de 2027",
+    "move": "Flat at 1281 USD/t in quiet regional trading",
+    "move_fr": "Stable à 1281 USD/t dans un marché régional calme",
     "points": [
      {
-      "dir": "down",
-      "text": "Resin buyers adopted a cautious stance, weighing risks heading into 2027."
-     },
-     {
       "dir": "up",
-      "text": "Regulatory discussions around chemical restrictions kept supply chain costs in focus."
+      "text": "No clear news trigger, reflecting quiet regional trading conditions"
      }
     ],
     "points_fr": [
      {
-      "dir": "down",
-      "text": "Les acheteurs de résine ont adopté une position prudente, évaluant les risques à l'approche de 2027."
-     },
-     {
       "dir": "up",
-      "text": "Les discussions réglementaires autour des restrictions chimiques ont maintenu l'attention sur les coûts de la chaîne d'approvisionnement."
+      "text": "Aucun catalyseur d'actualité clair, reflétant des conditions d'échange régionales calmes"
      }
     ],
-    "en": "European virgin PET prices showed little movement as market participants assessed upcoming regulatory pressures and trade policies. Demand remained cautious as processors balanced inventory risks ahead of the new year.",
-    "fr": "Les prix du PET vierge européen ont peu évolué alors que les acteurs du marché évaluaient les pressions réglementaires à venir et les politiques commerciales. La demande est restée prudente alors que les transformateurs équilibraient les risques de stocks avant la nouvelle année.",
+    "en": "No clear news trigger. European virgin PET held its ground as trading volumes remained subdued.",
+    "fr": "Aucun catalyseur d'actualité clair. Le PET vierge européen a maintenu ses niveaux alors que les volumes d'échanges sont restés modérés.",
     "tags": [
-     "Virgin PET",
-     "Europe",
-     "Regulation"
+     "PET Resin",
+     "Europe Supply"
     ],
     "tags_fr": [
-     "PET vierge",
-     "Europe",
-     "Régulation"
+     "Résine PET",
+     "Offre Europe"
     ],
     "heads": [
      {
@@ -4726,22 +4796,24 @@
     "outlook": {
      "short": {
       "dir": "sideways",
-      "range": "1260-1300 USD/t",
-      "conf": "low",
-      "why": "Muted regional converter activity and cautious inventory positioning ahead of year-end keep domestic offers strictly range-bound."
+      "base": "1281",
+      "range": "1260-1300",
+      "conf": "medium",
+      "why": "Subdued trading volumes have kept European virgin PET holding ground without clear directional momentum."
      },
      "medium": {
-      "dir": "sideways",
-      "range": "1230-1330 USD/t",
+      "dir": "down",
+      "base": "1250",
+      "range": "1200-1310",
       "conf": "low",
-      "why": "Weak industrial demand balances against high operating costs and potential safeguard measures on imported material."
+      "why": "Soft regional demand and cheaper import alternatives could pressure European spot markers lower over the quarter."
      },
      "watch": [
-      "Outcome of UK and European safeguard trade investigations",
-      "European energy prices and operating rate cuts at domestic resin plants"
+      "European PET import parity levels vs. Asia",
+      "Bottler demand recovery in EU spring beverage markets"
      ],
-     "action": "Compare Asian CFR landed costs against European quotes, exploiting the XAF/EUR peg stability only if EU premia compress.",
-     "at": "2026-12-24T01:11:52.595Z"
+     "action": "Keep European procurement spot-based to capture potential downside drift as demand recovery remains sluggish.",
+     "at": "2026-12-24T01:20:08.128Z"
     }
    }
   },
@@ -4765,41 +4837,31 @@
    "source": "Argus Media",
    "url": "https://view.argusmedia.com/rs/584-BUW-606/images/CHE-Sample-CN-Argus-Recycled-Polymers.pdf?version=0",
    "drivers": {
-    "at": "2026-12-24T01:09:33.097Z",
+    "at": "2026-12-24T01:16:55.597Z",
     "chg": null,
-    "move": "Steady at 1,400 EUR/t amid robust recycled packaging demand",
-    "move_fr": "Stable à 1 400 EUR/t dans un contexte de demande soutenue d'emballages recyclés",
+    "move": "Flat at 1400 EUR/t amid steady market conditions",
+    "move_fr": "Stable à 1400 EUR/t dans des conditions de marché stables",
     "points": [
      {
       "dir": "up",
-      "text": "Recycled PET usage hit record highs, driving steady demand for food-grade pellets."
-     },
-     {
-      "dir": "down",
-      "text": "Declining water bottle collection rates created supply tightness for recyclers."
+      "text": "No clear news trigger, indicating balanced pellet supply and demand"
      }
     ],
     "points_fr": [
      {
       "dir": "up",
-      "text": "L'utilisation de PET recyclé a atteint des niveaux record, stimulant une demande soutenue de pellets de qualité alimentaire."
-     },
-     {
-      "dir": "down",
-      "text": "La baisse des taux de collecte des bouteilles d'eau a créé des tensions sur l'approvisionnement des recycleurs."
+      "text": "Aucun catalyseur d'actualité clair, indiquant une offre et une demande de granulés équilibrées"
      }
     ],
-    "en": "Northwest European food-grade recycled PET pellet prices remained firm. Record high use of recycled plastics supported values despite tighter domestic bottle collection rates and ongoing trade safeguard debates.",
-    "fr": "Les prix des pellets de PET recyclé de qualité alimentaire du Nord-Ouest de l'Europe sont restés fermes. L'utilisation record de plastiques recyclés a soutenu les valeurs malgré des taux de collecte de bouteilles domestiques plus stricts et des débats continus sur les mesures de sauvegarde commerciale.",
+    "en": "No clear news trigger. Pellet prices remained unchanged as buyers and sellers awaited fresh market signals.",
+    "fr": "Aucun catalyseur d'actualité clair. Les prix des granulés sont restés inchangés alors que les acheteurs et vendeurs attendaient de nouveaux signaux.",
     "tags": [
      "rPET Pellets",
-     "Europe",
-     "Sustainability"
+     "Europe Markets"
     ],
     "tags_fr": [
-     "Pellets rPET",
-     "Europe",
-     "Durabilité"
+     "Granulés rPET",
+     "Marchés européens"
     ],
     "heads": [
      {
@@ -4824,22 +4886,24 @@
     "outlook": {
      "short": {
       "dir": "sideways",
-      "range": "1380-1420 EUR/t",
-      "conf": "low",
-      "why": "Record circular packaging demand counteracts sluggish virgin polymer sentiment, keeping pellet values steady near 1400 EUR/t."
+      "base": "1400",
+      "range": "1380-1420",
+      "conf": "medium",
+      "why": "Pellet prices unchanged with buyers and sellers awaiting fresh market signals amid balanced near-term trade."
      },
      "medium": {
       "dir": "up",
-      "range": "1370-1460 EUR/t",
+      "base": "1420",
+      "range": "1370-1470",
       "conf": "low",
-      "why": "Declining collection rates for feedstock bottles and strict mandate targets will exacerbate structural shortages over the quarter."
+      "why": "Tighter packaging regulations and virgin supply deficits will gradually underpin recycled pellet valuations."
      },
      "watch": [
-      "Post-consumer bottle bale collection yields in NW Europe",
-      "Regulatory enforcement deadlines under EU packaging and packaging waste rules"
+      "PPWR regulatory implementation updates in Europe",
+      "Virgin-to-rPET price spread developments"
      ],
-     "action": "Consider locking quarterly EUR supply contracts early to guarantee bottle-grade material availability without foreign exchange risk against XAF.",
-     "at": "2026-12-24T01:11:52.595Z"
+     "action": "Secure quarterly volume commitments now to hedge against structural regulatory-driven rPET price inflation.",
+     "at": "2026-12-24T01:20:08.128Z"
     }
    }
   },
@@ -4863,41 +4927,39 @@
    "source": "Argus Media",
    "url": "https://www.argusmedia.com/en/news-and-insights/latest-market-news/2798903-nwe-vpet-outstrips-rpet-for-first-time-in-2-years",
    "drivers": {
-    "at": "2026-12-24T01:09:33.097Z",
+    "at": "2026-12-24T01:16:55.597Z",
     "chg": null,
-    "move": "Balanced at 970 EUR/t with steady demand for recycled feedstock",
-    "move_fr": "Équilibré à 970 EUR/t avec une demande soutenue de matière première recyclée",
+    "move": "Steady at 970 EUR/t despite tightening packaging regulations",
+    "move_fr": "Stable à 970 EUR/t malgré le durcissement des réglementations sur l'emballage",
     "points": [
      {
       "dir": "up",
-      "text": "Strong structural demand for recycled materials supported flake price levels."
+      "text": "Analysis shows domestic supply of high-quality plastics falling short of targets"
      },
      {
-      "dir": "down",
-      "text": "Weaker domestic collection rates for post-consumer bottles kept supply constrained."
+      "dir": "up",
+      "text": "Global demand for recycled plastics boosted by tighter virgin supply"
      }
     ],
     "points_fr": [
      {
       "dir": "up",
-      "text": "La forte demande structurelle de matériaux recyclés a soutenu le niveau des prix des flocons."
+      "text": "L'analyse montre que l'offre intérieure de plastiques de haute qualité n'atteint pas les objectifs"
      },
      {
-      "dir": "down",
-      "text": "Des taux de collecte domestique plus faibles pour les bouteilles post-consommation ont maintenu l'offre sous contrainte."
+      "dir": "up",
+      "text": "La demande mondiale de plastiques recyclés est stimulée par une offre de vierge plus tendue"
      }
     ],
-    "en": "NW Europe rPET flake prices held stable. Strong structural demand for sustainable packaging helped offset headwinds from tighter virgin resin supply dynamics and regulatory targets.",
-    "fr": "Les prix des flocons de rPET du Nord-Ouest de l'Europe se sont maintenus stables. La forte demande structurelle pour les emballages durables a contribué à compenser les vents contraires liés aux dynamiques d'offre de résine vierge plus strictes et aux objectifs réglementaires.",
+    "en": "Flake prices held stable while broader headlines pointed to upcoming supply shortfalls under new packaging targets. For your packaging costs, recycled material demand remains firm against virgin alternatives.",
+    "fr": "Les prix des paillettes sont restés stables tandis que les actualités globales ont souligné de futures pénuries d'offre liées aux nouveaux objectifs d'emballage. Pour vos coûts d'emballage, la demande en matière recyclée reste ferme face aux alternatives vierges.",
     "tags": [
      "rPET Flakes",
-     "Europe",
-     "Recycling"
+     "Recycling Trends"
     ],
     "tags_fr": [
-     "Flocons rPET",
-     "Europe",
-     "Recyclage"
+     "Paillettes rPET",
+     "Tendances du recyclage"
     ],
     "heads": [
      {
@@ -4922,22 +4984,24 @@
     "outlook": {
      "short": {
       "dir": "sideways",
-      "range": "950-990 EUR/t",
-      "conf": "low",
-      "why": "Tight virgin competition prevents price increases, while solid underlying recycling demand firmly supports the 970 EUR/t level."
+      "base": "970",
+      "range": "950-990",
+      "conf": "medium",
+      "why": "Flake prices stable, supported by firm demand for recycled alternatives despite quiet broader spot trade."
      },
      "medium": {
-      "dir": "sideways",
-      "range": "930-1020 EUR/t",
-      "conf": "low",
-      "why": "Structural shortfalls in high-quality polyolefin/PET recyclate provide a firm floor, though weak virgin prices cap upside."
+      "dir": "up",
+      "base": "990",
+      "range": "940-1040",
+      "conf": "medium",
+      "why": "Upcoming supply shortfalls under new packaging targets keep collection feedstock tight and prices supported."
      },
      "watch": [
-      "Price delta between virgin PET and hot-washed clear flake",
-      "Scrap bale procurement costs across continental Europe"
+      " European post-consumer bottle collection rates",
+      "Export demand trends for rPET from Americas"
      ],
-     "action": "Maintain short forward cover of 30-45 days, purchasing on index-linked terms to track competitive virgin resin pricing.",
-     "at": "2026-12-24T01:11:52.595Z"
+     "action": "Lock in bilateral supply agreements for flakes now to protect against tightening feedstock availability ahead of regulatory deadlines.",
+     "at": "2026-12-24T01:20:08.128Z"
     }
    }
   }
@@ -7344,6 +7408,13 @@
      "url": "https://en.wikipedia.org/wiki/Charbel_Makhlouf"
     },
     {
+     "year": 2012,
+     "text": "Ibrahim Tannous, Lebanese general (born 1929)",
+     "kind": "died",
+     "md": "12-26",
+     "url": "https://en.wikipedia.org/wiki/Ibrahim_Tannous"
+    },
+    {
      "year": 2013,
      "text": "Mohamad Chatah, Lebanese economist and politician, Lebanese Minister of Finance (born 1951)",
      "kind": "died",
@@ -7406,25 +7477,25 @@
    "congo": [],
    "lebanon": [
     {
-     "year": 1898,
-     "text": "Charbel Makhluf, Lebanese priest and saint (born 1828)",
-     "kind": "died",
-     "md": "12-24",
-     "url": "https://en.wikipedia.org/wiki/Charbel_Makhlouf"
-    },
-    {
-     "year": 2013,
-     "text": "Mohamad Chatah, Lebanese economist and politician, Lebanese Minister of Finance (born 1951)",
-     "kind": "died",
-     "md": "12-27",
-     "url": "https://en.wikipedia.org/wiki/Mohamad_Chatah"
-    },
-    {
-     "year": 1947,
-     "text": "Abdallah Naaman / عبد الله نعمان, écrivain et historien libanais.",
+     "year": 1935,
+     "text": "Samira Tawfiq, chanteuse et actrice libanaise.",
      "kind": "born",
-     "md": "12-27",
-     "url": "https://fr.wikipedia.org/wiki/Abdallah_Naaman"
+     "md": "12-25",
+     "url": "https://fr.wikipedia.org/wiki/Samira_Tawfik"
+    },
+    {
+     "year": 1926,
+     "text": "Paul Guiragossian, peintre libanais († 20 novembre 1993).",
+     "kind": "born",
+     "md": "12-25",
+     "url": "https://fr.wikipedia.org/wiki/Paul_Guiragossian"
+    },
+    {
+     "year": 1925,
+     "text": "Linda Matar, militante libanaise des droits des femmes († 2 février 2023).",
+     "kind": "born",
+     "md": "12-25",
+     "url": "https://fr.wikipedia.org/wiki/Linda_Matar"
     }
    ]
   },
@@ -7432,7 +7503,7 @@
    "world": [
     {
      "year": 1999,
-     "text": "Jihadists linked to al-Qaeda hijacked Indian Airlines Flight 814 to force the release of Islamist figures held in prison in India.",
+     "text": "اختطف جهاديون مرتبطون بتنظيم القاعدة رحلة الخطوط الجوية الهندية رقم 814 لإجبارهم على إطلاق سراح الشخصيات الإسلامية المحتجزة في السجون في الهند.",
      "url": "https://en.wikipedia.org/wiki/Jihadism",
      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Shahada_green.svg/1920px-Shahada_green.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
      "place": {
@@ -7444,7 +7515,7 @@
     },
     {
      "year": 1979,
-     "text": "The Soviet government deployed troops in Afghanistan, starting the Soviet–Afghan War.",
+     "text": "نشرت الحكومة السوفيتية قوات في أفغانستان، لتبدأ الحرب السوفيتية الأفغانية.",
      "url": "https://en.wikipedia.org/wiki/Soviet%E2%80%93Afghan_War",
      "img": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Mortar_attack_on_Shigal_Tarna_garrison%2C_Kunar_Province%2C_87.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
      "place": {
@@ -7456,7 +7527,7 @@
     },
     {
      "year": 1973,
-     "text": "The U.S. Congress granted home rule to Washington, D.C., allowing the residents to elect their own mayor and a city council.",
+     "text": "منح الكونجرس الأمريكي الحكم الداخلي لواشنطن العاصمة، مما سمح للمقيمين بانتخاب عمدة بلديتهم ومجلس المدينة.",
      "url": "https://en.wikipedia.org/wiki/United_States_Congress",
      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Greater_coat_of_arms_of_the_United_States.svg/500px-Greater_coat_of_arms_of_the_United_States.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
      "place": {
@@ -7468,7 +7539,7 @@
     },
     {
      "year": 1968,
-     "text": "Apollo 8, with the astronauts Jim Lovell, William Anders and Frank Borman on board, became the first human spaceflight to reach and orbit the Moon (Earthrise pictured).",
+     "text": "أصبحت رحلة أبولو 8، وعلى متنها رواد الفضاء جيم لوفيل وويليام أندرس وفرانك بورمان، أول رحلة فضائية بشرية تصل إلى القمر وتدور حوله (في صورة شروق الأرض).",
      "url": "https://en.wikipedia.org/wiki/Apollo_8",
      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/NASA-Apollo8-Dec24-Earthrise.jpg/330px-NASA-Apollo8-Dec24-Earthrise.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
      "place": {
@@ -7483,14 +7554,21 @@
    "lebanon": [
     {
      "year": 1898,
-     "text": "Charbel Makhluf, Lebanese priest and saint (born 1828)",
+     "text": "شربل مخلوف، كاهن وقديس لبناني (مواليد 1828)",
      "kind": "died",
      "md": "12-24",
      "url": "https://en.wikipedia.org/wiki/Charbel_Makhlouf"
     },
     {
+     "year": 2012,
+     "text": "إبراهيم طنوس، جنرال لبناني (مواليد 1929)",
+     "kind": "died",
+     "md": "12-26",
+     "url": "https://en.wikipedia.org/wiki/Ibrahim_Tannous"
+    },
+    {
      "year": 2013,
-     "text": "Mohamad Chatah, Lebanese economist and politician, Lebanese Minister of Finance (born 1951)",
+     "text": "محمد شطح، اقتصادي وسياسي لبناني، وزير المالية اللبناني (مواليد 1951)",
      "kind": "died",
      "md": "12-27",
      "url": "https://en.wikipedia.org/wiki/Mohamad_Chatah"
@@ -8232,7 +8310,7 @@
    "source": "TradingView",
    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNLWV5TG0tQ3VaMjJsdzN1bUczLUJOaHhES0JpQkVfeXFPaERMTnJJb0daSnpaUm14elpBcllSbmNHdXZqS0JqaTZxVkdzNUFkcXltdW4xYm95dVAyNXlBSU5MdW5BUEJnaVQwUUJzNVppTkxNMVMzaWx5WGlTZFpnN1BQVm5lNy03d0JmSFNsbHZLSVlvQWtvdVlZVjJ4ZFh1T1VhTXFnbXVJNGg1cF9SY2lVWGhmR1ZhWm5v?oc=5",
    "date": "2026-12-23T11:54:52.000Z",
-   "score": 1.7,
+   "score": 1.6,
    "img": "https://www.bing.com/th?id=ONUT.RvqVHfN-mYgPw5ijwseSBg&pid=News&w=900&h=1200&c=7&rs=1",
    "t": {
     "en": "London cocoa prices ease while sugar futures rise",
@@ -8323,22 +8401,7 @@
    }
   },
   {
-   "id": "n29-2026-12-23",
-   "cat": "cfo",
-   "lang": "en",
-   "title": "Canopy Growth Corporation (WEED) CFO to Depart January 15, 2027",
-   "source": "TradingView",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPMTJDVF9HdlFnQjRSaTdSRlJMMHBvVE9PSHlJTzZzUzM4YUphMXZwd1lRM0c5LW1fVW1TZVdlTUtucFFpQUxfaldmR3c4dXhzRm0xLVN5c1g1aFViRnhTdWZlNnBNbnZRTnpiQTJTLW5mX2haMkZsTDZCajRJNnE2VXNxVXhPQ0hNckdtRVNDdFdIX056U1RmY3B6Nk85Z25BV3VqUjljV0NBbnhWN3Y2TVpnQVA2ZjNJT01YSWlDOA?oc=5",
-   "date": "2026-12-23T22:00:00.000Z",
-   "score": 1.7,
-   "t": {
-    "en": "Canopy Growth Corporation (WEED) CFO to Depart January 15, 2027",
-    "fr": "Canopy Growth Corporation (WEED) CFO to Depart January 15, 2027",
-    "ar": "Canopy Growth Corporation (WEED) CFO to Depart January 15, 2027"
-   }
-  },
-  {
-   "id": "n30-2026-12-22",
+   "id": "n29-2026-12-22",
    "cat": "lebanon",
    "lang": "fr",
    "title": "Diaspora libanaise d’Afrique : les dépôts bancaires et le Sud au premier plan",
@@ -8354,22 +8417,7 @@
    }
   },
   {
-   "id": "n31-2026-12-22",
-   "cat": "lebanon",
-   "lang": "fr",
-   "title": "Affaire offre d’emploi pour « candidats libanais uniquement » : voici ce qu’en dit le ministère ivoirien de l’Emploi",
-   "source": "7INFO.CI",
-   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQS3Z2THpRbkZQSUtDQmtySmNkSjJ2b0NwallVWE5kUWV6UEdvTDZHLXpLTkQ3WGZSX0pQMFZFSXVYMG4tWHhPQ3RYeGk1WDlJTkRUOV9XYm92UzZRMzV5ZlRGdlFyT3ZDYmF6OWZ6LVBwMnJqQkgwRjFCeURmZk9qTzV1aTJfZkdXZDhKUUNMT2hoWmhjQUUybFBYQXYtVTZfZmFUUWczVlFNRldkQ0xfaDNGZ0ZMd0xPWWlsMEZmbmhfb2p3ZHg4azJjYmg1bkFUa2Mya2tZTEc1UQ?oc=5",
-   "date": "2026-12-22T09:21:00.000Z",
-   "score": 1.5,
-   "t": {
-    "fr": "Affaire offre d’emploi pour « candidats libanais uniquement » : voici ce qu’en dit le ministère ivoirien de l’Emploi",
-    "en": "Job offer case for “Lebanese candidates only”: here is what the Ivorian Ministry of Employment says",
-    "ar": "حالة عرض العمل لـ \"المرشحين اللبنانيين فقط\": هذا ما تقوله وزارة العمل الإيفوارية"
-   }
-  },
-  {
-   "id": "n32-2026-12-23",
+   "id": "n30-2026-12-23",
    "cat": "tech",
    "lang": "en",
    "title": "US Stocks Rise as Key Inflation Print Cools, Nvidia Recovers",
@@ -8384,7 +8432,7 @@
    }
   },
   {
-   "id": "n33-2026-12-23",
+   "id": "n31-2026-12-23",
    "cat": "tech",
    "lang": "en",
    "title": "Wall St ends higher on Nvidia but trade choppy as inflation data spurs caution",
@@ -8405,7 +8453,7 @@
    }
   },
   {
-   "id": "n34-2026-12-23",
+   "id": "n32-2026-12-23",
    "cat": "tech",
    "lang": "en",
    "title": "Nvidia’s $70 billion investment spree in 2026 deepens AI companies’ reliance on chipmaker",
@@ -8426,7 +8474,7 @@
    }
   },
   {
-   "id": "n35-2026-12-23",
+   "id": "n33-2026-12-23",
    "cat": "tech",
    "lang": "en",
    "title": "Testing Africa’s Billion-Dollar Fintech Valuations (Marks or Prices?) | by Luke | Dec, 2026",
@@ -8441,29 +8489,7 @@
    }
   },
   {
-   "id": "n36-2026-12-23",
-   "cat": "tech",
-   "lang": "fr",
-   "title": "Banque mondiale : 490 millions de dollars pour le Sénégal",
-   "source": "Socialnetlink",
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQQ1BoSlhjOG9iMkV1YU9DNEpJcVJ4N09WTDFZTlVzWGhzMFRObTNQdGdoeVV0ak1LejV6S3Nia3d6YkUxSGxuVHFvMy0yTER2cVFJMzUzZEMyc3RvVTZEandoX2gyeC1kMTNGa05CbkYzeUhCbkUzeXBTVW9ZUHBrSEF5V3pHSUpla0JSeVFGOVJWTklnRjlJSzRkb3lfQ0RDbFlaU1RB?oc=5",
-   "date": "2026-12-23T10:25:51.000Z",
-   "score": 2.6,
-   "desc": "La Banque mondiale a approuvé le 22 décembre 400 millions de dollars d’appui budgétaire et 90 millions pour les filets sociaux au Sénégal.",
-   "img": "https://www.bing.com/th?id=ONUT.6EceCQRjK7vbcLQsYdOddA&pid=News&w=900&h=1200&c=7&rs=1",
-   "t": {
-    "fr": "Banque mondiale : 490 millions de dollars pour le Sénégal",
-    "en": "Banque mondiale : 490 millions de dollars pour le Sénégal",
-    "ar": "Banque mondiale : 490 millions de dollars pour le Sénégal"
-   },
-   "d": {
-    "fr": "La Banque mondiale a approuvé le 22 décembre 400 millions de dollars d’appui budgétaire et 90 millions pour les filets sociaux au Sénégal.",
-    "en": "La Banque mondiale a approuvé le 22 décembre 400 millions de dollars d’appui budgétaire et 90 millions pour les filets sociaux au Sénégal.",
-    "ar": "La Banque mondiale a approuvé le 22 décembre 400 millions de dollars d’appui budgétaire et 90 millions pour les filets sociaux au Sénégal."
-   }
-  },
-  {
-   "id": "n37-2026-12-24",
+   "id": "n34-2026-12-24",
    "cat": "tech",
    "lang": "en",
    "title": "Sam Altman calls for federal limits on AI intelligence after OpenAI’s own agents go rogue",
@@ -8484,7 +8510,7 @@
    }
   },
   {
-   "id": "n38-2026-12-23",
+   "id": "n35-2026-12-23",
    "cat": "tech",
    "lang": "en",
    "title": "SK Hynix says it will invest $10 billion in AI, semiconductors",
@@ -8505,7 +8531,7 @@
    }
   },
   {
-   "id": "n39-2026-12-23",
+   "id": "n36-2026-12-23",
    "cat": "tech",
    "lang": "en",
    "title": "Apple can lean on others' AI spending, says Maxim Group's Tom Forte",
@@ -8513,33 +8539,22 @@
    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPaE9zZWdVYXJRZ04xeVpaeGxoalgxSEo2dUlSTnFLZ3FTWjlGTmtYUDAxT1NfOEV1dkZ5WHJjeXJPWGppTERXUmFlT1FvUGpnMkRpSldWMEFWVHR2N2lUakxsWVZhSnBCWG9FLUcxcExjQTR2VWpLblhjcWFqM29iU0ZNbHByUTUyYnJ1V3doR2R5RlhHVzdWV1E2RlFvQzd0NWdzUkZOWkl5dkU?oc=5",
    "date": "2026-12-23T22:13:14.000Z",
    "score": 2.5,
-   "desc": "Tom Forte, Maxim Group managing director, joins &#x27;Closing Bell Overtime&#x27; to talk Apple&#x27;s positioning in the AI race.",
    "img": "https://image.cnbcfm.com/api/v1/image/108577048-17980632601798063257-50429862999-1080pnbcnews.jpg?v=1798063259&w=1920&h=1080",
    "t": {
     "en": "Apple can lean on others' AI spending, says Maxim Group's Tom Forte",
-    "fr": "Apple can lean on others' AI spending, says Maxim Group's Tom Forte",
-    "ar": "Apple can lean on others' AI spending, says Maxim Group's Tom Forte"
-   },
-   "d": {
-    "en": "Tom Forte, Maxim Group managing director, joins &#x27;Closing Bell Overtime&#x27; to talk Apple&#x27;s positioning in the AI race.",
-    "fr": "Tom Forte, Maxim Group managing director, joins &#x27;Closing Bell Overtime&#x27; to talk Apple&#x27;s positioning in the AI race.",
-    "ar": "Tom Forte, Maxim Group managing director, joins &#x27;Closing Bell Overtime&#x27; to talk Apple&#x27;s positioning in the AI race."
+    "fr": "Apple peut s'appuyer sur les dépenses des autres en matière d'IA, déclare Tom Forte du groupe Maxim",
+    "ar": "يقول توم فورتي، من مجموعة مكسيم، إن شركة آبل يمكنها الاعتماد على إنفاق الآخرين على الذكاء الاصطناعي"
    }
   }
  ],
  "log": [
   "te soyoil: price sentence not found (using fallback)",
-  "bev: 136/256 on topic",
-  "cfo: 57/108 on topic",
-  "photos: 33/43 {\"cached\":29,\"empty\":13,\"gnsig\":6,\"gnpage\":\"<!doctype html><html lang=\\\"en-US\\\" dir=\\\"ltr\\\"><head><base href\",\"othersrc\":13,\"nomatch\":19}",
-  "translate: Google unavailable, using MyMemory",
-  "translated 0 new, reused 37, of 43",
-  "dedupe: 3 duplicates removed, 4 re-filed by region",
-  "on this day en 12/25: 429 https://en.wikipedia.org/api/rest_v1/feed/onthisday/all/12/25",
-  "on this day en 12/26: 429 https://en.wikipedia.org/api/rest_v1/feed/onthisday/all/12/26",
-  "on this day fr 12/25: 429 https://fr.wikipedia.org/api/rest_v1/feed/onthisday/all/12/25",
-  "on this day fr 12/26: 429 https://fr.wikipedia.org/api/rest_v1/feed/onthisday/all/12/26",
-  "edition kept (6.6 h old)"
+  "bev: 136/253 on topic",
+  "cfo: 59/106 on topic",
+  "photos: 33/42 {\"cached\":31,\"gnsig\":4,\"gnpage\":\"<!doctype html><html lang=\\\"en-US\\\" dir=\\\"ltr\\\"><head><base href\",\"empty\":10,\"othersrc\":10,\"nomatch\":19}",
+  "translated 6 new, reused 36, of 42",
+  "dedupe: 5 duplicates removed, 4 re-filed by region",
+  "edition kept (6.7 h old)"
  ],
  "gn_cache": {
   "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQcDNlMmZEWVJXSDgtMXdwckt4S0RET3ZiS3UtY0tUSEVMNnc1bG9ZMXJMWVNVeVF2bkpDZDR5cjlUMEhUam5fUTR1VlFUdC1lZzdPTW4xeDZURkhvd3F3bkhOck9aeTI2bG9oemNUdTNOMGFrNTk3ekhHUmpReG1QTk51VFBYUkZOVndr?oc=5": {
@@ -8550,7 +8565,7 @@
   "https://news.google.com/rss/articles/CBMijwFBVV95cUxQa1V5c2ZpSHU4bDlqQXVFa1llal8waENaNjAxamdSV0x2YUcxOHZFVEJ3bWFmSlY1VE5MQW14Qk1IR0gxMmxjckZNeEhmWGNsRFlwcnFIZWFGQzdsWmM0bDVVUXB2dmRTMTFVN3dUeHpDdEM2RFEyUFdzTk5kUFpzc2Z1QXZRTzVVamxuSGlCZw?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798074221660
+   "at": 1798074925734
   },
   "https://news.google.com/rss/articles/CBMiswFBVV95cUxPMnpJc0hDZGFCdFJpSl8yXzQxaE9jMV93RzlXVGNNYjFrc3FPZ1ZzOWpwQXlsYmRWa2lnLVZJS2JzUVcxcl9xazk5SnhNeUpRVkZXWlBLUS1wTldnR2pLYUZzQ0FzYWlDZW5tT1U3Sm9WUFNRRTJLbEoxLTU2WjZacWhoX2RxcmNJQmMySjBVTjFsckxZODRRRUc0c1JrRWFUVVlHNTAyYVcyOS15akdVa2tkSQ?oc=5": {
    "v": 2,
@@ -8610,7 +8625,7 @@
   "https://news.google.com/rss/articles/CBMiygFBVV95cUxQUTZBVFBwYTZ2eHRLejdGVTRWME9OZ2JkbnVHR3hHcENRS0NSQXZRdG5sZHkwQ1RzLTVEU0N6NjNvVTB5UlpiLWROdFRwS3VWblZPaEVURVBlQmFZaXIyYUdzdEp6Rm5KaG1NWGx6aUwxQzNablVPU2dJcW5QOXZuTkhqVk1tUzFBdjAyNWNBM1lidVJWYlR2QWFfX3ZMVVVxZ2JCdEpJU2hVTjEtZjRKYWUzR0hnVnFzd0JNdW0tcmlJWXNmVTc4VUFB?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798074221742
+   "at": 1798074925858
   },
   "https://news.google.com/rss/articles/CBMizgFBVV95cUxPSWFFMnFSUXBRVXV3d0I0Um05Uy1zOHQwcFZHTDdWU2Y4MXpHSnlUbDVHQi1hbEZVam5vNlFZNldrU09jNGZTenluRW9UbEVvU1FSOWxQTDI3YjFRZlRxY3VKSXJpbnBCSXM0cmpHQ1RiTTdZUk5UTXV5YWdiNFJXcHk1azk2aVRac2FjX1NSazJyS2s0MGd0Y0RyRURXMzVnTDlDUGhsTUFrNkYta1pHVGZTNWtBZzFtNS01QnhlN0lWTnlTcmJ2aGtMWFNkdw?oc=5": {
    "v": 2,
@@ -8670,12 +8685,12 @@
   "https://news.google.com/rss/articles/CBMiuwFBVV95cUxORmxjSTk4UFRicG5UX0h6N2xsaHpWbW5EMEJlRExla214dFBlZlF2UUVPal8yYWxxRE1RVEowSzVvckRFZjMwTmE5a25XR0JSOGhBd05SUEZrNkt3Uk1iQms0b1JsNi1BLUVEUDl4ZVhkWkNaeGNUZGE0bTZGMnI2U3d0X3VqUUtwa1Jxb0I0WHJWMV9rNlFjUC1pQjNOVjRpbHBwTElsMG5tVEhibU9vb0IzLXpfOEpTV1hr?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798074222093
+   "at": 1798074926218
   },
   "https://news.google.com/rss/articles/CBMiswFBVV95cUxNRUhpeThsd3hGdlZrMUZ2OUFTZk5QUlM2OWIzTlRpN2VEYWNjTlVrRlctNUxoQURlcnh6WWJGbHlYUXQ5eVkyNG5wclRXZXl4MUJLVWQ3RHozSGZHQVdxdDZ3V3BlQ01kVDdnZVpWZFdLSHlZVE9ydE5DZG9JcEZiTWpPM25JUkZYSHBveWhtb1VsVW5VVHFFNTBLY0xBa3BTMzFVODJ1Wi1aZGRSa2F0QThkZw?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798074222228
+   "at": 1798074926326
   },
   "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQN25rWGM5UlRvMXk1MmtITm5qT2ZCN2dRVEtudW1VSmpnbHRLTFlLTjU1THNybXBjQmM0TTh5M0p4WkRtcE5rck9XTlpjRGFtYldMRmx3RFNkd0xVQ2N6eXVSQ19qNkRlVFVZS0lfLXhDbVRTOUlhd3dETDhUR1dDUW9Objc3NEJPZ3ZSYVpLYkVKRnRqYXo2cHJJVXJWcTNKS2Znd09IbHc3YmhsckxxOWtRa2lEX2dp?oc=5": {
    "v": 2,
@@ -8685,27 +8700,17 @@
   "https://news.google.com/rss/articles/CBMimwFBVV95cUxOLWR5RWIyWGd5V1JIdGpwNUJ6U1VjNHpyTFF2ajBMZ1Y5V2hxbWxvQWZzS1Z3RzV4SDdZa19FX2tpaWRKYWM5clZJakRkY2owNXpTQTVOTzduZ3RuNnNEY3V0SjA0bVFROEhySTBSbk9aaDNjbUZTdlhQekxjLWVxeGs3bkozTmhXNTJBNXRnZDB3MXJ3Q294WF9NSQ?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798074222226
-  },
-  "https://news.google.com/rss/articles/CBMivwFBVV95cUxPMTJDVF9HdlFnQjRSaTdSRlJMMHBvVE9PSHlJTzZzUzM4YUphMXZwd1lRM0c5LW1fVW1TZVdlTUtucFFpQUxfaldmR3c4dXhzRm0xLVN5c1g1aFViRnhTdWZlNnBNbnZRTnpiQTJTLW5mX2haMkZsTDZCajRJNnE2VXNxVXhPQ0hNckdtRVNDdFdIX056U1RmY3B6Nk85Z25BV3VqUjljV0NBbnhWN3Y2TVpnQVA2ZjNJT01YSWlDOA?oc=5": {
-   "v": 2,
-   "img": null,
-   "at": 1798074223036
+   "at": 1798074926333
   },
   "https://news.google.com/rss/articles/CBMingFBVV95cUxPWGhicmw4N0tVOGxveURJYzVCanI5UElJbVByVVZuWnZoSHU4R1l1dHM2Ulh0cE44WG02TkxLVEJoOUJjdXpIZC0yak1qMzVySHdCS1IweHpGb3JETWlDbEtSV3pHVnlvTmNGbm5EVlhLdHhnT1hFcGtESUUzbGIzUDdTLU9KRzdZUDVqTGtuaUFpb2lMREVnNEcyNktEQQ?oc=5": {
    "v": 2,
    "img": "https://libnanews.com/wp-content/uploads/2026/12/2018-11-11-tyr-avenue-senegal-diaspora-afrique-libnanews.png",
    "at": 1797982536981
   },
-  "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQS3Z2THpRbkZQSUtDQmtySmNkSjJ2b0NwallVWE5kUWV6UEdvTDZHLXpLTkQ3WGZSX0pQMFZFSXVYMG4tWHhPQ3RYeGk1WDlJTkRUOV9XYm92UzZRMzV5ZlRGdlFyT3ZDYmF6OWZ6LVBwMnJqQkgwRjFCeURmZk9qTzV1aTJfZkdXZDhKUUNMT2hoWmhjQUUybFBYQXYtVTZfZmFUUWczVlFNRldkQ0xfaDNGZ0ZMd0xPWWlsMEZmbmhfb2p3ZHg4azJjYmg1bkFUa2Mya2tZTEc1UQ?oc=5": {
-   "v": 2,
-   "img": null,
-   "at": 1798074222770
-  },
   "https://news.google.com/rss/articles/CBMitgFBVV95cUxOeGJVb081WDNBazR4R2h1TTB4UEY5QW1vcmVfX3JrN29PNHZNSWMwQ1FYeTlsQTRuc1BOZW9aOERkc2haQkIyVXNLaEZMSGJrYmQ1OWJieW1TdjZpZURZTGEyZWJyN2NuZnZCWGRMSnZfNzVRMWh6SjNJVmFaSFBGeFQwWTZGMTg0blVUMkprOEJick51cFpUSWlYNmV2N2xEVkVNek9ZS1ppbmpEVks0TzJQZ1lPUQ?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798074223126
+   "at": 1798074926873
   },
   "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNRkh3N2FNMUlBWm9nSTJVYlRjeUpiUGlZYm9BZ1ozVXhkMFFzRU02VFVzejBEYlBkMW40dFl4WUxvUEd4N25WVUttTGUzbE9nY0lLZkZPMFFqSWl4cVhWcVZHd1l4QW1scnNYREZJWkZmSUNocVkyeThEbUVEYmR4MEwwZVEwMGdyS2w4WTVuRTZkSmNsS1VWeVpOSWlNRWk0a3ZUMXRyRzlwVEE?oc=5": {
    "v": 2,
@@ -8720,12 +8725,7 @@
   "https://news.google.com/rss/articles/CBMitwFBVV95cUxOQTJlM3ZmQWpYaXB3SG9zZXdVQWQwWktDVFo3anFTMHRFNHd1QVo4Y0NwcmQ5T0JfOTZ2ZWs5VmZUNFJiMFdKRzk5WmZiWnd1a2JwajVPaFhnUGp6Tmt5bmFXb1B1Q3BMbVk1bUNUaEV3VFhtUmhaQkNlakJHLWQ3NlUxT2lCYVphT3JTMkItamJ6SWU3a20wNGlLX0JNRlkyRXJNNHAxcVNuWTlQNF8tampiSDBTNTg?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798074223293
-  },
-  "https://news.google.com/rss/articles/CBMipgFBVV95cUxQQ1BoSlhjOG9iMkV1YU9DNEpJcVJ4N09WTDFZTlVzWGhzMFRObTNQdGdoeVV0ak1LejV6S3Nia3d6YkUxSGxuVHFvMy0yTER2cVFJMzUzZEMyc3RvVTZEandoX2gyeC1kMTNGa05CbkYzeUhCbkUzeXBTVW9ZUHBrSEF5V3pHSUpla0JSeVFGOVJWTklnRjlJSzRkb3lfQ0RDbFlaU1RB?oc=5": {
-   "v": 2,
-   "img": "https://www.bing.com/th?id=ONUT.6EceCQRjK7vbcLQsYdOddA&pid=News&w=900&h=1200&c=7&rs=1",
-   "at": 1798074223477
+   "at": 1798074927425
   },
   "https://news.google.com/rss/articles/CBMiywFBVV95cUxPejZkdFN5YXZkWFhxdGJ6eEdKMFZqczBFb2Y4WWdpMVdiTk5Cc0FKaEtfUnJDQ1RTTHJyU3ZfdWh6Nm96ZjNIdF9UR2FNZm85NVVvcWxOR0NkNG5DWGQtRURXYmhZRnRnVFFnZmd6ZWhFQl9VU3VhVzhVNnJIT25VWWZseHlKRDZMbkZtcVBqakoxVTNTaXpiWGdLd3RzM3A3a3FJVU1haDVicXZCV1J2bW1vdk5ya2pFcnNNaUxFNTE1bERtanFnOEdiQQ?oc=5": {
    "v": 2,
