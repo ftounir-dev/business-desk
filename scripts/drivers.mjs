@@ -33,7 +33,7 @@ const ids = Object.keys(DQ).filter(id => item(B, id));
 const prev = Object.fromEntries(ids.map(id => [id, item(P, id) && item(P, id).drivers]).filter(([, d]) => d));
 
 const force = process.argv.includes("--force");
-const stale = force || ids.some(id => { const p = prev[id], m = item(B, id); return !p || !p.outlook || p.points === undefined || (p.outlook.short && p.outlook.short.base === undefined) || !p.outlook.reco || Date.now() - new Date(p.at || 0) > 6 * 36e5 || (p.chg != null && Math.abs((m.change_pct || 0) - p.chg) > 1); });
+const stale = force || ids.some(id => { const p = prev[id], m = item(B, id); return !p || !p.outlook || p.points === undefined || (p.outlook.short && p.outlook.short.base === undefined) || !p.outlook.reco || /XAF depreciat|depreciation of the XAF|weaker XAF/i.test(JSON.stringify(p.outlook.reco)) || Date.now() - new Date(p.at || 0) > 6 * 36e5 || (p.chg != null && Math.abs((m.change_pct || 0) - p.chg) > 1); });
 if (!stale) { for (const id of ids) item(B, id).drivers = prev[id]; await fs.writeFile(FILE, JSON.stringify(B, null, 1)); log("still fresh, kept"); process.exit(0); }
 
 // ---- Headlines ----
