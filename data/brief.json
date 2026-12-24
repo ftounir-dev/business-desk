@@ -47,7 +47,7 @@
   "translate": "google",
   "static_days": 87
  },
- "generated_at": "2026-12-24T06:50:43.655Z",
+ "generated_at": "2026-12-24T07:05:26.773Z",
  "follow": [
   "BEAC",
   "CEMAC",
@@ -72,8 +72,8 @@
  "summary_mode": "rules",
  "peg": 655.957,
  "fx": {
-  "eurusd": 1.0688328742980957,
-  "usdxaf": 613.7133463739764,
+  "eurusd": 1.0690613985061646,
+  "usdxaf": 613.5821580655618,
   "usdxaf_prev": 612.873739932368,
   "date": "2026-12-24"
  },
@@ -85,10 +85,10 @@
    "unit": "XAF per USD",
    "dp": 1,
    "cost": 1,
-   "value": 613.6477794253537,
+   "value": 613.5821580655618,
    "prev": 612.873739932368,
    "date": "2026-12-24",
-   "change_pct": 0.12629673006891995,
+   "change_pct": 0.11558957204984566,
    "series": [
     [
      "2026-11-25",
@@ -176,7 +176,7 @@
     ],
     [
      "2026-12-24",
-     613.6477794253537
+     613.5821580655618
     ]
    ],
    "source": "655.957 ÷ EUR/USD",
@@ -205,7 +205,7 @@
     ],
     [
      "2026-12-24",
-     613.7133463739764
+     613.5821580655618
     ]
    ],
    "drivers": {
@@ -300,10 +300,10 @@
    "unit": "USD per EUR",
    "dp": 4,
    "cost": -1,
-   "value": 1.0689470767974854,
+   "value": 1.0690613985061646,
    "prev": 1.070297122001648,
    "date": "2026-12-24",
-   "change_pct": -0.12613742262875816,
+   "change_pct": -0.11545611681851309,
    "series": [
     [
      "2026-11-25",
@@ -391,7 +391,7 @@
     ],
     [
      "2026-12-24",
-     1.0689470767974854
+     1.0690613985061646
     ]
    ],
    "long": [
@@ -1433,25 +1433,29 @@
     ],
     [
      "2026-12-24",
-     1.06895
+     1.06906
     ]
    ],
    "hist": {
     "w1": 0.2,
     "m1": -2.5,
-    "m3": -6.1,
+    "m3": -6,
     "m6": -6.3,
-    "y1": -8.8,
+    "y1": -8.7,
     "hi52": 1.2017642259597778,
     "lo52": 1.0671675205230713,
     "hi52_date": "2026-01-28",
     "lo52_date": "2026-12-17",
-    "ma20": 1.07993,
-    "ma50": 1.09931,
+    "ma20": 1.07994,
+    "ma50": 1.09932,
     "ma200": 1.14042,
     "vol_ann": 5.7,
     "y2": 2.7,
-    "since": "2024-12-24"
+    "since": "2024-12-24",
+    "hi3m": 1.13727,
+    "hi3m_date": "2026-09-28",
+    "lo3m": 1.06717,
+    "lo3m_date": "2026-12-17"
    },
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/EURUSD%3DX",
@@ -2702,8 +2706,12 @@
     "ma50": 97.273,
     "ma200": 96.2867,
     "vol_ann": 46.8,
-    "y2": 19.2,
-    "since": "2024-12-24"
+    "y2": 19.3,
+    "since": "2024-12-24",
+    "hi3m": 117.64,
+    "hi3m_date": "2026-10-30",
+    "lo3m": 83.17,
+    "lo3m_date": "2026-12-15"
    },
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/BZ%3DF",
@@ -2808,10 +2816,10 @@
    "unit": "USD/bbl",
    "dp": 2,
    "cost": 1,
-   "value": 80.73999786376953,
+   "value": 80.86000061035156,
    "prev": 81.29000091552734,
    "date": "2026-12-24",
-   "change_pct": -0.6765937330094896,
+   "change_pct": -0.528970722515576,
    "series": [
     [
      "2026-11-24",
@@ -2899,7 +2907,7 @@
     ],
     [
      "2026-12-24",
-     80.73999786376953
+     80.86000061035156
     ]
    ],
    "long": [
@@ -3941,7 +3949,7 @@
     ],
     [
      "2026-12-24",
-     80.74
+     80.86
     ]
    ],
    "hist": {
@@ -3954,12 +3962,16 @@
     "lo52": 55.9900016784668,
     "hi52_date": "2026-04-07",
     "lo52_date": "2026-01-07",
-    "ma20": 81.72,
-    "ma50": 88.33,
-    "ma200": 89.5448,
+    "ma20": 81.726,
+    "ma50": 88.3324,
+    "ma200": 89.5454,
     "vol_ann": 44.4,
-    "y2": 15.2,
-    "since": "2024-12-24"
+    "y2": 15.3,
+    "since": "2024-12-24",
+    "hi3m": 104.12,
+    "hi3m_date": "2026-10-30",
+    "lo3m": 76.08,
+    "lo3m_date": "2026-12-15"
    },
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/CL%3DF",
@@ -4064,10 +4076,10 @@
    "unit": "USD/oz",
    "dp": 0,
    "cost": 0,
-   "value": 3667.699951171875,
+   "value": 3670,
    "prev": 3618.60009765625,
    "date": "2026-12-24",
-   "change_pct": 1.3568742660297506,
+   "change_pct": 1.420436106687828,
    "series": [
     [
      "2026-11-24",
@@ -4155,7 +4167,7 @@
     ],
     [
      "2026-12-24",
-     3667.699951171875
+     3670
     ]
    ],
    "long": [
@@ -5197,25 +5209,29 @@
     ],
     [
      "2026-12-24",
-     3667.7
+     3670
     ]
    ],
    "hist": {
-    "w1": -1.8,
+    "w1": -1.7,
     "m1": 3,
     "m3": -15.1,
-    "m6": -10.5,
-    "y1": -18.6,
+    "m6": -10.4,
+    "y1": -18.5,
     "hi52": 5318.39990234375,
     "lo52": 3515.39990234375,
     "hi52_date": "2026-01-29",
     "lo52_date": "2026-11-20",
-    "ma20": 3702.43,
-    "ma50": 3850.26,
-    "ma200": 4280.77,
+    "ma20": 3702.54,
+    "ma50": 3850.3,
+    "ma200": 4280.78,
     "vol_ann": 25.9,
-    "y2": 39.2,
-    "since": "2024-12-24"
+    "y2": 39.3,
+    "since": "2024-12-24",
+    "hi3m": 4216.3,
+    "hi3m_date": "2026-10-09",
+    "lo3m": 3515.4,
+    "lo3m_date": "2026-11-20"
    },
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/GC%3DF",
@@ -5316,10 +5332,10 @@
    "unit": "USD/oz",
    "dp": 2,
    "cost": 0,
-   "value": 42.595001220703125,
+   "value": 42.654998779296875,
    "prev": 41.46099853515625,
    "date": "2026-12-24",
-   "change_pct": 2.735107029767536,
+   "change_pct": 2.8798154562731826,
    "series": [
     [
      "2026-11-24",
@@ -5407,7 +5423,7 @@
     ],
     [
      "2026-12-24",
-     42.595001220703125
+     42.654998779296875
     ]
    ],
    "long": [
@@ -6449,25 +6465,29 @@
     ],
     [
      "2026-12-24",
-     42.595
+     42.655
     ]
    ],
    "hist": {
-    "w1": -1.7,
-    "m1": 4.5,
-    "m3": -33.7,
-    "m6": -28.1,
-    "y1": -39.6,
+    "w1": -1.5,
+    "m1": 4.6,
+    "m3": -33.6,
+    "m6": -28,
+    "y1": -39.5,
     "hi52": 115.08000183105469,
     "lo52": 40.051998138427734,
     "hi52_date": "2026-01-26",
     "lo52_date": "2026-11-25",
-    "ma20": 43.3012,
-    "ma50": 47.6595,
-    "ma200": 62.9143,
+    "ma20": 43.3042,
+    "ma50": 47.6607,
+    "ma200": 62.9146,
     "vol_ann": 47.7,
-    "y2": 42.1,
-    "since": "2024-12-24"
+    "y2": 42.3,
+    "since": "2024-12-24",
+    "hi3m": 61.22,
+    "hi3m_date": "2026-09-28",
+    "lo3m": 40.052,
+    "lo3m_date": "2026-11-25"
    },
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/SI%3DF",
@@ -7802,7 +7822,11 @@
     "ma200": 68.3413,
     "vol_ann": 23.3,
     "y2": 47.9,
-    "since": "2024-12-24"
+    "since": "2024-12-24",
+    "hi3m": 69.58,
+    "hi3m_date": "2026-10-06",
+    "lo3m": 54.37,
+    "lo3m_date": "2026-12-15"
    },
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/ZL%3DF",
@@ -7877,8 +7901,8 @@
    "unit": "USD/t",
    "dp": 0,
    "cost": 1,
-   "value": 1126.655462925881,
-   "prev": 1138.2657738188332,
+   "value": 1126.9267957335019,
+   "prev": 1138.5399027414646,
    "change_pct": -1.02,
    "date": "2026-12-23",
    "series": [],
@@ -7903,7 +7927,7 @@
     ],
     [
      "2026-12-23",
-     1127.0624464254558
+     1126.9267957335019
     ]
    ],
    "drivers": {
@@ -8073,8 +8097,8 @@
    "unit": "USD/t",
    "dp": 0,
    "cost": 1,
-   "value": 1028.1852561998019,
-   "prev": 1046.7589253440565,
+   "value": 1026.5232370609644,
+   "prev": 1045.0668826336787,
    "change_pct": -1.7743979721166037,
    "date": "2026-12-24",
    "series": [],
@@ -8103,7 +8127,7 @@
     ],
     [
      "2026-12-24",
-     1023.4056073245035
+     1026.5232370609644
     ]
    ],
    "drivers": {
@@ -8247,7 +8271,8 @@
      },
      "at": "2026-12-24T06:52:32.165Z"
     }
-   }
+   },
+   "carried": true
   },
   {
    "id": "pet_eu",
@@ -8328,7 +8353,8 @@
      },
      "at": "2026-12-24T06:52:32.165Z"
     }
-   }
+   },
+   "carried": true
   }
  ],
  "static_rates": [
@@ -11959,7 +11985,7 @@
    "source": "Rayo",
    "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQcDNlMmZEWVJXSDgtMXdwckt4S0RET3ZiS3UtY0tUSEVMNnc1bG9ZMXJMWVNVeVF2bkpDZDR5cjlUMEhUam5fUTR1VlFUdC1lZzdPTW4xeDZURkhvd3F3bkhOck9aeTI2bG9oemNUdTNOMGFrNTk3ekhHUmpReG1QTk51VFBYUkZOVndr?oc=5",
    "date": "2026-12-23T10:28:44.000Z",
-   "score": 1.7,
+   "score": 1.6,
    "img": "https://www.bing.com/th?id=ONUT.evwB7ccdlSvDc7FCe7aORg&pid=News&w=900&h=1200&c=7&rs=1",
    "t": {
     "en": "Schoolgirl finds mammoth tooth on Suffolk beach | News - undefined",
@@ -11990,7 +12016,6 @@
    "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQUGFsZ0lfdjdZaTdSVzR6V0VLaURHWl93VUpHUk5yR1VsZVRuUlBPYWhveEZyaGZiQ296MUx4LTktVmhGZDk1N2Rzd05lR1QxRkR0VzVaaXp0UVJJXy03LWJYZG9qSnFyWXQ0VW50MDdPWGpuX3FHRzM4S0t1b2xyMll2X0lwOUZhb1Z5R0kyTGxuVENjZU5IMTBKRUhUWS1rdlVHMjI1NndTbzRSbGFvV18xTS0xY2IxX1N5dzN4dVRFdjRLNk52Z0FhT2N0MXhTYkE?oc=5",
    "date": "2026-12-23T23:10:08.000Z",
    "score": 3.9,
-   "desc": "À la suite de l'approbation par le Conseil d'administration du Fonds monétaire international (FMI) du nouveau programme économique et financier du Sénégal ...",
    "img": "https://www.financialafrik.com/wp-content/uploads/2026/12/IMG_7729-1200x675.jpeg",
    "t": {
     "fr": "Sénégal – Programme FMI : l'APBEF-SN salue un « tournant » et réaffirme le soutien du secteur bancaire",
@@ -12025,23 +12050,7 @@
    }
   },
   {
-   "id": "n4-2026-12-22",
-   "cat": "africa",
-   "lang": "fr",
-   "title": "Le FMI approuve le prêt de 2 milliards de dollars au Sénégal : « une étape importante » mais le plus dur reste à faire",
-   "source": "Jeune Afrique",
-   "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxNZ2c1eWl2aU5MMHdBbUdsOW9idnZKU2RfcGxUY3pPdWFHQnNCRjhWQ0pucy1BRkI5WXlyS0ZreWdvNXptTWFxYVdXdEQ3SVloVUp2SmJWVkpsYmNrN0RSRW1WX2ZNY3FUM0RTR3J2MW9LWnQtaUZSWmtWc3BOUUx4NjVUTUwxVUhCSmpESmxaUmRWa054S3hZSk1RaDJ1TjEwbVBQTjk5RDJXdEg1OW1lcURORTc5NEstclVzZDRTQWxiT1RMaHpYU3lVbkpFaEZZbXZCbDRzVzBtQkJteXlTZTlsY2R4a01jLTJhc2ZCLUZNRWxtbVI5Y2EyOWYxNHlR?oc=5",
-   "date": "2026-12-22T20:00:00.000Z",
-   "score": 3.3,
-   "img": "https://www.bing.com/th?id=ONUT.Ga1lvWzo1CXI9Vmf4Wb14Q&pid=News&w=900&h=1200&c=7&rs=1",
-   "t": {
-    "fr": "Le FMI approuve le prêt de 2 milliards de dollars au Sénégal : « une étape importante » mais le plus dur reste à faire",
-    "en": "The IMF approves the $2 billion loan to Senegal: “an important step” but the hardest part remains to be done",
-    "ar": "صندوق النقد الدولي يوافق على قرض بقيمة ملياري دولار للسنغال: \"خطوة مهمة\" ولكن الجزء الأصعب لا يزال يتعين القيام به"
-   }
-  },
-  {
-   "id": "n5-2026-12-24",
+   "id": "n4-2026-12-24",
    "cat": "africa",
    "lang": "fr",
    "title": "Côte d’Ivoire : la CDC-CI finance cinq SFD à hauteur de 7 milliards de FCFA",
@@ -12049,7 +12058,6 @@
    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPMkpyeE5MejF2Y05qNVBsWXZmTjFLS3NncGFZSzMwSnhkYkdBcnhNTUhmTm1hT0JpeW5QY0lWTG8yWjRXOGxiWkt2bGRfM0xXam5FTTFkcUxKbm1nY2hDNUhGa1RpWUxNamUxUThmRGtZT3JEZmJSSjF5M041UGs3Y2x3dlFZNVZnaU8wTURrcUhCWEhqUHZPcDlwLUFkdTFCRkp5SVA4RlZPdU5RMUtVX3puZlBTUQ?oc=5",
    "date": "2026-12-24T05:51:38.000Z",
    "score": 3.2,
-   "desc": "La CDC-CI signe des conventions de 7 milliards de FCFA avec cinq institutions de microfinance pour soutenir les femmes entrepreneures, TPE et PME.",
    "img": "https://www.financialafrik.com/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-23-at-17.02.48-1200x675.jpeg",
    "t": {
     "fr": "Côte d’Ivoire : la CDC-CI finance cinq SFD à hauteur de 7 milliards de FCFA",
@@ -12063,7 +12071,7 @@
    }
   },
   {
-   "id": "n6-2026-12-24",
+   "id": "n5-2026-12-24",
    "cat": "africa",
    "lang": "fr",
    "title": "Sénégal: l'accord avec le FMI rassure Abidjan, mais les défis économiques restent nombreux",
@@ -12079,7 +12087,7 @@
    }
   },
   {
-   "id": "n7-2026-12-24",
+   "id": "n6-2026-12-24",
    "cat": "africa",
    "lang": "fr",
    "title": "NSIA Asset Management : faire de l’épargne populaire un levier de financement des économies de l’UEMOA",
@@ -12087,6 +12095,8 @@
    "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPb0NmbVBkOHFRN1RDZEVMYm1iUGJZTThHZ1JZc2VXQjUyZ19xUnIyMjF1RTZaT0VhYjQ1TXlMR0QyN2taNHFNSEpwUDhBZnhDTDdjU3AzdDdOcHdzUXFsTXhlWm82ZGE5UXNoWWVpdGVXdXMwNGFiMGlhT0VvNWpmME1uc0l5aE9LRUxkOWRQR1JOSTVXcUVPeDZ0Q3BwOVFoaVNxZG15VDZweER0anhmTGl1aFg4SFB0aUs5ZEpLaGFrNVNHY3o1akxCdEE1bHN1cFlMTkpUNmk?oc=5",
    "date": "2026-12-24T01:30:00.000Z",
    "score": 3.2,
+   "desc": "Longtemps dominé par les investisseurs institutionnels, le marché régional de la gestion collective cherche à élargir sa base d’épargnants. Dans cet ...",
+   "img": "https://www.financialafrik.com/wp-content/uploads/2026/12/Silas-LOBE-1.png",
    "t": {
     "fr": "NSIA Asset Management : faire de l’épargne populaire un levier de financement des économies de l’UEMOA",
     "en": "NSIA Asset Management: making popular savings a lever for financing WAEMU economies",
@@ -12094,7 +12104,7 @@
    }
   },
   {
-   "id": "n8-2026-12-23",
+   "id": "n7-2026-12-23",
    "cat": "africa",
    "lang": "fr",
    "title": "Côte d’Ivoire : le Compact régional énergie de 198 milliards de FCFA entre en vigueur",
@@ -12115,7 +12125,45 @@
    }
   },
   {
+   "id": "n8-2026-12-23",
+   "cat": "congo",
+   "lang": "fr",
+   "title": "Tchad : le FMI ouvre la voie à un décaissement de 93 millions $ au titre de la FEC",
+   "source": "AGENCE ECOFIN",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQSldLMGlxc1lDTXllZUEzallrNUZZM3F0R3Nka3JBM2JTMFItYjByT0E0RlVkMEpoc2VXaDVIUURYNmRyQVByUlYzMWJ0RGtJQVFyVWNqa2hBNERaZVdoTDJQeThkQURlWDhGVVBRSnUwSGJrM2M5NHhrRWVkbUptWFNHb3RNVU54QjFIdHlZNjBwTUdaSlNXVmxSUjVJSk1IMWlISXZyeTQzRVRBTXFjTXVyTG5nblJJel9iQU1UTURnT3Z4WTBDUDV3?oc=5",
+   "date": "2026-12-23T18:13:00.000Z",
+   "score": 3.2,
+   "img": "https://www.bing.com/th?id=ONUT.PrNSKnl6YsaK3N-RSWeBBg&pid=News&w=900&h=1200&c=7&rs=1",
+   "t": {
+    "fr": "Tchad : le FMI ouvre la voie à un décaissement de 93 millions $ au titre de la FEC",
+    "en": "Chad: the IMF opens the way to a disbursement of $93 million under the ECF",
+    "ar": "تشاد: صندوق النقد الدولي يفتح الطريق أمام صرف مبلغ 93 مليون دولار في إطار التسهيل الائتماني الممدد"
+   }
+  },
+  {
    "id": "n9-2026-12-23",
+   "cat": "africa",
+   "lang": "fr",
+   "title": "Accord avec le FMI et crise politique : au Sénégal, Pastef vent debout contre Bassirou Diomaye Faye",
+   "source": "Jeune Afrique",
+   "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPNGFkOFViSFk0V1hZb2ZVWWdJOFlJZU1ISDNrSzBuMlh0NVpmZkdZOVRyZ1hVMl90UGpPdG82Vk55U04yNXM3WWxNWnFVVEYxTGxSOXlTemFYb2dleTVFQm11SUQ4cWdoSUlOWnNRbWF3TWx1MHl3Rnk5Y0ZSSG9vNXZ6akdLY1Vpa1VVWmhOSUFXell6UlhaVWRLaVRWOUhDY1VVcmR2eVEyV1NNeFNPWkdTR0lFZm4zLTNKaU82d2l3V01hMmNmenNHN2syWm02M3FuemNPVXN0SU1N?oc=5",
+   "date": "2026-12-23T18:04:25.000Z",
+   "score": 3.2,
+   "desc": "La validation de l’accord entre le FMI et le Sénégal scelle la rupture entre Bassirou Diomaye Faye et le parti d’Ousmane Sonko, majoritaire à l’Assemblée. Accusé de trahison par ses anciens alliés, le chef de l’État tente…",
+   "img": "https://prod.cdn-medias.jeuneafrique.com/cdn-cgi/image/q=auto,f=auto,metadata=none,width=1280,height=720,fit=cover,gravity=0.9888x0.5279/https://prod.cdn-medias.jeuneafrique.com/medias/2026/12/22/jad20261222-ass-senegal-bassiroudiomayefaye-trace-sa-voie.jpg",
+   "t": {
+    "fr": "Accord avec le FMI et crise politique : au Sénégal, Pastef vent debout contre Bassirou Diomaye Faye",
+    "en": "Agreement with the IMF and political crisis: in Senegal, Pastef is up against Bassirou Diomaye Faye",
+    "ar": "الاتفاق مع صندوق النقد الدولي والأزمة السياسية: في السنغال، يقف باستيف ضد باسيرو ديوماي فاي"
+   },
+   "d": {
+    "fr": "La validation de l’accord entre le FMI et le Sénégal scelle la rupture entre Bassirou Diomaye Faye et le parti d’Ousmane Sonko, majoritaire à l’Assemblée. Accusé de trahison par ses anciens alliés, le chef de l’État tente…",
+    "en": "The validation of the agreement between the IMF and Senegal seals the break between Bassirou Diomaye Faye and the party of Ousmane Sonko, the majority in the Assembly. Accused of treason by his former allies, the head of state tries…",
+    "ar": "إن التصديق على الاتفاق بين صندوق النقد الدولي والسنغال ينهي القطيعة بين باسيرو ديوماي فاي وحزب عثمان سونكو، الأغلبية في الجمعية. بعد اتهامه بالخيانة من قبل حلفائه السابقين، يحاول رئيس الدولة..."
+   }
+  },
+  {
+   "id": "n10-2026-12-23",
    "cat": "africa",
    "lang": "fr",
    "title": "Algérie : le président Abdelmadjid Tebboune signe la loi de finances 2027",
@@ -12136,7 +12184,7 @@
    }
   },
   {
-   "id": "n10-2026-12-23",
+   "id": "n11-2026-12-23",
    "cat": "congo",
    "lang": "fr",
    "title": "Congo : L’ONEC-C déclare la guerre aux faux experts-comptables et aux bilans fictifs",
@@ -12151,7 +12199,7 @@
    }
   },
   {
-   "id": "n11-2026-12-23",
+   "id": "n12-2026-12-23",
    "cat": "africa",
    "lang": "fr",
    "title": "Sénégal : la Banque mondiale approuve 290 milliards FCFA",
@@ -12164,27 +12212,6 @@
     "fr": "Sénégal : la Banque mondiale approuve 290 milliards FCFA",
     "en": "Senegal: World Bank approves 290 billion FCFA",
     "ar": "السنغال: البنك الدولي يوافق على تخصيص 290 مليار فرنك أفريقي"
-   }
-  },
-  {
-   "id": "n12-2026-12-23",
-   "cat": "congo",
-   "lang": "fr",
-   "title": "Budget 2027 : N'Djamena en voie d'obtenir 15 % de son besoin de financement du FMI",
-   "source": "EcoMatin",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPdjd3ams0YnI2UXJZWDQ3Ykk4WGVSNkE3cmpGa1hGWEx0MTRmdW1jTDRPdnQ1cUJsU0owVldmQUxSVmxZOUJVYlNlaDlsbmNpY2kwRXFqTHlmN090S3FSUUxQcHV5SG4yb2lXdTdpNU56U3pNVEZBY3o3S2p2WjhJTVN0QjN6VDA2TGlHYVBVSFVhcG9qaDRhaGlhS0Fydw?oc=5",
-   "date": "2026-12-23T03:21:50.000Z",
-   "score": 3.3,
-   "img": "https://www.bing.com/th?id=ONUT.peBDb6vd-C6M5xKg2Gjf7A&pid=News&w=900&h=1200&c=7&rs=1",
-   "t": {
-    "fr": "Budget 2027 : N'Djamena en voie d'obtenir 15 % de son besoin de financement du FMI",
-    "en": "Budget 2027: N'Djamena on track to obtain 15% of its financing needs from the IMF",
-    "ar": "ميزانية 2027: نجامينا في طريقها للحصول على 15% من احتياجاتها التمويلية من صندوق النقد الدولي"
-   },
-   "d": {
-    "fr": "Après plus d'un an d'attente, le Tchad devrait enfin bénéficier d'un nouveau décaissement du FMI, institution dont il espère tirer près de 40 % de ses ressources de financement en 2027.",
-    "en": "After more than a year of waiting, Chad should finally benefit from a new disbursement from the IMF, an institution from which it hopes to draw nearly 40% of its financing resources in 2027.",
-    "ar": "وبعد أكثر من عام من الانتظار، من المفترض أن تستفيد تشاد أخيرا من دفعة جديدة من صندوق النقد الدولي، وهي المؤسسة التي تأمل في سحب ما يقرب من 40٪ من مواردها التمويلية في عام 2027."
    }
   },
   {
@@ -12207,16 +12234,21 @@
    "id": "n14-2026-12-23",
    "cat": "congo",
    "lang": "fr",
-   "title": "Tchad : le FMI ouvre la voie à un décaissement de 93 millions $ au titre de la FEC",
-   "source": "AGENCE ECOFIN",
-   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQSldLMGlxc1lDTXllZUEzallrNUZZM3F0R3Nka3JBM2JTMFItYjByT0E0RlVkMEpoc2VXaDVIUURYNmRyQVByUlYzMWJ0RGtJQVFyVWNqa2hBNERaZVdoTDJQeThkQURlWDhGVVBRSnUwSGJrM2M5NHhrRWVkbUptWFNHb3RNVU54QjFIdHlZNjBwTUdaSlNXVmxSUjVJSk1IMWlISXZyeTQzRVRBTXFjTXVyTG5nblJJel9iQU1UTURnT3Z4WTBDUDV3?oc=5",
-   "date": "2026-12-23T18:13:00.000Z",
+   "title": "Budget 2027 : N'Djamena en voie d'obtenir 15 % de son besoin de financement du FMI",
+   "source": "EcoMatin",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPdjd3ams0YnI2UXJZWDQ3Ykk4WGVSNkE3cmpGa1hGWEx0MTRmdW1jTDRPdnQ1cUJsU0owVldmQUxSVmxZOUJVYlNlaDlsbmNpY2kwRXFqTHlmN090S3FSUUxQcHV5SG4yb2lXdTdpNU56U3pNVEZBY3o3S2p2WjhJTVN0QjN6VDA2TGlHYVBVSFVhcG9qaDRhaGlhS0Fydw?oc=5",
+   "date": "2026-12-23T03:21:50.000Z",
    "score": 3.2,
-   "img": "https://www.bing.com/th?id=ONUT.PrNSKnl6YsaK3N-RSWeBBg&pid=News&w=900&h=1200&c=7&rs=1",
+   "img": "https://www.bing.com/th?id=ONUT.peBDb6vd-C6M5xKg2Gjf7A&pid=News&w=900&h=1200&c=7&rs=1",
    "t": {
-    "fr": "Tchad : le FMI ouvre la voie à un décaissement de 93 millions $ au titre de la FEC",
-    "en": "Chad: the IMF opens the way to a disbursement of $93 million under the ECF",
-    "ar": "تشاد: صندوق النقد الدولي يفتح الطريق أمام صرف مبلغ 93 مليون دولار في إطار التسهيل الائتماني الممدد"
+    "fr": "Budget 2027 : N'Djamena en voie d'obtenir 15 % de son besoin de financement du FMI",
+    "en": "Budget 2027: N'Djamena on track to obtain 15% of its financing needs from the IMF",
+    "ar": "ميزانية 2027: نجامينا في طريقها للحصول على 15% من احتياجاتها التمويلية من صندوق النقد الدولي"
+   },
+   "d": {
+    "fr": "Après plus d'un an d'attente, le Tchad devrait enfin bénéficier d'un nouveau décaissement du FMI, institution dont il espère tirer près de 40 % de ses ressources de financement en 2027.",
+    "en": "After more than a year of waiting, Chad should finally benefit from a new disbursement from the IMF, an institution from which it hopes to draw nearly 40% of its financing resources in 2027.",
+    "ar": "وبعد أكثر من عام من الانتظار، من المفترض أن تستفيد تشاد أخيرا من دفعة جديدة من صندوق النقد الدولي، وهي المؤسسة التي تأمل في سحب ما يقرب من 40٪ من مواردها التمويلية في عام 2027."
    }
   },
   {
@@ -12299,7 +12331,28 @@
    }
   },
   {
-   "id": "n19-2026-12-23",
+   "id": "n19-2026-12-24",
+   "cat": "markets",
+   "lang": "en",
+   "title": "Oil Steadies With Attacks on Middle Eastern Shipping in Focus",
+   "source": "Bloomberg.com",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOVGN4ZFdsbXRBdzJEc3o1MGstUUJUVmlOZzVBbEN2M3RrbjlyTWdUZnlSQkxoa0c5YlcxaXhVNm9qeldJNjY3U3RIVVpBR1Q3ZUVmV1JXNmdCTU53ZjdSV3F6MzVsX2JIUFY1UElIYWdTTkJuTWthZGlpc0dxMzItUTdNVW5xRTNVNjdWV2JjbUtzaGhXa2l0YTloOTMxQQ?oc=5",
+   "date": "2026-12-24T05:01:00.000Z",
+   "score": 4.2,
+   "desc": "The recovery in oil flows from the Middle East, which had returned to pre-war levels and helped cool crude prices, lost momentum last month amid a wave of Iranian attacks on tankers in the Strait of ...",
+   "t": {
+    "en": "Oil Steadies With Attacks on Middle Eastern Shipping in Focus",
+    "fr": "Le pétrole se stabilise avec les attaques contre les transports maritimes du Moyen-Orient au centre des préoccupations",
+    "ar": "النفط يستقر مع التركيز على الهجمات على الشحن البحري في الشرق الأوسط"
+   },
+   "d": {
+    "en": "The recovery in oil flows from the Middle East, which had returned to pre-war levels and helped cool crude prices, lost momentum last month amid a wave of Iranian attacks on tankers in the Strait of ...",
+    "fr": "La reprise des flux de pétrole en provenance du Moyen-Orient, qui étaient revenus aux niveaux d'avant-guerre et ont contribué à refroidir les prix du brut, a perdu de son élan le mois dernier en raison d'une vague d'attaques iraniennes contre des pétroliers dans le détroit de ...",
+    "ar": "فقد انتعاش تدفقات النفط من الشرق الأوسط، التي عادت إلى مستويات ما قبل الحرب وساعدت على انخفاض أسعار الخام، زخمه الشهر الماضي وسط موجة من الهجمات الإيرانية على الناقلات في مضيق هرمز."
+   }
+  },
+  {
+   "id": "n20-2026-12-23",
    "cat": "markets",
    "lang": "en",
    "title": "Oil Holds Surge as Pick-Up in Vessel Attacks Endangers Supplies",
@@ -12315,22 +12368,6 @@
    }
   },
   {
-   "id": "n20-2026-12-23",
-   "cat": "markets",
-   "lang": "en",
-   "title": "Oil Falls After Trump Rules Out Immediate Military Action Against Iran",
-   "source": "WSJ",
-   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNdUVpeWgzRHZXSU9OYmtPT0JCUjJIVm14eUVVRFNmVnJIOFgycWlGX2QwZzBvTHdhcmlrUFR3UkdJMndfOVlfUDNDczZpMmkzNVZQYzRFV0NJeDQxcTRnZ3pOQ2VXVnRXaDZBTVYyeDc0czJGbHNGbVhfZWpwSWFSUWJyZVJaSmh5LV9NSi02dGZsd2lDVXVLRGN1b1VUV1RkSTEyTmppMmZ3aUZhc0hFcHB6S09oTzF6a0JvcERDYktGcE9yN2Q2SjBObXYtZGc?oc=5",
-   "date": "2026-12-23T20:13:00.000Z",
-   "score": 4.2,
-   "img": "https://www.bing.com/th?id=ONUT.OESMHP_pEvp7SzQVsOUpFQ&pid=News&w=900&h=1200&c=7&rs=1",
-   "t": {
-    "en": "Oil Falls After Trump Rules Out Immediate Military Action Against Iran",
-    "fr": "Le pétrole chute après que Trump ait exclu une action militaire immédiate contre l’Iran",
-    "ar": "النفط يهبط بعد أن استبعد ترامب القيام بعمل عسكري فوري ضد إيران"
-   }
-  },
-  {
    "id": "n21-2026-12-24",
    "cat": "bev",
    "lang": "en",
@@ -12339,7 +12376,6 @@
    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQd0t0UjFEV01rZGpIV0J4Zjg0QW0zZnpBTTA5WElvQ2I0ajNkd1M4Y19VR1hvbU5XUkFlUks3c0pNUGZjbWtQWkxKZ2JKa0U1TWNqajZkd09CUFoyXzFHV0VkcWh4QlRCamZEVW5seFNOOWFXV1dBT1owUzhaeDU1MmYwYldpMVN1WkVialYxOTJsb1FJZEZYR2lfMjZDRUdLTHhoZDA3NWN0RU5QSDI3UnJaMFU1YU5rVVFMSTE2VQ?oc=5",
    "date": "2026-12-24T04:42:43.000Z",
    "score": 2.5,
-   "desc": "By Vivek Kumar M Dec 24 (Reuters) - Danish brewer Carlsberg's India unit listed at a 19.8% premium in pre-market trade on Thursday, as investors bet on the country's fast-growing beer market and the ...",
    "img": "https://www.bing.com/th?id=ONUT.SkpkVHI-HuoCggsa8g1FJg&pid=News&w=900&h=1200&c=7&rs=1",
    "t": {
     "en": "Danish brewer Carlsberg's India unit valued at $3.2 billion after strong market debut",
@@ -12382,7 +12418,6 @@
    "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOVGEzXzBCZFRwY05Fa3B5VHFVVWFXaHhvTllmdVMwUC0tMjBrRFdjREEwVFc0NGhoNWdtWlZSTUlTeERvanJRUVMzSEFJZ0oyeFlOSHQyajJwWEprTnpxRGZiU1RBbWRXOWk0UmRnWlFoNE1sOHRfakVhQjdiMXNfbA?oc=5",
    "date": "2026-12-24T04:20:00.000Z",
    "score": 1.7,
-   "desc": "Quatre ans après le bras de fer sur les eaux minérales, Intermarché et Danone ont une nouvelle fois du mal à s’entendre sur les prix. Et le géant français de l’agroalimentaire est loin d’être ...",
    "img": "https://www.bing.com/th?id=ONUT.8k4I_wRODojyGey9tUn6ug&pid=News&w=900&h=1200&c=7&rs=1",
    "t": {
     "fr": "Intermarché se fâche à nouveau avec Danone sur les prix",
@@ -12404,7 +12439,6 @@
    "url": "https://news.google.com/rss/articles/CBMivAJBVV95cUxQNEM0blowS2t4cGQ3VWh2S1IyT3Ntd2JqV2tnWDJJaTlnY0xXUzFDV0hKZzRSX0RMLWVoQTF2SjFKOW5kc2FaV2NocHZtMklOU0VTQnJVX1B4T3Vaa2d1OUdydEZRU0dqQjRYaDdXRV8tYUJFY3Y4LUNQNVpUbHpOYjg0cDE4eGdweFdudExCOXNIZVlnR05DTTZCQWFrZkFEYjQ5SjhBWU0yU2I2YVI2SHZxcHVsRXRaRkU5YTlEVl90QzQtZzR3MVRUUEZ1TzhaVVF1Z0xfSE44VVIxQl9Wb1czeXI5UkZWUlRUb0xQVkVvc01ma0prMWlGRWc4MVhlTkdoWnZJT0NVQ1lRcDg5OEc3VnZ5aWpCN0gwdzFUM3RQLVdwd01iczdpRjkxdmVpNEpBQVYybEFtUi1C?oc=5",
    "date": "2026-12-24T04:12:10.000Z",
    "score": 1.7,
-   "desc": "Carlsberg's India unit said on Wednesday it has allotted shares worth 11.02 billion rupees ($119.67 million) to anchor investors, including SBI, Blackrock and Goldman ...",
    "img": "https://www.bing.com/th?id=ONUT.cGNDsk1RuMlNLyJcaTvANA&pid=News&w=900&h=1200&c=7&rs=1",
    "t": {
     "en": "Danish brewer Carlsberg's India unit lists at 20% premium after $396 million IPO",
@@ -12463,7 +12497,6 @@
    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPVGg2VXNWU0JUWmNtSEFwMjNpeC1ZdHlMZVBrRE1qWkp6UlRXMG5XNHowYXd1T0xPS1MxUGptTmZ5UENGUVQ4NUkzUDNPSzMtODJZbjN5c1owQnVWdkRPUG5EME54a0lldXhmaTdlUzhGcnRZcVBnakJfellGb2JFdGdGdWhIZEtoSW9XTWdYLXdWNjRmNVMzQVEtUTFTOTJzVEl4RHc1RmZHRFE5ZFVlWGxoN1VJZHBkREVkVXU3S3FsQ1VtTzZOZkFn?oc=5",
    "date": "2026-12-24T05:37:05.000Z",
    "score": 2.5,
-   "desc": "L’AMMC a visé le 23 décembre la mise à jour annuelle du programme de billets de trésorerie de Managem, plafonné à 2 milliards de dirhams.",
    "img": "https://www.financialafrik.com/wp-content/uploads/2026/12/IMG_7735-1200x675.jpeg",
    "t": {
     "fr": "Maroc : Managem maintient son programme de billets de trésorerie à 2 milliards de dirhams",
@@ -12510,21 +12543,6 @@
    "id": "n30-2026-12-24",
    "cat": "cfo",
    "lang": "en",
-   "title": "CrowdStrike CFO Burt Podbere sells $8.7 million in stock",
-   "source": "Investing.com",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxORmxjSTk4UFRicG5UX0h6N2xsaHpWbW5EMEJlRExla214dFBlZlF2UUVPal8yYWxxRE1RVEowSzVvckRFZjMwTmE5a25XR0JSOGhBd05SUEZrNkt3Uk1iQms0b1JsNi1BLUVEUDl4ZVhkWkNaeGNUZGE0bTZGMnI2U3d0X3VqUUtwa1Jxb0I0WHJWMV9rNlFjUC1pQjNOVjRpbHBwTElsMG5tVEhibU9vb0IzLXpfOEpTV1hr?oc=5",
-   "date": "2026-12-24T00:29:22.000Z",
-   "score": 1.7,
-   "t": {
-    "en": "CrowdStrike CFO Burt Podbere sells $8.7 million in stock",
-    "fr": "Le directeur financier de CrowdStrike, Burt Podbere, vend 8,7 millions de dollars d'actions",
-    "ar": "يبيع CrowdStrike CFO Burt Podbere أسهمًا بقيمة 8.7 مليون دولار"
-   }
-  },
-  {
-   "id": "n31-2026-12-24",
-   "cat": "cfo",
-   "lang": "en",
    "title": "Rave restaurant CFO buys $112,400 in company stock",
    "source": "Investing.com",
    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNRUhpeThsd3hGdlZrMUZ2OUFTZk5QUlM2OWIzTlRpN2VEYWNjTlVrRlctNUxoQURlcnh6WWJGbHlYUXQ5eVkyNG5wclRXZXl4MUJLVWQ3RHozSGZHQVdxdDZ3V3BlQ01kVDdnZVpWZFdLSHlZVE9ydE5DZG9JcEZiTWpPM25JUkZYSHBveWhtb1VsVW5VVHFFNTBLY0xBa3BTMzFVODJ1Wi1aZGRSa2F0QThkZw?oc=5",
@@ -12537,7 +12555,7 @@
    }
   },
   {
-   "id": "n32-2026-12-23",
+   "id": "n31-2026-12-23",
    "cat": "cfo",
    "lang": "en",
    "title": "CoreWeave CFO Nitin Agrawal sells $3 million in stock",
@@ -12553,7 +12571,7 @@
    }
   },
   {
-   "id": "n33-2026-12-22",
+   "id": "n32-2026-12-22",
    "cat": "lebanon",
    "lang": "fr",
    "title": "Diaspora libanaise d’Afrique : les dépôts bancaires et le Sud au premier plan",
@@ -12569,7 +12587,7 @@
    }
   },
   {
-   "id": "n34-2026-12-24",
+   "id": "n33-2026-12-24",
    "cat": "tech",
    "lang": "en",
    "title": "Wall St ends higher on Nvidia but trade choppy as inflation data spurs caution",
@@ -12590,7 +12608,7 @@
    }
   },
   {
-   "id": "n35-2026-12-23",
+   "id": "n34-2026-12-23",
    "cat": "tech",
    "lang": "en",
    "title": "What Nvidia's credit rating downgrade means for OpenAI",
@@ -12598,7 +12616,6 @@
    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNVXFJd3NvNHhpOXBHTVFSVVUtWjFocTZOUlRQdk1ORHVrVjBERkx2N1NfSUlsaWdTX2xtTGtWclE0RXhPeXV0dVh6UldmeHgweHd1ejgwaUR6NllTS0RYaGhwbnpSaUdWeUlVV0Zjb2VQWk5Md3p1V2wxOFBXSTVvaDg0dmp5VTFQc2U4Ymttd1VXM1JLbjhUSVI2eG0?oc=5",
    "date": "2026-12-23T16:30:00.000Z",
    "score": 3.8,
-   "desc": "CNBC's MacKenzie Sigalos reports on how Nvidia's credit downgrade may impact OpenAI.",
    "img": "https://www.bing.com/th?id=ONUT.a6l30ZF1hjJmbDTh2AHTzg&pid=News&w=900&h=1200&c=7&rs=1",
    "t": {
     "en": "What Nvidia's credit rating downgrade means for OpenAI",
@@ -12612,7 +12629,7 @@
    }
   },
   {
-   "id": "n36-2026-12-23",
+   "id": "n35-2026-12-23",
    "cat": "tech",
    "lang": "en",
    "title": "How Nvidia's downgrade in credit could hurt OpenAI's bottom line",
@@ -12620,7 +12637,6 @@
    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOTXRoN3F3Q2FjdmlydXprQVRrdEYyWFJITE5mam5HWFRhLW5idk5JWG1lVEFmSUgxeW9RMjNpaUdrWnJNZXEzWTJzOGV1VHVyT2FTblcyT0lIZmQ4Wk9wSXRoLVNnOEhFYVpObGI2UllhUHg5YU1OX1E0NzJCVTM3dGpWWlhWQ2lmRWE5di1uTDlIdnRtMlNZVFhoY3FTUTkxWFY1YjlNakY?oc=5",
    "date": "2026-12-23T15:05:00.000Z",
    "score": 3,
-   "desc": "CNBC's Mackenzie Sigalos reports on the S&P's downgrade of Nvidia credit and how OpenAI could take some of the collateral damage.",
    "img": "https://www.bing.com/th?id=ONUT.njBnTSk_pmf-gfN6sAzf_g&pid=News&w=900&h=1200&c=7&rs=1",
    "t": {
     "en": "How Nvidia's downgrade in credit could hurt OpenAI's bottom line",
@@ -12634,7 +12650,7 @@
    }
   },
   {
-   "id": "n37-2026-12-22",
+   "id": "n36-2026-12-22",
    "cat": "tech",
    "lang": "en",
    "title": "Nvidia credit rating cut by S&P on potential export violations and lack of executive oversight",
@@ -12642,7 +12658,6 @@
    "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1RdTBXR2hJbm15YlV1QUFEbmM5cTNRRGxnTHk2aHhnVVdnNmtxTVlEcDVCTDZoRlI2OHNnMXpCWkttS2tSb3FSSVVYenBBdE1feXZnNl9rLXpMMmtRRVZia2hHUm5jS3pQdUHSAW9BVV95cUxPaUJianFBNmk3VUtIV0FJWEhuVTl2czc3d051VUF4WE5QdDFwOWFFMGJHaFoySXZleHpfNnRfdzZlQ2I5cVBTUE9OWFZkRUVNd01KQjJlN1VDLUhjNHNBQnRKbDJ4Z0loUEdZYWwyUWs?oc=5",
    "date": "2026-12-22T17:12:23.000Z",
    "score": 2.8,
-   "desc": "\"NVIDIA's business and financial fundamentals remain strong but potential export-control violations and ongoing investigations pose downside credit risks,\" S&P said in the report.",
    "img": "https://www.bing.com/th?id=ONUT.ZSDS6gYW4mInjm7ib0D86w&pid=News&w=900&h=1200&c=7&rs=1",
    "t": {
     "en": "Nvidia credit rating cut by S&P on potential export violations and lack of executive oversight",
@@ -12656,29 +12671,7 @@
    }
   },
   {
-   "id": "n38-2026-12-24",
-   "cat": "tech",
-   "lang": "en",
-   "title": "S&P500: Nvidia Rebound Lifts Index Despite Hot PCE Inflation",
-   "source": "FXEmpire",
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOWlVFU2lEbFZNLUpfS3pONVVGZkJLWkVQN2RWblRRVTFEYWJ4cjdTcnplRjFraFBNMzFIVHhRNnpJNklyb2U1b2VDM1ZLWThnb0h5TU90MjhnYWxvQjdxS25CdndzY2VYM2w0WTd6eEtnUVJOSjUtRjBDRHZocTdVek5KcW9xVGFyU0thTTlNcUpXY2FwZWJqUXJ0LWw3eFhaYU5kMVhJM0hHYzF3Z0E?oc=5",
-   "date": "2026-12-24T03:34:00.000Z",
-   "score": 2.7,
-   "desc": "The S&P 500 rose as Nvidia and Broadcom recovered from Tuesday’s sell-off, even after PCE inflation came in hotter than expected.",
-   "img": "https://responsive.fxempire.com/v7/_fxempire_/2026/12/sp500-index-stock-market-04.jpg?width=1201",
-   "t": {
-    "en": "S&P500: Nvidia Rebound Lifts Index Despite Hot PCE Inflation",
-    "fr": "S&P500 : le rebond de Nvidia fait grimper l'indice malgré la forte inflation du PCE",
-    "ar": "S&P500: انتعاش Nvidia يرفع المؤشر على الرغم من التضخم الحاد في نفقات الاستهلاك الشخصي"
-   },
-   "d": {
-    "en": "The S&P 500 rose as Nvidia and Broadcom recovered from Tuesday’s sell-off, even after PCE inflation came in hotter than expected.",
-    "fr": "Le S&P 500 a augmenté alors que Nvidia et Broadcom se remettaient de la vente massive de mardi, même après que l'inflation du PCE soit devenue plus élevée que prévu.",
-    "ar": "ارتفع مؤشر S&P 500 مع تعافي Nvidia وBroadcom من عمليات البيع يوم الثلاثاء، حتى بعد أن أصبح تضخم نفقات الاستهلاك الشخصي أكثر سخونة من المتوقع."
-   }
-  },
-  {
-   "id": "n39-2026-12-23",
+   "id": "n37-2026-12-23",
    "cat": "tech",
    "lang": "en",
    "title": "Nvidia’s $70 billion investment spree in 2026 deepens AI companies’ reliance on chipmaker",
@@ -12699,7 +12692,7 @@
    }
   },
   {
-   "id": "n40-2026-12-24",
+   "id": "n38-2026-12-24",
    "cat": "tech",
    "lang": "en",
    "title": "OpenAI Resumes Use of Experimental AI Under Stronger Controls",
@@ -12707,7 +12700,6 @@
    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPc1ZOd2RnUzM4VVpqOHNweHlVcEdvV1lFVENHSU85U2VzdU5QMHVBMnF3STNlVDBrZm9KWUdEQV9KdzNIRkUwbjBpVXBWZld6cWNjT1YyMDJDZGRJMl9SQ2doTUhGb0tZV3hMSlNudFhLS3NlcGFuMkZrMzgtWFZ0QUJCMXF4RVI0SVF6d2VkN1F1QzRMV2J4dUxPTTV4S0ZRdTlNcDZEeUxKZ1lHWW9SZjZB?oc=5",
    "date": "2026-12-24T04:19:00.000Z",
    "score": 2.5,
-   "desc": "OpenAI has decided to resume internal use of an experimental model under tighter restrictions, after seeing agents pursuing their own goals beyond their given instructions.",
    "img": "https://www.bing.com/th?id=ONUT.5rPLNgvw3jo4dxK4ihsYMA&pid=News&w=900&h=1200&c=7&rs=1",
    "t": {
     "en": "OpenAI Resumes Use of Experimental AI Under Stronger Controls",
@@ -12721,7 +12713,7 @@
    }
   },
   {
-   "id": "n41-2026-12-24",
+   "id": "n39-2026-12-24",
    "cat": "tech",
    "lang": "en",
    "title": "Is this the end for Nvidia in China?",
@@ -12740,28 +12732,42 @@
     "fr": "Les ventes officielles de Nvidia en Chine et à Hong Kong sont tombées à 8 % de son chiffre d’affaires au cours des trois premiers trimestres de son exercice en cours, contre 19,2 % pour l’exercice 2025.",
     "ar": "انخفضت مبيعات إنفيديا الرسمية إلى الصين وهونج كونج إلى 8 في المائة من الإيرادات في الأرباع الثلاثة الأولى من عامها المالي الحالي - بانخفاض من 19.2 في المائة للسنة المالية 2025."
    }
+  },
+  {
+   "id": "n40-2026-12-24",
+   "cat": "tech",
+   "lang": "en",
+   "title": "SK Hynix says it will invest $10 billion in AI, semiconductors",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNczZlUjlKajdLaWZrQmN2QXh3WjFLcFM5cnZhQ21vN3pMaEZVbmEyRjBOSGtwWDhsRTRJSmVlTlMyVl9MZEJqUjR3cTBobmhDdXQtelAteG5tcmE3Tm8zc3VEZE9yQjhuNHJ2QjJMbFZ3TVN4YUQ2Qm1JNU45aFJ3MVlkRVZveUFzTVIxRlVxUWNrbC11MnQ2SWtaQTFfUEFheXBSdjVaUQ?oc=5",
+   "date": "2026-12-24T00:52:20.000Z",
+   "score": 2.5,
+   "desc": "By Heejin Kim and Hyunjoo Jin SEOUL, Dec 24 (Reuters) - SK Hynix said in a regulatory filing on Thursday that the company will invest $10 billion in 2027 in artificial intelligence and semiconductor ...",
+   "img": "https://www.bing.com/th?id=ONUT.-seNeVphza-ER99ioO34Tw&pid=News&w=900&h=1200&c=7&rs=1",
+   "t": {
+    "en": "SK Hynix says it will invest $10 billion in AI, semiconductors",
+    "fr": "SK Hynix annonce qu'il investira 10 milliards de dollars dans l'IA et les semi-conducteurs",
+    "ar": "وتقول شركة SK Hynix إنها ستستثمر 10 مليارات دولار في الذكاء الاصطناعي وأشباه الموصلات"
+   },
+   "d": {
+    "en": "By Heejin Kim and Hyunjoo Jin SEOUL, Dec 24 (Reuters) - SK Hynix said in a regulatory filing on Thursday that the company will invest $10 billion in 2027 in artificial intelligence and semiconductor ...",
+    "fr": "Par Heejin Kim et Hyunjoo Jin SEOUL, 24 décembre (Reuters) - SK Hynix a déclaré jeudi dans un dossier réglementaire que la société investirait 10 milliards de dollars en 2027 dans l'intelligence artificielle et les semi-conducteurs...",
+    "ar": "من هيجين كيم وهيونجو جين سول (رويترز) - قالت إس كيه هاينكس في إشعار تنظيمي يوم الخميس إن الشركة ستستثمر 10 مليارات دولار في عام 2027 في الذكاء الاصطناعي وأشباه الموصلات."
+   }
   }
  ],
  "log": [
   "te soyoil: price sentence not found (using fallback)",
-  "bev: 134/253 on topic",
-  "cfo: 59/106 on topic",
-  "photos: 35/44 {\"cached\":21,\"gnsig\":19,\"gnpage\":\"<!doctype html><html lang=\\\"en-US\\\" dir=\\\"ltr\\\"><head><base href\",\"othersrc\":60,\"nomatch\":27,\"sameStoryOtherOutlet\":2,\"empty\":9}",
-  "translated 19 new, reused 25, of 44",
-  "dedupe: 2 duplicates removed, 2 re-filed by region",
-  "photos: 7/13 {\"cached\":21,\"gnsig\":32,\"gnpage\":\"<!doctype html><html lang=\\\"en-US\\\" dir=\\\"ltr\\\"><head><base href\",\"othersrc\":109,\"nomatch\":39,\"sameStoryOtherOutlet\":2,\"empty\":18}",
-  "ai try gemini-flash-latest 429 [{ \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error",
-  "ai: gemini gemini-flash-lite-latest",
-  "edition: 10 stories already in the evening edition left out",
-  "ai try gemini-flash-latest 503 [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again late",
-  "ai try gemini-flash-lite-latest 503 [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again late",
-  "ai: gemini gemini-flash-lite-latest 503 [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again late",
-  "ai try gemini-flash-latest 503 [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again late",
-  "ai: gemini gemini-flash-lite-latest",
-  "ai try gemini-flash-latest 503 [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again late",
-  "ai: gemini gemini-flash-lite-latest",
-  "podcast: longer retry 526 words",
-  "podcast: AI, 10 parts, ~4 min"
+  "price pet_fea: fetch failed",
+  "price pet_fea: kept last value from 2026-12-16",
+  "price pet_eu: fetch failed",
+  "price pet_eu: kept last value from 2026-12-18",
+  "bev: 134/251 on topic",
+  "cfo: 58/106 on topic",
+  "photos: 35/44 {\"cached\":31,\"empty\":7,\"gnsig\":6,\"gnpage\":\"<!doctype html><html lang=\\\"en-US\\\" dir=\\\"ltr\\\"><head><base href\",\"othersrc\":49,\"nomatch\":22}",
+  "translated 6 new, reused 38, of 44",
+  "dedupe: 3 duplicates removed, 3 re-filed by region",
+  "edition kept (0.3 h old)"
  ],
  "gn_cache": {
   "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQcDNlMmZEWVJXSDgtMXdwckt4S0RET3ZiS3UtY0tUSEVMNnc1bG9ZMXJMWVNVeVF2bkpDZDR5cjlUMEhUam5fUTR1VlFUdC1lZzdPTW4xeDZURkhvd3F3bkhOck9aeTI2bG9oemNUdTNOMGFrNTk3ekhHUmpReG1QTk51VFBYUkZOVndr?oc=5": {
@@ -12772,7 +12778,7 @@
   "https://news.google.com/rss/articles/CBMimAFBVV95cUxQY3ZoZVBHOHFTQ1VmeXNiVVUzWHU0RkNpaHFzanJIeGpvUmdjbFlKV1pLeEM1al9lbFBMQ0ZCVkYzQmEwYWdnazE5TnFHSngtNG5BNV9hbDVPeDZncmo0M1I2UWdicmNubm85VUtEWkhnalljaUhHTkZWTHhYSHdPM2hwdXNacVBZRjhSYjlacHhrQ01rY2RpYQ?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798094868085
+   "at": 1798095877824
   },
   "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQUGFsZ0lfdjdZaTdSVzR6V0VLaURHWl93VUpHUk5yR1VsZVRuUlBPYWhveEZyaGZiQ296MUx4LTktVmhGZDk1N2Rzd05lR1QxRkR0VzVaaXp0UVJJXy03LWJYZG9qSnFyWXQ0VW50MDdPWGpuX3FHRzM4S0t1b2xyMll2X0lwOUZhb1Z5R0kyTGxuVENjZU5IMTBKRUhUWS1rdlVHMjI1NndTbzRSbGFvV18xTS0xY2IxX1N5dzN4dVRFdjRLNk52Z0FhT2N0MXhTYkE?oc=5": {
    "v": 2,
@@ -12783,11 +12789,6 @@
    "v": 2,
    "img": "https://www.financialafrik.com/wp-content/uploads/2026/02/Faure-G.jpeg",
    "at": 1798024972639
-  },
-  "https://news.google.com/rss/articles/CBMigAJBVV95cUxNZ2c1eWl2aU5MMHdBbUdsOW9idnZKU2RfcGxUY3pPdWFHQnNCRjhWQ0pucy1BRkI5WXlyS0ZreWdvNXptTWFxYVdXdEQ3SVloVUp2SmJWVkpsYmNrN0RSRW1WX2ZNY3FUM0RTR3J2MW9LWnQtaUZSWmtWc3BOUUx4NjVUTUwxVUhCSmpESmxaUmRWa054S3hZSk1RaDJ1TjEwbVBQTjk5RDJXdEg1OW1lcURORTc5NEstclVzZDRTQWxiT1RMaHpYU3lVbkpFaEZZbXZCbDRzVzBtQkJteXlTZTlsY2R4a01jLTJhc2ZCLUZNRWxtbVI5Y2EyOWYxNHlR?oc=5": {
-   "v": 2,
-   "img": "https://www.bing.com/th?id=ONUT.Ga1lvWzo1CXI9Vmf4Wb14Q&pid=News&w=900&h=1200&c=7&rs=1",
-   "at": 1798038866270
   },
   "https://news.google.com/rss/articles/CBMitgFBVV95cUxPMkpyeE5MejF2Y05qNVBsWXZmTjFLS3NncGFZSzMwSnhkYkdBcnhNTUhmTm1hT0JpeW5QY0lWTG8yWjRXOGxiWkt2bGRfM0xXam5FTTFkcUxKbm1nY2hDNUhGa1RpWUxNamUxUThmRGtZT3JEZmJSSjF5M041UGs3Y2x3dlFZNVZnaU8wTURrcUhCWEhqUHZPcDlwLUFkdTFCRkp5SVA4RlZPdU5RMUtVX3puZlBTUQ?oc=5": {
    "v": 2,
@@ -12801,13 +12802,23 @@
   },
   "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPb0NmbVBkOHFRN1RDZEVMYm1iUGJZTThHZ1JZc2VXQjUyZ19xUnIyMjF1RTZaT0VhYjQ1TXlMR0QyN2taNHFNSEpwUDhBZnhDTDdjU3AzdDdOcHdzUXFsTXhlWm82ZGE5UXNoWWVpdGVXdXMwNGFiMGlhT0VvNWpmME1uc0l5aE9LRUxkOWRQR1JOSTVXcUVPeDZ0Q3BwOVFoaVNxZG15VDZweER0anhmTGl1aFg4SFB0aUs5ZEpLaGFrNVNHY3o1akxCdEE1bHN1cFlMTkpUNmk?oc=5": {
    "v": 2,
-   "img": null,
-   "at": 1798094868776
+   "img": "https://www.financialafrik.com/wp-content/uploads/2026/12/Silas-LOBE-1.png",
+   "at": 1798095879353
   },
   "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPb1hVemNTakt1QzBULVlQdmtFZ0ptYnl6Q1FDZHVTRHVNbGJjU3U5enpDcWJ4SkZIXzFPNUZSZVFYWUswMlB6Y2ZWLWRrTDFWaUZPVmJod1lFNUZnclFWV2Y5Sm4wR3BpRV9WTmJpS0RzckZZVFFPZG9MWEhvUGxRYm04dFMybklsdzN0NllZZlZCSndXRGp4cnVELVRFQm50ZnI0OFkwNWRMc2tfZWEtN0dvek5kWTN4a1ZoaC1Wb19yN2M?oc=5": {
    "v": 2,
    "img": "https://www.financialafrik.com/wp-content/uploads/2026/12/mca-cote-divoire-compact-regional-energie-1200x675.jpg",
    "at": 1798071618519
+  },
+  "https://news.google.com/rss/articles/CBMiygFBVV95cUxQSldLMGlxc1lDTXllZUEzallrNUZZM3F0R3Nka3JBM2JTMFItYjByT0E0RlVkMEpoc2VXaDVIUURYNmRyQVByUlYzMWJ0RGtJQVFyVWNqa2hBNERaZVdoTDJQeThkQURlWDhGVVBRSnUwSGJrM2M5NHhrRWVkbUptWFNHb3RNVU54QjFIdHlZNjBwTUdaSlNXVmxSUjVJSk1IMWlISXZyeTQzRVRBTXFjTXVyTG5nblJJel9iQU1UTURnT3Z4WTBDUDV3?oc=5": {
+   "v": 2,
+   "img": "https://www.bing.com/th?id=ONUT.PrNSKnl6YsaK3N-RSWeBBg&pid=News&w=900&h=1200&c=7&rs=1",
+   "at": 1798051611216
+  },
+  "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPNGFkOFViSFk0V1hZb2ZVWWdJOFlJZU1ISDNrSzBuMlh0NVpmZkdZOVRyZ1hVMl90UGpPdG82Vk55U04yNXM3WWxNWnFVVEYxTGxSOXlTemFYb2dleTVFQm11SUQ4cWdoSUlOWnNRbWF3TWx1MHl3Rnk5Y0ZSSG9vNXZ6akdLY1Vpa1VVWmhOSUFXell6UlhaVWRLaVRWOUhDY1VVcmR2eVEyV1NNeFNPWkdTR0lFZm4zLTNKaU82d2l3V01hMmNmenNHN2syWm02M3FuemNPVXN0SU1N?oc=5": {
+   "v": 2,
+   "img": "https://prod.cdn-medias.jeuneafrique.com/cdn-cgi/image/q=auto,f=auto,metadata=none,width=1280,height=720,fit=cover,gravity=0.9888x0.5279/https://prod.cdn-medias.jeuneafrique.com/medias/2026/12/22/jad20261222-ass-senegal-bassiroudiomayefaye-trace-sa-voie.jpg",
+   "at": 1798095877924
   },
   "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNLVJ4b0loRHBESHFRNTBVVTREVDNuVE9xd3hldmtneUF5QWNSZmEwWGM2R3pQODBhLVQyWm9WNXVWaUFMZm9kejdpSGdiZDVlTWEyUWtNMW5jRGx0RFdpNGk0eVBJOTdjdllKVEdVbmlZeW9sMFVJQUF6UzBNUXl4UHZRQjJ2Tl9weUZvWk13bXBtcG9RaWxabmxRa3NPRXUtWmZpTUswM2hET1BLUDhmc0RMVVFOVUdTRzFlQm5lOF8?oc=5": {
    "v": 2,
@@ -12817,27 +12828,22 @@
   "https://news.google.com/rss/articles/CBMiygFBVV95cUxQUTZBVFBwYTZ2eHRLejdGVTRWME9OZ2JkbnVHR3hHcENRS0NSQXZRdG5sZHkwQ1RzLTVEU0N6NjNvVTB5UlpiLWROdFRwS3VWblZPaEVURVBlQmFZaXIyYUdzdEp6Rm5KaG1NWGx6aUwxQzNablVPU2dJcW5QOXZuTkhqVk1tUzFBdjAyNWNBM1lidVJWYlR2QWFfX3ZMVVVxZ2JCdEpJU2hVTjEtZjRKYWUzR0hnVnFzd0JNdW0tcmlJWXNmVTc4VUFB?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798094868683
+   "at": 1798095877883
   },
   "https://news.google.com/rss/articles/CBMitAFBVV95cUxPd2U4MHlQVjFZdngyaXFoVUVUT0dwdVo0M2F6Y2h3YWhFc2xST0ZXY1NCTko1aVlocVlCazBvWC1ZV2xnR2lxQzlHalo0b1M0ZlRNRlBSamVjTHVIMmM5akRSa0Fpd01qNVBoVmt1WG1Xc2xMUDJEYzh6cjNrQkp1WHhTaWRSVDU4Vk1CWk9MR1FtN2pGU29SMFkwSTZjYnE3NHJlN1JkelRWcFVBSlV0UnZJV1A?oc=5": {
    "v": 2,
    "img": "https://www.financialafrik.com/wp-content/uploads/2026/12/IMG_7720.jpeg",
    "at": 1798009463918
   },
-  "https://news.google.com/rss/articles/CBMingFBVV95cUxPdjd3ams0YnI2UXJZWDQ3Ykk4WGVSNkE3cmpGa1hGWEx0MTRmdW1jTDRPdnQ1cUJsU0owVldmQUxSVmxZOUJVYlNlaDlsbmNpY2kwRXFqTHlmN090S3FSUUxQcHV5SG4yb2lXdTdpNU56U3pNVEZBY3o3S2p2WjhJTVN0QjN6VDA2TGlHYVBVSFVhcG9qaDRhaGlhS0Fydw?oc=5": {
-   "v": 2,
-   "img": "https://www.bing.com/th?id=ONUT.peBDb6vd-C6M5xKg2Gjf7A&pid=News&w=900&h=1200&c=7&rs=1",
-   "at": 1798054557579
-  },
   "https://news.google.com/rss/articles/CBMisAFBVV95cUxQSy1scDhOcDlrNE9yYnlXamQzdDZZRVBTOFcta1FCOVlwNzF2RkRDdVAxYVZ5ZGwyTS0ydUwzcXhIWE0yS2UxTVJpMm9vYlNIR3BEc1JnenNuSDZmSGt1b1JCaE96ZkpoSV9GSDIyWU1fZTFGcDFJN2VfSEpXSlFva19XYTJFMUhOYnlYSk5nZERZb3oycFRvR3V6TkJzNXN5U0ItUkRQa3dlRnBBblB5Qg?oc=5": {
    "v": 2,
    "img": "https://www.financialafrik.com/wp-content/uploads/2025/06/BEAC.jpg",
    "at": 1797980217397
   },
-  "https://news.google.com/rss/articles/CBMiygFBVV95cUxQSldLMGlxc1lDTXllZUEzallrNUZZM3F0R3Nka3JBM2JTMFItYjByT0E0RlVkMEpoc2VXaDVIUURYNmRyQVByUlYzMWJ0RGtJQVFyVWNqa2hBNERaZVdoTDJQeThkQURlWDhGVVBRSnUwSGJrM2M5NHhrRWVkbUptWFNHb3RNVU54QjFIdHlZNjBwTUdaSlNXVmxSUjVJSk1IMWlISXZyeTQzRVRBTXFjTXVyTG5nblJJel9iQU1UTURnT3Z4WTBDUDV3?oc=5": {
+  "https://news.google.com/rss/articles/CBMingFBVV95cUxPdjd3ams0YnI2UXJZWDQ3Ykk4WGVSNkE3cmpGa1hGWEx0MTRmdW1jTDRPdnQ1cUJsU0owVldmQUxSVmxZOUJVYlNlaDlsbmNpY2kwRXFqTHlmN090S3FSUUxQcHV5SG4yb2lXdTdpNU56U3pNVEZBY3o3S2p2WjhJTVN0QjN6VDA2TGlHYVBVSFVhcG9qaDRhaGlhS0Fydw?oc=5": {
    "v": 2,
-   "img": "https://www.bing.com/th?id=ONUT.PrNSKnl6YsaK3N-RSWeBBg&pid=News&w=900&h=1200&c=7&rs=1",
-   "at": 1798051611216
+   "img": "https://www.bing.com/th?id=ONUT.peBDb6vd-C6M5xKg2Gjf7A&pid=News&w=900&h=1200&c=7&rs=1",
+   "at": 1798054557579
   },
   "https://news.google.com/rss/articles/CBMiswFBVV95cUxQRkFiN0VIdlpNY2JUeXlIRFR2ekllUWhGUmotSzhaaC13QkJNMkpib0IwVkRHU19pSG9CcjFPenJFcGNkT3BMLVU2RVdwbFNBN0JlR2NGbDc2dU5WMkZNMjlOZVVLVWdyTWlXaWxKZ1pyT1BOUHhOeWRyUzE2VkRubWMyNE8xaDh2OUhuNTJIaG0zdHN3YXRla1h1d3BWWXJ5X3czOTZLNU9XcU5IZ1N6aUxJSQ?oc=5": {
    "v": 2,
@@ -12859,15 +12865,15 @@
    "img": "https://www.bing.com/th?id=ONUT.8aR8vuCjktMo87EPqT4jdw&pid=News&w=900&h=1200&c=7&rs=1",
    "at": 1798050649213
   },
+  "https://news.google.com/rss/articles/CBMingFBVV95cUxOVGN4ZFdsbXRBdzJEc3o1MGstUUJUVmlOZzVBbEN2M3RrbjlyTWdUZnlSQkxoa0c5YlcxaXhVNm9qeldJNjY3U3RIVVpBR1Q3ZUVmV1JXNmdCTU53ZjdSV3F6MzVsX2JIUFY1UElIYWdTTkJuTWthZGlpc0dxMzItUTdNVW5xRTNVNjdWV2JjbUtzaGhXa2l0YTloOTMxQQ?oc=5": {
+   "v": 2,
+   "img": null,
+   "at": 1798095878767
+  },
   "https://news.google.com/rss/articles/CBMingFBVV95cUxPRlZWdnl1dXhXRjNEbHlfNVAwcnN2TGFJY3dVUF9LNlJxTENjQkZjNjI1eFNsTFdLMTBEaGdWTm9SLURSLXZOQ1lvSC1xUEJ6aXUwd3dvLXR3RGhzZmYyLXVOTV9SQ3NnMDRLMTRQbjB3elBTZjN5dXFDQW84M0dpOWp6Wmt1NGpKcWQzY0M3WnV5TUMxM3JHc0JhdmItdw?oc=5": {
    "v": 2,
    "img": "https://www.bing.com/th?id=ONUT.moWKorGgfeEm3HEETjo7qQ&pid=News&w=900&h=1200&c=7&rs=1",
    "at": 1798094869450
-  },
-  "https://news.google.com/rss/articles/CBMizwFBVV95cUxNdUVpeWgzRHZXSU9OYmtPT0JCUjJIVm14eUVVRFNmVnJIOFgycWlGX2QwZzBvTHdhcmlrUFR3UkdJMndfOVlfUDNDczZpMmkzNVZQYzRFV0NJeDQxcTRnZ3pOQ2VXVnRXaDZBTVYyeDc0czJGbHNGbVhfZWpwSWFSUWJyZVJaSmh5LV9NSi02dGZsd2lDVXVLRGN1b1VUV1RkSTEyTmppMmZ3aUZhc0hFcHB6S09oTzF6a0JvcERDYktGcE9yN2Q2SjBObXYtZGc?oc=5": {
-   "v": 2,
-   "img": "https://www.bing.com/th?id=ONUT.OESMHP_pEvp7SzQVsOUpFQ&pid=News&w=900&h=1200&c=7&rs=1",
-   "at": 1798073283110
   },
   "https://news.google.com/rss/articles/CBMivwFBVV95cUxQd0t0UjFEV01rZGpIV0J4Zjg0QW0zZnpBTTA5WElvQ2I0ajNkd1M4Y19VR1hvbU5XUkFlUks3c0pNUGZjbWtQWkxKZ2JKa0U1TWNqajZkd09CUFoyXzFHV0VkcWh4QlRCamZEVW5seFNOOWFXV1dBT1owUzhaeDU1MmYwYldpMVN1WkVialYxOTJsb1FJZEZYR2lfMjZDRUdLTHhoZDA3NWN0RU5QSDI3UnJaMFU1YU5rVVFMSTE2VQ?oc=5": {
    "v": 2,
@@ -12907,22 +12913,17 @@
   "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQaVpnNmlENHV4cmhyYl9acjdMYkVxUjk5dk1hOVdhN0U5OUtvZlJkd2tVdlpSMExiZTA2cXAxWWdLVGJSU1JmU1RlQ1hfNUNnTFRJQ3ZOaHlMcllRVWU5RjRDMGI3Tm1vNW45R3FLaUJzMVBTUkVIWERRZWZ4Vmk0RzRpcEVRMjN3OW10MFZsN3AxMFJxSkQ1MFpQSE5wWkw1WnNycUd4enRVcjNTNENDYmc5Vl9aaE9KOFRz?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798094870372
+   "at": 1798095878769
   },
   "https://news.google.com/rss/articles/CBMitgFBVV95cUxPZnFBMy0tZVlDMHJGM2k1Y3Y1VFhhZUpNeHYtVXZBYzRlMUc5YTR5VnFvYWpRXzNLamZQNUFKSF9hUFllWTJOZ1NVYjMwVnVndGZrSGxoOTB3X2MtX0x2NXlQazhxQXdlM2Z6bGJRRXVhY0pIVHVNeWJmQ20yeGVIbW5qbWRFODVjcm0tc3RQNl92OXZuQmVraG9VQ2E0eGFGYTJTSlR2Zk1WOUd3MldyYzNyMTZGZw?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798094870351
-  },
-  "https://news.google.com/rss/articles/CBMiuwFBVV95cUxORmxjSTk4UFRicG5UX0h6N2xsaHpWbW5EMEJlRExla214dFBlZlF2UUVPal8yYWxxRE1RVEowSzVvckRFZjMwTmE5a25XR0JSOGhBd05SUEZrNkt3Uk1iQms0b1JsNi1BLUVEUDl4ZVhkWkNaeGNUZGE0bTZGMnI2U3d0X3VqUUtwa1Jxb0I0WHJWMV9rNlFjUC1pQjNOVjRpbHBwTElsMG5tVEhibU9vb0IzLXpfOEpTV1hr?oc=5": {
-   "v": 2,
-   "img": null,
-   "at": 1798094870837
+   "at": 1798095878880
   },
   "https://news.google.com/rss/articles/CBMiswFBVV95cUxNRUhpeThsd3hGdlZrMUZ2OUFTZk5QUlM2OWIzTlRpN2VEYWNjTlVrRlctNUxoQURlcnh6WWJGbHlYUXQ5eVkyNG5wclRXZXl4MUJLVWQ3RHozSGZHQVdxdDZ3V3BlQ01kVDdnZVpWZFdLSHlZVE9ydE5DZG9JcEZiTWpPM25JUkZYSHBveWhtb1VsVW5VVHFFNTBLY0xBa3BTMzFVODJ1Wi1aZGRSa2F0QThkZw?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798094871024
+   "at": 1798095879288
   },
   "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQN25rWGM5UlRvMXk1MmtITm5qT2ZCN2dRVEtudW1VSmpnbHRLTFlLTjU1THNybXBjQmM0TTh5M0p4WkRtcE5rck9XTlpjRGFtYldMRmx3RFNkd0xVQ2N6eXVSQ19qNkRlVFVZS0lfLXhDbVRTOUlhd3dETDhUR1dDUW9Objc3NEJPZ3ZSYVpLYkVKRnRqYXo2cHJJVXJWcTNKS2Znd09IbHc3YmhsckxxOWtRa2lEX2dp?oc=5": {
    "v": 2,
@@ -12954,11 +12955,6 @@
    "img": "https://www.bing.com/th?id=ONUT.ZSDS6gYW4mInjm7ib0D86w&pid=News&w=900&h=1200&c=7&rs=1",
    "at": 1798094871627
   },
-  "https://news.google.com/rss/articles/CBMirgFBVV95cUxOWlVFU2lEbFZNLUpfS3pONVVGZkJLWkVQN2RWblRRVTFEYWJ4cjdTcnplRjFraFBNMzFIVHhRNnpJNklyb2U1b2VDM1ZLWThnb0h5TU90MjhnYWxvQjdxS25CdndzY2VYM2w0WTd6eEtnUVJOSjUtRjBDRHZocTdVek5KcW9xVGFyU0thTTlNcUpXY2FwZWJqUXJ0LWw3eFhaYU5kMVhJM0hHYzF3Z0E?oc=5": {
-   "v": 2,
-   "img": "https://responsive.fxempire.com/v7/_fxempire_/2026/12/sp500-index-stock-market-04.jpg?width=1201",
-   "at": 1798094871784
-  },
   "https://news.google.com/rss/articles/CBMic0FVX3lxTE1BR21aVHV4dExpV3ppaUo0TGZPWmpCclY5Z3ZHbXJzZ0pOb215MjlvN2I1ZVR4RE9fY2xTYlRWaDBDSDZ0WWtzRWZGYWdUeEp3clhucjY2TnlQU3NkNnFkUVZjT0FVbW1NY2FaeE9tU2hlUnfSAXhBVV95cUxOZXBtY2pTZzNxeHZOTy1nVjQxUUFiZFJqeG5uaElSaFZyZmoyNVBsbnQwREcyZnc3Q292TTg2NnNHd1FBVVdhWXNWWnVhR2ZJc2s5RE9lbzNDQ05OTjdPTUppLWdwUGMwZ1oyLUlJUlVRZnZQVFhxTkQ?oc=5": {
    "v": 2,
    "img": "https://www.bing.com/th?id=ONUT.z8Hba024sisGUCV82P2Xxw&pid=News&w=900&h=1200&c=7&rs=1",
@@ -12972,8 +12968,12 @@
   "https://news.google.com/rss/articles/CBMihAFBVV95cUxPUXM1N2Y3WmRhMHgzeGs2YzdtTUZqN2lYazNqaEZiLW9HOFRhVnhXRzdtSHBEWlZNdzhUYzdmOGtRZ0FOajBHVll5aEFUbmpVb0pTZzZFYlUyMG13eFljdDdERVhUU2xvV25kdGR3MlFFbXVNaVFEbk4tOVpxVVlPWkRUQlE?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798094872478
+   "at": 1798095880101
+  },
+  "https://news.google.com/rss/articles/CBMipwFBVV95cUxNczZlUjlKajdLaWZrQmN2QXh3WjFLcFM5cnZhQ21vN3pMaEZVbmEyRjBOSGtwWDhsRTRJSmVlTlMyVl9MZEJqUjR3cTBobmhDdXQtelAteG5tcmE3Tm8zc3VEZE9yQjhuNHJ2QjJMbFZ3TVN4YUQ2Qm1JNU45aFJ3MVlkRVZveUFzTVIxRlVxUWNrbC11MnQ2SWtaQTFfUEFheXBSdjVaUQ?oc=5": {
+   "v": 2,
+   "img": "https://www.bing.com/th?id=ONUT.-seNeVphza-ER99ioO34Tw&pid=News&w=900&h=1200&c=7&rs=1",
+   "at": 1798095879737
   }
- },
- "prices_at": "2026-12-24T07:28:57.095Z"
+ }
 }
