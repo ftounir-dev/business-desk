@@ -38,7 +38,8 @@ async function price(m) {
   if (m.fx_to_usd && /MYR/i.test(q.unit || "")) { const fx = await price0({ id: "fx", ticker: m.fx_to_usd }); f = 1 / fx.value; }   // MYR → USD
   if (f === 1) return q;
   const c = v => v == null ? v : v * f;
-  return { ...q, value: c(q.value), prev: c(q.prev), unit: "USD/t", dp: 0, series: (q.series || []).map(([d, v]) => [d, c(v)]) };
+  const h = q.hist ? { ...q.hist } : q.hist; if (h) for (const k of ["hi52", "lo52", "ma20", "ma50", "ma200"]) if (h[k] != null) h[k] = c(h[k]);
+  return { ...q, value: c(q.value), prev: c(q.prev), unit: "USD/t", dp: 0, series: (q.series || []).map(([d, v]) => [d, c(v)]), long: q.long ? q.long.map(([d, v]) => [d, +c(v).toPrecision(6)]) : q.long, hist: h };
 }
 // Long history in a few numbers, for the outlook: changes over 1w/1m/3m/6m/1y, 1-year range, moving averages, volatility
 function histStats(series) {
@@ -1012,7 +1013,8 @@ try {
     else if (span >= 30 && last90.length >= 3) { const hi = last90.reduce((a, b) => b[1] > a[1] ? b : a), lo = last90.reduce((a, b) => b[1] < a[1] ? b : a); h.hi3m = hi[1]; h.hi3m_date = hi[0]; h.lo3m = lo[1]; h.lo3m_date = lo[0]; }
     else if (false) { const S = m.series.slice(-63), hi = S.reduce((a, b) => b[1] > a[1] ? b : a), lo = S.reduce((a, b) => b[1] < a[1] ? b : a); h.hi3m = hi[1]; h.hi3m_date = hi[0]; h.lo3m = lo[1]; h.lo3m_date = lo[0]; }
     if (Object.keys(h).length) m.hist = h;
-    if (!m.long && L.length >= 3) m.long = L.slice(-260);
+    if (L.length >= 3 && (!m.long || L.length > m.long.length)) m.long = L.slice(-260);   // the daily log (incl. Trading Economics backfill) when it is longer
+    if (L.length >= 60 && m.hist && m.hist.vol_ann == null) { const hs = histStats(L); for (const k of Object.keys(hs)) if (m.hist[k] == null) m.hist[k] = hs[k]; }
   }
   await fs.writeFile(HF, JSON.stringify(HJ));
 } catch (e) { log.push("history: " + e.message); }

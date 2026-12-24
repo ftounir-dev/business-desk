@@ -1356,6 +1356,8 @@ footer{color:var(--muted);font-size:.76rem;padding:30px 0 0}
 .xw-p li+li{border-top:1px solid var(--line)}
 .xw-p i{flex:none;font-style:normal;font-size:.7rem;width:12px;text-align:center}
 .xw-p li.bl{font-weight:500}.xw-p li.bl b{font-weight:700}
+.xw-p .xs{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.xw-p .xs a{font-size:.72rem;color:var(--muted);text-decoration:none;border-bottom:1px dotted var(--muted)}
+.xw-p li.co i{color:#0ea5a4}.xw-p .xcs{display:flex;flex-direction:column;gap:2px;margin-top:6px}.xw-p .xc{font-size:.8rem;color:var(--muted)}.xw-p .xc b{color:inherit;font-weight:600}.xw-p .xc em{font-style:normal;font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;margin-left:2px}
 </style>
 </head>
 <body>
@@ -2213,6 +2215,16 @@ function mkPulse(rows){const L=(e,f,a)=>lang==="fr"?f:lang==="ar"?a:e;
     <div class="mp-row"><span>▲ ${up} ${L("up","en hausse","صعود")}</span><span>▼ ${dn} ${L("down","en baisse","هبوط")}</span></div>
     ${big?`<div class="mp-big">🔥 ${L("Biggest move","Plus forte variation","أكبر حركة")}: <b>${esc(big.id==="usdxaf"?"USD/XAF":mkName(big))}</b> ${big.change_pct>0?"▲":"▼"} ${fmt(Math.abs(big.change_pct),2)}%</div>`:""}</div>`;}
 /* Price path (last ~3 months) with the AI outlook drawn ahead of it: 2-week and 3-month ranges as shaded cones */
+
+
+/* sources under each cause: outlet + date, linking to the article */
+function srcChips(d,src){const H=d.heads||[];const L=(src||[]).map(k=>H[k-1]).filter(Boolean);if(!L.length)return"";
+  return`<span class="xs">${L.map(h=>`<a href="${esc(h.url)}" target="_blank" rel="noopener">${esc(h.source)} · ${new Date(h.date).toLocaleDateString(loc(),{day:"numeric",month:"short"})}</a>`).join("")}</span>`;}
+/* correlation with related markets, computed from daily prices */
+function corrLi(d,fr){const C=d.corr_data||[];if(!C.length&&!d.corr)return"";const t=(fr&&d.corr_fr)||d.corr;
+  const word=r=>Math.abs(r)>=.6?(fr?"forte":"strong"):Math.abs(r)>=.3?(fr?"moyenne":"moderate"):(fr?"faible":"weak");
+  const rows=C.map(c=>`<span class="xc"><b>${esc(c.name)}</b> ${c.r>0?"+":""}${c.r.toFixed(2)} <em>${word(c.r)}</em> · ${fr?"1 mois":"1M"} ${c.m1a>0?"+":""}${c.m1a}% ${fr?"contre":"vs"} ${c.m1b>0?"+":""}${c.m1b}%</span>`).join("");
+  return`<li class="co"><i>⇄</i><span><b>${fr?"Corrélation":"Correlation"}:</b> ${t?esc(t):(fr?"calculée sur les prix quotidiens (90 jours).":"of daily price moves over 90 days.")}${srcChips(d,d.corr_src)}${rows?`<span class="xcs">${rows}</span>`:""}</span></li>`;}
 function coneChart(m){
   // 15 days of price history, then the 2-week outlook on the same time scale
   const day=864e5,seen=new Map();
@@ -2273,7 +2285,7 @@ function mkExplain(m){
       ${pos!=null?`<div class="xm-r"><small>${rl}</small><div class="xm-bar"><i style="left:${pos}%"></i></div><div class="xm-lh"><span>${F(lo)}</span><span>${F(hi)}</span></div></div>`:""}
     </div>
     ${coneChart(m)}
-    ${why?`<div class="xw"><h4>${L("Why it moved","Pourquoi ça bouge","لماذا تحرك")}</h4>${(()=>{const pts=(fr&&d.points_fr&&d.points_fr.length?d.points_fr:d.points)||[];return pts.length?`<ul class="xw-p">${pts.map(x=>`<li class="${/up/i.test(x.dir)?"up":/down/i.test(x.dir)?"dn":"fl"}"><i>${/up/i.test(x.dir)?"▲":/down/i.test(x.dir)?"▼":"●"}</i><span>${esc(x.text)}</span></li>`).join("")}${why?`<li class="bl"><i>●</i><span><b>${L("Bottom line","En bref","الخلاصة")}:</b> ${esc(why)}</span></li>`:""}</ul>`:(why?`<ul class="xw-p"><li class="bl"><i>●</i><span>${esc(why)}</span></li></ul>`:"");})()}${tags.length?`<div class="xw-t">${tags.map(t2=>`<span>${esc(t2)}</span>`).join("")}</div>`:""}${(d.heads||[]).length?`<details class="xw-s"><summary>${L("Sources","Sources","المصادر")}</summary><ul>${d.heads.map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a> <small>${esc(x.source)}</small></li>`).join("")}</ul></details>`:""}</div>`:""}
+    ${why?`<div class="xw"><h4>${L("Why it moved","Pourquoi ça bouge","لماذا تحرك")}</h4>${(()=>{const pts=(fr&&d.points_fr&&d.points_fr.length?d.points_fr:d.points)||[];return pts.length?`<ul class="xw-p">${pts.map(x=>`<li class="${/up/i.test(x.dir)?"up":/down/i.test(x.dir)?"dn":"fl"}"><i>${/up/i.test(x.dir)?"▲":/down/i.test(x.dir)?"▼":"●"}</i><span>${esc(x.text)}${srcChips(d,x.src)}</span></li>`).join("")}${corrLi(d,fr)}${why?`<li class="bl"><i>●</i><span><b>${L("Bottom line","En bref","الخلاصة")}:</b> ${esc(why)}</span></li>`:""}</ul>`:(why?`<ul class="xw-p"><li class="bl"><i>●</i><span>${esc(why)}</span></li></ul>`:"");})()}${tags.length?`<div class="xw-t">${tags.map(t2=>`<span>${esc(t2)}</span>`).join("")}</div>`:""}${(d.heads||[]).length?`<details class="xw-s"><summary>${L("Sources","Sources","المصادر")}</summary><ul>${d.heads.map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a> <small>${esc(x.source)}</small></li>`).join("")}</ul></details>`:""}</div>`:""}
     ${o&&(o.short||o.medium)?`<div class="xo"><h4>${L("Where it may go","Où ça peut aller","إلى أين قد يتجه")}</h4><div class="ol">${box(L("Next 2 weeks","2 semaines","أسبوعان"),o.short)}${box(L("Next 3 months","3 mois","3 أشهر"),o.medium)}</div><div class="ol-k"><span><i class="k-r"></i>${L("likely range","fourchette probable","النطاق المرجح")}</span><span><i class="k-b"></i>${L("base case","scénario central","الأساسي")}</span><span><i class="k-n"></i>${L("today","aujourd'hui","اليوم")}</span></div></div>`:""}
     ${o&&(o.watch||[]).length?`<div class="xwt"><h4>${L("Watch for","À surveiller","راقب")}</h4>${o.watch.map(w=>`<div>👁 ${esc(w)}</div>`).join("")}</div>`:""}
     ${o&&(o.reco||o.action)?`<div class="rec"><div class="rec-h">${L("Recommendation","Recommandation","التوصية")}</div>${o.reco&&(o.reco.procurement||o.reco.finance)?`<div class="rec-g">${o.reco.procurement?`<div class="rec-i pr"><div class="rec-l">${L("Procurement","Achats","المشتريات")}</div><p>${esc(o.reco.procurement)}</p></div>`:""}${o.reco.finance?`<div class="rec-i fi"><div class="rec-l">${L("Finance & management","Finance & direction","المالية والإدارة")}</div><p>${esc(o.reco.finance)}</p></div>`:""}</div>`:`<div class="rec-g"><div class="rec-i fi"><p>${esc(o.action)}</p></div></div>`}</div>`:""}
