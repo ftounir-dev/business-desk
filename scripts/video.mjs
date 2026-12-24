@@ -158,7 +158,7 @@ function fallbackScript() {
   return {
     intro: "",
     stories: S.map((s, i) => ({ text: `${LINKS[i]} ${i === 0 ? "—" : "—"} ${clean(s.title)}. ${sentence1(s.detail)}`, location: LOC[s.cat] || "" })),
-    markets: mk.length ? `On the markets this morning: ${mk.join(", ")}.` : "",
+    markets: mk.length ? `We start with the markets: ${mk.join(", ")}.` : "",
     events: events.length ? `Looking ahead: ${events.map(e => e.say).join(". ")}.` : "",
     onthisday: otd ? `And on this day in ${otd.year}: ${otd.text}` : "",
     outro: "That's the report. Have a good day."

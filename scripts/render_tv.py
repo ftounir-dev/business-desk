@@ -9,12 +9,28 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
 
 plan = json.load(open(sys.argv[1])); OUT, MUSIC = sys.argv[2], sys.argv[3]
 W, H, FPS = 1280, 720, 25
-NAVY, BLUE, RED, WHITE, INK, GOLD, GREEN, DOWN, MUTED = (9, 22, 48), (18, 62, 140), (204, 20, 38), (255, 255, 255), (12, 14, 20), (240, 186, 50), (40, 190, 110), (230, 70, 70), (180, 192, 210)
+# House style (financial TV): near-black graphite, one amber accent, white condensed type, green/red only for moves
+NAVY, BLUE, RED, WHITE, INK, GOLD, GREEN, DOWN, MUTED = (12, 14, 20), (30, 34, 44), (255, 122, 0), (255, 255, 255), (8, 9, 12), (255, 168, 38), (24, 205, 120), (255, 76, 76), (150, 158, 172)
+AMBER = RED
 FB, FR = plan["fonts"]["bold"], plan["fonts"]["regular"]
 _fc = {}
-def F(size, bold=True):
-    k = (max(1, int(size)), bold)
-    if k not in _fc: _fc[k] = ImageFont.truetype(FB if bold else FR, k[0])
+import os
+OSW = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "fonts", "Oswald.ttf")
+def F(size, bold=True, head=None):
+    """body text in the regular sans; big bold type (titles, figures) in a condensed news face"""
+    head = (bold and size >= 30) if head is None else head
+    k = (max(1, int(size)), bold, head)
+    if k not in _fc:
+        f = None
+        if head and os.path.exists(OSW):
+            try:
+                f = ImageFont.truetype(OSW, k[0])
+                try: f.set_variation_by_name("SemiBold")
+                except Exception:
+                    try: f.set_variation_by_name(b"SemiBold")
+                    except Exception: pass
+            except Exception: f = None
+        _fc[k] = f or ImageFont.truetype(FB if bold else FR, k[0])
     return _fc[k]
 def clamp(x, a=0.0, b=1.0): return max(a, min(b, x))
 def ease(x): x = clamp(x); return 1 - (1 - x) ** 3
@@ -43,19 +59,20 @@ def cover(im, w, h):
 def studio_bg(WW=W):
     g = Image.new("RGB", (WW, H)); d = ImageDraw.Draw(g)
     for y in range(H):
-        k = y / H; d.line([(0, y), (WW, y)], fill=(int(8 + 14 * (1 - k)), int(20 + 30 * (1 - k)), int(46 + 60 * (1 - k))))
-    for k in range(int(WW / 190) + 3):                       # light streaks
-        x = -200 + k * 190
-        d.polygon([(x, 0), (x + 60, 0), (x + 360, H), (x + 300, H)], fill=(30, 70, 140))
-    g = g.filter(ImageFilter.GaussianBlur(18))
+        k = y / H; d.line([(0, y), (WW, y)], fill=(int(16 - 6 * k), int(19 - 7 * k), int(27 - 9 * k)))
+    glow = Image.new("L", (WW, H)); gd = ImageDraw.Draw(glow)
+    gd.ellipse((-WW * 0.2, H * 0.62, WW * 1.2, H * 1.5), fill=60)
+    glow = glow.filter(ImageFilter.GaussianBlur(90))
+    g.paste(Image.new("RGB", (WW, H), (120, 58, 0)), (0, 0), glow)
     d = ImageDraw.Draw(g)
-    for y in range(470, H, 22): d.line([(0, y), (WW, y)], fill=(22, 48, 96))   # floor lines
+    for x in range(0, WW, 64): d.line([(x, 0), (x, H)], fill=(24, 28, 38))      # fine grid, like a terminal
+    for y in range(0, H, 64): d.line([(0, y), (WW, y)], fill=(24, 28, 38))
     return g
 STUDIO = studio_bg()
 WIDE = studio_bg(W + 380)
 ORB = Image.new("L", (520, 520)); _od = ImageDraw.Draw(ORB)
 for r in range(260, 0, -4): _od.ellipse((260 - r, 260 - r, 260 + r, 260 + r), fill=int(70 * (1 - r / 260) ** 1.6))
-ORB_C = Image.new("RGB", (520, 520), (90, 160, 255)); ORB_G = Image.new("RGB", (520, 520), (255, 200, 90))
+ORB_C = Image.new("RGB", (520, 520), (70, 90, 120)); ORB_G = Image.new("RGB", (520, 520), (200, 100, 10))
 VIG = Image.new("L", (W, H)); _vd = ImageDraw.Draw(VIG)
 for k in range(60): _vd.rectangle((k * 3, k * 2, W - k * 3, H - k * 2), outline=int(150 * (1 - k / 60) ** 2))
 VIG = VIG.filter(ImageFilter.GaussianBlur(30))
@@ -90,45 +107,36 @@ TOTAL = t
 # ---- broadcast graphics ---------------------------------------------------------------------------
 def bug(d, show=True):
     if not show: return
-    d.rectangle((40, 30, 92, 82), fill=RED + (255,))
-    T(d, (66, 56), "BD", F(26), WHITE, 1, "mm")
-    d.rectangle((92, 30, 300, 82), fill=NAVY + (215,))
-    T(d, (106, 44), "BUSINESS DESK", F(20), WHITE)
-    T(d, (106, 66), plan.get("edition_label", "MORNING EDITION"), F(13), GOLD)
-    T(d, (W - 40, 46), plan["day_short"].upper(), F(18), WHITE, 0.95, "ra", stroke=2)
-    T(d, (W - 40, 70), plan.get("time_label", "08:30 BRAZZAVILLE"), F(13), MUTED, 0.95, "ra", stroke=2)
+    d.rectangle((40, 32, 252, 66), fill=AMBER + (255,))
+    T(d, (54, 49), "BUSINESS DESK", F(22, True, True), INK, 1, "lm")
+    T(d, (40, 82), plan.get("edition_label", "MORNING EDITION"), F(13), GOLD, 1, "lm")
+    T(d, (W - 40, 46), plan["day_short"].upper(), F(20, True, True), WHITE, 0.95, "ra")
+    T(d, (W - 40, 72), plan.get("time_label", "08:30 BRAZZAVILLE"), F(13), MUTED, 0.95, "ra")
 
-TICK = "     ●     ".join(plan.get("ticker") or []) + "     ●     "
+TICK = "     ▪     ".join(plan.get("ticker") or []) + "     ▪     "
 TW = F(20, False).getlength(TICK) or 1
 def ticker(d, tt):
     if not plan.get("ticker"): return
     y = H - 40
-    d.rectangle((0, y, W, H), fill=NAVY + (245,))
+    d.rectangle((0, y, W, H), fill=(6, 7, 10, 250)); d.line([(0, y), (W, y)], fill=AMBER + (255,), width=2)
     off = (tt * 90) % TW; x = 170 - off
     while x < W: T(d, (x, y + 20), TICK, F(20, False), WHITE, 1, "lm"); x += TW
-    d.rectangle((0, y, 160, H), fill=RED + (255,))
-    T(d, (80, y + 20), "MARKETS", F(18), WHITE, 1, "mm")
+    d.rectangle((0, y, 160, H), fill=AMBER + (255,))
+    T(d, (80, y + 20), "MARKETS", F(18), INK, 1, "mm")
 
 CAP = {"y": H - 92}
 def lower_third(d, kicker, title, sub, t, t0=0.4):
-    CAP["y"] = H - 40 - 22 - 34 - len(wrap(title, F(34), 980)[:2]) * 44 - 14 - 34 - 52
+    f = F(38); lines = wrap(title, f, 1000)[:2]
+    y0 = H - 40 - 22 - 30 - len(lines) * 46 - 10
+    CAP["y"] = y0 - 34 - 58
     a = ease((t - t0) / 0.5)
     if a <= 0: return
-    f = F(34); lines = wrap(title, f, 980)[:2]
-    y0 = H - 40 - 22 - 34 - len(lines) * 44 - 14
-    w = 1060 * a
-    # red kicker tab
-    kw = F(18).getlength(kicker) + 30
-    d.rectangle((60, y0 - 34, 60 + kw * a, y0), fill=RED + (255,))
-    if a > 0.6: T(d, (60 + kw / 2, y0 - 17), kicker, F(18), WHITE, 1, "mm")
-    # white headline bar
-    d.rectangle((60, y0, 60 + w, y0 + 14 + len(lines) * 44), fill=(250, 250, 252, 245))
-    if a > 0.7:
-        for k, ln in enumerate(lines): T(d, (80, y0 + 8 + k * 44), ln, f, INK, ease((t - t0 - 0.25) / 0.3))
-    # blue strip
-    yb = y0 + 14 + len(lines) * 44
-    d.rectangle((60, yb, 60 + w * 0.8, yb + 34), fill=BLUE + (255,))
-    if a > 0.7 and sub: T(d, (80, yb + 17), sub, F(18, False), WHITE, ease((t - t0 - 0.35) / 0.3), "lm")
+    w = 1100 * a
+    d.rectangle((60, y0 - 30, 60 + w, y0 + 10 + len(lines) * 46 + 30), fill=(6, 7, 10, 215))
+    d.rectangle((60, y0 - 30, 66, y0 + 10 + len(lines) * 46 + 30), fill=AMBER + (255,))
+    T(d, (84, y0 - 15), kicker, F(16), AMBER, ease((t - t0 - 0.15) / 0.3), "lm")
+    for k, ln in enumerate(lines): T(d, (84, y0 + 4 + k * 46), ln, f, WHITE, ease((t - t0 - 0.25 - 0.08 * k) / 0.35))
+    if sub: T(d, (84, y0 + 10 + len(lines) * 46 + 14), sub, F(16, False), MUTED, ease((t - t0 - 0.4) / 0.3), "lm")
 
 def captions(d, s, t):
     words = s.get("words") or []
@@ -143,7 +151,7 @@ def captions(d, s, t):
     f = F(25); tw = f.getlength(txt)
     if tw > W - 200: f = F(25 * (W - 200) / tw); tw = f.getlength(txt)
     y = CAP["y"]
-    d.rounded_rectangle(((W - tw) / 2 - 16, y - 6, (W + tw) / 2 + 16, y + 36), radius=10, fill=(0, 0, 0, 175))
+    d.rectangle(((W - tw) / 2 - 18, y - 6, (W + tw) / 2 + 18, y + 36), fill=(0, 0, 0, 190))
     x = (W - tw) / 2
     for k, w in enumerate(ws):
         idx = g[0] + k
@@ -151,29 +159,24 @@ def captions(d, s, t):
         T(d, (x, y + 15), w, f, col, 1, "lm"); x += f.getlength(w + " ")
 
 def stinger(d, x):
-    """logo wipe: a red and a blue band sweep across; x in [0,1] over 0.6 s"""
+    """cut: an amber panel wipes across with the wordmark; x in [0,1]"""
     if not (0 <= x <= 1): return
-    p = inout(x); cx = -400 + (W + 800) * p
-    d.polygon([(cx - 380, 0), (cx + 40, 0), (cx - 160, H), (cx - 580, H)], fill=BLUE + (255,))
-    d.polygon([(cx - 60, 0), (cx + 260, 0), (cx + 60, H), (cx - 260, H)], fill=RED + (255,))
-    T(d, (cx - 100, H / 2), "BUSINESS DESK", F(40), WHITE, 1, "mm")
+    p = inout(x); cx = -260 + (W + 520) * p
+    d.rectangle((cx - 260, 0, cx + 260, H), fill=AMBER + (255,))
+    d.rectangle((cx + 260, 0, cx + 268, H), fill=INK + (255,))
+    T(d, (cx, H / 2), "BUSINESS DESK", F(44, True, True), INK, 1, "mm")
 
 # ---- segments ------------------------------------------------------------------------------------
 def seg_intro(img, d, s, t):
     studio(img)
-    for k in range(4):                                      # sweeping bands
-        p = ease((t - 0.1 * k) / 0.9); col = [RED, BLUE, GOLD, BLUE][k]
-        y = 250 + k * 34
-        d.rectangle((W - (W + 200) * p, y, W - (W + 200) * p + W * 0.9, y + 18), fill=col + (int(200 * (1 - ease((t - 1.6) / 0.6))),))
-    sc = 0.6 + 0.4 * ease((t - 0.5) / 0.6)
-    a = ease((t - 0.5) / 0.5)
-    d.rectangle((W / 2 - 70 * sc - 220 * sc, 250, W / 2 - 220 * sc + 70 * sc, 390), fill=RED + (int(255 * a),))
-    T(d, (W / 2 - 220 * sc, 320), "BD", F(70 * sc), WHITE, a, "mm")
-    T(d, (W / 2 - 130 * sc, 290), "BUSINESS DESK", F(58 * sc), WHITE, a, "lm")
-    T(d, (W / 2 - 128 * sc, 352), plan.get("edition_label", "MORNING EDITION"), F(30 * sc), GOLD, ease((t - 0.9) / 0.5), "lm")
-    T(d, (W / 2, 460), plan["day"], F(30, False), WHITE, ease((t - 1.2) / 0.5), "mm")
-    T(d, (W / 2, 505), "Congo · CEMAC · Lebanon · Business · Technology", F(20, False), MUTED, ease((t - 1.5) / 0.5), "mm")
-    T(d, (W / 2, 560), "KNOW FIRST.", F(22), GOLD, ease((t - 1.9) / 0.5), "mm")
+    w = 640 * ease((t - 0.2) / 0.6)
+    d.rectangle((W / 2 - w / 2, 300, W / 2 + w / 2, 306), fill=AMBER + (255,))
+    a = ease((t - 0.45) / 0.5)
+    T(d, (W / 2, 250 + 16 * (1 - a)), "BUSINESS DESK", F(96, True, True), WHITE, a, "mm")
+    T(d, (W / 2, 348), plan.get("edition_label", "MORNING EDITION"), F(24), AMBER, ease((t - 0.9) / 0.5), "mm")
+    T(d, (W / 2, 420), plan["day"].upper(), F(26, True, True), WHITE, ease((t - 1.2) / 0.5), "mm")
+    T(d, (W / 2, 470), "CONGO  ·  CEMAC  ·  WORLD ECONOMY  ·  LEBANON  ·  MARKETS", F(17), MUTED, ease((t - 1.5) / 0.5), "mm")
+    T(d, (W / 2, 560), "KNOW FIRST.", F(22, True, True), AMBER, ease((t - 1.9) / 0.5), "mm")
 
 def studio_shot(img, d, s, t):
     """the anchor shot: story on the studio's big screen, headline beside it"""
@@ -231,7 +234,11 @@ def report_shot(img, d, s, t, t0):
         ox, oy = int((ph.width - cw) * dx), int((ph.height - ch) * 0.45)
         img.paste(ph.crop((ox, oy, ox + cw, oy + ch)).resize((W, H), Image.BILINEAR))
         img.paste(BLACK, (0, 0), SHADE); img.paste(BLACK, (0, 0), VIG)
-    else: studio(img)
+    else:
+        studio(img)
+        word = (s.get("kicker") or "NEWS").split()[0]
+        drift = 40 * math.sin((t - t0) * 0.25)
+        T(d, (W / 2 + drift, 300), word, F(230, True, True), AMBER, 0.07, "mm")
     sub = " · ".join(x for x in [s.get("location", ""), s.get("source", "")] if x)
     lower_third(d, s.get("kicker", ""), s["title"], sub, t - t0)
     if s.get("stat"):
@@ -349,8 +356,8 @@ def seg_events(img, d, s, t):
         if a <= 0: continue
         x = 60 + k * (cw + 30); y = 230 + 40 * (1 - a)
         d.rectangle((x, y, x + cw, y + 340), fill=NAVY + (int(225 * a),))
-        d.rectangle((x, y, x + cw, y + 120), fill=RED + (int(255 * a),))
-        T(d, (x + 24, y + 60), e["d"], F(66), WHITE, a, "lm")
+        d.rectangle((x, y, x + cw, y + 120), fill=BLUE + (int(240 * a),)); d.rectangle((x, y, x + cw, y + 5), fill=AMBER + (int(255 * a),))
+        T(d, (x + 24, y + 60), e["d"], F(66), AMBER, a, "lm")
         T(d, (x + 24 + F(66).getlength(e["d"]) + 14, y + 60), e["m"], F(28), WHITE, a, "lm")
         for j, ln in enumerate(wrap(e["text"], F(26), cw - 48)[:5]): T(d, (x + 24, y + 145 + j * 36), ln, F(26), WHITE, a)
         if e.get("when"): T(d, (x + 24, y + 305), e["when"], F(18, False), MUTED, a)
@@ -368,12 +375,12 @@ def seg_otd(img, d, s, t):
 def seg_outro(img, d, s, t):
     studio(img)
     a = ease(t / 0.6)
-    d.rectangle((W / 2 - 290, 270, W / 2 - 210, 350), fill=RED + (int(255 * a),))
-    T(d, (W / 2 - 250, 310), "BD", F(40), WHITE, a, "mm")
-    T(d, (W / 2 - 190, 290), "BUSINESS DESK", F(48), WHITE, a, "lm")
-    T(d, (W / 2 - 188, 338), plan.get("next", "Back tomorrow at 08:30"), F(24, False), GOLD, ease((t - 0.4) / 0.5), "lm")
-    T(d, (W / 2, 420), "Every story, chart and the full audio in the app", F(22, False), MUTED, ease((t - 0.8) / 0.5), "mm")
-    T(d, (W / 2, 470), "KNOW FIRST.", F(24), GOLD, ease((t - 1.1) / 0.5), "mm")
+    w = 560 * ease((t - 0.1) / 0.6)
+    T(d, (W / 2, 280 + 14 * (1 - a)), "BUSINESS DESK", F(80, True, True), WHITE, a, "mm")
+    d.rectangle((W / 2 - w / 2, 330, W / 2 + w / 2, 335), fill=AMBER + (255,))
+    T(d, (W / 2, 372), plan.get("next", "Back tomorrow at 08:30").upper(), F(22), AMBER, ease((t - 0.4) / 0.5), "mm")
+    T(d, (W / 2, 440), "Every story, chart and the full analysis in the app", F(20, False), MUTED, ease((t - 0.8) / 0.5), "mm")
+    T(d, (W / 2, 520), "KNOW FIRST.", F(26, True, True), WHITE, ease((t - 1.1) / 0.5), "mm")
 
 def seg_cold(img, d, s, t):
     """cold open: three headlines, each a quick full-screen card"""
