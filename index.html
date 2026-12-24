@@ -1448,6 +1448,31 @@ footer{color:var(--muted);font-size:.76rem;padding:30px 0 0}
   .detail .xpl>.xwt{grid-area:xwt}.detail .xpl>.rec{grid-area:rec}.detail .xpl>.xpl-n{grid-area:n}
   .detail .xpl>.rec .rec-g{grid-template-columns:1fr}
 }
+/* ===== Events polish ===== */
+.ag-tile b.tbc{font-family:var(--sans,inherit);font-size:.78rem;font-weight:800;letter-spacing:.04em;padding:9px 0 6px;color:#b7791f}
+.otl-f{width:34px;height:34px;border-radius:10px;overflow:hidden;padding:0;border:1px solid var(--line);background:var(--surface)}
+.flg{display:block;width:100%;height:100%}
+.flg.w{background:radial-gradient(circle at 35% 35%,#7dd3fc,#2563eb 55%,#1e3a8a);border-radius:50%;transform:scale(.7);box-shadow:inset -3px -3px 0 rgba(0,0,0,.18)}
+.flg.cg{background:linear-gradient(135deg,#009543 0 38%,#fbde4a 38% 62%,#dc241f 62%)}
+.flg.lb{background:linear-gradient(#ed1c24 0 25%,#fff 25% 75%,#ed1c24 75%);position:relative}
+.flg.lb::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;transform:translate(-50%,-50%) rotate(45deg);background:#00a651;border-radius:2px 0}
+.otl-h{font-size:.8rem;gap:12px;margin-bottom:12px}
+.otl li{padding:14px 16px;border-radius:14px;transition:transform .2s ease,border-color .2s ease}
+.otl li:hover{border-color:color-mix(in srgb,#d9a441 45%,var(--line));transform:translateX(2px)}
+.otl-y b{font-family:var(--display);font-size:1.05rem;font-weight:700;letter-spacing:.01em}
+.otl-y span{font-size:.64rem;font-weight:700;letter-spacing:.03em;background:var(--sunk);color:var(--muted)}
+.otl p{font-size:.9rem;line-height:1.55}
+.otl-c{display:inline-flex;align-items:center;gap:5px;margin-top:7px;padding:2px 8px;border-radius:999px;font-size:.72rem;letter-spacing:.02em;background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.ag-c{transition:border-color .2s ease,transform .2s ease}.ag-c:hover{transform:translateY(-1px)}
+.ag-bk{display:flex!important;align-items:center;gap:10px}.ag-bk::after{content:"";flex:1;height:1px;background:var(--line)}
+@media (min-width:1024px){
+  #otd{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:0 28px;align-items:start}
+  #otd .otl-g{display:block!important;width:auto!important;margin:14px 0 0!important}
+  #agenda.ag2{grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:12px 16px}
+  #agenda.ag2 li.ag-c{margin:0}
+  .ag-hero{padding:22px 26px!important}
+  .agh-t div{font-size:1.4rem}
+}
 </style>
 </head>
 <body>
@@ -2029,7 +2054,7 @@ function renderOTD(){
   const n=new Date(),md=String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0");
   const lab=e=>(e.md&&e.md!==md?new Date("2000-"+e.md+"T12:00:00").toLocaleDateString((lang==="ar"?"ar-u-nu-latn":fr?"fr-FR":"en-GB"),{day:"numeric",month:"short"})+" ":"")+e.year;
   const pre=e=>e.kind==="born"?((lang==="ar"?"وُلد: ":fr?"Naissance : ":"Born: ")):e.kind==="died"?((lang==="ar"?"توفي: ":fr?"Décès : ":"Died: ")):"";
-  const G=[["world","🌍",(lang==="ar"?"العالم":fr?"Monde":"Worldwide"),""],["congo","🇨🇬","Congo",(lang==="ar"?"هذا الأسبوع في التاريخ":fr?"cette semaine dans l'histoire":"this week in history")],["lebanon","🇱🇧",(lang==="ar"?"لبنان":fr?"Liban":"Lebanon"),(lang==="ar"?"هذا الأسبوع في التاريخ":fr?"cette semaine dans l'histoire":"this week in history")]];
+  const G=[["world",`<i class="flg w"></i>`,(lang==="ar"?"العالم":fr?"Monde":"Worldwide"),""],["congo",`<i class="flg cg"></i>`,"Congo",(lang==="ar"?"هذا الأسبوع في التاريخ":fr?"cette semaine dans l'histoire":"this week in history")],["lebanon",`<i class="flg lb"></i>`,(lang==="ar"?"لبنان":fr?"Liban":"Lebanon"),(lang==="ar"?"هذا الأسبوع في التاريخ":fr?"cette semaine dans l'histoire":"this week in history")]];
   $("#otd-wrap").hidden=!G.some(x=>(g[x[0]]||[]).length);
   const yNow=new Date().getFullYear(),ago=y=>{const d=yNow-(+String(y).match(/\d{3,4}/)?.[0]||yNow);return d>0?(lang==="ar"?`قبل ${d} سنة`:fr?`il y a ${d} ans`:`${d} years ago`):"";};
   let first=true;
@@ -2287,7 +2312,7 @@ function renderAgenda(){
     if(a.date)inD=days===0?L("today","aujourd'hui","اليوم"):days===1?L("tomorrow","demain","غدًا"):L("in "+days+" days","dans "+days+" jours","بعد "+days+" يوم");
     const dt=a.date?new Date(a.date+"T12:00:00"):new Date((a.month||today.slice(0,7))+"-15T12:00:00");
     const conf=a.status==="confirmed",bk=bucket(a),hd=bk!==last?`<li class="ag-bk">${bk}</li>`:"";last=bk;
-    return hd+`<li class="ag-c${days<=1?" soon":""}" style="--i:${Math.min(i,10)}"><div class="ag-tile"><small>${dt.toLocaleDateString(loc(),{month:"short"})}</small><b>${a.date?dt.getDate():"?"}</b><small>${a.date?dt.toLocaleDateString(loc(),{weekday:"short"}):dt.getFullYear()}</small></div><div class="ag-b">
+    return hd+`<li class="ag-c${days<=1?" soon":""}" style="--i:${Math.min(i,10)}"><div class="ag-tile"><small>${dt.toLocaleDateString(loc(),{month:"short"})}</small><b class="${a.date?"":"tbc"}">${a.date?dt.getDate():(lang==="ar"?"لاحقاً":lang==="fr"?"À fixer":"TBC")}</b><small>${a.date?dt.toLocaleDateString(loc(),{weekday:"short"}):dt.getFullYear()}</small></div><div class="ag-b">
       <div class="ag-t"><span class="ag-ic">${ic(a)}</span>${esc(a[lang]||a.en)}</div>
       <div class="ag-m"><span class="ag-st ${conf?"ok":"tb"}">${conf?L("Confirmed","Confirmé","مؤكد"):L("Tentative","Provisoire","مبدئي")}</span>${a.time?`<span>🕑 ${esc(a.time)}${a.tz?" "+esc(a.tz):""}</span>`:a.date?"":`<span>${L("Date not announced","Date non annoncée","لم يُعلن الموعد")}</span>`}${inD?`<span class="ag-in">${inD}</span>`:""}</div>
       <div class="ag-s">${esc(a.institution||"")}${a.country?" · "+esc(a.country):""}${a.url?` · <a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.source||L("Source","Source","المصدر"))} ↗</a>`:""}</div></div></li>`;}).join("");
