@@ -1251,7 +1251,7 @@ footer{color:var(--muted);font-size:.76rem;padding:30px 0 0}
 .ol-b.up .ol-d{color:#15803d}.ol-b.dn .ol-d{color:#b91c1c}.ol-b.fl .ol-d{color:var(--muted)}
 .ol-r{font-size:.86rem;font-weight:700;margin-top:4px}
 .xwt div{font-size:.88rem;line-height:1.45;padding:6px 10px;margin-top:4px;border-radius:10px;background:var(--sunk)}
-.xpl-a{display:flex;gap:10px;align-items:flex-start;border-left:4px solid #d9a441}.xpl-a b{flex:none;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:#8a5d12;padding-top:2px}
+.xpl-a{display:block;border-left:4px solid #d9a441}.xpl-a b{display:block;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:#8a5d12;margin-bottom:6px}.xpl-a>span{display:block}.xpl-a .ra{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:baseline;padding:6px 0;border-top:1px dashed color-mix(in srgb,#d9a441 35%,transparent)}.xpl-a .ra:first-of-type{border-top:0}.xpl-a .ra em{font-style:normal;font-weight:700;font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);min-width:92px}@media(max-width:430px){.xpl-a .ra{grid-template-columns:1fr;gap:2px}}
 :root[data-theme="dark"] .xpl-a b{color:#f2c86b}
 .mmove{display:block;font-weight:700;color:var(--text);margin-bottom:2px}
 
@@ -1325,7 +1325,7 @@ footer{color:var(--muted);font-size:.76rem;padding:30px 0 0}
 .xw-p{list-style:none;margin:10px 0 8px;padding:0;display:grid;gap:6px}
 .xw-p li{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font-size:.9rem;line-height:1.45}
 .xw-p i{font-style:normal;font-size:.8rem;margin-top:3px}.xw-p li.up i{color:#16a34a}.xw-p li.dn i{color:#dc2626}
-.xw-p li.up{border-left:3px solid #16a34a}.xw-p li.dn{border-left:3px solid #dc2626}
+.xw-p li.bl{border-left:3px solid #d9a441;background:color-mix(in srgb,#d9a441 9%,var(--surface))}.xw-p li.bl i{color:#d9a441}.xw-p li.up{border-left:3px solid #16a34a}.xw-p li.dn{border-left:3px solid #dc2626}
 
 /* v65 outlook cards */
 .ol-b{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--muted)}
@@ -2206,9 +2206,9 @@ function coneChart(m){
   const o=(m.drivers&&m.drivers.outlook)||{},rg=x=>{if(!x||!x.range)return null;const n=(String(x.range).match(/\d[\d,]*\.?\d*/g)||[]).map(v=>parseFloat(v.replace(/,/g,""))).filter(isFinite);return n.length>=2?[Math.min(n[0],n[1]),Math.max(n[0],n[1])]:null;};
   const S=rg(o.short),Mx=rg(o.medium);
   const t=P.map(p=>new Date(p[0]).getTime()),v=P.map(p=>p[1]),last=t[t.length-1],day=864e5;
-  const tEnd=last+(Mx?91:S?14:0)*day,t0=t[0];
+  const t0=t[0],fut=(Mx||S)?.22:0;   // the future gets a fixed slice of the width, history always dominates
   let lo=Math.min(...v,...(S||[]),...(Mx||[])),hi=Math.max(...v,...(S||[]),...(Mx||[]));const pad=(hi-lo)*.08||1;lo-=pad;hi+=pad;
-  const W=600,H=170,X=x=>8+(x-t0)/(tEnd-t0)*(W-16),Y=y=>10+(hi-y)/(hi-lo)*(H-34);
+  const W=600,H=200,hx=8+(W-16)*(1-fut),X=x=>x<=last?8+(x-t0)/Math.max(1,last-t0)*(hx-8):hx+(W-8-hx)*((x-last)/day<=14?((x-last)/day)/14*.4:.4+((x-last)/day-14)/77*.6),Y=y=>10+(hi-y)/(hi-lo)*(H-34);
   const path=P.map((p,i)=>`${i?"L":"M"}${X(t[i]).toFixed(1)},${Y(v[i]).toFixed(1)}`).join("");
   const lx=X(last),ly=Y(v[v.length-1]);
   const cone=(r,days,cls)=>r?`<path class="${cls}" d="M${lx},${ly} L${X(last+days*day)},${Y(r[1])} L${X(last+days*day)},${Y(r[0])} Z"/>`:"";
@@ -2254,10 +2254,10 @@ function mkExplain(m){
       ${pos!=null?`<div class="xm-r"><small>${rl}</small><div class="xm-bar"><i style="left:${pos}%"></i></div><div class="xm-lh"><span>${F(lo)}</span><span>${F(hi)}</span></div></div>`:""}
     </div>
     ${coneChart(m)}
-    ${why?`<div class="xw"><h4>${L("Why it moved","Pourquoi ça bouge","لماذا تحرك")}</h4><p class="xw-l">${esc(why)}</p>${(()=>{const pts=(fr&&d.points_fr&&d.points_fr.length?d.points_fr:d.points)||[];return pts.length?`<ul class="xw-p">${pts.map(x=>`<li class="${/up/i.test(x.dir)?"up":/down/i.test(x.dir)?"dn":"fl"}"><i>${/up/i.test(x.dir)?"▲":/down/i.test(x.dir)?"▼":"●"}</i><span>${esc(x.text)}</span></li>`).join("")}</ul>`:"";})()}${tags.length?`<div class="xw-t">${tags.map(t2=>`<span>${esc(t2)}</span>`).join("")}</div>`:""}${(d.heads||[]).length?`<details class="xw-s"><summary>${L("Sources","Sources","المصادر")}</summary><ul>${d.heads.map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a> <small>${esc(x.source)}</small></li>`).join("")}</ul></details>`:""}</div>`:""}
+    ${why?`<div class="xw"><h4>${L("Why it moved","Pourquoi ça bouge","لماذا تحرك")}</h4>${(()=>{const pts=(fr&&d.points_fr&&d.points_fr.length?d.points_fr:d.points)||[];return pts.length?`<ul class="xw-p">${pts.map(x=>`<li class="${/up/i.test(x.dir)?"up":/down/i.test(x.dir)?"dn":"fl"}"><i>${/up/i.test(x.dir)?"▲":/down/i.test(x.dir)?"▼":"●"}</i><span>${esc(x.text)}</span></li>`).join("")}${why?`<li class="bl"><i>➜</i><span><b>${L("Bottom line","En bref","الخلاصة")}:</b> ${esc(why)}</span></li>`:""}</ul>`:(why?`<ul class="xw-p"><li class="bl"><i>➜</i><span>${esc(why)}</span></li></ul>`:"");})()}${tags.length?`<div class="xw-t">${tags.map(t2=>`<span>${esc(t2)}</span>`).join("")}</div>`:""}${(d.heads||[]).length?`<details class="xw-s"><summary>${L("Sources","Sources","المصادر")}</summary><ul>${d.heads.map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a> <small>${esc(x.source)}</small></li>`).join("")}</ul></details>`:""}</div>`:""}
     ${o&&(o.short||o.medium)?`<div class="xo"><h4>${L("Where it may go","Où ça peut aller","إلى أين قد يتجه")}</h4><div class="ol">${box(L("Next 2 weeks","2 semaines","أسبوعان"),o.short)}${box(L("Next 3 months","3 mois","3 أشهر"),o.medium)}</div><div class="ol-k"><span><i class="k-r"></i>${L("likely range","fourchette probable","النطاق المرجح")}</span><span><i class="k-b"></i>${L("base case","scénario central","الأساسي")}</span><span><i class="k-n"></i>${L("today","aujourd'hui","اليوم")}</span></div></div>`:""}
     ${o&&(o.watch||[]).length?`<div class="xwt"><h4>${L("Watch for","À surveiller","راقب")}</h4>${o.watch.map(w=>`<div>👁 ${esc(w)}</div>`).join("")}</div>`:""}
-    ${o&&o.action?`<div class="xpl-a"><b>💡 ${L("Recommendation","Recommandation","التوصية")}</b><span>${esc(o.action)}</span></div>`:""}
+    ${o&&(o.reco||o.action)?`<div class="xpl-a"><b>💡 ${L("Recommendation","Recommandation","التوصية")}</b>${o.reco&&(o.reco.procurement||o.reco.finance)?`${o.reco.procurement?`<div class="ra"><em>${L("Procurement","Achats","المشتريات")}</em><span>${esc(o.reco.procurement)}</span></div>`:""}${o.reco.finance?`<div class="ra"><em>${L("Finance & management","Finance & direction","المالية والإدارة")}</em><span>${esc(o.reco.finance)}</span></div>`:""}`:`<span>${esc(o.action)}</span>`}</div>`:""}
     ${o?`<div class="xpl-n">${L("AI view from price history and the news, not financial advice.","Vue IA à partir de l'historique et de l'actualité, pas un conseil financier.","رأي الذكاء الاصطناعي، ليس نصيحة مالية.")}</div>`:""}
   </div>`;
 }
@@ -2302,7 +2302,19 @@ function renderMarkets(){
       if(open===id){const hd=document.querySelector("header"),jb=document.getElementById("mk-jump");
         const off=(hd&&getComputedStyle(hd).position!=="static"?hd.offsetHeight:0)+(jb?jb.offsetHeight:0)+8;
         requestAnimationFrame(()=>window.scrollTo({top:nb.getBoundingClientRect().top+window.scrollY-off,behavior:"smooth"}));}}
+    window.__mkOpenedAt=Date.now();
   });
+  // moving on to other items closes the open one, without shifting what is on screen
+  if(!window.__mkAutoClose){window.__mkAutoClose=1;let tk=0;
+    window.addEventListener("scroll",()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;
+      if(!open||Date.now()-(window.__mkOpenedAt||0)<900)return;
+      const row=document.querySelector(`.mrow.isopen`),det=row&&row.nextElementSibling;if(!row||!det||!det.classList.contains("detail"))return;
+      const hd=document.querySelector("header"),top=(hd&&getComputedStyle(hd).position!=="static"?hd.offsetHeight:0)+40;
+      const r=det.getBoundingClientRect(),rr=row.getBoundingClientRect();
+      if(r.bottom<top){const h=r.height+rr.height,id=open,y0=window.scrollY;open=null;renderMarkets();
+        const nb=document.querySelector(`[data-m="${CSS.escape(id)}"]`);const nh=nb?nb.getBoundingClientRect().height:0;window.scrollTo({top:y0-(h-nh),behavior:"instant"});}
+      else if(rr.top>innerHeight){open=null;renderMarkets();}
+    });},{passive:true});}
   // section shortcuts (stick just under the header)
   { const hd=document.querySelector("header"); if(hd&&getComputedStyle(hd).position!=="static") document.documentElement.style.setProperty("--mk-top",hd.offsetHeight+"px"); else document.documentElement.style.setProperty("--mk-top","0px"); }
   document.querySelectorAll("#mk-jump [data-jump]").forEach(b=>b.onclick=()=>{const g=document.getElementById("mkg-"+b.dataset.jump);if(g){const y=g.getBoundingClientRect().top+window.scrollY-(document.querySelector("header")?.offsetHeight||0)-60;window.scrollTo({top:y,behavior:"smooth"});}});

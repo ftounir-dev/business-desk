@@ -33,7 +33,7 @@ const ids = Object.keys(DQ).filter(id => item(B, id));
 const prev = Object.fromEntries(ids.map(id => [id, item(P, id) && item(P, id).drivers]).filter(([, d]) => d));
 
 const force = process.argv.includes("--force");
-const stale = force || ids.some(id => { const p = prev[id], m = item(B, id); return !p || !p.outlook || p.points === undefined || (p.outlook.short && p.outlook.short.base === undefined) || Date.now() - new Date(p.at || 0) > 6 * 36e5 || (p.chg != null && Math.abs((m.change_pct || 0) - p.chg) > 1); });
+const stale = force || ids.some(id => { const p = prev[id], m = item(B, id); return !p || !p.outlook || p.points === undefined || (p.outlook.short && p.outlook.short.base === undefined) || !p.outlook.reco || Date.now() - new Date(p.at || 0) > 6 * 36e5 || (p.chg != null && Math.abs((m.change_pct || 0) - p.chg) > 1); });
 if (!stale) { for (const id of ids) item(B, id).drivers = prev[id]; await fs.writeFile(FILE, JSON.stringify(B, null, 1)); log("still fresh, kept"); process.exit(0); }
 
 // ---- Headlines ----
@@ -101,16 +101,16 @@ const WHY = {};
 for (const ch of chunks) {
   try {
     const t = await llm(`You are a legendary market strategist (think the clarity of Warren Buffett's letters and the market sense of a top commodities and FX trader) explaining price moves to a busy CFO in Brazzaville who buys PET resin, sugar and edible oils, pays suppliers in USD/EUR and earns in XAF (pegged to the euro).
-Explain each move directly and professionally, in simple words, as cause and effect. Look at the whole picture: if the price moved a lot over the past weeks or month (more than about 3%), explain that bigger move first, then the day. Use ONLY the headlines given for each item as evidence for the causes; you may add well-known market mechanics to connect them (e.g. "a stronger dollar makes dollar-priced oil dearer for other buyers, so demand and prices ease"). Never invent events or numbers. If the headlines do not explain it, say "No clear news trigger" and give the most likely market reason (e.g. profit-taking, technical support), clearly as likely, not certain.
+Explain each move directly and professionally, in simple words, as cause and effect, and always one level deeper: never stop at a label like "weak demand", "supply concerns" or "risk sentiment"; say what is behind it (who is buying or selling less, which policy, weather, data or event), as far as the headlines and well-established market facts allow. If the deeper reason is not in the headlines, say the most likely one and mark it as likely. Look at the whole picture: if the price moved a lot over the past weeks or month (more than about 3%), explain that bigger move first, then the day. Use ONLY the headlines given for each item as evidence for the causes; you may add well-known market mechanics to connect them (e.g. "a stronger dollar makes dollar-priced oil dearer for other buyers, so demand and prices ease"). Never invent events or numbers. If the headlines do not explain it, say "No clear news trigger" and give the most likely market reason (e.g. profit-taking, technical support), clearly as likely, not certain.
 Reference rates (ids starting with s:) change rarely: say what sets them and whether anything in the headlines could move them.
 ${ch.map(id => `\n[${id}] ${fmtItem(id)}${movesOf(id) ? "\n" + movesOf(id) : ""}${DQ[id][1] ? "\nNote: " + DQ[id][1] : ""}\nHeadlines:\n${(H[id] || []).map(h => `- ${h.title} (${h.source}, ${h.date.slice(0, 10)})`).join("\n") || "- none"}`).join("\n")}
 
 Return ONLY JSON with these keys: ${ch.join(", ")}. Each:
 {"move": "the move that matters, max 12 words, with numbers, e.g. Down 6.5% in a month, from ~1,500 to 1,402",
  "move_fr": "same in French",
- "en": "2-3 short sentences in plain words: what happened, the main cause, and what it means. No jargon, no repeating the percentages already in move",
+ "en": "one short sentence in plain words: the main reason, no percentages",
  "fr": "same in French",
- "points": [{"dir": "up|down", "text": "one cause, max 14 words: what happened and how it pushed the price"}, ... 2 or 3 causes, the biggest first],
+ "points": [{"dir": "up|down", "text": "one cause, max 24 words, always going to the root: what happened AND why it happened (e.g. not just 'weak demand' but 'weak demand because Indian buyers cut imports after a duty rise'), and how it pushed the price"}, ... 3 or 4 causes, the biggest first],
  "points_fr": [same in French],
  "tags": ["2-3 very short driver labels"], "tags_fr": ["same in French"]}`, 5500);
     Object.assign(WHY, loose(t));
@@ -118,7 +118,7 @@ Return ONLY JSON with these keys: ${ch.join(", ")}. Each:
 }
 for (const id of ids) {
   const m = item(B, id), a = WHY[id], p = prev[id];
-  m.drivers = a && a.en ? { at: new Date().toISOString(), chg: m.change_pct ?? null, move: String(a.move || "").trim(), move_fr: String(a.move_fr || "").trim(), points: Array.isArray(a.points) ? a.points.slice(0, 3).filter(x => x && x.text) : [], points_fr: Array.isArray(a.points_fr) ? a.points_fr.slice(0, 3).filter(x => x && x.text) : [], en: String(a.en).trim(), fr: String(a.fr || "").trim(), tags: (a.tags || []).slice(0, 3).map(String), tags_fr: (a.tags_fr || []).slice(0, 3).map(String) }
+  m.drivers = a && a.en ? { at: new Date().toISOString(), chg: m.change_pct ?? null, move: String(a.move || "").trim(), move_fr: String(a.move_fr || "").trim(), points: Array.isArray(a.points) ? a.points.slice(0, 4).filter(x => x && x.text) : [], points_fr: Array.isArray(a.points_fr) ? a.points_fr.slice(0, 4).filter(x => x && x.text) : [], en: String(a.en).trim(), fr: String(a.fr || "").trim(), tags: (a.tags || []).slice(0, 3).map(String), tags_fr: (a.tags_fr || []).slice(0, 3).map(String) }
     : p && Date.now() - new Date(p.at || 0) < 36 * 36e5 ? { ...p } : { at: new Date().toISOString(), chg: m.change_pct ?? null, en: "", fr: "", tags: [], tags_fr: [] };
   m.drivers.heads = (H[id] || []).slice(0, 3).map(h => ({ title: h.title, source: h.source, url: h.url, date: h.date }));
   if (!m.drivers.heads.length && p && p.heads) m.drivers.heads = p.heads;
@@ -137,11 +137,11 @@ Headlines: ${(H[id] || []).slice(0, 4).map(x => x.title).join(" | ") || "none"}`
 For each item, using the history figures, today's drivers and headlines, and what you know of how this market behaves (seasonality, cycles, central-bank and OPEC patterns, mean reversion after extremes, momentum when price is above or below its 50- and 200-day averages, typical volatility), write:
 - an outlook for the next 2 weeks and the next 3 months: direction (up, down or sideways), a base case (the single most likely level), a likely range in the item's own unit where the price should be about two times in three, your confidence (low, medium or high), and the reason that decides it. Size the range from the statistical bands given (shift it toward your expected direction, keep it no wider than the band unless the news justifies it; tighter when confidence is high). Where no band is given, use what you know of the market's usual volatility;
 - 2-3 signposts that would change the view;
-- one clear recommendation for his treasury or purchasing (e.g. buy forward now, wait for a dip below X, hedge part of the exposure, lock a contract), direct and practical, with the level or timing that matters.
+- a recommendation he can pass on: one line for the procurement team (what to buy, when, how much cover, at what level, e.g. "Buy 6-8 weeks of cover now; add on dips below 1,380") and one line for finance and management (FX, budget, pricing or cash decisions, e.g. "Keep the Q1 budget at 1,420 USD/t; no price increase needed").
 Be honest about uncertainty and never invent news. If history is missing, base the outlook on fundamentals and lower your confidence.
 ${facts}
 
-Return ONLY JSON with these keys: ${ch.join(", ")}. Each: {"short": {"dir": "up|down|sideways", "base": "single number", "range": "low-high, e.g. 1.060-1.075", "conf": "low|medium|high", "why": "max 25 words"}, "medium": {"dir": "...", "base": "...", "range": "...", "conf": "...", "why": "max 25 words"}, "watch": ["...", "..."], "action": "max 30 words"}`, 6000);
+Return ONLY JSON with these keys: ${ch.join(", ")}. Each: {"short": {"dir": "up|down|sideways", "base": "single number", "range": "low-high, e.g. 1.060-1.075", "conf": "low|medium|high", "why": "max 25 words"}, "medium": {"dir": "...", "base": "...", "range": "...", "conf": "...", "why": "max 25 words"}, "watch": ["...", "..."], "reco": {"procurement": "max 22 words", "finance": "max 22 words"}}`, 6000);
     Object.assign(OUT, loose(t));
   } catch (e) { log("outlook: " + e.message.slice(0, 120)); }
 }
