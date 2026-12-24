@@ -33,7 +33,7 @@ const ids = Object.keys(DQ).filter(id => item(B, id));
 const prev = Object.fromEntries(ids.map(id => [id, item(P, id) && item(P, id).drivers]).filter(([, d]) => d));
 
 const force = process.argv.includes("--force");
-const stale = force || ids.some(id => { const p = prev[id], m = item(B, id); return !p || !p.outlook || p.points === undefined || p.corr_data === undefined || (p.points.length && !p.points[0].src) || (p.outlook.short && p.outlook.short.base === undefined) || !p.outlook.reco || /XAF depreciat|depreciation of the XAF|weaker XAF/i.test(JSON.stringify(p.outlook.reco)) || Date.now() - new Date(p.at || 0) > 6 * 36e5 || (p.chg != null && Math.abs((m.change_pct || 0) - p.chg) > 1); });
+const stale = force || ids.some(id => { const p = prev[id], m = item(B, id); return !p || !p.outlook || p.points === undefined || p.corr_data === undefined || (p.points.length && (!p.points[0].src || p.points[0].w === undefined)) || (p.outlook.short && p.outlook.short.base === undefined) || !p.outlook.reco || /XAF depreciat|depreciation of the XAF|weaker XAF/i.test(JSON.stringify(p.outlook.reco)) || Date.now() - new Date(p.at || 0) > 6 * 36e5 || (p.chg != null && Math.abs((m.change_pct || 0) - p.chg) > 1); });
 if (!stale) { for (const id of ids) item(B, id).drivers = prev[id]; await fs.writeFile(FILE, JSON.stringify(B, null, 1)); log("still fresh, kept"); process.exit(0); }
 
 // ---- Headlines ----
@@ -124,6 +124,7 @@ Explain each move directly and professionally, in simple words, as cause and eff
 Reference rates (ids starting with s:) change rarely: say what sets them and whether anything in the headlines could move them.
 ${ch.map(id => `\n[${id}] ${fmtItem(id)}${movesOf(id) ? "\n" + movesOf(id) : ""}${DQ[id][1] ? "\nNote: " + DQ[id][1] : ""}\n${corrText(id) ? "Correlation with related markets (computed from daily prices):\n" + corrText(id) + "\n" : ""}Headlines (numbered sources):\n${(H[id] || []).map((h, k) => `[${k + 1}] ${h.title} (${h.source}, ${h.date.slice(0, 10)})`).join("\n") || "- none"}`).join("\n")}
 
+WEIGHT: give each cause "w", your estimate of its share of the move in percent (all causes together = 100), from how directly and how strongly the sources tie it to the price; the biggest first.
 STRICT SOURCING: every cause in "points" must be stated or directly implied by one or more of the numbered headlines, and lists them in "src". Prefer causes confirmed by two different outlets. Never write a cause that no headline supports; if the headlines do not explain the move, write fewer points and say so in "en". Never speculate.
 CORRELATION: when correlation figures are given, add "corr": one plain sentence that explains how this item moves with its related markets, using the numbers (e.g. "Moves closely with palm oil (0.72) but last month fell 6.6% while palm rose 3.1%: the link broke because ..." only with a sourced reason, citing it in "corr_src").
 
@@ -133,7 +134,7 @@ Return ONLY JSON with these keys: ${ch.join(", ")}. Each:
  "en": "one short sentence in plain words: the main reason, no percentages",
  "fr": "same in French",
  "corr": "one sentence or empty", "corr_fr": "same in French", "corr_src": [numbers],
- "points": [{"dir": "up|down", "src": [1, 3], "text": "one cause, max 24 words, always going to the root: what happened AND why it happened (e.g. not just 'weak demand' but 'weak demand because Indian buyers cut imports after a duty rise'), and how it pushed the price"}, ... 3 or 4 causes, the biggest first],
+ "points": [{"dir": "up|down", "w": 50, "src": [1, 3], "text": "one cause, max 24 words, always going to the root: what happened AND why it happened (e.g. not just 'weak demand' but 'weak demand because Indian buyers cut imports after a duty rise'), and how it pushed the price"}, ... 3 or 4 causes, the biggest first],
  "points_fr": [same in French],
  "tags": ["2-3 very short driver labels"], "tags_fr": ["same in French"]}`, 5500);
     Object.assign(WHY, loose(t));
@@ -145,6 +146,8 @@ for (const id of ids) {
     : p && Date.now() - new Date(p.at || 0) < 36 * 36e5 ? { ...p } : { at: new Date().toISOString(), chg: m.change_pct ?? null, en: "", fr: "", tags: [], tags_fr: [] };
   if (a && a.en) { const keep = x => Array.isArray(x) ? x.map(Number).filter(k => k >= 1 && k <= (H[id] || []).length) : [];
     m.drivers.points = (m.drivers.points || []).map(x => ({ ...x, src: keep(x.src) })).filter(x => x.src.length);   // a cause without a source is dropped
+    const tw = m.drivers.points.reduce((t, x) => t + (+x.w > 0 ? +x.w : 0), 0);
+    if (tw > 0) m.drivers.points.forEach((x, k) => { x.w = Math.round((+x.w > 0 ? +x.w : 0) / tw * 100); if (m.drivers.points_fr[k]) m.drivers.points_fr[k].w = x.w; });
     m.drivers.points_fr = (m.drivers.points_fr || []).map(x => ({ ...x, src: keep(x.src) })).filter(x => x.src.length);
     m.drivers.corr = String(a.corr || "").trim(); m.drivers.corr_fr = String(a.corr_fr || "").trim(); m.drivers.corr_src = keep(a.corr_src); }
   m.drivers.corr_data = CORR[id] || [];
