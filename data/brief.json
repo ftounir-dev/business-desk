@@ -2,8 +2,8 @@
  "health": {
   "sections": {
    "worldwide": {
-    "fresh": 8,
-    "total": 8,
+    "fresh": 5,
+    "total": 5,
     "ok": true
    },
    "africa": {
@@ -32,8 +32,8 @@
     "ok": true
    },
    "lebanon": {
-    "fresh": 5,
-    "total": 5,
+    "fresh": 8,
+    "total": 8,
     "ok": true
    },
    "tech": {
@@ -47,7 +47,7 @@
   "translate": "google",
   "static_days": 87
  },
- "generated_at": "2026-12-24T07:05:26.773Z",
+ "generated_at": "2026-12-24T10:06:29.983Z",
  "follow": [
   "BEAC",
   "CEMAC",
@@ -72,8 +72,8 @@
  "summary_mode": "rules",
  "peg": 655.957,
  "fx": {
-  "eurusd": 1.0690613985061646,
-  "usdxaf": 613.5821580655618,
+  "eurusd": 1.0686043500900269,
+  "usdxaf": 613.8445907924083,
   "usdxaf_prev": 612.873739932368,
   "date": "2026-12-24"
  },
@@ -85,10 +85,10 @@
    "unit": "XAF per USD",
    "dp": 1,
    "cost": 1,
-   "value": 613.9101313150538,
+   "value": 613.8445907924083,
    "prev": 612.873739932368,
    "date": "2026-12-24",
-   "change_pct": 0.1691035714469047,
+   "change_pct": 0.15840960328099563,
    "series": [
     [
      "2026-11-25",
@@ -176,7 +176,7 @@
     ],
     [
      "2026-12-24",
-     613.9101313150538
+     613.8445907924083
     ]
    ],
    "source": "655.957 ÷ EUR/USD",
@@ -205,47 +205,43 @@
     ],
     [
      "2026-12-24",
-     613.5821580655618
+     613.8445907924083
     ]
    ],
    "drivers": {
-    "at": "2026-12-24T06:51:41.584Z",
-    "chg": 0.1369950100490458,
-    "move": "Up 0.14% today, reflecting a firmer dollar against the euro",
-    "move_fr": "En hausse de 0,14 % aujourd'hui, reflétant un dollar plus ferme face à l'euro",
+    "at": "2026-12-24T10:15:10.128Z",
+    "chg": 0.15840960328099563,
+    "move": "Up 0.16% on the day, from ~612.86 to 613.84 XAF per USD",
+    "move_fr": "En hausse de 0,16 % sur la journée, de ~612,86 à 613,84 XAF par USD",
     "points": [
      {
       "dir": "up",
-      "text": "Rising U.S. 10-year Treasury yields pushing back above 5.02% made dollar-denominated assets more attractive, boosting demand for the greenback."
-     },
-     {
-      "dir": "up",
-      "text": "Persistent capital inflows into U.S. artificial intelligence sectors strengthened the dollar, continuing downward pressure on the euro."
+      "text": "The euro remained under pressure during a quiet Christmas lull on FOREX, allowing the dollar to hold firm."
      }
     ],
     "points_fr": [
      {
       "dir": "up",
-      "text": "La hausse des rendements du Trésor américain à 10 ans au-dessus de 5,02 % a rendu les actifs en dollars plus attrayants, stimulant la demande pour le billet vert."
-     },
-     {
-      "dir": "up",
-      "text": "Les flux persistants de capitaux vers les secteurs de l'intelligence artificielle aux États-Unis ont renforcé le dollar, maintenant une pression à la baisse sur l'euro."
+      "text": "L'euro est resté sous pression lors d'un calme plat de Noël sur le Forex, permettant au dollar de rester ferme."
      }
     ],
-    "en": "The dollar gained ground as strong U.S. Treasury yields and AI capital inflows attracted investors away from the euro.",
-    "fr": "Le dollar a progressé grâce à la fermeté des rendements du Trésor américain et aux flux d' capitaux vers l'IA qui ont détourné les investisseurs de l'euro.",
+    "en": "The dollar rose slightly against the euro, pushing the USD/XAF higher as the euro stayed under holiday pressure.",
+    "fr": "Le dollar a légèrement progressé face à l'euro, poussant l'USD/XAF à la hausse alors que l'euro restait sous pression en cette période de fêtes.",
     "tags": [
-     "USD Strength",
-     "Treasury Yields",
-     "FX Peg"
+     "USDXAF",
+     "FX"
     ],
     "tags_fr": [
-     "Force du USD",
-     "Rendements du Trésor",
-     "Parité de change"
+     "USDXAF",
+     "Change"
     ],
     "heads": [
+     {
+      "title": "Singapore Dollar - Euro (SGD - EUR) Exchange Rate",
+      "source": "Business Insider",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5hSU9XM0dJTHNSWjBVd2xkbzZWZVFWMk9ocl9YWWUtZUNldFliWEQ4OVdmdkZCNHc3WVJ2WnFNSk84UkFPMHpZTkUzaEpFbzVaMlZRQ0s5eE1WMVFaMHBZbDg2dE9RMnlrSWc?oc=5",
+      "date": "2026-12-24T05:30:40.000Z"
+     },
      {
       "title": "Euro to US Dollar Exchange Rate December 28 2026",
       "source": "Robinhood",
@@ -257,39 +253,33 @@
       "source": "Українські Національні Новини (УНН)",
       "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOLWVOOXVocXROc1RGdEFnVVRpeHFQOEhhMzRLUU5JU05yaDZrSFdSUldjN3loaGVzUXNieUJzdXFSMktyLVJwQVBFTHpldHdNanhNNVhrR0VQemo0V01EQUdsQmlqVTVlVEhBTGk5V0pjNVdHUFFNcEJlTGRiTS1fZExzV0FpQnA4R0dTMGptZGYtUllM0gGTAUFVX3lxTE1xYkhLZmpaX0NhWUUyeDlJd3lQd0tjUzhwNnUxeFJ2elppZGU4ZWZsWFZIdUYtR0wycWQ4V0VnVkoybWJyanphRGEyREgyWlduLXQ0NXNYNVRVY1pFdVloVnd1N1VDc3RpQ1NpRTU5YTNySkRRRTE5c0NYcU1IVUZYSUR0RjhOaDZJT1U4eTlIRmxnNA?oc=5",
       "date": "2026-12-24T05:20:04.000Z"
-     },
-     {
-      "title": "Singapore Dollar - Euro (SGD - EUR) Exchange Rate",
-      "source": "Business Insider",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5hSU9XM0dJTHNSWjBVd2xkbzZWZVFWMk9ocl9YWWUtZUNldFliWEQ4OVdmdkZCNHc3WVJ2WnFNSk84UkFPMHpZTkUzaEpFbzVaMlZRQ0s5eE1WMVFaMHBZbDg2dE9RMnlrSWc?oc=5",
-      "date": "2026-12-23T04:48:39.000Z"
      }
     ],
     "outlook": {
      "short": {
-      "dir": "up",
-      "base": "615.00",
-      "range": "607.00-622.00",
+      "dir": "sideways",
+      "base": "614.50",
+      "range": "607.00-621.00",
       "conf": "medium",
-      "why": "Driven by persistent US Treasury yield strength and capital inflows into American tech sectors weighing on the euro."
+      "why": "Thin year-end liquidity keeps EUR/USD pinned near lows, maintaining a stronger dollar and elevated USD/XAF pricing."
      },
      "medium": {
       "dir": "up",
       "base": "620.00",
-      "range": "596.00-644.00",
+      "range": "597.00-632.00",
       "conf": "medium",
-      "why": "Divergent monetary policy expectations and AI-driven capital flows favoring US assets continue to pressure the euro."
+      "why": "Persistent US capital inflows and a weaker euro below moving averages point to sustained upward pressure on USD/XAF."
      },
      "watch": [
-      "US Treasury yield trajectories",
-      "ECB rate decision signals",
-      "Global tech sector equity flows"
+      "EUR/USD break below 1.060 support",
+      "Shift in Fed interest rate expectations",
+      "ECB rhetoric on euro weakness"
      ],
      "reco": {
-      "procurement": "Hedge USD-denominated import exposures immediately given ongoing dollar strength.",
-      "finance": "Maintain a conservative exchange rate buffer in the budget for stronger dollar scenarios."
+      "procurement": "Lock in USD payables for imminent packaging imports now; avoid holding unhedged dollar liabilities into January.",
+      "finance": "Model Q1 USD/XAF budget at 620.00; prioritize euro-denominated supplier contracts where feasible to eliminate FX volatility."
      },
-     "at": "2026-12-24T06:52:32.165Z"
+     "at": "2026-12-24T10:16:34.040Z"
     }
    }
   },
@@ -300,10 +290,10 @@
    "unit": "USD per EUR",
    "dp": 4,
    "cost": -1,
-   "value": 1.0684902667999268,
+   "value": 1.0686043500900269,
    "prev": 1.070297122001648,
    "date": "2026-12-24",
-   "change_pct": -0.16881809402066184,
+   "change_pct": -0.15815906413494396,
    "series": [
     [
      "2026-11-25",
@@ -391,7 +381,7 @@
     ],
     [
      "2026-12-24",
-     1.0684902667999268
+     1.0686043500900269
     ]
    ],
    "long": [
@@ -1433,7 +1423,7 @@
     ],
     [
      "2026-12-24",
-     1.06849
+     1.0686
     ]
    ],
    "hist": {
@@ -1446,12 +1436,16 @@
     "lo52": 1.0671675205230713,
     "hi52_date": "2026-01-28",
     "lo52_date": "2026-12-17",
-    "ma20": 1.07991,
-    "ma50": 1.0993,
+    "ma20": 1.07992,
+    "ma50": 1.09931,
     "ma200": 1.14042,
     "vol_ann": 5.7,
     "y2": 2.7,
-    "since": "2024-12-24"
+    "since": "2024-12-24",
+    "hi3m": 1.13727,
+    "hi3m_date": "2026-09-28",
+    "lo3m": 1.06717,
+    "lo3m_date": "2026-12-17"
    },
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/EURUSD%3DX",
@@ -1461,41 +1455,39 @@
     "ar": "تغيّر طفيف منذ الإغلاق السابق."
    },
    "drivers": {
-    "at": "2026-12-24T06:51:41.584Z",
-    "chg": -0.13680759047672852,
-    "move": "Down 2.5% over a month, from ~1.096 to 1.069",
-    "move_fr": "En baisse de 2,5 % sur un mois, de ~1,096 à 1,069",
+    "at": "2026-12-24T10:15:10.128Z",
+    "chg": -0.15815906413494396,
+    "move": "Down 2.5% in a month, from ~1.096 to 1.069 USD per EUR",
+    "move_fr": "En baisse de 2,5 % en un mois, de ~1,096 à 1,069 USD par EUR",
     "points": [
      {
       "dir": "down",
-      "text": "U.S. 10-year Treasury yields climbing back above 5.02% drew global capital into dollars, driving investors away from European assets."
+      "text": "Heavy AI-related capital inflows into the United States strengthened the dollar and drove the euro toward its worst year since 2015."
      },
      {
       "dir": "down",
-      "text": "Heavy AI-related capital inflows into the United States fueled continuous weekly losses for the euro."
+      "text": "The euro stayed vulnerable during the Christmas holiday period as the dollar held firm across global markets."
      }
     ],
     "points_fr": [
      {
       "dir": "down",
-      "text": "La remontée des rendements du Trésor américain à 10 ans au-dessus de 5,02 % a attiré des capitaux mondiaux vers le dollar, éloignant les investisseurs des actifs européens."
+      "text": "D'importants flux de capitaux liés à l'IA vers les États-Unis ont renforcé le dollar et poussé l'euro vers sa pire année depuis 2015."
      },
      {
       "dir": "down",
-      "text": "D'importants flux de capitaux liés à l'IA vers les États-Unis ont alimenté les pertes hebdomadaires continues de l'euro."
+      "text": "L'euro est resté vulnérable pendant la période des fêtes de Noël alors que le dollar se maintenait fermement sur les marchés mondiaux."
      }
     ],
-    "en": "The euro weakened as high U.S. bond yields and heavy capital flows into American technology sectors favored the dollar.",
-    "fr": "L'euro s'est affaibli en raison des rendements obligataires américains élevés et des flux massifs de capitaux vers les secteurs technologiques américains qui ont favorisé le dollar.",
+    "en": "The euro fell over the month as strong US inflows and persistent dollar strength weighed on the currency.",
+    "fr": "L'euro a baissé sur le mois alors que de robustes flux d'investissements vers les États-Unis et la force persistante du dollar ont pesé sur la monnaie.",
     "tags": [
-     "Yields",
-     "AI Inflows",
-     "Dollar Strength"
+     "EURUSD",
+     "FX"
     ],
     "tags_fr": [
-     "Rendements",
-     "Flux IA",
-     "Force du dollar"
+     "EURUSD",
+     "Change"
     ],
     "heads": [
      {
@@ -1512,36 +1504,36 @@
      },
      {
       "title": "EUR/USD Outlook: Is the Pair Setting Up for a Major Reversal in the New Year?",
-      "source": "www.stonex.com",
-      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNOEU2QURhZ29rU2hFUWpRc3IzTkgxQkRsMXFKU1lEX2RRUWx0Rm5BSlprNUlYRlhVaXBseG1STEFJTWRNT3pwU0RYSHN6aGt3bEM1WmJiWGpPUkplTEQzSTJXR1NIMDN6UjIzNmZXbVQ0LTVnN0NSWUVFelNRNDUzOVFvRDVQVkVTTzcwOGstb0llbzJGN0xLUnA4MGpBUnQ1ZUxGRmJBcDZxaXZMTExkMldyQ2Q3U2RWTlBJY1hRSjlSZTBhSmpYTkVVb1lxcUE?oc=5",
-      "date": "2026-12-22T12:36:44.000Z"
+      "source": "Forex.com",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxObGJJVFdEcUhvR2tnQzhfUkFuWkFqOHpNMUxKdXpSRmx6TG9HcU9SNjZtQWY4U0tWVndpenBpR2hJQ3JqczByaW92ajBIcUU5d1JJTHp0SUdQOHJGUlh0YVpJVTk2VXhUeUlEMEhsNnlsVkRCeDViaE1naUVyQ0JZVVFJWS1nZ0V5S1lmb1ppaERycTlCdVdGTFY2Q2RCcUY0RXpORUZiRGstWVNUSXU1NmpJMlNUQ1h3UUIwY1pWdw?oc=5",
+      "date": "2026-12-24T01:30:06.000Z"
      }
     ],
     "outlook": {
      "short": {
-      "dir": "down",
-      "base": "1.0650",
-      "range": "1.057-1.081",
+      "dir": "sideways",
+      "base": "1.068",
+      "range": "1.056-1.081",
       "conf": "medium",
-      "why": "High US bond yields and heavy capital flows into American technology sectors continue to favor the dollar."
+      "why": "Holiday volume drain limits volatility, holding spot near the 52-week low despite dominant dollar momentum."
      },
      "medium": {
       "dir": "down",
-      "base": "1.0580",
+      "base": "1.055",
       "range": "1.038-1.099",
       "conf": "medium",
-      "why": "Trend momentum remains negative with the pair trading well below its 50- and 200-day moving averages."
+      "why": "Trading beneath 20-, 50-, and 200-day moving averages signals entrenched bearish momentum driven by US-directed investment flows."
      },
      "watch": [
-      "US inflation and employment data",
-      "EU economic growth prints",
-      "US equity market capital flow trends"
+      "Sustained breach of 1.067 support",
+      "US economic data softening",
+      "ECB policy divergence signals"
      ],
      "reco": {
-      "procurement": "Lock in EUR pricing where possible to avoid imported inflation from a stronger dollar.",
-      "finance": "Keep EUR/USD budget assumptions defensive; no immediate recovery expected in early Q1."
+      "procurement": "Settle dollar-denominated raw material invoices early; favor European suppliers for resin and machinery spares.",
+      "finance": "Budget for continued weaker euro against the dollar through Q1; hedge USD exposures above 1.075."
      },
-     "at": "2026-12-24T06:52:32.165Z"
+     "at": "2026-12-24T10:16:34.040Z"
     }
    }
   },
@@ -1552,10 +1544,10 @@
    "unit": "USD/bbl",
    "dp": 2,
    "cost": 1,
-   "value": 87.83999633789062,
+   "value": 87.98999786376953,
    "prev": 90.6500015258789,
    "date": "2026-12-24",
-   "change_pct": -3.099840199325399,
+   "change_pct": -2.934366924803633,
    "series": [
     [
      "2026-11-24",
@@ -1643,7 +1635,7 @@
     ],
     [
      "2026-12-24",
-     87.83999633789062
+     87.98999786376953
     ]
    ],
    "long": [
@@ -2685,25 +2677,29 @@
     ],
     [
      "2026-12-24",
-     87.84
+     87.99
     ]
    ],
    "hist": {
-    "w1": -2,
-    "m1": -3.9,
-    "m3": -15.8,
-    "m6": 22,
-    "y1": 40.8,
+    "w1": -1.9,
+    "m1": -3.7,
+    "m3": -15.7,
+    "m6": 22.2,
+    "y1": 41.1,
     "hi52": 118.3499984741211,
     "lo52": 59.959999084472656,
     "hi52_date": "2026-03-31",
     "lo52_date": "2026-01-07",
-    "ma20": 90.3945,
-    "ma50": 97.2758,
-    "ma200": 96.2874,
-    "vol_ann": 46.8,
-    "y2": 19.4,
-    "since": "2024-12-24"
+    "ma20": 90.402,
+    "ma50": 97.2788,
+    "ma200": 96.2882,
+    "vol_ann": 46.7,
+    "y2": 19.6,
+    "since": "2024-12-24",
+    "hi3m": 117.64,
+    "hi3m_date": "2026-10-30",
+    "lo3m": 83.17,
+    "lo3m_date": "2026-12-15"
    },
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/BZ%3DF",
@@ -2717,41 +2713,39 @@
     "related": true
    },
    "drivers": {
-    "at": "2026-12-24T06:51:41.584Z",
-    "chg": -3.2983980291670933,
-    "move": "Down 16% over 3 months, from ~104 to 87.66 USD/bbl",
-    "move_fr": "En baisse de 16 % sur 3 mois, de ~104 à 87,66 USD/bbl",
+    "at": "2026-12-24T10:15:10.128Z",
+    "chg": -2.934366924803633,
+    "move": "Down 15.7% in 3 months, from ~104 to 87.99 USD/bbl",
+    "move_fr": "En baisse de 15,7 % en 3 mois, de ~104 à 87,99 USD/bbl",
     "points": [
      {
       "dir": "down",
-      "text": "Donald Trump ruled out immediate military action against Iran, easing traders' fears of a major Middle Eastern supply blockade."
+      "text": "Prices slid nearly 3% after Donald Trump ruled out immediate military action against Iran, easing fears of supply disruptions."
      },
      {
       "dir": "down",
-      "text": "Growing market skepticism over OPEC's ability to maintain production discipline weighed heavily on longer-term price sentiment."
+      "text": "OPEC's grip on the market has loosened, with oversupply concerns further limiting price upside."
      }
     ],
     "points_fr": [
      {
       "dir": "down",
-      "text": "Donald Trump a exclu toute action militaire immédiate contre l'Iran, apaisant les craintes des traders concernant un blocus majeur de l'approvisionnement au Moyen-Orient."
+      "text": "Les cours ont chuté de près de 3 % après que Donald Trump a exclu toute action militaire immédiate contre l'Iran, apaisant les craintes de perturbations de l'offre."
      },
      {
       "dir": "down",
-      "text": "Le scepticisme croissant du marché quant à la capacité de l'OPEP à maintenir la discipline de production a pesé lourdement sur le sentiment des prix à long terme."
+      "text": "L'emprise de l'OPEP sur le marché s'est relâchée, les craintes de surproduction limitant davantage le potentiel de hausse des prix."
      }
     ],
-    "en": "Prices dropped sharply as political easing in the Middle East reduced immediate supply disruption fears.",
-    "fr": "Les prix ont chuté brutalement alors que la détente politique au Moyen-Orient a réduit les craintes immédiates de perturbation de l'offre.",
+    "en": "Oil prices dropped sharply over the past three months as easing geopolitical fears in the Middle East reduced supply risk premiums.",
+    "fr": "Les prix du pétrole ont chuté brusquement au cours des trois derniers mois, l'apaisement des craintes géopolitiques au Moyen-Orient ayant réduit les primes de risque sur l'offre.",
     "tags": [
-     "Geopolitics",
-     "OPEC",
-     "Supply Fears"
+     "Brent",
+     "Oil"
     ],
     "tags_fr": [
-     "Géopolitique",
-     "OPEP",
-     "Craintes d'approvisionnement"
+     "Brent",
+     "Pétrole"
     ],
     "heads": [
      {
@@ -2777,27 +2771,27 @@
      "short": {
       "dir": "down",
       "base": "85.00",
-      "range": "79.00-96.00",
+      "range": "80.00-92.00",
       "conf": "medium",
-      "why": "Political easing in the Middle East has reduced immediate supply disruption fears, driving a sharp sell-off."
+      "why": "Geopolitical risk premia unwinding rapidly post-Iran rhetoric, pushing spot further below the 20-day average."
      },
      "medium": {
-      "dir": "sideways",
-      "base": "88.00",
-      "range": "67.00-108.00",
-      "conf": "low",
-      "why": "Markets adjust to diminished OPEC+ pricing power and shifting geopolitical risk premiums in the Middle East."
+      "dir": "down",
+      "base": "82.00",
+      "range": "72.00-96.00",
+      "conf": "medium",
+      "why": "Diminished supply threat and skepticism around OPEC+ discipline will drive price discovery toward the low 80s."
      },
      "watch": [
-      "Middle Eastern geopolitical developments",
-      "OPEC+ production quota compliance",
-      "Global manufacturing demand indicators"
+      "Renewed Middle East military friction",
+      "OPEC+ emergency production cuts",
+      "Pointe-Noire ocean bunker surcharges"
      ],
      "reco": {
-      "procurement": "Take advantage of recent price drops to secure short-term freight and energy cost hedges.",
-      "finance": "Factor lower energy costs into logistics and transport budgets for the upcoming quarter."
+      "procurement": "Limit fuel and freight forward commitments to spot needs; defer hedging long-term transport contracts.",
+      "finance": "Expect easing inbound freight costs on sugar and resin imports; maintain factory energy budget at 90/bbl."
      },
-     "at": "2026-12-24T06:52:32.165Z"
+     "at": "2026-12-24T10:16:34.040Z"
     }
    }
   },
@@ -2808,10 +2802,10 @@
    "unit": "USD/bbl",
    "dp": 2,
    "cost": 1,
-   "value": 80.73999786376953,
+   "value": 80.8499984741211,
    "prev": 81.29000091552734,
    "date": "2026-12-24",
-   "change_pct": -0.6765937330094896,
+   "change_pct": -0.5412749864075916,
    "series": [
     [
      "2026-11-24",
@@ -2899,7 +2893,7 @@
     ],
     [
      "2026-12-24",
-     80.73999786376953
+     80.8499984741211
     ]
    ],
    "long": [
@@ -3941,25 +3935,29 @@
     ],
     [
      "2026-12-24",
-     80.74
+     80.85
     ]
    ],
    "hist": {
-    "w1": -0.9,
-    "m1": -1.6,
-    "m3": -12.6,
-    "m6": 16.6,
-    "y1": 38.3,
+    "w1": -0.8,
+    "m1": -1.5,
+    "m3": -12.5,
+    "m6": 16.8,
+    "y1": 38.5,
     "hi52": 112.94999694824219,
     "lo52": 55.9900016784668,
     "hi52_date": "2026-04-07",
     "lo52_date": "2026-01-07",
-    "ma20": 81.72,
-    "ma50": 88.33,
-    "ma200": 89.5448,
+    "ma20": 81.7255,
+    "ma50": 88.3322,
+    "ma200": 89.5454,
     "vol_ann": 44.4,
-    "y2": 15.2,
-    "since": "2024-12-24"
+    "y2": 15.3,
+    "since": "2024-12-24",
+    "hi3m": 104.12,
+    "hi3m_date": "2026-10-30",
+    "lo3m": 76.08,
+    "lo3m_date": "2026-12-15"
    },
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/CL%3DF",
@@ -3973,48 +3971,46 @@
     "related": true
    },
    "drivers": {
-    "at": "2026-12-24T06:51:41.584Z",
-    "chg": -0.688888611498073,
-    "move": "Down 12.6% over 3 months, from ~92 to 80.73 USD/bbl",
-    "move_fr": "En baisse de 12,6 % sur 3 mois, de ~92 à 80,73 USD/bbl",
+    "at": "2026-12-24T10:15:10.128Z",
+    "chg": -0.5412749864075916,
+    "move": "Down 12.5% in 3 months, from ~92 to 80.85 USD/bbl",
+    "move_fr": "En baisse de 12,5 % en 3 mois, de ~92 à 80,85 USD/bbl",
     "points": [
      {
       "dir": "down",
-      "text": "Political updates showed Trump ruling out immediate military action against Iran, lowering risk premiums across global crude benchmarks."
+      "text": "Prices fell as Donald Trump eased Iran attack concerns and official data showed rising U.S. crude inventories."
      },
      {
       "dir": "down",
-      "text": "U.S. crude inventories rose, signaling softer domestic supply absorption and adding downward pressure on futures."
+      "text": "U.S. restraints on potential strikes against Iran removed immediate geopolitical risk premiums from crude values."
      }
     ],
     "points_fr": [
      {
       "dir": "down",
-      "text": "Les actualités politiques ont montré que Trump excluait toute action militaire immédiate contre l'Iran, réduisant les primes de risque sur les indices de référence du brut."
+      "text": "Les cours ont chuté alors que Donald Trump a apaisé les craintes d'attaques contre l'Iran et que les données officielles ont montré une hausse des stocks de brut américains."
      },
      {
       "dir": "down",
-      "text": "Les stocks de brut américain ont augmenté, signalant une absorption plus faible de l'offre intérieure et accentuant la pression à la baisse sur les contrats à terme."
+      "text": "Les restrictions américaines sur d'éventuelles frappes contre l'Iran ont éliminé les primes de risque géopolitique immédiates pesant sur le brut."
      }
     ],
-    "en": "WTI fell as easing geopolitical tensions with Iran combined with rising domestic crude inventories.",
-    "fr": "Le WTI a baissé en raison de la détente des tensions géopolitiques avec l'Iran combinée à la hausse des stocks de brut nationaux.",
+    "en": "WTI fell significantly over three months as receding tensions with Iran and rising US crude inventories weighed on the market.",
+    "fr": "Le WTI a nettement reculé sur trois mois, la diminution des tensions avec la livraison et la hausse des stocks de brut américains ayant pesé sur le marché.",
     "tags": [
-     "Inventories",
-     "Iran Tensions",
-     "U.S. Supply"
+     "WTI",
+     "Oil"
     ],
     "tags_fr": [
-     "Stocks",
-     "Tensions avec l'Iran",
-     "Offre américaine"
+     "WTI",
+     "Pétrole"
     ],
     "heads": [
      {
       "title": "Oil Price Forecast: WTI and Brent Slide as Trump Eases Iran Fears",
       "source": "FXEmpire",
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPMXNOdEw2S21FbGExWC02Q1RSR01mem9MMEp1eGxTM2djeF82aTdZdmV0cEdjVC1pRzRncG9ubzZ2R2xheWRFaFBCYUx2TmZoRUtSTi1sMUZIOWxadlpoZU9HR1AxN0JuWTNka25QSVpKSUltNjNJSVA4c1NpcUo1TEJ3SHAyeFo2cGNKT0FMRjNSZnJEbDJtbGNJcDc3V1gwTDNJWWlMWG5ENUVBblZVU1FVOFZqZw?oc=5",
-      "date": "2026-12-24T04:54:38.000Z"
+      "date": "2026-12-24T06:50:37.000Z"
      },
      {
       "title": "Crude Oil Futures",
@@ -4023,37 +4019,37 @@
       "date": "2026-12-21T21:44:46.000Z"
      },
      {
-      "title": "Oil Prices Fall More Than 2% as Trump Eases Iran Attack Concerns and U.S. Crude Inventories Rise",
-      "source": "EnergyNow.com",
-      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPaUxNUENTRTdZODMtazRXVlNZY2lQTjV5X2FQVXM5a3pNQW81b3U0enRCN1ZYWG85OE0tTzY1YXNseEQyZDlubG8zU1ZYMU9MTXU3aks5VVVhSGp2d1lGWTU2N21vdTV2VlBaQ2xNWXJ0UDBVRnIwOHExWUJHUG4yM1MtYndMNmVnM1J0Wk9ZVGxEQXdkYWNldzMxQldmazN2SmMtVFJOVTFBR2ZQUktsVzMyb09xYlFTQTA1ejZEQlVMM2c?oc=5",
-      "date": "2026-12-23T11:32:00.000Z"
+      "title": "Oil Executives Predict Future WTI Oil Prices",
+      "source": "Rigzone",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOdTRTN2Z4V2RlbjdTb3l5cVN1SjFsYXBMS1JjbW5mVVVNak10a2tiZWVLaUt3T3NIZjhicVdzZmpnZ2NwUzlRVWl5Z0hlU2l5RkRLLV9OcDJXQ19VLVlOSzRKTHNOR000SkRKNWdHUy01Ty14WlZiSGhIYVJ3eFB6T2M2ZUp6S1NnNE43NENSc0NuakVZVVZMX3g5VWxXbDgtSnVR?oc=5",
+      "date": "2026-12-22T20:00:00.000Z"
      }
     ],
     "outlook": {
      "short": {
       "dir": "down",
       "base": "79.00",
-      "range": "74.00-88.00",
+      "range": "75.00-85.00",
       "conf": "medium",
-      "why": "Easing geopolitical tensions with Iran combined with rising domestic US crude inventories are weighing on prices."
+      "why": "Rising US commercial crude inventories and reduced conflict risks keep heavy technical pressure on prompt contracts."
      },
      "medium": {
-      "dir": "sideways",
-      "base": "82.00",
-      "range": "63.00-99.00",
-      "conf": "low",
-      "why": "Prices remain below key moving averages as domestic inventory builds offset supply concerns."
+      "dir": "down",
+      "base": "76.00",
+      "range": "68.00-88.00",
+      "conf": "medium",
+      "why": "Price tracking well below 50- and 200-day averages reflects comfortable global supply and slowing industrial demand."
      },
      "watch": [
-      "US EIA crude inventory reports",
-      "US domestic shale production data",
-      "Geopolitical headlines regarding Iran"
+      "EIA weekly crude inventory builds",
+      "US strategic petroleum reserve policy",
+      "US shale output responses"
      ],
      "reco": {
-      "procurement": "Delay long-term volume commitments as oil markets search for a durable post-geopolitical floor.",
-      "finance": "Use current weakness to stabilize variable operational overhead tied to fuel surcharges."
+      "procurement": "Buy PET resin on hand-to-mouth basis as lower feedstock costs will pressure Asian export pricing downward.",
+      "finance": "Incorporate lower plastic packaging unit costs into Q1 FMCG operating margins; avoid pre-funding inventory."
      },
-     "at": "2026-12-24T06:52:32.165Z"
+     "at": "2026-12-24T10:16:34.040Z"
     }
    }
   },
@@ -4064,10 +4060,10 @@
    "unit": "USD/oz",
    "dp": 0,
    "cost": 0,
-   "value": 3669.199951171875,
+   "value": 3667.800048828125,
    "prev": 3618.60009765625,
    "date": "2026-12-24",
-   "change_pct": 1.3983267603512761,
+   "change_pct": 1.3596404643812843,
    "series": [
     [
      "2026-11-24",
@@ -4155,7 +4151,7 @@
     ],
     [
      "2026-12-24",
-     3669.199951171875
+     3667.800048828125
     ]
    ],
    "long": [
@@ -5197,71 +5193,79 @@
     ],
     [
      "2026-12-24",
-     3669.2
+     3667.8
     ]
    ],
    "hist": {
     "w1": -1.8,
     "m1": 3,
     "m3": -15.1,
-    "m6": -10.4,
+    "m6": -10.5,
     "y1": -18.6,
     "hi52": 5318.39990234375,
     "lo52": 3515.39990234375,
     "hi52_date": "2026-01-29",
     "lo52_date": "2026-11-20",
-    "ma20": 3702.5,
-    "ma50": 3850.29,
-    "ma200": 4280.78,
+    "ma20": 3702.43,
+    "ma50": 3850.26,
+    "ma200": 4280.77,
     "vol_ann": 25.9,
     "y2": 39.2,
-    "since": "2024-12-24"
+    "since": "2024-12-24",
+    "hi3m": 4216.3,
+    "hi3m_date": "2026-10-09",
+    "lo3m": 3515.4,
+    "lo3m_date": "2026-11-20"
    },
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/GC%3DF",
    "why": {
-    "en": "Up 1.4%, moving with Silver (+2.9%): a broad rally rather than one-off news.",
-    "fr": "En hausse de 1,4%, comme l'argent (+2,9%) : un mouvement d'ensemble plutôt qu'une nouvelle isolée.",
-    "ar": "ارتفاع 1.4% بالتوازي مع Silver (+2.9%): حركة عامة وليست خبرًا منفردًا."
+    "en": "Up 1.4%, moving with Silver (+3.1%): a broad rally rather than one-off news.",
+    "fr": "En hausse de 1,4%, comme l'argent (+3,1%) : un mouvement d'ensemble plutôt qu'une nouvelle isolée.",
+    "ar": "ارتفاع 1.4% بالتوازي مع Silver (+3.1%): حركة عامة وليست خبرًا منفردًا."
    },
    "drivers": {
-    "at": "2026-12-24T06:51:41.584Z",
-    "chg": 1.4121442584584587,
-    "move": "Up 3% over a month, from ~3,563 to 3,670 USD/oz",
-    "move_fr": "En hausse de 3 % sur un mois, de ~3,563 à 3,670 USD/oz",
+    "at": "2026-12-24T10:15:10.128Z",
+    "chg": 1.3596404643812843,
+    "move": "Down 15.1% in 3 months, from ~4,320 to 3,667.80 USD/oz",
+    "move_fr": "En baisse de 15,1 % en 3 mois, de ~4 320 à 3 667,80 USD/oz",
     "points": [
      {
-      "dir": "down",
-      "text": "Persistent market bets on U.S. interest rate hikes strengthened the opportunity cost of holding non-yielding bullion."
+      "dir": "up",
+      "text": "Prices rose on the day as the dollar eased slightly, allowing buyers to defend technical support levels."
      },
      {
       "dir": "down",
-      "text": "Strong equity markets, with the Dow Jones nearing 50,000, diverted investor capital away from safe-haven gold."
+      "text": "Persistent Federal Reserve rate-hike expectations and strong economic data continued to limit broader gold gains."
      }
     ],
     "points_fr": [
      {
-      "dir": "down",
-      "text": "Les paris persistants du marché sur des hausses de taux d'intérêt américains ont renforcé le coût d'opportunité de la détention d'or sans rendement."
+      "dir": "up",
+      "text": "Les cours ont progressé sur la journée grâce à un léger repli du dollar, permettant aux acheteurs de défendre les seuils de support technique."
      },
      {
       "dir": "down",
-      "text": "La vigueur des marchés boursiers, le Dow Jones frôlant les 50 000 points, a détourné les capitaux des investisseurs de l'or refuge."
+      "text": "Les anticipations persistantes de hausses de taux de la Réserve fédérale et des données économiques solides ont continué de limiter la hausse globale de l'or."
      }
     ],
-    "en": "Gold gained over the month despite daily pressure from persistent U.S. rate-hike expectations and strong equity markets.",
-    "fr": "L'or a progressé sur le mois malgré la pression quotidienne exercée par les attentes persistantes de hausse des taux américains et la vigueur des marchés boursiers.",
+    "en": "Gold declined over the past three months as persistent US rate-hike expectations offset safe-haven demand.",
+    "fr": "L'or a reculé au cours des trois derniers mois, les anticipations persistantes de hausses de taux aux États-Unis ayant compensé la demande de valeur refuge.",
     "tags": [
-     "Rate Hikes",
-     "Equity Markets",
-     "Safe Haven"
+     "Gold",
+     "Metals"
     ],
     "tags_fr": [
-     "Hausses de taux",
-     "Marchés boursiers",
-     "Valeur refuge"
+     "Or",
+     "Métaux"
     ],
     "heads": [
+     {
+      "title": "Gold rises as dollar eases; Fed rate hike concerns linger",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNMm9VQ2lwUVVmdXVrd0h5V0F0aHh0LWVPVjN2S1ljN0pTMVNBdy04YTFiNXpZcDVOVERVbDhqME5qSjkzY2FQQjl2MzEtRFE1ZHJrVllWdGxHWXVFOG9jYmJadVlqM28yeUVFcEhycHZWQzhxaWRpdkxLcTRsSzQtOGdsakZaXzNpdVc3S0tsRGxFNEpqZ1pWODRkU1o2bTZKeFhFbk5oaV9IcW1qY25z?oc=5",
+      "date": "2026-12-24T08:59:02.000Z"
+     },
      {
       "title": "Gold Price Today on December 23, 2026",
       "source": "USA Today",
@@ -5269,43 +5273,37 @@
       "date": "2026-12-23T21:04:00.000Z"
      },
      {
-      "title": "Gold price today, Wednesday, December 23, 2026: Gold experts weigh in on next year after a disappointing 2026",
-      "source": "Yahoo Finance",
-      "url": "https://news.google.com/rss/articles/CBMijgJBVV95cUxPWGVtZTlKdWl4V1FPTWd5bURSOGZRS3lRMXBPVGZYd0IyOGQ1d3ZkOFFxbGw3Y1ZYOC0zUjJpRVZ0MVlHSHJXY1ZRZ01LaHpxVVRSMEVONDFZSk90NkhORlRmTmttTzdOaFdzYmxXVmlLZDMxQW1BRUlEMlNFbzAtV0xrNUxLSm5ZendvVzVYdDdhek9KMDY2SjRpck5teGlUWHRBTUVHM0Rzb2lhdkhkaWhodkVXYU1GWnR1TlhTOEVrNE9aV3RPZFV2TnM5bGVIWHNZTzNVYzVLVld5R00tM2puRWZmcS1ldFExcEcwRlFWU200akFVR29YRVBxT0xjb190SlhFVkV4dkZ1MlE?oc=5",
-      "date": "2026-12-23T12:25:19.000Z"
-     },
-     {
-      "title": "Gold price falls as US rate-hike bets persist despite soft inflation data",
-      "source": "Mining.com",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQSWVtLV9McUhvTGxSc2xiSWoteTJoOU1UZEE5Qmttb2hNTlh0SEFLdVV1Q3pEWHl5ZjZmN01Va1Q0UUpTNkI4SGhDSkZvNkkyYUI4V19qZ25jbC1Qd2xqcFpqVE5aY3l3Sksxa0hlZGkyYWF2UmZaSmROa0VzZVo0ZFFoTFJpNkVTUUFlRXctbHFkWVUwTHgzY29yUlZKeTQ0V2lj?oc=5",
-      "date": "2026-12-24T05:04:47.000Z"
+      "title": "Gold (XAU/USD) Price Forecast: Buyers Defend Support as Recovery Looms",
+      "source": "FXEmpire",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQUGk5NDhwODhIVmtaeVhFTVY5MWFCd0trOW9SWmVPNW1oNFE3R1FoQmFPTWIxM24taUlhaFRfbDRnZHVWQlgxLU9NTWI1WW4zYlVZM0FwamhJTTluVF9wY003c3FjZi1nd0s4V2plUm5RbUNlWmE1MkZvcjhaZzZ0dGVqcjE4SE9STzNWN3FMSVNVVDdQcjd3U3VWZnZtdXNaODJZanJCWWpiWXhRWmtVVVJ0RDBxdmF1WWc?oc=5",
+      "date": "2026-12-24T05:38:00.000Z"
      }
     ],
     "outlook": {
      "short": {
-      "dir": "up",
-      "base": "3700.00",
-      "range": "3480.00-3859.00",
+      "dir": "sideways",
+      "base": "3680.00",
+      "range": "3550.00-3780.00",
       "conf": "low",
-      "why": "Persistent rate-hike bets create headwinds, though safe-haven demand provides underlying support near recent lows."
+      "why": "Short-term technical bounce after hitting multi-month lows faces immediate headwind from strong US interest rates."
      },
      "medium": {
       "dir": "down",
-      "base": "3620.00",
-      "range": "3194.00-4145.00",
+      "base": "3500.00",
+      "range": "3250.00-3850.00",
       "conf": "medium",
-      "why": "Trading below major moving averages as strong equity markets and rate expectations diminish non-yielding asset appeal."
+      "why": "Severe 3-month decline below the 200-day average confirms macro liquidation driven by higher-for-longer dollar yields."
      },
      "watch": [
-      "US Federal Reserve rate trajectory",
-      "Global equity market performance",
-      "Central bank gold reserve purchases"
+      "Federal Reserve rate guidance",
+      "US real yield movements",
+      "Central bank reserve reallocation"
      ],
      "reco": {
-      "procurement": "Not directly applicable to packaging and ingredients procurement operations.",
-      "finance": "Ignore gold volatility as a direct cost driver; maintain focus on core FX and energy exposures."
+      "procurement": "Ignore gold price rallies; focus working capital strictly on core FMCG agricultural ingredients.",
+      "finance": "Keep treasury reserves in interest-bearing cash or liquid euro equivalents rather than hard-asset hedges."
      },
-     "at": "2026-12-24T06:52:32.165Z"
+     "at": "2026-12-24T10:16:34.040Z"
     }
    }
   },
@@ -6467,31 +6465,37 @@
     "ma200": 62.9152,
     "vol_ann": 47.8,
     "y2": 42.7,
-    "since": "2024-12-24"
+    "since": "2024-12-24",
+    "hi3m": 61.22,
+    "hi3m_date": "2026-09-28",
+    "lo3m": 40.052,
+    "lo3m_date": "2026-11-25"
    },
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/SI%3DF",
    "why": {
-    "en": "Up 2.9%, moving with Gold (+1.4%): a broad rally rather than one-off news.",
-    "fr": "En hausse de 2,9%, comme l'or (+1,4%) : un mouvement d'ensemble plutôt qu'une nouvelle isolée.",
-    "ar": "ارتفاع 2.9% بالتوازي مع Gold (+1.4%): حركة عامة وليست خبرًا منفردًا."
+    "en": "Up 3.1%, moving with Gold (+1.4%): a broad rally rather than one-off news.",
+    "fr": "En hausse de 3,1%, comme l'or (+1,4%) : un mouvement d'ensemble plutôt qu'une nouvelle isolée.",
+    "ar": "ارتفاع 3.1% بالتوازي مع Gold (+1.4%): حركة عامة وليست خبرًا منفردًا."
    },
    "drivers": {
-    "at": "2026-12-24T06:51:41.584Z",
-    "chg": 2.8677625545232788,
-    "move": "Down 33.6% in 3 months, from ~64 to 42.65",
-    "move_fr": "En baisse de 33,6 % en 3 mois, de ~64 à 42,65",
+    "at": "2026-12-24T10:15:10.128Z",
+    "chg": 3.145126505784668,
+    "move": "Up 4.9% over a month, from ~41 to 42.76 USD/oz",
+    "move_fr": "En hausse de 4,9% sur un mois, de ~41 à 42,76 USD/oz",
     "points": [],
     "points_fr": [],
-    "en": "Silver hovered near $42 as persistent Federal Reserve rate hike pressure offset day-to-day fluctuations.",
-    "fr": "L'argent a oscillé autour de 42 $ alors que la pression persistante des hausses de taux de la Fed a compensé les fluctuations quotidiennes.",
+    "en": "Silver prices recovered ahead of the holidays, supported by expectations of currency debasement and a broader precious metals trend.",
+    "fr": "Les cours de l'argent ont rebondi avant les fêtes, portés par les anticipations de dépréciation monétaire et une tendance générale des métaux précieux.",
     "tags": [
-     "Fed rates",
-     "Macro pressure"
+     "Precious Metals",
+     "Currency Debasement",
+     "Holiday Recovery"
     ],
     "tags_fr": [
-     "Taux Fed",
-     "Pression macro"
+     "Métaux précieux",
+     "Dépréciation monétaire",
+     "Reprise des fêtes"
     ],
     "heads": [
      {
@@ -6501,16 +6505,16 @@
       "date": "2026-12-23T12:15:00.000Z"
      },
      {
-      "title": "Silver Price Canada Today | Live Silver Price in CAD",
-      "source": "Kitco",
-      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1MZDRUVzg4QjdZWjNaT29QYlRYZWFTNjdBZjBSRy1jZ3ZtSW1EVXBzMk0zOE55ZGtCam1JZ3RkbnJFaWY1OHVmRk9xVVgzVEJoZEZZOVFEMA?oc=5",
-      "date": "2026-12-24T00:00:00.000Z"
+      "title": "Gold (XAUUSD) & Silver Price Forecast: Gold Breaks Trendline, Is $3,688.49 Next?",
+      "source": "FXEmpire",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOdlJDdExxZDRsdDBTTWNZYjZRTzdJcVhoZWxJMGdjenIxNzRTUURUbVJJem8zMWtyTU1GWnBSc1ItYWEzazd1T051YzFBak9oV1JWdlpLaWFlbEhYN0NZWUMwUkZuRnkwNDRsRmxpVlFaQ3UzVXlPSGZWVHFGUnpPbmVFaHpnWHlsaktUUURWaEJTeTZjOTlSTkNqSjdTMmpSQWh1Q2lIaXVaY3gtUEFhSjdaREJQaG9reUF4UU5iMA?oc=5",
+      "date": "2026-12-24T06:38:11.000Z"
      },
      {
-      "title": "Silver Price Forecast: XAG/USD hovers around $42.00 despite facing Fed rate hike pressure",
+      "title": "Silver Price Forecast: XAG/USD extends recovery to near $42.50 ahead of Christmas eve",
       "source": "FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPUWplN3pEcy1sTlB5UjhGbjVhRzhZNS1XTV9uVTBOREVuREVybVMtRDByRDZqQU9JUFF1SmRfb0J4dmRSZzEzb09MbzczWkpnU2ZJczZSdDlmOWtQb2JCTXhJOWpyUW1hRTRrQ2xwanFLLWtxMTNza2lZZ1pjdS1fTDhOSXVTbVdyYjNmOEhpNFozOVJ2bzNtZTNMMWpQbUY2MU52cm5EaUI0Z0o1RDZqcHJBTXBLeW9kRGxzeExTOFhNeE5TaGMyTQ?oc=5",
-      "date": "2026-12-24T02:03:26.000Z"
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxONDFYdVpEam1QWm84ejFzNnJTRXdpSmdHcGtrR0xONkh1UFJTVFpGbEYtRXpfenZjNEVBdWhRQzk1ODlGV2dMVEM5a2RsaDluZC02aWFhOVBhOTRtbUVzdEUzQUdrQktlZTF0OWZjZVJONUd0czJZWkRxaWJPQXJUY05Db1lock9lYURNZ0Y0Ti1zaE16UnczMVVXbW9KY1llemxiWnp5QlRJdzNIR3FCV3dsc3FTd3ZnNmtVWDdQbXlVeTA?oc=5",
+      "date": "2026-12-24T06:31:05.000Z"
      }
     ],
     "outlook": {
@@ -6581,21 +6585,23 @@
     ]
    ],
    "drivers": {
-    "at": "2026-12-24T06:51:41.584Z",
+    "at": "2026-12-24T10:15:10.128Z",
     "chg": 0.24,
-    "move": "Up 5.7% in a month, from ~5,434 to 5,744",
-    "move_fr": "En hausse de 5,7 % en un mois, de ~5 434 à 5 744",
+    "move": "Up 5.7% over a month, from ~5,434 to 5,743 USD/t",
+    "move_fr": "En hausse de 5,7% sur un mois, de ~5,434 à 5,743 USD/t",
     "points": [],
     "points_fr": [],
-    "en": "Cocoa prices rose on West African weather risks and higher Nigerian exports, pointing to soaring chocolate costs for shoppers.",
-    "fr": "Les cours du cacao ont augmenté en raison des risques climatiques en Afrique de l'Ouest et de la hausse des exportations nigérianes, annonçant une envolée des prix du chocolat pour les acheteurs.",
+    "en": "Cocoa prices advanced over the month, driven by persistent West African weather risks and rising chocolate costs for consumers.",
+    "fr": "Les cours du cacao ont progressé sur un mois, portés par des risques météorologiques persistants en Afrique de l'Ouest et la hausse des prix du chocolat pour les consommateurs.",
     "tags": [
-     "Weather risks",
-     "Supply shifts"
+     "Weather Risks",
+     "Supply Chain",
+     "Consumer Costs"
     ],
     "tags_fr": [
-     "Risques météo",
-     "Évolutions de l'offre"
+     "Risques climatiques",
+     "Chaîne d'approvisionnement",
+     "Coûts consommateurs"
     ],
     "heads": [
      {
@@ -6606,9 +6612,9 @@
      },
      {
       "title": "Cocoa Prices Mixed on Weather Risks and Higher Nigerian Cocoa Exports",
-      "source": "Nasdaq",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQcVMxOTVlQmFPQXRkamRGXzNwSllHWXVMOGFsVGNEbEIxTlNkN25FTVVLSDluSmFmRmNHbGlvMDJVX0s4YzBnRGRoeDh1cE95NU5VYjNPbE10OU9xRjdmVGZKVzZiZ0Yyd0ZIV0Ywa05iSnd0VUpBdWJwcWdYR2o0bGw4cEs5Z2dsU3dRS3ZhUWR1SFFHUjJkSmlWWmZta2M?oc=5",
-      "date": "2026-12-23T20:59:00.000Z"
+      "source": "Barchart.com",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxONTN6djRnTUNsajFYMlZSMjQxeHdielVaZF85LVp4aFFhTFZCQmQ0bWpBWXFHcFpiOXkzd0gtWHRteWVkVFZNQWlZdGFoWEh3X21MSktkMld0RWRQTGFxWldfcVo0clVDT2NDZEZNeEMxX3VjeGpPdEJndU5FbU9HMFpmcHVNLVZjMU5IeVZEVjlkRGFYQkRVdGR1N3RGN0c2Q0NneWpwYnpYY0JLRTBRaDRmOA?oc=5",
+      "date": "2026-12-23T19:20:37.000Z"
      },
      {
       "title": "Cocoa Prices Mixed on West African Weather and Higher Nigerian Cocoa Exports",
@@ -6651,10 +6657,10 @@
    "unit": "USD/t",
    "dp": 0,
    "cost": 1,
-   "value": 1295.4346749961853,
+   "value": 1295.21425,
    "prev": 1276.4750136398316,
    "date": "2026-12-24",
-   "change_pct": 1.4853139429882534,
+   "change_pct": 1.4680456851821955,
    "series": [
     [
      "2026-11-24",
@@ -6742,7 +6748,7 @@
     ],
     [
      "2026-12-24",
-     1295.4346749961853
+     1295.21425
     ]
    ],
    "long": [
@@ -7784,44 +7790,50 @@
     ],
     [
      "2026-12-24",
-     58.76
+     58.75
     ]
    ],
    "hist": {
-    "w1": 1.5,
+    "w1": 1.4,
     "m1": 1.1,
-    "m3": -12.6,
+    "m3": -12.7,
     "m6": -17.6,
     "y1": 21.7,
     "hi52": 79.08999633789062,
     "lo52": 48.06999969482422,
     "hi52_date": "2026-06-01",
     "lo52_date": "2025-12-31",
-    "ma20": 57.94,
-    "ma50": 61.4154,
+    "ma20": 57.9395,
+    "ma50": 61.4152,
     "ma200": 68.3404,
     "vol_ann": 23.2,
     "y2": 47.5,
-    "since": "2024-12-24"
+    "since": "2024-12-24",
+    "hi3m": 69.58,
+    "hi3m_date": "2026-10-06",
+    "lo3m": 54.37,
+    "lo3m_date": "2026-12-15"
    },
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/ZL%3DF",
    "drivers": {
-    "at": "2026-12-24T06:51:41.584Z",
-    "chg": 1.5371318932533073,
-    "move": "Up 21.7% in a year, from ~1,065 to 1,296",
-    "move_fr": "En hausse de 21,7 % en un an, de ~1 065 à 1 296",
+    "at": "2026-12-24T10:15:10.128Z",
+    "chg": 1.4680456851821955,
+    "move": "Up 21.6% over a year, from ~1,065 to 1,295 USD/t",
+    "move_fr": "En hausse de 21,6% sur un an, de ~1,065 à 1,295 USD/t",
     "points": [],
     "points_fr": [],
-    "en": "Soybean oil rose as surging energy markets and firm rival vegetable oils lifted demand across the board.",
-    "fr": "L'huile de soja a progressé alors que la flambée des marchés énergétiques et la fermeté des huiles végétales concurrentes ont stimulé la demande globale.",
+    "en": "Soybean oil advanced on the day, supported by strong macro correlations with crude energy markets and firming demand across global vegetable oils.",
+    "fr": "L'huile de soja a progressé sur la journée, soutenue par de fortes corrélations macroéconomiques avec l'énergie et la fermeté de la demande mondiale en huiles végétales.",
     "tags": [
-     "Energy correlation",
-     "Rival oil strength"
+     "Energy Correlation",
+     "Biofuels",
+     "Vegetable Oils"
     ],
     "tags_fr": [
-     "Corrélation énergie",
-     "Force des huiles rivales"
+     "Corrélation énergétique",
+     "Biocarburants",
+     "Huiles végétales"
     ],
     "heads": [
      {
@@ -7831,10 +7843,10 @@
       "date": "2026-12-23T11:44:00.000Z"
      },
      {
-      "title": "Soybean",
-      "source": "CME Group",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5qT2ItMUdkWkdMMGQ2UDlQMUpxbThPZERYdDh5Qy04bDVRV2dEOUhjY3BVZXRPTGRDcXJoN2xNTWpOeGtyQlZzeTlmbzFMSnQxUWE5TGlQcmFUOEd6dkthaXItalc5UzdfT1N3RlpR?oc=5",
-      "date": "2026-12-21T19:14:46.000Z"
+      "title": "Soybean Prices Edge Higher in China FOB, 24 Dec 2026: EUR 0.87/kg FOB",
+      "source": "CMB News",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPQXBjN29ZaGo4YU1vWkZUUW5EVmVhaVlRNGQ1d1U4NXFIMTl5c01wTzBKeTZNRjVWUng3YUpTX0diWjloVTBtSHVLVGhRcHplZTYwYmZSZmxNYUNrUnVVZDZIS3g0U2ZJNmlYNjZJZGFmRzVNREpvNGxzQ1puZXY5TDNzaFJNZEUwOWNsTk9YNmUzazVHb2ZPdV9Da0ZWSzkt?oc=5",
+      "date": "2026-12-24T07:47:11.000Z"
      },
      {
       "title": "Rising palm and soybean oil prices have yet to support sunflower oil prices",
@@ -7904,31 +7916,37 @@
     [
      "2026-12-23",
      1126.9267957335019
+    ],
+    [
+     "2026-12-24",
+     1136.462036476721
     ]
    ],
    "drivers": {
-    "at": "2026-12-24T06:51:41.584Z",
-    "chg": -1.02,
-    "move": "Up 10.3% in a month, from ~1,022 to 1,127",
-    "move_fr": "En hausse de 10,3 % en un mois, de ~1 022 à 1 127",
+    "at": "2026-12-24T10:15:10.128Z",
+    "chg": 0.92,
+    "move": "Up 11.7% over a month, from ~1,017 to 1,136 USD/t",
+    "move_fr": "En hausse de 11,7% sur un mois, de ~1,017 à 1,136 USD/t",
     "points": [],
     "points_fr": [],
-    "en": "Palm oil slipped on the day due to declining crude oil prices, though it remained headed for weekly gains.",
-    "fr": "L'huile de palme a reculé dans la journée en raison de la baisse des cours du pétrole brut, tout en se dirigeant vers des gains hebdomadaires.",
+    "en": "Palm oil surged over the month, supported by firming rival edible oils despite recent daily dips tied to lower crude oil markets.",
+    "fr": "L'huile de palme a fortement progressé sur un mois, soutenue par la fermeté des huiles végétales concurrentes malgré de récentes baisses journalières liées au recul du pétrole brut.",
     "tags": [
-     "Crude oil link",
-     "Weather constraints"
+     "Edible Oils",
+     "Biofuels",
+     "Malaysian Exports"
     ],
     "tags_fr": [
-     "Lien pétrole brut",
-     "Contraintes météo"
+     "Huiles végétales",
+     "Biocarburants",
+     "Exportations malaisiennes"
     ],
     "heads": [
      {
-      "title": "Palm Oil Prices Fall in Malaysia, 23 Dec 2026",
+      "title": "Palm Oil Prices Ease in Malaysia, 24 Dec 2026",
       "source": "CMB News",
-      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPa3BhRXVKWXl0Yk9hQ2RPSUo2TFY5SkxKcGdfMEV0Z1BnUHlyRDkxT1FtcU9xT2ZsMEJNLV9WcGJWVHZPT2FYUXdEWl9MY19GRTU2MVBjZ05CWk00OEwtdmJYTjI0VEtodzNhbWxPenlkXzR6VHJaVl9UQURjdXZhajhyUUttUFZCdUZiYUZlLVZXNVN1X3ZtdXlQTGltZDRXU1Z0Qzl0Q1BhSHNv?oc=5",
-      "date": "2026-12-23T19:04:41.000Z"
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQTHpaenlPNGFYSldRRjMta3lFWUpvS1pXY252amZlN3FoVzQwTjhOOHlzMExtWjVMSzRMY2RHY1BhTnl2S3FBNmNucF9kM1BCZEhpYWJfeVV3MFk2OFlaUXpUMHRwMkZKcmp1d3Q0NUV2YVZvZUlvczdrUndWTlR4eVJVWjVPTzZyTklZUy1vSXg?oc=5",
+      "date": "2026-12-24T07:46:13.000Z"
      },
      {
       "title": "Governments’ Actions in Response to Oil Price Surge and the Middle East Conflict",
@@ -8003,23 +8021,31 @@
     ]
    ],
    "drivers": {
-    "at": "2026-12-24T06:51:41.584Z",
+    "at": "2026-12-24T10:15:10.128Z",
     "chg": -0.61,
-    "move": "Down 6.6% in a month, from ~1,501 to 1,402",
-    "move_fr": "En baisse de 6,6 % en un mois, de ~1 501 à 1 402",
+    "move": "Down 6.6% over a month, from ~1,501 to 1,402 USD/t",
+    "move_fr": "En baisse de 6,6% sur un mois, de ~1,501 à 1,402 USD/t",
     "points": [],
     "points_fr": [],
-    "en": "Sunflower oil softened as rising palm and soybean oil prices failed to provide enough support against local supply pressures.",
-    "fr": "L'huile de tournesol a faibli alors que la hausse des huiles de palme et de soja n'a pas suffi à contrer les pressions sur l'offre locale.",
+    "en": "Sunflower oil softened over the month as rising palm and soybean oil prices failed to fully support sunflower values amid shifting trade flows.",
+    "fr": "L'huile de tournesol a faibli sur un mois, la hausse des huiles de palme et de soja n'ayant pas parvenu à soutenir pleinement les cours dans un contexte de mutation des flux commerciaux.",
     "tags": [
-     "Ukrainian supply",
-     "Crusher margins"
+     "Trade Flows",
+     "Black Sea",
+     "Competing Oils"
     ],
     "tags_fr": [
-     "Offre ukrainienne",
-     "Marges de trituration"
+     "Flux commerciaux",
+     "Mer Noire",
+     "Huiles concurrentes"
     ],
     "heads": [
+     {
+      "title": "Sunflower Prices Rise in Ukraine, 24 Dec 2026",
+      "source": "CMB News",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQQmIwbndjRjNITERJWlBLUlV0Z1FiSEpUMFRlRTY1Y1E2c1B3NUJWU29ySVdaRkIzUjUyWEw0V1dIMDRHNkhTVXVGdHJpblZSUDhvYW5SYTZNWnhzRFI4T1RtdlRuMTdPUzh6RW9KQ1N0Zl95UFVidkZZYkJ3b3FycG1ORmlWTFJhUFNJQ250aw?oc=5",
+      "date": "2026-12-24T09:06:17.000Z"
+     },
      {
       "title": "Rising palm and soybean oil prices have yet to support sunflower oil prices",
       "source": "УкрАгроКонсалт",
@@ -8027,16 +8053,10 @@
       "date": "2026-12-23T12:37:08.000Z"
      },
      {
-      "title": "Sunflower Prices Steady in Ukraine, 23 Dec 2026",
-      "source": "CMB News",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQWlB2ZjExa0xDaHdhVnVUaFVLUXB6N3FWMkljdWNubC0xd1pEZ3UwWXZoODBBYVZTN1pYcGpDaC13TE1wUjA3UU9pWnl6enJ2YzZ3aThLRlVqeHlYUmI4ODhjOE5vdG1SVVI0Q1B4THNaOUdCaWlYTE9wdEg3RjZFa0VBSDF0cWJXWmwzbVlGbFQ1U2txeG05ZGVCajV6Q2lETW12eG9tTnJ2Z1k?oc=5",
-      "date": "2026-12-23T18:04:54.000Z"
-     },
-     {
-      "title": "Sunflower prices in Ukraine have increased due to increased demand",
-      "source": "електронна зернова біржа України",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQR3pvd3N3QkxjMGdtbnBWdVVhNFpTaXVFMTViOEVYc3JFXzJGb3FheVh5Mk41X2UwUGc1OEVhbWQ3SGhGTkRIRGhMR3FEc1N4SFpIeUliVFlFeXB4Y3g2TTZrQkdJdUdxS3lGTzhDZzBQMDNkZUFXMHA1aExKdzNHaWh6cW1JVzFiSUF3X09XcFpRaGpxNHFHRk5nRm1TYTkyeVkxczlfWHN3UQ?oc=5",
-      "date": "2026-12-23T09:32:12.000Z"
+      "title": "Argentina Replaces Black Sea as India’s Top Sunflower Oil Supplier",
+      "source": "ChemAnalyst",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPTU9sZHViLU81UzJZazI2ZkZxZzJzVklrRTltLWhMb3JQVFRrdEJ2cnh3Rlg4VUFBSW5McDlJTm4xejd0T0tianZVYVU1X3RjRnJxVzdlYUNhdTFCaTNqODdRWm56Y0txVU5aa181bHFnLW10MlJ5QVBDT1g0WUV1aU1jb1hKSXhqSWJSemNGdkhnaklwaXg3ck04Mk9hRi1lUG9XdEVHV0hZRDgwaXNHTA?oc=5",
+      "date": "2026-12-24T07:22:57.000Z"
      }
     ],
     "outlook": {
@@ -8073,8 +8093,8 @@
    "unit": "USD/t",
    "dp": 0,
    "cost": 1,
-   "value": 1028.4319826612978,
-   "prev": 1047.0101087996954,
+   "value": 1026.938219576691,
+   "prev": 1045.4893616077538,
    "change_pct": -1.7743979721166037,
    "date": "2026-12-24",
    "series": [],
@@ -8103,35 +8123,45 @@
     ],
     [
      "2026-12-24",
-     1026.5232370609644
+     1026.938219576691
     ]
    ],
    "drivers": {
-    "at": "2026-12-24T06:51:41.584Z",
-    "chg": -2.0785804816223052,
-    "move": "Down 2.1% in a day, from 1,045 to 1,023 USD/t",
-    "move_fr": "En baisse de 2,1 % sur la journée, de 1 045 à 1 023 USD/t",
+    "at": "2026-12-24T10:15:10.128Z",
+    "chg": -1.7743979721166037,
+    "move": "Down 1.77% on the day to 1,027 USD/t",
+    "move_fr": "En baisse de 1,77 % sur la journée à 1 027 USD/t",
     "points": [
      {
       "dir": "down",
-      "text": "Traders took profits and adjusted positions in the absence of fresh fundamental news or government policy announcements."
+      "text": "A wave of trade safeguard investigations targeting Chinese industrial exports raised fears of restricted foreign market access, depressing domestic futures.",
+      "points_fr": "Une vague d'enquêtes de sauvegarde ciblant les exportations chinoises fait craindre des fermetures de marchés, pesant sur les contrats à terme locaux."
+     },
+     {
+      "dir": "down",
+      "text": "Fears of surplus resin being trapped inside China are likely forcing producers to discount domestic prices to maintain clearance rates.",
+      "points_fr": "Le risque de voir les surplus de résine bloqués en Chine pousse probablement les producteurs à baisser leurs prix intérieurs."
      }
     ],
     "points_fr": [
      {
       "dir": "down",
-      "text": "Les traders ont pris leurs bénéfices et ajusté leurs positions en l'absence de nouvelles fondamentales ou d'annonces politiques."
+      "text": "Une vague d'enquêtes de sauvegarde ciblant les exportations chinoises fait craindre des fermetures de marchés, pesant sur les contrats à terme locaux."
+     },
+     {
+      "dir": "down",
+      "text": "Le risque de voir les surplus de résine bloqués en Chine pousse probablement les producteurs à baisser leurs prix intérieurs."
      }
     ],
-    "en": "Chinese PET futures drifted lower on a quiet session without fresh market catalysts.",
-    "fr": "Les contrats à terme sur le PET en Chine ont légèrement baissé lors d'une séance calme sans nouveaux catalyseurs.",
+    "en": "Mounting trade barriers in developed markets are threatening Chinese export outlets, putting downward pressure on domestic factory-gate resin prices.",
+    "fr": "La multiplication des barrières commerciales dans les pays développés menace les débouchés chinois à l'export, pesant sur les cours intérieurs.",
     "tags": [
-     "profit-taking",
-     "quiet session"
+     "trade barriers",
+     "export risk"
     ],
     "tags_fr": [
-     "prises de bénéfices",
-     "séance calme"
+     "barrières douanières",
+     "risque export"
     ],
     "heads": [
      {
@@ -8188,31 +8218,41 @@
     "w1": 0
    },
    "drivers": {
-    "at": "2026-12-24T06:51:41.584Z",
+    "at": "2026-12-24T10:15:10.128Z",
     "chg": -2.564102564102564,
-    "move": "Down 2.6% in a day, from 1,170 to 1,140 USD/t",
-    "move_fr": "En baisse de 2,6 % sur la journée, de 1 170 à 1 140 USD/t",
+    "move": "Down 2.56% on the week to 1,140 USD/t",
+    "move_fr": "En baisse de 2,56 % sur la semaine à 1 140 USD/t",
     "points": [
      {
       "dir": "down",
-      "text": "Industrial buyers slowed purchases while waiting for clearer long-term supply and demand forecasts in the wider polymer sector."
+      "text": "No clear news trigger in the headlines; the drop is likely driven by Asian exporters discounting to compete with falling Chinese domestic prices.",
+      "points_fr": "Aucun catalyseur dans l'actualité ; le recul découle probablement de rabais accordés par les exportateurs asiatiques face aux baisses en Chine."
+     },
+     {
+      "dir": "down",
+      "text": "Regional bottle converters are likely running hand-to-mouth into year-end, postponing bulk resin orders and eroding spot FOB premiums.",
+      "points_fr": "Les transformateurs régionaux gèrent probablement leurs stocks au plus juste en fin d'année, reportant leurs achats et érodant les primes FOB."
      }
     ],
     "points_fr": [
      {
       "dir": "down",
-      "text": "Les acheteurs industriels ont freiné leurs achats en attendant des prévisions d'offre et de demande plus claires dans le secteur des polymères."
+      "text": "Aucun catalyseur dans l'actualité ; le recul découle probablement de rabais accordés par les exportateurs asiatiques face aux baisses en Chine."
+     },
+     {
+      "dir": "down",
+      "text": "Les transformateurs régionaux gèrent probablement leurs stocks au plus juste en fin d'année, reportant leurs achats et érodant les primes FOB."
      }
     ],
-    "en": "Far East Asian PET prices eased alongside broader regional consolidation as buyers held back.",
-    "fr": "Les prix du PET en Extrême-Orient ont baissé dans le sillage d'une consolidation régionale alors que les acheteurs retiraient leurs ordres.",
+    "en": "Export prices softened without direct news triggers, likely pressured by regional buyers holding back purchases amid cheaper Chinese mainland offers.",
+    "fr": "Les prix à l'export s'effritent sans annonce majeure, probablement freinés par l'attentisme des acheteurs face aux offres chinoises moins chères.",
     "tags": [
-     "slow demand",
-     "consolidation"
+     "export competition",
+     "year-end lull"
     ],
     "tags_fr": [
-     "demande ralentie",
-     "consolidation"
+     "concurrence export",
+     "calme de fin d'année"
     ],
     "heads": [
      {
@@ -8247,8 +8287,7 @@
      },
      "at": "2026-12-24T06:52:32.165Z"
     }
-   },
-   "carried": true
+   }
   },
   {
    "id": "pet_eu",
@@ -8257,44 +8296,54 @@
    "unit": "USD/t · weekly",
    "dp": 0,
    "cost": 1,
-   "value": 1474.516568183899,
-   "prev": 1485.2014708518982,
+   "value": 1474.674003124237,
+   "prev": 1485.3600466251373,
    "change_pct": -0.7194244604316548,
    "date": "2026-12-18",
-   "low": 1469.1741168498993,
-   "high": 1479.8590195178986,
+   "low": 1469.330981373787,
+   "high": 1480.0170248746872,
    "series": [],
    "source": "Chemportal weekly polymer report",
    "url": "https://www.chemportal.com.tr/markets/polymers.html",
    "hist": {
-    "w1": -1.2
+    "w1": -1.3
    },
    "drivers": {
-    "at": "2026-12-24T06:51:41.584Z",
+    "at": "2026-12-24T10:15:10.128Z",
     "chg": -0.7194244604316548,
-    "move": "Down 1.2% over the week, from ~1,493 to 1,475 USD/t",
-    "move_fr": "En baisse de 1,2 % sur la semaine, d'environ 1 493 à 1 475 USD/t",
+    "move": "Down 1.3% over the week to 1,475 USD/t",
+    "move_fr": "En baisse de 1,3 % sur la semaine à 1 475 USD/t",
     "points": [
      {
       "dir": "down",
-      "text": "Announcements of new chemical recycling infrastructure in Germany signaled potential future supply growth, easing near-term pricing pressure."
+      "text": "No clear news trigger on virgin resin; buyers likely restrained orders before year-end balance sheet closures, dampening spot delivered prices.",
+      "points_fr": "Aucun catalyseur sur la résine vierge ; les acheteurs limitent probablement leurs commandes avant le bilan comptable annuel, pesant sur les cours spot."
+     },
+     {
+      "dir": "down",
+      "text": "Cheaper Asian import alternatives and softer feedstock costs are likely continuing to cap European domestic price expectations.",
+      "points_fr": "La concurrence d'imports asiatiques bon marché et la baisse des matières premières continuent probablement de plafonner les prix européens."
      }
     ],
     "points_fr": [
      {
       "dir": "down",
-      "text": "L'annonce d'une nouvelle infrastructure de recyclage chimique en Allemagne a signalé une croissance future potentielle de l'offre, réduisant la pression sur les prix."
+      "text": "Aucun catalyseur sur la résine vierge ; les acheteurs limitent probablement leurs commandes avant le bilan comptable annuel, pesant sur les cours spot."
+     },
+     {
+      "dir": "down",
+      "text": "La concurrence d'imports asiatiques bon marché et la baisse des matières premières continuent probablement de plafonner les prix européens."
      }
     ],
-    "en": "European PET prices drifted lower as the market digested new investments in chemical recycling capacity.",
-    "fr": "Les prix du PET en Europe ont légèrement baissé alors que le marché a intégré de nouveaux investissements dans le recyclage chimique.",
+    "en": "European delivered prices slipped modestly as converters stayed cautious, with no immediate news impacting virgin resin supply.",
+    "fr": "Les cours livrés en Europe s'effritent légèrement face à la prudence des transformateurs, sans annonce perturbant l'offre de résine vierge.",
     "tags": [
-     "recycling investment",
-     "ample supply"
+     "inventory control",
+     "import pressure"
     ],
     "tags_fr": [
-     "investissement recyclage",
-     "offre abondante"
+     "gestion des stocks",
+     "pression des imports"
     ],
     "heads": [
      {
@@ -8329,8 +8378,7 @@
      },
      "at": "2026-12-24T06:52:32.165Z"
     }
-   },
-   "carried": true
+   }
   }
  ],
  "static_rates": [
@@ -8345,31 +8393,41 @@
    "source": "Sika Finance (BEAC data)",
    "url": "https://www.sikafinance.com/marches/cemac-la-soif-de-liquidite-des-banques-ne-faiblit-pas-la-beac-remet-800-milliards-fcfa-sur-la-table_65651",
    "drivers": {
-    "at": "2026-12-24T06:51:41.584Z",
+    "at": "2026-12-24T10:15:10.128Z",
     "chg": null,
-    "move": "Stable around 5.61% amid record commercial bank liquidity demand",
-    "move_fr": "Stable autour de 5,61 % sur fond de demande record de liquidité des banques",
+    "move": "Unchanged at 5.61%",
+    "move_fr": "Inchangé à 5,61 %",
     "points": [
      {
-      "dir": "flat",
-      "text": "Commercial banks requested over 1,000 billion FCFA in weekly liquidity liquidity from the BEAC, reflecting tight cash conditions."
+      "dir": "up",
+      "text": "Commercial bank liquidity requests hit a historic record above 1,000 billion FCFA, reflecting severe structural cash tightness across the CEMAC zone.",
+      "points_fr": "La demande de liquidité bancaire a atteint un record de plus de 1 000 milliards FCFA, reflétant de fortes tensions de trésorerie en zone CEMAC."
+     },
+     {
+      "dir": "up",
+      "text": "Heavier sovereign debt holdings on commercial bank balance sheets are absorbing available cash, sustaining high interbank funding costs well above policy rates.",
+      "points_fr": "L'exposition accrue aux dettes souveraines assèche la trésorerie bancaire, maintenant le coût des prêts interbancaires au-dessus du taux directeur."
      }
     ],
     "points_fr": [
      {
-      "dir": "flat",
-      "text": "Les banques commerciales ont demandé plus de 1 000 milliards de FCFA de liquidités hebdomadaires à la BEAC, reflétant des conditions de trésorerie tendues."
+      "dir": "up",
+      "text": "La demande de liquidité bancaire a atteint un record de plus de 1 000 milliards FCFA, reflétant de fortes tensions de trésorerie en zone CEMAC."
+     },
+     {
+      "dir": "up",
+      "text": "L'exposition accrue aux dettes souveraines assèche la trésorerie bancaire, maintenant le coût des prêts interbancaires au-dessus du taux directeur."
      }
     ],
-    "en": "Interbank rates held steady as commercial banks faced record refinancing needs at central bank auctions.",
-    "fr": "Les taux interbancaires sont restés stables alors que les banques commerciales faisaient face à des besoins de refinancement record auprès de la banque centrale.",
+    "en": "Interbank borrowing costs remain elevated because local banks face acute liquidity deficits, demanding record refinancing from the central bank.",
+    "fr": "Le taux interbancaire reste élevé car les banques commerciales manquent de liquidités, sollicitant un refinancement record auprès de la BEAC.",
     "tags": [
-     "interbank liquidity",
-     "bank demand"
+     "liquidity crunch",
+     "bank refinancing"
     ],
     "tags_fr": [
-     "liquidité interbancaire",
-     "demande bancaire"
+     "crise de liquidité",
+     "refinancement bancaire"
     ],
     "heads": [
      {
@@ -8385,10 +8443,10 @@
       "date": "2026-12-08T05:16:28.000Z"
      },
      {
-      "title": "CEMAC : la BEAC maintient son taux directeur à 4,5%",
+      "title": "CEMAC : les banques réclament un record de près de 2 milliards USD à la BEAC",
       "source": "Financial Afrik",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOaGxiZURCdFprNEZxaXpRN0xBLWhobjFodm55WEpnRnpwSW9jZTdRdWVUVUlodE40bFJ6MW90N01CX1JhUmw0RHV4SFl6STF5TG5RVThBTmgtQm96b0VlWS1NRXNVYWw4elE1N1NkYkQ4NW12eWJCUndyZ1ZILTRVS3FEcWdWbkc3Vi12THFqb21PVGow?oc=5",
-      "date": "2026-12-15T20:21:13.000Z"
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxORUNoZGsxRFhYQ3ZXVjFwcmJBLTh5VkE0V2w4dUJnbEZudS1TTDVHUkhWeGRCWTQtMU9HSnRYaFp2c051WFNLOHZXX2U2bDB6aFZXVzdKRUtmc015NzBLRDM5T01tQzhESHJKR0ZJYkZlaWZpNmo3dDNINFBXZUQ1QW0yc25UQXNLWXVhaG10V2wxVDd6b0NiWmlFNnZRS2k0dVh3WEdXZW9DYjR0aGZzMlVrcUliMFZk?oc=5",
+      "date": "2026-12-07T19:11:59.000Z"
      }
     ],
     "outlook": {
@@ -8429,31 +8487,41 @@
    "source": "BEAC",
    "url": "https://www.beac.int/",
    "drivers": {
-    "at": "2026-12-24T06:51:41.584Z",
+    "at": "2026-12-24T10:15:10.128Z",
     "chg": null,
-    "move": "Stable at 4.50% following monetary policy committee decisions",
-    "move_fr": "Stable à 4,50 % suite aux décisions du comité de politique monétaire",
+    "move": "Unchanged at 4.50%",
+    "move_fr": "Inchangé à 4,50 %",
     "points": [
      {
-      "dir": "flat",
-      "text": "BEAC officials kept the TIAO rate at 4.5% to balance slowing economic growth against rising sovereign banking risks."
+      "dir": "up",
+      "text": "The BEAC Monetary Policy Committee held the policy rate at 4.5% to preserve external reserves amid persistent global macroeconomic volatility.",
+      "points_fr": "Le CPM de la BEAC maintient le taux à 4,5 % pour préserver les réserves extérieures face aux incertitudes macroéconomiques mondiales."
+     },
+     {
+      "dir": "down",
+      "text": "Cooling economic growth across the CEMAC zone prevented policymakers from hiking rates further despite bank sovereign debt exposure concerns.",
+      "points_fr": "Le ralentissement économique dans la zone CEMAC a dissuadé la banque centrale de resserrer davantage le crédit malgré les risques souverains."
      }
     ],
     "points_fr": [
      {
-      "dir": "flat",
-      "text": "Les responsables de la BEAC ont maintenu le taux TIAO à 4,5 % pour équilibrer le ralentissement de la croissance économique et les risques bancaires souverains."
+      "dir": "up",
+      "text": "Le CPM de la BEAC maintient le taux à 4,5 % pour préserver les réserves extérieures face aux incertitudes macroéconomiques mondiales."
+     },
+     {
+      "dir": "down",
+      "text": "Le ralentissement économique dans la zone CEMAC a dissuadé la banque centrale de resserrer davantage le crédit malgré les risques souverains."
      }
     ],
-    "en": "The central bank kept its policy rate unchanged to support regional economies amid global uncertainties.",
-    "fr": "La banque centrale a maintenu son taux directeur inchangé pour soutenir les économies régionales face aux incertitudes mondiales.",
+    "en": "The central bank kept rates steady to balance slowing economic growth against ongoing global uncertainty and regional banking risks.",
+    "fr": "La banque centrale a maintenu son taux directeur pour équilibrer le ralentissement économique face aux incertitudes mondiales et aux risques bancaires.",
     "tags": [
-     "BEAC policy",
-     "rate hold"
+     "monetary pause",
+     "economic slowdown"
     ],
     "tags_fr": [
-     "politique BEAC",
-     "maintien des taux"
+     "pause monétaire",
+     "ralentissement économique"
     ],
     "heads": [
      {
@@ -8513,49 +8581,23 @@
    "source": "BEAC",
    "url": "https://www.beac.int/",
    "drivers": {
-    "at": "2026-12-24T06:51:41.584Z",
+    "at": "2026-12-24T10:15:10.128Z",
     "chg": null,
-    "move": "Stable at 5.75% as central bank holds rates steady",
-    "move_fr": "Stable à 5,75 % alors que la banque centrale maintient ses taux",
-    "points": [
-     {
-      "dir": "up",
-      "text": "The BEAC kept its main policy rate at 4.5% during its monetary policy committee meeting, anchoring the broader lending rate structure."
-     },
-     {
-      "dir": "up",
-      "text": "The central bank raised its 2026 growth forecast to 3.2%, supporting the decision to hold rates steady rather than easing monetary conditions."
-     },
-     {
-      "dir": "up",
-      "text": "Authorities continue to focus on regional sovereign and banking sector risks, keeping monetary policy cautious and unchanged."
-     }
-    ],
-    "points_fr": [
-     {
-      "dir": "up",
-      "text": "La BEAC a maintenu son taux directeur principal à 4,5 % lors de sa réunion de politique monétaire, ancrant la structure globale des taux."
-     },
-     {
-      "dir": "up",
-      "text": "La banque centrale a relevé sa prévision de croissance pour 2026 à 3,2 %, soutenant la décision de maintenir les taux stables plutôt que d'assouplir."
-     },
-     {
-      "dir": "up",
-      "text": "Les autorités continuent de se concentrer sur les risques souverains et bancaires régionaux, maintenant une politique monétaire prudente et inchangée."
-     }
-    ],
-    "en": "The marginal lending rate remains unchanged because the BEAC kept its policy rates steady to manage regional banking and sovereign risks.",
-    "fr": "Le taux de prêt marginal reste inchangé car la BEAC a maintenu ses taux directeurs pour gérer les risques bancaires et souverains régionaux.",
+    "move": "Stable at 5.75% over the past month with no recent changes",
+    "move_fr": "Stable à 5,75 % au cours du mois dernier sans changement récent",
+    "points": [],
+    "points_fr": [],
+    "en": "The rate remains unchanged as regional monetary policy is set directly by central bank governance rather than spot market trading.",
+    "fr": "Le taux reste inchangé car la politique monétaire régionale est fixée directement par la gouvernance de la banque centrale plutôt que par les marchés au comptant.",
     "tags": [
-     "Central Bank",
-     "Monetary Policy",
-     "CEMAC"
+     "Interest Rate",
+     "BEAC",
+     "Monetary Policy"
     ],
     "tags_fr": [
-     "Banque Centrale",
-     "Politique Monétaire",
-     "CEMAC"
+     "Taux d'intérêt",
+     "BEAC",
+     "Politique monétaire"
     ],
     "heads": [
      {
@@ -8622,49 +8664,23 @@
    "source": "IMARC",
    "url": "https://www.imarcgroup.com/pet-resin-price-trend",
    "drivers": {
-    "at": "2026-12-24T06:51:41.584Z",
+    "at": "2026-12-24T10:15:10.128Z",
     "chg": null,
-    "move": "Stable at 875 USD/t amid global trade policy shifts",
-    "move_fr": "Stable à 875 USD/t dans un contexte de changements de politique commerciale",
-    "points": [
-     {
-      "dir": "up",
-      "text": "China's November crude oil imports rebounded to pre-war levels and rose 24% month-on-month, increasing feedstock production costs for resin."
-     },
-     {
-      "dir": "down",
-      "text": "Proposed US manufacturing tariffs on plastics raised concerns over future export demand, capping potential upward price momentum."
-     },
-     {
-      "dir": "up",
-      "text": "Tighter virgin PET supply globally helped support domestic and export pricing levels despite trade policy uncertainties."
-     }
-    ],
-    "points_fr": [
-     {
-      "dir": "up",
-      "text": "Les importations de pétrole brut de la Chine en novembre ont rebondi vers les niveaux d'avant-guerre et ont augmenté de 24 % sur un mois, haussant les coûts de production."
-     },
-     {
-      "dir": "down",
-      "text": "Les propositions de tarifs douaniers américains sur les plastiques ont soulevé des inquiétudes quant à la demande d'exportation future, limitant la hausse des prix."
-     },
-     {
-      "dir": "up",
-      "text": "Un resserrement de l'offre mondiale de PET vierge a contribué à soutenir les niveaux de prix intérieurs et à l'exportation malgré les incertitudes commerciales."
-     }
-    ],
-    "en": "Chinese virgin PET prices held steady as global markets weighed potential US manufacturing tariffs and fluctuating feedstock costs.",
-    "fr": "Les prix du PET vierge chinois sont restés stables alors que les marchés mondiaux évaluaient de potentiels tarifs douaniers américains et des coûts de matières premières fluctuants.",
+    "move": "Stable around 875 USD/t over the past month with minor fluctuations",
+    "move_fr": "Stable autour de 875 USD/t au cours du mois dernier avec de légères fluctuations",
+    "points": [],
+    "points_fr": [],
+    "en": "Prices held steady as potential trade tariffs and regional demand shifts balanced out against existing production capacities.",
+    "fr": "Les prix sont restés stables alors que les tarifs douaniers potentiels et les évolutions de la demande régionale ont compensé les capacités de production existantes.",
     "tags": [
      "Tariffs",
-     "Feedstock",
-     "China Trade"
+     "Resin Supply",
+     "Export Pricing"
     ],
     "tags_fr": [
-     "Tarifs",
-     "Matières Premières",
-     "Commerce Chinois"
+     "Tarifs douaniers",
+     "Offre de résine",
+     "Prix à l'exportation"
     ],
     "heads": [
      {
@@ -8731,49 +8747,23 @@
    "source": "IMARC",
    "url": "https://www.imarcgroup.com/pet-resin-price-trend",
    "drivers": {
-    "at": "2026-12-24T06:51:41.584Z",
+    "at": "2026-12-24T10:15:10.128Z",
     "chg": null,
-    "move": "Stable at 1281 USD/t amidst import duty debates",
-    "move_fr": "Stable à 1281 USD/t au milieu des débats sur les droits de douane",
-    "points": [
-     {
-      "dir": "up",
-      "text": "Proposed UK PET safeguards and anti-dumping duties sparked strong industry opposition, creating uncertainty over import costs for converters."
-     },
-     {
-      "dir": "down",
-      "text": "Weaker regional currencies in export destinations like Latin America altered trade flows, leaving more material to clear locally."
-     },
-     {
-      "dir": "up",
-      "text": "Tighter overall virgin PET supply conditions provided a floor for European market prices amidst regulatory friction."
-     }
-    ],
-    "points_fr": [
-     {
-      "dir": "up",
-      "text": "Les propositions de mesures de sauvegarde et de droits antidumping au Royaume-Uni ont suscité une forte opposition, créant de l'incertitude sur les coûts d'importation."
-     },
-     {
-      "dir": "down",
-      "text": "Des monnaies régionales plus faibles en Amérique latine ont altéré les flux commerciaux, laissant davantage de matière disponible localement."
-     },
-     {
-      "dir": "up",
-      "text": "Des conditions d'offre globale de PET vierge plus tendues ont fourni un plancher aux prix du marché européen malgré les frictions réglementaires."
-     }
-    ],
-    "en": "European virgin PET prices remained range-bound as converters and producers clashed over anti-dumping duties and safeguard proposals.",
-    "fr": "Les prix européens du PET vierge sont restés stables alors que transformateurs et producteurs s'affrontent sur les droits antidumping et les propositions de sauvegarde.",
+    "move": "Stable around 1281 USD/t over the past month amid policy discussions",
+    "move_fr": "Stable autour de 1281 USD/t au cours du mois dernier sur fond de discussions politiques",
+    "points": [],
+    "points_fr": [],
+    "en": "European prices remained anchored as anti-dumping duties and safeguard proposals created a complex cost environment for converters.",
+    "fr": "Les prix européens sont restés ancrés alors que les droits antidumping et les propositions de mesures de sauvegarde ont créé un environnement de coûts complexe pour les transformateurs.",
     "tags": [
-     "Anti-Dumping",
-     "Regulations",
-     "Europe Resin"
+     "Anti-dumping",
+     "Safeguards",
+     "European Regulation"
     ],
     "tags_fr": [
      "Antidumping",
-     "Réglementation",
-     "Résine Europe"
+     "Mesures de sauvegarde",
+     "Réglementation européenne"
     ],
     "heads": [
      {
@@ -8842,49 +8832,23 @@
    "source": "Argus Media",
    "url": "https://view.argusmedia.com/rs/584-BUW-606/images/CHE-Sample-CN-Argus-Recycled-Polymers.pdf?version=0",
    "drivers": {
-    "at": "2026-12-24T06:51:41.584Z",
+    "at": "2026-12-24T10:15:10.128Z",
     "chg": null,
-    "move": "Stable at 1400 EUR/t on strong sustainability demand",
-    "move_fr": "Stable à 1400 EUR/t grâce à une forte demande de durabilité",
-    "points": [
-     {
-      "dir": "up",
-      "text": "Recycled PET use hit record highs despite declining water bottle collection rates, keeping feedstock for pellets scarce and expensive."
-     },
-     {
-      "dir": "up",
-      "text": "Tighter virgin PET supply globally drove brand owners toward recycled alternatives, supporting high price levels for food-grade pellets."
-     },
-     {
-      "dir": "down",
-      "text": "Proposed trade safeguards and consultations in the UK caused industry debate, introducing temporary purchasing caution among some converters."
-     }
-    ],
-    "points_fr": [
-     {
-      "dir": "up",
-      "text": "L'utilisation de PET recyclé a atteint des sommets malgré la baisse de la collecte de bouteilles, maintenant la matière première rare et chère."
-     },
-     {
-      "dir": "up",
-      "text": "Le resserrement de l'offre mondiale de PET vierge a poussé les marques vers le recyclé, soutenant les prix élevés des granulés de qualité alimentaire."
-     },
-     {
-      "dir": "down",
-      "text": "Les propositions de sauvegarde au Royaume-Uni ont provoqué un débat sectoriel, introduisant une prudence d'achat temporaire chez certains transformateurs."
-     }
-    ],
-    "en": "NW European rPET pellet prices held firm as high recycled content demand met tightening virgin supply constraints.",
-    "fr": "Les prix des granulés de rPET du Nord-Ouest de la part de l'Europe sont restés fermes alors que la forte demande en contenu recyclé fait face à des contraintes d'offre de vierge.",
+    "move": "Stable at 1400 EUR/t over the past month with firm underlying demand",
+    "move_fr": "Stable à 1400 EUR/t au cours du mois dernier avec une demande sous-jacente ferme",
+    "points": [],
+    "points_fr": [],
+    "en": "Recycled pellet prices held firm as global virgin resin tightness supported alternative sustainable packaging materials.",
+    "fr": "Les prix des granulés recyclés sont restés fermes grâce à la tension sur la résine vierge mondiale qui a soutenu les matériaux d'emballage durables alternatifs.",
     "tags": [
      "Recycled PET",
-     "Sustainability",
-     "Europe Packaging"
+     "Pellets",
+     "Sustainable Packaging"
     ],
     "tags_fr": [
-     "PET Recyclé",
-     "Durabilité",
-     "Emballage Europe"
+     "PET recyclé",
+     "Granulés",
+     "Emballage durable"
     ],
     "heads": [
      {
@@ -8953,49 +8917,23 @@
    "source": "Argus Media",
    "url": "https://www.argusmedia.com/en/news-and-insights/latest-market-news/2798903-nwe-vpet-outstrips-rpet-for-first-time-in-2-years",
    "drivers": {
-    "at": "2026-12-24T06:51:41.584Z",
+    "at": "2026-12-24T10:15:10.128Z",
     "chg": null,
-    "move": "Stable at 970 EUR/t facing regulatory supply shortfalls",
-    "move_fr": "Stable à 970 EUR/t face aux déficits d'offre réglementaires",
-    "points": [
-     {
-      "dir": "up",
-      "text": "ICIS analysis revealed domestic supply of high-quality polymers will fall short of upcoming PPWR targets, keeping underlying flake values supported."
-     },
-     {
-      "dir": "down",
-      "text": "Declining collection rates for source bottles created localized supply friction, though balanced by steady recycling plant processing."
-     },
-     {
-      "dir": "up",
-      "text": "Strong global demand for recycled plastics, boosted by tight virgin resin markets, maintained competitive bidding for available flakes."
-     }
-    ],
-    "points_fr": [
-     {
-      "dir": "up",
-      "text": "L'analyse d'ICIS a révélé que l'offre intérieure de polymères de haute qualité sera inférieure aux objectifs PPWR, soutenant les valeurs sous-jacentes des flocons."
-     },
-     {
-      "dir": "down",
-      "text": "La baisse des taux de collecte des bouteilles a créé des frictions d'approvisionnement, bien que compensée par un traitement régulier des usines."
-     },
-     {
-      "dir": "up",
-      "text": "La forte demande mondiale de plastiques recyclés, stimulée par des marchés de résine vierge tendus, a maintenu des enchères compétitives."
-     }
-    ],
-    "en": "NW European rPET flake prices held steady as market participants digested upcoming regulatory recycling targets and tight collection yields.",
-    "fr": "Les prix des flocons de rPET du Nord-Ouest de l'Europe sont restés stables alors que les acteurs intègrent les objectifs réglementaires de recyclage.",
+    "move": "Stable at 970 EUR/t over the past month reflecting steady scrap demand",
+    "move_fr": "Stable à 970 EUR/t au cours du mois dernier reflétant une demande régulière de déchets",
+    "points": [],
+    "points_fr": [],
+    "en": "Flake prices stayed balanced as strong recycled content targets clashed with limited domestic sorting feedstock supplies.",
+    "fr": "Les prix des paillettes sont restés équilibrés alors que les objectifs ambitieux en matière de contenu recyclé se sont heurtés à des approvisionnements limités en matières premières de tri nationales.",
     "tags": [
-     "PPWR Targets",
-     "Flakes",
-     "Recycling Yield"
+     "rPET Flakes",
+     "Feedstock",
+     "Recycling Targets"
     ],
     "tags_fr": [
-     "Objectifs PPWR",
-     "Flocons",
-     "Rendement Recyclage"
+     "Paillettes rPET",
+     "Matière première",
+     "Objectifs de recyclage"
     ],
     "heads": [
      {
@@ -11961,7 +11899,7 @@
    "source": "Rayo",
    "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQcDNlMmZEWVJXSDgtMXdwckt4S0RET3ZiS3UtY0tUSEVMNnc1bG9ZMXJMWVNVeVF2bkpDZDR5cjlUMEhUam5fUTR1VlFUdC1lZzdPTW4xeDZURkhvd3F3bkhOck9aeTI2bG9oemNUdTNOMGFrNTk3ekhHUmpReG1QTk51VFBYUkZOVndr?oc=5",
    "date": "2026-12-23T10:28:44.000Z",
-   "score": 1.6,
+   "score": 1.5,
    "img": "https://www.bing.com/th?id=ONUT.evwB7ccdlSvDc7FCe7aORg&pid=News&w=900&h=1200&c=7&rs=1",
    "t": {
     "en": "Schoolgirl finds mammoth tooth on Suffolk beach | News - undefined",
@@ -11970,21 +11908,44 @@
    }
   },
   {
-   "id": "n1-2026-12-23",
-   "cat": "worldwide",
-   "title": "Significantly reduced train services across the North on 24 and 27 December as RMT strike goes ahead",
-   "source": "Rayo",
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQY3ZoZVBHOHFTQ1VmeXNiVVUzWHU0RkNpaHFzanJIeGpvUmdjbFlKV1pLeEM1al9lbFBMQ0ZCVkYzQmEwYWdnazE5TnFHSngtNG5BNV9hbDVPeDZncmo0M1I2UWdicmNubm85VUtEWkhnalljaUhHTkZWTHhYSHdPM2hwdXNacVBZRjhSYjlacHhrQ01rY2RpYQ?oc=5",
-   "date": "2026-12-23T13:08:39.000Z",
-   "score": 1.5,
+   "id": "n1-2026-12-24",
+   "cat": "africa",
+   "lang": "fr",
+   "title": "[Vidéo] BRVM : 30 ans et 32 208 milliards FCFA de capitalisation",
+   "source": "Financial Afrik",
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQRnZvSlJUU2hPcVlOMlhVTkQwQkxOalczYnpKLVlDLWE0SjdLR3pkdkJ3X3MxRzFxc0FpTTBBSG0wRzJYaVNVaXdNNlJ4clA1bzF2ZFVfbFh0dXdDN2lrVTJJWGdIbEZOT2Jpa0ZnNkQyOUxWTk8xR0RqLU1zSkZWdWNPcWc0QzFr?oc=5",
+   "date": "2026-12-24T09:53:08.000Z",
+   "score": 3.9,
    "t": {
-    "en": "Significantly reduced train services across the North on 24 and 27 December as RMT strike goes ahead",
-    "fr": "Services ferroviaires considérablement réduits dans le Nord les 24 et 27 décembre alors que la grève du RMT se poursuit",
-    "ar": "تم تخفيض خدمات القطارات بشكل كبير عبر الشمال يومي 24 و27 ديسمبر مع استمرار إضراب RMT"
+    "fr": "[Vidéo] BRVM : 30 ans et 32 208 milliards FCFA de capitalisation",
+    "en": "[Video] BRVM: 30 years and 32,208 billion FCFA in capitalization",
+    "ar": "[فيديو] BRVM: 30 عامًا و32,208 مليار فرنك أفريقي من رأس المال"
    }
   },
   {
    "id": "n2-2026-12-23",
+   "cat": "africa",
+   "lang": "fr",
+   "title": "Sénégal : un sukuk de 400 milliards de FCFA pour financer le budget 2026",
+   "source": "Financial Afrik",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPU08ySjJSX2kyemtybVY4dkpNbU1lS0lIamZHSG9TV3pnYmFFMlp1ekNkT0R2VzRickdIZjZYSHVhM1FwMU9LZEIwY3JZOF9xYzViSUtJZTZ6U0FQSC04YW5MaUVVYjVMUTh2Tzl5NGg0ZW0zUElIblk1S3Y3MDNmLWtGbXRsNFZMaFY1OUM4ckUyNmxmNU82QWpuWXJsRngxeUZTOWMwZGhDMEd1NXZMcXlwWQ?oc=5",
+   "date": "2026-12-23T23:39:54.000Z",
+   "score": 3.9,
+   "desc": "Le Sénégal recherche 400 milliards FCFA via un sukuk Ijara en trois tranches, à 6,75 %, 6,95 % et 7,10 %. Souscriptions jusqu’au 29 décembre.",
+   "img": "https://www.financialafrik.com/wp-content/uploads/2023/09/Sukuk.jpg",
+   "t": {
+    "fr": "Sénégal : un sukuk de 400 milliards de FCFA pour financer le budget 2026",
+    "en": "Senegal: a sukuk of 400 billion FCFA to finance the 2026 budget",
+    "ar": "Senegal: a sukuk of 400 billion FCFA to finance the 2026 budget"
+   },
+   "d": {
+    "fr": "Le Sénégal recherche 400 milliards FCFA via un sukuk Ijara en trois tranches, à 6,75 %, 6,95 % et 7,10 %. Souscriptions jusqu’au 29 décembre.",
+    "en": "Senegal is seeking 400 billion FCFA via an Ijara sukuk in three tranches, at 6.75%, 6.95% and 7.10%. Subscriptions until December 29.",
+    "ar": "Senegal is seeking 400 billion FCFA via an Ijara sukuk in three tranches, at 6.75%, 6.95% and 7.10%. الاشتراكات حتى 29 ديسمبر."
+   }
+  },
+  {
+   "id": "n3-2026-12-23",
    "cat": "africa",
    "lang": "fr",
    "title": "Sénégal – Programme FMI : l'APBEF-SN salue un « tournant » et réaffirme le soutien du secteur bancaire",
@@ -12005,14 +11966,14 @@
    }
   },
   {
-   "id": "n3-2026-12-23",
+   "id": "n4-2026-12-23",
    "cat": "africa",
    "lang": "fr",
    "title": "Croissance : la BCEAO rabote ses prévisions togolaises pour 2026 et 2027",
    "source": "Financial Afrik",
    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPMnpJc0hDZGFCdFJpSl8yXzQxaE9jMV93RzlXVGNNYjFrc3FPZ1ZzOWpwQXlsYmRWa2lnLVZJS2JzUVcxcl9xazk5SnhNeUpRVkZXWlBLUS1wTldnR2pLYUZzQ0FzYWlDZW5tT1U3Sm9WUFNRRTJLbEoxLTU2WjZacWhoX2RxcmNJQmMySjBVTjFsckxZODRRRUc0c1JrRWFUVVlHNTAyYVcyOS15akdVa2tkSQ?oc=5",
    "date": "2026-12-23T11:12:02.000Z",
-   "score": 3.6,
+   "score": 3.4,
    "img": "https://www.financialafrik.com/wp-content/uploads/2026/02/Faure-G.jpeg",
    "t": {
     "fr": "Croissance : la BCEAO rabote ses prévisions togolaises pour 2026 et 2027",
@@ -12026,7 +11987,29 @@
    }
   },
   {
-   "id": "n4-2026-12-24",
+   "id": "n5-2026-12-24",
+   "cat": "africa",
+   "lang": "fr",
+   "title": "L'insalubrité, cette dette économique silencieuse que paie l'Afrique",
+   "source": "AGENCE ECOFIN",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQckVnUDg2c1RGNFlqV05VQXRWX3czWHhNdUxfejNiREl6N3o4cUFLU091Nk1RLVQwZXB6UmcxTkxWeFJSLXFIMm12YWJnOWZXMnJRcXR6SkJsYlBma2JzSE1Gbkp2ODQ0RjNKSE5ZYmZ6MUdmNUFMQXBxbFdsM1ZMekZZQ0RXRFdqbjZ4RUMwWGRQYUo1QkozMmswQ2RBUl92RmVJdm55d0dnU2NXdS0tczRZbW5UX28?oc=5",
+   "date": "2026-12-24T09:39:00.000Z",
+   "score": 3.2,
+   "desc": "Par Tayon Ulrich LAVINON, agroéconomiste, consultant en développement durable. Alors que la soutenabilité de la dette publique occupe une place ...",
+   "img": "https://www.bing.com/th?id=ONUT.nevVR3wZ98SSJdWZbvrnSw&pid=News&w=900&h=1200&c=7&rs=1",
+   "t": {
+    "fr": "L'insalubrité, cette dette économique silencieuse que paie l'Afrique",
+    "en": "Unsanitary conditions, this silent economic debt that Africa pays",
+    "ar": "الظروف غير الصحية، هذا الدين الاقتصادي الصامت الذي تدفعه أفريقيا"
+   },
+   "d": {
+    "fr": "Par Tayon Ulrich LAVINON, agroéconomiste, consultant en développement durable. Alors que la soutenabilité de la dette publique occupe une place ...",
+    "en": "By Tayon Ulrich LAVINON, agroeconomist, sustainable development consultant. While the sustainability of public debt occupies a place...",
+    "ar": "By Tayon Ulrich LAVINON, agroeconomist, sustainable development consultant. While the sustainability of public debt occupies a place..."
+   }
+  },
+  {
+   "id": "n6-2026-12-24",
    "cat": "africa",
    "lang": "fr",
    "title": "Côte d’Ivoire : la CDC-CI finance cinq SFD à hauteur de 7 milliards de FCFA",
@@ -12047,7 +12030,7 @@
    }
   },
   {
-   "id": "n5-2026-12-24",
+   "id": "n7-2026-12-24",
    "cat": "africa",
    "lang": "fr",
    "title": "Sénégal: l'accord avec le FMI rassure Abidjan, mais les défis économiques restent nombreux",
@@ -12063,7 +12046,7 @@
    }
   },
   {
-   "id": "n6-2026-12-24",
+   "id": "n8-2026-12-24",
    "cat": "africa",
    "lang": "fr",
    "title": "NSIA Asset Management : faire de l’épargne populaire un levier de financement des économies de l’UEMOA",
@@ -12071,7 +12054,6 @@
    "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPb0NmbVBkOHFRN1RDZEVMYm1iUGJZTThHZ1JZc2VXQjUyZ19xUnIyMjF1RTZaT0VhYjQ1TXlMR0QyN2taNHFNSEpwUDhBZnhDTDdjU3AzdDdOcHdzUXFsTXhlWm82ZGE5UXNoWWVpdGVXdXMwNGFiMGlhT0VvNWpmME1uc0l5aE9LRUxkOWRQR1JOSTVXcUVPeDZ0Q3BwOVFoaVNxZG15VDZweER0anhmTGl1aFg4SFB0aUs5ZEpLaGFrNVNHY3o1akxCdEE1bHN1cFlMTkpUNmk?oc=5",
    "date": "2026-12-24T01:30:00.000Z",
    "score": 3.2,
-   "desc": "Longtemps dominé par les investisseurs institutionnels, le marché régional de la gestion collective cherche à élargir sa base d’épargnants. Dans cet ...",
    "img": "https://www.financialafrik.com/wp-content/uploads/2026/12/Silas-LOBE-1.png",
    "t": {
     "fr": "NSIA Asset Management : faire de l’épargne populaire un levier de financement des économies de l’UEMOA",
@@ -12080,73 +12062,14 @@
    }
   },
   {
-   "id": "n7-2026-12-23",
-   "cat": "africa",
-   "lang": "fr",
-   "title": "Côte d’Ivoire : le Compact régional énergie de 198 milliards de FCFA entre en vigueur",
-   "source": "Financial Afrik",
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPb1hVemNTakt1QzBULVlQdmtFZ0ptYnl6Q1FDZHVTRHVNbGJjU3U5enpDcWJ4SkZIXzFPNUZSZVFYWUswMlB6Y2ZWLWRrTDFWaUZPVmJod1lFNUZnclFWV2Y5Sm4wR3BpRV9WTmJpS0RzckZZVFFPZG9MWEhvUGxRYm04dFMybklsdzN0NllZZlZCSndXRGp4cnVELVRFQm50ZnI0OFkwNWRMc2tfZWEtN0dvek5kWTN4a1ZoaC1Wb19yN2M?oc=5",
-   "date": "2026-12-23T23:39:54.000Z",
-   "score": 3.2,
-   "img": "https://www.financialafrik.com/wp-content/uploads/2026/12/mca-cote-divoire-compact-regional-energie-1200x675.jpg",
-   "t": {
-    "fr": "Côte d’Ivoire : le Compact régional énergie de 198 milliards de FCFA entre en vigueur",
-    "en": "Ivory Coast: the Regional Energy Compact of 198 billion FCFA enters into force",
-    "ar": "ساحل العاج: اتفاق الطاقة الإقليمي بقيمة 198 مليار فرنك أفريقي يدخل حيز التنفيذ"
-   },
-   "d": {
-    "fr": "Le Compact régional énergie, doté de 322,5 millions de dollars, entre en vigueur : le réseau ivoirien et les échanges électriques ouest-africains sont ciblés.",
-    "en": "The Regional Energy Compact, endowed with 322.5 million dollars, comes into force: the Ivorian network and West African electricity exchanges are targeted.",
-    "ar": "يدخل اتفاق الطاقة الإقليمي، الذي تبلغ قيمته 322.5 مليون دولار، حيز التنفيذ: ويتم استهداف الشبكة الإيفوارية ومبادلات الكهرباء في غرب إفريقيا."
-   }
-  },
-  {
-   "id": "n8-2026-12-23",
-   "cat": "congo",
-   "lang": "fr",
-   "title": "Tchad : le FMI ouvre la voie à un décaissement de 93 millions $ au titre de la FEC",
-   "source": "AGENCE ECOFIN",
-   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQSldLMGlxc1lDTXllZUEzallrNUZZM3F0R3Nka3JBM2JTMFItYjByT0E0RlVkMEpoc2VXaDVIUURYNmRyQVByUlYzMWJ0RGtJQVFyVWNqa2hBNERaZVdoTDJQeThkQURlWDhGVVBRSnUwSGJrM2M5NHhrRWVkbUptWFNHb3RNVU54QjFIdHlZNjBwTUdaSlNXVmxSUjVJSk1IMWlISXZyeTQzRVRBTXFjTXVyTG5nblJJel9iQU1UTURnT3Z4WTBDUDV3?oc=5",
-   "date": "2026-12-23T18:13:00.000Z",
-   "score": 3.2,
-   "img": "https://www.bing.com/th?id=ONUT.PrNSKnl6YsaK3N-RSWeBBg&pid=News&w=900&h=1200&c=7&rs=1",
-   "t": {
-    "fr": "Tchad : le FMI ouvre la voie à un décaissement de 93 millions $ au titre de la FEC",
-    "en": "Chad: the IMF opens the way to a disbursement of $93 million under the ECF",
-    "ar": "تشاد: صندوق النقد الدولي يفتح الطريق أمام صرف مبلغ 93 مليون دولار في إطار التسهيل الائتماني الممدد"
-   }
-  },
-  {
    "id": "n9-2026-12-23",
-   "cat": "africa",
-   "lang": "fr",
-   "title": "Accord avec le FMI et crise politique : au Sénégal, Pastef vent debout contre Bassirou Diomaye Faye",
-   "source": "Jeune Afrique",
-   "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPNGFkOFViSFk0V1hZb2ZVWWdJOFlJZU1ISDNrSzBuMlh0NVpmZkdZOVRyZ1hVMl90UGpPdG82Vk55U04yNXM3WWxNWnFVVEYxTGxSOXlTemFYb2dleTVFQm11SUQ4cWdoSUlOWnNRbWF3TWx1MHl3Rnk5Y0ZSSG9vNXZ6akdLY1Vpa1VVWmhOSUFXell6UlhaVWRLaVRWOUhDY1VVcmR2eVEyV1NNeFNPWkdTR0lFZm4zLTNKaU82d2l3V01hMmNmenNHN2syWm02M3FuemNPVXN0SU1N?oc=5",
-   "date": "2026-12-23T18:04:25.000Z",
-   "score": 3.2,
-   "desc": "La validation de l’accord entre le FMI et le Sénégal scelle la rupture entre Bassirou Diomaye Faye et le parti d’Ousmane Sonko, majoritaire à l’Assemblée. Accusé de trahison par ses anciens alliés, le chef de l’État tente…",
-   "img": "https://prod.cdn-medias.jeuneafrique.com/cdn-cgi/image/q=auto,f=auto,metadata=none,width=1280,height=720,fit=cover,gravity=0.9888x0.5279/https://prod.cdn-medias.jeuneafrique.com/medias/2026/12/22/jad20261222-ass-senegal-bassiroudiomayefaye-trace-sa-voie.jpg",
-   "t": {
-    "fr": "Accord avec le FMI et crise politique : au Sénégal, Pastef vent debout contre Bassirou Diomaye Faye",
-    "en": "Agreement with the IMF and political crisis: in Senegal, Pastef is up against Bassirou Diomaye Faye",
-    "ar": "الاتفاق مع صندوق النقد الدولي والأزمة السياسية: في السنغال، يقف باستيف ضد باسيرو ديوماي فاي"
-   },
-   "d": {
-    "fr": "La validation de l’accord entre le FMI et le Sénégal scelle la rupture entre Bassirou Diomaye Faye et le parti d’Ousmane Sonko, majoritaire à l’Assemblée. Accusé de trahison par ses anciens alliés, le chef de l’État tente…",
-    "en": "The validation of the agreement between the IMF and Senegal seals the break between Bassirou Diomaye Faye and the party of Ousmane Sonko, the majority in the Assembly. Accused of treason by his former allies, the head of state tries…",
-    "ar": "إن التصديق على الاتفاق بين صندوق النقد الدولي والسنغال ينهي القطيعة بين باسيرو ديوماي فاي وحزب عثمان سونكو، الأغلبية في الجمعية. بعد اتهامه بالخيانة من قبل حلفائه السابقين، يحاول رئيس الدولة..."
-   }
-  },
-  {
-   "id": "n10-2026-12-23",
    "cat": "africa",
    "lang": "fr",
    "title": "Algérie : le président Abdelmadjid Tebboune signe la loi de finances 2027",
    "source": "AGENCE ECOFIN",
    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNLVJ4b0loRHBESHFRNTBVVTREVDNuVE9xd3hldmtneUF5QWNSZmEwWGM2R3pQODBhLVQyWm9WNXVWaUFMZm9kejdpSGdiZDVlTWEyUWtNMW5jRGx0RFdpNGk0eVBJOTdjdllKVEdVbmlZeW9sMFVJQUF6UzBNUXl4UHZRQjJ2Tl9weUZvWk13bXBtcG9RaWxabmxRa3NPRXUtWmZpTUswM2hET1BLUDhmc0RMVVFOVUdTRzFlQm5lOF8?oc=5",
    "date": "2026-12-23T15:59:00.000Z",
-   "score": 3.8,
+   "score": 3.6,
    "img": "https://www.bing.com/th?id=ONUT.QfGa2lWy-OrqxzUBzVG5Ew&pid=News&w=900&h=1200&c=7&rs=1",
    "t": {
     "fr": "Algérie : le président Abdelmadjid Tebboune signe la loi de finances 2027",
@@ -12160,6 +12083,28 @@
    }
   },
   {
+   "id": "n10-2026-12-24",
+   "cat": "congo",
+   "lang": "fr",
+   "title": "AFG Bank Cameroun emprunte 65 millions d’euros sur cinq ans pour financer les PME",
+   "source": "AGENCE ECOFIN",
+   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNQkNVdGFHSGMzRU53ekNfYWplc1g4c1QyalhzZkcwRDl3S05mMmJjR0U2d0lHeFNoWmRCTnFoaDZTYkNZT2NEWGV3ZlZJUkVESlFZN1YwZXNOLUNHeE1GUGhINFh6aF9JdDVUY3d6STV0WWNlaGJERWpWRk9VMlhXLVY3YWt4dll2OVR1aC13SExkLWpqYzJoNTljR2lWRmtRMjNoQ3V4NmhkVlpxZDZ4UVFma3ZqM1ZLdGlvdEtJT3J3LTQ4TTA4UU0wUkpRWjI2UDdIMFhfSnE?oc=5",
+   "date": "2026-12-24T09:11:00.000Z",
+   "score": 3.2,
+   "desc": "Au Cameroun, moins d’un cinquième des nouveaux concours bancaires accordés aux PME au troisième trimestre 2026 portaient sur des crédits à moyen et ...",
+   "img": "https://www.bing.com/th?id=ONUT.nls1RES37GWYl3S8t0YzsA&pid=News&w=900&h=1200&c=7&rs=1",
+   "t": {
+    "fr": "AFG Bank Cameroun emprunte 65 millions d’euros sur cinq ans pour financer les PME",
+    "en": "AFG Bank Cameroon borrows 65 million euros over five years to finance SMEs",
+    "ar": "يقترض بنك AFG الكاميرون 65 مليون يورو على مدى خمس سنوات لتمويل الشركات الصغيرة والمتوسطة"
+   },
+   "d": {
+    "fr": "Au Cameroun, moins d’un cinquième des nouveaux concours bancaires accordés aux PME au troisième trimestre 2026 portaient sur des crédits à moyen et ...",
+    "en": "In Cameroon, less than a fifth of new bank loans granted to SMEs in the third quarter of 2026 concerned medium- and ...",
+    "ar": "في الكاميرون، كان أقل من خمس القروض المصرفية الجديدة الممنوحة للشركات الصغيرة والمتوسطة في الربع الثالث من عام 2026 يتعلق بالمؤسسات المتوسطة والصغيرة..."
+   }
+  },
+  {
    "id": "n11-2026-12-23",
    "cat": "congo",
    "lang": "fr",
@@ -12167,7 +12112,7 @@
    "source": "Les Echos du Congo Brazzaville",
    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQUTZBVFBwYTZ2eHRLejdGVTRWME9OZ2JkbnVHR3hHcENRS0NSQXZRdG5sZHkwQ1RzLTVEU0N6NjNvVTB5UlpiLWROdFRwS3VWblZPaEVURVBlQmFZaXIyYUdzdEp6Rm5KaG1NWGx6aUwxQzNablVPU2dJcW5QOXZuTkhqVk1tUzFBdjAyNWNBM1lidVJWYlR2QWFfX3ZMVVVxZ2JCdEpJU2hVTjEtZjRKYWUzR0hnVnFzd0JNdW0tcmlJWXNmVTc4VUFB?oc=5",
    "date": "2026-12-23T14:15:24.000Z",
-   "score": 3.3,
+   "score": 3.2,
    "t": {
     "fr": "Congo : L’ONEC-C déclare la guerre aux faux experts-comptables et aux bilans fictifs",
     "en": "Congo: ONEC-C declares war on false accountants and fictitious balance sheets",
@@ -12182,7 +12127,7 @@
    "source": "Financial Afrik",
    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPd2U4MHlQVjFZdngyaXFoVUVUT0dwdVo0M2F6Y2h3YWhFc2xST0ZXY1NCTko1aVlocVlCazBvWC1ZV2xnR2lxQzlHalo0b1M0ZlRNRlBSamVjTHVIMmM5akRSa0Fpd01qNVBoVmt1WG1Xc2xMUDJEYzh6cjNrQkp1WHhTaWRSVDU4Vk1CWk9MR1FtN2pGU29SMFkwSTZjYnE3NHJlN1JkelRWcFVBSlV0UnZJV1A?oc=5",
    "date": "2026-12-23T05:18:27.000Z",
-   "score": 3.3,
+   "score": 3.2,
    "img": "https://www.financialafrik.com/wp-content/uploads/2026/12/IMG_7720.jpeg",
    "t": {
     "fr": "Sénégal : la Banque mondiale approuve 290 milliards FCFA",
@@ -12198,7 +12143,7 @@
    "source": "Financial Afrik",
    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQSy1scDhOcDlrNE9yYnlXamQzdDZZRVBTOFcta1FCOVlwNzF2RkRDdVAxYVZ5ZGwyTS0ydUwzcXhIWE0yS2UxTVJpMm9vYlNIR3BEc1JnenNuSDZmSGt1b1JCaE96ZkpoSV9GSDIyWU1fZTFGcDFJN2VfSEpXSlFva19XYTJFMUhOYnlYSk5nZERZb3oycFRvR3V6TkJzNXN5U0ItUkRQa3dlRnBBblB5Qg?oc=5",
    "date": "2026-12-22T22:20:46.000Z",
-   "score": 3.3,
+   "score": 3.2,
    "img": "https://www.financialafrik.com/wp-content/uploads/2025/06/BEAC.jpg",
    "t": {
     "fr": "CEMAC : seulement 35% de taxe communautaire recouvré à fin octobre 2026",
@@ -12214,7 +12159,7 @@
    "source": "EcoMatin",
    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPdjd3ams0YnI2UXJZWDQ3Ykk4WGVSNkE3cmpGa1hGWEx0MTRmdW1jTDRPdnQ1cUJsU0owVldmQUxSVmxZOUJVYlNlaDlsbmNpY2kwRXFqTHlmN090S3FSUUxQcHV5SG4yb2lXdTdpNU56U3pNVEZBY3o3S2p2WjhJTVN0QjN6VDA2TGlHYVBVSFVhcG9qaDRhaGlhS0Fydw?oc=5",
    "date": "2026-12-23T03:21:50.000Z",
-   "score": 3.2,
+   "score": 3.1,
    "img": "https://www.bing.com/th?id=ONUT.peBDb6vd-C6M5xKg2Gjf7A&pid=News&w=900&h=1200&c=7&rs=1",
    "t": {
     "fr": "Budget 2027 : N'Djamena en voie d'obtenir 15 % de son besoin de financement du FMI",
@@ -12229,6 +12174,27 @@
   },
   {
    "id": "n15-2026-12-23",
+   "cat": "markets",
+   "lang": "en",
+   "title": "Dollar gains as inflation, growth data back Fed hike bets",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPWlZzZGxpOENaekJiaExsSTJXMDJHclFyYy10UHR5WDRpMTgtb2pobGcwTmFRSGU0aThZOV9EVlJlS3FNa0ZXd1prSnlRZDk2VzY4SWlXRVlydXI5Yi01WTNGN0JZS2ZLYjBzcEpkT3RLeGZrY291eEdObXVOT3llVllqZlpMeHc3WU5QZkhVQW1VdTFlOGg0d2xJVWtKbVQ1YzVQXzJsZjdUZkE?oc=5",
+   "date": "2026-12-23T19:43:36.000Z",
+   "score": 5,
+   "img": "https://www.bing.com/th?id=ONUT.8aR8vuCjktMo87EPqT4jdw&pid=News&w=900&h=1200&c=7&rs=1",
+   "t": {
+    "en": "Dollar gains as inflation, growth data back Fed hike bets",
+    "fr": "Le dollar gagne alors que l'inflation et les données de croissance soutiennent les paris sur une hausse de la Fed",
+    "ar": "مكاسب الدولار مع التضخم وبيانات النمو تدعم رهانات رفع الاحتياطي الفيدرالي"
+   },
+   "d": {
+    "en": "The US dollar rose on Wednesday after data showed inflation remained elevated in November and the economy grew sharply in the third quarter. Both reports ...",
+    "fr": "Le dollar américain a augmenté mercredi après que des données ont montré que l'inflation était restée élevée en novembre et que l'économie avait connu une forte croissance au troisième trimestre. Les deux rapports...",
+    "ar": "ارتفع الدولار الأمريكي يوم الأربعاء بعد أن أظهرت البيانات أن التضخم ظل مرتفعا في نوفمبر وأن الاقتصاد نما بشكل حاد في الربع الثالث. كلا التقريرين..."
+   }
+  },
+  {
+   "id": "n16-2026-12-23",
    "cat": "markets",
    "lang": "en",
    "title": "Russia's oil and gas revenue seen at six-year low despite price surge",
@@ -12249,7 +12215,7 @@
    }
   },
   {
-   "id": "n16-2026-12-23",
+   "id": "n17-2026-12-23",
    "cat": "markets",
    "lang": "en",
    "title": "Oil prices to fall in 2027 as Middle East exports return, Wall Street banks forecast",
@@ -12265,7 +12231,23 @@
    }
   },
   {
-   "id": "n17-2026-12-23",
+   "id": "n18-2026-12-23",
+   "cat": "markets",
+   "lang": "en",
+   "title": "Oil Prices Rise as Middle East Shipping Risks Escalate",
+   "source": "WSJ",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNOE95TlZNZHJDdm1xUEZ5YW1NeXJyQ05Da2NDNmtOTkRGWm91aHpYdGxnRkh0bGlIS3pGaEFDcVloUUE2RDlUVnFDTW44T1ZleC1jT2FDYldjZl9WaFJqNEx2VlAyYTdJQ0doWTZxekJHRVFUVnR5b3JYMHBOZlJ5Nnp5d2dBR01xVTlYR1hjNFZMaEZpRnV4NmtWQjNlZjVEblFLYjluTm9yNzhkaXJ4NzR1aGwwZmIxMlpQNA?oc=5",
+   "date": "2026-12-23T23:45:12.000Z",
+   "score": 4.9,
+   "img": "https://www.bing.com/th?id=ONUT.WDo81qshZDL7rYy22fsS_w&pid=News&w=900&h=1200&c=7&rs=1",
+   "t": {
+    "en": "Oil Prices Rise as Middle East Shipping Risks Escalate",
+    "fr": "Les prix du pétrole augmentent alors que les risques liés au transport maritime au Moyen-Orient s’intensifient",
+    "ar": "أسعار النفط ترتفع مع تصاعد مخاطر الشحن في الشرق الأوسط"
+   }
+  },
+  {
+   "id": "n19-2026-12-23",
    "cat": "markets",
    "lang": "en",
    "title": "Oil prices fall after Trump comments",
@@ -12286,93 +12268,74 @@
    }
   },
   {
-   "id": "n18-2026-12-23",
+   "id": "n20-2026-12-24",
    "cat": "markets",
    "lang": "en",
-   "title": "Dollar gains as inflation, growth data back Fed hike bets",
+   "title": "Oil falls as Trump rules out immediate Iran action",
    "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPWlZzZGxpOENaekJiaExsSTJXMDJHclFyYy10UHR5WDRpMTgtb2pobGcwTmFRSGU0aThZOV9EVlJlS3FNa0ZXd1prSnlRZDk2VzY4SWlXRVlydXI5Yi01WTNGN0JZS2ZLYjBzcEpkT3RLeGZrY291eEdObXVOT3llVllqZlpMeHc3WU5QZkhVQW1VdTFlOGg0d2xJVWtKbVQ1YzVQXzJsZjdUZkE?oc=5",
-   "date": "2026-12-23T01:44:00.000Z",
-   "score": 4.8,
-   "img": "https://www.bing.com/th?id=ONUT.8aR8vuCjktMo87EPqT4jdw&pid=News&w=900&h=1200&c=7&rs=1",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNRGNNWTJFb0VDQUZrQTJmYjJoQ0RGMUJSbU5ZQzliQXowcnpnMlRlWVk5dXhNaVEzaUluWkw2OExTSFdsVm91Tm0zZmx5dy1Valpxb1JzLWNQWVVQNk42M3JQTW41cjdveUg1ajJNb3hTRmxqc1YxRG1sU2ZJYnFxQnJEdTVJdU53UlhDbnNmZ1hNbTJDRXY1ZnM3U3daOWkyYUFoUTNOazhycDhhX2V5ZmRna1oySTUtc09XMVlDWDE1cF9oNlVKbnBpaw?oc=5",
+   "date": "2026-12-24T09:08:30.000Z",
+   "score": 4.2,
+   "desc": "Oil prices declined on Thursday after US President Donald Trump ruled out immediate military action against Iran, easing concerns over further disruptions to ...",
+   "img": "https://www.bing.com/th?id=ONUT.-2joioH3aGkrfN9MqSHTug&pid=News&w=900&h=1200&c=7&rs=1",
    "t": {
-    "en": "Dollar gains as inflation, growth data back Fed hike bets",
-    "fr": "Le dollar gagne alors que l'inflation et les données de croissance soutiennent les paris sur une hausse de la Fed",
-    "ar": "مكاسب الدولار مع التضخم وبيانات النمو تدعم رهانات رفع الاحتياطي الفيدرالي"
+    "en": "Oil falls as Trump rules out immediate Iran action",
+    "fr": "Le pétrole chute alors que Trump exclut toute action immédiate contre l’Iran",
+    "ar": "النفط يهبط مع استبعاد ترامب اتخاذ إجراء فوري ضد إيران"
    },
    "d": {
-    "en": "The US dollar rose on Wednesday after data showed inflation remained elevated in November and the economy grew sharply in the third quarter. Both reports ...",
-    "fr": "Le dollar américain a augmenté mercredi après que des données ont montré que l'inflation était restée élevée en novembre et que l'économie avait connu une forte croissance au troisième trimestre. Les deux rapports...",
-    "ar": "ارتفع الدولار الأمريكي يوم الأربعاء بعد أن أظهرت البيانات أن التضخم ظل مرتفعا في نوفمبر وأن الاقتصاد نما بشكل حاد في الربع الثالث. كلا التقريرين..."
-   }
-  },
-  {
-   "id": "n19-2026-12-24",
-   "cat": "markets",
-   "lang": "en",
-   "title": "Oil Steadies With Attacks on Middle Eastern Shipping in Focus",
-   "source": "Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOVGN4ZFdsbXRBdzJEc3o1MGstUUJUVmlOZzVBbEN2M3RrbjlyTWdUZnlSQkxoa0c5YlcxaXhVNm9qeldJNjY3U3RIVVpBR1Q3ZUVmV1JXNmdCTU53ZjdSV3F6MzVsX2JIUFY1UElIYWdTTkJuTWthZGlpc0dxMzItUTdNVW5xRTNVNjdWV2JjbUtzaGhXa2l0YTloOTMxQQ?oc=5",
-   "date": "2026-12-24T05:01:00.000Z",
-   "score": 4.2,
-   "desc": "The recovery in oil flows from the Middle East, which had returned to pre-war levels and helped cool crude prices, lost momentum last month amid a wave of Iranian attacks on tankers in the Strait of ...",
-   "t": {
-    "en": "Oil Steadies With Attacks on Middle Eastern Shipping in Focus",
-    "fr": "Le pétrole se stabilise avec les attaques contre les transports maritimes du Moyen-Orient au centre des préoccupations",
-    "ar": "النفط يستقر مع التركيز على الهجمات على الشحن البحري في الشرق الأوسط"
-   },
-   "d": {
-    "en": "The recovery in oil flows from the Middle East, which had returned to pre-war levels and helped cool crude prices, lost momentum last month amid a wave of Iranian attacks on tankers in the Strait of ...",
-    "fr": "La reprise des flux de pétrole en provenance du Moyen-Orient, qui étaient revenus aux niveaux d'avant-guerre et ont contribué à refroidir les prix du brut, a perdu de son élan le mois dernier en raison d'une vague d'attaques iraniennes contre des pétroliers dans le détroit de ...",
-    "ar": "فقد انتعاش تدفقات النفط من الشرق الأوسط، التي عادت إلى مستويات ما قبل الحرب وساعدت على انخفاض أسعار الخام، زخمه الشهر الماضي وسط موجة من الهجمات الإيرانية على الناقلات في مضيق هرمز."
-   }
-  },
-  {
-   "id": "n20-2026-12-23",
-   "cat": "markets",
-   "lang": "en",
-   "title": "Oil Holds Surge as Pick-Up in Vessel Attacks Endangers Supplies",
-   "source": "Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPRlZWdnl1dXhXRjNEbHlfNVAwcnN2TGFJY3dVUF9LNlJxTENjQkZjNjI1eFNsTFdLMTBEaGdWTm9SLURSLXZOQ1lvSC1xUEJ6aXUwd3dvLXR3RGhzZmYyLXVOTV9SQ3NnMDRLMTRQbjB3elBTZjN5dXFDQW84M0dpOWp6Wmt1NGpKcWQzY0M3WnV5TUMxM3JHc0JhdmItdw?oc=5",
-   "date": "2026-12-23T20:13:32.000Z",
-   "score": 4.2,
-   "img": "https://www.bing.com/th?id=ONUT.moWKorGgfeEm3HEETjo7qQ&pid=News&w=900&h=1200&c=7&rs=1",
-   "t": {
-    "en": "Oil Holds Surge as Pick-Up in Vessel Attacks Endangers Supplies",
-    "fr": "Le pétrole continue de croître alors que la recrudescence des attaques de navires met en danger les approvisionnements",
-    "ar": "النفط يحافظ على ارتفاعه حيث أن الهجمات على السفن تعرض الإمدادات للخطر"
+    "en": "Oil prices declined on Thursday after US President Donald Trump ruled out immediate military action against Iran, easing concerns over further disruptions to ...",
+    "fr": "Les prix du pétrole ont baissé jeudi après que le président américain Donald Trump a exclu une action militaire immédiate contre l'Iran, apaisant les inquiétudes concernant de nouvelles perturbations dans le secteur pétrolier.",
+    "ar": "تراجعت أسعار النفط، اليوم الخميس، بعد أن استبعد الرئيس الأمريكي دونالد ترامب القيام بعمل عسكري فوري ضد إيران، مما خفف المخاوف بشأن مزيد من الاضطرابات في ..."
    }
   },
   {
    "id": "n21-2026-12-24",
-   "cat": "bev",
+   "cat": "markets",
    "lang": "en",
-   "title": "Danish brewer Carlsberg's India unit valued at $3.2 billion after strong market debut",
+   "title": "European shares gain on US-China trade truce optimism, lower oil",
    "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQd0t0UjFEV01rZGpIV0J4Zjg0QW0zZnpBTTA5WElvQ2I0ajNkd1M4Y19VR1hvbU5XUkFlUks3c0pNUGZjbWtQWkxKZ2JKa0U1TWNqajZkd09CUFoyXzFHV0VkcWh4QlRCamZEVW5seFNOOWFXV1dBT1owUzhaeDU1MmYwYldpMVN1WkVialYxOTJsb1FJZEZYR2lfMjZDRUdLTHhoZDA3NWN0RU5QSDI3UnJaMFU1YU5rVVFMSTE2VQ?oc=5",
-   "date": "2026-12-24T04:42:43.000Z",
-   "score": 2.5,
-   "img": "https://www.bing.com/th?id=ONUT.SkpkVHI-HuoCggsa8g1FJg&pid=News&w=900&h=1200&c=7&rs=1",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPbXdIS3BPSHJ3dzlfMWNyUmE0eS0tcmVqTHlSczY2UUdpUVowNzY4ZUtZandqejVjOUJPVGhtTUgtNklFTGd6Y1BKT2dQVENCbDVGRHBrcWlUMVVHRDR3aEVUUnQwaENKemtoMjNSNF9rNjAxSWwyV2JhbzdsakhtdnhXV1kxMER1UDlNMUdIMVZvLXRTRk9tenVoOEx0YVViM1J3Q3dmWFNzYjhJ?oc=5",
+   "date": "2026-12-24T08:54:30.000Z",
+   "score": 4.2,
+   "desc": "Dec 24 (Reuters) - European shares rose in a holiday-shortened session on Thursday, with broad-based gains driven by a US-China trade truce extension and falling oil prices. The pan-European STOXX 600 ...",
+   "img": "https://www.bing.com/th?id=ONUT.b_-vp0xbOkiK3EF_g6Kndw&pid=News&w=900&h=1200&c=7&rs=1",
    "t": {
-    "en": "Danish brewer Carlsberg's India unit valued at $3.2 billion after strong market debut",
-    "fr": "L'unité indienne du brasseur danois Carlsberg est évaluée à 3,2 milliards de dollars après de solides débuts sur le marché",
-    "ar": "تبلغ قيمة وحدة الهند التابعة لشركة الجعة الدنماركية كارلسبيرج 3.2 مليار دولار بعد ظهورها القوي في السوق"
+    "en": "European shares gain on US-China trade truce optimism, lower oil",
+    "fr": "Les actions européennes gagnent grâce à l'optimisme sur la trêve commerciale entre les États-Unis et la Chine et à la baisse du pétrole",
+    "ar": "الأسهم الأوروبية ترتفع بفضل التفاؤل بالهدنة التجارية بين الولايات المتحدة والصين وانخفاض أسعار النفط"
    },
    "d": {
-    "en": "By Vivek Kumar M Dec 24 (Reuters) - Danish brewer Carlsberg's India unit listed at a 19.8% premium in pre-market trade on Thursday, as investors bet on the country's fast-growing beer market and the ...",
-    "fr": "Par Vivek Kumar M, 24 décembre (Reuters) - La division indienne du brasseur danois Carlsberg s'est cotée jeudi avec une prime de 19,8% dans les échanges avant commercialisation, alors que les investisseurs pariaient sur la croissance rapide du marché de la bière du pays et sur...",
-    "ar": "أدرجت وحدة الهند التابعة لشركة الجعة الدنماركية كارلسبيرج بعلاوة 19.8٪ في تداول ما قبل السوق يوم الخميس، حيث يراهن المستثمرون على سوق البيرة سريع النمو في البلاد..."
+    "en": "Dec 24 (Reuters) - European shares rose in a holiday-shortened session on Thursday, with broad-based gains driven by a US-China trade truce extension and falling oil prices. The pan-European STOXX 600 ...",
+    "fr": "24 décembre (Reuters) - Les actions européennes ont augmenté jeudi lors d'une séance écourtée pendant les vacances, avec des gains généralisés tirés par la prolongation de la trêve commerciale entre les États-Unis et la Chine et la chute des prix du pétrole. Le STOXX 600 paneuropéen ...",
+    "ar": "24 ديسمبر (رويترز) - ارتفعت الأسهم الأوروبية في جلسة مختصرة للعطلات اليوم الخميس، مع مكاسب واسعة النطاق مدفوعة بتمديد الهدنة التجارية بين الولايات المتحدة والصين وانخفاض أسعار النفط. مؤشر ستوكس 600 الأوروبي.."
    }
   },
   {
-   "id": "n22-2026-12-23",
+   "id": "n22-2026-12-24",
+   "cat": "bev",
+   "lang": "en",
+   "title": "Carlsberg India sparkles on debut, boosts interest in liquor IPOs",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQd0t0UjFEV01rZGpIV0J4Zjg0QW0zZnpBTTA5WElvQ2I0ajNkd1M4Y19VR1hvbU5XUkFlUks3c0pNUGZjbWtQWkxKZ2JKa0U1TWNqajZkd09CUFoyXzFHV0VkcWh4QlRCamZEVW5seFNOOWFXV1dBT1owUzhaeDU1MmYwYldpMVN1WkVialYxOTJsb1FJZEZYR2lfMjZDRUdLTHhoZDA3NWN0RU5QSDI3UnJaMFU1YU5rVVFMSTE2VQ?oc=5",
+   "date": "2026-12-24T07:57:50.000Z",
+   "score": 2.5,
+   "img": "https://www.bing.com/th?id=ONUT.SkpkVHI-HuoCggsa8g1FJg&pid=News&w=900&h=1200&c=7&rs=1",
+   "t": {
+    "en": "Carlsberg India sparkles on debut, boosts interest in liquor IPOs",
+    "fr": "Carlsberg India scintille lors de ses débuts et stimule l'intérêt pour les introductions en bourse d'alcool",
+    "ar": "تتألق شركة Carlsberg India في أول ظهور لها، وتعزز الاهتمام بالاكتتابات العامة الأولية للمشروبات الكحولية"
+   }
+  },
+  {
+   "id": "n23-2026-12-23",
    "cat": "bev",
    "lang": "en",
    "title": "Kenyan court order delays Guinness maker’s $3 billion African asset sale to Japanese brewing giant",
    "source": "Business Insider Africa",
    "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPN29Kb241dXBiZ093S091SFFTY0c3dVdTV0hlUXhWVnM4YkpvbGdneVhlTXotTzlNZTJSdkZiOEg4SFhtNEtSOG96RmZKcUJQdDNoSGFINHN3M3g5LVZSVWY4aExTckJpVWJfVDlsSzVNamVIMmlIZEU1ZmVLWTRvZHh1czRFYTdnQklQUEY2cnFjdERSeldSOXdoZlZaQkx1UXFTdkNPUjFYcjRDaU0zc0xVN21GcW8yUk0wMGNEV2dhelFVTnNYUFdDVUJNM0JMX1E?oc=5",
    "date": "2026-12-23T09:49:35.000Z",
-   "score": 2.1,
+   "score": 2,
    "img": "https://www.bing.com/th?id=ONUT.fbUc-yqoeLhHMjlHI7XyCw&pid=News&w=900&h=1200&c=7&rs=1",
    "t": {
     "en": "Kenyan court order delays Guinness maker’s $3 billion African asset sale to Japanese brewing giant",
@@ -12386,7 +12349,22 @@
    }
   },
   {
-   "id": "n23-2026-12-24",
+   "id": "n24-2026-12-24",
+   "cat": "bev",
+   "lang": "en",
+   "title": "Africa Expansion: FTSE 100 Bottler Seals CCBA Deal on the Back of 19.9% Dividend Growth (LSE:CCH)",
+   "source": "kalkine.co.uk",
+   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPMlk0VHVaaWpVaS1wTlJvTWozUW1TWmdhZXc0REh6VDM0eFpGT3R5VURVV1dpemZ1RGpTOWlfRmtoaGF2SjlPUVlOWUVGUkNVSVQ2TVo2M29DWDVZeWpPdThjcF82M2luSTQ2ZmZRREhsaFZVS2gzXzk5Rkh2ZEg5bGxxNDRPOVVFS3hlYkc0bG9JMGlTR1JPbkRCalRKLWhVUHJfT0NvbndJblVTVDZLY1hrQzktSTdWT05SWGlPY01Qc0I3SF9QNVdJY0piaUU?oc=5",
+   "date": "2026-12-24T07:43:00.000Z",
+   "score": 1.7,
+   "t": {
+    "en": "Africa Expansion: FTSE 100 Bottler Seals CCBA Deal on the Back of 19.9% Dividend Growth (LSE:CCH)",
+    "fr": "Expansion en Afrique : un embouteilleur du FTSE 100 conclut un accord CCBA grâce à une croissance des dividendes de 19,9 % (LSE:CCH)",
+    "ar": "التوسع في أفريقيا: مؤشر FTSE 100 للتعبئة يبرم صفقة CCBA على خلفية نمو الأرباح بنسبة 19.9% (LSE:CCH)"
+   }
+  },
+  {
+   "id": "n25-2026-12-24",
    "cat": "bev",
    "lang": "fr",
    "title": "Intermarché se fâche à nouveau avec Danone sur les prix",
@@ -12407,14 +12385,15 @@
    }
   },
   {
-   "id": "n24-2026-12-24",
+   "id": "n26-2026-12-24",
    "cat": "bev",
    "lang": "en",
    "title": "Danish brewer Carlsberg's India unit lists at 20% premium after $396 million IPO",
    "source": "www.marketscreener.com",
-   "url": "https://news.google.com/rss/articles/CBMivAJBVV95cUxQNEM0blowS2t4cGQ3VWh2S1IyT3Ntd2JqV2tnWDJJaTlnY0xXUzFDV0hKZzRSX0RMLWVoQTF2SjFKOW5kc2FaV2NocHZtMklOU0VTQnJVX1B4T3Vaa2d1OUdydEZRU0dqQjRYaDdXRV8tYUJFY3Y4LUNQNVpUbHpOYjg0cDE4eGdweFdudExCOXNIZVlnR05DTTZCQWFrZkFEYjQ5SjhBWU0yU2I2YVI2SHZxcHVsRXRaRkU5YTlEVl90QzQtZzR3MVRUUEZ1TzhaVVF1Z0xfSE44VVIxQl9Wb1czeXI5UkZWUlRUb0xQVkVvc01ma0prMWlGRWc4MVhlTkdoWnZJT0NVQ1lRcDg5OEc3VnZ5aWpCN0gwdzFUM3RQLVdwd01iczdpRjkxdmVpNEpBQVYybEFtUi1C?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOMmtMVnREUTZKOUhMUXpXeUg5XzRRNEZhWkphNG5KbC1DX2NoVXhQZmRfNENoT1Yxd0c1YXFMb1plZjR4bjNZQzRfU0NsczU3Z2QyRElBaDd3ZjRQbDBFdkxyTV9ZRzBnR0Q4NmNDaUs3aVQ0TFl1aWZIN0RFNUNfNHJGN3YzbXpPdzZUWi1YLUU0OWU0RVl6emtDY2kwdkJUcmtDSVJheElndUZrS1FTbGRkZnBMX1o2T1haTEFhbG9fdUh5YmMzZWpTdw?oc=5",
    "date": "2026-12-24T04:12:10.000Z",
    "score": 1.7,
+   "desc": "Carlsberg's India unit said on Wednesday it has allotted shares worth 11.02 billion rupees ($119.67 million) to anchor investors, including SBI, Blackrock and Goldman ...",
    "img": "https://www.bing.com/th?id=ONUT.cGNDsk1RuMlNLyJcaTvANA&pid=News&w=900&h=1200&c=7&rs=1",
    "t": {
     "en": "Danish brewer Carlsberg's India unit lists at 20% premium after $396 million IPO",
@@ -12428,61 +12407,25 @@
    }
   },
   {
-   "id": "n25-2026-12-23",
-   "cat": "bev",
-   "lang": "en",
-   "title": "Alcohol’s Next Growth Idea Is Already in the Soft Drink Aisle",
-   "source": "Brewbound",
-   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQRXo3T2Zhd2N1Z0o1anhEWUpQNEFvSlpJTFFQRV94WmpXQlU1NF9GQ2JwQ3pGOHRTVkFwMjZ5MXgzSFFUM0FMSndBRmxYN3JTWDJzQmdBaVpMZ2Qxck9mYTZxWmRDVEFLV09LWlJWTHNrakpBQVhHWjJ6ZExDak1OanBQZGVRMjNJUG5ucldCVm9hZ1JwdXc?oc=5",
-   "date": "2026-12-23T15:48:01.000Z",
-   "score": 1.6,
-   "img": "https://www.bing.com/th?id=ONUT.-lA-jxl6dWCrB7h9p6eFRA&pid=News&w=900&h=1200&c=7&rs=1",
-   "t": {
-    "en": "Alcohol’s Next Growth Idea Is Already in the Soft Drink Aisle",
-    "fr": "La prochaine idée de croissance de l’alcool est déjà dans le rayon des boissons gazeuses",
-    "ar": "فكرة النمو التالية للكحول موجودة بالفعل في ممر المشروبات الغازية"
-   }
-  },
-  {
-   "id": "n26-2026-12-23",
-   "cat": "bev",
-   "lang": "fr",
-   "title": "Immobilier, téléphones, eau minérale… Les mesures fiscales censées rapporter 77,2 milliards de FCFA en 2027",
-   "source": "DAKARACTU.COM",
-   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQVXZFYlBxQ0RxZ3VFaWcwcm9QeHNYZTh4QXY0bVY4cndlVWpCR3d3Mm1BV3NpVnVmWnlVOUxYcGRITHh1eGU2V3FuU1NNNHBsVW9pQ1VCazl5ZkNsalBpSUJvYlF0NDl2a05OQzlvVHpqVlN2YmhaaG9zUjhrNVh4ekJGTXBJQ1otS09lOEI2TnUzaFJCdkRVT0FaUEp1Vl9KM0lpUTRDNGo1QjdoN0tvM2dHSGZQQ0hwVEdjTWhaN3VRMjdtUVZWQ0MwR2tMUGw3WGdETjJGR2hDUQ?oc=5",
-   "date": "2026-12-23T13:58:39.000Z",
-   "score": 1.5,
-   "img": "https://www.dakaractu.com/photo/art/grande/99150411-69411000.jpg?v=1798011935",
-   "t": {
-    "fr": "Immobilier, téléphones, eau minérale… Les mesures fiscales censées rapporter 77,2 milliards de FCFA en 2027",
-    "en": "Real estate, telephones, mineral water… Tax measures expected to bring in 77.2 billion FCFA in 2027",
-    "ar": "عقارات وهواتف ومياه معدنية.. إجراءات ضريبية من المتوقع أن تجلب 77.2 مليار فرنك أفريقي في 2027"
-   },
-   "d": {
-    "fr": "Le Sénégal attend 77,2 milliards de FCFA de recettes supplémentaires de ses mesures fiscales en 2027, selon les estimations du FMI. Les principales pistes concernent les importations de téléphones por ...",
-    "en": "Senegal expects 77.2 billion FCFA in additional revenue from its tax measures in 2027, according to IMF estimates. The main avenues concern imports of mobile phones ...",
-    "ar": "وتتوقع السنغال إيرادات إضافية بقيمة 77.2 مليار فرنك أفريقي من إجراءاتها الضريبية في عام 2027، وفقًا لتقديرات صندوق النقد الدولي. وتتعلق السبل الرئيسية بواردات الهواتف المحمولة ..."
-   }
-  },
-  {
    "id": "n27-2026-12-24",
    "cat": "cfo",
    "lang": "fr",
-   "title": "Maroc : Managem maintient son programme de billets de trésorerie à 2 milliards de dirhams",
-   "source": "Financial Afrik",
-   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPVGg2VXNWU0JUWmNtSEFwMjNpeC1ZdHlMZVBrRE1qWkp6UlRXMG5XNHowYXd1T0xPS1MxUGptTmZ5UENGUVQ4NUkzUDNPSzMtODJZbjN5c1owQnVWdkRPUG5EME54a0lldXhmaTdlUzhGcnRZcVBnakJfellGb2JFdGdGdWhIZEtoSW9XTWdYLXdWNjRmNVMzQVEtUTFTOTJzVEl4RHc1RmZHRFE5ZFVlWGxoN1VJZHBkREVkVXU3S3FsQ1VtTzZOZkFn?oc=5",
-   "date": "2026-12-24T05:37:05.000Z",
-   "score": 2.5,
-   "img": "https://www.financialafrik.com/wp-content/uploads/2026/12/IMG_7735-1200x675.jpeg",
+   "title": "UEMOA : le Togo parmi les pays où les collectivités empruntent le moins aux banques",
+   "source": "Togo First",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQVEdyQkloQmVTU091R09senN6ZWZoNjZnNlB2TWdlellFR0dDNlJwTVluQ2xxdzdDbUxrSzZsbHVIQjVhTThoN2plYl9Bem0wR3kzc2YxQm9pVVpqakg2VDRyWU16SVJuZHV1OS1QaGJ3TUVXQktoWlJnajJnUFF5M3FQaVZRb3FyOW5JQTFBb3dIaVRHeEhOczVmNGx1dlNDVXVsODBRMWR4U3ZlX2hhN0l1ZG5sUEpKNkFvdUVtS2xzTURfUVhr?oc=5",
+   "date": "2026-12-24T08:15:00.000Z",
+   "score": 2.4,
+   "desc": "Les administrations locales togolaises avaient un encours de crédit bancaire de 500 millions FCFA à fin septembre 2026, selon les statistiques de la B...",
+   "img": "https://www.togofirst.com/media/k2/items/cache/e422aa830dac85e2d5ca8905078e01f2_L.jpg",
    "t": {
-    "fr": "Maroc : Managem maintient son programme de billets de trésorerie à 2 milliards de dirhams",
-    "en": "Morocco: Managem maintains its commercial paper program at 2 billion dirhams",
-    "ar": "المغرب: مناجم تحافظ على برنامجها للأوراق التجارية بقيمة 2 مليار درهم"
+    "fr": "UEMOA : le Togo parmi les pays où les collectivités empruntent le moins aux banques",
+    "en": "UEMOA: Togo among the countries where communities borrow the least from banks",
+    "ar": "الاتحاد الاقتصادي والنقدي لغرب أفريقيا: توغو من بين البلدان التي تقترض فيها المجتمعات الأقل من البنوك"
    },
    "d": {
-    "fr": "L’AMMC a visé le 23 décembre la mise à jour annuelle du programme de billets de trésorerie de Managem, plafonné à 2 milliards de dirhams.",
-    "en": "The AMMC targeted the annual update of Managem's commercial paper program on December 23, capped at 2 billion dirhams.",
-    "ar": "واستهدفت الهيئة المغربية لسوق الرساميل التحديث السنوي لبرنامج الأوراق التجارية لشركة مناجم في 23 ديسمبر بحد أقصى 2 مليار درهم."
+    "fr": "Les administrations locales togolaises avaient un encours de crédit bancaire de 500 millions FCFA à fin septembre 2026, selon les statistiques de la B...",
+    "en": "Togolese local administrations had outstanding bank credit of 500 million FCFA at the end of September 2026, according to statistics from the Bank...",
+    "ar": "كان لدى الإدارات المحلية في توغو ائتمان مصرفي مستحق بقيمة 500 مليون فرنك أفريقي في نهاية سبتمبر 2026، وفقًا لإحصائيات البنك..."
    }
   },
   {
@@ -12494,6 +12437,7 @@
    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQaVpnNmlENHV4cmhyYl9acjdMYkVxUjk5dk1hOVdhN0U5OUtvZlJkd2tVdlpSMExiZTA2cXAxWWdLVGJSU1JmU1RlQ1hfNUNnTFRJQ3ZOaHlMcllRVWU5RjRDMGI3Tm1vNW45R3FLaUJzMVBTUkVIWERRZWZ4Vmk0RzRpcEVRMjN3OW10MFZsN3AxMFJxSkQ1MFpQSE5wWkw1WnNycUd4enRVcjNTNENDYmc5Vl9aaE9KOFRz?oc=5",
    "date": "2026-12-24T02:48:00.000Z",
    "score": 1.7,
+   "img": "https://www.bing.com/th?id=ONUT.cGNDsk1RuMlNLyJcaTvANA&pid=News&w=900&h=1200&c=7&rs=1",
    "t": {
     "en": "Canopy Growth Corporation Announces Resignation of CFO Thomas Stewart, Effective January 15, 2027",
     "fr": "Canopy Growth Corporation annonce la démission du directeur financier Thomas Stewart, à compter du 15 janvier 2027",
@@ -12531,30 +12475,14 @@
    }
   },
   {
-   "id": "n31-2026-12-23",
-   "cat": "cfo",
-   "lang": "en",
-   "title": "CoreWeave CFO Nitin Agrawal sells $3 million in stock",
-   "source": "Investing.com",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQN25rWGM5UlRvMXk1MmtITm5qT2ZCN2dRVEtudW1VSmpnbHRLTFlLTjU1THNybXBjQmM0TTh5M0p4WkRtcE5rck9XTlpjRGFtYldMRmx3RFNkd0xVQ2N6eXVSQ19qNkRlVFVZS0lfLXhDbVRTOUlhd3dETDhUR1dDUW9Objc3NEJPZ3ZSYVpLYkVKRnRqYXo2cHJJVXJWcTNKS2Znd09IbHc3YmhsckxxOWtRa2lEX2dp?oc=5",
-   "date": "2026-12-23T23:29:13.000Z",
-   "score": 1.7,
-   "img": "https://www.bing.com/th?id=ONUT.i5Wyk5LDsOMHqsyi3yYHsg&pid=News&w=900&h=1200&c=7&rs=1",
-   "t": {
-    "en": "CoreWeave CFO Nitin Agrawal sells $3 million in stock",
-    "fr": "Nitin Agrawal, directeur financier de CoreWeave, vend 3 millions de dollars d'actions",
-    "ar": "يقوم المدير المالي لشركة CoreWeave Nitin Agrawal ببيع أسهم بقيمة 3 ملايين دولار"
-   }
-  },
-  {
-   "id": "n32-2026-12-22",
+   "id": "n31-2026-12-22",
    "cat": "lebanon",
    "lang": "fr",
    "title": "Diaspora libanaise d’Afrique : les dépôts bancaires et le Sud au premier plan",
    "source": "Libnanews",
    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPWGhicmw4N0tVOGxveURJYzVCanI5UElJbVByVVZuWnZoSHU4R1l1dHM2Ulh0cE44WG02TkxLVEJoOUJjdXpIZC0yak1qMzVySHdCS1IweHpGb3JETWlDbEtSV3pHVnlvTmNGbm5EVlhLdHhnT1hFcGtESUUzbGIzUDdTLU9KRzdZUDVqTGtuaUFpb2lMREVnNEcyNktEQQ?oc=5",
    "date": "2026-12-22T15:48:00.000Z",
-   "score": 1.6,
+   "score": 1.4,
    "img": "https://libnanews.com/wp-content/uploads/2026/12/2018-11-11-tyr-avenue-senegal-diaspora-afrique-libnanews.png",
    "t": {
     "fr": "Diaspora libanaise d’Afrique : les dépôts bancaires et le Sud au premier plan",
@@ -12563,7 +12491,49 @@
    }
   },
   {
-   "id": "n33-2026-12-24",
+   "id": "n32-2026-12-23",
+   "cat": "lebanon",
+   "title": "Meezan Bank App Glitch Exposes Private Accounts to Strangers",
+   "source": "TechJuice",
+   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQa1V5c2ZpSHU4bDlqQXVFa1llal8waENaNjAxamdSV0x2YUcxOHZFVEJ3bWFmSlY1VE5MQW14Qk1IR0gxMmxjckZNeEhmWGNsRFlwcnFIZWFGQzdsWmM0bDVVUXB2dmRTMTFVN3dUeHpDdEM2RFEyUFdzTk5kUFpzc2Z1QXZRTzVVamxuSGlCZw?oc=5",
+   "date": "2026-12-23T11:43:44.000Z",
+   "score": 1.3,
+   "t": {
+    "en": "Meezan Bank App Glitch Exposes Private Accounts to Strangers",
+    "fr": "Le problème de l'application Meezan Bank expose les comptes privés à des étrangers",
+    "ar": "خلل في تطبيق بنك ميزان يكشف الحسابات الخاصة للغرباء"
+   }
+  },
+  {
+   "id": "n33-2026-12-23",
+   "cat": "lebanon",
+   "title": "Zachary Brooks",
+   "source": "Elite Prospects",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE55bHdYQm1kdTd0RlJDZlVtQUpjM3hQb09BRFdnQVlieWxIaHFjcmJhOHFFZHBZT3NoYzF4aGJibG53d1kzVmZjYmdmVkFiVllTcmUtSmhxUDNVVXdoNFB5T2lRdnVWM29CaEE?oc=5",
+   "date": "2026-12-23T23:18:03.000Z",
+   "score": 1,
+   "t": {
+    "en": "Zachary Brooks",
+    "fr": "Zachary Brooks",
+    "ar": "زاكاري بروكس"
+   }
+  },
+  {
+   "id": "n34-2026-12-23",
+   "cat": "lebanon",
+   "title": "Artificial - Trailer",
+   "source": "Flicks.com.au",
+   "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBfSkhEek5VVEJKZ0l6bGZkckp5dTNmUjBOQXlMMUZZY0lhdk1ERl9nNDA2V2xNV1hpOG1Obm5EdUxVTXJhUk5nMXh6eTQwUkVBM0VtaFF3cXgtZThBUlE2WQ?oc=5",
+   "date": "2026-12-23T23:08:17.000Z",
+   "score": 1,
+   "t": {
+    "en": "Artificial - Trailer",
+    "fr": "Artificiel - Bande-annonce",
+    "ar": "صناعي - مقطورة"
+   }
+  },
+  {
+   "id": "n35-2026-12-24",
    "cat": "tech",
    "lang": "en",
    "title": "Wall St ends higher on Nvidia but trade choppy as inflation data spurs caution",
@@ -12584,14 +12554,14 @@
    }
   },
   {
-   "id": "n34-2026-12-23",
+   "id": "n36-2026-12-23",
    "cat": "tech",
    "lang": "en",
    "title": "What Nvidia's credit rating downgrade means for OpenAI",
    "source": "CNBC",
    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNVXFJd3NvNHhpOXBHTVFSVVUtWjFocTZOUlRQdk1ORHVrVjBERkx2N1NfSUlsaWdTX2xtTGtWclE0RXhPeXV0dVh6UldmeHgweHd1ejgwaUR6NllTS0RYaGhwbnpSaUdWeUlVV0Zjb2VQWk5Md3p1V2wxOFBXSTVvaDg0dmp5VTFQc2U4Ymttd1VXM1JLbjhUSVI2eG0?oc=5",
    "date": "2026-12-23T16:30:00.000Z",
-   "score": 3.8,
+   "score": 3.7,
    "img": "https://www.bing.com/th?id=ONUT.a6l30ZF1hjJmbDTh2AHTzg&pid=News&w=900&h=1200&c=7&rs=1",
    "t": {
     "en": "What Nvidia's credit rating downgrade means for OpenAI",
@@ -12605,35 +12575,14 @@
    }
   },
   {
-   "id": "n35-2026-12-23",
-   "cat": "tech",
-   "lang": "en",
-   "title": "How Nvidia's downgrade in credit could hurt OpenAI's bottom line",
-   "source": "CNBC",
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOTXRoN3F3Q2FjdmlydXprQVRrdEYyWFJITE5mam5HWFRhLW5idk5JWG1lVEFmSUgxeW9RMjNpaUdrWnJNZXEzWTJzOGV1VHVyT2FTblcyT0lIZmQ4Wk9wSXRoLVNnOEhFYVpObGI2UllhUHg5YU1OX1E0NzJCVTM3dGpWWlhWQ2lmRWE5di1uTDlIdnRtMlNZVFhoY3FTUTkxWFY1YjlNakY?oc=5",
-   "date": "2026-12-23T15:05:00.000Z",
-   "score": 3,
-   "img": "https://www.bing.com/th?id=ONUT.njBnTSk_pmf-gfN6sAzf_g&pid=News&w=900&h=1200&c=7&rs=1",
-   "t": {
-    "en": "How Nvidia's downgrade in credit could hurt OpenAI's bottom line",
-    "fr": "Comment la dégradation du crédit de Nvidia pourrait nuire aux résultats d'OpenAI",
-    "ar": "كيف يمكن أن يؤدي تخفيض تصنيف Nvidia في الائتمان إلى الإضرار بالنتيجة النهائية لـ OpenAI"
-   },
-   "d": {
-    "en": "CNBC's Mackenzie Sigalos reports on the S&P's downgrade of Nvidia credit and how OpenAI could take some of the collateral damage.",
-    "fr": "Mackenzie Sigalos de CNBC rend compte de la dégradation du crédit Nvidia par S&P et de la manière dont OpenAI pourrait subir une partie des dommages collatéraux.",
-    "ar": "تقرير Mackenzie Sigalos من CNBC عن تخفيض S&P لائتمان Nvidia وكيف يمكن لـ OpenAI أن تتحمل بعض الأضرار الجانبية."
-   }
-  },
-  {
-   "id": "n36-2026-12-22",
+   "id": "n37-2026-12-22",
    "cat": "tech",
    "lang": "en",
    "title": "Nvidia credit rating cut by S&P on potential export violations and lack of executive oversight",
    "source": "CNBC",
    "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1RdTBXR2hJbm15YlV1QUFEbmM5cTNRRGxnTHk2aHhnVVdnNmtxTVlEcDVCTDZoRlI2OHNnMXpCWkttS2tSb3FSSVVYenBBdE1feXZnNl9rLXpMMmtRRVZia2hHUm5jS3pQdUHSAW9BVV95cUxPaUJianFBNmk3VUtIV0FJWEhuVTl2czc3d051VUF4WE5QdDFwOWFFMGJHaFoySXZleHpfNnRfdzZlQ2I5cVBTUE9OWFZkRUVNd01KQjJlN1VDLUhjNHNBQnRKbDJ4Z0loUEdZYWwyUWs?oc=5",
    "date": "2026-12-22T17:12:23.000Z",
-   "score": 2.8,
+   "score": 2.7,
    "img": "https://www.bing.com/th?id=ONUT.ZSDS6gYW4mInjm7ib0D86w&pid=News&w=900&h=1200&c=7&rs=1",
    "t": {
     "en": "Nvidia credit rating cut by S&P on potential export violations and lack of executive oversight",
@@ -12647,34 +12596,57 @@
    }
   },
   {
-   "id": "n37-2026-12-23",
+   "id": "n38-2026-12-24",
    "cat": "tech",
    "lang": "en",
-   "title": "Nvidia’s $70 billion investment spree in 2026 deepens AI companies’ reliance on chipmaker",
-   "source": "CNBC",
-   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1BR21aVHV4dExpV3ppaUo0TGZPWmpCclY5Z3ZHbXJzZ0pOb215MjlvN2I1ZVR4RE9fY2xTYlRWaDBDSDZ0WWtzRWZGYWdUeEp3clhucjY2TnlQU3NkNnFkUVZjT0FVbW1NY2FaeE9tU2hlUnfSAXhBVV95cUxOZXBtY2pTZzNxeHZOTy1nVjQxUUFiZFJqeG5uaElSaFZyZmoyNVBsbnQwREcyZnc3Q292TTg2NnNHd1FBVVdhWXNWWnVhR2ZJc2s5RE9lbzNDQ05OTjdPTUppLWdwUGMwZ1oyLUlJUlVRZnZQVFhxTkQ?oc=5",
-   "date": "2026-12-23T06:00:01.000Z",
-   "score": 2.7,
-   "img": "https://www.bing.com/th?id=ONUT.z8Hba024sisGUCV82P2Xxw&pid=News&w=900&h=1200&c=7&rs=1",
+   "title": "Singapore to charge Megaspeed, cloud firm at centre of Nvidia chip-smuggling scandal",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQbjZaT19aUWotZWlvS2QtUlNGamt5YVJsWkpHUUE2T3RUY3ZuNUVlcXhRSURFNkhqNXBVeVYtUzBSUFc0Uk5HaUticm5jbVpwOTF1bkZXd0FuRFJDTC1kWkFWNTAwa0JRN0JoREQ2eFZ3SGZ4a2ZZMW5hcGFRbHRjX3FXZElmX0NIN1dEZncwUmZrTzAzUFJYV2ZobnM1Qmo3SDVlX0s1eWctX25TcHZrTmR3?oc=5",
+   "date": "2026-12-24T09:43:03.000Z",
+   "score": 2.5,
+   "desc": "By Jun Yuan Yong and Eduardo Baptista SINGAPORE/BEIJING, Dec 24 (Reuters) - Singapore will charge cloud-computing firm Megaspeed on Monday with offences linked to the handling of criminal proceeds, ...",
+   "img": "https://www.bing.com/th?id=ONUT._adwiOJL53DWuwwkm1jVKw&pid=News&w=900&h=1200&c=7&rs=1",
    "t": {
-    "en": "Nvidia’s $70 billion investment spree in 2026 deepens AI companies’ reliance on chipmaker",
-    "fr": "La frénésie d’investissement de 70 milliards de dollars de Nvidia en 2026 renforce la dépendance des entreprises d’IA à l’égard du fabricant de puces",
-    "ar": "إن فورة استثمار Nvidia البالغة 70 مليار دولار في عام 2026 تعمق اعتماد شركات الذكاء الاصطناعي على صانع الرقائق"
+    "en": "Singapore to charge Megaspeed, cloud firm at centre of Nvidia chip-smuggling scandal",
+    "fr": "Singapour va inculper Megaspeed, une société cloud au centre du scandale de contrebande de puces Nvidia",
+    "ar": "سنغافورة تتهم شركة Megaspeed، وهي شركة سحابية كانت مركزًا لفضيحة تهريب شرائح Nvidia"
    },
    "d": {
-    "en": "The chip giant has been given the nickname the \"central bank of AI.\" ...",
-    "fr": "Le géant des puces a reçu le surnom de « banque centrale de l’IA ». ...",
-    "ar": "وقد حصل عملاق الرقائق على لقب \"البنك المركزي للذكاء الاصطناعي\". ..."
+    "en": "By Jun Yuan Yong and Eduardo Baptista SINGAPORE/BEIJING, Dec 24 (Reuters) - Singapore will charge cloud-computing firm Megaspeed on Monday with offences linked to the handling of criminal proceeds, ...",
+    "fr": "Par Jun Yuan Yong et Eduardo Baptista SINGAPOUR/BEIJING, 24 décembre (Reuters) - Singapour va inculper lundi la société de cloud computing Megaspeed d'infractions liées au traitement des produits du crime, ...",
+    "ar": "سنغافورة/بكين (رويترز) - ستوجه سنغافورة اتهامات لشركة الحوسبة السحابية ميجاسبيد يوم الاثنين بارتكاب جرائم مرتبطة بالتعامل مع العائدات الإجرامية."
    }
   },
   {
-   "id": "n38-2026-12-24",
+   "id": "n39-2026-12-24",
+   "cat": "tech",
+   "lang": "fr",
+   "title": "Comment Cuba se prépare à une opération militaire américaine",
+   "source": "BBC",
+   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5wa3dwVlp1UG11Y2FFM3lvX0RHRzFIMlZvZThFZmxiODg2aGMyay1rQ1BkTzU3VjNDUGp6U1I1bXF5WkNNLW1tbGNidG1BTGhMcFFTXzYyMm1OMGIwOXNr0gFkQVVfeXFMUHVUc2U3Ny0yaklIa0RIS0VDeHRxeFlTZDd3aGN4MlU4NjBwSWxVU0VkaXV3QzBFNXJmdmNjWjJhLVFXVDVEdlRIYzJTVXhERGVEcVhPcUdDN2l4TnViX2xOZXpmSg?oc=5",
+   "date": "2026-12-24T08:29:28.000Z",
+   "score": 2.5,
+   "desc": "Les informations faisant état d&#x27;une éventuelle opération militaire américaine à Cuba se multiplient depuis quelques semaines. C&#x27;est un scénario auquel les Cubains se préparent mentalement depuis des générations.",
+   "img": "https://ichef.bbci.co.uk/news/1200/branded_afrique/206b/live/f247cc70-fe4b-11f1-a920-f130f17cd0c3.jpg",
+   "t": {
+    "fr": "Comment Cuba se prépare à une opération militaire américaine",
+    "en": "How Cuba is preparing for a US military operation",
+    "ar": "كيف تستعد كوبا لعملية عسكرية أمريكية؟"
+   },
+   "d": {
+    "fr": "Les informations faisant état d&#x27;une éventuelle opération militaire américaine à Cuba se multiplient depuis quelques semaines. C&#x27;est un scénario auquel les Cubains se préparent mentalement depuis des générations.",
+    "en": "Reports of a possible American military operation in Cuba have been increasing in recent weeks. It's a scenario that Cubans have been mentally preparing for for generations.",
+    "ar": "تزايدت التقارير عن عملية عسكرية أمريكية محتملة في كوبا في الأسابيع الأخيرة. إنه السيناريو الذي كان الكوبيون يستعدون له ذهنياً منذ أجيال."
+   }
+  },
+  {
+   "id": "n40-2026-12-24",
    "cat": "tech",
    "lang": "en",
    "title": "OpenAI Resumes Use of Experimental AI Under Stronger Controls",
    "source": "Bloomberg.com",
    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPc1ZOd2RnUzM4VVpqOHNweHlVcEdvV1lFVENHSU85U2VzdU5QMHVBMnF3STNlVDBrZm9KWUdEQV9KdzNIRkUwbjBpVXBWZld6cWNjT1YyMDJDZGRJMl9SQ2doTUhGb0tZV3hMSlNudFhLS3NlcGFuMkZrMzgtWFZ0QUJCMXF4RVI0SVF6d2VkN1F1QzRMV2J4dUxPTTV4S0ZRdTlNcDZEeUxKZ1lHWW9SZjZB?oc=5",
-   "date": "2026-12-24T04:19:00.000Z",
+   "date": "2026-12-24T07:53:00.000Z",
    "score": 2.5,
    "img": "https://www.bing.com/th?id=ONUT.5rPLNgvw3jo4dxK4ihsYMA&pid=News&w=900&h=1200&c=7&rs=1",
    "t": {
@@ -12689,13 +12661,34 @@
    }
   },
   {
-   "id": "n39-2026-12-24",
+   "id": "n41-2026-12-24",
+   "cat": "tech",
+   "lang": "en",
+   "title": "Nvidia in crisis, AI fears outweigh fervor: Top tech stories of 2026",
+   "source": "Nikkei Asia",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQZ190RlEwNTdYcFhoWjAzeGdLejR0OU5vOHUyNUNZUEhQWjZkYXFYdXFXZWJOTU84cFpVdXktaG5GYUNJb1FBMERJVERCcnF5MGJRbTBYZTNxU2RDTVZ2RlRIQWg0QUtyZ3h1bWxxam5paGlXdEJDMmFWU2s3VnhlNWF3aEZTeUdHenQ1Zm5xRXlGMFdYZGoyelRCZHlYeTU2dUNhTE5XWlB6VENoc0RjazZGOVBGSG9jQlE?oc=5",
+   "date": "2026-12-24T02:50:00.000Z",
+   "score": 2.5,
+   "desc": "TOKYO -- 2026 has been a year when rapid advances in artificial intelligence have strained supply chains, tested cybersecurity defenses, alarmed politicians and provoked a public backlash against the ...",
+   "t": {
+    "en": "Nvidia in crisis, AI fears outweigh fervor: Top tech stories of 2026",
+    "fr": "Nvidia en crise, les craintes liées à l'IA l'emportent sur la ferveur : les principales actualités technologiques de 2026",
+    "ar": "نفيديا في أزمة، مخاوف الذكاء الاصطناعي تفوق الحماسة: أهم قصص التكنولوجيا لعام 2026"
+   },
+   "d": {
+    "en": "TOKYO -- 2026 has been a year when rapid advances in artificial intelligence have strained supply chains, tested cybersecurity defenses, alarmed politicians and provoked a public backlash against the ...",
+    "fr": "TOKYO -- 2026 a été une année où les progrès rapides de l'intelligence artificielle ont mis à rude épreuve les chaînes d'approvisionnement, mis à l'épreuve les défenses de cybersécurité, alarmé les politiciens et provoqué une réaction publique contre le...",
+    "ar": "طوكيو - كان عام 2026 هو العام الذي أدت فيه التطورات السريعة في الذكاء الاصطناعي إلى إجهاد سلاسل التوريد، واختبار دفاعات الأمن السيبراني، وأثارت قلق السياسيين، وأثارت ردود فعل شعبية ضد..."
+   }
+  },
+  {
+   "id": "n42-2026-12-24",
    "cat": "tech",
    "lang": "en",
    "title": "Is this the end for Nvidia in China?",
    "source": "Financial Times",
    "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPUXM1N2Y3WmRhMHgzeGs2YzdtTUZqN2lYazNqaEZiLW9HOFRhVnhXRzdtSHBEWlZNdzhUYzdmOGtRZ0FOajBHVll5aEFUbmpVb0pTZzZFYlUyMG13eFljdDdERVhUU2xvV25kdGR3MlFFbXVNaVFEbk4tOVpxVVlPWkRUQlE?oc=5",
-   "date": "2026-12-24T01:04:15.000Z",
+   "date": "2026-12-24T01:05:52.000Z",
    "score": 2.5,
    "desc": "Nvidia’s official sales to China and Hong Kong fell to 8 per cent of revenue in the first three quarters of its current financial year — down from 19.2 per cent for the 2025 financial year.",
    "t": {
@@ -12708,42 +12701,16 @@
     "fr": "Les ventes officielles de Nvidia en Chine et à Hong Kong sont tombées à 8 % de son chiffre d’affaires au cours des trois premiers trimestres de son exercice en cours, contre 19,2 % pour l’exercice 2025.",
     "ar": "انخفضت مبيعات إنفيديا الرسمية إلى الصين وهونج كونج إلى 8 في المائة من الإيرادات في الأرباع الثلاثة الأولى من عامها المالي الحالي - بانخفاض من 19.2 في المائة للسنة المالية 2025."
    }
-  },
-  {
-   "id": "n40-2026-12-24",
-   "cat": "tech",
-   "lang": "en",
-   "title": "SK Hynix says it will invest $10 billion in AI, semiconductors",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNczZlUjlKajdLaWZrQmN2QXh3WjFLcFM5cnZhQ21vN3pMaEZVbmEyRjBOSGtwWDhsRTRJSmVlTlMyVl9MZEJqUjR3cTBobmhDdXQtelAteG5tcmE3Tm8zc3VEZE9yQjhuNHJ2QjJMbFZ3TVN4YUQ2Qm1JNU45aFJ3MVlkRVZveUFzTVIxRlVxUWNrbC11MnQ2SWtaQTFfUEFheXBSdjVaUQ?oc=5",
-   "date": "2026-12-24T00:52:20.000Z",
-   "score": 2.5,
-   "desc": "By Heejin Kim and Hyunjoo Jin SEOUL, Dec 24 (Reuters) - SK Hynix said in a regulatory filing on Thursday that the company will invest $10 billion in 2027 in artificial intelligence and semiconductor ...",
-   "img": "https://www.bing.com/th?id=ONUT.-seNeVphza-ER99ioO34Tw&pid=News&w=900&h=1200&c=7&rs=1",
-   "t": {
-    "en": "SK Hynix says it will invest $10 billion in AI, semiconductors",
-    "fr": "SK Hynix annonce qu'il investira 10 milliards de dollars dans l'IA et les semi-conducteurs",
-    "ar": "وتقول شركة SK Hynix إنها ستستثمر 10 مليارات دولار في الذكاء الاصطناعي وأشباه الموصلات"
-   },
-   "d": {
-    "en": "By Heejin Kim and Hyunjoo Jin SEOUL, Dec 24 (Reuters) - SK Hynix said in a regulatory filing on Thursday that the company will invest $10 billion in 2027 in artificial intelligence and semiconductor ...",
-    "fr": "Par Heejin Kim et Hyunjoo Jin SEOUL, 24 décembre (Reuters) - SK Hynix a déclaré jeudi dans un dossier réglementaire que la société investirait 10 milliards de dollars en 2027 dans l'intelligence artificielle et les semi-conducteurs...",
-    "ar": "من هيجين كيم وهيونجو جين سول (رويترز) - قالت إس كيه هاينكس في إشعار تنظيمي يوم الخميس إن الشركة ستستثمر 10 مليارات دولار في عام 2027 في الذكاء الاصطناعي وأشباه الموصلات."
-   }
   }
  ],
  "log": [
   "te soyoil: price sentence not found (using fallback)",
-  "price pet_fea: fetch failed",
-  "price pet_fea: kept last value from 2026-12-16",
-  "price pet_eu: fetch failed",
-  "price pet_eu: kept last value from 2026-12-18",
-  "bev: 134/251 on topic",
-  "cfo: 58/106 on topic",
-  "photos: 35/44 {\"cached\":31,\"empty\":7,\"gnsig\":6,\"gnpage\":\"<!doctype html><html lang=\\\"en-US\\\" dir=\\\"ltr\\\"><head><base href\",\"othersrc\":49,\"nomatch\":22}",
-  "translated 6 new, reused 38, of 44",
-  "dedupe: 3 duplicates removed, 3 re-filed by region",
-  "edition kept (0.3 h old)"
+  "bev: 137/258 on topic",
+  "cfo: 55/106 on topic",
+  "photos: 35/46 {\"cached\":22,\"gnsig\":19,\"gnpage\":\"<!doctype html><html lang=\\\"en-US\\\" dir=\\\"ltr\\\"><head><base href\",\"othersrc\":86,\"nomatch\":27,\"empty\":16,\"sameStoryOtherOutlet\":3}",
+  "translated 19 new, reused 27, of 46",
+  "dedupe: 3 duplicates removed, 2 re-filed by region",
+  "edition kept (3.3 h old)"
  ],
  "gn_cache": {
   "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQcDNlMmZEWVJXSDgtMXdwckt4S0RET3ZiS3UtY0tUSEVMNnc1bG9ZMXJMWVNVeVF2bkpDZDR5cjlUMEhUam5fUTR1VlFUdC1lZzdPTW4xeDZURkhvd3F3bkhOck9aeTI2bG9oemNUdTNOMGFrNTk3ekhHUmpReG1QTk51VFBYUkZOVndr?oc=5": {
@@ -12751,10 +12718,15 @@
    "img": "https://www.bing.com/th?id=ONUT.evwB7ccdlSvDc7FCe7aORg&pid=News&w=900&h=1200&c=7&rs=1",
    "at": 1798050648481
   },
-  "https://news.google.com/rss/articles/CBMimAFBVV95cUxQY3ZoZVBHOHFTQ1VmeXNiVVUzWHU0RkNpaHFzanJIeGpvUmdjbFlKV1pLeEM1al9lbFBMQ0ZCVkYzQmEwYWdnazE5TnFHSngtNG5BNV9hbDVPeDZncmo0M1I2UWdicmNubm85VUtEWkhnalljaUhHTkZWTHhYSHdPM2hwdXNacVBZRjhSYjlacHhrQ01rY2RpYQ?oc=5": {
+  "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQRnZvSlJUU2hPcVlOMlhVTkQwQkxOalczYnpKLVlDLWE0SjdLR3pkdkJ3X3MxRzFxc0FpTTBBSG0wRzJYaVNVaXdNNlJ4clA1bzF2ZFVfbFh0dXdDN2lrVTJJWGdIbEZOT2Jpa0ZnNkQyOUxWTk8xR0RqLU1zSkZWdWNPcWc0QzFr?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798095877824
+   "at": 1798106706112
+  },
+  "https://news.google.com/rss/articles/CBMiswFBVV95cUxPU08ySjJSX2kyemtybVY4dkpNbU1lS0lIamZHSG9TV3pnYmFFMlp1ekNkT0R2VzRickdIZjZYSHVhM1FwMU9LZEIwY3JZOF9xYzViSUtJZTZ6U0FQSC04YW5MaUVVYjVMUTh2Tzl5NGg0ZW0zUElIblk1S3Y3MDNmLWtGbXRsNFZMaFY1OUM4ckUyNmxmNU82QWpuWXJsRngxeUZTOWMwZGhDMEd1NXZMcXlwWQ?oc=5": {
+   "v": 2,
+   "img": "https://www.financialafrik.com/wp-content/uploads/2023/09/Sukuk.jpg",
+   "at": 1798106706520
   },
   "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQUGFsZ0lfdjdZaTdSVzR6V0VLaURHWl93VUpHUk5yR1VsZVRuUlBPYWhveEZyaGZiQ296MUx4LTktVmhGZDk1N2Rzd05lR1QxRkR0VzVaaXp0UVJJXy03LWJYZG9qSnFyWXQ0VW50MDdPWGpuX3FHRzM4S0t1b2xyMll2X0lwOUZhb1Z5R0kyTGxuVENjZU5IMTBKRUhUWS1rdlVHMjI1NndTbzRSbGFvV18xTS0xY2IxX1N5dzN4dVRFdjRLNk52Z0FhT2N0MXhTYkE?oc=5": {
    "v": 2,
@@ -12765,6 +12737,11 @@
    "v": 2,
    "img": "https://www.financialafrik.com/wp-content/uploads/2026/02/Faure-G.jpeg",
    "at": 1798024972639
+  },
+  "https://news.google.com/rss/articles/CBMitwFBVV95cUxQckVnUDg2c1RGNFlqV05VQXRWX3czWHhNdUxfejNiREl6N3o4cUFLU091Nk1RLVQwZXB6UmcxTkxWeFJSLXFIMm12YWJnOWZXMnJRcXR6SkJsYlBma2JzSE1Gbkp2ODQ0RjNKSE5ZYmZ6MUdmNUFMQXBxbFdsM1ZMekZZQ0RXRFdqbjZ4RUMwWGRQYUo1QkozMmswQ2RBUl92RmVJdm55d0dnU2NXdS0tczRZbW5UX28?oc=5": {
+   "v": 2,
+   "img": "https://www.bing.com/th?id=ONUT.nevVR3wZ98SSJdWZbvrnSw&pid=News&w=900&h=1200&c=7&rs=1",
+   "at": 1798106705918
   },
   "https://news.google.com/rss/articles/CBMitgFBVV95cUxPMkpyeE5MejF2Y05qNVBsWXZmTjFLS3NncGFZSzMwSnhkYkdBcnhNTUhmTm1hT0JpeW5QY0lWTG8yWjRXOGxiWkt2bGRfM0xXam5FTTFkcUxKbm1nY2hDNUhGa1RpWUxNamUxUThmRGtZT3JEZmJSSjF5M041UGs3Y2x3dlFZNVZnaU8wTURrcUhCWEhqUHZPcDlwLUFkdTFCRkp5SVA4RlZPdU5RMUtVX3puZlBTUQ?oc=5": {
    "v": 2,
@@ -12781,30 +12758,20 @@
    "img": "https://www.financialafrik.com/wp-content/uploads/2026/12/Silas-LOBE-1.png",
    "at": 1798095879353
   },
-  "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPb1hVemNTakt1QzBULVlQdmtFZ0ptYnl6Q1FDZHVTRHVNbGJjU3U5enpDcWJ4SkZIXzFPNUZSZVFYWUswMlB6Y2ZWLWRrTDFWaUZPVmJod1lFNUZnclFWV2Y5Sm4wR3BpRV9WTmJpS0RzckZZVFFPZG9MWEhvUGxRYm04dFMybklsdzN0NllZZlZCSndXRGp4cnVELVRFQm50ZnI0OFkwNWRMc2tfZWEtN0dvek5kWTN4a1ZoaC1Wb19yN2M?oc=5": {
-   "v": 2,
-   "img": "https://www.financialafrik.com/wp-content/uploads/2026/12/mca-cote-divoire-compact-regional-energie-1200x675.jpg",
-   "at": 1798071618519
-  },
-  "https://news.google.com/rss/articles/CBMiygFBVV95cUxQSldLMGlxc1lDTXllZUEzallrNUZZM3F0R3Nka3JBM2JTMFItYjByT0E0RlVkMEpoc2VXaDVIUURYNmRyQVByUlYzMWJ0RGtJQVFyVWNqa2hBNERaZVdoTDJQeThkQURlWDhGVVBRSnUwSGJrM2M5NHhrRWVkbUptWFNHb3RNVU54QjFIdHlZNjBwTUdaSlNXVmxSUjVJSk1IMWlISXZyeTQzRVRBTXFjTXVyTG5nblJJel9iQU1UTURnT3Z4WTBDUDV3?oc=5": {
-   "v": 2,
-   "img": "https://www.bing.com/th?id=ONUT.PrNSKnl6YsaK3N-RSWeBBg&pid=News&w=900&h=1200&c=7&rs=1",
-   "at": 1798051611216
-  },
-  "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPNGFkOFViSFk0V1hZb2ZVWWdJOFlJZU1ISDNrSzBuMlh0NVpmZkdZOVRyZ1hVMl90UGpPdG82Vk55U04yNXM3WWxNWnFVVEYxTGxSOXlTemFYb2dleTVFQm11SUQ4cWdoSUlOWnNRbWF3TWx1MHl3Rnk5Y0ZSSG9vNXZ6akdLY1Vpa1VVWmhOSUFXell6UlhaVWRLaVRWOUhDY1VVcmR2eVEyV1NNeFNPWkdTR0lFZm4zLTNKaU82d2l3V01hMmNmenNHN2syWm02M3FuemNPVXN0SU1N?oc=5": {
-   "v": 2,
-   "img": "https://prod.cdn-medias.jeuneafrique.com/cdn-cgi/image/q=auto,f=auto,metadata=none,width=1280,height=720,fit=cover,gravity=0.9888x0.5279/https://prod.cdn-medias.jeuneafrique.com/medias/2026/12/22/jad20261222-ass-senegal-bassiroudiomayefaye-trace-sa-voie.jpg",
-   "at": 1798095877924
-  },
   "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNLVJ4b0loRHBESHFRNTBVVTREVDNuVE9xd3hldmtneUF5QWNSZmEwWGM2R3pQODBhLVQyWm9WNXVWaUFMZm9kejdpSGdiZDVlTWEyUWtNMW5jRGx0RFdpNGk0eVBJOTdjdllKVEdVbmlZeW9sMFVJQUF6UzBNUXl4UHZRQjJ2Tl9weUZvWk13bXBtcG9RaWxabmxRa3NPRXUtWmZpTUswM2hET1BLUDhmc0RMVVFOVUdTRzFlQm5lOF8?oc=5": {
    "v": 2,
    "img": "https://www.bing.com/th?id=ONUT.QfGa2lWy-OrqxzUBzVG5Ew&pid=News&w=900&h=1200&c=7&rs=1",
    "at": 1798048730905
   },
+  "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNQkNVdGFHSGMzRU53ekNfYWplc1g4c1QyalhzZkcwRDl3S05mMmJjR0U2d0lHeFNoWmRCTnFoaDZTYkNZT2NEWGV3ZlZJUkVESlFZN1YwZXNOLUNHeE1GUGhINFh6aF9JdDVUY3d6STV0WWNlaGJERWpWRk9VMlhXLVY3YWt4dll2OVR1aC13SExkLWpqYzJoNTljR2lWRmtRMjNoQ3V4NmhkVlpxZDZ4UVFma3ZqM1ZLdGlvdEtJT3J3LTQ4TTA4UU0wUkpRWjI2UDdIMFhfSnE?oc=5": {
+   "v": 2,
+   "img": "https://www.bing.com/th?id=ONUT.nls1RES37GWYl3S8t0YzsA&pid=News&w=900&h=1200&c=7&rs=1",
+   "at": 1798106705907
+  },
   "https://news.google.com/rss/articles/CBMiygFBVV95cUxQUTZBVFBwYTZ2eHRLejdGVTRWME9OZ2JkbnVHR3hHcENRS0NSQXZRdG5sZHkwQ1RzLTVEU0N6NjNvVTB5UlpiLWROdFRwS3VWblZPaEVURVBlQmFZaXIyYUdzdEp6Rm5KaG1NWGx6aUwxQzNablVPU2dJcW5QOXZuTkhqVk1tUzFBdjAyNWNBM1lidVJWYlR2QWFfX3ZMVVVxZ2JCdEpJU2hVTjEtZjRKYWUzR0hnVnFzd0JNdW0tcmlJWXNmVTc4VUFB?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798095877883
+   "at": 1798106706375
   },
   "https://news.google.com/rss/articles/CBMitAFBVV95cUxPd2U4MHlQVjFZdngyaXFoVUVUT0dwdVo0M2F6Y2h3YWhFc2xST0ZXY1NCTko1aVlocVlCazBvWC1ZV2xnR2lxQzlHalo0b1M0ZlRNRlBSamVjTHVIMmM5akRSa0Fpd01qNVBoVmt1WG1Xc2xMUDJEYzh6cjNrQkp1WHhTaWRSVDU4Vk1CWk9MR1FtN2pGU29SMFkwSTZjYnE3NHJlN1JkelRWcFVBSlV0UnZJV1A?oc=5": {
    "v": 2,
@@ -12821,6 +12788,11 @@
    "img": "https://www.bing.com/th?id=ONUT.peBDb6vd-C6M5xKg2Gjf7A&pid=News&w=900&h=1200&c=7&rs=1",
    "at": 1798054557579
   },
+  "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPWlZzZGxpOENaekJiaExsSTJXMDJHclFyYy10UHR5WDRpMTgtb2pobGcwTmFRSGU0aThZOV9EVlJlS3FNa0ZXd1prSnlRZDk2VzY4SWlXRVlydXI5Yi01WTNGN0JZS2ZLYjBzcEpkT3RLeGZrY291eEdObXVOT3llVllqZlpMeHc3WU5QZkhVQW1VdTFlOGg0d2xJVWtKbVQ1YzVQXzJsZjdUZkE?oc=5": {
+   "v": 2,
+   "img": "https://www.bing.com/th?id=ONUT.8aR8vuCjktMo87EPqT4jdw&pid=News&w=900&h=1200&c=7&rs=1",
+   "at": 1798050649213
+  },
   "https://news.google.com/rss/articles/CBMiswFBVV95cUxQRkFiN0VIdlpNY2JUeXlIRFR2ekllUWhGUmotSzhaaC13QkJNMkpib0IwVkRHU19pSG9CcjFPenJFcGNkT3BMLVU2RVdwbFNBN0JlR2NGbDc2dU5WMkZNMjlOZVVLVWdyTWlXaWxKZ1pyT1BOUHhOeWRyUzE2VkRubWMyNE8xaDh2OUhuNTJIaG0zdHN3YXRla1h1d3BWWXJ5X3czOTZLNU9XcU5IZ1N6aUxJSQ?oc=5": {
    "v": 2,
    "img": "https://www.bing.com/th?id=ONUT.PabnSthzt4ZvFl_ro83E2w&pid=News&w=900&h=1200&c=7&rs=1",
@@ -12831,25 +12803,25 @@
    "img": "https://www.bing.com/th?id=ONUT.pz4jvnk22BhGR_j1WjDNcg&pid=News&w=900&h=1200&c=7&rs=1",
    "at": 1798037326427
   },
+  "https://news.google.com/rss/articles/CBMivAFBVV95cUxNOE95TlZNZHJDdm1xUEZ5YW1NeXJyQ05Da2NDNmtOTkRGWm91aHpYdGxnRkh0bGlIS3pGaEFDcVloUUE2RDlUVnFDTW44T1ZleC1jT2FDYldjZl9WaFJqNEx2VlAyYTdJQ0doWTZxekJHRVFUVnR5b3JYMHBOZlJ5Nnp5d2dBR01xVTlYR1hjNFZMaEZpRnV4NmtWQjNlZjVEblFLYjluTm9yNzhkaXJ4NzR1aGwwZmIxMlpQNA?oc=5": {
+   "v": 2,
+   "img": "https://www.bing.com/th?id=ONUT.WDo81qshZDL7rYy22fsS_w&pid=News&w=900&h=1200&c=7&rs=1",
+   "at": 1798106706694
+  },
   "https://news.google.com/rss/articles/CBMihgFBVV95cUxOcHJuU294NmxyLTlPdlN5X0tXeU1jam8xTGpyVjlERkxqYTFBdlhPcGFTanFqYUtVM1pDWnI0U1F2ajhBQ3FvU3d3T3hkQW1PckN4WEdxN2F4Qm9CazVPU2xjRVBxck4yLTl1amdWQ3pPaGRldmNYUU9KUG1rQjVJRTY1LU1lUQ?oc=5": {
    "v": 2,
    "img": "https://image.cnbcfm.com/api/v1/image/108577065-1798064040657-1798063390-50429897797-hd.jpg?v=1798064042&w=1920&h=1080",
    "at": 1798066191706
   },
-  "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPWlZzZGxpOENaekJiaExsSTJXMDJHclFyYy10UHR5WDRpMTgtb2pobGcwTmFRSGU0aThZOV9EVlJlS3FNa0ZXd1prSnlRZDk2VzY4SWlXRVlydXI5Yi01WTNGN0JZS2ZLYjBzcEpkT3RLeGZrY291eEdObXVOT3llVllqZlpMeHc3WU5QZkhVQW1VdTFlOGg0d2xJVWtKbVQ1YzVQXzJsZjdUZkE?oc=5": {
+  "https://news.google.com/rss/articles/CBMiywFBVV95cUxNRGNNWTJFb0VDQUZrQTJmYjJoQ0RGMUJSbU5ZQzliQXowcnpnMlRlWVk5dXhNaVEzaUluWkw2OExTSFdsVm91Tm0zZmx5dy1Valpxb1JzLWNQWVVQNk42M3JQTW41cjdveUg1ajJNb3hTRmxqc1YxRG1sU2ZJYnFxQnJEdTVJdU53UlhDbnNmZ1hNbTJDRXY1ZnM3U3daOWkyYUFoUTNOazhycDhhX2V5ZmRna1oySTUtc09XMVlDWDE1cF9oNlVKbnBpaw?oc=5": {
    "v": 2,
-   "img": "https://www.bing.com/th?id=ONUT.8aR8vuCjktMo87EPqT4jdw&pid=News&w=900&h=1200&c=7&rs=1",
-   "at": 1798050649213
+   "img": "https://www.bing.com/th?id=ONUT.-2joioH3aGkrfN9MqSHTug&pid=News&w=900&h=1200&c=7&rs=1",
+   "at": 1798106706797
   },
-  "https://news.google.com/rss/articles/CBMingFBVV95cUxOVGN4ZFdsbXRBdzJEc3o1MGstUUJUVmlOZzVBbEN2M3RrbjlyTWdUZnlSQkxoa0c5YlcxaXhVNm9qeldJNjY3U3RIVVpBR1Q3ZUVmV1JXNmdCTU53ZjdSV3F6MzVsX2JIUFY1UElIYWdTTkJuTWthZGlpc0dxMzItUTdNVW5xRTNVNjdWV2JjbUtzaGhXa2l0YTloOTMxQQ?oc=5": {
+  "https://news.google.com/rss/articles/CBMirAFBVV95cUxPbXdIS3BPSHJ3dzlfMWNyUmE0eS0tcmVqTHlSczY2UUdpUVowNzY4ZUtZandqejVjOUJPVGhtTUgtNklFTGd6Y1BKT2dQVENCbDVGRHBrcWlUMVVHRDR3aEVUUnQwaENKemtoMjNSNF9rNjAxSWwyV2JhbzdsakhtdnhXV1kxMER1UDlNMUdIMVZvLXRTRk9tenVoOEx0YVViM1J3Q3dmWFNzYjhJ?oc=5": {
    "v": 2,
-   "img": null,
-   "at": 1798095878767
-  },
-  "https://news.google.com/rss/articles/CBMingFBVV95cUxPRlZWdnl1dXhXRjNEbHlfNVAwcnN2TGFJY3dVUF9LNlJxTENjQkZjNjI1eFNsTFdLMTBEaGdWTm9SLURSLXZOQ1lvSC1xUEJ6aXUwd3dvLXR3RGhzZmYyLXVOTV9SQ3NnMDRLMTRQbjB3elBTZjN5dXFDQW84M0dpOWp6Wmt1NGpKcWQzY0M3WnV5TUMxM3JHc0JhdmItdw?oc=5": {
-   "v": 2,
-   "img": "https://www.bing.com/th?id=ONUT.moWKorGgfeEm3HEETjo7qQ&pid=News&w=900&h=1200&c=7&rs=1",
-   "at": 1798094869450
+   "img": "https://www.bing.com/th?id=ONUT.b_-vp0xbOkiK3EF_g6Kndw&pid=News&w=900&h=1200&c=7&rs=1",
+   "at": 1798106706930
   },
   "https://news.google.com/rss/articles/CBMivwFBVV95cUxQd0t0UjFEV01rZGpIV0J4Zjg0QW0zZnpBTTA5WElvQ2I0ajNkd1M4Y19VR1hvbU5XUkFlUks3c0pNUGZjbWtQWkxKZ2JKa0U1TWNqajZkd09CUFoyXzFHV0VkcWh4QlRCamZEVW5seFNOOWFXV1dBT1owUzhaeDU1MmYwYldpMVN1WkVialYxOTJsb1FJZEZYR2lfMjZDRUdLTHhoZDA3NWN0RU5QSDI3UnJaMFU1YU5rVVFMSTE2VQ?oc=5": {
    "v": 2,
@@ -12861,55 +12833,60 @@
    "img": "https://www.bing.com/th?id=ONUT.fbUc-yqoeLhHMjlHI7XyCw&pid=News&w=900&h=1200&c=7&rs=1",
    "at": 1798026655693
   },
+  "https://news.google.com/rss/articles/CBMizwFBVV95cUxPMlk0VHVaaWpVaS1wTlJvTWozUW1TWmdhZXc0REh6VDM0eFpGT3R5VURVV1dpemZ1RGpTOWlfRmtoaGF2SjlPUVlOWUVGUkNVSVQ2TVo2M29DWDVZeWpPdThjcF82M2luSTQ2ZmZRREhsaFZVS2gzXzk5Rkh2ZEg5bGxxNDRPOVVFS3hlYkc0bG9JMGlTR1JPbkRCalRKLWhVUHJfT0NvbndJblVTVDZLY1hrQzktSTdWT05SWGlPY01Qc0I3SF9QNVdJY0piaUU?oc=5": {
+   "v": 2,
+   "img": null,
+   "at": 1798106707365
+  },
   "https://news.google.com/rss/articles/CBMigAFBVV95cUxOVGEzXzBCZFRwY05Fa3B5VHFVVWFXaHhvTllmdVMwUC0tMjBrRFdjREEwVFc0NGhoNWdtWlZSTUlTeERvanJRUVMzSEFJZ0oyeFlOSHQyajJwWEprTnpxRGZiU1RBbWRXOWk0UmRnWlFoNE1sOHRfakVhQjdiMXNfbA?oc=5": {
    "v": 2,
    "img": "https://www.bing.com/th?id=ONUT.8k4I_wRODojyGey9tUn6ug&pid=News&w=900&h=1200&c=7&rs=1",
    "at": 1798094869651
   },
-  "https://news.google.com/rss/articles/CBMivAJBVV95cUxQNEM0blowS2t4cGQ3VWh2S1IyT3Ntd2JqV2tnWDJJaTlnY0xXUzFDV0hKZzRSX0RMLWVoQTF2SjFKOW5kc2FaV2NocHZtMklOU0VTQnJVX1B4T3Vaa2d1OUdydEZRU0dqQjRYaDdXRV8tYUJFY3Y4LUNQNVpUbHpOYjg0cDE4eGdweFdudExCOXNIZVlnR05DTTZCQWFrZkFEYjQ5SjhBWU0yU2I2YVI2SHZxcHVsRXRaRkU5YTlEVl90QzQtZzR3MVRUUEZ1TzhaVVF1Z0xfSE44VVIxQl9Wb1czeXI5UkZWUlRUb0xQVkVvc01ma0prMWlGRWc4MVhlTkdoWnZJT0NVQ1lRcDg5OEc3VnZ5aWpCN0gwdzFUM3RQLVdwd01iczdpRjkxdmVpNEpBQVYybEFtUi1C?oc=5": {
+  "https://news.google.com/rss/articles/CBMiywFBVV95cUxOMmtMVnREUTZKOUhMUXpXeUg5XzRRNEZhWkphNG5KbC1DX2NoVXhQZmRfNENoT1Yxd0c1YXFMb1plZjR4bjNZQzRfU0NsczU3Z2QyRElBaDd3ZjRQbDBFdkxyTV9ZRzBnR0Q4NmNDaUs3aVQ0TFl1aWZIN0RFNUNfNHJGN3YzbXpPdzZUWi1YLUU0OWU0RVl6emtDY2kwdkJUcmtDSVJheElndUZrS1FTbGRkZnBMX1o2T1haTEFhbG9fdUh5YmMzZWpTdw?oc=5": {
    "v": 2,
    "img": "https://www.bing.com/th?id=ONUT.cGNDsk1RuMlNLyJcaTvANA&pid=News&w=900&h=1200&c=7&rs=1",
-   "at": 1798094870913
+   "at": 1798106707811
   },
-  "https://news.google.com/rss/articles/CBMilgFBVV95cUxQRXo3T2Zhd2N1Z0o1anhEWUpQNEFvSlpJTFFQRV94WmpXQlU1NF9GQ2JwQ3pGOHRTVkFwMjZ5MXgzSFFUM0FMSndBRmxYN3JTWDJzQmdBaVpMZ2Qxck9mYTZxWmRDVEFLV09LWlJWTHNrakpBQVhHWjJ6ZExDak1OanBQZGVRMjNJUG5ucldCVm9hZ1JwdXc?oc=5": {
+  "https://news.google.com/rss/articles/CBMixwFBVV95cUxQVEdyQkloQmVTU091R09senN6ZWZoNjZnNlB2TWdlellFR0dDNlJwTVluQ2xxdzdDbUxrSzZsbHVIQjVhTThoN2plYl9Bem0wR3kzc2YxQm9pVVpqakg2VDRyWU16SVJuZHV1OS1QaGJ3TUVXQktoWlJnajJnUFF5M3FQaVZRb3FyOW5JQTFBb3dIaVRHeEhOczVmNGx1dlNDVXVsODBRMWR4U3ZlX2hhN0l1ZG5sUEpKNkFvdUVtS2xzTURfUVhr?oc=5": {
    "v": 2,
-   "img": "https://www.bing.com/th?id=ONUT.-lA-jxl6dWCrB7h9p6eFRA&pid=News&w=900&h=1200&c=7&rs=1",
-   "at": 1798073282757
-  },
-  "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQVXZFYlBxQ0RxZ3VFaWcwcm9QeHNYZTh4QXY0bVY4cndlVWpCR3d3Mm1BV3NpVnVmWnlVOUxYcGRITHh1eGU2V3FuU1NNNHBsVW9pQ1VCazl5ZkNsalBpSUJvYlF0NDl2a05OQzlvVHpqVlN2YmhaaG9zUjhrNVh4ekJGTXBJQ1otS09lOEI2TnUzaFJCdkRVT0FaUEp1Vl9KM0lpUTRDNGo1QjdoN0tvM2dHSGZQQ0hwVEdjTWhaN3VRMjdtUVZWQ0MwR2tMUGw3WGdETjJGR2hDUQ?oc=5": {
-   "v": 2,
-   "img": "https://www.dakaractu.com/photo/art/grande/99150411-69411000.jpg?v=1798011935",
-   "at": 1798050651540
-  },
-  "https://news.google.com/rss/articles/CBMiygFBVV95cUxPVGg2VXNWU0JUWmNtSEFwMjNpeC1ZdHlMZVBrRE1qWkp6UlRXMG5XNHowYXd1T0xPS1MxUGptTmZ5UENGUVQ4NUkzUDNPSzMtODJZbjN5c1owQnVWdkRPUG5EME54a0lldXhmaTdlUzhGcnRZcVBnakJfellGb2JFdGdGdWhIZEtoSW9XTWdYLXdWNjRmNVMzQVEtUTFTOTJzVEl4RHc1RmZHRFE5ZFVlWGxoN1VJZHBkREVkVXU3S3FsQ1VtTzZOZkFn?oc=5": {
-   "v": 2,
-   "img": "https://www.financialafrik.com/wp-content/uploads/2026/12/IMG_7735-1200x675.jpeg",
-   "at": 1798094870178
+   "img": "https://www.togofirst.com/media/k2/items/cache/e422aa830dac85e2d5ca8905078e01f2_L.jpg",
+   "at": 1798106707499
   },
   "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQaVpnNmlENHV4cmhyYl9acjdMYkVxUjk5dk1hOVdhN0U5OUtvZlJkd2tVdlpSMExiZTA2cXAxWWdLVGJSU1JmU1RlQ1hfNUNnTFRJQ3ZOaHlMcllRVWU5RjRDMGI3Tm1vNW45R3FLaUJzMVBTUkVIWERRZWZ4Vmk0RzRpcEVRMjN3OW10MFZsN3AxMFJxSkQ1MFpQSE5wWkw1WnNycUd4enRVcjNTNENDYmc5Vl9aaE9KOFRz?oc=5": {
    "v": 2,
-   "img": null,
-   "at": 1798095878769
+   "img": "https://www.bing.com/th?id=ONUT.cGNDsk1RuMlNLyJcaTvANA&pid=News&w=900&h=1200&c=7&rs=1",
+   "at": 1798106707473
   },
   "https://news.google.com/rss/articles/CBMitgFBVV95cUxPZnFBMy0tZVlDMHJGM2k1Y3Y1VFhhZUpNeHYtVXZBYzRlMUc5YTR5VnFvYWpRXzNLamZQNUFKSF9hUFllWTJOZ1NVYjMwVnVndGZrSGxoOTB3X2MtX0x2NXlQazhxQXdlM2Z6bGJRRXVhY0pIVHVNeWJmQ20yeGVIbW5qbWRFODVjcm0tc3RQNl92OXZuQmVraG9VQ2E0eGFGYTJTSlR2Zk1WOUd3MldyYzNyMTZGZw?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798095878880
+   "at": 1798106707821
   },
   "https://news.google.com/rss/articles/CBMiswFBVV95cUxNRUhpeThsd3hGdlZrMUZ2OUFTZk5QUlM2OWIzTlRpN2VEYWNjTlVrRlctNUxoQURlcnh6WWJGbHlYUXQ5eVkyNG5wclRXZXl4MUJLVWQ3RHozSGZHQVdxdDZ3V3BlQ01kVDdnZVpWZFdLSHlZVE9ydE5DZG9JcEZiTWpPM25JUkZYSHBveWhtb1VsVW5VVHFFNTBLY0xBa3BTMzFVODJ1Wi1aZGRSa2F0QThkZw?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798095879288
-  },
-  "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQN25rWGM5UlRvMXk1MmtITm5qT2ZCN2dRVEtudW1VSmpnbHRLTFlLTjU1THNybXBjQmM0TTh5M0p4WkRtcE5rck9XTlpjRGFtYldMRmx3RFNkd0xVQ2N6eXVSQ19qNkRlVFVZS0lfLXhDbVRTOUlhd3dETDhUR1dDUW9Objc3NEJPZ3ZSYVpLYkVKRnRqYXo2cHJJVXJWcTNKS2Znd09IbHc3YmhsckxxOWtRa2lEX2dp?oc=5": {
-   "v": 2,
-   "img": "https://www.bing.com/th?id=ONUT.i5Wyk5LDsOMHqsyi3yYHsg&pid=News&w=900&h=1200&c=7&rs=1",
-   "at": 1798068812213
+   "at": 1798106707961
   },
   "https://news.google.com/rss/articles/CBMingFBVV95cUxPWGhicmw4N0tVOGxveURJYzVCanI5UElJbVByVVZuWnZoSHU4R1l1dHM2Ulh0cE44WG02TkxLVEJoOUJjdXpIZC0yak1qMzVySHdCS1IweHpGb3JETWlDbEtSV3pHVnlvTmNGbm5EVlhLdHhnT1hFcGtESUUzbGIzUDdTLU9KRzdZUDVqTGtuaUFpb2lMREVnNEcyNktEQQ?oc=5": {
    "v": 2,
    "img": "https://libnanews.com/wp-content/uploads/2026/12/2018-11-11-tyr-avenue-senegal-diaspora-afrique-libnanews.png",
    "at": 1797982536981
+  },
+  "https://news.google.com/rss/articles/CBMijwFBVV95cUxQa1V5c2ZpSHU4bDlqQXVFa1llal8waENaNjAxamdSV0x2YUcxOHZFVEJ3bWFmSlY1VE5MQW14Qk1IR0gxMmxjckZNeEhmWGNsRFlwcnFIZWFGQzdsWmM0bDVVUXB2dmRTMTFVN3dUeHpDdEM2RFEyUFdzTk5kUFpzc2Z1QXZRTzVVamxuSGlCZw?oc=5": {
+   "v": 2,
+   "img": null,
+   "at": 1798106708427
+  },
+  "https://news.google.com/rss/articles/CBMiakFVX3lxTE55bHdYQm1kdTd0RlJDZlVtQUpjM3hQb09BRFdnQVlieWxIaHFjcmJhOHFFZHBZT3NoYzF4aGJibG53d1kzVmZjYmdmVkFiVllTcmUtSmhxUDNVVXdoNFB5T2lRdnVWM29CaEE?oc=5": {
+   "v": 2,
+   "img": null,
+   "at": 1798106708636
+  },
+  "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBfSkhEek5VVEJKZ0l6bGZkckp5dTNmUjBOQXlMMUZZY0lhdk1ERl9nNDA2V2xNV1hpOG1Obm5EdUxVTXJhUk5nMXh6eTQwUkVBM0VtaFF3cXgtZThBUlE2WQ?oc=5": {
+   "v": 2,
+   "img": null,
+   "at": 1798106708987
   },
   "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNRkh3N2FNMUlBWm9nSTJVYlRjeUpiUGlZYm9BZ1ozVXhkMFFzRU02VFVzejBEYlBkMW40dFl4WUxvUEd4N25WVUttTGUzbE9nY0lLZkZPMFFqSWl4cVhWcVZHd1l4QW1scnNYREZJWkZmSUNocVkyeThEbUVEYmR4MEwwZVEwMGdyS2w4WTVuRTZkSmNsS1VWeVpOSWlNRWk0a3ZUMXRyRzlwVEE?oc=5": {
    "v": 2,
@@ -12921,36 +12898,35 @@
    "img": "https://www.bing.com/th?id=ONUT.a6l30ZF1hjJmbDTh2AHTzg&pid=News&w=900&h=1200&c=7&rs=1",
    "at": 1798094871413
   },
-  "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOTXRoN3F3Q2FjdmlydXprQVRrdEYyWFJITE5mam5HWFRhLW5idk5JWG1lVEFmSUgxeW9RMjNpaUdrWnJNZXEzWTJzOGV1VHVyT2FTblcyT0lIZmQ4Wk9wSXRoLVNnOEhFYVpObGI2UllhUHg5YU1OX1E0NzJCVTM3dGpWWlhWQ2lmRWE5di1uTDlIdnRtMlNZVFhoY3FTUTkxWFY1YjlNakY?oc=5": {
-   "v": 2,
-   "img": "https://www.bing.com/th?id=ONUT.njBnTSk_pmf-gfN6sAzf_g&pid=News&w=900&h=1200&c=7&rs=1",
-   "at": 1798094871427
-  },
   "https://news.google.com/rss/articles/CBMiakFVX3lxTE1RdTBXR2hJbm15YlV1QUFEbmM5cTNRRGxnTHk2aHhnVVdnNmtxTVlEcDVCTDZoRlI2OHNnMXpCWkttS2tSb3FSSVVYenBBdE1feXZnNl9rLXpMMmtRRVZia2hHUm5jS3pQdUHSAW9BVV95cUxPaUJianFBNmk3VUtIV0FJWEhuVTl2czc3d051VUF4WE5QdDFwOWFFMGJHaFoySXZleHpfNnRfdzZlQ2I5cVBTUE9OWFZkRUVNd01KQjJlN1VDLUhjNHNBQnRKbDJ4Z0loUEdZYWwyUWs?oc=5": {
    "v": 2,
    "img": "https://www.bing.com/th?id=ONUT.ZSDS6gYW4mInjm7ib0D86w&pid=News&w=900&h=1200&c=7&rs=1",
    "at": 1798094871627
   },
-  "https://news.google.com/rss/articles/CBMic0FVX3lxTE1BR21aVHV4dExpV3ppaUo0TGZPWmpCclY5Z3ZHbXJzZ0pOb215MjlvN2I1ZVR4RE9fY2xTYlRWaDBDSDZ0WWtzRWZGYWdUeEp3clhucjY2TnlQU3NkNnFkUVZjT0FVbW1NY2FaeE9tU2hlUnfSAXhBVV95cUxOZXBtY2pTZzNxeHZOTy1nVjQxUUFiZFJqeG5uaElSaFZyZmoyNVBsbnQwREcyZnc3Q292TTg2NnNHd1FBVVdhWXNWWnVhR2ZJc2s5RE9lbzNDQ05OTjdPTUppLWdwUGMwZ1oyLUlJUlVRZnZQVFhxTkQ?oc=5": {
+  "https://news.google.com/rss/articles/CBMisgFBVV95cUxQbjZaT19aUWotZWlvS2QtUlNGamt5YVJsWkpHUUE2T3RUY3ZuNUVlcXhRSURFNkhqNXBVeVYtUzBSUFc0Uk5HaUticm5jbVpwOTF1bkZXd0FuRFJDTC1kWkFWNTAwa0JRN0JoREQ2eFZ3SGZ4a2ZZMW5hcGFRbHRjX3FXZElmX0NIN1dEZncwUmZrTzAzUFJYV2ZobnM1Qmo3SDVlX0s1eWctX25TcHZrTmR3?oc=5": {
    "v": 2,
-   "img": "https://www.bing.com/th?id=ONUT.z8Hba024sisGUCV82P2Xxw&pid=News&w=900&h=1200&c=7&rs=1",
-   "at": 1798066194364
+   "img": "https://www.bing.com/th?id=ONUT._adwiOJL53DWuwwkm1jVKw&pid=News&w=900&h=1200&c=7&rs=1",
+   "at": 1798106708906
+  },
+  "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5wa3dwVlp1UG11Y2FFM3lvX0RHRzFIMlZvZThFZmxiODg2aGMyay1rQ1BkTzU3VjNDUGp6U1I1bXF5WkNNLW1tbGNidG1BTGhMcFFTXzYyMm1OMGIwOXNr0gFkQVVfeXFMUHVUc2U3Ny0yaklIa0RIS0VDeHRxeFlTZDd3aGN4MlU4NjBwSWxVU0VkaXV3QzBFNXJmdmNjWjJhLVFXVDVEdlRIYzJTVXhERGVEcVhPcUdDN2l4TnViX2xOZXpmSg?oc=5": {
+   "v": 2,
+   "img": "https://ichef.bbci.co.uk/news/1200/branded_afrique/206b/live/f247cc70-fe4b-11f1-a920-f130f17cd0c3.jpg",
+   "at": 1798106709092
   },
   "https://news.google.com/rss/articles/CBMisgFBVV95cUxPc1ZOd2RnUzM4VVpqOHNweHlVcEdvV1lFVENHSU85U2VzdU5QMHVBMnF3STNlVDBrZm9KWUdEQV9KdzNIRkUwbjBpVXBWZld6cWNjT1YyMDJDZGRJMl9SQ2doTUhGb0tZV3hMSlNudFhLS3NlcGFuMkZrMzgtWFZ0QUJCMXF4RVI0SVF6d2VkN1F1QzRMV2J4dUxPTTV4S0ZRdTlNcDZEeUxKZ1lHWW9SZjZB?oc=5": {
    "v": 2,
    "img": "https://www.bing.com/th?id=ONUT.5rPLNgvw3jo4dxK4ihsYMA&pid=News&w=900&h=1200&c=7&rs=1",
    "at": 1798094872504
   },
+  "https://news.google.com/rss/articles/CBMiugFBVV95cUxQZ190RlEwNTdYcFhoWjAzeGdLejR0OU5vOHUyNUNZUEhQWjZkYXFYdXFXZWJOTU84cFpVdXktaG5GYUNJb1FBMERJVERCcnF5MGJRbTBYZTNxU2RDTVZ2RlRIQWg0QUtyZ3h1bWxxam5paGlXdEJDMmFWU2s3VnhlNWF3aEZTeUdHenQ1Zm5xRXlGMFdYZGoyelRCZHlYeTU2dUNhTE5XWlB6VENoc0RjazZGOVBGSG9jQlE?oc=5": {
+   "v": 2,
+   "img": null,
+   "at": 1798106709681
+  },
   "https://news.google.com/rss/articles/CBMihAFBVV95cUxPUXM1N2Y3WmRhMHgzeGs2YzdtTUZqN2lYazNqaEZiLW9HOFRhVnhXRzdtSHBEWlZNdzhUYzdmOGtRZ0FOajBHVll5aEFUbmpVb0pTZzZFYlUyMG13eFljdDdERVhUU2xvV25kdGR3MlFFbXVNaVFEbk4tOVpxVVlPWkRUQlE?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798095880101
-  },
-  "https://news.google.com/rss/articles/CBMipwFBVV95cUxNczZlUjlKajdLaWZrQmN2QXh3WjFLcFM5cnZhQ21vN3pMaEZVbmEyRjBOSGtwWDhsRTRJSmVlTlMyVl9MZEJqUjR3cTBobmhDdXQtelAteG5tcmE3Tm8zc3VEZE9yQjhuNHJ2QjJMbFZ3TVN4YUQ2Qm1JNU45aFJ3MVlkRVZveUFzTVIxRlVxUWNrbC11MnQ2SWtaQTFfUEFheXBSdjVaUQ?oc=5": {
-   "v": 2,
-   "img": "https://www.bing.com/th?id=ONUT.-seNeVphza-ER99ioO34Tw&pid=News&w=900&h=1200&c=7&rs=1",
-   "at": 1798095879737
+   "at": 1798106709674
   }
- },
- "prices_at": "2026-12-24T10:10:29.069Z"
+ }
 }
