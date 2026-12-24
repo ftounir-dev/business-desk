@@ -1370,6 +1370,11 @@ footer{color:var(--muted);font-size:.76rem;padding:30px 0 0}
   #mkg-rates .mrow,#mkg-pack .mrow.static{opacity:.96}
 }
 [dir="rtl"] .cc svg,[dir="rtl"] .olb,[dir="rtl"] .xm-r,[dir="rtl"] .xm-bar{direction:ltr}
+.vid{margin:14px 0 18px;border-radius:16px;overflow:hidden;background:#0b1226;border:1px solid color-mix(in srgb,#ff7a00 35%,transparent)}
+.vid-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 14px;flex-wrap:wrap}
+.vid-k{font-size:.74rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#ff9a3d}.vid-m{font-size:.76rem;color:#9aa6bd}
+.vid video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+@media(min-width:1024px){.vid{max-width:760px}}
 </style>
 </head>
 <body>
@@ -1392,6 +1397,7 @@ footer{color:var(--muted);font-size:.76rem;padding:30px 0 0}
   <div class="since" id="since" hidden></div>
   <div class="hero" id="hero" hidden></div>
   <div class="movers" id="movers"></div>
+  <section class="vid" id="vid" hidden></section>
   <section id="stories">
     <div class="bf-head"><div><h2 class="sec" id="sixty-h"></h2><p class="sub" id="sixty-sub"></p></div><div class="bf-ring" id="bf-ring"></div></div>
     <div id="sixty"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
@@ -2229,6 +2235,18 @@ function mkPulse(rows){const L=(e,f,a)=>lang==="fr"?f:lang==="ar"?a:e;
 /* Price path (last ~3 months) with the AI outlook drawn ahead of it: 2-week and 3-month ranges as shaded cones */
 
 
+/* The WhatsApp video report, playable in the app */
+async function loadVideo(){
+  const el=document.getElementById("vid");if(!el)return;
+  let v;try{const r=await fetch("data/video.json?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;v=await r.json();}catch{return;}
+  if(!v||!v.url)return;if(el.dataset.url===v.url+lang)return;el.dataset.url=v.url+lang;
+  const L=(e,f,a)=>lang==="ar"?a:lang==="fr"?f:e,d=new Date(v.at);
+  const ed=/even|soir/i.test(v.edition||"")||d.getHours()>=14?L("Evening edition","Édition du soir","نشرة المساء"):L("Morning edition","Édition du matin","نشرة الصباح");
+  el.innerHTML=`<div class="vid-h"><span class="vid-k">▶ ${L("Video report","Reportage vidéo","التقرير المصوّر")}</span><span class="vid-m">${ed} · ${d.toLocaleDateString(loc(),{weekday:"short",day:"numeric",month:"short"})} ${d.toLocaleTimeString(loc(),{hour:"2-digit",minute:"2-digit"})}</span></div>
+  <video controls playsinline preload="metadata" src="${esc(v.url)}#t=0.5"></video>`;
+  el.hidden=false;
+}
+
 /* sources under each cause: outlet + date, linking to the article */
 function srcChips(d,src){const H=d.heads||[];const L=(src||[]).map(k=>H[k-1]).filter(Boolean);if(!L.length)return"";
   return`<span class="xs">${L.map(h=>`<a href="${esc(h.url)}" target="_blank" rel="noopener">${esc(h.source)} · ${new Date(h.date).toLocaleDateString(loc(),{day:"numeric",month:"short"})}</a>`).join("")}</span>`;}
@@ -2731,7 +2749,7 @@ let lastLoad=0,loading=false;
 async function load(manual){
   if(loading)return;loading=true;const rb=$("#refresh");if(rb)rb.classList.add("spin");
   const before=B&&B.generated_at;
-  try{const r=await fetch("data/brief.json?ts="+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;B=await r.json();store.set("last",B);offline=false;}
+  try{const r=await fetch("data/brief.json?ts="+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;B=await r.json();store.set("last",B);offline=false;loadVideo();}
   catch(e){B=B||store.get("last",null);offline=true;if(!B){$("#banner-text").textContent="Couldn't load the brief. Check your connection and reopen the app.";loading=false;if(rb)rb.classList.remove("spin");return;}}
   if(B&&B.categories){const O=["worldwide","africa","congo","lebanon"],r=id=>{const i=O.indexOf(id);return i<0?O.length:i;};B.categories=B.categories.map((c,i)=>[c,i]).sort((a,b)=>r(a[0].id)-r(b[0].id)||a[1]-b[1]).map(x=>x[0]);}
   if(B){const fresh=x=>!x.date||(Date.now()-new Date(x.date))/36e5<=48;   // nothing older than 48 hours on Today or News

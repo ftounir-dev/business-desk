@@ -1,6 +1,11 @@
 name: Video trial
 # Builds the video from the current edition and keeps it as a downloadable file. Sends nothing.
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Also put this video in the app (yes/no)"
+        default: "no"
 permissions:
   contents: write
 jobs:
@@ -23,6 +28,16 @@ jobs:
           pip install -q --break-system-packages pillow numpy >/dev/null 2>&1 || pip install -q pillow numpy >/dev/null 2>&1
           node scripts/video.mjs 2>&1 | tail -25
           git checkout -- data 2>/dev/null || true
+      - name: Put the video in the app (only when asked)
+        if: ${{ github.event.inputs.publish == 'yes' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view video >/dev/null 2>&1 || gh release create video --title "Business Desk video" --notes "Latest video report, replaced at every edition." --latest=false
+          cp /tmp/bd-video/brief.mp4 /tmp/business-desk.mp4 && gh release upload video /tmp/business-desk.mp4 --clobber
+          node -e 'const fs=require("fs");const b=JSON.parse(fs.readFileSync("data/brief.json","utf8"));fs.writeFileSync("data/video.json",JSON.stringify({at:new Date().toISOString(),edition:b.edition||"",url:"https://github.com/'"$GITHUB_REPOSITORY"'/releases/download/video/business-desk.mp4?v="+Date.now()},null,1))'
+          git config user.name "business-desk-bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/video.json && git commit -qm "Video in the app" && for i in 1 2 3 4; do git pull -q --rebase --autostash -X theirs && git push -q && break; sleep $((i*5)); done
       - name: Keep the video on the "trial" branch
         run: |
           mkdir -p /tmp/t/seg && cp /tmp/bd-video/brief.mp4 /tmp/t/trial.mp4 && cp /tmp/bd-video/plan.json /tmp/t/ && cp /tmp/bd-video/a*.wav /tmp/t/seg/ 2>/dev/null; cd /tmp/t

@@ -105,6 +105,17 @@ jobs:
           WA_WABA_ID: ${{ secrets.WA_WABA_ID }}
           WA_TO: ${{ secrets.WA_TO }}
         run: node scripts/whatsapp.mjs 2>&1 | tee -a /tmp/bd-run.log
+      - name: Publish the video to the app
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -s /tmp/bd-video/brief.mp4 ] || exit 0
+          gh release view video >/dev/null 2>&1 || gh release create video --title "Business Desk video" --notes "Latest video report, replaced at every edition." --latest=false
+          cp /tmp/bd-video/brief.mp4 /tmp/business-desk.mp4
+          gh release upload video /tmp/business-desk.mp4 --clobber
+          node -e 'const fs=require("fs");const b=JSON.parse(fs.readFileSync("data/brief.json","utf8"));fs.writeFileSync("data/video.json",JSON.stringify({at:new Date().toISOString(),edition:b.edition||"",url:"https://github.com/'"$GITHUB_REPOSITORY"'/releases/download/video/business-desk.mp4?v="+Date.now()},null,1))'
       - name: Save the brief
         run: |
           git config user.name "business-desk-bot"
@@ -116,6 +127,7 @@ jobs:
           if [ -f data/push.enc ]; then git add data/push.enc; fi
           if [ -f data/wa.json ]; then git add data/wa.json; fi
           if [ -f data/video-q.json ]; then git add data/video-q.json; fi
+          if [ -f data/video.json ]; then git add data/video.json; fi
           git diff --cached --quiet && echo "No change" && exit 0
           git commit -m "Brief $(date -u +'%Y-%m-%d %H:%M') UTC"
           for i in 1 2 3; do git pull --rebase --autostash -q -X theirs && git push && exit 0; sleep 5; done
