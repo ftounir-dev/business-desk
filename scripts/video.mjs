@@ -325,6 +325,14 @@ async function voice(s, k) {
 for (const [k, s] of segs.entries()) if (await voice(s, k)) timed++;
 // Keep it to about a minute: the longest stories lose their extra sentence until it fits
 const LIMIT = WEEK ? 175 : 165, sum = () => segs.reduce((a, s) => a + s.dur, 0);
+// over time: drop "on this day" first, then trim the longest stories by a sentence at a time (never to a bare headline)
+if (sum() > LIMIT) { const k = segs.findIndex(s => s.kind === "otd"); if (k >= 0) segs.splice(k, 1); }
+while (sum() > LIMIT) {
+  const st = segs.filter(s => s.kind === "story" && s.say.split(/(?<=[.!?])\s+/).length > 1).sort((a, b) => b.dur - a.dur)[0];
+  if (!st) break;
+  st.say = st.say.split(/(?<=[.!?])\s+/).slice(0, -1).join(" ");
+  await voice(st, segs.indexOf(st));
+}
 while (sum() > LIMIT) {
   const st = segs.filter(s => s.kind === "story" && !s.short).sort((a, b) => b.dur - a.dur)[0];
   if (!st) break;
