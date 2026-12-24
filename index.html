@@ -1299,6 +1299,27 @@ footer{color:var(--muted);font-size:.76rem;padding:30px 0 0}
   .ol{grid-template-columns:1fr}
   .xm-z{grid-template-columns:repeat(3,1fr)}
 }
+
+/* v64 markets: section shortcuts, price path with outlook cones, smooth panel */
+.mk-jump{position:sticky;top:var(--mk-top,96px);z-index:5;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:10px -4px 4px;padding:8px 4px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px)}
+.mk-jump::-webkit-scrollbar{display:none}
+.mk-jump button{flex:none;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font:inherit;font-size:.8rem;font-weight:700;color:var(--text);cursor:pointer;border-bottom:3px solid var(--line)}
+.mk-jump button.up{border-bottom-color:#16a34a}.mk-jump button.dn{border-bottom-color:#dc2626}
+.mk-jump button:active{transform:scale(.96)}
+.cc{border-radius:16px;background:var(--surface);border:1px solid var(--line);padding:10px 10px 8px}
+.cc svg{width:100%;height:auto;display:block}
+.cc-now{stroke:var(--muted);stroke-dasharray:3 4;opacity:.6}
+.cc-t{font-size:11px;fill:var(--muted)}
+.cc-line{stroke-dasharray:2000;stroke-dashoffset:2000;animation:ccDraw 1.1s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes ccDraw{to{stroke-dashoffset:0}}
+.cc-k{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:4px;font-size:.72rem;color:var(--muted)}
+.cc-k i{display:inline-block;width:12px;height:8px;border-radius:2px;margin-right:5px;vertical-align:middle}.cc-k .cc-l{height:3px;background:#d9a441}
+.detail{overflow:hidden}
+.mrow.isopen+.detail .xpl>*{animation:tcIn .4s cubic-bezier(.2,.8,.2,1) both}
+.mrow.isopen+.detail .xpl>*:nth-child(2){animation-delay:.05s}.mrow.isopen+.detail .xpl>*:nth-child(3){animation-delay:.1s}.mrow.isopen+.detail .xpl>*:nth-child(4){animation-delay:.15s}.mrow.isopen+.detail .xpl>*:nth-child(5){animation-delay:.2s}
+@media (min-width:1024px){ #mk>.mk-jump{grid-column:1/-1;top:0} }
+@media (prefers-reduced-motion: reduce){.cc-line{animation:none;stroke-dashoffset:0}}
+.mrow.isopen .mwhy{display:none}
 </style>
 </head>
 <body>
@@ -2156,12 +2177,40 @@ function mkPulse(rows){const L=(e,f,a)=>lang==="fr"?f:lang==="ar"?a:e;
     <div class="mp-bar"><i class="u" style="width:${up/tot*100}%"></i><i class="d" style="width:${dn/tot*100}%"></i></div>
     <div class="mp-row"><span>▲ ${up} ${L("up","en hausse","صعود")}</span><span>▼ ${dn} ${L("down","en baisse","هبوط")}</span></div>
     ${big?`<div class="mp-big">🔥 ${L("Biggest move","Plus forte variation","أكبر حركة")}: <b>${esc(big.id==="usdxaf"?"USD/XAF":mkName(big))}</b> ${big.change_pct>0?"▲":"▼"} ${fmt(Math.abs(big.change_pct),2)}%</div>`:""}</div>`;}
+/* Price path (last ~3 months) with the AI outlook drawn ahead of it: 2-week and 3-month ranges as shaded cones */
+function coneChart(m){
+  const P=(m.long&&m.long.length>2?m.long:m.series)||[];if(P.length<3)return"";
+  const o=(m.drivers&&m.drivers.outlook)||{},rg=x=>{if(!x||!x.range)return null;const n=(String(x.range).match(/\d[\d,]*\.?\d*/g)||[]).map(v=>parseFloat(v.replace(/,/g,""))).filter(isFinite);return n.length>=2?[Math.min(n[0],n[1]),Math.max(n[0],n[1])]:null;};
+  const S=rg(o.short),Mx=rg(o.medium);
+  const t=P.map(p=>new Date(p[0]).getTime()),v=P.map(p=>p[1]),last=t[t.length-1],day=864e5;
+  const tEnd=last+(Mx?91:S?14:0)*day,t0=t[0];
+  let lo=Math.min(...v,...(S||[]),...(Mx||[])),hi=Math.max(...v,...(S||[]),...(Mx||[]));const pad=(hi-lo)*.08||1;lo-=pad;hi+=pad;
+  const W=600,H=170,X=x=>8+(x-t0)/(tEnd-t0)*(W-16),Y=y=>10+(hi-y)/(hi-lo)*(H-34);
+  const path=P.map((p,i)=>`${i?"L":"M"}${X(t[i]).toFixed(1)},${Y(v[i]).toFixed(1)}`).join("");
+  const lx=X(last),ly=Y(v[v.length-1]);
+  const cone=(r,days,cls)=>r?`<path class="${cls}" d="M${lx},${ly} L${X(last+days*day)},${Y(r[1])} L${X(last+days*day)},${Y(r[0])} Z"/>`:"";
+  const col=c=>/up/i.test(c)?"#16a34a":/down/i.test(c)?"#dc2626":"#94a3b8";
+  const dp=m.value<10?3:0,F=x=>Number(x).toLocaleString("en-US",{maximumFractionDigits:dp,minimumFractionDigits:dp});
+  const L=(e,f)=>lang==="fr"?f:e;
+  return`<div class="cc"><svg viewBox="0 0 ${W} ${H}" aria-hidden="true">
+    <defs><linearGradient id="ccg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d9a441" stop-opacity=".35"/><stop offset="1" stop-color="#d9a441" stop-opacity="0"/></linearGradient></defs>
+    <line x1="${lx}" x2="${lx}" y1="6" y2="${H-22}" class="cc-now"/>
+    ${Mx?`<path d="M${lx},${ly} L${X(last+91*day)},${Y(Mx[1])} L${X(last+91*day)},${Y(Mx[0])} Z" fill="${col(o.medium.dir)}" opacity=".13"/>`:""}
+    ${S?`<path d="M${lx},${ly} L${X(last+14*day)},${Y(S[1])} L${X(last+14*day)},${Y(S[0])} Z" fill="${col(o.short.dir)}" opacity=".32"/>`:""}
+    <path d="${path} L${lx},${H-22} L${X(t0)},${H-22} Z" fill="url(#ccg)"/>
+    <path d="${path}" fill="none" stroke="#d9a441" stroke-width="2.5" stroke-linejoin="round" class="cc-line"/>
+    <circle cx="${lx}" cy="${ly}" r="5" fill="#d9a441" stroke="#fff" stroke-width="2"/>
+    <text x="8" y="${H-6}" class="cc-t">${new Date(t0).toLocaleDateString(loc(),{day:"numeric",month:"short"})}</text>
+    <text x="${lx}" y="${H-6}" class="cc-t" text-anchor="middle">${L("Today","Auj.")}</text>
+    ${Mx?`<text x="${W-8}" y="${H-6}" class="cc-t" text-anchor="end">+3 ${L("months","mois")}</text>`:""}
+  </svg><div class="cc-k"><span><i class="cc-l"></i>${L("Price","Prix")}</span>${S?`<span><i style="background:${col(o.short.dir)};opacity:.55"></i>${L("2-week range","Fourchette 2 sem.")} ${F(S[0])}–${F(S[1])}</span>`:""}${Mx?`<span><i style="background:${col(o.medium.dir)};opacity:.3"></i>${L("3-month range","Fourchette 3 mois")} ${F(Mx[0])}–${F(Mx[1])}</span>`:""}</div></div>`;
+}
 /* Expanded item: the move that matters, why, outlook (2 weeks / 3 months), signposts, what it means for ITE */
 function mkExplain(m){
   const d=m.drivers;if(!d)return"";const o=d.outlook,fr=lang==="fr",L=(e,f,a)=>lang==="ar"?a:fr?f:e,h=m.hist||{};
   const dp=m.value<10?3:m.value<100?2:0,F=v=>Number(v).toLocaleString(lang==="fr"?"fr-FR":"en-US",{maximumFractionDigits:dp,minimumFractionDigits:dp});
   const pc=x=>x==null?"":`<span class="${x>0.05?"up":x<-0.05?"dn":"fl"}">${x>0?"+":""}${fmt(x,1)}%</span>`;
-  const hz=[[L("Day","Jour","يوم"),m.static?null:m.change_pct],[L("1 week","1 sem.","أسبوع"),h.w1],[L("1 month","1 mois","شهر"),h.m1],[L("3 months","3 mois","3 أشهر"),h.m3],[L("1 year","1 an","سنة"),h.y1]].filter(([,x])=>x!=null);
+  const hz=[[L("Day","Jour","يوم"),m.static?null:m.change_pct],[L("1W","1S","أسبوع"),h.w1],[L("1M","1M","شهر"),h.m1],[L("3M","3M","3 أشهر"),h.m3],[L("1Y","1A","سنة"),h.y1]].filter(([,x])=>x!=null);
   const big=[h.m1,h.w1,m.change_pct].find(x=>x!=null)||0;
   const mv=(fr&&d.move_fr)||d.move;
   const why=(fr&&d.fr)||d.en,tags=((fr&&d.tags_fr&&d.tags_fr.length?d.tags_fr:d.tags)||[]).filter(x=>!/no (clear )?(news|trigger)|pas de/i.test(x));
@@ -2176,6 +2225,7 @@ function mkExplain(m){
       ${hz.length?`<div class="xm-z">${hz.map(([k,x])=>`<div><small>${k}</small>${pc(x)}</div>`).join("")}</div>`:""}
       ${pos!=null?`<div class="xm-r"><small>${rl}</small><div class="xm-bar"><i style="left:${pos}%"></i></div><div class="xm-lh"><span>${F(lo)}</span><span>${F(hi)}</span></div></div>`:""}
     </div>
+    ${coneChart(m)}
     ${why?`<div class="xw"><h4>${L("Why it moved","Pourquoi ça bouge","لماذا تحرك")}</h4>${tags.length?`<div class="xw-t">${tags.map(t2=>`<span>${esc(t2)}</span>`).join("")}</div>`:""}<p>${esc(why)}</p>${(d.heads||[]).length?`<details class="xw-s"><summary>${L("Sources","Sources","المصادر")}</summary><ul>${d.heads.map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a> <small>${esc(x.source)}</small></li>`).join("")}</ul></details>`:""}</div>`:""}
     ${o&&(o.short||o.medium)?`<div class="xo"><h4>${L("Where it may go","Où ça peut aller","إلى أين قد يتجه")}</h4><div class="ol">${box(L("Next 2 weeks","2 semaines","أسبوعان"),o.short)}${box(L("Next 3 months","3 mois","3 أشهر"),o.medium)}</div></div>`:""}
     ${o&&(o.watch||[]).length?`<div class="xwt"><h4>${L("Watch for","À surveiller","راقب")}</h4>${o.watch.map(w=>`<div>👁 ${esc(w)}</div>`).join("")}</div>`:""}
@@ -2203,17 +2253,28 @@ function renderMarkets(){
   const st=(B.static_rates||[]).map(r=>({...r,dp:r.dp??2,cost:0,change_pct:0,static:true}));
   const rows=[...B.markets,...st];
   $("#mk").innerHTML=GROUPS.map(g=>{const list=rows.filter(m=>(m.group||"commod")===g);if(!list.length)return"";
-    return`<div class="mgroup" style="--gi:${GROUPS.indexOf(g)}"><h3><span class="gic">${MK_IC[g]||"•"}</span>${t("g_"+g)}</h3><div class="mlist">${list.map(m=>{const e=effect(m);
+    return`<div class="mgroup" id="mkg-${g}" style="--gi:${GROUPS.indexOf(g)}"><h3><span class="gic">${MK_IC[g]||"•"}</span>${t("g_"+g)}</h3><div class="mlist">${list.map(m=>{const e=effect(m);
       const nosp=m.static||!(m.series&&m.series.length>1);const row=`<button class="mrow${tripped(m)?" tripped":""}${open===m.id?" isopen":""}${nosp?" nosp":""}" type="button" data-m="${m.id}" aria-expanded="${open===m.id}">
         <div><div class="nm">${esc(mkName(m))}</div><div class="un">${esc(m.unit)} · ${m.period?esc(m.period):fdate(m.date)}${m.historical?` · <span class="hist">${lang==="ar"?"تاريخي":lang==="fr"?"historique":"historical"}</span>`:""}${!m.historical&&m.date&&(Date.now()-new Date(m.date))/864e5>(m.static?(/^(beac|beac_fpm|beac_fd|pet_\w+)$/.test(m.id)?120:45):/week/i.test((m.period||"")+m.unit)?14:/month|\d{4}/i.test((m.period||"")+m.unit)?45:5)?` <span class="stale">⚠ ${lang==="ar"?"قد لا يكون محدّثًا":lang==="fr"?"peut-être pas à jour":"may be out of date"}</span>`:""}</div></div>
         ${nosp?"":spark(m.series,e)}
         <div class="px"><div class="v">${fmt(m.value,m.dp)}</div><div class="c ${e}${m.static?"":" pill"}">${m.static?esc(t("ref")):(m.change_pct>0?"▲ ":m.change_pct<0?"▼ ":"")+fmt(Math.abs(m.change_pct),2)+"%"}</div></div>${m.drivers&&((lang==="fr"&&m.drivers.fr)||m.drivers.en)?`<div class="mwhy">${((lang==="fr"&&m.drivers.tags_fr&&m.drivers.tags_fr.length?m.drivers.tags_fr:m.drivers.tags)||[]).filter(x=>!/no (clear )?(news|trigger)/i.test(x)).length?`<span class="mtags">${((lang==="fr"&&m.drivers.tags_fr&&m.drivers.tags_fr.length?m.drivers.tags_fr:m.drivers.tags)||[]).filter(x=>!/no (clear )?(news|trigger)/i.test(x)).map(x=>`<i>${esc(x)}</i>`).join("")}</span>`:""}${((lang==="fr"&&m.drivers.move_fr)||m.drivers.move)?`<span class="mmove">${esc((lang==="fr"&&m.drivers.move_fr)||m.drivers.move)}</span>`:""}<b>${lang==="fr"?"Pourquoi :":lang==="ar"?"السبب:":"Why:"}</b> ${esc((lang==="fr"&&m.drivers.fr)||m.drivers.en)}</div>`:m.why&&m.why[lang]?`<div class="mwhy">${m.why.source?`<b>${lang==="ar"?"في الأخبار:":lang==="fr"?"Dans l'actualité :":"In the news:"}</b> ${esc(m.why[lang])} <span>· ${esc(m.why.source)}</span>`:`<b>${Math.abs(m.change_pct)<0.2?"•":m.change_pct>0?"▲":"▼"}</b> ${esc(m.why[lang])}`}</div>`:""}</button>`;
-      const det=open===m.id?`<div class="detail">${mkExplain(m)}${m.static?(m.grade?`<dl class="mdl"><dt>${lang==="fr"?"Produit":lang==="ar"?"المنتج":"Product"}</dt><dd>${esc(m.grade)}</dd><dt>${lang==="fr"?"Région":lang==="ar"?"المنطقة":"Region"}</dt><dd>${esc(m.region||"")}</dd><dt>${lang==="fr"?"Prix":lang==="ar"?"السعر":"Price"}</dt><dd>${m.low?fmt(m.low,0)+"–"+fmt(m.high,0)+" ":""}${esc(m.unit)}${m.currency?" ("+esc(m.currency)+")":""}</dd><dt>${lang==="fr"?"Base":lang==="ar"?"الأساس":"Basis"}</dt><dd>${esc(m.basis||"")}</dd><dt>${lang==="fr"?"Période":lang==="ar"?"الفترة":"Period"}</dt><dd>${esc(m.period||"")}</dd></dl>`:"")+esc(m.note||"")+(m.url?` · <a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.source)} ↗</a>`:""):(!m.drivers&&m.why&&m.why.url?`<div class="mnews">${lang==="fr"?"Dans l'actualité":lang==="ar"?"في الأخبار":"In the news"}: <a href="${esc(m.why.url)}" target="_blank" rel="noopener">${esc(m.why[lang]||m.why.en)} ↗</a></div>`:"")+(m.series&&m.series.length>1?`<div>${t("chart")}</div>${spark(m.series,e,600,90).replace("<svg",'<svg style="width:100%;height:90px"')}`:"")+`
+      const det=open===m.id?`<div class="detail">${mkExplain(m)}${m.static?(m.grade?`<dl class="mdl"><dt>${lang==="fr"?"Produit":lang==="ar"?"المنتج":"Product"}</dt><dd>${esc(m.grade)}</dd><dt>${lang==="fr"?"Région":lang==="ar"?"المنطقة":"Region"}</dt><dd>${esc(m.region||"")}</dd><dt>${lang==="fr"?"Prix":lang==="ar"?"السعر":"Price"}</dt><dd>${m.low?fmt(m.low,0)+"–"+fmt(m.high,0)+" ":""}${esc(m.unit)}${m.currency?" ("+esc(m.currency)+")":""}</dd><dt>${lang==="fr"?"Base":lang==="ar"?"الأساس":"Basis"}</dt><dd>${esc(m.basis||"")}</dd><dt>${lang==="fr"?"Période":lang==="ar"?"الفترة":"Period"}</dt><dd>${esc(m.period||"")}</dd></dl>`:"")+esc(m.note||"")+(m.url?` · <a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.source)} ↗</a>`:""):(!m.drivers&&m.why&&m.why.url?`<div class="mnews">${lang==="fr"?"Dans l'actualité":lang==="ar"?"في الأخبار":"In the news"}: <a href="${esc(m.why.url)}" target="_blank" rel="noopener">${esc(m.why[lang]||m.why.en)} ↗</a></div>`:"")+(!m.drivers&&m.series&&m.series.length>1?`<div>${t("chart")}</div>${spark(m.series,e,600,90).replace("<svg",'<svg style="width:100%;height:90px"')}`:"")+`
         <div class="share" style="padding:0"><button class="btn" type="button" data-alert="${m.id}">${alerts[m.id]?`${t("alert")} ${alerts[m.id].dir==="above"?">":"<"} ${fmt(alerts[m.id].v,m.dp)}`:t("setalert")}</button>${m.url?`<a class="btn" href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.source)} ↗</a>`:""}</div>`}</div>`:"";
       return row+det;}).join("")}</div></div>`;}).join("");
 
+  { const G2=GROUPS.filter(g=>rows.some(m=>(m.group||"commod")===g));
+    $("#mk").insertAdjacentHTML("afterbegin",`<div class="mk-jump" id="mk-jump">${G2.map(g=>{const l=rows.filter(m=>(m.group||"commod")===g&&!m.static&&isFinite(m.change_pct));const av=l.length?l.reduce((a,m)=>a+m.change_pct,0)/l.length:0;return`<button type="button" data-jump="${g}" class="${av>0.05?"up":av<-0.05?"dn":"fl"}"><span>${MK_IC[g]||"•"}</span>${t("g_"+g)}</button>`;}).join("")}</div>`); }
   $("#mk").insertAdjacentHTML("beforeend",quotesHTML());
-  document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{open=open===b.dataset.m?null:b.dataset.m;renderMarkets();});
+  document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{
+    // keep the tapped row exactly where it was on screen, whatever opens or closes above it
+    const id=b.dataset.m,top=b.getBoundingClientRect().top;
+    open=open===id?null:id;renderMarkets();
+    const nb=document.querySelector(`[data-m="${CSS.escape(id)}"]`);
+    if(nb){const d=nb.getBoundingClientRect().top-top;if(Math.abs(d)>1)window.scrollBy({top:d,left:0,behavior:"instant"});}
+  });
+  // section shortcuts (stick just under the header)
+  { const hd=document.querySelector("header"); if(hd&&getComputedStyle(hd).position!=="static") document.documentElement.style.setProperty("--mk-top",hd.offsetHeight+"px"); else document.documentElement.style.setProperty("--mk-top","0px"); }
+  document.querySelectorAll("#mk-jump [data-jump]").forEach(b=>b.onclick=()=>{const g=document.getElementById("mkg-"+b.dataset.jump);if(g){const y=g.getBoundingClientRect().top+window.scrollY-(document.querySelector("header")?.offsetHeight||0)-60;window.scrollTo({top:y,behavior:"smooth"});}});
   document.querySelectorAll("[data-alert]").forEach(b=>b.onclick=e=>{e.stopPropagation();openSheet(b.dataset.alert);});
   bindQuotes();
 }

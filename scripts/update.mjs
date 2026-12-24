@@ -72,7 +72,7 @@ async function price0(m) {
     id: m.id, group: m.group, name: m.name, unit: m.unit, dp: m.dp, cost: m.cost,
     value: last[1], prev: prev[1], date: last[0],
     change_pct: (last[1] / prev[1] - 1) * 100,
-    series: series.slice(-22), hist: histStats(series),
+    series: series.slice(-22), long: series.slice(-90).map(p => [p[0], +(+p[1]).toPrecision(6)]), hist: histStats(series),
     source: "Yahoo Finance", url: `https://finance.yahoo.com/quote/${encodeURIComponent(m.ticker)}`
   };
 }
@@ -994,9 +994,12 @@ try {
     const h = m.hist || {};
     for (const [k, days] of [["w1", 7], ["m1", 30], ["m3", 91]]) if (h[k] == null) { const v = ch(days); if (v != null) h[k] = v; }
     const last90 = L.filter(p => Date.now() - new Date(p[0]) <= 91 * 864e5);
-    if (last90.length >= 3) { const hi = last90.reduce((a, b) => b[1] > a[1] ? b : a), lo = last90.reduce((a, b) => b[1] < a[1] ? b : a); h.hi3m = hi[1]; h.hi3m_date = hi[0]; h.lo3m = lo[1]; h.lo3m_date = lo[0]; }
-    else if ((m.series || []).length > 5) { const S = m.series.slice(-63), hi = S.reduce((a, b) => b[1] > a[1] ? b : a), lo = S.reduce((a, b) => b[1] < a[1] ? b : a); h.hi3m = hi[1]; h.hi3m_date = hi[0]; h.lo3m = lo[1]; h.lo3m_date = lo[0]; }
+    const span = L.length ? (Date.now() - new Date(L[0][0])) / 864e5 : 0;
+    if (m.long && m.long.length >= 40) { const S = m.long.slice(-63), hi = S.reduce((a, b) => b[1] > a[1] ? b : a), lo = S.reduce((a, b) => b[1] < a[1] ? b : a); h.hi3m = hi[1]; h.hi3m_date = hi[0]; h.lo3m = lo[1]; h.lo3m_date = lo[0]; }
+    else if (span >= 30 && last90.length >= 3) { const hi = last90.reduce((a, b) => b[1] > a[1] ? b : a), lo = last90.reduce((a, b) => b[1] < a[1] ? b : a); h.hi3m = hi[1]; h.hi3m_date = hi[0]; h.lo3m = lo[1]; h.lo3m_date = lo[0]; }
+    else if (false) { const S = m.series.slice(-63), hi = S.reduce((a, b) => b[1] > a[1] ? b : a), lo = S.reduce((a, b) => b[1] < a[1] ? b : a); h.hi3m = hi[1]; h.hi3m_date = hi[0]; h.lo3m = lo[1]; h.lo3m_date = lo[0]; }
     if (Object.keys(h).length) m.hist = h;
+    if (!m.long && L.length >= 3) m.long = L.slice(-90);
   }
   await fs.writeFile(HF, JSON.stringify(HJ));
 } catch (e) { log.push("history: " + e.message); }
