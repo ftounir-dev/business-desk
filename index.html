@@ -1206,7 +1206,7 @@ footer{color:var(--muted);font-size:.76rem;padding:30px 0 0}
   #sixty .tc.lead:not(.sub){grid-column:1/-1}#sixty .tc.lead:not(.sub) .tc-lv{min-height:380px}
   #sixty .tc.lead:not(.sub) .tc-lt h3{font-size:2rem}
   /* Markets */
-  #mk{display:grid;grid-template-columns:repeat(2,1fr);gap:0 22px;align-items:start}
+  #mk{display:block}
   #mk>.drv,#mk>.qbox,#mk>.qwrap,#mk>:last-child{grid-column:1/-1}
   .drv-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));overflow:visible}
   .drv-c{max-width:none;flex:none}
@@ -1376,7 +1376,7 @@ footer{color:var(--muted);font-size:.76rem;padding:30px 0 0}
 .vid video{display:block;width:100%;aspect-ratio:16/9;background:#000}
 @media(min-width:1024px){.vid{max-width:760px}}
 /* ===== Expanded market item: one clean, pro reading layout (adapts to the panel's own width) ===== */
-.detail .xpl{container-type:inline-size;gap:22px;color:var(--text)}
+.detail{container-type:inline-size}.detail .xpl{gap:22px;color:var(--text)}
 .detail .xpl h4,.detail .rec-h{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .detail .xpl h4::after,.detail .rec-h::after{content:"";flex:1;height:1px;background:var(--line)}
 .detail .rec-h::before{display:none}
@@ -1431,6 +1431,23 @@ footer{color:var(--muted);font-size:.76rem;padding:30px 0 0}
 :root[data-theme="dark"] .detail .ol-b.dn .ol-d,:root[data-theme="dark"] .detail .ol-b.dn .ol-base b{color:#f87171}:root[data-theme="dark"] .detail .ol-b.up .ol-d,:root[data-theme="dark"] .detail .ol-b.up .ol-base b{color:#4ade80}
 :root[data-theme="dark"] .detail .xw-p .xc b.up{color:#4ade80}:root[data-theme="dark"] .detail .xw-p .xc b.dn{color:#f87171}
 .vid-o{display:block;padding:9px 14px;font-size:.76rem;color:#9aa6bd;text-decoration:none;border-top:1px solid rgba(255,255,255,.06)}
+@media (min-width:1024px){
+  #mk .mgroup{margin-top:26px}
+  #mk .mgroup>h3{margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line);font-size:.78rem}
+  #mk .mlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));grid-auto-flow:row dense;gap:12px;background:none;border:0;border-radius:0;box-shadow:none;overflow:visible}
+  #mk .mrow{border:1px solid var(--line)!important;border-radius:14px;background:var(--surface);align-items:start;padding:14px 16px;transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease}
+  #mk .mrow:hover{border-color:color-mix(in srgb,#d9a441 55%,var(--line))!important;transform:translateY(-1px);box-shadow:0 6px 18px rgba(0,0,0,.12)}
+  #mk .mrow .mwhy{grid-column:1/-1;margin-top:4px}
+  #mk .mrow.isopen{border-color:#d9a441!important;box-shadow:0 0 0 1px #d9a441}
+  #mk .mlist>.detail{grid-column:1/-1;border:1px solid color-mix(in srgb,#d9a441 55%,var(--line));border-radius:16px;padding:20px 22px}
+}
+/* wide panel (laptop): numbers + chart on the left, the explanation on the right, outlook and decisions below */
+@container (min-width:880px){
+  .detail .xpl{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-areas:"xm xw" "cc xw" "xo xo" "xwt rec" "n n";grid-template-rows:auto 1fr auto auto auto;column-gap:28px;align-items:start}
+  .detail .xpl>.xm{grid-area:xm}.detail .xpl>.cc{grid-area:cc}.detail .xpl>.xw{grid-area:xw}.detail .xpl>.xo{grid-area:xo}
+  .detail .xpl>.xwt{grid-area:xwt}.detail .xpl>.rec{grid-area:rec}.detail .xpl>.xpl-n{grid-area:n}
+  .detail .xpl>.rec .rec-g{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -2322,8 +2339,8 @@ function coneChart(m){
   const S=rg(o.short),Mx=rg(o.medium);
   const t=P.map(p=>new Date(p[0]).getTime()),v=P.map(p=>p[1]);
   const end=last+(S?14:1)*day;
-  let lo=Math.min(...v,...(S||[])),hi=Math.max(...v,...(S||[]));const pad=(hi-lo)*.1||Math.abs(hi)*.01||1;lo-=pad;hi+=pad;
-  const W=600,H=200,X=x=>8+(x-from)/(end-from)*(W-16),Y=y=>10+(hi-y)/(hi-lo)*(H-34);
+  let lo=Math.min(...v,...(S||[]),...(Mx||[])),hi=Math.max(...v,...(S||[]),...(Mx||[]));const pad=(hi-lo)*.1||Math.abs(hi)*.01||1;lo-=pad;hi+=pad;
+  const W=600,H=200,X=x=>8+(x-from)/(end-from)*(W-40),Y=y=>10+(hi-y)/(hi-lo)*(H-34);
   const path=P.map((p,i)=>`${i?"L":"M"}${X(t[i]).toFixed(1)},${Y(v[i]).toFixed(1)}`).join("");
   const lx=X(last),ly=Y(v[v.length-1]),fx=X(t[0]);
   const col=c=>/up/i.test(c)?"#16a34a":/down/i.test(c)?"#dc2626":"#94a3b8";
@@ -2334,7 +2351,8 @@ function coneChart(m){
     <defs><linearGradient id="ccg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d9a441" stop-opacity=".35"/><stop offset="1" stop-color="#d9a441" stop-opacity="0"/></linearGradient></defs>
     ${[0.25,0.5,0.75].map(k=>`<line x1="8" x2="${W-8}" y1="${10+(H-34)*k}" y2="${10+(H-34)*k}" stroke="currentColor" opacity=".07"/>`).join("")}
     <line x1="${lx}" x2="${lx}" y1="6" y2="${H-22}" class="cc-now"/>
-    ${S?`<path d="M${lx},${ly} L${X(last+14*day)},${Y(S[1])} L${X(last+14*day)},${Y(S[0])} Z" fill="${col(o.short.dir)}" opacity=".28"/>`:""}
+    ${S?`<path d="M${lx},${ly} L${X(last+14*day)},${Y(S[1])} L${X(last+14*day)},${Y(S[0])} Z" fill="${col(o.short.dir)}" opacity=".35"/>`:""}
+    ${Mx?`<g stroke="#60a5fa" stroke-width="3" stroke-linecap="round" fill="none"><line x1="${W-14}" x2="${W-14}" y1="${Y(Mx[1])}" y2="${Y(Mx[0])}"/><line x1="${W-20}" x2="${W-8}" y1="${Y(Mx[1])}" y2="${Y(Mx[1])}"/><line x1="${W-20}" x2="${W-8}" y1="${Y(Mx[0])}" y2="${Y(Mx[0])}"/></g>`:""}
     <path d="${path} L${lx},${H-22} L${fx},${H-22} Z" fill="url(#ccg)"/>
     <path d="${path}" fill="none" stroke="#d9a441" stroke-width="2.5" stroke-linejoin="round" class="cc-line"/>
     ${P.length<=20?P.map((p,i)=>`<circle cx="${X(t[i]).toFixed(1)}" cy="${Y(v[i]).toFixed(1)}" r="2.6" fill="#d9a441"/>`).join(""):""}
@@ -2343,7 +2361,7 @@ function coneChart(m){
     ${short?`<text x="${fx}" y="${H-6}" class="cc-t" text-anchor="middle">${L("data from","données depuis","البيانات منذ")} ${dt(t[0])}</text>`:""}
     <text x="${lx}" y="${H-6}" class="cc-t" text-anchor="middle">${L("Today","Auj.","اليوم")}</text>
     ${S?`<text x="${W-8}" y="${H-6}" class="cc-t" text-anchor="end">+2 ${L("weeks","sem.","أسابيع")}</text>`:""}
-  </svg><div class="cc-k"><span><i class="cc-l"></i>${L("Price","Prix","السعر")}</span>${S?`<span><i style="background:${col(o.short.dir)};opacity:.55"></i>${L("2-week range","Fourchette 2 sem.","نطاق أسبوعين")} ${F(S[0])}–${F(S[1])}</span>`:""}${Mx?`<span><i style="background:${col(o.medium.dir)};opacity:.3"></i>${L("3-month range","Fourchette 3 mois","نطاق 3 أشهر")} ${F(Mx[0])}–${F(Mx[1])}</span>`:""}</div></div>`;
+  </svg><div class="cc-k"><span><i class="cc-l"></i>${L("Price","Prix","السعر")}</span>${S?`<span><i style="background:${col(o.short.dir)};opacity:.7;clip-path:polygon(0 50%,100% 0,100% 100%)"></i>${L("2-week range","Fourchette 2 sem.","نطاق أسبوعين")} ${F(S[0])}–${F(S[1])}</span>`:""}${Mx?`<span><i style="background:#60a5fa;width:4px;height:12px"></i>${L("3-month range","Fourchette 3 mois","نطاق 3 أشهر")} ${F(Mx[0])}–${F(Mx[1])}</span>`:""}</div></div>`;
 }
 /* Expanded item: the move that matters, why, outlook (2 weeks / 3 months), signposts, what it means for ITE */
 function mkExplain(m){
@@ -2410,6 +2428,7 @@ function mkCols(){
   const mk=document.getElementById("mk");if(!mk)return;
   mk.querySelectorAll(":scope>.mk-col").forEach(c=>{while(c.firstChild)mk.insertBefore(c.firstChild,c);c.remove();});
   mk.classList.remove("cols2","cols3");
+  return;   // web now uses full-width groups with tiles (see the 1024px styles)
   if(!matchMedia("(min-width:1024px)").matches)return;
   const g=id=>document.getElementById("mkg-"+id),three=matchMedia("(min-width:1600px)").matches;
   const plan=three?[["fx","rates"],["commod","food"],["pack"]]:[["fx","commod","rates"],["food","pack"]];
