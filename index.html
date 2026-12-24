@@ -1345,7 +1345,7 @@ footer{color:var(--muted);font-size:.76rem;padding:30px 0 0}
 .ol-k i{display:inline-block;vertical-align:middle;margin-right:4px}.ol-k .k-r{width:14px;height:7px;border-radius:4px;background:color-mix(in srgb,var(--muted) 45%,transparent)}.ol-k .k-b{width:3px;height:11px;background:var(--text)}.ol-k .k-n{width:9px;height:9px;border-radius:50%;background:#d9a441}
 :root[data-theme="dark"] .ol-cf.medium{color:#f2c86b}:root[data-theme="dark"] .ol-cf.high{color:#86efac}
 .rec{margin-top:14px}.rec-h{display:flex;align-items:center;gap:8px;font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#b07d1c;margin:0 0 8px}.rec-h::before{content:"";width:14px;height:2px;background:#d9a441;border-radius:2px}
-.rec-g{display:grid;grid-template-columns:1fr;gap:8px}@media(min-width:620px){.rec-g{grid-template-columns:1fr 1fr}}
+.rec-g{display:grid;grid-template-columns:1fr;gap:8px}
 .rec-i{border-radius:12px;padding:12px 14px;background:color-mix(in srgb,var(--c) 6%,var(--surface));border:1px solid color-mix(in srgb,var(--c) 28%,transparent);border-left:3px solid var(--c);text-align:left}
 .rec-i.pr{--c:#0ea5a4}.rec-i.fi{--c:#d9a441}
 .rec-l{font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c);margin:0 0 5px}
@@ -1375,6 +1375,61 @@ footer{color:var(--muted);font-size:.76rem;padding:30px 0 0}
 .vid-k{font-size:.74rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#ff9a3d}.vid-m{font-size:.76rem;color:#9aa6bd}
 .vid video{display:block;width:100%;aspect-ratio:16/9;background:#000}
 @media(min-width:1024px){.vid{max-width:760px}}
+/* ===== Expanded market item: one clean, pro reading layout (adapts to the panel's own width) ===== */
+.detail .xpl{container-type:inline-size;gap:22px;color:var(--text)}
+.detail .xpl h4,.detail .rec-h{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.detail .xpl h4::after,.detail .rec-h::after{content:"";flex:1;height:1px;background:var(--line)}
+.detail .rec-h::before{display:none}
+.detail .xwh{display:none}
+/* move panel */
+.detail .xm{padding:16px 18px;border-radius:14px}
+.detail .xm-h{font-size:1.08rem;line-height:1.35}
+.detail .xm-z{gap:8px}.detail .xm-z div{padding:8px 4px;border-radius:10px}
+/* chart */
+.detail .cc{padding:12px 12px 10px;border-radius:14px}
+.detail .cc-h{font-size:.78rem}
+.detail .cc-k{gap:4px 14px;font-size:.72rem}
+/* why it moved */
+.detail .xw-p{margin:0;display:grid;gap:0}
+.detail .xw-p li{display:grid;grid-template-columns:16px 1fr;gap:4px 10px;align-items:start;padding:11px 0;font-size:.9rem;line-height:1.5}
+.detail .xw-p li+li{border-top:1px solid var(--line)}
+.detail .xw-p li>i{font-size:.72rem;padding-top:4px;text-align:center}
+.detail .xwg{display:inline-block;min-width:0;margin-right:6px;padding:1px 7px;border-radius:6px;font-size:.72rem;line-height:1.5;vertical-align:1px;background:color-mix(in srgb,#d9a441 16%,transparent);color:#b07d1c}
+:root[data-theme="dark"] .detail .xwg{color:#f2c86b}
+.detail .xw-p .xs{margin-top:5px;gap:4px 12px}.detail .xw-p .xs a{font-size:.7rem;border:0;color:var(--muted)}.detail .xw-p .xs a::before{content:"↗ ";opacity:.7}
+/* correlation: a compact data block */
+.detail .xw-p li.co{margin:6px 0;padding:12px 14px;border:0;border-radius:12px;background:color-mix(in srgb,#0ea5a4 7%,var(--sunk))}
+.detail .xw-p li.co+li{border-top:0}
+.detail .xw-p .xcs{display:grid;gap:0;margin-top:8px;font-variant-numeric:tabular-nums}
+.detail .xw-p .xc{display:grid;grid-template-columns:minmax(90px,1.3fr) 52px 72px 1.6fr;gap:8px;align-items:baseline;padding:5px 0;border-top:1px dashed color-mix(in srgb,var(--muted) 30%,transparent);font-size:.76rem}
+.detail .xw-p .xc b{font-weight:600;color:var(--text)}
+@container (max-width:420px){.detail .xw-p .xc{grid-template-columns:1fr 42px 62px 74px;gap:6px}}
+/* bottom line: a callout, not a bullet */
+.detail .xw-p li.bl{margin-top:8px;padding:12px 14px;border:0;border-radius:12px;border-left:3px solid #d9a441;background:color-mix(in srgb,#d9a441 10%,var(--surface));grid-template-columns:1fr}
+.detail .xw-p li.bl>i{display:none}
+.detail .xw-p li.bl+li{border-top:0}
+.detail .xw-t{margin:12px 0 4px}
+.detail .xw-s{margin-top:4px}
+/* outlook cards: side by side when there is room */
+.detail .ol{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@container (max-width:460px){.detail .ol{grid-template-columns:1fr}}
+.detail .ol-b{padding:14px;border-radius:14px;gap:8px}
+.detail .ol-b p{font-size:.82rem;line-height:1.5;color:var(--text);opacity:.9}
+.detail .ol-k{margin-top:8px}
+/* watch for: a plain checklist */
+.detail .xwt div{margin:0;padding:9px 2px;border-radius:0;background:none;border-top:1px solid var(--line);font-size:.88rem}
+.detail .xwt div:first-of-type{border-top:0}
+/* recommendation */
+.detail .rec{margin-top:0}
+.detail .rec-g{grid-template-columns:1fr 1fr;gap:10px}
+@container (max-width:520px){.detail .rec-g{grid-template-columns:1fr}}
+.detail .rec-i{padding:14px 16px;border-radius:12px}
+.detail .rec-i p{font-size:.9rem;line-height:1.5}
+.detail .xpl-n{font-size:.68rem;opacity:.8}
+.detail .xw-p .xc{grid-template-columns:minmax(100px,1.4fr) 56px 80px 1fr}@container (max-width:420px){.detail .xw-p .xc{grid-template-columns:1fr 42px 62px 74px!important;gap:6px}}.detail .xw-p .xc>span{text-align:right}.detail .xw-p .xc b.up{color:#16a34a}.detail .xw-p .xc b.dn{color:#dc2626}
+.detail .xw-p .xc em{font-style:normal;font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+:root[data-theme="dark"] .detail .ol-b.dn .ol-d,:root[data-theme="dark"] .detail .ol-b.dn .ol-base b{color:#f87171}:root[data-theme="dark"] .detail .ol-b.up .ol-d,:root[data-theme="dark"] .detail .ol-b.up .ol-base b{color:#4ade80}
+:root[data-theme="dark"] .detail .xw-p .xc b.up{color:#4ade80}:root[data-theme="dark"] .detail .xw-p .xc b.dn{color:#f87171}
 </style>
 </head>
 <body>
@@ -2253,7 +2308,7 @@ function srcChips(d,src){const H=d.heads||[];const L=(src||[]).map(k=>H[k-1]).fi
 /* correlation with related markets, computed from daily prices */
 function corrLi(d,fr){const C=d.corr_data||[];if(!C.length&&!d.corr)return"";const t=d.corr,X=(e,f,a)=>lang==="ar"?a:lang==="fr"?f:e;
   const word=r=>Math.abs(r)>=.6?X("strong","forte","قوية"):Math.abs(r)>=.3?X("moderate","moyenne","متوسطة"):X("weak","faible","ضعيفة");
-  const rows=C.map(c=>`<span class="xc"><b>${esc(c.name)}</b> ${c.r>0?"+":""}${c.r.toFixed(2)} <em>${word(c.r)}</em> · ${X("1M","1 mois","شهر")} ${c.m1a>0?"+":""}${c.m1a}% ${X("vs","contre","مقابل")} ${c.m1b>0?"+":""}${c.m1b}%</span>`).join("");
+  const rows=C.map(c=>`<span class="xc"><b>${esc(c.name)}</b> ${c.r>0?"+":""}${c.r.toFixed(2)} <em>${word(c.r)}</em><span>${X("1M","1 mois","شهر")} <b class="${c.m1b>=0?"up":"dn"}">${c.m1b>0?"+":""}${c.m1b}%</b></span></span>`).join("");
   return`<li class="co"><i>⇄</i><span><b>${X("Correlation","Corrélation","الارتباط")}:</b> ${t?esc(t):X("of daily price moves over 90 days.","calculée sur les prix quotidiens (90 jours).","محسوب من الأسعار اليومية (90 يوماً).")}${srcChips(d,d.corr_src)}${rows?`<span class="xcs">${rows}</span>`:""}</span></li>`;}
 function coneChart(m){
   // 15 days of price history, then the 2-week outlook on the same time scale
