@@ -607,6 +607,8 @@ async function writeWidgetFeed(B) {
       id: m.id, name: SHORT[m.id] || m.name, unit: m.unit, dp: m.dp ?? (m.value < 10 ? 4 : m.value < 1000 ? 2 : 0),
       value: +(+m.value).toPrecision(7), chg: isFinite(m.change_pct) ? +(+m.change_pct).toFixed(2) : null,
       spark: (m.long || m.series || []).slice(-15).map(p => +(+p[1]).toPrecision(6)) }));
+    const eu = mk.find(m => m.id === "eurusd"), xa = mk.find(m => m.id === "usdxaf");   // XAF is fixed to the euro: USD/XAF = 655.957 / EUR/USD
+    if (eu && xa && xa.spark.length < eu.spark.length) xa.spark = eu.spark.map(v => +(655.957 / v).toPrecision(6));
     const st = ((B.summary && B.summary.en) || []).slice(0, 9).map(x => ({ title: String(x.short || x.title || "").slice(0, 140), cat: x.cat || "", source: x.source || "", url: /^https:\/\//.test(x.url || "") ? x.url : "" }));
     await fs.writeFile(path.join(ROOT, "data", "widget.json"), JSON.stringify({ at: B.prices_at || B.generated_at || new Date().toISOString(), edition: B.edition || "", markets: mk, stories: st }));
   } catch (e) { console.log("widget feed: " + e.message); }
