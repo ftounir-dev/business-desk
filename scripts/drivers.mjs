@@ -33,7 +33,7 @@ const ids = Object.keys(DQ).filter(id => item(B, id));
 const prev = Object.fromEntries(ids.map(id => [id, item(P, id) && item(P, id).drivers]).filter(([, d]) => d));
 
 const force = process.argv.includes("--force");
-const stale = force || ids.some(id => { const p = prev[id], m = item(B, id); return !p || !p.outlook || Date.now() - new Date(p.at || 0) > 6 * 36e5 || (p.chg != null && Math.abs((m.change_pct || 0) - p.chg) > 1); });
+const stale = force || ids.some(id => { const p = prev[id], m = item(B, id); return !p || !p.outlook || p.move === undefined || Date.now() - new Date(p.at || 0) > 6 * 36e5 || (p.chg != null && Math.abs((m.change_pct || 0) - p.chg) > 1); });
 if (!stale) { for (const id of ids) item(B, id).drivers = prev[id]; await fs.writeFile(FILE, JSON.stringify(B, null, 1)); log("still fresh, kept"); process.exit(0); }
 
 // ---- Headlines ----
@@ -87,21 +87,29 @@ function loose(t) {
   return out;
 }
 const fmtItem = (id) => { const m = item(B, id); return `${m.name}: ${m.value ?? ((m.low ?? "") + "-" + (m.high ?? ""))} ${m.unit || ""}${id.startsWith("s:") ? " (reference rate)" : `, day ${(m.change_pct || 0) > 0 ? "+" : ""}${(m.change_pct || 0).toFixed(2)}%`} (${m.period || m.date || ""})`; };
+// Moves over several horizons, with the level they started from, so the "why" covers weeks, not just the last day
+const movesOf = (id) => {
+  const m = item(B, id), h = m.hist || {}, v = m.value; if (!isFinite(v)) return "";
+  const from = (pct) => pct == null ? "" : ` (from about ${(v / (1 + pct / 100)).toLocaleString("en-US", { maximumFractionDigits: v < 10 ? 3 : 0 })})`;
+  const parts = [["1 week", h.w1], ["1 month", h.m1], ["3 months", h.m3], ["1 year", h.y1]].filter(([, x]) => x != null).map(([k, x]) => `${k} ${x > 0 ? "+" : ""}${x}%${from(x)}`);
+  if (h.hi3m != null) parts.push(`3-month high ${h.hi3m.toLocaleString("en-US", { maximumFractionDigits: v < 10 ? 3 : 0 })} (${h.hi3m_date}), low ${h.lo3m.toLocaleString("en-US", { maximumFractionDigits: v < 10 ? 3 : 0 })} (${h.lo3m_date})`);
+  return parts.length ? "Moves: " + parts.join(" · ") : "";
+};
 const chunks = []; for (let i = 0; i < ids.length; i += 7) chunks.push(ids.slice(i, i + 7));
 
 const WHY = {};
 for (const ch of chunks) {
   try {
-    const t = await llm(`You explain to a CFO in Brazzaville (who buys PET resin and edible oils, pays suppliers in USD/EUR and earns in XAF) what is driving these prices right now. For each item, using ONLY the headlines given for it, name the main triggers and which way they push. Reference rates (ids starting with s:) change rarely: say what sets them and whether anything in the headlines could move them. If the headlines do not explain the move, say plainly "No clear trigger in today's news". Never invent facts or numbers.
-${ch.map(id => `\n[${id}] ${fmtItem(id)}${DQ[id][1] ? "\nNote: " + DQ[id][1] : ""}\nHeadlines:\n${(H[id] || []).map(h => `- ${h.title} (${h.source}, ${h.date.slice(0, 10)})`).join("\n") || "- none"}`).join("\n")}
+    const t = await llm(`You explain to a CFO in Brazzaville (who buys PET resin and edible oils, pays suppliers in USD/EUR and earns in XAF) what is driving these prices right now. Look at the whole picture, not only the last day: when the price has moved a lot over the past weeks or month (more than about 3%), explain that bigger move first (e.g. "down 6% in a month, from about 1,500 to 1,400"), then the day. For each item, using ONLY the headlines given for it, name the main triggers and which way they push. Reference rates (ids starting with s:) change rarely: say what sets them and whether anything in the headlines could move them. If the headlines do not explain the move, say plainly "No clear trigger in today's news". Never invent facts or numbers.
+${ch.map(id => `\n[${id}] ${fmtItem(id)}${movesOf(id) ? "\n" + movesOf(id) : ""}${DQ[id][1] ? "\nNote: " + DQ[id][1] : ""}\nHeadlines:\n${(H[id] || []).map(h => `- ${h.title} (${h.source}, ${h.date.slice(0, 10)})`).join("\n") || "- none"}`).join("\n")}
 
-Return ONLY JSON with these keys: ${ch.join(", ")}. Each: {"en": "1-2 sentences, max 40 words", "fr": "same in French", "tags": ["2-3 very short driver labels"], "tags_fr": ["same in French"]}`, 4000);
+Return ONLY JSON with these keys: ${ch.join(", ")}. Each: {"move": "the move that matters, max 12 words, with numbers, e.g. Down 6.5% in a month, from ~1,500 to 1,402", "move_fr": "same in French", "en": "1-2 sentences, max 40 words: why", "fr": "same in French", "tags": ["2-3 very short driver labels"], "tags_fr": ["same in French"]}`, 4500);
     Object.assign(WHY, loose(t));
   } catch (e) { log("why: " + e.message.slice(0, 120)); }
 }
 for (const id of ids) {
   const m = item(B, id), a = WHY[id], p = prev[id];
-  m.drivers = a && a.en ? { at: new Date().toISOString(), chg: m.change_pct ?? null, en: String(a.en).trim(), fr: String(a.fr || "").trim(), tags: (a.tags || []).slice(0, 3).map(String), tags_fr: (a.tags_fr || []).slice(0, 3).map(String) }
+  m.drivers = a && a.en ? { at: new Date().toISOString(), chg: m.change_pct ?? null, move: String(a.move || "").trim(), move_fr: String(a.move_fr || "").trim(), en: String(a.en).trim(), fr: String(a.fr || "").trim(), tags: (a.tags || []).slice(0, 3).map(String), tags_fr: (a.tags_fr || []).slice(0, 3).map(String) }
     : p && Date.now() - new Date(p.at || 0) < 36 * 36e5 ? { ...p } : { at: new Date().toISOString(), chg: m.change_pct ?? null, en: "", fr: "", tags: [], tags_fr: [] };
   m.drivers.heads = (H[id] || []).slice(0, 3).map(h => ({ title: h.title, source: h.source, url: h.url, date: h.date }));
   if (!m.drivers.heads.length && p && p.heads) m.drivers.heads = p.heads;
@@ -112,23 +120,23 @@ for (const ch of chunks) {
   try {
     const facts = ch.map(id => { const m = item(B, id), h = m.hist || {};
       return `\n[${id}] ${fmtItem(id)}
-History: ${m.hist ? `1w ${h.w1}% · 1m ${h.m1}% · 3m ${h.m3}% · 6m ${h.m6}% · 1y ${h.y1}%${h.y2 != null ? " · 2y " + h.y2 + "%" : ""} · 52-week range ${h.lo52} (${h.lo52_date}) to ${h.hi52} (${h.hi52_date}) · MA20 ${h.ma20} · MA50 ${h.ma50} · MA200 ${h.ma200} · annualised volatility ${h.vol_ann}%` : (m.series && m.series.length > 2 ? "recent closes: " + m.series.slice(-10).map(p => p[1]).join(", ") : "no history in the feed")}
+${movesOf(id)}
+History: ${m.hist && m.hist.ma50 != null ? `1w ${h.w1}% · 1m ${h.m1}% · 3m ${h.m3}% · 6m ${h.m6}% · 1y ${h.y1}%${h.y2 != null ? " · 2y " + h.y2 + "%" : ""} · 52-week range ${h.lo52} (${h.lo52_date}) to ${h.hi52} (${h.hi52_date}) · MA20 ${h.ma20} · MA50 ${h.ma50} · MA200 ${h.ma200} · annualised volatility ${h.vol_ann}%` : (m.series && m.series.length > 2 ? "recent closes: " + m.series.slice(-10).map(p => p[1]).join(", ") : "no history in the feed")}
 ${DQ[id][1] ? "Note: " + DQ[id][1] + "\n" : ""}Today's drivers: ${m.drivers.en || "none found"}
 Headlines: ${(H[id] || []).slice(0, 4).map(x => x.title).join(" | ") || "none"}`; }).join("\n");
     const t = await llm(`You are an independent markets analyst with the judgement of a seasoned CFO and commodity/FX trader. Your reader is the CFO of a beverage and FMCG manufacturer in Brazzaville (Republic of Congo): he pays suppliers in USD and EUR, earns in XAF (pegged to the euro), buys PET resin, sugar and edible oils, and watches Brent as a guide to freight and energy costs.
 For each item, using the history figures, today's drivers and headlines, and what you know of how this market behaves (seasonality, cycles, central-bank and OPEC patterns, mean reversion after extremes, momentum when price is above or below its 50- and 200-day averages, typical volatility), write:
-- a plain-language explanation anyone can follow: what this price is, what has been moving it lately, and what it means for his business;
 - an outlook for the next 2 weeks and the next 3 months: direction (up, down or sideways), a likely range in the item's own unit sized to its volatility, your confidence (low, medium or high), and the reason that decides it;
 - 2-3 signposts that would change the view;
 - one practical consideration for his treasury or purchasing (e.g. buy forward, wait, hedge, lock a contract), never an order.
 Be honest about uncertainty and never invent news. If history is missing, base the outlook on fundamentals and lower your confidence.
 ${facts}
 
-Return ONLY JSON with these keys: ${ch.join(", ")}. Each: {"simple": "3-5 short sentences", "short": {"dir": "up|down|sideways", "range": "e.g. 1.060-1.085", "conf": "low|medium|high", "why": "max 25 words"}, "medium": {"dir": "...", "range": "...", "conf": "...", "why": "max 25 words"}, "watch": ["...", "..."], "action": "max 30 words"}`, 6000);
+Return ONLY JSON with these keys: ${ch.join(", ")}. Each: {"short": {"dir": "up|down|sideways", "range": "e.g. 1.060-1.085", "conf": "low|medium|high", "why": "max 25 words"}, "medium": {"dir": "...", "range": "...", "conf": "...", "why": "max 25 words"}, "watch": ["...", "..."], "action": "max 30 words"}`, 6000);
     Object.assign(OUT, loose(t));
   } catch (e) { log("outlook: " + e.message.slice(0, 120)); }
 }
-for (const id of ids) { const m = item(B, id), o = OUT[id]; if (o && o.simple) m.drivers.outlook = { ...o, at: new Date().toISOString() }; else if (prev[id] && prev[id].outlook) m.drivers.outlook = prev[id].outlook; }
+for (const id of ids) { const m = item(B, id), o = OUT[id]; if (o && (o.short || o.medium)) m.drivers.outlook = { ...o, at: new Date().toISOString() }; else if (prev[id] && prev[id].outlook) m.drivers.outlook = prev[id].outlook; }
 
 await fs.writeFile(FILE, JSON.stringify(B, null, 1));
 log(`${ids.length} items · why ${Object.keys(WHY).length} · outlook ${Object.keys(OUT).length}`);

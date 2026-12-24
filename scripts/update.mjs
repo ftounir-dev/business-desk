@@ -89,9 +89,16 @@ async function tePrice(m) {
   if (!mm) throw new Error("price sentence not found");
   const value = parseFloat(mm[1].replace(/,/g, "")), pct = mm[5] ? (mm[4] === "down" ? -1 : 1) * parseFloat(mm[5]) : null;
   if (!isFinite(value)) throw new Error("bad value");
+  // Longer moves from the same page: "Over the past month (4 weeks), X has fallen 6.5%, ... 12% higher than a year ago"
+  const DN = /fall|fell|lost|drop|decreas|declin|eas|slid|sank|lower|down/i;
+  const mo = txt.match(/past (?:month|4 weeks|four weeks)[^.]{0,80}?\b(risen|gained|climbed|increased|rose|added|advanced|fallen|lost|dropped|decreased|declined|fell|eased|slid|sank)\b(?: by)? ([\d.]+)%/i);
+  const yr = txt.match(/([\d.]+)% (higher|lower) than (?:a year ago|the same time last year)/i) || txt.match(/\b(up|down) ([\d.]+)%[^.]{0,40}(?:year ago|last year)/i);
+  const hist = {};
+  if (mo) hist.m1 = +((DN.test(mo[1]) ? -1 : 1) * parseFloat(mo[2])).toFixed(1);
+  if (yr) hist.y1 = /^(up|down)$/i.test(yr[1]) ? +((yr[1].toLowerCase() === "down" ? -1 : 1) * parseFloat(yr[2])).toFixed(1) : +((yr[2].toLowerCase() === "lower" ? -1 : 1) * parseFloat(yr[1])).toFixed(1);
   return { id: m.id, group: m.group, name: m.te_name || m.name, unit: m.te_unit || mm[2].replace(/\/T$/, "/t"), dp: m.te_dp ?? m.dp, cost: m.cost,
     value, prev: pct != null ? value / (1 + pct / 100) : null, change_pct: pct, date: new Date(mm[3]).toISOString().slice(0, 10),
-    series: [], source: "Trading Economics", url };
+    series: [], hist: Object.keys(hist).length ? hist : undefined, source: "Trading Economics", url };
 }
 
 /* Chemportal weekly polymer report: PET bottle grade rows (price range min–max, weekly change), one read per run */
@@ -972,6 +979,27 @@ const brief = {
   gn_cache: Object.fromEntries(headlines.filter(h => h.url && GN[h.url]).map(h => [h.url, GN[h.url]]))
 };
 await fs.mkdir(path.join(ROOT, "data"), { recursive: true });
+/* Price log (data/history.json): one value per item per day, kept 400 days. Gives the week / month / 3-month moves,
+   and the recent high and low, for items whose source has no history (Trading Economics, Chemportal, Sina...) */
+try {
+  const HF = path.join(ROOT, "data", "history.json");
+  let HJ = {}; try { HJ = JSON.parse(await fs.readFile(HF, "utf8")); } catch {}
+  for (const m of brief.markets) {
+    if (!isFinite(m.value)) continue;
+    const d = (m.date || new Date().toISOString()).slice(0, 10), L = (HJ[m.id] = HJ[m.id] || []);
+    const i = L.findIndex(p => p[0] === d); if (i >= 0) L[i][1] = m.value; else L.push([d, m.value]);
+    L.sort((a, b) => a[0].localeCompare(b[0])); if (L.length > 400) L.splice(0, L.length - 400);
+    const at = (days) => { const t = Date.now() - days * 864e5; let best = null; for (const p of L) if (new Date(p[0]) <= t) best = p; return best; };
+    const ch = (days) => { const p = at(days); return p && p[1] ? +((m.value / p[1] - 1) * 100).toFixed(1) : null; };
+    const h = m.hist || {};
+    for (const [k, days] of [["w1", 7], ["m1", 30], ["m3", 91]]) if (h[k] == null) { const v = ch(days); if (v != null) h[k] = v; }
+    const last90 = L.filter(p => Date.now() - new Date(p[0]) <= 91 * 864e5);
+    if (last90.length >= 3) { const hi = last90.reduce((a, b) => b[1] > a[1] ? b : a), lo = last90.reduce((a, b) => b[1] < a[1] ? b : a); h.hi3m = hi[1]; h.hi3m_date = hi[0]; h.lo3m = lo[1]; h.lo3m_date = lo[0]; }
+    else if ((m.series || []).length > 5) { const S = m.series.slice(-63), hi = S.reduce((a, b) => b[1] > a[1] ? b : a), lo = S.reduce((a, b) => b[1] < a[1] ? b : a); h.hi3m = hi[1]; h.hi3m_date = hi[0]; h.lo3m = lo[1]; h.lo3m_date = lo[0]; }
+    if (Object.keys(h).length) m.hist = h;
+  }
+  await fs.writeFile(HF, JSON.stringify(HJ));
+} catch (e) { log.push("history: " + e.message); }
 /* Market drivers and outlooks are written by scripts/drivers.mjs (own step); keep the last ones meanwhile */
 try {
   const pb = JSON.parse(await fs.readFile(path.join(ROOT, "data", "brief.json"), "utf8"));
