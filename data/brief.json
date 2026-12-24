@@ -32,8 +32,8 @@
     "ok": true
    },
    "lebanon": {
-    "fresh": 5,
-    "total": 5,
+    "fresh": 8,
+    "total": 8,
     "ok": true
    },
    "tech": {
@@ -45,9 +45,9 @@
   "markets_ok": 11,
   "markets_total": 13,
   "translate": "google",
-  "static_days": 86
+  "static_days": 87
  },
- "generated_at": "2026-12-23T23:35:49.281Z",
+ "generated_at": "2026-12-24T00:23:38.335Z",
  "follow": [
   "BEAC",
   "CEMAC",
@@ -72,10 +72,10 @@
  "summary_mode": "ai",
  "peg": 655.957,
  "fx": {
-  "eurusd": 1.0678056478500366,
-  "usdxaf": 614.3037371273795,
-  "usdxaf_prev": 612.6638390224931,
-  "date": "2026-12-23"
+  "eurusd": 1.0676915645599365,
+  "usdxaf": 614.3693757385463,
+  "usdxaf_prev": 612.873739932368,
+  "date": "2026-12-24"
  },
  "markets": [
   {
@@ -85,15 +85,11 @@
    "unit": "XAF per USD",
    "dp": 1,
    "cost": 1,
-   "value": 614.3037371273795,
-   "prev": 612.6638390224931,
-   "date": "2026-12-23",
-   "change_pct": 0.2676668672828564,
+   "value": 614.3693757385463,
+   "prev": 612.873739932368,
+   "date": "2026-12-24",
+   "change_pct": 0.2440365296681346,
    "series": [
-    [
-     "2026-11-24",
-     601.348571523993
-    ],
     [
      "2026-11-25",
      598.3770814334387
@@ -176,7 +172,11 @@
     ],
     [
      "2026-12-23",
-     614.3037371273795
+     612.873739932368
+    ],
+    [
+     "2026-12-24",
+     614.3693757385463
     ]
    ],
    "source": "655.957 ÷ EUR/USD",
@@ -253,15 +253,11 @@
    "unit": "USD per EUR",
    "dp": 4,
    "cost": -1,
-   "value": 1.0678056478500366,
-   "prev": 1.0706638097763062,
-   "date": "2026-12-23",
-   "change_pct": -0.2669523243591043,
+   "value": 1.0676915645599365,
+   "prev": 1.070297122001648,
+   "date": "2026-12-24",
+   "change_pct": -0.24344244118292835,
    "series": [
-    [
-     "2026-11-24",
-     1.090809941291809
-    ],
     [
      "2026-11-25",
      1.0962268114089966
@@ -344,25 +340,29 @@
     ],
     [
      "2026-12-23",
-     1.0678056478500366
+     1.070297122001648
+    ],
+    [
+     "2026-12-24",
+     1.0676915645599365
     ]
    ],
    "hist": {
-    "w1": -0.8,
-    "m1": -2.1,
-    "m3": -6.1,
+    "w1": 0,
+    "m1": -2.6,
+    "m3": -6.2,
     "m6": -6.5,
-    "y1": -8.8,
+    "y1": -8.9,
     "hi52": 1.2017642259597778,
     "lo52": 1.0671675205230713,
     "hi52_date": "2026-01-28",
     "lo52_date": "2026-12-17",
-    "ma20": 1.08121,
-    "ma50": 1.10028,
-    "ma200": 1.1408,
+    "ma20": 1.07987,
+    "ma50": 1.09929,
+    "ma200": 1.14042,
     "vol_ann": 5.7,
-    "y2": 2.3,
-    "since": "2024-12-23"
+    "y2": 2.6,
+    "since": "2024-12-24"
    },
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/EURUSD%3DX",
@@ -440,10 +440,10 @@
    "unit": "USD/bbl",
    "dp": 2,
    "cost": 1,
-   "value": 88.3499984741211,
+   "value": 88.38999938964844,
    "prev": 93.9000015258789,
-   "date": "2026-12-23",
-   "change_pct": -5.910546284952112,
+   "date": "2026-12-24",
+   "change_pct": -5.8679468015896745,
    "series": [
     [
      "2026-11-23",
@@ -530,25 +530,25 @@
      93.9000015258789
     ],
     [
-     "2026-12-23",
-     88.3499984741211
+     "2026-12-24",
+     88.38999938964844
     ]
    ],
    "hist": {
-    "w1": 2.5,
+    "w1": 2.6,
     "m1": -1.1,
     "m3": -17.1,
     "m6": 17.4,
-    "y1": 42.3,
+    "y1": 42.4,
     "hi52": 118.3499984741211,
     "lo52": 59.959999084472656,
     "hi52_date": "2026-03-31",
     "lo52_date": "2026-01-07",
-    "ma20": 90.618,
-    "ma50": 97.5942,
-    "ma200": 96.2966,
+    "ma20": 90.62,
+    "ma50": 97.595,
+    "ma200": 96.2968,
     "vol_ann": 47.5,
-    "y2": 21.6,
+    "y2": 21.7,
     "since": "2024-12-23"
    },
    "source": "Yahoo Finance",
@@ -627,10 +627,10 @@
    "unit": "USD/bbl",
    "dp": 2,
    "cost": 1,
-   "value": 81.22000122070312,
+   "value": 81.25,
    "prev": 84.33999633789062,
-   "date": "2026-12-23",
-   "change_pct": -3.6993066785157236,
+   "date": "2026-12-24",
+   "change_pct": -3.663737813683554,
    "series": [
     [
      "2026-11-23",
@@ -717,23 +717,23 @@
      84.33999633789062
     ],
     [
-     "2026-12-23",
-     81.22000122070312
+     "2026-12-24",
+     81.25
     ]
    ],
    "hist": {
     "w1": 3.7,
     "m1": 1.3,
-    "m3": -14.2,
-    "m6": 12.9,
-    "y1": 40,
+    "m3": -14.1,
+    "m6": 13,
+    "y1": 40.1,
     "hi52": 112.94999694824219,
     "lo52": 55.9900016784668,
     "hi52_date": "2026-04-07",
     "lo52_date": "2026-01-07",
-    "ma20": 81.8635,
-    "ma50": 88.6156,
-    "ma200": 89.577,
+    "ma20": 81.865,
+    "ma50": 88.6162,
+    "ma200": 89.5772,
     "vol_ann": 44.5,
     "y2": 17.3,
     "since": "2024-12-23"
@@ -812,10 +812,10 @@
    "unit": "USD/oz",
    "dp": 0,
    "cost": 0,
-   "value": 3641.89990234375,
+   "value": 3634.39990234375,
    "prev": 3607.300048828125,
-   "date": "2026-12-23",
-   "change_pct": 0.9591620615774676,
+   "date": "2026-12-24",
+   "change_pct": 0.751250329853459,
    "series": [
     [
      "2026-11-23",
@@ -902,33 +902,33 @@
      3607.300048828125
     ],
     [
-     "2026-12-23",
-     3641.89990234375
+     "2026-12-24",
+     3634.39990234375
     ]
    ],
    "hist": {
-    "w1": 0.1,
-    "m1": -0.3,
-    "m3": -15.3,
-    "m6": -10,
-    "y1": -18.5,
+    "w1": -0.1,
+    "m1": -0.5,
+    "m3": -15.4,
+    "m6": -10.2,
+    "y1": -18.7,
     "hi52": 5318.39990234375,
     "lo52": 3515.39990234375,
     "hi52_date": "2026-01-29",
     "lo52_date": "2026-11-20",
-    "ma20": 3697,
-    "ma50": 3859.53,
-    "ma200": 4288.44,
+    "ma20": 3696.62,
+    "ma50": 3859.38,
+    "ma200": 4288.41,
     "vol_ann": 25.8,
-    "y2": 38.6,
+    "y2": 38.3,
     "since": "2024-12-23"
    },
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/GC%3DF",
    "why": {
-    "en": "Up 1.0%, moving with Silver (+3.3%): a broad rally rather than one-off news.",
-    "fr": "En hausse de 1,0%, comme l'argent (+3,3%) : un mouvement d'ensemble plutôt qu'une nouvelle isolée.",
-    "ar": "ارتفاع 1.0% بالتوازي مع Silver (+3.3%): حركة عامة وليست خبرًا منفردًا."
+    "en": "Up 0.8%, moving with Silver (+3.0%): a broad rally rather than one-off news.",
+    "fr": "En hausse de 0,8%, comme l'argent (+3,0%) : un mouvement d'ensemble plutôt qu'une nouvelle isolée.",
+    "ar": "ارتفاع 0.8% بالتوازي مع Silver (+3.0%): حركة عامة وليست خبرًا منفردًا."
    },
    "drivers": {
     "at": "2026-12-23T22:55:19.051Z",
@@ -993,10 +993,10 @@
    "unit": "USD/oz",
    "dp": 2,
    "cost": 0,
-   "value": 42.345001220703125,
+   "value": 42.20000076293945,
    "prev": 40.97700119018555,
-   "date": "2026-12-23",
-   "change_pct": 3.3384581369639843,
+   "date": "2026-12-24",
+   "change_pct": 2.98459998836329,
    "series": [
     [
      "2026-11-23",
@@ -1083,33 +1083,33 @@
      40.97700119018555
     ],
     [
-     "2026-12-23",
-     42.345001220703125
+     "2026-12-24",
+     42.20000076293945
     ]
    ],
    "hist": {
-    "w1": 2.3,
-    "m1": -1.9,
-    "m3": -33.3,
-    "m6": -27.4,
-    "y1": -37.6,
+    "w1": 2,
+    "m1": -2.2,
+    "m3": -33.5,
+    "m6": -27.7,
+    "y1": -37.9,
     "hi52": 115.08000183105469,
     "lo52": 40.051998138427734,
     "hi52_date": "2026-01-26",
     "lo52_date": "2026-11-25",
-    "ma20": 43.2182,
-    "ma50": 47.9363,
-    "ma200": 63.131,
-    "vol_ann": 47.8,
-    "y2": 41.7,
+    "ma20": 43.211,
+    "ma50": 47.9334,
+    "ma200": 63.1303,
+    "vol_ann": 47.6,
+    "y2": 41.2,
     "since": "2024-12-23"
    },
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/SI%3DF",
    "why": {
-    "en": "Up 3.3%, moving with Gold (+1.0%): a broad rally rather than one-off news.",
-    "fr": "En hausse de 3,3%, comme l'or (+1,0%) : un mouvement d'ensemble plutôt qu'une nouvelle isolée.",
-    "ar": "ارتفاع 3.3% بالتوازي مع Gold (+1.0%): حركة عامة وليست خبرًا منفردًا."
+    "en": "Up 3.0%, moving with Gold (+0.8%): a broad rally rather than one-off news.",
+    "fr": "En hausse de 3,0%, comme l'or (+0,8%) : un mouvement d'ensemble plutôt qu'une nouvelle isolée.",
+    "ar": "ارتفاع 3.0% بالتوازي مع Gold (+0.8%): حركة عامة وليست خبرًا منفردًا."
    },
    "drivers": {
     "at": "2026-12-23T22:55:19.051Z",
@@ -1174,8 +1174,8 @@
    "unit": "USD/t",
    "dp": 0,
    "cost": 1,
-   "value": 5744.27,
-   "prev": 5751.747271452889,
+   "value": 5744.37,
+   "prev": 5751.847401622108,
    "change_pct": -0.13,
    "date": "2026-12-23",
    "series": [],
@@ -1420,8 +1420,8 @@
    "unit": "USD/t",
    "dp": 0,
    "cost": 1,
-   "value": 1123.1397321768372,
-   "prev": 1134.7138130701528,
+   "value": 1123.409374034734,
+   "prev": 1134.9862336176336,
    "change_pct": -1.02,
    "date": "2026-12-23",
    "series": [],
@@ -1560,8 +1560,8 @@
    "unit": "USD/t",
    "dp": 0,
    "cost": 1,
-   "value": 1023.258169552976,
-   "prev": 1042.8192918849109,
+   "value": 1021.7931208702723,
+   "prev": 1041.326236588278,
    "change_pct": -1.8757921419518375,
    "date": "2026-12-23",
    "series": [],
@@ -1682,12 +1682,12 @@
    "unit": "USD/t · weekly",
    "dp": 0,
    "cost": 1,
-   "value": 1473.5717940330505,
-   "prev": 1484.249850511551,
+   "value": 1473.4143590927124,
+   "prev": 1484.0912747383118,
    "change_pct": -0.7194244604316548,
    "date": "2026-12-18",
-   "low": 1468.2327657938004,
-   "high": 1478.9108222723007,
+   "low": 1468.0759012699127,
+   "high": 1478.752816915512,
    "series": [],
    "source": "Chemportal weekly polymer report",
    "url": "https://www.chemportal.com.tr/markets/polymers.html",
@@ -4576,51 +4576,51 @@
   "en": {
    "world": [
     {
-     "year": 2008,
-     "text": "The Guinean military engineered a coup d'état, announcing that it planned to rule the country for two years prior to a new presidential election.",
-     "url": "https://en.wikipedia.org/wiki/Republic_of_Guinea_Armed_Forces",
-     "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Guinea_Military_emblem.svg/250px-Guinea_Military_emblem.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+     "year": 1999,
+     "text": "Jihadists linked to al-Qaeda hijacked Indian Airlines Flight 814 to force the release of Islamist figures held in prison in India.",
+     "url": "https://en.wikipedia.org/wiki/Jihadism",
+     "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Shahada_green.svg/1920px-Shahada_green.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
      "place": {
-      "en": "Guinea",
-      "fr": "Guinée",
-      "ar": "غينيا",
-      "flag": "🇬🇳"
+      "en": "India",
+      "fr": "Inde",
+      "ar": "الهند",
+      "flag": "🇮🇳"
      }
     },
     {
-     "year": 1997,
-     "text": "The Pioneer Helmet, one of only six Anglo-Saxon helmets to be discovered, was first placed on public display.",
-     "url": "https://en.wikipedia.org/wiki/Pioneer_Helmet",
-     "img": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Pioneer_Helmet.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+     "year": 1979,
+     "text": "The Soviet government deployed troops in Afghanistan, starting the Soviet–Afghan War.",
+     "url": "https://en.wikipedia.org/wiki/Soviet%E2%80%93Afghan_War",
+     "img": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Mortar_attack_on_Shigal_Tarna_garrison%2C_Kunar_Province%2C_87.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
      "place": {
-      "en": "United Kingdom",
-      "fr": "Royaume-Uni",
-      "ar": "المملكة المتحدة",
-      "flag": "🇬🇧"
+      "en": "Afghanistan",
+      "fr": "Afghanistan",
+      "ar": "أفغانستان",
+      "flag": "🇦🇫"
      }
     },
     {
-     "year": 1990,
-     "text": "About 88 percent of eligible voters in Slovenia voted to secede from the Socialist Federal Republic of Yugoslavia.",
-     "url": "https://en.wikipedia.org/wiki/1990_Slovenian_independence_referendum",
-     "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Flag_of_Yugoslavia_%281946-1992%29.svg/1280px-Flag_of_Yugoslavia_%281946-1992%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+     "year": 1973,
+     "text": "The U.S. Congress granted home rule to Washington, D.C., allowing the residents to elect their own mayor and a city council.",
+     "url": "https://en.wikipedia.org/wiki/United_States_Congress",
+     "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Greater_coat_of_arms_of_the_United_States.svg/500px-Greater_coat_of_arms_of_the_United_States.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
      "place": {
-      "en": "Slovenia",
-      "fr": "Slovénie",
-      "ar": "سلوفينيا",
-      "flag": "🇸🇮"
+      "en": "United States",
+      "fr": "États-Unis",
+      "ar": "الولايات المتحدة",
+      "flag": "🇺🇸"
      }
     },
     {
-     "year": 1958,
-     "text": "Tokyo Tower, then the world's tallest freestanding tower, opened.",
-     "url": "https://en.wikipedia.org/wiki/Tokyo_Tower",
-     "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Tokyo_Tower_2023.jpg/330px-Tokyo_Tower_2023.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+     "year": 1968,
+     "text": "Apollo 8, with the astronauts Jim Lovell, William Anders and Frank Borman on board, became the first human spaceflight to reach and orbit the Moon (Earthrise pictured).",
+     "url": "https://en.wikipedia.org/wiki/Apollo_8",
+     "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/NASA-Apollo8-Dec24-Earthrise.jpg/330px-NASA-Apollo8-Dec24-Earthrise.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
      "place": {
-      "en": "Japan",
-      "fr": "Japon",
-      "ar": "اليابان",
-      "flag": "🇯🇵"
+      "en": "International",
+      "fr": "International",
+      "ar": "دولي",
+      "flag": "🌐"
      }
     }
    ],
@@ -4639,40 +4639,35 @@
      "kind": "died",
      "md": "12-26",
      "url": "https://en.wikipedia.org/wiki/Ibrahim_Tannous"
+    },
+    {
+     "year": 2013,
+     "text": "Mohamad Chatah, Lebanese economist and politician, Lebanese Minister of Finance (born 1951)",
+     "kind": "died",
+     "md": "12-27",
+     "url": "https://en.wikipedia.org/wiki/Mohamad_Chatah"
     }
    ]
   },
   "fr": {
    "world": [
     {
-     "year": 1913,
-     "text": "création de la Réserve fédérale des États-Unis.",
-     "url": "https://fr.wikipedia.org/wiki/R%C3%A9serve_f%C3%A9d%C3%A9rale_des_%C3%89tats-Unis",
-     "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Marriner_S._Eccles_Federal_Reserve_Board_Building.jpg/330px-Marriner_S._Eccles_Federal_Reserve_Board_Building.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+     "year": 1986,
+     "text": "en Argentine, promulgation sous la présidence de Raúl Alfonsín de la loi du Point final interdisant les poursuites judiciaires contre les crimes commis lors de la dictature argentine.",
+     "url": "https://fr.wikipedia.org/wiki/Argentine",
+     "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/ARG_orthographic_%28%2Ball_claims%29.svg/langfr-960px-ARG_orthographic_%28%2Ball_claims%29.svg.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
      "place": {
-      "en": "United States",
-      "fr": "États-Unis",
-      "ar": "الولايات المتحدة",
-      "flag": "🇺🇸"
+      "en": "Argentina",
+      "fr": "Argentine",
+      "ar": "الأرجنتين",
+      "flag": "🇦🇷"
      }
     },
     {
-     "year": 1865,
-     "text": "la France, l'Italie, la Suisse et la Belgique fondent l'Union monétaire latine.",
-     "url": "https://fr.wikipedia.org/wiki/Second_Empire",
-     "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Flag_of_France.svg/langfr-960px-Flag_of_France.svg.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-     "place": {
-      "en": "France",
-      "fr": "France",
-      "ar": "فرنسا",
-      "flag": "🇫🇷"
-     }
-    },
-    {
-     "year": 1793,
-     "text": "près de Nantes, lors de la guerre de Vendée, les Républicains anéantissent l'armée catholique et royale et les  Chouans lors de la bataille de Savenay, et mettent ainsi fin à la virée de Galerne.",
-     "url": "https://fr.wikipedia.org/wiki/Nantes",
-     "img": "https://upload.wikimedia.org/wikipedia/commons/4/48/Ch%C3%A2teau_des_Ducs_de_Bretagne_%C3%A0_Nantes_-_Anne.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+     "year": 1979,
+     "text": "en Guyane, la première fusée Ariane décolle du Centre spatial guyanais.",
+     "url": "https://fr.wikipedia.org/wiki/Guyane",
+     "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/French_Guiana_in_France_%28special_marker%29.svg/langfr-1280px-French_Guiana_in_France_%28special_marker%29.svg.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
      "place": {
       "en": "France",
       "fr": "France",
@@ -4681,10 +4676,22 @@
      }
     },
     {
-     "year": 1588,
-     "text": "en France, au château de Blois, le roi Henri III fait assassiner son rival, le duc Henri Ier de Guise.",
-     "url": "https://fr.wikipedia.org/wiki/Royaume_de_France",
-     "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Kingdom_of_France_%281789%29.svg/langfr-500px-Kingdom_of_France_%281789%29.svg.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+     "year": 1881,
+     "text": "la signature du « traité de l'amitié » entre le chef teke Ngaliema Insi et l'explorateur britannique Henry Morton Stanley donne à celui-ci un droit d'établissement dans l'ouest de ce qui deviendra Léopoldville, puis Kinshasa.",
+     "url": "https://fr.wikipedia.org/wiki/T%C3%A9k%C3%A9_(peuple)",
+     "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Mission_catholique_de_Brazzaville_-_le_roi_Makoko_-_Soci%C3%A9t%C3%A9_de_G%C3%A9ographie_%281907%29.jpg/330px-Mission_catholique_de_Brazzaville_-_le_roi_Makoko_-_Soci%C3%A9t%C3%A9_de_G%C3%A9ographie_%281907%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+     "place": {
+      "en": "Democratic Republic of the Congo",
+      "fr": "République démocratique du Congo",
+      "ar": "جمهورية الكونغو الديمقراطية",
+      "flag": "🇨🇩"
+     }
+    },
+    {
+     "year": 1794,
+     "text": "en France, la Convention thermidorienne abolit la loi du Maximum général, votée le 29 septembre 1793 par la Convention montagnarde.",
+     "url": "https://fr.wikipedia.org/wiki/Premi%C3%A8re_R%C3%A9publique_(France)",
+     "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/French_First_Republic_1799.svg/langfr-500px-French_First_Republic_1799.svg.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
      "place": {
       "en": "France",
       "fr": "France",
@@ -4721,51 +4728,51 @@
   "ar": {
    "world": [
     {
-     "year": 2008,
-     "text": "دبر الجيش الغيني انقلابًا، معلنًا أنه يخطط لحكم البلاد لمدة عامين قبل إجراء انتخابات رئاسية جديدة.",
-     "url": "https://en.wikipedia.org/wiki/Republic_of_Guinea_Armed_Forces",
-     "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Guinea_Military_emblem.svg/250px-Guinea_Military_emblem.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+     "year": 1999,
+     "text": "اختطف جهاديون مرتبطون بتنظيم القاعدة رحلة الخطوط الجوية الهندية رقم 814 لإجبارهم على إطلاق سراح الشخصيات الإسلامية المحتجزة في السجون في الهند.",
+     "url": "https://en.wikipedia.org/wiki/Jihadism",
+     "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Shahada_green.svg/1920px-Shahada_green.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
      "place": {
-      "en": "Guinea",
-      "fr": "Guinée",
-      "ar": "غينيا",
-      "flag": "🇬🇳"
+      "en": "India",
+      "fr": "Inde",
+      "ar": "الهند",
+      "flag": "🇮🇳"
      }
     },
     {
-     "year": 1997,
-     "text": "تم عرض خوذة بايونير، وهي واحدة من ستة خوذات أنجلوسكسونية فقط تم اكتشافها، لأول مرة على الجمهور.",
-     "url": "https://en.wikipedia.org/wiki/Pioneer_Helmet",
-     "img": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Pioneer_Helmet.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+     "year": 1979,
+     "text": "نشرت الحكومة السوفيتية قوات في أفغانستان، لتبدأ الحرب السوفيتية الأفغانية.",
+     "url": "https://en.wikipedia.org/wiki/Soviet%E2%80%93Afghan_War",
+     "img": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Mortar_attack_on_Shigal_Tarna_garrison%2C_Kunar_Province%2C_87.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
      "place": {
-      "en": "United Kingdom",
-      "fr": "Royaume-Uni",
-      "ar": "المملكة المتحدة",
-      "flag": "🇬🇧"
+      "en": "Afghanistan",
+      "fr": "Afghanistan",
+      "ar": "أفغانستان",
+      "flag": "🇦🇫"
      }
     },
     {
-     "year": 1990,
-     "text": "صوت حوالي 88% من الناخبين المؤهلين في سلوفينيا لصالح الانفصال عن جمهورية يوغوسلافيا الاتحادية الاشتراكية.",
-     "url": "https://en.wikipedia.org/wiki/1990_Slovenian_independence_referendum",
-     "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Flag_of_Yugoslavia_%281946-1992%29.svg/1280px-Flag_of_Yugoslavia_%281946-1992%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+     "year": 1973,
+     "text": "منح الكونجرس الأمريكي الحكم الداخلي لواشنطن العاصمة، مما سمح للمقيمين بانتخاب عمدة بلديتهم ومجلس المدينة.",
+     "url": "https://en.wikipedia.org/wiki/United_States_Congress",
+     "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Greater_coat_of_arms_of_the_United_States.svg/500px-Greater_coat_of_arms_of_the_United_States.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
      "place": {
-      "en": "Slovenia",
-      "fr": "Slovénie",
-      "ar": "سلوفينيا",
-      "flag": "🇸🇮"
+      "en": "United States",
+      "fr": "États-Unis",
+      "ar": "الولايات المتحدة",
+      "flag": "🇺🇸"
      }
     },
     {
-     "year": 1958,
-     "text": "تم افتتاح برج طوكيو، الذي كان حينها أطول برج قائم بذاته في العالم.",
-     "url": "https://en.wikipedia.org/wiki/Tokyo_Tower",
-     "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Tokyo_Tower_2023.jpg/330px-Tokyo_Tower_2023.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+     "year": 1968,
+     "text": "أصبحت رحلة أبولو 8، وعلى متنها رواد الفضاء جيم لوفيل وويليام أندرس وفرانك بورمان، أول رحلة فضائية بشرية تصل إلى القمر وتدور حوله (في صورة شروق الأرض).",
+     "url": "https://en.wikipedia.org/wiki/Apollo_8",
+     "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/NASA-Apollo8-Dec24-Earthrise.jpg/330px-NASA-Apollo8-Dec24-Earthrise.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
      "place": {
-      "en": "Japan",
-      "fr": "Japon",
-      "ar": "اليابان",
-      "flag": "🇯🇵"
+      "en": "International",
+      "fr": "International",
+      "ar": "دولي",
+      "flag": "🌐"
      }
     }
    ],
@@ -4784,6 +4791,13 @@
      "kind": "died",
      "md": "12-26",
      "url": "https://en.wikipedia.org/wiki/Ibrahim_Tannous"
+    },
+    {
+     "year": 2013,
+     "text": "محمد شطح، اقتصادي وسياسي لبناني، وزير المالية اللبناني (مواليد 1951)",
+     "kind": "died",
+     "md": "12-27",
+     "url": "https://en.wikipedia.org/wiki/Mohamad_Chatah"
     }
    ]
   }
@@ -5092,7 +5106,7 @@
    "source": "Rayo",
    "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQcDNlMmZEWVJXSDgtMXdwckt4S0RET3ZiS3UtY0tUSEVMNnc1bG9ZMXJMWVNVeVF2bkpDZDR5cjlUMEhUam5fUTR1VlFUdC1lZzdPTW4xeDZURkhvd3F3bkhOck9aeTI2bG9oemNUdTNOMGFrNTk3ekhHUmpReG1QTk51VFBYUkZOVndr?oc=5",
    "date": "2026-12-23T10:28:44.000Z",
-   "score": 2,
+   "score": 1.9,
    "img": "https://www.bing.com/th?id=ONUT.evwB7ccdlSvDc7FCe7aORg&pid=News&w=900&h=1200&c=7&rs=1",
    "t": {
     "en": "Schoolgirl finds mammoth tooth on Suffolk beach | News - undefined",
@@ -5103,15 +5117,15 @@
   {
    "id": "n1-2026-12-23",
    "cat": "worldwide",
-   "title": "Meezan Bank App Glitch Exposes Private Accounts to Strangers",
-   "source": "TechJuice",
-   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQa1V5c2ZpSHU4bDlqQXVFa1llal8waENaNjAxamdSV0x2YUcxOHZFVEJ3bWFmSlY1VE5MQW14Qk1IR0gxMmxjckZNeEhmWGNsRFlwcnFIZWFGQzdsWmM0bDVVUXB2dmRTMTFVN3dUeHpDdEM2RFEyUFdzTk5kUFpzc2Z1QXZRTzVVamxuSGlCZw?oc=5",
-   "date": "2026-12-23T11:43:44.000Z",
+   "title": "Significantly reduced train services across the North on 24 and 27 December as RMT strike goes ahead",
+   "source": "Rayo",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQY3ZoZVBHOHFTQ1VmeXNiVVUzWHU0RkNpaHFzanJIeGpvUmdjbFlKV1pLeEM1al9lbFBMQ0ZCVkYzQmEwYWdnazE5TnFHSngtNG5BNV9hbDVPeDZncmo0M1I2UWdicmNubm85VUtEWkhnalljaUhHTkZWTHhYSHdPM2hwdXNacVBZRjhSYjlacHhrQ01rY2RpYQ?oc=5",
+   "date": "2026-12-23T12:59:08.000Z",
    "score": 1.7,
    "t": {
-    "en": "Meezan Bank App Glitch Exposes Private Accounts to Strangers",
-    "fr": "Le problème de l'application Meezan Bank expose les comptes privés à des étrangers",
-    "ar": "خلل في تطبيق بنك ميزان يكشف الحسابات الخاصة للغرباء"
+    "en": "Significantly reduced train services across the North on 24 and 27 December as RMT strike goes ahead",
+    "fr": "Services ferroviaires considérablement réduits dans le Nord les 24 et 27 décembre alors que la grève du RMT se poursuit",
+    "ar": "تم تخفيض خدمات القطارات بشكل كبير عبر الشمال يومي 24 و27 ديسمبر مع استمرار إضراب RMT"
    }
   },
   {
@@ -5136,19 +5150,25 @@
    }
   },
   {
-   "id": "n3-2026-12-22",
+   "id": "n3-2026-12-23",
    "cat": "africa",
    "lang": "fr",
-   "title": "Le FMI approuve le prêt de 2 milliards de dollars au Sénégal : « une étape importante » mais le plus dur reste à faire",
-   "source": "Jeune Afrique",
-   "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxNZ2c1eWl2aU5MMHdBbUdsOW9idnZKU2RfcGxUY3pPdWFHQnNCRjhWQ0pucy1BRkI5WXlyS0ZreWdvNXptTWFxYVdXdEQ3SVloVUp2SmJWVkpsYmNrN0RSRW1WX2ZNY3FUM0RTR3J2MW9LWnQtaUZSWmtWc3BOUUx4NjVUTUwxVUhCSmpESmxaUmRWa054S3hZSk1RaDJ1TjEwbVBQTjk5RDJXdEg1OW1lcURORTc5NEstclVzZDRTQWxiT1RMaHpYU3lVbkpFaEZZbXZCbDRzVzBtQkJteXlTZTlsY2R4a01jLTJhc2ZCLUZNRWxtbVI5Y2EyOWYxNHlR?oc=5",
-   "date": "2026-12-22T20:00:00.000Z",
-   "score": 3.6,
-   "img": "https://www.bing.com/th?id=ONUT.Ga1lvWzo1CXI9Vmf4Wb14Q&pid=News&w=900&h=1200&c=7&rs=1",
+   "title": "Côte d’Ivoire : le Compact régional énergie de 198 milliards de FCFA entre en vigueur",
+   "source": "Financial Afrik",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPb1hVemNTakt1QzBULVlQdmtFZ0ptYnl6Q1FDZHVTRHVNbGJjU3U5enpDcWJ4SkZIXzFPNUZSZVFYWUswMlB6Y2ZWLWRrTDFWaUZPVmJod1lFNUZnclFWV2Y5Sm4wR3BpRV9WTmJpS0RzckZZVFFPZG9MWEhvUGxRYm04dFMybklsdzN0NllZZlZCSndXRGp4cnVELVRFQm50ZnI0OFkwNWRMc2tfZWEtN0dvek5kWTN4a1ZoaC1Wb19yN2M?oc=5",
+   "date": "2026-12-23T23:35:37.000Z",
+   "score": 3.2,
+   "desc": "Le Compact régional énergie, doté de 322,5 millions de dollars, entre en vigueur : le réseau ivoirien et les échanges électriques ouest-africains sont ciblés.",
+   "img": "https://www.financialafrik.com/wp-content/uploads/2026/12/mca-cote-divoire-compact-regional-energie-1200x675.jpg",
    "t": {
-    "fr": "Le FMI approuve le prêt de 2 milliards de dollars au Sénégal : « une étape importante » mais le plus dur reste à faire",
-    "en": "The IMF approves the $2 billion loan to Senegal: “an important step” but the hardest part remains to be done",
-    "ar": "صندوق النقد الدولي يوافق على قرض بقيمة ملياري دولار للسنغال: \"خطوة مهمة\" ولكن الجزء الأصعب لا يزال يتعين القيام به"
+    "fr": "Côte d’Ivoire : le Compact régional énergie de 198 milliards de FCFA entre en vigueur",
+    "en": "Ivory Coast: the Regional Energy Compact of 198 billion FCFA enters into force",
+    "ar": "ساحل العاج: اتفاق الطاقة الإقليمي بقيمة 198 مليار فرنك أفريقي يدخل حيز التنفيذ"
+   },
+   "d": {
+    "fr": "Le Compact régional énergie, doté de 322,5 millions de dollars, entre en vigueur : le réseau ivoirien et les échanges électriques ouest-africains sont ciblés.",
+    "en": "The Regional Energy Compact, endowed with 322.5 million dollars, comes into force: the Ivorian network and West African electricity exchanges are targeted.",
+    "ar": "يدخل اتفاق الطاقة الإقليمي، الذي تبلغ قيمته 322.5 مليون دولار، حيز التنفيذ: ويتم استهداف الشبكة الإيفوارية ومبادلات الكهرباء في غرب إفريقيا."
    }
   },
   {
@@ -5168,28 +5188,45 @@
    }
   },
   {
-   "id": "n5-2026-12-22",
+   "id": "n5-2026-12-23",
    "cat": "africa",
    "lang": "fr",
-   "title": "Éthiopie : le FMI ouvre la voie à un financement climatique de 599 millions de dollars",
-   "source": "AGENCE ECOFIN",
-   "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNVGVIX3pURmFJWm84cjZEY19jMnpHZ3pLNWpua3hleGIyTUlaVG5hd3ZqRmVxa2p3NS1CUWt0UFN3VnV5eFhJNlVpUjNJdmRJUjdncUwwSTBGMXRnYUlzdGw0TlBzZjBqQjE2M0N1d2lITGFYNW1kc3ZDSFFBLXA5bTlNa29DNjhLYkRZUGxNWE5iUEdidmhUenhEekZBZUx3NWlkUkYzUU0zNnJ6MEFZcnNkcUtMc3pzWnJDMVl6X20yU2Q3NE5pZ2pCblJjRi1lY2RqV3AycUhsOGNP?oc=5",
-   "date": "2026-12-22T08:36:00.000Z",
-   "score": 3.1,
-   "img": "https://www.bing.com/th?id=ONUT.0ljf8VohWH-c7sZ94Ewqtw&pid=News&w=900&h=1200&c=7&rs=1",
+   "title": "Accord avec le FMI et crise politique : au Sénégal, Pastef vent debout contre Bassirou Diomaye Faye",
+   "source": "Jeune Afrique",
+   "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPNGFkOFViSFk0V1hZb2ZVWWdJOFlJZU1ISDNrSzBuMlh0NVpmZkdZOVRyZ1hVMl90UGpPdG82Vk55U04yNXM3WWxNWnFVVEYxTGxSOXlTemFYb2dleTVFQm11SUQ4cWdoSUlOWnNRbWF3TWx1MHl3Rnk5Y0ZSSG9vNXZ6akdLY1Vpa1VVWmhOSUFXell6UlhaVWRLaVRWOUhDY1VVcmR2eVEyV1NNeFNPWkdTR0lFZm4zLTNKaU82d2l3V01hMmNmenNHN2syWm02M3FuemNPVXN0SU1N?oc=5",
+   "date": "2026-12-23T18:04:25.000Z",
+   "score": 3.2,
+   "desc": "La validation de l’accord entre le FMI et le Sénégal scelle la rupture entre Bassirou Diomaye Faye et le parti d’Ousmane Sonko, majoritaire à l’Assemblée. Accusé de trahison par ses anciens alliés, le chef de l’État tente…",
+   "img": "https://prod.cdn-medias.jeuneafrique.com/cdn-cgi/image/q=auto,f=auto,metadata=none,width=1280,height=720,fit=cover,gravity=0.9888x0.5279/https://prod.cdn-medias.jeuneafrique.com/medias/2026/12/22/jad20261222-ass-senegal-bassiroudiomayefaye-trace-sa-voie.jpg",
    "t": {
-    "fr": "Éthiopie : le FMI ouvre la voie à un financement climatique de 599 millions de dollars",
-    "en": "Ethiopia: IMF paves the way for $599 million in climate financing",
-    "ar": "إثيوبيا: صندوق النقد الدولي يمهد الطريق للحصول على تمويل بقيمة 599 مليون دولار للمناخ"
+    "fr": "Accord avec le FMI et crise politique : au Sénégal, Pastef vent debout contre Bassirou Diomaye Faye",
+    "en": "Agreement with the IMF and political crisis: in Senegal, Pastef is up against Bassirou Diomaye Faye",
+    "ar": "الاتفاق مع صندوق النقد الدولي والأزمة السياسية: في السنغال، يقف باستيف ضد باسيرو ديوماي فاي"
    },
    "d": {
-    "fr": "Alors que les aléas climatiques menacent les activités agricoles et l’équilibre économique de l’Éthiopie, le programme du FMI, conclu sur 18 mois, ...",
-    "en": "While climatic hazards threaten agricultural activities and the economic balance of Ethiopia, the IMF program, concluded over 18 months, ...",
-    "ar": "في حين تهدد المخاطر المناخية الأنشطة الزراعية والتوازن الاقتصادي في إثيوبيا، فإن برنامج صندوق النقد الدولي، الذي اختتم على مدى 18 شهرا، ..."
+    "fr": "La validation de l’accord entre le FMI et le Sénégal scelle la rupture entre Bassirou Diomaye Faye et le parti d’Ousmane Sonko, majoritaire à l’Assemblée. Accusé de trahison par ses anciens alliés, le chef de l’État tente…",
+    "en": "The validation of the agreement between the IMF and Senegal seals the break between Bassirou Diomaye Faye and the party of Ousmane Sonko, the majority in the Assembly. Accused of treason by his former allies, the head of state tries…",
+    "ar": "إن التصديق على الاتفاق بين صندوق النقد الدولي والسنغال ينهي القطيعة بين باسيرو ديوماي فاي وحزب عثمان سونكو، الأغلبية في الجمعية. بعد اتهامه بالخيانة من قبل حلفائه السابقين، يحاول رئيس الدولة..."
    }
   },
   {
-   "id": "n6-2026-12-23",
+   "id": "n6-2026-12-22",
+   "cat": "africa",
+   "lang": "fr",
+   "title": "Le FMI approuve le prêt de 2 milliards de dollars au Sénégal : « une étape importante » mais le plus dur reste à faire",
+   "source": "Jeune Afrique",
+   "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxNZ2c1eWl2aU5MMHdBbUdsOW9idnZKU2RfcGxUY3pPdWFHQnNCRjhWQ0pucy1BRkI5WXlyS0ZreWdvNXptTWFxYVdXdEQ3SVloVUp2SmJWVkpsYmNrN0RSRW1WX2ZNY3FUM0RTR3J2MW9LWnQtaUZSWmtWc3BOUUx4NjVUTUwxVUhCSmpESmxaUmRWa054S3hZSk1RaDJ1TjEwbVBQTjk5RDJXdEg1OW1lcURORTc5NEstclVzZDRTQWxiT1RMaHpYU3lVbkpFaEZZbXZCbDRzVzBtQkJteXlTZTlsY2R4a01jLTJhc2ZCLUZNRWxtbVI5Y2EyOWYxNHlR?oc=5",
+   "date": "2026-12-22T11:03:21.000Z",
+   "score": 3.1,
+   "img": "https://www.bing.com/th?id=ONUT.Ga1lvWzo1CXI9Vmf4Wb14Q&pid=News&w=900&h=1200&c=7&rs=1",
+   "t": {
+    "fr": "Le FMI approuve le prêt de 2 milliards de dollars au Sénégal : « une étape importante » mais le plus dur reste à faire",
+    "en": "The IMF approves the $2 billion loan to Senegal: “an important step” but the hardest part remains to be done",
+    "ar": "صندوق النقد الدولي يوافق على قرض بقيمة ملياري دولار للسنغال: \"خطوة مهمة\" ولكن الجزء الأصعب لا يزال يتعين القيام به"
+   }
+  },
+  {
+   "id": "n7-2026-12-23",
    "cat": "africa",
    "lang": "fr",
    "title": "Sénégal : Cheikh Diba dévoile les orientations économiques après la validation de l’accord avec le FMI",
@@ -5210,28 +5247,28 @@
    }
   },
   {
-   "id": "n7-2026-12-22",
+   "id": "n8-2026-12-22",
    "cat": "africa",
-   "lang": "en",
-   "title": "Ghana’s Economy in Review: A 5% inflation rate does not mean prices have fallen - Joe Jackson",
-   "source": "Modern Ghana",
-   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE95cDU3ZHhVcDRxV244dDRLaTBZQ3QxLUU4N2hTQlAxS19iVThERUlOQVg1RVRFYmxzdUU5NHlPdDItX0d6TzY3SEtaZ2llaVVubExSNnRGM3R5X3lRMHlqQlpqLUTSAVxBVV95cUxQc0FPQXB3bFlCcDI1U2hKMnhxY0w5ZzIwTzRELTY0Y01hUE9DWWZhaHo1MU5hYUVLTVNBSFlWOVJzcTUwRUZzd3p2MXBuSjVZNWVDeEFaRzR4c2N5cA?oc=5",
-   "date": "2026-12-22T17:00:00.000Z",
-   "score": 2.6,
-   "img": "https://www.bing.com/th?id=ONUT.71TeIzSdCcxhUQs08cd4zg&pid=News&w=900&h=1200&c=7&rs=1",
+   "lang": "fr",
+   "title": "Éthiopie : le FMI ouvre la voie à un financement climatique de 599 millions de dollars",
+   "source": "AGENCE ECOFIN",
+   "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNVGVIX3pURmFJWm84cjZEY19jMnpHZ3pLNWpua3hleGIyTUlaVG5hd3ZqRmVxa2p3NS1CUWt0UFN3VnV5eFhJNlVpUjNJdmRJUjdncUwwSTBGMXRnYUlzdGw0TlBzZjBqQjE2M0N1d2lITGFYNW1kc3ZDSFFBLXA5bTlNa29DNjhLYkRZUGxNWE5iUEdidmhUenhEekZBZUx3NWlkUkYzUU0zNnJ6MEFZcnNkcUtMc3pzWnJDMVl6X20yU2Q3NE5pZ2pCblJjRi1lY2RqV3AycUhsOGNP?oc=5",
+   "date": "2026-12-22T08:36:00.000Z",
+   "score": 3,
+   "img": "https://www.bing.com/th?id=ONUT.0ljf8VohWH-c7sZ94Ewqtw&pid=News&w=900&h=1200&c=7&rs=1",
    "t": {
-    "en": "Ghana’s Economy in Review: A 5% inflation rate does not mean prices have fallen - Joe Jackson",
-    "fr": "Revue de l’économie du Ghana : un taux d’inflation de 5 % ne signifie pas que les prix ont baissé – Joe Jackson",
-    "ar": "مراجعة اقتصاد غانا: معدل التضخم بنسبة 5% لا يعني أن الأسعار قد انخفضت - جو جاكسون"
+    "fr": "Éthiopie : le FMI ouvre la voie à un financement climatique de 599 millions de dollars",
+    "en": "Ethiopia: IMF paves the way for $599 million in climate financing",
+    "ar": "إثيوبيا: صندوق النقد الدولي يمهد الطريق للحصول على تمويل بقيمة 599 مليون دولار للمناخ"
    },
    "d": {
-    "en": "NPP's John Boadu challenges Vanderpuye to pass resolution on presidential two-te ...",
-    "fr": "John Boadu du NPP met Vanderpuye au défi d'adopter une résolution sur les deux élections présidentielles ...",
-    "ar": "يتحدى جون بوادو من الحزب الوطني التقدمي فاندربوي لتمرير قرار بشأن الانتخابات الرئاسية ..."
+    "fr": "Alors que les aléas climatiques menacent les activités agricoles et l’équilibre économique de l’Éthiopie, le programme du FMI, conclu sur 18 mois, ...",
+    "en": "While climatic hazards threaten agricultural activities and the economic balance of Ethiopia, the IMF program, concluded over 18 months, ...",
+    "ar": "في حين تهدد المخاطر المناخية الأنشطة الزراعية والتوازن الاقتصادي في إثيوبيا، فإن برنامج صندوق النقد الدولي، الذي اختتم على مدى 18 شهرا، ..."
    }
   },
   {
-   "id": "n8-2026-12-23",
+   "id": "n9-2026-12-23",
    "cat": "africa",
    "lang": "fr",
    "title": "Algérie : le président Abdelmadjid Tebboune signe la loi de finances 2027",
@@ -5252,7 +5289,7 @@
    }
   },
   {
-   "id": "n9-2026-12-23",
+   "id": "n10-2026-12-23",
    "cat": "congo",
    "lang": "fr",
    "title": "Budget 2027 : N'Djamena en voie d'obtenir 15 % de son besoin de financement du FMI",
@@ -5273,7 +5310,7 @@
    }
   },
   {
-   "id": "n10-2026-12-23",
+   "id": "n11-2026-12-23",
    "cat": "africa",
    "lang": "fr",
    "title": "Sénégal : la Banque mondiale approuve 290 milliards FCFA",
@@ -5289,7 +5326,7 @@
    }
   },
   {
-   "id": "n11-2026-12-22",
+   "id": "n12-2026-12-22",
    "cat": "congo",
    "lang": "fr",
    "title": "CEMAC : seulement 35% de taxe communautaire recouvré à fin octobre 2026",
@@ -5305,7 +5342,7 @@
    }
   },
   {
-   "id": "n12-2026-12-23",
+   "id": "n13-2026-12-23",
    "cat": "congo",
    "lang": "fr",
    "title": "Congo : L’ONEC-C déclare la guerre aux faux experts-comptables et aux bilans fictifs",
@@ -5320,7 +5357,29 @@
    }
   },
   {
-   "id": "n13-2026-12-23",
+   "id": "n14-2026-12-22",
+   "cat": "africa",
+   "lang": "fr",
+   "title": "Fidelity Bank signe la plus grosse entrée en Bourse d’une banque au Ghana",
+   "source": "AGENCE ECOFIN",
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPSWFFMnFSUXBRVXV3d0I0Um05Uy1zOHQwcFZHTDdWU2Y4MXpHSnlUbDVHQi1hbEZVam5vNlFZNldrU09jNGZTenluRW9UbEVvU1FSOWxQTDI3YjFRZlRxY3VKSXJpbnBCSXM0cmpHQ1RiTTdZUk5UTXV5YWdiNFJXcHk1azk2aVRac2FjX1NSazJyS2s0MGd0Y0RyRURXMzVnTDlDUGhsTUFrNkYta1pHVGZTNWtBZzFtNS01QnhlN0lWTnlTcmJ2aGtMWFNkdw?oc=5",
+   "date": "2026-12-22T07:44:00.000Z",
+   "score": 3.3,
+   "desc": "La banque ne conserve que 250 millions de cedis (20,8 millions $) sur les 1,65 milliard de cedis (137,1 millions $) levés. L’opération a ...",
+   "img": "https://www.bing.com/th?id=ONUT.nHvfC3frkGJcQ-yZYlw6WA&pid=News&w=900&h=1200&c=7&rs=1",
+   "t": {
+    "fr": "Fidelity Bank signe la plus grosse entrée en Bourse d’une banque au Ghana",
+    "en": "Fidelity Bank signs the largest IPO of a bank in Ghana",
+    "ar": "بنك فيديليتي يوقع أكبر طرح عام أولي لبنك في غانا"
+   },
+   "d": {
+    "fr": "La banque ne conserve que 250 millions de cedis (20,8 millions $) sur les 1,65 milliard de cedis (137,1 millions $) levés. L’opération a ...",
+    "en": "The bank only keeps 250 million cedis ($20.8 million) of the 1.65 billion cedis ($137.1 million) raised. The operation...",
+    "ar": "يحتفظ البنك فقط بـ 250 مليون سيدي (20.8 مليون دولار) من أصل 1.65 مليار سيدي (137.1 مليون دولار) التي تم جمعها. العملية..."
+   }
+  },
+  {
+   "id": "n15-2026-12-23",
    "cat": "markets",
    "lang": "en",
    "title": "Dollar gains as inflation, growth data back Fed hike bets",
@@ -5341,7 +5400,7 @@
    }
   },
   {
-   "id": "n14-2026-12-23",
+   "id": "n16-2026-12-23",
    "cat": "markets",
    "lang": "en",
    "title": "Russia's oil and gas revenue seen at six-year low despite price surge",
@@ -5349,7 +5408,6 @@
    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQRkFiN0VIdlpNY2JUeXlIRFR2ekllUWhGUmotSzhaaC13QkJNMkpib0IwVkRHU19pSG9CcjFPenJFcGNkT3BMLVU2RVdwbFNBN0JlR2NGbDc2dU5WMkZNMjlOZVVLVWdyTWlXaWxKZ1pyT1BOUHhOeWRyUzE2VkRubWMyNE8xaDh2OUhuNTJIaG0zdHN3YXRla1h1d3BWWXJ5X3czOTZLNU9XcU5IZ1N6aUxJSQ?oc=5",
    "date": "2026-12-23T14:43:12.000Z",
    "score": 5,
-   "desc": "Russia's oil and gas revenue is set to fall 6% this year to its lowest since 2020 despite a surge in global oil prices triggered by the ​Iran war, due to hefty tax rebates for fuel producers and ...",
    "img": "https://www.bing.com/th?id=ONUT.PabnSthzt4ZvFl_ro83E2w&pid=News&w=900&h=1200&c=7&rs=1",
    "t": {
     "en": "Russia's oil and gas revenue seen at six-year low despite price surge",
@@ -5363,7 +5421,7 @@
    }
   },
   {
-   "id": "n15-2026-12-23",
+   "id": "n17-2026-12-23",
    "cat": "markets",
    "lang": "en",
    "title": "Oil prices to fall in 2027 as Middle East exports return, Wall Street banks forecast",
@@ -5379,7 +5437,7 @@
    }
   },
   {
-   "id": "n16-2026-12-23",
+   "id": "n18-2026-12-23",
    "cat": "markets",
    "lang": "en",
    "title": "Oil prices fall after Trump comments",
@@ -5400,23 +5458,7 @@
    }
   },
   {
-   "id": "n17-2026-12-23",
-   "cat": "markets",
-   "lang": "en",
-   "title": "U.S. oil prices down 4% as crude stocks rise, Trump says no Iran attack plan",
-   "source": "CNBC",
-   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1PblBBdUhlT3FDUFIxT0tXa3h0dVhYQ3VPa3BnZUtwWmM4anIyNmhDZHlZdnMyRVFjUldWTU4wd2YzejhVNkpBSlNDMHhIQmFxbENmdE5QWEJqQ19RTXJOS2NER0dyR2NxSkh3ZEdqYmgtYmNMZEU2c9IBfkFVX3lxTE5mdnVHMTRmeE00Y3R0RFlQMUZPY0JqSENnVWZwQ3d2Z05fUHAzZmZkQnF0b0U3cEg0QXY2Rm04aVlBLVRvendqTkpPWmYwMHR3b19odGtSNkpmZmNQcUlZWkZJdUxWNE5heHF1ZVpmM0JycVRoWDZFdG91YWFlQQ?oc=5",
-   "date": "2026-12-23T04:46:00.000Z",
-   "score": 4.6,
-   "img": "https://image.cnbcfm.com/api/v1/image/107027965-1646858656508-gettyimages-1210853067-AFP_1QS615.jpeg?v=1797997333&w=1920&h=1080",
-   "t": {
-    "en": "U.S. oil prices down 4% as crude stocks rise, Trump says no Iran attack plan",
-    "fr": "Les prix du pétrole américain en baisse de 4% alors que les stocks de brut augmentent, Trump déclare qu'il n'y a pas de plan d'attaque contre l'Iran",
-    "ar": "أسعار النفط الأمريكية تنخفض 4% مع ارتفاع مخزونات الخام وترامب يقول لا خطة لهجوم على إيران"
-   }
-  },
-  {
-   "id": "n18-2026-12-22",
+   "id": "n19-2026-12-22",
    "cat": "markets",
    "lang": "en",
    "title": "Oil prices up more than 3% on escalating Middle East attacks",
@@ -5437,7 +5479,7 @@
    }
   },
   {
-   "id": "n19-2026-12-23",
+   "id": "n20-2026-12-23",
    "cat": "bev",
    "lang": "en",
    "title": "Kenyan court order delays Guinness maker’s $3 billion African asset sale to Japanese brewing giant",
@@ -5458,7 +5500,7 @@
    }
   },
   {
-   "id": "n20-2026-12-23",
+   "id": "n21-2026-12-23",
    "cat": "bev",
    "lang": "en",
    "title": "Alcohol’s Next Growth Idea Is Already in the Soft Drink Aisle",
@@ -5473,7 +5515,7 @@
    }
   },
   {
-   "id": "n21-2026-12-23",
+   "id": "n22-2026-12-23",
    "cat": "bev",
    "lang": "fr",
    "title": "Immobilier, téléphones, eau minérale… Les mesures fiscales censées rapporter 77,2 milliards de FCFA en 2027",
@@ -5494,7 +5536,7 @@
    }
   },
   {
-   "id": "n22-2026-12-23",
+   "id": "n23-2026-12-23",
    "cat": "bev",
    "lang": "en",
    "title": "London cocoa prices ease while sugar futures rise",
@@ -5502,6 +5544,7 @@
    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNLWV5TG0tQ3VaMjJsdzN1bUczLUJOaHhES0JpQkVfeXFPaERMTnJJb0daSnpaUm14elpBcllSbmNHdXZqS0JqaTZxVkdzNUFkcXltdW4xYm95dVAyNXlBSU5MdW5BUEJnaVQwUUJzNVppTkxNMVMzaWx5WGlTZFpnN1BQVm5lNy03d0JmSFNsbHZLSVlvQWtvdVlZVjJ4ZFh1T1VhTXFnbXVJNGg1cF9SY2lVWGhmR1ZhWm5v?oc=5",
    "date": "2026-12-23T11:54:52.000Z",
    "score": 1.7,
+   "img": "https://www.bing.com/th?id=ONUT.RvqVHfN-mYgPw5ijwseSBg&pid=News&w=900&h=1200&c=7&rs=1",
    "t": {
     "en": "London cocoa prices ease while sugar futures rise",
     "fr": "Les prix du cacao à Londres baissent tandis que les contrats à terme sur le sucre augmentent",
@@ -5509,7 +5552,7 @@
    }
   },
   {
-   "id": "n23-2026-12-22",
+   "id": "n24-2026-12-22",
    "cat": "cfo",
    "lang": "fr",
    "title": "Gabon : la FMCT mobilise 12,2 milliards FCFA pour financer le développement de la Baie des Rois",
@@ -5530,7 +5573,7 @@
    }
   },
   {
-   "id": "n24-2026-12-23",
+   "id": "n25-2026-12-23",
    "cat": "cfo",
    "lang": "en",
    "title": "CoreWeave CFO Nitin Agrawal sells $3 million in stock",
@@ -5546,7 +5589,7 @@
    }
   },
   {
-   "id": "n25-2026-12-23",
+   "id": "n26-2026-12-23",
    "cat": "cfo",
    "lang": "en",
    "title": "CGC CFO Thomas Stewart to Leave Canopy Growth in January",
@@ -5561,7 +5604,7 @@
    }
   },
   {
-   "id": "n26-2026-12-23",
+   "id": "n27-2026-12-23",
    "cat": "cfo",
    "lang": "en",
    "title": "Canopy Growth Corporation (WEED) CFO to Depart January 15, 2027",
@@ -5576,7 +5619,7 @@
    }
   },
   {
-   "id": "n27-2026-12-23",
+   "id": "n28-2026-12-23",
    "cat": "cfo",
    "lang": "en",
    "title": "The Receipts: Brandon Johnson Said the Corporate Head Tax Would Close the Budget Gap. The CFO Quit, the Numbers Don’t Add Up, and the Council Has 8 Days.",
@@ -5591,7 +5634,7 @@
    }
   },
   {
-   "id": "n28-2026-12-23",
+   "id": "n29-2026-12-23",
    "cat": "cfo",
    "lang": "en",
    "title": "GM’s CFO Has Sold More Than a Third of His Stock Since November",
@@ -5612,14 +5655,14 @@
    }
   },
   {
-   "id": "n29-2026-12-22",
+   "id": "n30-2026-12-22",
    "cat": "lebanon",
    "lang": "fr",
    "title": "Diaspora libanaise d’Afrique : les dépôts bancaires et le Sud au premier plan",
    "source": "Libnanews",
    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPWGhicmw4N0tVOGxveURJYzVCanI5UElJbVByVVZuWnZoSHU4R1l1dHM2Ulh0cE44WG02TkxLVEJoOUJjdXpIZC0yak1qMzVySHdCS1IweHpGb3JETWlDbEtSV3pHVnlvTmNGbm5EVlhLdHhnT1hFcGtESUUzbGIzUDdTLU9KRzdZUDVqTGtuaUFpb2lMREVnNEcyNktEQQ?oc=5",
    "date": "2026-12-22T15:48:00.000Z",
-   "score": 1.9,
+   "score": 1.8,
    "img": "https://libnanews.com/wp-content/uploads/2026/12/2018-11-11-tyr-avenue-senegal-diaspora-afrique-libnanews.png",
    "t": {
     "fr": "Diaspora libanaise d’Afrique : les dépôts bancaires et le Sud au premier plan",
@@ -5628,7 +5671,36 @@
    }
   },
   {
-   "id": "n30-2026-12-23",
+   "id": "n31-2026-12-23",
+   "cat": "lebanon",
+   "title": "Meezan Bank App Glitch Exposes Private Accounts to Strangers",
+   "source": "TechJuice",
+   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQa1V5c2ZpSHU4bDlqQXVFa1llal8waENaNjAxamdSV0x2YUcxOHZFVEJ3bWFmSlY1VE5MQW14Qk1IR0gxMmxjckZNeEhmWGNsRFlwcnFIZWFGQzdsWmM0bDVVUXB2dmRTMTFVN3dUeHpDdEM2RFEyUFdzTk5kUFpzc2Z1QXZRTzVVamxuSGlCZw?oc=5",
+   "date": "2026-12-23T11:43:44.000Z",
+   "score": 1.7,
+   "t": {
+    "en": "Meezan Bank App Glitch Exposes Private Accounts to Strangers",
+    "fr": "Le problème de l'application Meezan Bank expose les comptes privés à des étrangers",
+    "ar": "خلل في تطبيق بنك ميزان يكشف الحسابات الخاصة للغرباء"
+   }
+  },
+  {
+   "id": "n32-2026-12-22",
+   "cat": "lebanon",
+   "lang": "fr",
+   "title": "Affaire offre d’emploi pour « candidats libanais uniquement » : voici ce qu’en dit le ministère ivoirien de l’Emploi",
+   "source": "7INFO.CI",
+   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQS3Z2THpRbkZQSUtDQmtySmNkSjJ2b0NwallVWE5kUWV6UEdvTDZHLXpLTkQ3WGZSX0pQMFZFSXVYMG4tWHhPQ3RYeGk1WDlJTkRUOV9XYm92UzZRMzV5ZlRGdlFyT3ZDYmF6OWZ6LVBwMnJqQkgwRjFCeURmZk9qTzV1aTJfZkdXZDhKUUNMT2hoWmhjQUUybFBYQXYtVTZfZmFUUWczVlFNRldkQ0xfaDNGZ0ZMd0xPWWlsMEZmbmhfb2p3ZHg4azJjYmg1bkFUa2Mya2tZTEc1UQ?oc=5",
+   "date": "2026-12-22T09:21:00.000Z",
+   "score": 1.6,
+   "t": {
+    "fr": "Affaire offre d’emploi pour « candidats libanais uniquement » : voici ce qu’en dit le ministère ivoirien de l’Emploi",
+    "en": "Job offer case for “Lebanese candidates only”: here is what the Ivorian Ministry of Employment says",
+    "ar": "حالة عرض العمل لـ \"المرشحين اللبنانيين فقط\": هذا ما تقوله وزارة العمل الإيفوارية"
+   }
+  },
+  {
+   "id": "n33-2026-12-23",
    "cat": "tech",
    "lang": "en",
    "title": "US Stocks Rise as Key Inflation Print Cools, Nvidia Recovers",
@@ -5643,7 +5715,7 @@
    }
   },
   {
-   "id": "n31-2026-12-23",
+   "id": "n34-2026-12-23",
    "cat": "tech",
    "lang": "en",
    "title": "Wall St ends higher on Nvidia but trade choppy as inflation data spurs caution",
@@ -5664,14 +5736,14 @@
    }
   },
   {
-   "id": "n32-2026-12-23",
+   "id": "n35-2026-12-23",
    "cat": "tech",
    "lang": "en",
    "title": "Nvidia’s $70 billion investment spree in 2026 deepens AI companies’ reliance on chipmaker",
    "source": "CNBC",
    "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1BR21aVHV4dExpV3ppaUo0TGZPWmpCclY5Z3ZHbXJzZ0pOb215MjlvN2I1ZVR4RE9fY2xTYlRWaDBDSDZ0WWtzRWZGYWdUeEp3clhucjY2TnlQU3NkNnFkUVZjT0FVbW1NY2FaeE9tU2hlUnfSAXhBVV95cUxOZXBtY2pTZzNxeHZOTy1nVjQxUUFiZFJqeG5uaElSaFZyZmoyNVBsbnQwREcyZnc3Q292TTg2NnNHd1FBVVdhWXNWWnVhR2ZJc2s5RE9lbzNDQ05OTjdPTUppLWdwUGMwZ1oyLUlJUlVRZnZQVFhxTkQ?oc=5",
    "date": "2026-12-23T06:00:01.000Z",
-   "score": 3,
+   "score": 2.9,
    "img": "https://www.bing.com/th?id=ONUT.z8Hba024sisGUCV82P2Xxw&pid=News&w=900&h=1200&c=7&rs=1",
    "t": {
     "en": "Nvidia’s $70 billion investment spree in 2026 deepens AI companies’ reliance on chipmaker",
@@ -5685,14 +5757,14 @@
    }
   },
   {
-   "id": "n33-2026-12-23",
+   "id": "n36-2026-12-23",
    "cat": "tech",
    "lang": "en",
    "title": "Testing Africa’s Billion-Dollar Fintech Valuations (Marks or Prices?) | by Luke | Dec, 2026",
    "source": "DataDrivenInvestor",
    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOQTJlM3ZmQWpYaXB3SG9zZXdVQWQwWktDVFo3anFTMHRFNHd1QVo4Y0NwcmQ5T0JfOTZ2ZWs5VmZUNFJiMFdKRzk5WmZiWnd1a2JwajVPaFhnUGp6Tmt5bmFXb1B1Q3BMbVk1bUNUaEV3VFhtUmhaQkNlakJHLWQ3NlUxT2lCYVphT3JTMkItamJ6SWU3a20wNGlLX0JNRlkyRXJNNHAxcVNuWTlQNF8tampiSDBTNTg?oc=5",
    "date": "2026-12-23T01:25:26.000Z",
-   "score": 3,
+   "score": 2.9,
    "t": {
     "en": "Testing Africa’s Billion-Dollar Fintech Valuations (Marks or Prices?) | by Luke | Dec, 2026",
     "fr": "Tester les valorisations fintech d’un milliard de dollars en Afrique (marques ou prix ?) | par Luc | décembre 2026",
@@ -5700,15 +5772,14 @@
    }
   },
   {
-   "id": "n34-2026-12-23",
+   "id": "n37-2026-12-23",
    "cat": "tech",
    "lang": "en",
    "title": "SK Hynix says it will invest $10 billion in AI, semiconductors",
    "source": "Reuters",
    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNczZlUjlKajdLaWZrQmN2QXh3WjFLcFM5cnZhQ21vN3pMaEZVbmEyRjBOSGtwWDhsRTRJSmVlTlMyVl9MZEJqUjR3cTBobmhDdXQtelAteG5tcmE3Tm8zc3VEZE9yQjhuNHJ2QjJMbFZ3TVN4YUQ2Qm1JNU45aFJ3MVlkRVZveUFzTVIxRlVxUWNrbC11MnQ2SWtaQTFfUEFheXBSdjVaUQ?oc=5",
-   "date": "2026-12-23T23:03:12.000Z",
+   "date": "2026-12-23T23:05:28.000Z",
    "score": 2.5,
-   "desc": "SK Hynix said in a regulatory filing on Thursday that the company will invest $10 billion in 2027 in artificial intelligence and semiconductors by setting up a fund. The ...",
    "img": "https://www.bing.com/th?id=ONUT.-seNeVphza-ER99ioO34Tw&pid=News&w=900&h=1200&c=7&rs=1",
    "t": {
     "en": "SK Hynix says it will invest $10 billion in AI, semiconductors",
@@ -5722,7 +5793,7 @@
    }
   },
   {
-   "id": "n35-2026-12-23",
+   "id": "n38-2026-12-23",
    "cat": "tech",
    "lang": "en",
    "title": "Apple can lean on others' AI spending, says Maxim Group's Tom Forte",
@@ -5743,7 +5814,7 @@
    }
   },
   {
-   "id": "n36-2026-12-23",
+   "id": "n39-2026-12-23",
    "cat": "tech",
    "lang": "en",
    "title": "OpenAI Seeks Toronto Office Space of More Than 8,000 Square Feet",
@@ -5760,12 +5831,14 @@
  ],
  "log": [
   "te soyoil: price sentence not found (using fallback)",
-  "bev: 136/254 on topic",
-  "cfo: 56/107 on topic",
-  "photos: 31/42 {\"cached\":24,\"gnsig\":9,\"gnpage\":\"<!doctype html><html lang=\\\"en-US\\\" dir=\\\"ltr\\\"><head><base href\",\"empty\":13,\"othersrc\":45,\"nomatch\":27,\"sameStoryOtherOutlet\":2}",
-  "translated 9 new, reused 33, of 42",
-  "dedupe: 5 duplicates removed, 3 re-filed by region",
-  "edition kept (5.1 h old)"
+  "bev: 136/253 on topic",
+  "cfo: 57/108 on topic",
+  "photos: 32/44 {\"cached\":25,\"empty\":15,\"gnsig\":9,\"gnpage\":\"<!doctype html><html lang=\\\"en-US\\\" dir=\\\"ltr\\\"><head><base href\",\"othersrc\":37,\"nomatch\":25,\"sameStoryOtherOutlet\":1}",
+  "translated 9 new, reused 35, of 44",
+  "dedupe: 4 duplicates removed, 4 re-filed by region",
+  "ai try gemini-flash-latest 503 [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again late",
+  "ai: gemini gemini-flash-lite-latest",
+  "edition kept (5.8 h old)"
  ],
  "gn_cache": {
   "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQcDNlMmZEWVJXSDgtMXdwckt4S0RET3ZiS3UtY0tUSEVMNnc1bG9ZMXJMWVNVeVF2bkpDZDR5cjlUMEhUam5fUTR1VlFUdC1lZzdPTW4xeDZURkhvd3F3bkhOck9aeTI2bG9oemNUdTNOMGFrNTk3ekhHUmpReG1QTk51VFBYUkZOVndr?oc=5": {
@@ -5773,40 +5846,45 @@
    "img": "https://www.bing.com/th?id=ONUT.evwB7ccdlSvDc7FCe7aORg&pid=News&w=900&h=1200&c=7&rs=1",
    "at": 1798050648481
   },
-  "https://news.google.com/rss/articles/CBMijwFBVV95cUxQa1V5c2ZpSHU4bDlqQXVFa1llal8waENaNjAxamdSV0x2YUcxOHZFVEJ3bWFmSlY1VE5MQW14Qk1IR0gxMmxjckZNeEhmWGNsRFlwcnFIZWFGQzdsWmM0bDVVUXB2dmRTMTFVN3dUeHpDdEM2RFEyUFdzTk5kUFpzc2Z1QXZRTzVVamxuSGlCZw?oc=5": {
+  "https://news.google.com/rss/articles/CBMimAFBVV95cUxQY3ZoZVBHOHFTQ1VmeXNiVVUzWHU0RkNpaHFzanJIeGpvUmdjbFlKV1pLeEM1al9lbFBMQ0ZCVkYzQmEwYWdnazE5TnFHSngtNG5BNV9hbDVPeDZncmo0M1I2UWdicmNubm85VUtEWkhnalljaUhHTkZWTHhYSHdPM2hwdXNacVBZRjhSYjlacHhrQ01rY2RpYQ?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798068810552
+   "at": 1798071618217
   },
   "https://news.google.com/rss/articles/CBMiswFBVV95cUxPMnpJc0hDZGFCdFJpSl8yXzQxaE9jMV93RzlXVGNNYjFrc3FPZ1ZzOWpwQXlsYmRWa2lnLVZJS2JzUVcxcl9xazk5SnhNeUpRVkZXWlBLUS1wTldnR2pLYUZzQ0FzYWlDZW5tT1U3Sm9WUFNRRTJLbEoxLTU2WjZacWhoX2RxcmNJQmMySjBVTjFsckxZODRRRUc0c1JrRWFUVVlHNTAyYVcyOS15akdVa2tkSQ?oc=5": {
    "v": 2,
    "img": "https://www.financialafrik.com/wp-content/uploads/2026/02/Faure-G.jpeg",
    "at": 1798024972639
   },
-  "https://news.google.com/rss/articles/CBMigAJBVV95cUxNZ2c1eWl2aU5MMHdBbUdsOW9idnZKU2RfcGxUY3pPdWFHQnNCRjhWQ0pucy1BRkI5WXlyS0ZreWdvNXptTWFxYVdXdEQ3SVloVUp2SmJWVkpsYmNrN0RSRW1WX2ZNY3FUM0RTR3J2MW9LWnQtaUZSWmtWc3BOUUx4NjVUTUwxVUhCSmpESmxaUmRWa054S3hZSk1RaDJ1TjEwbVBQTjk5RDJXdEg1OW1lcURORTc5NEstclVzZDRTQWxiT1RMaHpYU3lVbkpFaEZZbXZCbDRzVzBtQkJteXlTZTlsY2R4a01jLTJhc2ZCLUZNRWxtbVI5Y2EyOWYxNHlR?oc=5": {
+  "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPb1hVemNTakt1QzBULVlQdmtFZ0ptYnl6Q1FDZHVTRHVNbGJjU3U5enpDcWJ4SkZIXzFPNUZSZVFYWUswMlB6Y2ZWLWRrTDFWaUZPVmJod1lFNUZnclFWV2Y5Sm4wR3BpRV9WTmJpS0RzckZZVFFPZG9MWEhvUGxRYm04dFMybklsdzN0NllZZlZCSndXRGp4cnVELVRFQm50ZnI0OFkwNWRMc2tfZWEtN0dvek5kWTN4a1ZoaC1Wb19yN2M?oc=5": {
    "v": 2,
-   "img": "https://www.bing.com/th?id=ONUT.Ga1lvWzo1CXI9Vmf4Wb14Q&pid=News&w=900&h=1200&c=7&rs=1",
-   "at": 1798038866270
+   "img": "https://www.financialafrik.com/wp-content/uploads/2026/12/mca-cote-divoire-compact-regional-energie-1200x675.jpg",
+   "at": 1798071618519
   },
   "https://news.google.com/rss/articles/CBMiygFBVV95cUxQSldLMGlxc1lDTXllZUEzallrNUZZM3F0R3Nka3JBM2JTMFItYjByT0E0RlVkMEpoc2VXaDVIUURYNmRyQVByUlYzMWJ0RGtJQVFyVWNqa2hBNERaZVdoTDJQeThkQURlWDhGVVBRSnUwSGJrM2M5NHhrRWVkbUptWFNHb3RNVU54QjFIdHlZNjBwTUdaSlNXVmxSUjVJSk1IMWlISXZyeTQzRVRBTXFjTXVyTG5nblJJel9iQU1UTURnT3Z4WTBDUDV3?oc=5": {
    "v": 2,
    "img": "https://www.bing.com/th?id=ONUT.PrNSKnl6YsaK3N-RSWeBBg&pid=News&w=900&h=1200&c=7&rs=1",
    "at": 1798051611216
   },
-  "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNVGVIX3pURmFJWm84cjZEY19jMnpHZ3pLNWpua3hleGIyTUlaVG5hd3ZqRmVxa2p3NS1CUWt0UFN3VnV5eFhJNlVpUjNJdmRJUjdncUwwSTBGMXRnYUlzdGw0TlBzZjBqQjE2M0N1d2lITGFYNW1kc3ZDSFFBLXA5bTlNa29DNjhLYkRZUGxNWE5iUEdidmhUenhEekZBZUx3NWlkUkYzUU0zNnJ6MEFZcnNkcUtMc3pzWnJDMVl6X20yU2Q3NE5pZ2pCblJjRi1lY2RqV3AycUhsOGNP?oc=5": {
+  "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPNGFkOFViSFk0V1hZb2ZVWWdJOFlJZU1ISDNrSzBuMlh0NVpmZkdZOVRyZ1hVMl90UGpPdG82Vk55U04yNXM3WWxNWnFVVEYxTGxSOXlTemFYb2dleTVFQm11SUQ4cWdoSUlOWnNRbWF3TWx1MHl3Rnk5Y0ZSSG9vNXZ6akdLY1Vpa1VVWmhOSUFXell6UlhaVWRLaVRWOUhDY1VVcmR2eVEyV1NNeFNPWkdTR0lFZm4zLTNKaU82d2l3V01hMmNmenNHN2syWm02M3FuemNPVXN0SU1N?oc=5": {
    "v": 2,
-   "img": "https://www.bing.com/th?id=ONUT.0ljf8VohWH-c7sZ94Ewqtw&pid=News&w=900&h=1200&c=7&rs=1",
-   "at": 1797933621403
+   "img": "https://prod.cdn-medias.jeuneafrique.com/cdn-cgi/image/q=auto,f=auto,metadata=none,width=1280,height=720,fit=cover,gravity=0.9888x0.5279/https://prod.cdn-medias.jeuneafrique.com/medias/2026/12/22/jad20261222-ass-senegal-bassiroudiomayefaye-trace-sa-voie.jpg",
+   "at": 1798071617954
+  },
+  "https://news.google.com/rss/articles/CBMigAJBVV95cUxNZ2c1eWl2aU5MMHdBbUdsOW9idnZKU2RfcGxUY3pPdWFHQnNCRjhWQ0pucy1BRkI5WXlyS0ZreWdvNXptTWFxYVdXdEQ3SVloVUp2SmJWVkpsYmNrN0RSRW1WX2ZNY3FUM0RTR3J2MW9LWnQtaUZSWmtWc3BOUUx4NjVUTUwxVUhCSmpESmxaUmRWa054S3hZSk1RaDJ1TjEwbVBQTjk5RDJXdEg1OW1lcURORTc5NEstclVzZDRTQWxiT1RMaHpYU3lVbkpFaEZZbXZCbDRzVzBtQkJteXlTZTlsY2R4a01jLTJhc2ZCLUZNRWxtbVI5Y2EyOWYxNHlR?oc=5": {
+   "v": 2,
+   "img": "https://www.bing.com/th?id=ONUT.Ga1lvWzo1CXI9Vmf4Wb14Q&pid=News&w=900&h=1200&c=7&rs=1",
+   "at": 1798038866270
   },
   "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQOGN2Vk9PNFppMVRsUUNlWTlESlNmTmdscUtPRzRUWE8wa0dVUG5lUk50UEZrMDQyWllMekQ5UGd1WEJvWEwtV05QQTZldmgwcWlMOGFkVGJ6VGxTQ3Jadjg3WkJuX2U1blVHRS1LTk1QdS1TWWdmbDl2VkJPVEtiRHlTQWJ4MEJVbUtheS1pem9qNVJFVzNqM1N6NzMyS3BWVG1LUmZBTzVNTVVRVXJHZFRfWlJkNk1yMDd4Q0V2aGRYTkFybHIxMEtnSTJKNU9STHZWYzJYeTY?oc=5": {
    "v": 2,
    "img": "https://www.sikafinance.com/i/info/x/BRVMC0_928bee26-353b-43a9-8bd6-873f707528fe_x.jpg",
    "at": 1798019259101
   },
-  "https://news.google.com/rss/articles/CBMiZEFVX3lxTE95cDU3ZHhVcDRxV244dDRLaTBZQ3QxLUU4N2hTQlAxS19iVThERUlOQVg1RVRFYmxzdUU5NHlPdDItX0d6TzY3SEtaZ2llaVVubExSNnRGM3R5X3lRMHlqQlpqLUTSAVxBVV95cUxQc0FPQXB3bFlCcDI1U2hKMnhxY0w5ZzIwTzRELTY0Y01hUE9DWWZhaHo1MU5hYUVLTVNBSFlWOVJzcTUwRUZzd3p2MXBuSjVZNWVDeEFaRzR4c2N5cA?oc=5": {
+  "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNVGVIX3pURmFJWm84cjZEY19jMnpHZ3pLNWpua3hleGIyTUlaVG5hd3ZqRmVxa2p3NS1CUWt0UFN3VnV5eFhJNlVpUjNJdmRJUjdncUwwSTBGMXRnYUlzdGw0TlBzZjBqQjE2M0N1d2lITGFYNW1kc3ZDSFFBLXA5bTlNa29DNjhLYkRZUGxNWE5iUEdidmhUenhEekZBZUx3NWlkUkYzUU0zNnJ6MEFZcnNkcUtMc3pzWnJDMVl6X20yU2Q3NE5pZ2pCblJjRi1lY2RqV3AycUhsOGNP?oc=5": {
    "v": 2,
-   "img": "https://www.bing.com/th?id=ONUT.71TeIzSdCcxhUQs08cd4zg&pid=News&w=900&h=1200&c=7&rs=1",
-   "at": 1798037325412
+   "img": "https://www.bing.com/th?id=ONUT.0ljf8VohWH-c7sZ94Ewqtw&pid=News&w=900&h=1200&c=7&rs=1",
+   "at": 1797933621403
   },
   "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNLVJ4b0loRHBESHFRNTBVVTREVDNuVE9xd3hldmtneUF5QWNSZmEwWGM2R3pQODBhLVQyWm9WNXVWaUFMZm9kejdpSGdiZDVlTWEyUWtNMW5jRGx0RFdpNGk0eVBJOTdjdllKVEdVbmlZeW9sMFVJQUF6UzBNUXl4UHZRQjJ2Tl9weUZvWk13bXBtcG9RaWxabmxRa3NPRXUtWmZpTUswM2hET1BLUDhmc0RMVVFOVUdTRzFlQm5lOF8?oc=5": {
    "v": 2,
@@ -5831,7 +5909,12 @@
   "https://news.google.com/rss/articles/CBMiygFBVV95cUxQUTZBVFBwYTZ2eHRLejdGVTRWME9OZ2JkbnVHR3hHcENRS0NSQXZRdG5sZHkwQ1RzLTVEU0N6NjNvVTB5UlpiLWROdFRwS3VWblZPaEVURVBlQmFZaXIyYUdzdEp6Rm5KaG1NWGx6aUwxQzNablVPU2dJcW5QOXZuTkhqVk1tUzFBdjAyNWNBM1lidVJWYlR2QWFfX3ZMVVVxZ2JCdEpJU2hVTjEtZjRKYWUzR0hnVnFzd0JNdW0tcmlJWXNmVTc4VUFB?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798068810361
+   "at": 1798071617688
+  },
+  "https://news.google.com/rss/articles/CBMizgFBVV95cUxPSWFFMnFSUXBRVXV3d0I0Um05Uy1zOHQwcFZHTDdWU2Y4MXpHSnlUbDVHQi1hbEZVam5vNlFZNldrU09jNGZTenluRW9UbEVvU1FSOWxQTDI3YjFRZlRxY3VKSXJpbnBCSXM0cmpHQ1RiTTdZUk5UTXV5YWdiNFJXcHk1azk2aVRac2FjX1NSazJyS2s0MGd0Y0RyRURXMzVnTDlDUGhsTUFrNkYta1pHVGZTNWtBZzFtNS01QnhlN0lWTnlTcmJ2aGtMWFNkdw?oc=5": {
+   "v": 2,
+   "img": "https://www.bing.com/th?id=ONUT.nHvfC3frkGJcQ-yZYlw6WA&pid=News&w=900&h=1200&c=7&rs=1",
+   "at": 1798071618198
   },
   "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPWlZzZGxpOENaekJiaExsSTJXMDJHclFyYy10UHR5WDRpMTgtb2pobGcwTmFRSGU0aThZOV9EVlJlS3FNa0ZXd1prSnlRZDk2VzY4SWlXRVlydXI5Yi01WTNGN0JZS2ZLYjBzcEpkT3RLeGZrY291eEdObXVOT3llVllqZlpMeHc3WU5QZkhVQW1VdTFlOGg0d2xJVWtKbVQ1YzVQXzJsZjdUZkE?oc=5": {
    "v": 2,
@@ -5853,11 +5936,6 @@
    "img": "https://image.cnbcfm.com/api/v1/image/108577065-1798064040657-1798063390-50429897797-hd.jpg?v=1798064042&w=1920&h=1080",
    "at": 1798066191706
   },
-  "https://news.google.com/rss/articles/CBMieEFVX3lxTE1PblBBdUhlT3FDUFIxT0tXa3h0dVhYQ3VPa3BnZUtwWmM4anIyNmhDZHlZdnMyRVFjUldWTU4wd2YzejhVNkpBSlNDMHhIQmFxbENmdE5QWEJqQ19RTXJOS2NER0dyR2NxSkh3ZEdqYmgtYmNMZEU2c9IBfkFVX3lxTE5mdnVHMTRmeE00Y3R0RFlQMUZPY0JqSENnVWZwQ3d2Z05fUHAzZmZkQnF0b0U3cEg0QXY2Rm04aVlBLVRvendqTkpPWmYwMHR3b19odGtSNkpmZmNQcUlZWkZJdUxWNE5heHF1ZVpmM0JycVRoWDZFdG91YWFlQQ?oc=5": {
-   "v": 2,
-   "img": "https://image.cnbcfm.com/api/v1/image/107027965-1646858656508-gettyimages-1210853067-AFP_1QS615.jpeg?v=1797997333&w=1920&h=1080",
-   "at": 1798050650177
-  },
   "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQWmZZeFBxZ1VIQVVBSk1CLTk4eTVNWnBrRi1oX2JFLU5vYUVpbS12QmxFVHBSTklEcm9haFVjQ0tSa1JhaDNGMEFBUC1rdHdId0otTDJfVzJ1ZlNuNzRucEdCa1B0RHNkWXEzUjBSU0MyOEIyT0pPS2o5Z0ZiQ3F1QmVDSUhpQ0RyenlKV0MzcjIxUmVFYk9nX1BaOVNyREZhemFWNHhYaGF6ZGM?oc=5": {
    "v": 2,
    "img": "https://www.bing.com/th?id=ONUT.xAg2OkdNetUXdgUYzmWT9w&pid=News&w=900&h=1200&c=7&rs=1",
@@ -5871,7 +5949,7 @@
   "https://news.google.com/rss/articles/CBMilgFBVV95cUxQRXo3T2Zhd2N1Z0o1anhEWUpQNEFvSlpJTFFQRV94WmpXQlU1NF9GQ2JwQ3pGOHRTVkFwMjZ5MXgzSFFUM0FMSndBRmxYN3JTWDJzQmdBaVpMZ2Qxck9mYTZxWmRDVEFLV09LWlJWTHNrakpBQVhHWjJ6ZExDak1OanBQZGVRMjNJUG5ucldCVm9hZ1JwdXc?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798068811122
+   "at": 1798071618699
   },
   "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQVXZFYlBxQ0RxZ3VFaWcwcm9QeHNYZTh4QXY0bVY4cndlVWpCR3d3Mm1BV3NpVnVmWnlVOUxYcGRITHh1eGU2V3FuU1NNNHBsVW9pQ1VCazl5ZkNsalBpSUJvYlF0NDl2a05OQzlvVHpqVlN2YmhaaG9zUjhrNVh4ekJGTXBJQ1otS09lOEI2TnUzaFJCdkRVT0FaUEp1Vl9KM0lpUTRDNGo1QjdoN0tvM2dHSGZQQ0hwVEdjTWhaN3VRMjdtUVZWQ0MwR2tMUGw3WGdETjJGR2hDUQ?oc=5": {
    "v": 2,
@@ -5880,8 +5958,8 @@
   },
   "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNLWV5TG0tQ3VaMjJsdzN1bUczLUJOaHhES0JpQkVfeXFPaERMTnJJb0daSnpaUm14elpBcllSbmNHdXZqS0JqaTZxVkdzNUFkcXltdW4xYm95dVAyNXlBSU5MdW5BUEJnaVQwUUJzNVppTkxNMVMzaWx5WGlTZFpnN1BQVm5lNy03d0JmSFNsbHZLSVlvQWtvdVlZVjJ4ZFh1T1VhTXFnbXVJNGg1cF9SY2lVWGhmR1ZhWm5v?oc=5": {
    "v": 2,
-   "img": null,
-   "at": 1798068811489
+   "img": "https://www.bing.com/th?id=ONUT.RvqVHfN-mYgPw5ijwseSBg&pid=News&w=900&h=1200&c=7&rs=1",
+   "at": 1798071619193
   },
   "https://news.google.com/rss/articles/CBMiswFBVV95cUxOVWVHN2ZGWElsdGxobEhiSThOTjRrZVBLdjBxMTNxejkxZHBZcVFVWDV1OGRQV1YwRVhhdGFlTUVWMnhoZGdEclZTZGJkYjlKMnIyMEw4SXl4SlREclZQU2s0SEdfakVfUkdGOVBBeGdiaFY5UFBVQzZaMmoxVndsOFJjaVVJUUsxNU9zSTdwZ0hycTR4UDc0UFY2ZktuNnlqeW1aYzlCYWhUNEJvaDlkODNycw?oc=5": {
    "v": 2,
@@ -5896,17 +5974,17 @@
   "https://news.google.com/rss/articles/CBMimwFBVV95cUxOLWR5RWIyWGd5V1JIdGpwNUJ6U1VjNHpyTFF2ajBMZ1Y5V2hxbWxvQWZzS1Z3RzV4SDdZa19FX2tpaWRKYWM5clZJakRkY2owNXpTQTVOTzduZ3RuNnNEY3V0SjA0bVFROEhySTBSbk9aaDNjbUZTdlhQekxjLWVxeGs3bkozTmhXNTJBNXRnZDB3MXJ3Q294WF9NSQ?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798068811943
+   "at": 1798071619126
   },
   "https://news.google.com/rss/articles/CBMivwFBVV95cUxPMTJDVF9HdlFnQjRSaTdSRlJMMHBvVE9PSHlJTzZzUzM4YUphMXZwd1lRM0c5LW1fVW1TZVdlTUtucFFpQUxfaldmR3c4dXhzRm0xLVN5c1g1aFViRnhTdWZlNnBNbnZRTnpiQTJTLW5mX2haMkZsTDZCajRJNnE2VXNxVXhPQ0hNckdtRVNDdFdIX056U1RmY3B6Nk85Z25BV3VqUjljV0NBbnhWN3Y2TVpnQVA2ZjNJT01YSWlDOA?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798068812765
+   "at": 1798071619798
   },
   "https://news.google.com/rss/articles/CBMimAJBVV95cUxOa1lZOWp4UVI3NDFlcU1UNEpMZzUxdFZ5SDZYbVZJTXdzVUNiMm9pSjVWcGJ4elRhMHlvcTFRTTdWcGlBa0M0eV9lb1VtRFMweGFoWFExOTNJcDNrNjJnakp2RXhVNmVtWm12WjhPQjhaMTI5STFjdkpqczI3NHp2N1NvUjZyMFp6TUladTk4VURnaWNvQV9zU0tJMVRMSTdwRUVqd1Y0OElLZ1VBMjhRdG9rQXpGTnE0a1VGX19ydjlVblVBT3R2TURWRXZpakZXRW1fcWtvZDM3ajY4d2l5WUhZZFFyVDhEU2tGOHI2SmJUM29QTUxxMG9pRFZuVGY0cHNpc1hPOEFVQ0NJT3FRanVuMXBfSnQ2?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798068812868
+   "at": 1798071619840
   },
   "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNRmw4LUJuLWhOU3FmYmpqU3Y5ZXY1c0hURGpJTU1ZcHhWMTY3bDFCNWVqNGpMSUpfQzlBWEN6d0xFSzBjOXc2WjBsbXpVel8zWlJuWnF5YjlReUxJYTFaOUNYT1hkU01XYnctNGp1LWpJU1pxVHpEdTRPWEp6UllnUl9DVXp3VWJabWI5UkR6VmZNZGlkaE1kZWQ4dWg4UXF0dXMwLU5qZ2oxUQ?oc=5": {
    "v": 2,
@@ -5918,10 +5996,20 @@
    "img": "https://libnanews.com/wp-content/uploads/2026/12/2018-11-11-tyr-avenue-senegal-diaspora-afrique-libnanews.png",
    "at": 1797982536981
   },
+  "https://news.google.com/rss/articles/CBMijwFBVV95cUxQa1V5c2ZpSHU4bDlqQXVFa1llal8waENaNjAxamdSV0x2YUcxOHZFVEJ3bWFmSlY1VE5MQW14Qk1IR0gxMmxjckZNeEhmWGNsRFlwcnFIZWFGQzdsWmM0bDVVUXB2dmRTMTFVN3dUeHpDdEM2RFEyUFdzTk5kUFpzc2Z1QXZRTzVVamxuSGlCZw?oc=5": {
+   "v": 2,
+   "img": null,
+   "at": 1798071619896
+  },
+  "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQS3Z2THpRbkZQSUtDQmtySmNkSjJ2b0NwallVWE5kUWV6UEdvTDZHLXpLTkQ3WGZSX0pQMFZFSXVYMG4tWHhPQ3RYeGk1WDlJTkRUOV9XYm92UzZRMzV5ZlRGdlFyT3ZDYmF6OWZ6LVBwMnJqQkgwRjFCeURmZk9qTzV1aTJfZkdXZDhKUUNMT2hoWmhjQUUybFBYQXYtVTZfZmFUUWczVlFNRldkQ0xfaDNGZ0ZMd0xPWWlsMEZmbmhfb2p3ZHg4azJjYmg1bkFUa2Mya2tZTEc1UQ?oc=5": {
+   "v": 2,
+   "img": null,
+   "at": 1798071620580
+  },
   "https://news.google.com/rss/articles/CBMitgFBVV95cUxOeGJVb081WDNBazR4R2h1TTB4UEY5QW1vcmVfX3JrN29PNHZNSWMwQ1FYeTlsQTRuc1BOZW9aOERkc2haQkIyVXNLaEZMSGJrYmQ1OWJieW1TdjZpZURZTGEyZWJyN2NuZnZCWGRMSnZfNzVRMWh6SjNJVmFaSFBGeFQwWTZGMTg0blVUMkprOEJick51cFpUSWlYNmV2N2xEVkVNek9ZS1ppbmpEVks0TzJQZ1lPUQ?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798068812990
+   "at": 1798071620524
   },
   "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNRkh3N2FNMUlBWm9nSTJVYlRjeUpiUGlZYm9BZ1ozVXhkMFFzRU02VFVzejBEYlBkMW40dFl4WUxvUEd4N25WVUttTGUzbE9nY0lLZkZPMFFqSWl4cVhWcVZHd1l4QW1scnNYREZJWkZmSUNocVkyeThEbUVEYmR4MEwwZVEwMGdyS2w4WTVuRTZkSmNsS1VWeVpOSWlNRWk0a3ZUMXRyRzlwVEE?oc=5": {
    "v": 2,
@@ -5936,7 +6024,7 @@
   "https://news.google.com/rss/articles/CBMitwFBVV95cUxOQTJlM3ZmQWpYaXB3SG9zZXdVQWQwWktDVFo3anFTMHRFNHd1QVo4Y0NwcmQ5T0JfOTZ2ZWs5VmZUNFJiMFdKRzk5WmZiWnd1a2JwajVPaFhnUGp6Tmt5bmFXb1B1Q3BMbVk1bUNUaEV3VFhtUmhaQkNlakJHLWQ3NlUxT2lCYVphT3JTMkItamJ6SWU3a20wNGlLX0JNRlkyRXJNNHAxcVNuWTlQNF8tampiSDBTNTg?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798068812902
+   "at": 1798071620419
   },
   "https://news.google.com/rss/articles/CBMipwFBVV95cUxNczZlUjlKajdLaWZrQmN2QXh3WjFLcFM5cnZhQ21vN3pMaEZVbmEyRjBOSGtwWDhsRTRJSmVlTlMyVl9MZEJqUjR3cTBobmhDdXQtelAteG5tcmE3Tm8zc3VEZE9yQjhuNHJ2QjJMbFZ3TVN4YUQ2Qm1JNU45aFJ3MVlkRVZveUFzTVIxRlVxUWNrbC11MnQ2SWtaQTFfUEFheXBSdjVaUQ?oc=5": {
    "v": 2,
@@ -5951,7 +6039,7 @@
   "https://news.google.com/rss/articles/CBMitgFBVV95cUxOWlh5S0t6alVnaHhmMmhGSUFGbkgyaEp5UHRucE9rNmtrb0lyVE9nbHpNQzY4MTJnYmUxZXdmdmZUSk1BQTcwNVNybHhzZF9IaUtuaEFLdWk3SzZNbFZhZ0F6TXdub0dtOWYtUVc4bXNuSUFsazRyWkxCVDNyOEhTenBDbndIdVhtcHktLXBEUVAzLUMteWRsR2VpRDVQb3B1clNIanlObWlsb19KbnFTcy1fRVdkQQ?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798068813753
+   "at": 1798071620999
   }
  }
 }
