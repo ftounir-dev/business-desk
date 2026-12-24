@@ -182,12 +182,13 @@ Rules: never mention any person's name, never greet, and never mention a weekday
     try {
       const r = await fetch("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", { method: "POST", signal: AbortSignal.timeout(60000),
         headers: { authorization: "Bearer " + key, "content-type": "application/json" },
-        body: JSON.stringify({ model, max_tokens: 2000, reasoning_effort: "low", messages: [{ role: "user", content: prompt }] }) });
-      if (!r.ok) continue;
+        body: JSON.stringify({ model, max_tokens: 5000, reasoning_effort: "low", messages: [{ role: "user", content: prompt }] }) });
+      if (!r.ok) { console.log(`video ai ${model}: HTTP ${r.status} ${(await r.text()).slice(0, 120)}`); continue; }
       const txt = (await r.json()).choices?.[0]?.message?.content || "";
       const j = JSON.parse(txt.slice(txt.indexOf("{"), txt.lastIndexOf("}") + 1));
       if (j.intro && Array.isArray(j.stories) && j.stories.length === S.length && j.stories.every(x => x.text)) return j;
-    } catch {}
+      console.log(`video ai ${model}: incomplete JSON`);
+    } catch (e) { console.log(`video ai ${model}: ${String(e.message).slice(0, 120)}`); }
   }
   return null;
 }
