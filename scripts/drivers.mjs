@@ -9,7 +9,7 @@ import { execSync } from "node:child_process";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const FILE = path.join(ROOT, "data", "brief.json");
-const T0 = Date.now(), BUDGET = 10 * 60e3, left = () => BUDGET - (Date.now() - T0);
+const T0 = Date.now(), BUDGET = 14 * 60e3, left = () => BUDGET - (Date.now() - T0);
 const log = (x) => console.log(`[${Math.round((Date.now() - T0) / 1000)}s] drivers: ${x}`);
 
 const B = JSON.parse(await fs.readFile(FILE, "utf8"));
@@ -33,7 +33,7 @@ const ids = Object.keys(DQ).filter(id => item(B, id));
 const prev = Object.fromEntries(ids.map(id => [id, item(P, id) && item(P, id).drivers]).filter(([, d]) => d));
 
 const force = process.argv.includes("--force");
-const stale = force || ids.some(id => { const p = prev[id], m = item(B, id); return !p || !p.outlook || p.points === undefined || p.corr_data === undefined || (p.points.length && (!p.points[0].src || p.points[0].w === undefined)) || (p.outlook.short && p.outlook.short.base === undefined) || !p.outlook.reco || /XAF depreciat|depreciation of the XAF|weaker XAF/i.test(JSON.stringify(p.outlook.reco)) || Date.now() - new Date(p.at || 0) > 6 * 36e5 || (p.chg != null && Math.abs((m.change_pct || 0) - p.chg) > 1); });
+const stale = force || ids.some(id => { const p = prev[id], m = item(B, id); return !p || !p.outlook || p.points === undefined || p.corr_data === undefined || !p.i18n || !p.i18n.ar || (p.points.length && (!p.points[0].src || p.points[0].w === undefined)) || (p.outlook.short && p.outlook.short.base === undefined) || !p.outlook.reco || /XAF depreciat|depreciation of the XAF|weaker XAF/i.test(JSON.stringify(p.outlook.reco)) || Date.now() - new Date(p.at || 0) > 6 * 36e5 || (p.chg != null && Math.abs((m.change_pct || 0) - p.chg) > 1); });
 if (!stale) { for (const id of ids) item(B, id).drivers = prev[id]; await fs.writeFile(FILE, JSON.stringify(B, null, 1)); log("still fresh, kept"); process.exit(0); }
 
 // ---- Headlines ----
@@ -177,6 +177,24 @@ Return ONLY JSON with these keys: ${ch.join(", ")}. Each: {"short": {"dir": "up|
   } catch (e) { log("outlook: " + e.message.slice(0, 120)); }
 }
 for (const id of ids) { const m = item(B, id), o = OUT[id]; if (o && (o.short || o.medium)) m.drivers.outlook = { ...o, at: new Date().toISOString() }; else if (prev[id] && prev[id].outlook) m.drivers.outlook = prev[id].outlook; }
+
+// ---- French and Arabic: one translation pass over everything written in English (English stays the master) ----
+const enOf = id => { const d = item(B, id).drivers || {}, o = d.outlook || {};
+  return { move: d.move || "", en: d.en || "", points: (d.points || []).map(x => x.text), corr: d.corr || "", tags: d.tags || [],
+    short_base: o.short?.base || "", short_why: o.short?.why || "", medium_base: o.medium?.base || "", medium_why: o.medium?.why || "",
+    watch: o.watch || [], reco_procurement: o.reco?.procurement || "", reco_finance: o.reco?.finance || "", action: o.action || "" }; };
+for (const ch of chunks) {
+  if (left() < 60e3) break;
+  try {
+    const src = Object.fromEntries(ch.map(id => [id, enOf(id)]));
+    const t = await llm(`Translate this market commentary for a CFO in Central Africa into French and into Modern Standard Arabic. Keep every number, unit, ticker and name exactly; professional financial wording (French: SYSCOHADA/CEMAC finance usage; Arabic: standard financial press usage). Same structure, same array lengths.
+Return ONLY JSON: {"<id>": {"fr": {...same keys...}, "ar": {...same keys...}}, ...}
+${JSON.stringify(src)}`, 7000);
+    const J = loose(t);
+    for (const id of ch) if (J[id] && (J[id].fr || J[id].ar)) item(B, id).drivers.i18n = { fr: J[id].fr || null, ar: J[id].ar || null, at: new Date().toISOString() };
+  } catch (e) { log("i18n: " + e.message.slice(0, 120)); }
+}
+for (const id of ids) { const d = item(B, id).drivers; if (d && !d.i18n && prev[id] && prev[id].i18n && prev[id].at === d.at) d.i18n = prev[id].i18n; }
 
 await fs.writeFile(FILE, JSON.stringify(B, null, 1));
 log(`${ids.length} items · why ${Object.keys(WHY).length} · outlook ${Object.keys(OUT).length}`);

@@ -52,7 +52,7 @@ jobs:
           node scripts/update.mjs
       - name: Explain market moves (drivers and outlook, every 6 hours)
         continue-on-error: true
-        timeout-minutes: 12
+        timeout-minutes: 16
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL }}

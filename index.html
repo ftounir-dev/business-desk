@@ -1317,7 +1317,7 @@ footer{color:var(--muted);font-size:.76rem;padding:30px 0 0}
 .detail{overflow:hidden}
 .mrow.isopen+.detail .xpl>*{animation:tcIn .4s cubic-bezier(.2,.8,.2,1) both}
 .mrow.isopen+.detail .xpl>*:nth-child(2){animation-delay:.05s}.mrow.isopen+.detail .xpl>*:nth-child(3){animation-delay:.1s}.mrow.isopen+.detail .xpl>*:nth-child(4){animation-delay:.15s}.mrow.isopen+.detail .xpl>*:nth-child(5){animation-delay:.2s}
-@media (min-width:1024px){ #mk>.mk-jump{grid-column:1/-1;top:0} }
+@media (min-width:1024px){ #mk>.mk-jump{grid-column:1/-1} }
 @media (prefers-reduced-motion: reduce){.cc-line{animation:none;stroke-dashoffset:0}}
 .mrow.isopen .mwhy{display:none}
 
@@ -1359,6 +1359,16 @@ footer{color:var(--muted);font-size:.76rem;padding:30px 0 0}
 .xw-p .xs{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.xw-p .xs a{font-size:.72rem;color:var(--muted);text-decoration:none;border-bottom:1px dotted var(--muted)}
 .xw-p li.co i{color:#0ea5a4}.xw-p .xcs{display:flex;flex-direction:column;gap:2px;margin-top:6px}.xw-p .xc{font-size:.8rem;color:var(--muted)}.xw-p .xc b{color:inherit;font-weight:600}.xw-p .xc em{font-style:normal;font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;margin-left:2px}
 .xwt{display:inline-block;min-width:42px;font-family:var(--mono,monospace);font-size:.78rem;font-weight:700;color:#d9a441}.xwh{font-size:.68rem;font-weight:500;text-transform:none;letter-spacing:0;color:var(--muted)}
+@media (min-width:1024px){
+  #mk.cols2,#mk.cols3{display:grid;gap:0 22px;align-items:start}
+  #mk.cols2{grid-template-columns:1fr 1fr}#mk.cols3{grid-template-columns:1fr 1.15fr 1fr}
+  #mk.cols2>:not(.mk-col),#mk.cols3>:not(.mk-col){grid-column:1/-1}
+  .mk-col{display:flex;flex-direction:column;gap:22px;min-width:0}
+  .mk-col .mgroup{margin:0}
+  .mk-col .mgroup>h3{display:flex;align-items:center;gap:8px;margin:0 0 8px;padding-bottom:8px;border-bottom:2px solid color-mix(in srgb,#d9a441 45%,transparent)}
+  .mk-col .mlist{border-radius:14px;overflow:hidden}
+  #mkg-rates .mrow,#mkg-pack .mrow.static{opacity:.96}
+}
 </style>
 </head>
 <body>
@@ -2222,10 +2232,10 @@ function mkPulse(rows){const L=(e,f,a)=>lang==="fr"?f:lang==="ar"?a:e;
 function srcChips(d,src){const H=d.heads||[];const L=(src||[]).map(k=>H[k-1]).filter(Boolean);if(!L.length)return"";
   return`<span class="xs">${L.map(h=>`<a href="${esc(h.url)}" target="_blank" rel="noopener">${esc(h.source)} · ${new Date(h.date).toLocaleDateString(loc(),{day:"numeric",month:"short"})}</a>`).join("")}</span>`;}
 /* correlation with related markets, computed from daily prices */
-function corrLi(d,fr){const C=d.corr_data||[];if(!C.length&&!d.corr)return"";const t=(fr&&d.corr_fr)||d.corr;
-  const word=r=>Math.abs(r)>=.6?(fr?"forte":"strong"):Math.abs(r)>=.3?(fr?"moyenne":"moderate"):(fr?"faible":"weak");
-  const rows=C.map(c=>`<span class="xc"><b>${esc(c.name)}</b> ${c.r>0?"+":""}${c.r.toFixed(2)} <em>${word(c.r)}</em> · ${fr?"1 mois":"1M"} ${c.m1a>0?"+":""}${c.m1a}% ${fr?"contre":"vs"} ${c.m1b>0?"+":""}${c.m1b}%</span>`).join("");
-  return`<li class="co"><i>⇄</i><span><b>${fr?"Corrélation":"Correlation"}:</b> ${t?esc(t):(fr?"calculée sur les prix quotidiens (90 jours).":"of daily price moves over 90 days.")}${srcChips(d,d.corr_src)}${rows?`<span class="xcs">${rows}</span>`:""}</span></li>`;}
+function corrLi(d,fr){const C=d.corr_data||[];if(!C.length&&!d.corr)return"";const t=d.corr,X=(e,f,a)=>lang==="ar"?a:lang==="fr"?f:e;
+  const word=r=>Math.abs(r)>=.6?X("strong","forte","قوية"):Math.abs(r)>=.3?X("moderate","moyenne","متوسطة"):X("weak","faible","ضعيفة");
+  const rows=C.map(c=>`<span class="xc"><b>${esc(c.name)}</b> ${c.r>0?"+":""}${c.r.toFixed(2)} <em>${word(c.r)}</em> · ${X("1M","1 mois","شهر")} ${c.m1a>0?"+":""}${c.m1a}% ${X("vs","contre","مقابل")} ${c.m1b>0?"+":""}${c.m1b}%</span>`).join("");
+  return`<li class="co"><i>⇄</i><span><b>${X("Correlation","Corrélation","الارتباط")}:</b> ${t?esc(t):X("of daily price moves over 90 days.","calculée sur les prix quotidiens (90 jours).","محسوب من الأسعار اليومية (90 يوماً).")}${srcChips(d,d.corr_src)}${rows?`<span class="xcs">${rows}</span>`:""}</span></li>`;}
 function coneChart(m){
   // 15 days of price history, then the 2-week outlook on the same time scale
   const day=864e5,seen=new Map();
@@ -2243,9 +2253,9 @@ function coneChart(m){
   const lx=X(last),ly=Y(v[v.length-1]),fx=X(t[0]);
   const col=c=>/up/i.test(c)?"#16a34a":/down/i.test(c)?"#dc2626":"#94a3b8";
   const dp=m.value<10?3:0,F=x=>Number(x).toLocaleString("en-US",{maximumFractionDigits:dp,minimumFractionDigits:dp});
-  const L=(e,f)=>lang==="fr"?f:e,dt=x=>new Date(x).toLocaleDateString(loc(),{day:"numeric",month:"short"});
+  const L=(e,f,a2)=>lang==="ar"?(a2||e):lang==="fr"?f:e,dt=x=>new Date(x).toLocaleDateString(loc(),{day:"numeric",month:"short"});
   const chg=(v[v.length-1]/v[0]-1)*100,short=t[0]-from>2*day;
-  return`<div class="cc"><div class="cc-h">${short?`${L("Since","Depuis le")} ${dt(t[0])}`:L("15 days","15 jours")} <b class="${chg>=0?"up":"down"}">${chg>=0?"▲ +":"▼ "}${chg.toFixed(1)}%</b> <span>${F(v[0])} → ${F(v[v.length-1])}</span></div><svg viewBox="0 0 ${W} ${H}" aria-hidden="true">
+  return`<div class="cc"><div class="cc-h">${short?`${L("Since","Depuis le","منذ")} ${dt(t[0])}`:L("15 days","15 jours","15 يوماً")} <b class="${chg>=0?"up":"down"}">${chg>=0?"▲ +":"▼ "}${chg.toFixed(1)}%</b> <span>${F(v[0])} → ${F(v[v.length-1])}</span></div><svg viewBox="0 0 ${W} ${H}" aria-hidden="true">
     <defs><linearGradient id="ccg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d9a441" stop-opacity=".35"/><stop offset="1" stop-color="#d9a441" stop-opacity="0"/></linearGradient></defs>
     ${[0.25,0.5,0.75].map(k=>`<line x1="8" x2="${W-8}" y1="${10+(H-34)*k}" y2="${10+(H-34)*k}" stroke="currentColor" opacity=".07"/>`).join("")}
     <line x1="${lx}" x2="${lx}" y1="6" y2="${H-22}" class="cc-now"/>
@@ -2255,10 +2265,10 @@ function coneChart(m){
     ${P.length<=20?P.map((p,i)=>`<circle cx="${X(t[i]).toFixed(1)}" cy="${Y(v[i]).toFixed(1)}" r="2.6" fill="#d9a441"/>`).join(""):""}
     <circle cx="${lx}" cy="${ly}" r="5" fill="#d9a441" stroke="#fff" stroke-width="2"/>
     <text x="8" y="${H-6}" class="cc-t">${dt(from)}</text>
-    ${short?`<text x="${fx}" y="${H-6}" class="cc-t" text-anchor="middle">${L("data from","données depuis")} ${dt(t[0])}</text>`:""}
-    <text x="${lx}" y="${H-6}" class="cc-t" text-anchor="middle">${L("Today","Auj.")}</text>
-    ${S?`<text x="${W-8}" y="${H-6}" class="cc-t" text-anchor="end">+2 ${L("weeks","sem.")}</text>`:""}
-  </svg><div class="cc-k"><span><i class="cc-l"></i>${L("Price","Prix")}</span>${S?`<span><i style="background:${col(o.short.dir)};opacity:.55"></i>${L("2-week range","Fourchette 2 sem.")} ${F(S[0])}–${F(S[1])}</span>`:""}${Mx?`<span><i style="background:${col(o.medium.dir)};opacity:.3"></i>${L("3-month range","Fourchette 3 mois")} ${F(Mx[0])}–${F(Mx[1])}</span>`:""}</div></div>`;
+    ${short?`<text x="${fx}" y="${H-6}" class="cc-t" text-anchor="middle">${L("data from","données depuis","البيانات منذ")} ${dt(t[0])}</text>`:""}
+    <text x="${lx}" y="${H-6}" class="cc-t" text-anchor="middle">${L("Today","Auj.","اليوم")}</text>
+    ${S?`<text x="${W-8}" y="${H-6}" class="cc-t" text-anchor="end">+2 ${L("weeks","sem.","أسابيع")}</text>`:""}
+  </svg><div class="cc-k"><span><i class="cc-l"></i>${L("Price","Prix","السعر")}</span>${S?`<span><i style="background:${col(o.short.dir)};opacity:.55"></i>${L("2-week range","Fourchette 2 sem.","نطاق أسبوعين")} ${F(S[0])}–${F(S[1])}</span>`:""}${Mx?`<span><i style="background:${col(o.medium.dir)};opacity:.3"></i>${L("3-month range","Fourchette 3 mois","نطاق 3 أشهر")} ${F(Mx[0])}–${F(Mx[1])}</span>`:""}</div></div>`;
 }
 /* Expanded item: the move that matters, why, outlook (2 weeks / 3 months), signposts, what it means for ITE */
 function mkExplain(m){
@@ -2309,9 +2319,35 @@ function mkDrivers(rows){
       ${(d.heads||[]).length?`<ul>${d.heads.slice(0,2).map(h=>`<li><a href="${esc(h.url)}" target="_blank" rel="noopener">${esc(h.title)}</a><small>${esc(h.source)} · ${ago(h.date)}</small></li>`).join("")}</ul>`:""}
     </div>`;}).join("")}</div></div>`;
 }
+/* Market commentary in the reader's language: English is the master; French and Arabic come from the translation pass */
+function locD(d){
+  if(lang==="en"||!d)return d;const T=d.i18n&&d.i18n[lang];if(!T)return d;
+  const arr=(a,b)=>Array.isArray(a)&&a.length?a:b,o=d.outlook||null;
+  const pts=(d.points||[]).map((x,k)=>({...x,text:(T.points||[])[k]||x.text}));
+  const out=o?{...o,short:o.short?{...o.short,base:T.short_base||o.short.base,why:T.short_why||o.short.why}:o.short,medium:o.medium?{...o.medium,base:T.medium_base||o.medium.base,why:T.medium_why||o.medium.why}:o.medium,
+    watch:arr(T.watch,o.watch),reco:o.reco?{procurement:T.reco_procurement||o.reco.procurement,finance:T.reco_finance||o.reco.finance}:o.reco,action:T.action||o.action}:o;
+  const mv=T.move||d.move,en=T.en||d.en,tg=arr(T.tags,d.tags),co=T.corr||d.corr;
+  return{...d,move:mv,move_fr:mv,en,fr:en,tags:tg,tags_fr:tg,points:pts,points_fr:pts,corr:co,corr_fr:co,outlook:out};
+}
+
+/* Web (laptop/desktop) only: lay the market groups out in balanced fixed columns, so nothing jumps when an item opens */
+function mkCols(){
+  const mk=document.getElementById("mk");if(!mk)return;
+  mk.querySelectorAll(":scope>.mk-col").forEach(c=>{while(c.firstChild)mk.insertBefore(c.firstChild,c);c.remove();});
+  mk.classList.remove("cols2","cols3");
+  if(!matchMedia("(min-width:1024px)").matches)return;
+  const g=id=>document.getElementById("mkg-"+id),three=matchMedia("(min-width:1600px)").matches;
+  const plan=three?[["fx","rates"],["commod","food"],["pack"]]:[["fx","commod","rates"],["food","pack"]];
+  const first=mk.querySelector(":scope>.mgroup");if(!first)return;
+  const cols=plan.map(ids=>{const c=document.createElement("div");c.className="mk-col";ids.map(g).filter(Boolean).forEach(x=>c.appendChild(x));return c;});
+  cols.forEach(c=>mk.insertBefore(c,first.parentNode===mk?first:mk.querySelector(":scope>.mgroup")));
+  mk.classList.add(three?"cols3":"cols2");
+}
+if(!window.__mkColsBound){window.__mkColsBound=1;let w=innerWidth;addEventListener("resize",()=>{if((w<1024)!==(innerWidth<1024)||(w<1600)!==(innerWidth<1600)){w=innerWidth;if(document.getElementById("mk"))renderMarkets();}else w=innerWidth;});}
+
 function renderMarkets(){
   const st=(B.static_rates||[]).map(r=>({...r,dp:r.dp??2,cost:0,change_pct:0,static:true}));
-  const rows=[...B.markets,...st];
+  const rows=[...B.markets,...st].map(m=>m.drivers?{...m,drivers:locD(m.drivers)}:m);
   $("#mk").innerHTML=GROUPS.map(g=>{const list=rows.filter(m=>(m.group||"commod")===g);if(!list.length)return"";
     return`<div class="mgroup" id="mkg-${g}" style="--gi:${GROUPS.indexOf(g)}"><h3><span class="gic">${MK_IC[g]||"•"}</span>${t("g_"+g)}</h3><div class="mlist">${list.map(m=>{const e=effect(m);
       const nosp=m.static||!(m.series&&m.series.length>1);const row=`<button class="mrow${tripped(m)?" tripped":""}${open===m.id?" isopen":""}${nosp?" nosp":""}" type="button" data-m="${m.id}" aria-expanded="${open===m.id}">
@@ -2347,6 +2383,7 @@ function renderMarkets(){
         const nb=document.querySelector(`[data-m="${CSS.escape(id)}"]`);const nh=nb?nb.getBoundingClientRect().height:0;window.scrollTo({top:y0-(h-nh),behavior:"instant"});}
       else if(rr.top>innerHeight){open=null;renderMarkets();}
     });},{passive:true});}
+  mkCols();
   // section shortcuts (stick just under the header)
   { const hd=document.querySelector("header"); if(hd&&getComputedStyle(hd).position!=="static") document.documentElement.style.setProperty("--mk-top",hd.offsetHeight+"px"); else document.documentElement.style.setProperty("--mk-top","0px"); }
   document.querySelectorAll("#mk-jump [data-jump]").forEach(b=>b.onclick=()=>{const g=document.getElementById("mkg-"+b.dataset.jump);if(g){const y=g.getBoundingClientRect().top+window.scrollY-(document.querySelector("header")?.offsetHeight||0)-60;window.scrollTo({top:y,behavior:"smooth"});}});
