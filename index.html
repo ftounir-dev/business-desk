@@ -1430,6 +1430,7 @@ footer{color:var(--muted);font-size:.76rem;padding:30px 0 0}
 .detail .xw-p .xc em{font-style:normal;font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 :root[data-theme="dark"] .detail .ol-b.dn .ol-d,:root[data-theme="dark"] .detail .ol-b.dn .ol-base b{color:#f87171}:root[data-theme="dark"] .detail .ol-b.up .ol-d,:root[data-theme="dark"] .detail .ol-b.up .ol-base b{color:#4ade80}
 :root[data-theme="dark"] .detail .xw-p .xc b.up{color:#4ade80}:root[data-theme="dark"] .detail .xw-p .xc b.dn{color:#f87171}
+.vid-o{display:block;padding:9px 14px;font-size:.76rem;color:#9aa6bd;text-decoration:none;border-top:1px solid rgba(255,255,255,.06)}
 </style>
 </head>
 <body>
@@ -2298,7 +2299,7 @@ async function loadVideo(){
   const L=(e,f,a)=>lang==="ar"?a:lang==="fr"?f:e,d=new Date(v.at);
   const ed=/even|soir/i.test(v.edition||"")||d.getHours()>=14?L("Evening edition","Édition du soir","نشرة المساء"):L("Morning edition","Édition du matin","نشرة الصباح");
   el.innerHTML=`<div class="vid-h"><span class="vid-k">▶ ${L("Video report","Reportage vidéo","التقرير المصوّر")}</span><span class="vid-m">${ed} · ${d.toLocaleDateString(loc(),{weekday:"short",day:"numeric",month:"short"})} ${d.toLocaleTimeString(loc(),{hour:"2-digit",minute:"2-digit"})}</span></div>
-  <video controls playsinline preload="metadata" src="${esc(v.url)}#t=0.5"></video>`;
+  <video controls playsinline preload="metadata" src="${esc(v.url)}#t=0.5"></video><a class="vid-o" href="${esc(v.url)}" target="_blank" rel="noopener">${L("Open the video full screen","Ouvrir la vidéo en plein écran","فتح الفيديو بملء الشاشة")} ↗</a>`;
   el.hidden=false;
 }
 
