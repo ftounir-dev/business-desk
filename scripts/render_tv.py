@@ -10,7 +10,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
 plan = json.load(open(sys.argv[1])); OUT, MUSIC = sys.argv[2], sys.argv[3]
 W, H, FPS = 1280, 720, 25
 # House style (financial TV): near-black graphite, one amber accent, white condensed type, green/red only for moves
-NAVY, BLUE, RED, WHITE, INK, GOLD, GREEN, DOWN, MUTED = (12, 14, 20), (30, 34, 44), (255, 122, 0), (255, 255, 255), (8, 9, 12), (255, 168, 38), (24, 205, 120), (255, 76, 76), (150, 158, 172)
+NAVY, BLUE, RED, WHITE, INK, GOLD, GREEN, DOWN, MUTED = (9, 16, 38), (22, 34, 70), (255, 122, 0), (255, 255, 255), (8, 9, 12), (255, 168, 38), (24, 205, 120), (255, 76, 76), (150, 158, 172)
 AMBER = RED
 FB, FR = plan["fonts"]["bold"], plan["fonts"]["regular"]
 _fc = {}
@@ -57,22 +57,22 @@ def cover(im, w, h):
 
 # ---- backgrounds ---------------------------------------------------------------------------------
 def studio_bg(WW=W):
+    """deep midnight blue, an amber light low left and an electric-blue light high right, fine terminal grid"""
     g = Image.new("RGB", (WW, H)); d = ImageDraw.Draw(g)
     for y in range(H):
-        k = y / H; d.line([(0, y), (WW, y)], fill=(int(16 - 6 * k), int(19 - 7 * k), int(27 - 9 * k)))
-    glow = Image.new("L", (WW, H)); gd = ImageDraw.Draw(glow)
-    gd.ellipse((-WW * 0.2, H * 0.62, WW * 1.2, H * 1.5), fill=60)
-    glow = glow.filter(ImageFilter.GaussianBlur(90))
-    g.paste(Image.new("RGB", (WW, H), (120, 58, 0)), (0, 0), glow)
+        k = y / H; d.line([(0, y), (WW, y)], fill=(int(15 - 8 * k), int(24 - 15 * k), int(56 - 36 * k)))
+    for box, col, a in [((-WW * 0.25, H * 0.55, WW * 0.75, H * 1.6), (255, 120, 0), 85), ((WW * 0.45, -H * 0.7, WW * 1.3, H * 0.55), (0, 120, 255), 70)]:
+        m = Image.new("L", (WW, H)); ImageDraw.Draw(m).ellipse(box, fill=a); m = m.filter(ImageFilter.GaussianBlur(110))
+        g.paste(Image.new("RGB", (WW, H), col), (0, 0), m)
     d = ImageDraw.Draw(g)
-    for x in range(0, WW, 64): d.line([(x, 0), (x, H)], fill=(24, 28, 38))      # fine grid, like a terminal
-    for y in range(0, H, 64): d.line([(0, y), (WW, y)], fill=(24, 28, 38))
+    for x in range(0, WW, 64): d.line([(x, 0), (x, H)], fill=(30, 44, 80))
+    for y in range(0, H, 64): d.line([(0, y), (WW, y)], fill=(30, 44, 80))
     return g
 STUDIO = studio_bg()
 WIDE = studio_bg(W + 380)
 ORB = Image.new("L", (520, 520)); _od = ImageDraw.Draw(ORB)
 for r in range(260, 0, -4): _od.ellipse((260 - r, 260 - r, 260 + r, 260 + r), fill=int(70 * (1 - r / 260) ** 1.6))
-ORB_C = Image.new("RGB", (520, 520), (70, 90, 120)); ORB_G = Image.new("RGB", (520, 520), (200, 100, 10))
+ORB_C = Image.new("RGB", (520, 520), (40, 120, 255)); ORB_G = Image.new("RGB", (520, 520), (200, 100, 10))
 VIG = Image.new("L", (W, H)); _vd = ImageDraw.Draw(VIG)
 for k in range(60): _vd.rectangle((k * 3, k * 2, W - k * 3, H - k * 2), outline=int(150 * (1 - k / 60) ** 2))
 VIG = VIG.filter(ImageFilter.GaussianBlur(30))
@@ -125,6 +125,8 @@ def ticker(d, tt):
     T(d, (80, y + 20), "MARKETS", F(18), INK, 1, "mm")
 
 CAP = {"y": H - 92}
+CATC = {"CONGO": (24, 205, 120), "CEMAC": (0, 196, 214), "AFRICA": (24, 205, 120), "WORLD": (80, 150, 255), "LEBANON": (255, 84, 96), "TECH": (160, 120, 255), "TREASURY": (255, 168, 38), "FMCG": (255, 168, 38), "MARKETS": (255, 122, 0), "ARCHIVE": (190, 170, 130)}
+def kc(k): return CATC.get(str(k or "").split()[0].upper(), AMBER)
 def lower_third(d, kicker, title, sub, t, t0=0.4):
     f = F(38); lines = wrap(title, f, 1000)[:2]
     y0 = H - 40 - 22 - 30 - len(lines) * 46 - 10
@@ -133,8 +135,8 @@ def lower_third(d, kicker, title, sub, t, t0=0.4):
     if a <= 0: return
     w = 1100 * a
     d.rectangle((60, y0 - 30, 60 + w, y0 + 10 + len(lines) * 46 + 30), fill=(6, 7, 10, 215))
-    d.rectangle((60, y0 - 30, 66, y0 + 10 + len(lines) * 46 + 30), fill=AMBER + (255,))
-    T(d, (84, y0 - 15), kicker, F(16), AMBER, ease((t - t0 - 0.15) / 0.3), "lm")
+    d.rectangle((60, y0 - 30, 66, y0 + 10 + len(lines) * 46 + 30), fill=kc(kicker) + (255,))
+    T(d, (84, y0 - 15), kicker, F(16), kc(kicker), ease((t - t0 - 0.15) / 0.3), "lm")
     for k, ln in enumerate(lines): T(d, (84, y0 + 4 + k * 46), ln, f, WHITE, ease((t - t0 - 0.25 - 0.08 * k) / 0.35))
     if sub: T(d, (84, y0 + 10 + len(lines) * 46 + 14), sub, F(16, False), MUTED, ease((t - t0 - 0.4) / 0.3), "lm")
 
@@ -175,8 +177,18 @@ def seg_intro(img, d, s, t):
     T(d, (W / 2, 250 + 16 * (1 - a)), "BUSINESS DESK", F(96, True, True), WHITE, a, "mm")
     T(d, (W / 2, 348), plan.get("edition_label", "MORNING EDITION"), F(24), AMBER, ease((t - 0.9) / 0.5), "mm")
     T(d, (W / 2, 420), plan["day"].upper(), F(26, True, True), WHITE, ease((t - 1.2) / 0.5), "mm")
-    T(d, (W / 2, 470), "CONGO  ·  CEMAC  ·  WORLD ECONOMY  ·  LEBANON  ·  MARKETS", F(17), MUTED, ease((t - 1.5) / 0.5), "mm")
-    T(d, (W / 2, 560), "KNOW FIRST.", F(22, True, True), AMBER, ease((t - 1.9) / 0.5), "mm")
+    tz = plan.get("teasers") or []
+    if tz:   # what's coming: three headlines to pull you in
+        T(d, (W / 2, 478), "IN THIS EDITION", F(15), MUTED, ease((t - 1.4) / 0.4), "mm")
+        for k, h in enumerate(tz[:3]):
+            a2 = ease((t - 1.6 - 0.35 * k) / 0.4); y = 512 + k * 40
+            if a2 <= 0: continue
+            hw = min(900, F(24, True, True).getlength(h)); x = W / 2 - hw / 2
+            d.rectangle((x - 22, y - 7, x - 14, y + 1), fill=AMBER + (int(255 * a2),))
+            T(d, (x + 20 * (1 - a2), y - 3), h, F(24, True, True), WHITE, a2, "lm")
+    else:
+        T(d, (W / 2, 470), "CONGO  ·  CEMAC  ·  WORLD ECONOMY  ·  LEBANON  ·  MARKETS", F(17), MUTED, ease((t - 1.5) / 0.5), "mm")
+        T(d, (W / 2, 560), "KNOW FIRST.", F(22, True, True), AMBER, ease((t - 1.9) / 0.5), "mm")
 
 def studio_shot(img, d, s, t):
     """the anchor shot: story on the studio's big screen, headline beside it"""
@@ -258,9 +270,10 @@ def why_card(d, s, t, t0):
     if a <= 0: return
     lines = wrap(s["why"], F(22, False), 380)[:4]
     x = W - 60 - 440 * a; h = 58 + len(lines) * 30
-    d.rectangle((x, 120, x + 440, 120 + h), fill=NAVY + (int(232 * a),))
-    d.rectangle((x, 120, x + 6, 120 + h), fill=GOLD + (int(255 * a),))
-    T(d, (x + 26, 140), "WHY IT MATTERS FOR US", F(16), GOLD, a)
+    c = kc(s.get("kicker"))
+    d.rectangle((x, 120, x + 440, 120 + h), fill=(8, 14, 34, int(232 * a)))
+    d.rectangle((x, 120, x + 6, 120 + h), fill=c + (int(255 * a),))
+    T(d, (x + 26, 140), "WHY IT MATTERS", F(16), c, a)
     for k, ln in enumerate(lines): T(d, (x + 26, 172 + k * 30), ln, F(22, False), WHITE, ease((t - st - 0.2 - 0.12 * k) / 0.4) * a)
 
 def seg_story(img, d, s, t):

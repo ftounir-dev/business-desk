@@ -86,7 +86,7 @@ const DRV = [["eurusd", "the euro", "euro dollar exchange rate"], ["gold", "gold
 const DH = {}; if (!FAKE0) for (const [id, , q] of DRV) DH[id] = await heads(q);
 // Edible oils (US dollars a tonne)
 const OILS = [["palmoil", "Palm oil"], ["sunoil", "Sunflower oil"], ["soyoil", "Soybean oil"]].map(([id, label]) => M[id] && isFinite(M[id].value) ? { id, label, value: M[id].value, chg: isFinite(M[id].change_pct) ? M[id].change_pct : null, date: M[id].date || "", series: (M[id].series || []).slice(-30).map(p => p[1]) } : null).filter(Boolean);
-const oilSay = OILS.length ? "In edible oils, in dollars a tonne: " + OILS.map(o => `${o.label.toLowerCase()} at ${Math.round(o.value).toLocaleString("en-US")}${dirw(o.chg)}`).join("; ") + "." : "";
+const oilSay = OILS.length ? "Edible oils, dollars a tonne: " + OILS.map(o => `${o.label.replace(/ oil$/i, "").toLowerCase()} ${Math.round(o.value).toLocaleString("en-US")}`).join(", ") + "." : "";
 if (WEEK) {   // the week's moves instead of today's
   const W = Object.fromEntries(((B.weekly && B.weekly.moves) || []).map(x => [x.id, x]));
   for (const t of tiles) { const id = { "USD / XAF": "usdxaf", "EUR / USD": "eurusd", "Brent ($/bbl)": "brent", "Gold ($/oz)": "gold" }[t.label]; const w = W[id]; if (w) { t.prev = w.from; t.value = w.to; t.chg = w.pct; } }
@@ -176,7 +176,7 @@ ${DRV.map(([id, name]) => `${name} (${dirw(M[id].change_pct).replace(/^, /, "") 
 COMING UP: ${events.map(e => e.say).join("; ") || "none"}
 ON THIS DAY: ${otd ? otd.year + ": " + otd.text : "none"}
 
-Return ONLY JSON: {"intro": "${WEEK ? "one sentence on the week's big theme, no greeting" : "one short sentence saying we start with the markets, then the news, no greeting"}", "stories": [{"text": "${WEEK ? "35-42" : "25-32"} words for story 1", "location": "short place tag, e.g. Brazzaville, Congo", "broll": "2-4 word English search term for stock video footage that shows this story (e.g. oil tanker sea, bottling factory line, Beirut city street), no brand or person names"}, ... one per story, same order, ${S.length} items], "markets": "20-30 words, opening the report (start with We start with the markets)", "why": {"eurusd": "one short clause, 8-16 words, why the euro moved, from the headlines only, or empty", "gold": "same for gold", "brent": "same for Brent crude"}, "events": "15-25 words", "onthisday": "one sentence, 15-25 words, starting \"And on this day in <year>\"", "outro": "short sign-off"}
+Return ONLY JSON: {"intro": "${WEEK ? "one sentence on the week's big theme, no greeting" : "one short sentence saying we start with the markets, then the news, no greeting"}", "stories": [{"text": "${WEEK ? "40-48" : "40-50"} words for story 1: what happened, the cause behind it, and what it means for business, prices or cash in Congo and CEMAC (or for the region it concerns); go beyond the headline with the key figure and context from the facts given, never invent", "location": "short place tag, e.g. Brazzaville, Congo", "broll": "2-4 word English search term for stock video footage that shows this story (e.g. oil tanker sea, bottling factory line, Beirut city street), no brand or person names"}, ... one per story, same order, ${S.length} items], "markets": "12-18 words, brisk, opening the report (start with We start with the markets), only the biggest moves", "why": {"eurusd": "one short clause, 6-11 words, why the euro moved, from the headlines only, or empty", "gold": "same for gold", "brent": "same for Brent crude"}, "events": "15-25 words", "onthisday": "one sentence, 15-25 words, starting \"And on this day in <year>\"", "outro": "short sign-off"}
 Rules: never mention any person's name, never greet, and never mention a weekday or a date (the opening line is added separately).`;
   for (const model of [process.env.GEMINI_MODEL, "gemini-flash-latest", "gemini-flash-lite-latest"].filter(Boolean)) {
     try {
@@ -305,7 +305,7 @@ const ANCHOR = "en-US-GuyNeural", REP = ["en-GB-SoniaNeural", "en-US-Christopher
 function VOICE(s) {
   if (s.kind === "story") { const r = s.i % 2; return { voice: REP[r], rate: ["+6%", "+3%", "+8%", "+4%", "+5%"][s.i % 5], pitch: ["+2Hz", "-1Hz", "+3Hz", "+0Hz", "+1Hz"][s.i % 5] }; }
   if (s.kind === "intro") return { voice: ANCHOR, rate: "+8%", pitch: "+3Hz" };
-  if (s.kind === "markets") return { voice: ANCHOR, rate: "+6%", pitch: "+1Hz" };
+  if (s.kind === "markets" || s.kind === "drivers" || s.kind === "oils") return { voice: ANCHOR, rate: "+13%", pitch: "+1Hz" };
   if (s.kind === "outro") return { voice: ANCHOR, rate: "+2%", pitch: "-1Hz" };
   return { voice: ANCHOR, rate: "+5%", pitch: "+0Hz" };
 }
@@ -324,7 +324,7 @@ async function voice(s, k) {
 }
 for (const [k, s] of segs.entries()) if (await voice(s, k)) timed++;
 // Keep it to about a minute: the longest stories lose their extra sentence until it fits
-const LIMIT = WEEK ? 170 : 150, sum = () => segs.reduce((a, s) => a + s.dur, 0);
+const LIMIT = WEEK ? 175 : 165, sum = () => segs.reduce((a, s) => a + s.dur, 0);
 while (sum() > LIMIT) {
   const st = segs.filter(s => s.kind === "story" && !s.short).sort((a, b) => b.dur - a.dur)[0];
   if (!st) break;
@@ -408,7 +408,7 @@ if (!FAKE || process.env.BD_CLIPS) {
 { const c = segs.find(x => x.kind === "cold"); if (c) { const st = segs.filter(x => x.kind === "story"); c.tease.forEach((x, k) => { x.img = st[k] && st[k].img && !/^https?:/.test(st[k].img) ? st[k].img : ""; }); } }
 // Render frames, then add the narration
 const EVE = B.edition === "evening";
-const plan = { edition_label: WEEK ? "WEEK IN REVIEW" : EVE ? "EVENING EDITION" : "MORNING EDITION", time_label: WEEK ? "FRIDAY EVENING" : EVE ? "19:30 BRAZZAVILLE" : "08:30 BRAZZAVILLE", next: WEEK ? "Back Monday at 08:30" : EVE ? "Back tomorrow at 08:30" : "Back tonight at 19:30", fonts: { bold: fontFile(true), regular: fontFile(false) }, day, day_short: dayShort, n: S.length, ticker: tickerText(), segments: segs.map(({ mp3, say, ...x }) => x) };
+const plan = { edition_label: WEEK ? "WEEK IN REVIEW" : EVE ? "EVENING EDITION" : "MORNING EDITION", time_label: WEEK ? "FRIDAY EVENING" : EVE ? "19:30 BRAZZAVILLE" : "08:30 BRAZZAVILLE", next: WEEK ? "Back Monday at 08:30" : EVE ? "Back tomorrow at 08:30" : "Back tonight at 19:30", fonts: { bold: fontFile(true), regular: fontFile(false) }, day, day_short: dayShort, n: S.length, teasers: S.slice(0, 3).map(x => clean(x.short || x.title).replace(/[.]+$/, "")).filter(Boolean), ticker: tickerText(), segments: segs.map(({ mp3, say, ...x }) => x) };
 await fs.writeFile(path.join(OUT, "plan.json"), JSON.stringify(plan));
 execFileSync("python3", [path.join(ROOT, "scripts", "render_tv.py"), path.join(OUT, "plan.json"), path.join(OUT, "video.mp4"), path.join(OUT, "music.wav")], { stdio: ["ignore", "inherit", "inherit"] });
 const ains = segs.flatMap(s => ["-i", s.mp3]);

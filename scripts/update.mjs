@@ -808,12 +808,16 @@ if (read && !keepBrief) {                      // keep the last week of "article
   } catch { read.history = []; }
 }
 
+const ED_KEY = slotStart.toISOString().slice(0, 13);   // one key per edition (morning / evening slot)
+let SHOWN = []; try { SHOWN = JSON.parse(await fs.readFile(path.join(ROOT, "data/shown.json"), "utf8")).filter(x => Date.now() - new Date(x.at) < 4 * 864e5); } catch {}
 let summary = null, summaryMode = "rules", summaryAt = new Date().toISOString();
 let takeaway = null;
 if (keepBrief) { summary = old.summary; summaryMode = old.summary_mode || "ai"; summaryAt = old.summary_at; takeaway = old.takeaway || null; }
 else {
   // Morning and evening never repeat each other: drop the previous edition's stories from this one's pool
-  const prevEd = old.edition && old.edition !== edition && old.summary_at && Date.now() - new Date(old.summary_at) < 20 * 36e5 ? (old.summary?.en || []) : [];
+  // ...and nothing shown in any edition of the last 4 days comes back (log kept in data/shown.json)
+  const prevEd = [...(old.edition && old.edition !== edition && old.summary_at && Date.now() - new Date(old.summary_at) < 20 * 36e5 ? (old.summary?.en || []) : []),
+    ...SHOWN.filter(x => x.ed !== ED_KEY)];
   const words = (t) => new Set(String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/[^a-z0-9]+/).filter(w => w.length > 3 && !/^(congo|fcfa|cemac|billion|million|after|with|from|that|this|says|will|over|amid|into)$/.test(w)));
   const dupOf = (h) => prevEd.some(p => { if (p.url && p.url === h.url) return true; const A = words(p.title), B = words((h.t && h.t.en) || h.title); let c = 0; for (const w of A) if (B.has(w)) c++; return c >= 3 && c / Math.min(A.size, B.size) >= 0.5; });
   const fresh = prevEd.length ? headlines.filter(h => !dupOf(h)) : headlines;
@@ -1019,6 +1023,9 @@ try {
   for (const r of brief.static_rates || []) { const o = (pb.static_rates || []).find(x => x.id === r.id); if (o && o.drivers) r.drivers = o.drivers; }
 } catch {}
 await fs.writeFile(path.join(ROOT, "data", "brief.json"), JSON.stringify(brief, null, 1));
+// remember what this edition showed, so later editions (morning, evening, next days) don't repeat it
+if (!keepBrief && summary && summary.en) { const mine = summary.en.slice(0, 9).map(x => ({ title: x.title, url: x.url || "", ed: ED_KEY, at: new Date().toISOString() }));
+  await fs.writeFile(path.join(ROOT, "data", "shown.json"), JSON.stringify([...SHOWN.filter(x => x.ed !== ED_KEY), ...mine], null, 1)); }
 console.log(`brief.json written: ${markets.length} markets, ${headlines.length} headlines, summary=${summaryMode}`);
 // Phone alert when a new edition is ready (ntfy app, free)
 if (!keepBrief && !MOCK && cfg.ntfy_topic && (summary.en || []).length) {
