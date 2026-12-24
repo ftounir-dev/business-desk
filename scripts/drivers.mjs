@@ -33,7 +33,7 @@ const ids = Object.keys(DQ).filter(id => item(B, id));
 const prev = Object.fromEntries(ids.map(id => [id, item(P, id) && item(P, id).drivers]).filter(([, d]) => d));
 
 const force = process.argv.includes("--force");
-const stale = force || ids.some(id => { const p = prev[id], m = item(B, id); return !p || !p.outlook || p.move === undefined || Date.now() - new Date(p.at || 0) > 6 * 36e5 || (p.chg != null && Math.abs((m.change_pct || 0) - p.chg) > 1); });
+const stale = force || ids.some(id => { const p = prev[id], m = item(B, id); return !p || !p.outlook || p.points === undefined || Date.now() - new Date(p.at || 0) > 6 * 36e5 || (p.chg != null && Math.abs((m.change_pct || 0) - p.chg) > 1); });
 if (!stale) { for (const id of ids) item(B, id).drivers = prev[id]; await fs.writeFile(FILE, JSON.stringify(B, null, 1)); log("still fresh, kept"); process.exit(0); }
 
 // ---- Headlines ----
@@ -95,21 +95,30 @@ const movesOf = (id) => {
   if (h.hi3m != null) parts.push(`3-month high ${h.hi3m.toLocaleString("en-US", { maximumFractionDigits: v < 10 ? 3 : 0 })} (${h.hi3m_date}), low ${h.lo3m.toLocaleString("en-US", { maximumFractionDigits: v < 10 ? 3 : 0 })} (${h.lo3m_date})`);
   return parts.length ? "Moves: " + parts.join(" · ") : "";
 };
-const chunks = []; for (let i = 0; i < ids.length; i += 7) chunks.push(ids.slice(i, i + 7));
+const chunks = []; for (let i = 0; i < ids.length; i += 5) chunks.push(ids.slice(i, i + 5));
 
 const WHY = {};
 for (const ch of chunks) {
   try {
-    const t = await llm(`You explain to a CFO in Brazzaville (who buys PET resin and edible oils, pays suppliers in USD/EUR and earns in XAF) what is driving these prices right now. Look at the whole picture, not only the last day: when the price has moved a lot over the past weeks or month (more than about 3%), explain that bigger move first (e.g. "down 6% in a month, from about 1,500 to 1,400"), then the day. For each item, using ONLY the headlines given for it, name the main triggers and which way they push. Reference rates (ids starting with s:) change rarely: say what sets them and whether anything in the headlines could move them. If the headlines do not explain the move, say plainly "No clear trigger in today's news". Never invent facts or numbers.
+    const t = await llm(`You are a legendary market strategist (think the clarity of Warren Buffett's letters and the market sense of a top commodities and FX trader) explaining price moves to a busy CFO in Brazzaville who buys PET resin, sugar and edible oils, pays suppliers in USD/EUR and earns in XAF (pegged to the euro).
+Explain each move directly and professionally, in simple words, as cause and effect. Look at the whole picture: if the price moved a lot over the past weeks or month (more than about 3%), explain that bigger move first, then the day. Use ONLY the headlines given for each item as evidence for the causes; you may add well-known market mechanics to connect them (e.g. "a stronger dollar makes dollar-priced oil dearer for other buyers, so demand and prices ease"). Never invent events or numbers. If the headlines do not explain it, say "No clear news trigger" and give the most likely market reason (e.g. profit-taking, technical support), clearly as likely, not certain.
+Reference rates (ids starting with s:) change rarely: say what sets them and whether anything in the headlines could move them.
 ${ch.map(id => `\n[${id}] ${fmtItem(id)}${movesOf(id) ? "\n" + movesOf(id) : ""}${DQ[id][1] ? "\nNote: " + DQ[id][1] : ""}\nHeadlines:\n${(H[id] || []).map(h => `- ${h.title} (${h.source}, ${h.date.slice(0, 10)})`).join("\n") || "- none"}`).join("\n")}
 
-Return ONLY JSON with these keys: ${ch.join(", ")}. Each: {"move": "the move that matters, max 12 words, with numbers, e.g. Down 6.5% in a month, from ~1,500 to 1,402", "move_fr": "same in French", "en": "1-2 sentences, max 40 words: why", "fr": "same in French", "tags": ["2-3 very short driver labels"], "tags_fr": ["same in French"]}`, 4500);
+Return ONLY JSON with these keys: ${ch.join(", ")}. Each:
+{"move": "the move that matters, max 12 words, with numbers, e.g. Down 6.5% in a month, from ~1,500 to 1,402",
+ "move_fr": "same in French",
+ "en": "2-3 short sentences in plain words: what happened, the main cause, and what it means. No jargon, no repeating the percentages already in move",
+ "fr": "same in French",
+ "points": [{"dir": "up|down", "text": "one cause, max 14 words: what happened and how it pushed the price"}, ... 2 or 3 causes, the biggest first],
+ "points_fr": [same in French],
+ "tags": ["2-3 very short driver labels"], "tags_fr": ["same in French"]}`, 5500);
     Object.assign(WHY, loose(t));
   } catch (e) { log("why: " + e.message.slice(0, 120)); }
 }
 for (const id of ids) {
   const m = item(B, id), a = WHY[id], p = prev[id];
-  m.drivers = a && a.en ? { at: new Date().toISOString(), chg: m.change_pct ?? null, move: String(a.move || "").trim(), move_fr: String(a.move_fr || "").trim(), en: String(a.en).trim(), fr: String(a.fr || "").trim(), tags: (a.tags || []).slice(0, 3).map(String), tags_fr: (a.tags_fr || []).slice(0, 3).map(String) }
+  m.drivers = a && a.en ? { at: new Date().toISOString(), chg: m.change_pct ?? null, move: String(a.move || "").trim(), move_fr: String(a.move_fr || "").trim(), points: Array.isArray(a.points) ? a.points.slice(0, 3).filter(x => x && x.text) : [], points_fr: Array.isArray(a.points_fr) ? a.points_fr.slice(0, 3).filter(x => x && x.text) : [], en: String(a.en).trim(), fr: String(a.fr || "").trim(), tags: (a.tags || []).slice(0, 3).map(String), tags_fr: (a.tags_fr || []).slice(0, 3).map(String) }
     : p && Date.now() - new Date(p.at || 0) < 36 * 36e5 ? { ...p } : { at: new Date().toISOString(), chg: m.change_pct ?? null, en: "", fr: "", tags: [], tags_fr: [] };
   m.drivers.heads = (H[id] || []).slice(0, 3).map(h => ({ title: h.title, source: h.source, url: h.url, date: h.date }));
   if (!m.drivers.heads.length && p && p.heads) m.drivers.heads = p.heads;

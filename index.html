@@ -1320,6 +1320,12 @@ footer{color:var(--muted);font-size:.76rem;padding:30px 0 0}
 @media (min-width:1024px){ #mk>.mk-jump{grid-column:1/-1;top:0} }
 @media (prefers-reduced-motion: reduce){.cc-line{animation:none;stroke-dashoffset:0}}
 .mrow.isopen .mwhy{display:none}
+
+.xw-l{font-size:1rem!important;line-height:1.6!important;color:var(--text)}
+.xw-p{list-style:none;margin:10px 0 8px;padding:0;display:grid;gap:6px}
+.xw-p li{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font-size:.9rem;line-height:1.45}
+.xw-p i{font-style:normal;font-size:.8rem;margin-top:3px}.xw-p li.up i{color:#16a34a}.xw-p li.dn i{color:#dc2626}
+.xw-p li.up{border-left:3px solid #16a34a}.xw-p li.dn{border-left:3px solid #dc2626}
 </style>
 </head>
 <body>
@@ -2226,7 +2232,7 @@ function mkExplain(m){
       ${pos!=null?`<div class="xm-r"><small>${rl}</small><div class="xm-bar"><i style="left:${pos}%"></i></div><div class="xm-lh"><span>${F(lo)}</span><span>${F(hi)}</span></div></div>`:""}
     </div>
     ${coneChart(m)}
-    ${why?`<div class="xw"><h4>${L("Why it moved","Pourquoi ça bouge","لماذا تحرك")}</h4>${tags.length?`<div class="xw-t">${tags.map(t2=>`<span>${esc(t2)}</span>`).join("")}</div>`:""}<p>${esc(why)}</p>${(d.heads||[]).length?`<details class="xw-s"><summary>${L("Sources","Sources","المصادر")}</summary><ul>${d.heads.map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a> <small>${esc(x.source)}</small></li>`).join("")}</ul></details>`:""}</div>`:""}
+    ${why?`<div class="xw"><h4>${L("Why it moved","Pourquoi ça bouge","لماذا تحرك")}</h4><p class="xw-l">${esc(why)}</p>${(()=>{const pts=(fr&&d.points_fr&&d.points_fr.length?d.points_fr:d.points)||[];return pts.length?`<ul class="xw-p">${pts.map(x=>`<li class="${/up/i.test(x.dir)?"up":/down/i.test(x.dir)?"dn":"fl"}"><i>${/up/i.test(x.dir)?"▲":/down/i.test(x.dir)?"▼":"●"}</i><span>${esc(x.text)}</span></li>`).join("")}</ul>`:"";})()}${tags.length?`<div class="xw-t">${tags.map(t2=>`<span>${esc(t2)}</span>`).join("")}</div>`:""}${(d.heads||[]).length?`<details class="xw-s"><summary>${L("Sources","Sources","المصادر")}</summary><ul>${d.heads.map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a> <small>${esc(x.source)}</small></li>`).join("")}</ul></details>`:""}</div>`:""}
     ${o&&(o.short||o.medium)?`<div class="xo"><h4>${L("Where it may go","Où ça peut aller","إلى أين قد يتجه")}</h4><div class="ol">${box(L("Next 2 weeks","2 semaines","أسبوعان"),o.short)}${box(L("Next 3 months","3 mois","3 أشهر"),o.medium)}</div></div>`:""}
     ${o&&(o.watch||[]).length?`<div class="xwt"><h4>${L("Watch for","À surveiller","راقب")}</h4>${o.watch.map(w=>`<div>👁 ${esc(w)}</div>`).join("")}</div>`:""}
     ${o&&o.action?`<div class="xpl-a"><b>${L("For ITE","Pour ITE","لـ ITE")}</b><span>${esc(o.action)}</span></div>`:""}
