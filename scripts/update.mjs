@@ -597,6 +597,20 @@ markets.unshift({ id: "usdxaf", group: "fx", name: "USD/XAF", unit: "XAF per USD
   date: fx.date, change_pct: (fx.usdxaf / fx.usdxaf_prev - 1) * 100,
   series: eurusd.series.map(([d, v]) => [d, cfg.eur_xaf_peg / v]), source: "655.957 ÷ EUR/USD", url: eurusd.url });
 
+
+// Small feed for the Android Home screen widget (the full brief is too large for it)
+const WIDGET_IDS = ["usdxaf", "eurusd", "brent", "gold", "sunoil", "palmoil", "soyoil", "pet_cn"];
+const SHORT = { usdxaf: "USD/XAF", eurusd: "EUR/USD", brent: "Brent", gold: "Gold", sunoil: "Sunflower", palmoil: "Palm oil", soyoil: "Soy oil", pet_cn: "PET China" };
+async function writeWidgetFeed(B) {
+  try {
+    const mk = WIDGET_IDS.map(id => (B.markets || []).find(m => m.id === id)).filter(m => m && isFinite(m.value)).map(m => ({
+      id: m.id, name: SHORT[m.id] || m.name, unit: m.unit, dp: m.dp ?? (m.value < 10 ? 4 : m.value < 1000 ? 2 : 0),
+      value: +(+m.value).toPrecision(7), chg: isFinite(m.change_pct) ? +(+m.change_pct).toFixed(2) : null,
+      spark: (m.long || m.series || []).slice(-15).map(p => +(+p[1]).toPrecision(6)) }));
+    const st = ((B.summary && B.summary.en) || []).slice(0, 9).map(x => ({ title: String(x.short || x.title || "").slice(0, 140), cat: x.cat || "", source: x.source || "", url: /^https:\/\//.test(x.url || "") ? x.url : "" }));
+    await fs.writeFile(path.join(ROOT, "data", "widget.json"), JSON.stringify({ at: B.prices_at || B.generated_at || new Date().toISOString(), edition: B.edition || "", markets: mk, stories: st }));
+  } catch (e) { console.log("widget feed: " + e.message); }
+}
 let prevBrief = {};
 try { prevBrief = JSON.parse(await fs.readFile(path.join(ROOT, "data", "brief.json"), "utf8")); } catch {}
 // Quick price refresh (every 15 minutes): new prices into the current brief, everything else untouched
@@ -606,6 +620,7 @@ if (process.env.BD_PRICES_ONLY) {
   B0.markets = markets.map(m => { const o = old[m.id] || {}; return { ...o, ...m, drivers: o.drivers, hist: m.hist || o.hist, long: m.long || o.long, why: o.why }; });
   B0.prices_at = new Date().toISOString();
   await fs.writeFile(path.join(ROOT, "data", "brief.json"), JSON.stringify(B0, null, 1));
+  await writeWidgetFeed(B0);
   console.log(`prices-only: ${markets.length} prices refreshed`); process.exit(0);
 }
 let headlines = [];
@@ -1025,6 +1040,7 @@ try {
   for (const r of brief.static_rates || []) { const o = (pb.static_rates || []).find(x => x.id === r.id); if (o && o.drivers) r.drivers = o.drivers; }
 } catch {}
 await fs.writeFile(path.join(ROOT, "data", "brief.json"), JSON.stringify(brief, null, 1));
+await writeWidgetFeed(brief);
 // remember what this edition showed, so later editions (morning, evening, next days) don't repeat it
 if (!keepBrief && summary && summary.en) { const mine = summary.en.slice(0, 9).map(x => ({ title: x.title, url: x.url || "", ed: ED_KEY, at: new Date().toISOString() }));
   await fs.writeFile(path.join(ROOT, "data", "shown.json"), JSON.stringify([...SHOWN.filter(x => x.ed !== ED_KEY), ...mine], null, 1)); }

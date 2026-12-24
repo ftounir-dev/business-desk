@@ -29,7 +29,7 @@ jobs:
           while [ $(date +%s) -lt $end ]; do
             git pull -q --rebase --autostash -X theirs || true
             timeout 300 node scripts/update.mjs || echo "price refresh failed, retrying next round"
-            git add data/brief.json
+            git add data/brief.json data/widget.json
             if ! git diff --cached --quiet; then
               git commit -qm "Prices $(date -u +'%H:%M') UTC"
               for i in 1 2 3 4; do git pull -q --rebase --autostash -X theirs && git push -q && break; sleep $((i*5)); done
