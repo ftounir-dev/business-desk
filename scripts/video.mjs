@@ -157,7 +157,7 @@ const LINKS = ["Now to the news", "Also this morning", "Meanwhile", "In the regi
 function fallbackScript() {
   return {
     intro: "",
-    stories: S.map((s, i) => ({ text: `${LINKS[i]} ${i === 0 ? "—" : "—"} ${clean(s.title)}. ${sentence1(s.detail)}`, location: LOC[s.cat] || "" })),
+    stories: S.map((s, i) => ({ text: `${LINKS[i]} — ${clean(s.title)}. ${clean(s.detail)}${s.impact ? " " + sentence1(String(s.impact).replace(/^\s*(?:impact[^:]{0,30})\s*:\s*/i, "")) : ""}`, location: LOC[s.cat] || "" })),
     markets: mk.length ? `We start with the markets: ${mk.join(", ")}.` : "",
     events: events.length ? `Looking ahead: ${events.map(e => e.say).join(". ")}.` : "",
     onthisday: otd ? `And on this day in ${otd.year}: ${otd.text}` : "",
@@ -180,7 +180,7 @@ Return ONLY JSON: {"intro": "${WEEK ? "one sentence on the week's big theme, no 
 Rules: never mention any person's name, never greet, and never mention a weekday or a date (the opening line is added separately).`;
   for (const model of [process.env.GEMINI_MODEL, "gemini-flash-latest", "gemini-flash-lite-latest"].filter(Boolean)) {
     try {
-      const r = await fetch("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", { method: "POST", signal: AbortSignal.timeout(60000),
+      const r = await fetch("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", { method: "POST", signal: AbortSignal.timeout(120000),
         headers: { authorization: "Bearer " + key, "content-type": "application/json" },
         body: JSON.stringify({ model, max_tokens: 5000, reasoning_effort: "low", messages: [{ role: "user", content: prompt }] }) });
       if (!r.ok) { console.log(`video ai ${model}: HTTP ${r.status} ${(await r.text()).slice(0, 120)}`); continue; }
@@ -221,7 +221,7 @@ console.log("video: script by " + (ai ? "AI" : "template"));
 const segs = [
   { kind: "intro", say: SC.intro },
   ...(tiles.length && SC.markets ? [{ kind: "markets", tiles, chart, chart_label: "USD / XAF · last 30 days", chart_last: usd ? usd.value.toFixed(1) : "", say: clean(SC.markets) }] : []),
-  ...(drivers.length ? [{ kind: "drivers", drivers, say: "Why the moves? " + drivers.map((d, k) => `${k === drivers.length - 1 && k ? "And " : ""}${d.name} ${d.dirw}: ${d.why}`).join(". ") + "." }] : []),
+  ...(drivers.length ? [{ kind: "drivers", drivers, say: "Why the moves? " + drivers.map(d => `${d.name}: ${d.why}`).join(". ") + "." }] : []),
   ...(OILS.length ? [{ kind: "oils", oils: OILS, say: oilSay }] : []),
   ...S.map((s, i) => ({ kind: "story", i, title: clean(s.title), source: s.source || "", kicker: KICK[s.cat] || String(s.cat || "").toUpperCase(), location: clean(SC.stories[i].location) || LOC[s.cat] || "",
     img: s.img || "", url: s.url || "", broll: clean((SC.stories[i] && SC.stories[i].broll) || ""), cat: s.cat, ...stat(s), why: sentence1(String(s.impact || "").replace(/^\s*(?:impact[^:]{0,30})\s*:\s*/i, "")).slice(0, 170), say: clean(SC.stories[i].text) })),
