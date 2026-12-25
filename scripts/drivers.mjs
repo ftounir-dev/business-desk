@@ -142,6 +142,7 @@ Return ONLY JSON with these keys: ${ch.join(", ")}. Each:
  "fr": "same in French",
  "corr": "one sentence or empty", "corr_fr": "same in French", "corr_src": [numbers],
  "points": [{"dir": "up|down", "w": 50, "src": [1, 3], "text": "one cause, max 24 words, always going to the root: what happened AND why it happened (e.g. not just 'weak demand' but 'weak demand because Indian buyers cut imports after a duty rise'); no words like 'weighing on' or 'supported' that could contradict dir", "how": "one plain sentence (max 30 words) for a non-trader: the MECHANISM from this event to THIS price - who now buys or sells more or less, and what that does to the price (e.g. 'India is the biggest buyer; when it switches to Argentine oil, Black Sea sellers lose orders and cut prices to find other buyers.')"}, ... 3 or 4 causes, the biggest first],
+ "context": [{"src": [2, 4], "text": "max 2 BACKGROUND trends from the headlines that a buyer must know even if they did not move the price today (trade shifts between suppliers, government policy, crops, duties), each saying WHAT is changing, WHY, and what it means for buyers, max 40 words"}],
  "points_fr": [same in French],
  "tags": ["2-3 very short driver labels"], "tags_fr": ["same in French"]}`, 5500);
     Object.assign(WHY, loose(t));
@@ -162,7 +163,7 @@ for (const id of ids) {
     m.drivers.points_fr = (m.drivers.points_fr || []).map(x => ({ ...x, src: keep(x.src) })).filter(x => x.src.length);
     m.drivers.corr = String(a.corr || "").trim(); m.drivers.corr_fr = String(a.corr_fr || "").trim(); m.drivers.corr_src = keep(a.corr_src); }
   m.drivers.corr_data = CORR[id] || [];
-  m.drivers.heads = (H[id] || []).map(h => ({ title: h.title, source: h.source, url: h.url, date: h.date })); if (a && a.en) m.drivers.srcv = 2;
+  m.drivers.heads = (H[id] || []).map(h => ({ title: h.title, source: h.source, url: h.url, date: h.date })); if (a && Array.isArray(a.context)) m.drivers.context = a.context.slice(0, 2).filter(c => c && c.text).map(c => ({ text: String(c.text), src: (Array.isArray(c.src) ? c.src : []).map(Number).filter(k => k >= 1 && k <= (H[id] || []).length) })).filter(c => c.src.length); if (a && a.en) m.drivers.srcv = 2;
   if (!m.drivers.heads.length && p && p.heads) m.drivers.heads = p.heads;
 }
 
@@ -191,7 +192,7 @@ for (const id of ids) { const m = item(B, id), o = OUT[id]; if (o && (o.short ||
 
 // ---- French and Arabic: one translation pass over everything written in English (English stays the master) ----
 const enOf = id => { const d = item(B, id).drivers || {}, o = d.outlook || {};
-  return { move: d.move || "", en: d.en || "", points: (d.points || []).map(x => x.text), hows: (d.points || []).map(x => x.how || ""), corr: d.corr || "", tags: d.tags || [],
+  return { move: d.move || "", en: d.en || "", points: (d.points || []).map(x => x.text), context: (d.context || []).map(x => x.text), hows: (d.points || []).map(x => x.how || ""), corr: d.corr || "", tags: d.tags || [],
     short_base: o.short?.base || "", short_why: o.short?.why || "", medium_base: o.medium?.base || "", medium_why: o.medium?.why || "",
     watch: o.watch || [], reco_procurement: o.reco?.procurement || "", reco_finance: o.reco?.finance || "", action: o.action || "" }; };
 for (const ch of chunks) {

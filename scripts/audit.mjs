@@ -88,6 +88,7 @@ function ruleAudit(m) {
     }
   }
   d.unconfirmed = keepUnc;
+  if (Array.isArray(d.context)) d.context = d.context.filter(c => { const v = verdict((c.src || []).map(n => ((d.heads || [])[n - 1] || {}).source)); c.verify = { level: v.level, by: v.by }; if (!v.ok) note(m.id, "background not verified", "removed", c.text); return v.ok; });
   // shares always add up to 100% of the pressure after removals
   { const tw = d.points.reduce((a, p) => a + (+p.w > 0 ? +p.w : 0), 0); if (tw > 0 && tw !== 100) { d.points.forEach(p => { p.w = Math.round((+p.w > 0 ? +p.w : 0) / tw * 100); }); } }
   // the causes must add up to the move that actually happened
