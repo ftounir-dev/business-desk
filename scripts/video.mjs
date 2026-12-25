@@ -26,7 +26,7 @@ const REGIONS = [
   { cat: "lebanon", n: 1, mkt: "en-US", qs: ["Lebanon economy", "Lebanon"], must: /leban|beirut|liban/i },
 ];
 const ECON = /écono|budget|banqu|bank|financ|dette|debt|investi|pétrol|oil|prix|price|march|market|entreprise|PME|SME|crédit|credit|impôt|tax|fiscal|douane|customs|commerce|trade|export|import|BEAC|COBAC|FMI|IMF|croissance|growth|inflation|énergie|energy|électricit|port|mine|mining|agricul|industri|usine|factory|emploi|job|salaire|wage|bourse|BVMAC|obligat|bond|eurobond|monnaie|currency|CFA|XAF|taux|rate|subvention|tarif|transport|carburant|fuel|gaz|gas|bois|timber|cacao|ciment|réforme|reform|privatis|contrat|contract|financement|funding/i;
-const NOTNEWS = /reçoi|receives?\b|portrait|lauréa|award|honou?red|distinction|hommage|primé|récompens|honneur|décor|cérémonie|ceremony|cadeaux|gift|\b(vs\.?|prediction|bowl|football|soccer|basketball|NBA|NFL|match|league|horoscope|recipe|celebrity|odds|betting)\b/i;
+const NOTNEWS = /reçoi|distingu|félicit|congratul|receives?\b|portrait|lauréa|award|honou?red|distinction|hommage|primé|récompens|honneur|décor|cérémonie|ceremony|cadeaux|gift|\b(vs\.?|prediction|bowl|football|soccer|basketball|NBA|NFL|match|league|horoscope|recipe|celebrity|odds|betting)\b/i;
 let SHOWN = []; try { SHOWN = JSON.parse(await fs.readFile(path.join(ROOT, "data", "shown.json"), "utf8")); } catch {}
 const seenT = SHOWN.map(x => String(x.title || "").toLowerCase().slice(0, 50));
 async function getText(url, ms = 9000) { const r = await fetch(url, { signal: AbortSignal.timeout(ms), headers: { "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36", "accept-language": "fr,en;q=0.8" } }); if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); }
