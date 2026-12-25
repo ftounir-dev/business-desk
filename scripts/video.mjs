@@ -12,8 +12,58 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const WEEK = !!process.env.BD_WEEKLY;
 const OUT = WEEK ? "/tmp/bd-week" : "/tmp/bd-video";
 const B = JSON.parse(await fs.readFile(path.join(ROOT, "data", "brief.json"), "utf8"));
-const S = WEEK ? ((B.weekly && B.weekly.stories) || []).slice(0, 5).map(x => ({ cat: x.cat, title: (x.t && x.t.en) || "", detail: (x.why && x.why.en) || "", impact: "", source: x.source || "", img: x.img || "" }))
+let S = WEEK ? ((B.weekly && B.weekly.stories) || []).slice(0, 5).map(x => ({ cat: x.cat, title: (x.t && x.t.en) || "", detail: (x.why && x.why.en) || "", impact: "", source: x.source || "", img: x.img || "" }))
+
                : ((B.summary && B.summary.en) || []).slice(0, 5);   // the top 5 in the video, the rest stay in the app
+// ---- Daily: one view of the world in 4 places. Congo (2), CEMAC, the world economy, Lebanon, each from its own article ----
+const ENT = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", rsquo: "'", lsquo: "'", rdquo: '"', ldquo: '"', eacute: "é", egrave: "è", agrave: "à", ccedil: "ç", ecirc: "ê", ocirc: "ô", hellip: "…", ndash: "–", mdash: "—" };
+const unent = t => String(t || "").replace(/<!\[CDATA\[|\]\]>/g, "").replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16))).replace(/&([a-z]+);/gi, (m, n) => ENT[n.toLowerCase()] ?? m);
+const xtag = (b, t) => unent((b.match(new RegExp(`<${t}[^>]*>([\\s\\S]*?)</${t}>`, "i")) || [])[1] || "").replace(/<[^>]+>/g, "").trim();
+const REGIONS = [
+  { cat: "congo", n: 2, mkt: "fr-FR", qs: ["Congo Brazzaville économie", "Congo Brazzaville gouvernement", "Brazzaville"], must: /congo|brazzaville|pointe-noire/i, not: /\bRDC\b|\bDRC\b|Kinshasa|democratic republic|république démocratique/i },
+  { cat: "cemac", n: 1, mkt: "fr-FR", qs: ["CEMAC BEAC", "COBAC banques Afrique centrale", "CEMAC économie"], must: /cemac|beac|cobac|afrique centrale|central africa/i },
+  { cat: "worldwide", n: 1, mkt: "en-US", qs: ["global economy", "world economy central banks", "oil prices global economy"], must: /econom|inflation|interest rate|central bank|tariff|trade|growth|recession|oil|markets?\b/i },
+  { cat: "lebanon", n: 1, mkt: "en-US", qs: ["Lebanon economy", "Lebanon"], must: /leban|beirut|liban/i },
+];
+const NOTNEWS = /\b(vs\.?|prediction|bowl|football|soccer|basketball|NBA|NFL|match|league|horoscope|recipe|celebrity|odds|betting)\b/i;
+let SHOWN = []; try { SHOWN = JSON.parse(await fs.readFile(path.join(ROOT, "data", "shown.json"), "utf8")); } catch {}
+const seenT = SHOWN.map(x => String(x.title || "").toLowerCase().slice(0, 50));
+async function getText(url, ms = 9000) { const r = await fetch(url, { signal: AbortSignal.timeout(ms), headers: { "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36", "accept-language": "fr,en;q=0.8" } }); if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); }
+function articleText(html) {
+  const body = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<nav[\s\S]*?<\/nav>|<footer[\s\S]*?<\/footer>|<aside[\s\S]*?<\/aside>/gi, " ");
+  const ps = [...body.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)].map(m => unent(m[1].replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim()).filter(t => t.length > 70 && !/cookie|subscribe|abonnez|newsletter|copyright|all rights|tous droits/i.test(t));
+  let out = ""; for (const t of ps) { if (out.length + t.length > 2800) break; out += t + "\n"; } return out.trim();
+}
+const meta = (html, prop) => { const m = (html.match(new RegExp(`<meta[^>]+(?:property|name)=["']${prop}["'][^>]*>`, "i")) || [""])[0].match(/content=["']([^"']+)/i); return m ? unent(m[1]) : ""; };
+async function deskStories() {
+  const out = [];
+  for (const R of REGIONS) {
+    const pool = new Map();
+    for (const q of R.qs) {
+      let xml = ""; try { xml = await getText(`https://www.bing.com/news/search?q=${encodeURIComponent(q)}&format=rss&mkt=${R.mkt}`, 12000); } catch (e) { console.log(`desk: ${R.cat} search failed (${e.message})`); continue; }
+      for (const m of xml.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
+        const b = m[1], title = xtag(b, "title"), desc = xtag(b, "description"), when = Date.parse(xtag(b, "pubDate")) || 0, key = title.toLowerCase().slice(0, 50);
+        if (!title || pool.has(key) || seenT.includes(key) || Date.now() - when > 60 * 3600e3) continue;
+        const both = title + " " + desc; if (!R.must.test(both) || (R.not && R.not.test(both)) || NOTNEWS.test(title)) continue;
+        let link = ""; try { link = new URL(xtag(b, "link")).searchParams.get("url") || xtag(b, "link"); } catch {}
+        pool.set(key, { title, desc, when, link, source: xtag(b, "News:Source"), thumb: unent((b.match(/<News:Image>([\s\S]*?)<\/News:Image>/i) || [])[1] || "") });
+      }
+    }
+    const cands = [...pool.values()].sort((a, b) => b.when - a.when).slice(0, R.n + 3), got = [];
+    for (const c of cands) {
+      if (got.length >= R.n) break;
+      let facts = "", img = "", desc = c.desc;
+      if (/^https:\/\//.test(c.link)) try { const html = await getText(c.link); facts = articleText(html); img = meta(html, "og:image"); desc = meta(html, "og:description") || desc; } catch (e) { console.log(`desk: ${R.cat} article unreadable (${e.message})`); }
+      if (facts.length < 300 && got.length + (cands.length - cands.indexOf(c) - 1) >= R.n) continue;   // prefer stories whose article we could read
+      if (!img && c.thumb) img = c.thumb.replace(/^http:/, "https:") + "&w=1280&h=720&c=7&rs=1";
+      got.push({ cat: R.cat, title: c.title, detail: desc, facts, impact: "", source: c.source, url: c.link, img: /^https:\/\//.test(img) ? img : "", section: got.length === 0 });
+    }
+    console.log(`desk: ${R.cat} ${got.length} stories (${got.map(g => g.facts.length + " chars").join(", ")})`);
+    out.push(...got);
+  }
+  return out;
+}
+if (!WEEK && !process.env.BD_FAKE_TTS) { try { const D = await deskStories(); if (D.length >= 3) S = D; else console.log("desk: too few stories, using the brief's"); } catch (e) { console.log("desk: " + e.message); } }
 if (S.length < 3) { console.log("video: not enough stories"); process.exit(1); }
 // Only when WhatsApp is about to send: the morning edition (once a day, from 08:00 Brazzaville) or a manual / run-now test
 {
@@ -171,7 +221,7 @@ function fallbackScript() {
 }
 async function aiScript() {
   const key = process.env.GEMINI_API_KEY; if (!key) return null;
-  const facts = S.map((s, i) => `${i + 1}. [${s.cat}] ${s.title} — ${clean(s.detail)} (Why it matters: ${clean(s.impact)}) Source: ${s.source || "?"}`).join("\n");
+  const facts = S.map((s, i) => `${i + 1}. [${s.cat}] ${s.title} — ${clean(s.detail)}${s.facts ? "\n   ARTICLE: " + clean(s.facts).slice(0, 2500) : ""} (Why it matters: ${clean(s.impact)}) Source: ${s.source || "?"}`).join("\n");
   const prompt = `You are the scriptwriter of the ${WEEK ? "WEEK IN REVIEW edition (Friday evening: the five stories that mattered most this week, and what to watch next week)" : B.edition === "evening" ? "EVENING edition (a recap of today's news, said in the evening)" : "MORNING edition"} of a short TV business reportage for Rayan, a CFO in Brazzaville (Republic of Congo). Write the voice-over as one flowing report, calm and professional like a BBC or France 24 news package — NOT a numbered list. Link stories with natural transitions ("Meanwhile, in Brazzaville…", "Across the CEMAC region…", "On the global stage…"). Use only the facts below; do not invent numbers. Say numbers the way a presenter would ("eighteen point two billion CFA francs"). About ${WEEK ? "230-260" : "320-350"} words in total.
 
 STORIES:\n${facts}
@@ -181,7 +231,7 @@ ${DRV.map(([id, name]) => `${name} (${dirw(M[id].change_pct).replace(/^, /, "") 
 COMING UP: ${events.map(e => e.say).join("; ") || "none"}
 ON THIS DAY: ${otd ? otd.year + ": " + otd.text : "none"}
 
-Return ONLY JSON: {"intro": "${WEEK ? "one sentence on the week's big theme, no greeting" : "one short sentence saying we start with the markets, then the news, no greeting"}", "stories": [{"text": "${WEEK ? "36-42" : "32-40"} words for story 1: what happened, the cause behind it, and what it means for business, prices or cash in Congo and CEMAC (or for the region it concerns); go beyond the headline with the key figure and context from the facts given, never invent", "location": "short place tag, e.g. Brazzaville, Congo", "broll": "2-4 word English search term for stock video footage that shows this story (e.g. oil tanker sea, bottling factory line, Beirut city street), no brand or person names", "why": "why it matters for business in Congo/CEMAC (or the region concerned), max 18 words, from the facts only", "fig": "the single most striking number in the story's facts, copied exactly with its unit (e.g. 35%, 50.24 BN FCFA), or empty"}, ... one per story, same order, ${S.length} items], "markets": "12-18 words, brisk, opening the report (start with We start with the markets), only the biggest moves", "why": {"eurusd": "one short clause, 6-11 words, why the euro moved, from the headlines only, or empty", "gold": "same for gold", "brent": "same for Brent crude"}, "events": "15-25 words", "onthisday": "one sentence, 15-25 words, starting \"And on this day in <year>\"", "outro": "short sign-off"}
+Return ONLY JSON: {"intro": "${WEEK ? "one sentence on the week's big theme, no greeting" : "one short sentence saying we start with the markets, then the news, no greeting"}", "stories": [{"text": "${WEEK ? "40-48" : "42-52"} words for story 1, in 3 parts: WHAT happened; WHY it happened (the cause) and HOW it works (the mechanism, who does what, what changes concretely); and WHAT it means for business, prices or cash in Congo and CEMAC (or the region concerned). Take every fact from its ARTICLE text; if the article does not say why or how, say what is known and never invent", "location": "short place tag, e.g. Brazzaville, Congo", "broll": "2-4 word English search term for stock video footage that shows this story (e.g. oil tanker sea, bottling factory line, Beirut city street), no brand or person names", "why": "why it matters for business in Congo/CEMAC (or the region concerned), max 18 words, from the facts only", "fig": "the single most striking number in the story's facts, copied exactly with its unit (e.g. 35%, 50.24 BN FCFA), or empty"}, ... one per story, same order, ${S.length} items], "markets": "12-18 words, brisk, opening the report (start with We start with the markets), only the biggest moves", "why": {"eurusd": "one short clause, 6-11 words, why the euro moved, from the headlines only, or empty", "gold": "same for gold", "brent": "same for Brent crude"}, "events": "15-25 words", "onthisday": "one sentence, 15-25 words, starting \"And on this day in <year>\"", "outro": "short sign-off"}
 Rules: never mention any person's name, never greet, and never mention a weekday or a date (the opening line is added separately).`;
   for (const model of [process.env.GEMINI_MODEL, "gemini-flash-latest", "gemini-flash-lite-latest"].filter(Boolean)) {
     try {
@@ -227,10 +277,9 @@ console.log("video: script by " + (ai ? "AI" : "template"));
 const segs = [
   { kind: "intro", say: SC.intro },
   ...(tiles.length && SC.markets ? [{ kind: "markets", tiles, chart, chart_label: "USD / XAF · last 30 days", chart_last: usd ? usd.value.toFixed(1) : "", say: clean(SC.markets) }] : []),
-  ...(drivers.length ? [{ kind: "drivers", drivers, say: "Why the moves? " + drivers.map(d => `${d.name}: ${d.why}`).join(". ") + "." }] : []),
   ...(OILS.length ? [{ kind: "oils", oils: OILS, say: oilSay }] : []),
   ...S.map((s, i) => ({ kind: "story", i, title: clean(s.title), source: s.source || "", kicker: KICK[s.cat] || String(s.cat || "").toUpperCase(), location: clean(SC.stories[i].location) || LOC[s.cat] || "",
-    img: s.img || "", url: s.url || "", broll: clean((SC.stories[i] && SC.stories[i].broll) || ""), cat: s.cat, ...figOf(s, SC.stories[i]), why: (SC.stories[i] && SC.stories[i].ok && clean(SC.stories[i].why || "").slice(0, 170)) || sentence1(String(s.impact || "").replace(/^\s*(?:impact[^:]{0,30})\s*:\s*/i, "")).slice(0, 170), say: clean(SC.stories[i].text) })),
+    section: !!s.section, img: s.img || "", url: s.url || "", broll: clean((SC.stories[i] && SC.stories[i].broll) || ""), cat: s.cat, ...figOf(s, SC.stories[i]), why: (SC.stories[i] && SC.stories[i].ok && clean(SC.stories[i].why || "").slice(0, 170)) || sentence1(String(s.impact || "").replace(/^\s*(?:impact[^:]{0,30})\s*:\s*/i, "")).slice(0, 170), say: clean(SC.stories[i].text) })),
   ...(events.length && SC.events ? [{ kind: "events", events, say: clean(SC.events) }] : []),
   ...(otd && !WEEK ? [{ kind: "otd", year: String(otd.year), text: otd.text, img: otd.img, say: clean(SC.onthisday) || `And on this day in ${otd.year}: ${otd.text}` }] : []),
   { kind: "outro", say: clean(SC.outro) || "That's the report." }
@@ -331,7 +380,7 @@ async function voice(s, k) {
 }
 for (const [k, s] of segs.entries()) if (await voice(s, k)) timed++;
 // Keep it to about a minute: the longest stories lose their extra sentence until it fits
-const LIMIT = WEEK ? 150 : 135, sum = () => segs.reduce((a, s) => a + s.dur, 0);
+const LIMIT = WEEK ? 160 : 165, sum = () => segs.reduce((a, s) => a + s.dur, 0);
 // over time: drop "on this day" first, then trim the longest stories by a sentence at a time (never to a bare headline)
 if (sum() > LIMIT) { const k = segs.findIndex(s => s.kind === "otd"); if (k >= 0) segs.splice(k, 1); }
 while (sum() > LIMIT) {
@@ -425,6 +474,9 @@ if (!FAKE || process.env.BD_CLIPS) {
 const EVE = B.edition === "evening";
 const plan = { edition_label: WEEK ? "WEEK IN REVIEW" : EVE ? "EVENING EDITION" : "MORNING EDITION", time_label: WEEK ? "FRIDAY EVENING" : EVE ? "19:30 BRAZZAVILLE" : "08:30 BRAZZAVILLE", next: WEEK ? "Back Monday at 08:30" : EVE ? "Back tomorrow at 08:30" : "Back tonight at 19:30", fonts: { bold: fontFile(true), regular: fontFile(false) }, day, day_short: dayShort, n: S.length, teasers: S.slice(0, 3).map(x => clean(x.short || x.title).replace(/[.]+$/, "")).filter(Boolean), ticker: tickerText(), segments: segs.map(({ mp3, say, ...x }) => x) };
 await fs.writeFile(path.join(OUT, "plan.json"), JSON.stringify(plan));
+// remember the video's stories, so no later edition (morning, evening, next days) repeats them
+if (!process.env.BD_FAKE_TTS && !process.env.BD_TRIAL) { try { const now = new Date().toISOString(), mine = S.map(x => ({ title: x.title, url: x.url || "", ed: "video-" + now.slice(0, 13), at: now }));
+  await fs.writeFile(path.join(ROOT, "data", "shown.json"), JSON.stringify([...SHOWN.filter(x => Date.now() - new Date(x.at) < 4 * 864e5), ...mine], null, 1)); } catch (e) { console.log("shown: " + e.message); } }
 execFileSync("python3", [path.join(ROOT, "scripts", "render_tv.py"), path.join(OUT, "plan.json"), path.join(OUT, "video.mp4"), path.join(OUT, "music.wav")], { stdio: ["ignore", "inherit", "inherit"] });
 const ains = segs.flatMap(s => ["-i", s.mp3]);
 const n = segs.length;

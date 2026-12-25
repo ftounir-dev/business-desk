@@ -345,6 +345,12 @@ def why_beat(img, d, s, u):
 
 def seg_story(img, d, s, t):
     B = beats(s); k = max((i for i, (st, _) in enumerate(B) if t >= st), default=0); st, kind = B[k]; u = t - st
+    if kind == "studio" and s.get("section") and t < 1.3:   # a new part of the world: its name, full screen
+        c = kc(s.get("kicker")); img.paste(deep(c, 0.3), (0, 0, W, H)); a = ease(t / 0.3)
+        name = {"WORLD": "WORLD ECONOMY"}.get(s.get("kicker", ""), s.get("kicker", ""))
+        d.rectangle((W / 2 - 260 * a, 392, W / 2 + 260 * a, 398), fill=c + (255,))
+        T(d, (W / 2, 330 + 20 * (1 - a)), name, F(110, True, True), WHITE, a, "mm")
+        return
     if kind == "studio": studio_shot(img, d, s, t)
     elif kind == "report":
         if s.get("photo") is None and not s.get("clip"):
