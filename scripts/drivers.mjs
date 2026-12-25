@@ -6,7 +6,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { execSync } from "node:child_process";
-import { tierOf, TOP_SITES } from "./sources.mjs";
+import { tierOf, TOP_SITES, verdict } from "./sources.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const FILE = path.join(ROOT, "data", "brief.json");
@@ -34,7 +34,7 @@ const ids = Object.keys(DQ).filter(id => item(B, id));
 const prev = Object.fromEntries(ids.map(id => [id, item(P, id) && item(P, id).drivers]).filter(([, d]) => d));
 
 const force = process.argv.includes("--force");
-const stale = force || ids.some(id => { const p = prev[id], m = item(B, id); return !p || p.srcv !== 2 || !p.outlook || p.points === undefined || p.corr_data === undefined || !p.i18n || !p.i18n.ar || (p.points.length && (!p.points[0].src || p.points[0].w === undefined || !p.points[0].how)) || (p.outlook.short && p.outlook.short.base === undefined) || !p.outlook.reco || /XAF depreciat|depreciation of the XAF|weaker XAF/i.test(JSON.stringify(p.outlook.reco)) || Date.now() - new Date(p.at || 0) > 6 * 36e5 || (p.chg != null && Math.abs((m.change_pct || 0) - p.chg) > 1); });
+const stale = force || ids.some(id => { const p = prev[id], m = item(B, id); return !p || p.srcv !== 3 || !p.outlook || p.points === undefined || p.corr_data === undefined || !p.i18n || !p.i18n.ar || (p.points.length && (!p.points[0].src || p.points[0].w === undefined || !p.points[0].how)) || (p.outlook.short && p.outlook.short.base === undefined) || !p.outlook.reco || /XAF depreciat|depreciation of the XAF|weaker XAF/i.test(JSON.stringify(p.outlook.reco)) || Date.now() - new Date(p.at || 0) > 6 * 36e5 || (p.chg != null && Math.abs((m.change_pct || 0) - p.chg) > 1); });
 if (!stale) { for (const id of ids) item(B, id).drivers = prev[id]; await fs.writeFile(FILE, JSON.stringify(B, null, 1)); log("still fresh, kept"); process.exit(0); }
 
 // ---- Headlines ----
@@ -118,20 +118,33 @@ const movesOf = (id) => {
   if (h.hi3m != null) parts.push(`3-month high ${h.hi3m.toLocaleString("en-US", { maximumFractionDigits: v < 10 ? 3 : 0 })} (${h.hi3m_date}), low ${h.lo3m.toLocaleString("en-US", { maximumFractionDigits: v < 10 ? 3 : 0 })} (${h.lo3m_date})`);
   return parts.length ? "Moves: " + parts.join(" · ") : "";
 };
+// ---- Verified price data: how this item's price moved against its substitutes (our own daily prices, not opinion) ----
+const SUBS = { sunoil: ["palmoil", "soyoil"], palmoil: ["soyoil", "sunoil"], soyoil: ["palmoil", "sunoil"], brent: ["wti"], wti: ["brent"], gold: ["silver"], silver: ["gold"], pet_fea: ["pet_cn"], pet_cn: ["pet_fea"] };
+const valAgo = (id, days) => { const S = seriesOf(id), keys = [...S.keys()].sort(); if (!keys.length) return null; const t = new Date(keys[keys.length - 1]); t.setDate(t.getDate() - days); const k = keys.filter(x => x <= t.toISOString().slice(0, 10)).pop(); return k ? S.get(k) : null; };
+const fmtN = x => Math.round(x).toLocaleString("en-US");
+function dataFacts(id) {
+  const m = item(B, id); if (!m || !isFinite(m.value)) return "";
+  const out = [];
+  for (const sid of SUBS[id] || []) { const q = item(B, sid); if (!q || !isFinite(q.value) || q.unit !== m.unit) continue;
+    const now = m.value - q.value, a1 = valAgo(id, 30), b1 = valAgo(sid, 30), a3 = valAgo(id, 91), b3 = valAgo(sid, 91);
+    const g1 = a1 != null && b1 != null ? a1 - b1 : null, g3 = a3 != null && b3 != null ? a3 - b3 : null;
+    out.push(`${m.name} vs ${q.name}: gap now ${now >= 0 ? "+" : ""}${fmtN(now)} ${m.unit}` + (g1 != null ? `, a month ago ${g1 >= 0 ? "+" : ""}${fmtN(g1)}` : "") + (g3 != null ? `, 3 months ago ${g3 >= 0 ? "+" : ""}${fmtN(g3)}` : "")); }
+  return out.join("\n");
+}
 const chunks = []; for (let i = 0; i < ids.length; i += 5) chunks.push(ids.slice(i, i + 5));
 
 const WHY = {};
-for (const ch of chunks) {
+async function whyFor(ch, deep) {
   try {
-    const t = await llm(`You are a legendary market strategist (think the clarity of Warren Buffett's letters and the market sense of a top commodities and FX trader) explaining price moves to a busy CFO in Brazzaville who buys PET resin, sugar and edible oils, pays suppliers in USD/EUR and earns in XAF (pegged to the euro).
+    const t = await llm(`${deep ? "SECOND, DEEPER LOOK: the first pass found no well-sourced cause for these moves. Use the wider set of headlines and the verified price data; find the real, sourced reasons.\n" : ""}You are a legendary market strategist (think the clarity of Warren Buffett's letters and the market sense of a top commodities and FX trader) explaining price moves to a busy CFO in Brazzaville who buys PET resin, sugar and edible oils, pays suppliers in USD/EUR and earns in XAF (pegged to the euro).
 Explain each move directly and professionally, in simple words, as cause and effect, and always one level deeper: never stop at a label like "weak demand", "supply concerns" or "risk sentiment"; say what is behind it (who is buying or selling less, which policy, weather, data or event), as far as the numbered headlines allow. Look at the whole picture: if the price moved a lot over the past weeks or month (more than about 3%), explain that bigger move first, then the day. Use ONLY the headlines given for each item as evidence for the causes; you may add well-known market mechanics to connect them (e.g. "a stronger dollar makes dollar-priced oil dearer for other buyers, so demand and prices ease"). Never invent events or numbers. If the headlines do not explain it, say "No clear news trigger in the sources" and do not guess, not certain.
 Reference rates (ids starting with s:) change rarely: say what sets them and whether anything in the headlines could move them.
-${ch.map(id => `\n[${id}] ${fmtItem(id)}${movesOf(id) ? "\n" + movesOf(id) : ""}${DQ[id][1] ? "\nNote: " + DQ[id][1] : ""}\n${corrText(id) ? "Correlation with related markets (computed from daily prices):\n" + corrText(id) + "\n" : ""}Headlines (numbered sources):\n${(H[id] || []).map((h, k) => `[${k + 1}] ${h.title} (${h.source}, ${h.date.slice(0, 10)}, reliability tier ${tierOf(h.source)})`).join("\n") || "- none"}`).join("\n")}
+${ch.map(id => `\n[${id}] ${fmtItem(id)}${movesOf(id) ? "\n" + movesOf(id) : ""}${DQ[id][1] ? "\nNote: " + DQ[id][1] : ""}\n${corrText(id) ? "Correlation with related markets (computed from daily prices):\n" + corrText(id) + "\n" : ""}${dataFacts(id) ? "VERIFIED PRICE DATA (our own daily prices):\n" + dataFacts(id) + "\n" : ""}Headlines (numbered sources):\n${(H[id] || []).map((h, k) => `[${k + 1}] ${h.title} (${h.source}, ${h.date.slice(0, 10)}, reliability tier ${tierOf(h.source)})`).join("\n") || "- none"}`).join("\n")}
 
 RELIABILITY (an internal auditor checks every line and removes failures): a cause is something that HAPPENED and moved the price, never a description of the price itself ("prices fell despite…") or a consequence of it ("lower prices led miners to…"); never state that another market rose or fell unless the correlation figures above show it; never claim a "multi-year" or "record" high or low; for gold and silver, weak economic data, lower rates or a weaker dollar push UP, higher yields or a stronger dollar push DOWN.
 DIRECTION: "dir" is the way that cause pushes THIS price, by plain economics, not the way the price moved: less supply (lower output, crushing or exports cut by war, attacks, drought, strikes or bans) pushes prices UP; more supply, weak demand, cheaper substitutes and lost buyers push them DOWN. If the price fell while a cause pushes up, keep it "up", say in its text that it was outweighed, and make sure the "down" causes explain the fall.
 WEIGHT: give each cause "w", your estimate of its share of the move in percent (all causes together = 100), from how directly and how strongly the sources tie it to the price; the biggest first.
-VERIFICATION: a cause is only published if it is backed by one tier-1 source (official body, exchange, wire, price agency) or by two DIFFERENT outlets; so list in "src" EVERY headline that reports it, and prefer causes reported by tier-1 outlets. Tier-3 sources alone are never enough.
+PRICE DATA: a cause may also rest on the VERIFIED PRICE DATA (e.g. sunflower oil had become far dearer than palm oil, so buyers switched and the gap closed): then set "data": true, quote the numbers from that data in the text, and src may be empty.\nVERIFICATION: a cause is only published if it is backed by one tier-1 source (official body, exchange, wire, price agency) or by two DIFFERENT outlets; so list in "src" EVERY headline that reports it, and prefer causes reported by tier-1 outlets. Tier-3 sources alone are never enough.
 STRICT SOURCING: every cause in "points" must be stated or directly implied by one or more of the numbered headlines, and lists them in "src". Prefer causes confirmed by two different outlets. Never write a cause that no headline supports; if the headlines do not explain the move, write fewer points and say so in "en". Never speculate.
 CORRELATION: when correlation figures are given, add "corr": one plain sentence that explains how this item moves with its related markets, using the numbers (e.g. "Moves closely with palm oil (0.72) but last month fell 6.6% while palm rose 3.1%: the link broke because ..." only with a sourced reason, citing it in "corr_src").
 
@@ -143,28 +156,46 @@ Return ONLY JSON with these keys: ${ch.join(", ")}. Each:
  "corr": "one sentence or empty", "corr_fr": "same in French", "corr_src": [numbers],
  "points": [{"dir": "up|down", "w": 50, "src": [1, 3], "text": "one cause, max 24 words, always going to the root: what happened AND why it happened (e.g. not just 'weak demand' but 'weak demand because Indian buyers cut imports after a duty rise'); no words like 'weighing on' or 'supported' that could contradict dir", "how": "one plain sentence (max 30 words) for a non-trader: the MECHANISM from this event to THIS price - who now buys or sells more or less, and what that does to the price (e.g. 'India is the biggest buyer; when it switches to Argentine oil, Black Sea sellers lose orders and cut prices to find other buyers.')"}, ... 3 or 4 causes, the biggest first],
  "context": [{"src": [2, 4], "text": "max 2 BACKGROUND trends from the headlines that a buyer must know even if they did not move the price today (trade shifts between suppliers, government policy, crops, duties), each saying WHAT is changing, WHY, and what it means for buyers, max 40 words"}],
+ "analysis": "ONLY when no cause is backed by tier-1 sources, two outlets or the price data: your expert reading of the move in 2 sentences, built on the price data, correlations and how this market works; say plainly what drives it and what to check. Else empty.", "analysis_fr": "same in French",
  "points_fr": [same in French],
  "tags": ["2-3 very short driver labels"], "tags_fr": ["same in French"]}`, 5500);
     Object.assign(WHY, loose(t));
   } catch (e) { log("why: " + e.message.slice(0, 120)); }
 }
-for (const id of ids) {
+for (const ch of chunks) await whyFor(ch);
+function build(id) {
   const m = item(B, id), a = WHY[id], p = prev[id];
   m.drivers = a && a.en ? { at: new Date().toISOString(), chg: m.change_pct ?? null, move: String(a.move || "").trim(), move_fr: String(a.move_fr || "").trim(), points: Array.isArray(a.points) ? a.points.slice(0, 4).filter(x => x && x.text) : [], points_fr: Array.isArray(a.points_fr) ? a.points_fr.slice(0, 4).filter(x => x && x.text) : [], en: String(a.en).trim(), fr: String(a.fr || "").trim(), tags: (a.tags || []).slice(0, 3).map(String), tags_fr: (a.tags_fr || []).slice(0, 3).map(String) }
     : p && Date.now() - new Date(p.at || 0) < 36 * 36e5 ? { ...p } : { at: new Date().toISOString(), chg: m.change_pct ?? null, en: "", fr: "", tags: [], tags_fr: [] };
   if (a && a.en) { const keep = x => Array.isArray(x) ? x.map(Number).filter(k => k >= 1 && k <= (H[id] || []).length) : [];
-    m.drivers.points = (m.drivers.points || []).map(x => ({ ...x, src: keep(x.src) })).filter(x => x.src.length);   // a cause without a source is dropped
+    m.drivers.points = (m.drivers.points || []).map(x => ({ ...x, src: keep(x.src) })).filter(x => x.src.length || (x.data === true && /\d/.test(x.text || "")));   // a cause without a source is dropped
     // sanity check: a supply cut never pushes a price down (unless the text names a demand or price reason)
     const SUPPLY_CUT = /\b(fell|fall|drop|declin|reduc|cut|lower|smaller|shortage|disrupt|halt|ban|attack|war|drought|frost|strike|outage)\w*\b.*\b(export|output|production|crush|harvest|crop|supply|shipment)|\b(export|output|production|crush|harvest|crop|supply|shipment)\w*\b.*\b(fell|fall|drop|declin|reduc|cut|lower|halt|disrupt)/i;
     const DEMAND = /demand|buyer|import|cheap|glut|surplus|record|bumper|competit|substitut|replac|stock build|inventor/i;
     m.drivers.points.forEach((x, k) => { if (x.dir === "down" && SUPPLY_CUT.test(x.text) && !DEMAND.test(x.text)) { x.dir = "up"; if (m.drivers.points_fr && m.drivers.points_fr[k]) m.drivers.points_fr[k].dir = "up"; log(`why ${id}: supply cut relabelled as pushing up`); } });
     const tw = m.drivers.points.reduce((t, x) => t + (+x.w > 0 ? +x.w : 0), 0);
     if (tw > 0) m.drivers.points.forEach((x, k) => { x.w = Math.round((+x.w > 0 ? +x.w : 0) / tw * 100); if (m.drivers.points_fr[k]) m.drivers.points_fr[k].w = x.w; });
-    m.drivers.points_fr = (m.drivers.points_fr || []).map(x => ({ ...x, src: keep(x.src) })).filter(x => x.src.length);
+    m.drivers.points_fr = (m.drivers.points_fr || []).map(x => ({ ...x, src: keep(x.src) })).filter(x => x.src.length || x.data === true);
     m.drivers.corr = String(a.corr || "").trim(); m.drivers.corr_fr = String(a.corr_fr || "").trim(); m.drivers.corr_src = keep(a.corr_src); }
-  m.drivers.corr_data = CORR[id] || [];
-  m.drivers.heads = (H[id] || []).map(h => ({ title: h.title, source: h.source, url: h.url, date: h.date })); if (a && Array.isArray(a.context)) m.drivers.context = a.context.slice(0, 2).filter(c => c && c.text).map(c => ({ text: String(c.text), src: (Array.isArray(c.src) ? c.src : []).map(Number).filter(k => k >= 1 && k <= (H[id] || []).length) })).filter(c => c.src.length); if (a && a.en) m.drivers.srcv = 2;
+  m.drivers.corr_data = CORR[id] || []; if (a && a.en) { m.drivers.analysis = String(a.analysis || "").trim(); m.drivers.analysis_fr = String(a.analysis_fr || "").trim(); m.drivers.data_facts = dataFacts(id); }
+  m.drivers.heads = (H[id] || []).map(h => ({ title: h.title, source: h.source, url: h.url, date: h.date })); if (a && Array.isArray(a.context)) m.drivers.context = a.context.slice(0, 2).filter(c => c && c.text).map(c => ({ text: String(c.text), src: (Array.isArray(c.src) ? c.src : []).map(Number).filter(k => k >= 1 && k <= (H[id] || []).length) })).filter(c => c.src.length); if (a && a.en) m.drivers.srcv = 3;
   if (!m.drivers.heads.length && p && p.heads) m.drivers.heads = p.heads;
+}
+for (const id of ids) build(id);
+
+// ---- Deep research: a move with no verified cause gets more searches (top outlets over 30 days, trade terms) and a second analysis ----
+const DEEP = { sunoil: ["sunflower oil Black Sea prices", "sunflower oil India imports", "sunflower oil Ukraine Russia exports"], palmoil: ["palm oil Malaysia futures", "palm oil Indonesia exports"], soyoil: ["soyoil futures CBOT", "soybean oil biofuel"],
+  cocoa: ["cocoa futures", "cocoa Ivory Coast arrivals"], gold: ["gold prices Reuters", "gold Fed rates"], silver: ["silver prices"], brent: ["oil prices OPEC supply"], wti: ["US crude inventories EIA"], eurusd: ["euro dollar ECB Fed"],
+  pet_cn: ["polyester PET China prices paraxylene"], pet_fea: ["PET bottle resin Asia export prices"], pet_eu: ["PET resin Europe prices"] };
+const unverified = id => { const d = item(B, id).drivers || {}; return !(d.points || []).some(p => p.data === true || verdict((p.src || []).map(n => ((H[id] || [])[n - 1] || {}).source)).ok); };
+const deepIds = ids.filter(id => !id.startsWith("s:") && WHY[id] && unverified(id) && DEEP[id]);
+if (deepIds.length && left() > 150e3) {
+  log("deep research for " + deepIds.join(", "));
+  await Promise.all(deepIds.map(async id => { const extra = []; for (const q of DEEP[id]) { extra.push(...await heads(q + " " + TOP_SITES, "en-US", "US", 30), ...await heads(q, "en-US", "US", 14)); }
+    const seen = new Set((H[id] || []).map(h => h.title.toLowerCase().slice(0, 60)));
+    H[id] = [...(H[id] || []), ...extra.filter(h => { const k = h.title.toLowerCase().slice(0, 60); if (seen.has(k)) return false; seen.add(k); return true; })].sort((x, y) => tierOf(x.source) - tierOf(y.source)).slice(0, 20); }));
+  for (const ch of deepIds.reduce((a, id, i) => (i % 4 ? a[a.length - 1].push(id) : a.push([id]), a), [])) await whyFor(ch, true);
+  for (const id of deepIds) build(id);
 }
 
 const OUT = {};
@@ -192,7 +223,7 @@ for (const id of ids) { const m = item(B, id), o = OUT[id]; if (o && (o.short ||
 
 // ---- French and Arabic: one translation pass over everything written in English (English stays the master) ----
 const enOf = id => { const d = item(B, id).drivers || {}, o = d.outlook || {};
-  return { move: d.move || "", en: d.en || "", points: (d.points || []).map(x => x.text), context: (d.context || []).map(x => x.text), hows: (d.points || []).map(x => x.how || ""), corr: d.corr || "", tags: d.tags || [],
+  return { move: d.move || "", en: d.en || "", points: (d.points || []).map(x => x.text), analysis: d.analysis || "", context: (d.context || []).map(x => x.text), hows: (d.points || []).map(x => x.how || ""), corr: d.corr || "", tags: d.tags || [],
     short_base: o.short?.base || "", short_why: o.short?.why || "", medium_base: o.medium?.base || "", medium_why: o.medium?.why || "",
     watch: o.watch || [], reco_procurement: o.reco?.procurement || "", reco_finance: o.reco?.finance || "", action: o.action || "" }; };
 for (const ch of chunks) {

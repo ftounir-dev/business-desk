@@ -78,7 +78,9 @@ function ruleAudit(m) {
   // verification: a cause is used only if a tier-1 source or two different outlets report it; the rest is set aside, labelled
   const keepUnc = (d.unconfirmed || []).filter(u => u.at === NOW);
   for (let k = d.points.length - 1; k >= 0; k--) {
-    const p = d.points[k], srcs = (p.src || []).map(n => ((d.heads || [])[n - 1] || {}).source).filter(Boolean), v = verdict(srcs);
+    const p = d.points[k], srcs = (p.src || []).map(n => ((d.heads || [])[n - 1] || {}).source).filter(Boolean), vs = verdict(srcs);
+    const dataOk = p.data === true && /\d/.test(p.text || "") && /premium|gap|spread|cheaper|dearer|expensive|discount|relative|than/i.test(p.text || "");
+    const v = vs.ok ? vs : dataOk ? { ok: true, level: "data", by: ["price data"] } : vs;
     p.verify = { level: v.level, by: v.by };
     if (!v.ok) {
       const tr = lg => { const X = d.i18n && d.i18n[lg]; return X ? { text: (X.points || [])[k] || "", how: (X.hows || [])[k] || "" } : null; };
@@ -106,9 +108,23 @@ function ruleAudit(m) {
     }
     d.points.sort((a, b) => (b.dir === dir) - (a.dir === dir) || b.w - a.w);
   }
+  { const dirM = moveDir(d, m);
+    if ((dirM === "up" || dirM === "down") && /\b(steady|stable|unchanged|flat|held|holding)\b/i.test(d.en || "") && !/\b(fell|rose|drop|declin|gain|lower|higher|up|down)\b/i.test(d.en || "")) {
+      note(m.id, "summary says steady while the price moved", "replaced", d.en); d.en = ""; d.fr = ""; for (const lg of ["fr", "ar"]) if (d.i18n && d.i18n[lg]) d.i18n[lg].en = ""; changed++; }
+    const cs = (d.corr_src || []).map(n => ((d.heads || [])[n - 1] || {}).source).filter(Boolean);
+    if (d.corr && cs.length && !verdict(cs).ok && Array.isArray(d.corr_data) && d.corr_data.length) {
+      const lab = r => Math.abs(r) >= 0.6 ? "closely" : Math.abs(r) >= 0.3 ? "partly" : "largely independently of";
+      d.corr = "Over 90 days it moves " + d.corr_data.map(c => `${lab(c.r) === "largely independently of" ? "largely independently of" : lab(c.r) + " with"} ${c.name} (${c.r})`).join(", ") + ".";
+      d.corr_fr = ""; d.corr_src = []; for (const lg of ["fr", "ar"]) if (d.i18n && d.i18n[lg]) delete d.i18n[lg].corr;
+      note(m.id, "correlation explanation rested on an unverified source", "replaced by the computed figures", d.corr); changed++; }
+  }
+  // no verified cause: the analyst view (labelled) or the verified price data answers instead
+  if (!d.points.length || !d.points.some(p => p.dir === moveDir(d, m))) {
+    if (d.analysis) { d.en = d.analysis; d.fr = d.analysis_fr || d.fr; d.analyst = true; for (const lg of ["fr", "ar"]) if (d.i18n && d.i18n[lg] && d.i18n[lg].analysis) d.i18n[lg].en = d.i18n[lg].analysis; }
+  }
   // the one-line summary must agree with the audited causes
   const top = d.points.find(p => p.dir === dir) || (dir !== "up" && dir !== "down" ? d.points[0] : null);
-  if (changed && !top && d.unexplained) {
+  if (changed && !top && d.unexplained && !d.analyst) {
     d.en = `No cause of this ${dir === "up" ? "rise" : dir === "down" ? "fall" : "move"} is confirmed by reliable sources yet (a tier-1 source or two independent outlets).`;
     d.fr = `Aucune cause de cette ${dir === "up" ? "hausse" : dir === "down" ? "baisse" : "évolution"} n'est encore confirmée par des sources fiables (une source de premier rang ou deux médias indépendants).`;
     for (const lg of ["fr", "ar"]) if (d.i18n && d.i18n[lg]) d.i18n[lg].en = lg === "fr" ? d.fr : `لا يوجد حتى الآن سبب مؤكد لهذا ${dir === "up" ? "الارتفاع" : "الانخفاض"} من مصادر موثوقة (مصدر من الدرجة الأولى أو وسيلتان مستقلتان).`;
