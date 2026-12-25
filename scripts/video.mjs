@@ -26,7 +26,7 @@ const REGIONS = [
   { cat: "lebanon", n: 1, mkt: "en-US", qs: ["Lebanon economy", "Lebanon"], must: /leban|beirut|liban/i },
 ];
 const ECON = /écono|budget|banqu|bank|financ|dette|debt|investi|pétrol|oil|prix|price|march|market|entreprise|PME|SME|crédit|credit|impôt|tax|fiscal|douane|customs|commerce|trade|export|import|BEAC|COBAC|FMI|IMF|croissance|growth|inflation|énergie|energy|électricit|port|mine|mining|agricul|industri|usine|factory|emploi|job|salaire|wage|bourse|BVMAC|obligat|bond|eurobond|monnaie|currency|CFA|XAF|taux|rate|subvention|tarif|transport|carburant|fuel|gaz|gas|bois|timber|cacao|ciment|réforme|reform|privatis|contrat|contract|financement|funding/i;
-const NOTNEWS = /reçoi|distingu|félicit|congratul|receives?\b|portrait|lauréa|award|honou?red|distinction|hommage|primé|récompens|honneur|décor|cérémonie|ceremony|cadeaux|gift|\b(vs\.?|prediction|bowl|football|soccer|basketball|NBA|NFL|match|league|horoscope|recipe|celebrity|odds|betting)\b/i;
+const NOTNEWS = /reçoit le prix|receives? (an? )?award|distingué|honoré|congratul|receives?\b|portrait|lauréa|award|honou?red|distinction|hommage|primé|récompens|honneur|décor|cérémonie|ceremony|cadeaux|gift|\b(vs\.?|prediction|bowl|football|soccer|basketball|NBA|NFL|match|league|horoscope|recipe|celebrity|odds|betting)\b/i;
 let SHOWN = []; try { SHOWN = JSON.parse(await fs.readFile(path.join(ROOT, "data", "shown.json"), "utf8")); } catch {}
 const seenT = SHOWN.map(x => String(x.title || "").toLowerCase().slice(0, 50));
 async function getText(url, ms = 9000) { const r = await fetch(url, { signal: AbortSignal.timeout(ms), headers: { "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36", "accept-language": "fr,en;q=0.8" } }); if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); }
@@ -61,6 +61,7 @@ async function deskStories() {
       if (!img && c.thumb) img = c.thumb.replace(/^http:/, "https:") + "&w=1280&h=720&c=7&rs=1";
       got.push({ cat: R.cat, title: c.title, detail: desc, facts, impact: "", source: c.source, url: c.link, img: /^https:\/\//.test(img) ? img : "", section: got.length === 0 });
     }
+    if (!got.length) { const b = ((B.summary && B.summary.en) || []).filter(x => x.cat === R.cat && !seenT.includes(String(x.title).toLowerCase().slice(0, 50))).slice(0, R.n); got.push(...b.map((x, k) => ({ ...x, facts: "", section: k === 0 }))); }
     console.log(`desk: ${R.cat} ${got.length} stories (${got.map(g => g.facts.length + " chars").join(", ")})`);
     out.push(...got);
   }
@@ -103,7 +104,7 @@ const ORD = ["Number one", "Two", "Three", "Four", "And five"];
 function figOf(s, a) {
   const f = a && a.ok ? clean(a.fig || "").slice(0, 24) : "", facts = `${s.title} ${s.detail || ""}`.replace(/\s/g, "");
   const digits = (f.match(/\d[\d.,]*/) || [""])[0];
-  return digits && facts.includes(digits) ? { stat: f.toUpperCase() } : stat(s);
+  return digits && facts.includes(digits) && !/^(19|20)\d\d$/.test(f.trim()) ? { stat: f.toUpperCase() } : stat(s);
 }
 // The key number of a story, shown huge on its own shot
 function stat(s) {
