@@ -133,7 +133,7 @@ function ruleAudit(m) {
   // the news is thin: answer from our own price data, labelled as such
   { const dirM = moveDir(d, m);
     if ((dirM === "up" || dirM === "down") && !d.points.some(p => p.dir === dirM)) {
-      const sp = substitution(m, dirM);
+      const sp = null;   // a narrowing price gap is evidence, not a cause: shown as price data, never as the reason
       if (sp && !d.points.some(p => p.data)) {
         const k = d.points.length; d.points.push({ dir: sp.dir, w: sp.w, data: true, src: [], text: sp.text, how: sp.how, verify: { level: "data", by: ["price data"] } });
         if (Array.isArray(d.points_fr)) d.points_fr[k] = { dir: sp.dir, w: sp.w, data: true, src: [], text: sp.fr.text, how: sp.fr.how };
