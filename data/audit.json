@@ -1,6 +1,78 @@
 {
  "runs": [
   {
+   "at": "2026-12-25T22:51:24.305Z",
+   "mode": "rules+ai",
+   "findings": [
+    {
+     "id": "brent",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: -0.7% is inside this market's usual range of about ±13.4% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "brent",
+     "rule": "no sourced cause explains the fall",
+     "action": "flagged",
+     "text": "Down 0.7% over a month, from about 91 to 90.8 USD/bbl"
+    },
+    {
+     "id": "silver",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Analysts project silver to reach $54/oz by Q4 2027 as markets eventually price in Federal Reserve easing."
+    },
+    {
+     "id": "silver",
+     "rule": "correlation explanation rested on an unverified source",
+     "action": "replaced by the computed figures",
+     "text": "Over 90 days it moves closely with Gold (0.89)."
+    },
+    {
+     "id": "silver",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "US prices rose 0.4% in October and core PCE inflation hit 3.3%, so markets priced Fed hikes; 10-year yields briefly topped 5% and the Fed raised rates to 4.00–4.25% on 9 December."
+    },
+    {
+     "id": "sunoil",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Black Sea physical export prices remain quoted around EUR 0.39/kg FCA Ukraine, maintaining competitive regional baseline costs."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Developed countries launched record safeguard investigations targeting various exports, raising compliance and trade friction risks for Asian shipments."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (-1.0%): no market-moving news was reported for this period."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "not verified: only no source (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Spot prices fell as buyers reduced purchases amid seasonal demand slowdowns heading into year-end."
+    },
+    {
+     "id": "pet_eu",
+     "rule": "not a cause (describes the price or its consequence)",
+     "action": "removed",
+     "text": "Spot prices in Europe fell due to seasonal demand weakness while contract values remained stable."
+    },
+    {
+     "id": "pet_eu",
+     "rule": "sources are older than the move (over 14 days)",
+     "action": "moved to background",
+     "text": "The European Union opened a safeguard investigation into PET-chain imports, raising potential supply restriction concerns."
+    }
+   ]
+  },
+  {
    "at": "2026-12-25T22:13:02.912Z",
    "mode": "rules",
    "findings": [
