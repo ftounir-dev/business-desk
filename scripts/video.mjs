@@ -176,7 +176,7 @@ ${DRV.map(([id, name]) => `${name} (${dirw(M[id].change_pct).replace(/^, /, "") 
 COMING UP: ${events.map(e => e.say).join("; ") || "none"}
 ON THIS DAY: ${otd ? otd.year + ": " + otd.text : "none"}
 
-Return ONLY JSON: {"intro": "${WEEK ? "one sentence on the week's big theme, no greeting" : "one short sentence saying we start with the markets, then the news, no greeting"}", "stories": [{"text": "${WEEK ? "40-48" : "40-50"} words for story 1: what happened, the cause behind it, and what it means for business, prices or cash in Congo and CEMAC (or for the region it concerns); go beyond the headline with the key figure and context from the facts given, never invent", "location": "short place tag, e.g. Brazzaville, Congo", "broll": "2-4 word English search term for stock video footage that shows this story (e.g. oil tanker sea, bottling factory line, Beirut city street), no brand or person names"}, ... one per story, same order, ${S.length} items], "markets": "12-18 words, brisk, opening the report (start with We start with the markets), only the biggest moves", "why": {"eurusd": "one short clause, 6-11 words, why the euro moved, from the headlines only, or empty", "gold": "same for gold", "brent": "same for Brent crude"}, "events": "15-25 words", "onthisday": "one sentence, 15-25 words, starting \"And on this day in <year>\"", "outro": "short sign-off"}
+Return ONLY JSON: {"intro": "${WEEK ? "one sentence on the week's big theme, no greeting" : "one short sentence saying we start with the markets, then the news, no greeting"}", "stories": [{"text": "${WEEK ? "36-42" : "32-40"} words for story 1: what happened, the cause behind it, and what it means for business, prices or cash in Congo and CEMAC (or for the region it concerns); go beyond the headline with the key figure and context from the facts given, never invent", "location": "short place tag, e.g. Brazzaville, Congo", "broll": "2-4 word English search term for stock video footage that shows this story (e.g. oil tanker sea, bottling factory line, Beirut city street), no brand or person names"}, ... one per story, same order, ${S.length} items], "markets": "12-18 words, brisk, opening the report (start with We start with the markets), only the biggest moves", "why": {"eurusd": "one short clause, 6-11 words, why the euro moved, from the headlines only, or empty", "gold": "same for gold", "brent": "same for Brent crude"}, "events": "15-25 words", "onthisday": "one sentence, 15-25 words, starting \"And on this day in <year>\"", "outro": "short sign-off"}
 Rules: never mention any person's name, never greet, and never mention a weekday or a date (the opening line is added separately).`;
   for (const model of [process.env.GEMINI_MODEL, "gemini-flash-latest", "gemini-flash-lite-latest"].filter(Boolean)) {
     try {
@@ -325,7 +325,7 @@ async function voice(s, k) {
 }
 for (const [k, s] of segs.entries()) if (await voice(s, k)) timed++;
 // Keep it to about a minute: the longest stories lose their extra sentence until it fits
-const LIMIT = WEEK ? 175 : 165, sum = () => segs.reduce((a, s) => a + s.dur, 0);
+const LIMIT = WEEK ? 150 : 135, sum = () => segs.reduce((a, s) => a + s.dur, 0);
 // over time: drop "on this day" first, then trim the longest stories by a sentence at a time (never to a bare headline)
 if (sum() > LIMIT) { const k = segs.findIndex(s => s.kind === "otd"); if (k >= 0) segs.splice(k, 1); }
 while (sum() > LIMIT) {

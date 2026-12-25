@@ -4,7 +4,7 @@ story on the big screen, full-screen reports with broadcast lower-thirds, logo s
 a full-width markets ticker, data-desk and week-ahead graphics, and a soft news music bed (generated here).
 Usage: python3 render_tv.py plan.json out_video.mp4 out_music.wav
 """
-import subprocess, json, math, subprocess, sys, wave
+import subprocess, json, math, re, sys, wave
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
 
 plan = json.load(open(sys.argv[1])); OUT, MUSIC = sys.argv[2], sys.argv[3]
@@ -170,6 +170,13 @@ def stinger(d, x):
 
 # ---- segments ------------------------------------------------------------------------------------
 def seg_intro(img, d, s, t):
+    hook = next((g for g in segs if g["kind"] == "story" and g.get("stat")), None)
+    H0 = 2.6 if hook and s["dur"] > 5 else 0
+    if t < H0:   # cold open: the day's biggest figure, before the logo
+        stat_beat(img, d, hook, t); return
+    seg_intro_card(img, d, s, t - H0)
+
+def seg_intro_card(img, d, s, t):
     studio(img)
     w = 640 * ease((t - 0.2) / 0.6)
     d.rectangle((W / 2 - w / 2, 300, W / 2 + w / 2, 306), fill=AMBER + (255,))
@@ -253,15 +260,6 @@ def report_shot(img, d, s, t, t0):
         T(d, (W / 2 + drift, 300), word, F(230, True, True), AMBER, 0.07, "mm")
     sub = " · ".join(x for x in [s.get("location", ""), s.get("source", "")] if x)
     lower_third(d, s.get("kicker", ""), s["title"], sub, t - t0)
-    if s.get("stat"):
-        mid = t0 + (s["dur"] - t0) * (0.5 if s.get("why") else 1.0)
-        a = ease((t - t0 - 1.2) / 0.5) * (1 - ease((t - mid + 0.8) / 0.4))
-        if a > 0:
-            x = W - 60 - 300 * a
-            d.rectangle((x, 130, x + 300, 250), fill=NAVY + (int(225 * a),))
-            d.rectangle((x, 130, x + 300, 136), fill=GOLD + (int(255 * a),))
-            T(d, (x + 20, 150), "KEY FIGURE", F(16), GOLD, a)
-            T(d, (x + 20, 178), s["stat"], F(min(52, 420 / max(3, len(s["stat"])))), WHITE, a)
 
 def why_card(d, s, t, t0):
     if not s.get("why"): return
@@ -276,10 +274,88 @@ def why_card(d, s, t, t0):
     T(d, (x + 26, 140), "WHY IT MATTERS", F(16), c, a)
     for k, ln in enumerate(lines): T(d, (x + 26, 172 + k * 30), ln, F(22, False), WHITE, ease((t - st - 0.2 - 0.12 * k) / 0.4) * a)
 
+# ---- a story is cut into beats, a new picture every few seconds -----------------------------------
+def beats(s):
+    """(start, kind) list: studio headline, report pictures, full-screen key figure, full-screen why"""
+    dur = s["dur"]; t0 = min(3.6, dur * 0.28); R = dur - t0
+    st, wy = bool(s.get("stat")), bool(s.get("why"))
+    if st and wy: return [(0, "studio"), (t0, "report"), (t0 + R * 0.38, "stat"), (t0 + R * 0.62, "why")]
+    if st: return [(0, "studio"), (t0, "report"), (t0 + R * 0.55, "stat")]
+    if wy: return [(0, "studio"), (t0, "report"), (t0 + R * 0.55, "why")]
+    return [(0, "studio"), (t0, "report")]
+
+NUM = re.compile(r"[-+]?\d[\d,]*(?:\.\d+)?")
+def count_up(text, q):
+    """the first number in text rolls up from zero"""
+    m = NUM.search(text or "")
+    if not m or q >= 1: return text
+    raw = m.group(0); dec = len(raw.split(".")[1]) if "." in raw else 0
+    v = float(raw.replace(",", "")) * ease(q)
+    shown = f"{v:,.{dec}f}" if "," in raw else f"{v:.{dec}f}"
+    return text[:m.start()] + shown + text[m.end():]
+
+def deep(c, k=0.35): return tuple(int(v * k) for v in c)
+
+BLURS = {}
+def blurred(s):
+    b = BLURS.get(id(s))
+    if b is None:
+        ph = s.get("photo")
+        b = BLURS[id(s)] = (ph.resize((W // 4, H // 4)).filter(ImageFilter.GaussianBlur(6)).resize((W, H), Image.BILINEAR) if ph is not None else False)
+    return b or None
+
+def color_field(img, d, s, t):
+    """when a story has no picture: its section color, moving diagonal bands, the section word large"""
+    c = kc(s.get("kicker"))
+    img.paste(deep(c, 0.22), (0, 0, W, H))
+    off = (t * 60) % 160
+    for k in range(-2, 14):
+        x = k * 160 - off
+        d.polygon([(x, H), (x + 80, H), (x + 80 + 420, 0), (x + 420, 0)], fill=c + (26,))
+    word = (s.get("kicker") or "NEWS").split()[0]
+    T(d, (W / 2 + 30 * math.sin(t * 0.4), 300), word, F(240, True, True), c, 0.14, "mm")
+
+def stat_beat(img, d, s, u):
+    """full screen: the key figure rolls up, big, on the story's color"""
+    c = kc(s.get("kicker")); a = ease(u / 0.35)
+    bg = blurred(s)
+    if bg is not None: img.paste(bg)
+    else: img.paste(deep(c, 0.25), (0, 0, W, H))
+    slab = Image.new("RGBA", (W, H), deep(c, 0.45) + (int(215 * a),)); img.paste(slab.convert("RGB"), (int(W * (1 - a)), 0), slab)
+    d.rectangle((90, 210, 98, 210 + 260 * a), fill=c + (255,))
+    T(d, (122, 214), "KEY FIGURE", F(22), c, a)
+    txt = count_up(s["stat"], (u - 0.2) / 1.4)
+    size = min(150, int(1050 / max(4, len(s["stat"]))))
+    T(d, (118 + 30 * (1 - a), 250), txt, F(size, True, True), WHITE, a)
+    for k, ln in enumerate(wrap(s["title"], F(30, False), 980)[:2]):
+        T(d, (122, 270 + size * 1.15 + k * 40), ln, F(30, False), (225, 230, 240), ease((u - 0.5 - 0.15 * k) / 0.4))
+
+def why_beat(img, d, s, u):
+    """full screen: why it matters, line by line"""
+    c = kc(s.get("kicker")); a = ease(u / 0.35)
+    bg = blurred(s)
+    if bg is not None: img.paste(bg); img.paste(BLACK, (0, 0), SHADE)
+    else: studio(img)
+    d.rectangle((0, 0, W, H), fill=(6, 10, 26, int(170 * a)))
+    d.rectangle((90, 180, 96, 180 + 300 * a), fill=c + (255,))
+    T(d, (118, 182), "WHY IT MATTERS", F(22), c, a)
+    for k, ln in enumerate(wrap(s["why"], F(44), 1000)[:5]):
+        T(d, (118, 228 + k * 58 + 12 * (1 - ease((u - 0.25 - 0.22 * k) / 0.4))), ln, F(44), WHITE, ease((u - 0.25 - 0.22 * k) / 0.4))
+    T(d, (118, 560), s["title"][:90], F(20, False), MUTED, ease((u - 0.8) / 0.4))
+
 def seg_story(img, d, s, t):
-    t0 = min(4.5, s["dur"] * 0.38)
-    if t < t0: studio_shot(img, d, s, t)
-    else: report_shot(img, d, s, t, t0); why_card(d, s, t, t0)
+    B = beats(s); k = max(i for i, (st, _) in enumerate(B) if t >= st); st, kind = B[k]; u = t - st
+    if kind == "studio": studio_shot(img, d, s, t)
+    elif kind == "report":
+        if s.get("photo") is None and not s.get("clip"):
+            color_field(img, d, s, t); sub = " · ".join(x for x in [s.get("location", ""), s.get("source", "")] if x)
+            lower_third(d, s.get("kicker", ""), s["title"], sub, u)
+        else: report_shot(img, d, s, t, st)
+    elif kind == "stat": stat_beat(img, d, s, u)
+    else: why_beat(img, d, s, u)
+    # a quick light sweep on each cut inside the story
+    if k > 0 and u < 0.18:
+        x = int(W * (u / 0.18)); d.rectangle((x - 120, 0, x, H), fill=(255, 255, 255, int(60 * (1 - u / 0.18))))
 
 def seg_markets(img, d, s, t):
     studio(img)
@@ -496,26 +572,38 @@ try:
         a = int(at * SR); b = min(N, a + len(sig))
         if 0 <= a < N: out[a:b] += sig[:b - a]
     hz = lambda m: 440 * 2 ** ((m - 69) / 12)
-    BPM = 92; BEAT = 60 / BPM; bar = BEAT * 4
-    prog = [(50, 57, 62, 65), (46, 53, 58, 62), (48, 55, 60, 64), (45, 52, 57, 61)]     # Dm  Bb  C  A
-    pdur = np.arange(int(bar * SR)) / SR; env = np.minimum(1, pdur / 0.3) * np.minimum(1, (pdur[-1] - pdur) / 0.3)
-    pk = np.arange(int(0.5 * SR)) / SR; tick = np.sin(2 * np.pi * 1800 * pk) * np.exp(-pk * 60) * 0.03
-    kd = np.arange(int(0.25 * SR)) / SR; kick = np.sin(2 * np.pi * np.cumsum(50 + 60 * np.exp(-kd * 30)) / SR) * np.exp(-kd * 14) * 0.35
+    BPM = 112; BEAT = 60 / BPM; bar = BEAT * 4
+    prog = [(48, 55, 60, 64), (43, 55, 59, 62), (45, 52, 57, 60), (41, 53, 57, 60)]     # C  G  Am  F
+    pdur = np.arange(int(bar * SR)) / SR; env = np.minimum(1, pdur / 0.05) * np.minimum(1, (pdur[-1] - pdur) / 0.2)
+    pk = np.arange(int(0.12 * SR)) / SR; rng0 = np.random.default_rng(3)
+    hat = rng0.standard_normal(len(pk)) * np.exp(-pk * 70) * 0.018
+    kd = np.arange(int(0.25 * SR)) / SR; kick = np.sin(2 * np.pi * np.cumsum(48 + 90 * np.exp(-kd * 35)) / SR) * np.exp(-kd * 12) * 0.42
+    sn = np.arange(int(0.2 * SR)) / SR; snare = rng0.standard_normal(len(sn)) * np.exp(-sn * 28) * 0.07
+    bd = np.arange(int(BEAT / 2 * SR)) / SR; benv = np.exp(-bd * 9)
+    ad = np.arange(int(BEAT / 2 * SR)) / SR; aenv = np.exp(-ad * 10)
     k = 0; at = 0.0
     while at < TOTAL + 1:
         ch = prog[k % 4]
-        add(sum(np.sin(2 * np.pi * hz(m) * pdur) for m in ch[1:]) * 0.035 * env, at)
-        add(np.sin(2 * np.pi * hz(ch[0] - 12) * pdur) * 0.10 * env, at)
-        for b in range(4):
-            add(kick, at + b * BEAT)
-            for h in range(2): add(tick, at + b * BEAT + h * BEAT / 2)
-            add((np.sin(2 * np.pi * hz(ch[1 + b % 3] + 12) * pk)) * np.exp(-pk * 8) * 0.05, at + b * BEAT + BEAT / 2)
+        add(sum(np.sin(2 * np.pi * hz(m) * pdur) for m in ch[1:]) * 0.022 * env, at)            # pad
+        for e in range(8):
+            add(np.sign(np.sin(2 * np.pi * hz(ch[0] - 12) * bd)) * 0.05 * benv, at + e * BEAT / 2)   # bass pulse
+            add(np.sin(2 * np.pi * hz([ch[1], ch[2], ch[3], ch[2] + 12][e % 4] + 12) * ad) * 0.04 * aenv, at + e * BEAT / 2)   # pluck arp
+        for b2 in range(4):
+            add(kick, at + b2 * BEAT)
+            if b2 % 2: add(snare, at + b2 * BEAT)
+            for h in range(4): add(hat * (1.4 if h == 2 else 1), at + b2 * BEAT + h * BEAT / 4)
         at += bar; k += 1
     # a soft whoosh on every cut
     wd = np.arange(int(0.5 * SR)) / SR; rng = np.random.default_rng(7)
     nz = rng.standard_normal(len(wd)); nz = np.convolve(nz, np.ones(9) / 9, mode="same")
     whoosh = nz * np.sin(np.pi * wd / wd[-1]) ** 2 * 0.06
     for st0 in starts[1:]: add(whoosh, max(0, st0 - 0.3))
+    hd = np.arange(int(0.6 * SR)) / SR; hit = (np.sin(2 * np.pi * 55 * hd) * 0.3 + rng.standard_normal(len(hd)) * 0.05) * np.exp(-hd * 7)
+    for st0, sg in zip(starts, segs):
+        if sg["kind"] == "story":
+            for bt, kind in beats(sg)[1:]:
+                add(whoosh * 0.8, max(0, st0 + bt - 0.25))
+                if kind == "stat": add(hit, st0 + bt + 0.05)
     # opening sting
     sd = np.arange(int(1.5 * SR)) / SR
     add(sum(np.sin(2 * np.pi * hz(m + 12) * sd) for m in prog[0]) * np.exp(-sd * 2.2) * 0.08, 0.4)
