@@ -1,6 +1,216 @@
 {
  "runs": [
   {
+   "at": "2026-12-25T21:53:47.232Z",
+   "mode": "rules+ai",
+   "findings": [
+    {
+     "id": "usdxaf",
+     "rule": "the wording contradicts the direction (confusing for a reader)",
+     "action": "removed",
+     "text": "The dollar dipped as improving risk appetite lifted stocks, reducing safe-haven demand for the greenback."
+    },
+    {
+     "id": "usdxaf",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (-0.4%): no market-moving news was reported for this period."
+    },
+    {
+     "id": "eurusd",
+     "rule": "not verified: only BigGo Finance (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "U.S. 10-year Treasury yields moved back above 5.02%, reigning in euro selling as fixed-income returns favored the dollar."
+    },
+    {
+     "id": "eurusd",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "The ECB keeps the door open to further rate hikes in 2027, while technical charts show the pair holding near recent lows after November's breakdown."
+    },
+    {
+     "id": "eurusd",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Strong U.S. economic and inflation data backed Fed rate hike bets, pushing the dollar higher against the euro."
+    },
+    {
+     "id": "brent",
+     "rule": "not verified: only EnergyNow.com (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "A weaker demand outlook and higher US stocks increased domestic supplies."
+    },
+    {
+     "id": "brent",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: -0.7% is inside this market's usual range of about ±13.4% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "brent",
+     "rule": "no sourced cause explains the fall",
+     "action": "flagged",
+     "text": "Down 0.7% over a month, from about 91 to 90.8 USD/bbl"
+    },
+    {
+     "id": "gold",
+     "rule": "the wording contradicts the direction (confusing for a reader)",
+     "action": "removed",
+     "text": "Persistent U.S. rate-hike bets and energy-driven inflation fears lifted Treasury yields, pressuring non-yielding gold."
+    },
+    {
+     "id": "gold",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Softer economic data earlier in the period, such as weaker durable goods orders, supported safe-haven demand."
+    },
+    {
+     "id": "soyoil",
+     "rule": "correlation explanation rested on an unverified source",
+     "action": "replaced by the computed figures",
+     "text": "Over 90 days it moves partly with Palm oil (0.31), largely independently of Sunflower oil (-0.1), partly with Brent (0.37)."
+    },
+    {
+     "id": "soyoil",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Grain prices fell as soybean oil slumped during pre-holiday trade."
+    },
+    {
+     "id": "sunoil",
+     "rule": "no sourced cause explains the fall",
+     "action": "flagged",
+     "text": "Down 7% over a month, from about 1,502 to 1,397 USD/t"
+    },
+    {
+     "id": "sunoil",
+     "rule": "summary replaced: no reliable cause for the move",
+     "action": "updated",
+     "text": "Down 7% over a month, from about 1,502 to 1,397 USD/t"
+    },
+    {
+     "id": "pet_cn",
+     "rule": "not verified: only no source (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Resin buyers weighed risks and held back purchases, flattening PE prices heading into 2027."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (-1.0%): no market-moving news was reported for this period."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "not verified: only no source (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Seasonal demand weakness caused spot prices to soften as buyers scaled back activity heading toward year-end."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (0.0%): no market-moving news was reported for this period."
+    },
+    {
+     "id": "pet_eu",
+     "rule": "sources are older than the move (over 14 days)",
+     "action": "moved to background",
+     "text": "The EU opened a safeguard investigation into PET-chain imports, altering import dynamics as market participants assess regulatory impacts."
+    },
+    {
+     "id": "pet_eu",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (0.0%): no market-moving news was reported for this period."
+    },
+    {
+     "id": "eurusd",
+     "rule": "AI reviewer: Strong U.S. data and Fed rate hike bets strengthen the dollar.",
+     "action": "relabelled down -> up",
+     "text": "Strong U.S. economic and inflation data backed Fed rate hike bets, pushing the dollar higher against the euro."
+    },
+    {
+     "id": "silver",
+     "rule": "AI reviewer: Sources discuss gold, not silver; source says oil slipped, contradicting cause.",
+     "action": "relabelled up -> down",
+     "text": "Repli du dollar et des prix du pétrole soutenant les métaux précieux."
+    },
+    {
+     "id": "sunoil",
+     "rule": "AI reviewer: Reduced exports from attacks lower supply, but price moved down; cause mismatch.",
+     "action": "relabelled up -> down",
+     "text": "Reduced crushing following Russian attacks lowered Ukrainian sunflowerseed product exports."
+    },
+    {
+     "id": "usdxaf",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (-0.4%): no market-moving news was reported for this period."
+    },
+    {
+     "id": "eurusd",
+     "rule": "no sourced cause explains the fall",
+     "action": "flagged",
+     "text": "Down 2.3% in a month, from ~1.097 to 1.071"
+    },
+    {
+     "id": "eurusd",
+     "rule": "summary replaced: no reliable cause for the move",
+     "action": "updated",
+     "text": "Down 2.3% in a month, from ~1.097 to 1.071"
+    },
+    {
+     "id": "brent",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: -0.7% is inside this market's usual range of about ±13.4% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "brent",
+     "rule": "no sourced cause explains the fall",
+     "action": "flagged",
+     "text": "Down 0.7% over a month, from about 91 to 90.8 USD/bbl"
+    },
+    {
+     "id": "sunoil",
+     "rule": "wrong direction: less supply pushes the price up",
+     "action": "relabelled down -> up",
+     "text": "Reduced crushing following Russian attacks lowered Ukrainian sunflowerseed product exports."
+    },
+    {
+     "id": "sunoil",
+     "rule": "no sourced cause explains the fall",
+     "action": "flagged",
+     "text": "Down 7% over a month, from about 1,502 to 1,397 USD/t"
+    },
+    {
+     "id": "sunoil",
+     "rule": "summary replaced: no reliable cause for the move",
+     "action": "updated",
+     "text": "Down 7% over a month, from about 1,502 to 1,397 USD/t"
+    },
+    {
+     "id": "pet_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (-1.0%): no market-moving news was reported for this period."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (0.0%): no market-moving news was reported for this period."
+    },
+    {
+     "id": "pet_eu",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (0.0%): no market-moving news was reported for this period."
+    }
+   ]
+  },
+  {
    "at": "2026-12-25T21:37:29.106Z",
    "mode": "rules+ai",
    "findings": [
