@@ -298,10 +298,12 @@ async function news(n) {
   const rel = strict ? fresh.filter(h => sectionOk(n.cat, h.title) || (h.official && /Ministère des Finances|Impôts|BEAC|Dépêches/.test(h.source) && sectionOk(n.cat, "Congo " + h.title))) : fresh;   // v37: on-topic only; an official Congolese source counts as Congo news even when its title omits "Congo" (Beverages & packaging, CFO & treasury)
   if (strict) log.push(`${n.cat}: ${rel.length}/${all.length} on topic`);
   if (n.cat === "congo") log.push(`official: ${all.filter(h => h.official).length} found, ${rel.filter(h => h.official).length} recent; e.g. ${all.filter(h => h.official).slice(0, 3).map(h => h.date.slice(0, 10) + " " + h.title.slice(0, 50)).join(" | ")}`);
-  rel.forEach(h => h.score = Math.min(5, importance(h) + (h.official ? 2 : 0)));   // official and regulatory notices lead
+  rel.forEach(h => h.score = h.official ? Math.min(5, Math.max(4, importance(h) + 2)) : importance(h));   // official and regulatory notices lead
   const keep = rel.filter(h => h.score >= 1.5);                 // drop the filler when there is enough real news
   const pool = strict ? keep : keep.length >= 5 ? keep : rel;   // strict sections: fewer stories rather than off-topic ones
-  return pool.sort((a, b) => b.score - a.score || b.date.localeCompare(a.date)).slice(0, cfg.news_per_category);
+  const sorted = pool.sort((a, b) => b.score - a.score || b.date.localeCompare(a.date));
+  const off = sorted.filter(h => h.official).slice(0, 3);          // up to 3 official notices always make the section
+  return [...off, ...sorted.filter(h => !off.includes(h))].slice(0, cfg.news_per_category);
 }
 
 /* ---------- Summary: AI if a key is set, rules otherwise ---------- */
