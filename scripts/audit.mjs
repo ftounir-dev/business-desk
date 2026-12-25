@@ -1,0 +1,175 @@
+// Business Desk — internal audit of every market explanation before it is published.
+// Runs after drivers.mjs on each update. Two layers:
+//  1. Rules (always): economic direction of each cause, non-causes, facts that contradict our own price data,
+//     causes that do not add up to the actual move, recommendation claims checked against price history.
+//  2. An independent AI reviewer (when quota allows) that re-checks each cause against its source headlines.
+// Wrong causes are corrected or removed; every finding is logged in data/audit.json and on the market (drivers.audit).
+import fs from "node:fs/promises";
+import path from "node:path";
+
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const FILE = process.env.BD_AUDIT_FILE || path.join(ROOT, "data", "brief.json");
+const B = JSON.parse(await fs.readFile(FILE, "utf8"));
+const NOW = new Date().toISOString();
+const findings = [];
+const note = (id, rule, action, text) => { findings.push({ id, rule, action, text: String(text).slice(0, 220) }); console.log(`audit ${id}: ${rule} -> ${action}: ${String(text).slice(0, 110)}`); };
+
+// ---------- rules ----------
+const SUPPLY = "export|output|production|crush|harvest|crop|supply|supplies|shipment|yield|mining|refin|pumping|exports|inventor(?:y|ies)|stock(?:s|pile)";
+const CUT = "fell|fall|drop|declin|reduc|cut|lower|smaller|shortage|disrupt|halt|ban|attack|war|drought|frost|flood|strike|outage|shut|curb|tight";
+const RISE = "rose|rise|rising|higher|record|bumper|increas|surge|jump|grow|ample|abundant|recover|more|boost|expand|glut|surplus|build";
+const reBoth = (a, b) => new RegExp(`\\b(?:${a})\\w*\\b[^.,;]{0,30}\\b(?:${b})\\w*|\\b(?:${b})\\w*\\b[^.,;]{0,30}\\b(?:${a})\\w*`, "i");
+const EASED_RISK = /\b(fears?|risks?|concerns?|worr\w*|premium|threat\w*)\b[^.]{0,40}\b(eas\w*|strip\w*|remov\w*|ruled out|fad\w*|lower\w*|reduc\w*|subsid\w*)|\b(eas\w*|strip\w*|remov\w*|ruled out|lower\w*|reduc\w*)\b[^.]{0,40}\b(fears?|risks?|concerns?|premium|threat\w*)/i;
+const PRICE_VERB = /\b(prices?|futures|values?|quotes?|contracts?)\s+(\w+\s+){0,2}(rose|fell|slid|dropped|climbed|declined|gained|eased|settled \w+|rallied)\b/gi;
+const SUPPLY_CUT = reBoth(CUT, SUPPLY), SUPPLY_UP = reBoth(RISE, SUPPLY);
+const DEMAND = /demand|buyer|consum|purchas|appetite/i;
+const NONCAUSE = [/\bfailed to (support|lift|help)\b/i, /\bled (miners|producers|sellers|suppliers|processors) to\b/i, /\b(declining|falling|rising|higher|lower) [a-z ]*prices? (led|forced|prompted|caused)\b/i,
+  /^(prices?|values?|futures|it)\s+(fell|rose|dropped|slid|climbed|declined|gained)[^.]*\bdespite\b/i, /^(prices?|futures)\s+(fell|rose|dropped|declined)\s+(significantly|sharply|slightly)?\s*over the\b/i];
+const METALS = new Set(["gold", "silver"]);
+const METAL_UP = /\b(rate cuts?|easing|lower (interest )?rates|weak(er)? dollar|dollar (fell|weak)|safe[- ]haven|geopolit|(weak|soft|disappoint|drop|fell|declin|slow)\w*[^.]{0,30}\b(data|orders|jobs|payrolls?|gdp|growth|economy|inflation)|\b(data|orders|jobs|payrolls?|gdp|growth|sales)\b[^.]{0,20}\b(dropped|fell|declined|slowed|disappointed|missed))/i;
+const METAL_DOWN = /\b(rate hikes?|higher (yields|rates)|yields? (rose|climb|jump)|strong(er)? dollar|dollar (rose|strength|rall))/i;
+const PEERWORD = { palmoil: /palm(?: oil)?/i, soyoil: /soy(?:bean)?(?: oil)?/i, sunoil: /sunflower(?: oil)?/i, brent: /(?:crude|brent)(?: oil)?/i, gold: /gold/i, silver: /silver/i, cocoa: /cocoa/i };
+const SAME = { brent: ["wti"], wti: ["brent"] };
+const mk = id => (B.markets || []).find(m => m.id === id);
+const moveDir = (d, m) => { const t = String(d.move || ""); if (/^\s*(up|rose|higher|gain)/i.test(t)) return "up"; if (/^\s*(down|fell|lower|drop)/i.test(t)) return "down"; if (/^\s*flat|steady|unchanged/i.test(t)) return "flat"; const c = d.chg ?? m.change_pct; return c > 0 ? "up" : c < 0 ? "down" : "flat"; };
+
+function arrays(d) {   // every list aligned with points, so a removal or flip stays in step in EN, FR and AR
+  const L = [d.points];
+  if (Array.isArray(d.points_fr)) L.push(d.points_fr);
+  for (const lg of ["fr", "ar"]) if (d.i18n && d.i18n[lg] && Array.isArray(d.i18n[lg].points)) L.push(d.i18n[lg].points);
+  return L;
+}
+function drop(d, idx) { const L = arrays(d); for (const a of L) if (a !== d.points) a.splice(idx, 1); d.points.splice(idx, 1); }
+function flip(d, idx, dir) { d.points[idx].dir = dir; if (Array.isArray(d.points_fr) && d.points_fr[idx] && typeof d.points_fr[idx] === "object") d.points_fr[idx].dir = dir; }
+
+function ruleAudit(m) {
+  const d = m.drivers; if (!d || !Array.isArray(d.points) || !d.points.length) return 0;
+  let changed = 0;
+  for (let k = d.points.length - 1; k >= 0; k--) {
+    const p = d.points[k], t = p.text || "";
+    if (NONCAUSE.some(r => r.test(t))) { note(m.id, "not a cause (describes the price or its consequence)", "removed", t); drop(d, k); changed++; continue; }
+    // a statement about another market that contradicts our own data
+    let bad = false;
+    for (const [pid, re] of Object.entries(PEERWORD)) {
+      if (pid === m.id || (SAME[m.id] || []).includes(pid)) continue; const q = mk(pid); if (!q || !q.hist || !re.test(t)) continue;
+      const m1 = q.hist.m1, m3 = q.hist.m3;
+      const P = `(?:${re.source})\\s+(?:oil\\s+)?(?:prices?|markets?|futures|values?)`;
+      const saysUp = new RegExp(`\\b(?:rising|higher|stronger|firmer|rallying)\\s+(?:\\w+\\s+)?${P}|${P}\\s+(?:rose|rising|rallied|climbed|gained|firmed)`, "i").test(t);
+      const saysDown = new RegExp(`\\b(?:falling|lower|weaker|declining|slumping)\\s+(?:\\w+\\s+)?${P}|${P}\\s+(?:fell|falling|dropped|declined|slumped)`, "i").test(t);
+      if ((saysUp && m1 < 0 && m3 < 0) || (saysDown && m1 > 0 && m3 > 0)) { note(m.id, `contradicts our data on ${q.name} (1 month ${m1}%, 3 months ${m3}%)`, "removed", t); bad = true; break; }
+    }
+    if (bad) { drop(d, k); changed++; continue; }
+    // economic direction
+    let want = null, why = "";
+    const tc = t.replace(PRICE_VERB, " ");                     // the price's own move is not the cause
+    if (EASED_RISK.test(t)) { /* a supply RISK that eased pushes prices down: the AI's label is usually right; leave it */ }
+    else if (!DEMAND.test(tc) && SUPPLY_CUT.test(tc) && !SUPPLY_UP.test(tc)) { want = "up"; why = "less supply pushes the price up"; }
+    else if (!DEMAND.test(tc) && SUPPLY_UP.test(tc) && !SUPPLY_CUT.test(tc)) { want = "down"; why = "more supply pushes the price down"; }
+    if (METALS.has(m.id)) { if (METAL_UP.test(tc) && !METAL_DOWN.test(tc)) { want = "up"; why = "weak data, lower rates or a weaker dollar support precious metals"; } else if (METAL_DOWN.test(tc) && !METAL_UP.test(tc)) { want = "down"; why = "higher rates or a stronger dollar weigh on precious metals"; } }
+    if (want && p.dir && p.dir !== want) { note(m.id, `wrong direction: ${why}`, `relabelled ${p.dir} -> ${want}`, t); flip(d, k, want); changed++; }
+  }
+  // the causes must add up to the move that actually happened
+  const dir = moveDir(d, m);
+  if (dir === "up" || dir === "down") {
+    const opp = dir === "up" ? "down" : "up";
+    const same = d.points.filter(p => p.dir === dir), other = d.points.filter(p => p.dir === opp);
+    const ws = same.reduce((a, p) => a + (+p.w || 0), 0), wo = other.reduce((a, p) => a + (+p.w || 0), 0);
+    if (!same.length && d.points.length) { note(m.id, `no sourced cause explains the ${dir === "up" ? "rise" : "fall"}`, "flagged", d.move); d.unexplained = true; changed++; }
+    else if (wo >= ws && wo > 0) {
+      const f = 40 / wo, g = 60 / ws;   // the side that won keeps the larger share; the order inside each side is kept
+      d.points.forEach(p => { p.w = Math.round((p.dir === dir ? +p.w * g : +p.w * f)); });
+      note(m.id, `causes pulling against the ${dir === "up" ? "rise" : "fall"} outweighed those behind it`, "re-weighted 60/40", d.move); changed++;
+    }
+    d.points.sort((a, b) => (b.dir === dir) - (a.dir === dir) || b.w - a.w);
+  }
+  // the one-line summary must agree with the audited causes
+  const top = d.points.find(p => p.dir === dir) || (dir !== "up" && dir !== "down" ? d.points[0] : null);
+  if (changed && !top && d.unexplained) {
+    d.en = `The news found does not reliably explain this ${dir === "up" ? "rise" : "fall"}; treat the reasons below as partial.`;
+    d.fr = `Les informations trouvées n'expliquent pas de façon fiable cette ${dir === "up" ? "hausse" : "baisse"} ; les raisons ci-dessous sont partielles.`;
+    for (const lg of ["fr", "ar"]) if (d.i18n && d.i18n[lg]) d.i18n[lg].en = lg === "fr" ? d.fr : `الأخبار المتاحة لا تفسر هذا ${dir === "up" ? "الارتفاع" : "الانخفاض"} بشكل موثوق؛ الأسباب أدناه جزئية.`;
+    note(m.id, "summary replaced: no reliable cause for the move", "updated", d.move);
+  }
+  if (changed && top) {
+    const i = d.points.indexOf(top);
+    d.en = top.text; if (Array.isArray(d.points_fr) && d.points_fr[i]) d.fr = d.points_fr[i].text || d.fr;
+    for (const lg of ["fr", "ar"]) if (d.i18n && d.i18n[lg] && d.i18n[lg].points && d.i18n[lg].points[i]) d.i18n[lg].en = d.i18n[lg].points[i];
+    note(m.id, "summary rewritten from the audited main cause", "updated", top.text);
+  }
+  // recommendations: claims checked against price history; advice checked against the outlook
+  const o = d.outlook || {}, R = o.reco || {}, h = { ...(m.hist || {}) };
+  if (!h.hi52 && Array.isArray(m.long) && m.long.length >= 200) { const v = m.long.map(x => +x[1]).filter(Number.isFinite); h.hi52 = Math.max(...v); h.lo52 = Math.min(...v); }
+  for (const role of ["procurement", "finance"]) {
+    let r = R[role]; if (!r) continue;
+    if (/multi[- ]year highs?|record highs?|all[- ]time highs?/i.test(r) && (!h.hi52 || m.value < 0.9 * h.hi52)) { r = r.replace(/[,;]?\s*[^,;.]*\b(multi[- ]year|record|all[- ]time) highs?\b[^,;.]*/i, "").trim(); note(m.id, `${role} advice claimed a high that the price history does not show (or cannot verify)`, "claim removed", R[role]); }
+    if (/multi[- ]year lows?|record lows?/i.test(r) && (!h.lo52 || m.value > 1.1 * h.lo52)) { r = r.replace(/[,;]?\s*[^,;.]*\b(multi[- ]year|record) lows?\b[^,;.]*/i, "").trim(); note(m.id, `${role} advice claimed a low that the price history does not show (or cannot verify)`, "claim removed", R[role]); }
+    const md = o.medium && o.medium.dir;
+    if ((md === "up" && /\b(trend(ing)? lower|prices? (falling|softening|easing)|softening|wait for (lower|dips))\b/i.test(r)) || (md === "down" && /\b(trend(ing)? higher|prices? (rising|firming)|before (prices|it) (rise|climb))\b/i.test(r)))
+      note(m.id, `${role} advice does not match the 3-month outlook (${md})`, "flagged", r);
+    if (r !== R[role]) { for (const lg of ["fr", "ar"]) { const X = d.i18n && d.i18n[lg]; if (X && X.reco && X.reco[role]) delete X.reco[role]; if (X && X.outlook && X.outlook.reco && X.outlook.reco[role]) delete X.outlook.reco[role]; } if (o.reco_fr && o.reco_fr[role]) delete o.reco_fr[role]; }
+    if (r !== R[role]) R[role] = r.replace(/^[,;\s]+/, "").replace(/\s+([.,;])/g, "$1");
+  }
+  return changed;
+}
+
+// ---------- independent AI reviewer ----------
+async function llm(prompt) {
+  const C = process.env.ANTHROPIC_API_KEY ? null : process.env.GEMINI_API_KEY ? { url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", key: process.env.GEMINI_API_KEY, models: [process.env.GEMINI_MODEL, "gemini-flash-latest", "gemini-flash-lite-latest"] }
+    : process.env.GROQ_API_KEY ? { url: "https://api.groq.com/openai/v1/chat/completions", key: process.env.GROQ_API_KEY, models: [process.env.GROQ_MODEL, "openai/gpt-oss-120b"] } : null;
+  if (process.env.ANTHROPIC_API_KEY) {
+    const r = await fetch("https://api.anthropic.com/v1/messages", { method: "POST", signal: AbortSignal.timeout(120e3), headers: { "x-api-key": process.env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
+      body: JSON.stringify({ model: process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5", max_tokens: 3000, messages: [{ role: "user", content: prompt }] }) });
+    if (!r.ok) throw new Error("Anthropic " + r.status); return (await r.json()).content?.map(c => c.text || "").join("");
+  }
+  if (!C) throw new Error("no AI key");
+  let last = "";
+  for (const model of C.models.filter(Boolean)) {
+    try { const r = await fetch(C.url, { method: "POST", signal: AbortSignal.timeout(120e3), headers: { authorization: "Bearer " + C.key, "content-type": "application/json" },
+      body: JSON.stringify({ model, max_tokens: 3000, messages: [{ role: "user", content: prompt }] }) });
+      if (r.ok) { const t = (await r.json()).choices?.[0]?.message?.content || ""; if (t) return t; } last = model + " " + r.status; } catch (e) { last = model + " " + e.message; }
+  }
+  throw new Error(last);
+}
+async function aiAudit(list) {
+  const items = [];
+  for (const m of list) { const d = m.drivers; (d.points || []).forEach((p, k) => items.push({ ref: `${m.id}#${k}`, market: m.name, move: d.move, dir: p.dir, cause: p.text, sources: (p.src || []).map(n => ((d.heads || [])[n - 1] || {}).title).filter(Boolean) })); }
+  if (!items.length) return 0;
+  const prompt = `You are the internal auditor of a CFO's market briefing. A wrong direction can cost money. Check each cause independently.
+For each item answer: "ok", "flip" (the cause pushes THIS market's price the other way by plain economics: less supply = up, more supply/weak demand/cheaper substitutes = down; for gold and silver weak data, lower rates or a weaker dollar = up), or "drop" (it is not a cause but a description of the price or a consequence of it, or its sources do not support it).
+Be strict but do not invent problems. Return ONLY JSON: {"items": [{"ref": "...", "verdict": "ok|flip|drop", "why": "max 15 words"}]}
+ITEMS:
+${JSON.stringify(items)}`;
+  const t = await llm(prompt);
+  const J = JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1));
+  let n = 0;
+  const byId = {};
+  for (const v of J.items || []) { const [id, k] = String(v.ref).split("#"); (byId[id] = byId[id] || []).push({ k: +k, ...v }); }
+  for (const [id, vs] of Object.entries(byId)) {
+    const m = mk(id); if (!m || !m.drivers) continue; const d = m.drivers;
+    for (const v of vs.sort((a, b) => b.k - a.k)) {
+      const p = d.points[v.k]; if (!p) continue;
+      if (v.verdict === "drop") { note(id, "AI reviewer: " + v.why, "removed", p.text); drop(d, v.k); n++; }
+      else if (v.verdict === "flip") { const to = p.dir === "up" ? "down" : "up"; note(id, "AI reviewer: " + v.why, `relabelled ${p.dir} -> ${to}`, p.text); flip(d, v.k, to); n++; }
+    }
+  }
+  return n;
+}
+
+// ---------- run ----------
+const list = (B.markets || []).filter(m => m.drivers && Array.isArray(m.drivers.points));
+let fixed = 0;
+for (const m of list) fixed += ruleAudit(m);
+let mode = "rules";
+if (!process.argv.includes("--rules-only")) {
+  try { const n = await aiAudit(list); mode = "rules+ai"; if (n) { fixed += n; for (const m of list) fixed += ruleAudit(m); } }   // re-run the rules after AI changes so weights and summaries stay consistent
+  catch (e) { console.log("audit: AI reviewer unavailable (" + e.message.slice(0, 80) + "), rules only"); }
+}
+for (const m of list) m.drivers.audit = { at: NOW, mode, issues: findings.filter(f => f.id === m.id).length };
+B.audit = { at: NOW, mode, checked: list.reduce((a, m) => a + m.drivers.points.length, 0), findings: findings.length };
+await fs.writeFile(FILE, JSON.stringify(B, null, 1));
+if (!process.env.BD_AUDIT_FILE) {
+let H = []; try { H = JSON.parse(await fs.readFile(path.join(ROOT, "data", "audit.json"), "utf8")).runs || []; } catch {}
+H = [{ at: NOW, mode, findings }, ...H].slice(0, 60);
+await fs.writeFile(path.join(ROOT, "data", "audit.json"), JSON.stringify({ runs: H }, null, 1));
+}
+console.log(`audit: ${B.audit.checked} causes checked, ${findings.length} findings, mode ${mode}`);

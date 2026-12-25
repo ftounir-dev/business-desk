@@ -61,6 +61,17 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GROQ_MODEL: ${{ vars.GROQ_MODEL }}
         run: node scripts/drivers.mjs
+      - name: Audit every market explanation (direction, causes, facts, advice)
+        continue-on-error: true
+        timeout-minutes: 4
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_MODEL: ${{ vars.GROQ_MODEL }}
+        run: node scripts/audit.mjs
       - name: Check the new brief (relevance, events, packaging, summaries)
         continue-on-error: true
         run: node scripts/checks.mjs --brief
@@ -124,7 +135,7 @@ jobs:
           git config user.name "business-desk-bot"
           git config user.email "business-desk-bot@users.noreply.github.com"
           git add data/brief.json data/widget.json
-          git add data/history.json data/shown.json 2>/dev/null || true
+          git add data/history.json data/shown.json data/audit.json 2>/dev/null || true
           git add data/*.mp3 data/*.id 2>/dev/null || true
           if [ -s /tmp/bd-run.log ]; then { date -u; cat /tmp/bd-run.log; } > data/run-log.txt; git add data/run-log.txt; fi
           if [ -f data/push.enc ]; then git add data/push.enc; fi

@@ -1,0 +1,502 @@
+{
+ "runs": [
+  {
+   "at": "2026-12-25T19:51:03.540Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "gold",
+     "rule": "no sourced cause explains the fall",
+     "action": "flagged",
+     "text": "Down 15.6% over 3 months, from ~4,321 to 3,646.70 USD/oz"
+    },
+    {
+     "id": "gold",
+     "rule": "summary replaced: no reliable cause for the move",
+     "action": "updated",
+     "text": "Down 15.6% over 3 months, from ~4,321 to 3,646.70 USD/oz"
+    },
+    {
+     "id": "silver",
+     "rule": "no sourced cause explains the fall",
+     "action": "flagged",
+     "text": "Down 34% over 3 months, from about 64 to 42.42"
+    },
+    {
+     "id": "silver",
+     "rule": "summary replaced: no reliable cause for the move",
+     "action": "updated",
+     "text": "Down 34% over 3 months, from about 64 to 42.42"
+    }
+   ]
+  },
+  {
+   "at": "2026-12-25T19:49:58.176Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "gold",
+     "rule": "wrong direction: weak data, lower rates or a weaker dollar support precious metals",
+     "action": "relabelled down -> up",
+     "text": "U.S. durable goods orders dropped by a surprise 1.6% in November, shifting macroeconomic sentiment and weighing on bullion."
+    },
+    {
+     "id": "gold",
+     "rule": "no sourced cause explains the fall",
+     "action": "flagged",
+     "text": "Down 15.6% over 3 months, from ~4,321 to 3,646.70 USD/oz"
+    },
+    {
+     "id": "gold",
+     "rule": "summary replaced: no reliable cause for the move",
+     "action": "updated",
+     "text": "Down 15.6% over 3 months, from ~4,321 to 3,646.70 USD/oz"
+    },
+    {
+     "id": "silver",
+     "rule": "not a cause (describes the price or its consequence)",
+     "action": "removed",
+     "text": "Declining silver prices led miners to lower high-silver lead concentrate pricing coefficients."
+    },
+    {
+     "id": "silver",
+     "rule": "not a cause (describes the price or its consequence)",
+     "action": "removed",
+     "text": "Prices fell significantly over the 3-month and 1-year horizons despite a persistent sixth straight annual supply deficit."
+    },
+    {
+     "id": "silver",
+     "rule": "no sourced cause explains the fall",
+     "action": "flagged",
+     "text": "Down 34% over 3 months, from about 64 to 42.42"
+    },
+    {
+     "id": "silver",
+     "rule": "summary replaced: no reliable cause for the move",
+     "action": "updated",
+     "text": "Down 34% over 3 months, from about 64 to 42.42"
+    },
+    {
+     "id": "cocoa",
+     "rule": "wrong direction: more supply pushes the price down",
+     "action": "relabelled up -> down",
+     "text": "Higher Nigerian cocoa exports provided mixed supply signals, though overall market tightness kept prices elevated."
+    },
+    {
+     "id": "cocoa",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "West African weather concerns and risks pushed prices higher, impacting chocolate manufacturing costs."
+    },
+    {
+     "id": "cocoa",
+     "rule": "procurement advice claimed a high that the price history does not show (or cannot verify)",
+     "action": "claim removed",
+     "text": "Buy 4-6 weeks cover for upcoming production; avoid over-committing at multi-year highs."
+    },
+    {
+     "id": "palmoil",
+     "rule": "contradicts our data on Brent (1 month -0.7%, 3 months -13%)",
+     "action": "removed",
+     "text": "Prices rose due to stronger crude oil markets and firm export demand."
+    },
+    {
+     "id": "palmoil",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Anticipated higher biodiesel demand in Indonesia tightened supplies and supported prices looking toward 2027."
+    },
+    {
+     "id": "sunoil",
+     "rule": "not a cause (describes the price or its consequence)",
+     "action": "removed",
+     "text": "Rising palm and soybean oil prices failed to support sunflower oil prices, leaving them lagging."
+    },
+    {
+     "id": "sunoil",
+     "rule": "causes pulling against the fall outweighed those behind it",
+     "action": "re-weighted 60/40",
+     "text": "Down 7% over a month, from about 1,502 to 1,396.9 USD/t"
+    },
+    {
+     "id": "sunoil",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Trade flows shifted as Argentina replaced the Black Sea region as India's top sunflower oil supplier."
+    }
+   ]
+  },
+  {
+   "at": "2026-12-25T19:49:48.711Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "gold",
+     "rule": "wrong direction: weak data, lower rates or a weaker dollar support precious metals",
+     "action": "relabelled down -> up",
+     "text": "U.S. durable goods orders dropped by a surprise 1.6% in November, shifting macroeconomic sentiment and weighing on bullion."
+    },
+    {
+     "id": "gold",
+     "rule": "no sourced cause explains the fall",
+     "action": "flagged",
+     "text": "Down 15.6% over 3 months, from ~4,321 to 3,646.70 USD/oz"
+    },
+    {
+     "id": "gold",
+     "rule": "summary replaced: no reliable cause for the move",
+     "action": "updated",
+     "text": "Down 15.6% over 3 months, from ~4,321 to 3,646.70 USD/oz"
+    },
+    {
+     "id": "silver",
+     "rule": "not a cause (describes the price or its consequence)",
+     "action": "removed",
+     "text": "Declining silver prices led miners to lower high-silver lead concentrate pricing coefficients."
+    },
+    {
+     "id": "silver",
+     "rule": "not a cause (describes the price or its consequence)",
+     "action": "removed",
+     "text": "Prices fell significantly over the 3-month and 1-year horizons despite a persistent sixth straight annual supply deficit."
+    },
+    {
+     "id": "silver",
+     "rule": "no sourced cause explains the fall",
+     "action": "flagged",
+     "text": "Down 34% over 3 months, from about 64 to 42.42"
+    },
+    {
+     "id": "silver",
+     "rule": "summary replaced: no reliable cause for the move",
+     "action": "updated",
+     "text": "Down 34% over 3 months, from about 64 to 42.42"
+    },
+    {
+     "id": "cocoa",
+     "rule": "wrong direction: more supply pushes the price down",
+     "action": "relabelled up -> down",
+     "text": "Higher Nigerian cocoa exports provided mixed supply signals, though overall market tightness kept prices elevated."
+    },
+    {
+     "id": "cocoa",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "West African weather concerns and risks pushed prices higher, impacting chocolate manufacturing costs."
+    },
+    {
+     "id": "palmoil",
+     "rule": "contradicts our data on Brent (1 month -0.7%, 3 months -13%)",
+     "action": "removed",
+     "text": "Prices rose due to stronger crude oil markets and firm export demand."
+    },
+    {
+     "id": "palmoil",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Anticipated higher biodiesel demand in Indonesia tightened supplies and supported prices looking toward 2027."
+    },
+    {
+     "id": "sunoil",
+     "rule": "not a cause (describes the price or its consequence)",
+     "action": "removed",
+     "text": "Rising palm and soybean oil prices failed to support sunflower oil prices, leaving them lagging."
+    },
+    {
+     "id": "sunoil",
+     "rule": "causes pulling against the fall outweighed those behind it",
+     "action": "re-weighted 60/40",
+     "text": "Down 7% over a month, from about 1,502 to 1,396.9 USD/t"
+    },
+    {
+     "id": "sunoil",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Trade flows shifted as Argentina replaced the Black Sea region as India's top sunflower oil supplier."
+    }
+   ]
+  },
+  {
+   "at": "2026-12-25T19:49:36.348Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "silver",
+     "rule": "not a cause (describes the price or its consequence)",
+     "action": "removed",
+     "text": "Declining silver prices led miners to lower high-silver lead concentrate pricing coefficients."
+    },
+    {
+     "id": "silver",
+     "rule": "not a cause (describes the price or its consequence)",
+     "action": "removed",
+     "text": "Prices fell significantly over the 3-month and 1-year horizons despite a persistent sixth straight annual supply deficit."
+    },
+    {
+     "id": "silver",
+     "rule": "no sourced cause explains the fall",
+     "action": "flagged",
+     "text": "Down 34% over 3 months, from about 64 to 42.42"
+    },
+    {
+     "id": "silver",
+     "rule": "summary replaced: no reliable cause for the move",
+     "action": "updated",
+     "text": "Down 34% over 3 months, from about 64 to 42.42"
+    },
+    {
+     "id": "cocoa",
+     "rule": "wrong direction: more supply pushes the price down",
+     "action": "relabelled up -> down",
+     "text": "Higher Nigerian cocoa exports provided mixed supply signals, though overall market tightness kept prices elevated."
+    },
+    {
+     "id": "cocoa",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "West African weather concerns and risks pushed prices higher, impacting chocolate manufacturing costs."
+    },
+    {
+     "id": "palmoil",
+     "rule": "contradicts our data on Brent (1 month -0.7%, 3 months -13%)",
+     "action": "removed",
+     "text": "Prices rose due to stronger crude oil markets and firm export demand."
+    },
+    {
+     "id": "palmoil",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Anticipated higher biodiesel demand in Indonesia tightened supplies and supported prices looking toward 2027."
+    },
+    {
+     "id": "sunoil",
+     "rule": "not a cause (describes the price or its consequence)",
+     "action": "removed",
+     "text": "Rising palm and soybean oil prices failed to support sunflower oil prices, leaving them lagging."
+    },
+    {
+     "id": "sunoil",
+     "rule": "causes pulling against the fall outweighed those behind it",
+     "action": "re-weighted 60/40",
+     "text": "Down 7% over a month, from about 1,502 to 1,396.9 USD/t"
+    },
+    {
+     "id": "sunoil",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Trade flows shifted as Argentina replaced the Black Sea region as India's top sunflower oil supplier."
+    }
+   ]
+  },
+  {
+   "at": "2026-12-25T19:49:36.312Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "silver",
+     "rule": "no sourced cause explains the fall",
+     "action": "flagged",
+     "text": "Down 34% over 3 months, from about 64 to 42.42"
+    },
+    {
+     "id": "silver",
+     "rule": "summary replaced: no reliable cause for the move",
+     "action": "updated",
+     "text": "Down 34% over 3 months, from about 64 to 42.42"
+    }
+   ]
+  },
+  {
+   "at": "2026-12-25T19:49:32.916Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "silver",
+     "rule": "not a cause (describes the price or its consequence)",
+     "action": "removed",
+     "text": "Declining silver prices led miners to lower high-silver lead concentrate pricing coefficients."
+    },
+    {
+     "id": "silver",
+     "rule": "not a cause (describes the price or its consequence)",
+     "action": "removed",
+     "text": "Prices fell significantly over the 3-month and 1-year horizons despite a persistent sixth straight annual supply deficit."
+    },
+    {
+     "id": "silver",
+     "rule": "no sourced cause explains the fall",
+     "action": "flagged",
+     "text": "Down 34% over 3 months, from about 64 to 42.42"
+    },
+    {
+     "id": "silver",
+     "rule": "summary replaced: no reliable cause for the move",
+     "action": "updated",
+     "text": "Down 34% over 3 months, from about 64 to 42.42"
+    },
+    {
+     "id": "cocoa",
+     "rule": "wrong direction: more supply pushes the price down",
+     "action": "relabelled up -> down",
+     "text": "Higher Nigerian cocoa exports provided mixed supply signals, though overall market tightness kept prices elevated."
+    },
+    {
+     "id": "cocoa",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "West African weather concerns and risks pushed prices higher, impacting chocolate manufacturing costs."
+    },
+    {
+     "id": "palmoil",
+     "rule": "contradicts our data on Brent (1 month -0.7%, 3 months -13%)",
+     "action": "removed",
+     "text": "Prices rose due to stronger crude oil markets and firm export demand."
+    },
+    {
+     "id": "palmoil",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Anticipated higher biodiesel demand in Indonesia tightened supplies and supported prices looking toward 2027."
+    },
+    {
+     "id": "sunoil",
+     "rule": "not a cause (describes the price or its consequence)",
+     "action": "removed",
+     "text": "Rising palm and soybean oil prices failed to support sunflower oil prices, leaving them lagging."
+    },
+    {
+     "id": "sunoil",
+     "rule": "causes pulling against the fall outweighed those behind it",
+     "action": "re-weighted 60/40",
+     "text": "Down 7% over a month, from about 1,502 to 1,396.9 USD/t"
+    },
+    {
+     "id": "sunoil",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Trade flows shifted as Argentina replaced the Black Sea region as India's top sunflower oil supplier."
+    }
+   ]
+  },
+  {
+   "at": "2026-12-25T19:48:59.282Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "brent",
+     "rule": "wrong direction: less supply pushes the price up",
+     "action": "relabelled down -> up",
+     "text": "Prices slid nearly 3% after political leaders ruled out immediate military action against Iran, stripping away supply disruption fears."
+    },
+    {
+     "id": "brent",
+     "rule": "no sourced cause explains the fall",
+     "action": "flagged",
+     "text": "Down 13% over 3 months, from ~104 to 90.80 USD/bbl"
+    },
+    {
+     "id": "brent",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Prices slid nearly 3% after political leaders ruled out immediate military action against Iran, stripping away supply disruption fears."
+    },
+    {
+     "id": "wti",
+     "rule": "contradicts our data on Brent (1 month -0.7%, 3 months -13%)",
+     "action": "removed",
+     "text": "Rising U.S. crude inventories and job losses fueled underlying oversupply concerns, keeping pressure on values."
+    },
+    {
+     "id": "wti",
+     "rule": "wrong direction: less supply pushes the price up",
+     "action": "relabelled down -> up",
+     "text": "Prices settled lower after political decisions ruled out immediate military action against Iran, lowering perceived supply risks."
+    },
+    {
+     "id": "wti",
+     "rule": "no sourced cause explains the fall",
+     "action": "flagged",
+     "text": "Down 12.4% over 3 months, from ~92 to 80.93 USD/bbl"
+    },
+    {
+     "id": "wti",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Prices settled lower after political decisions ruled out immediate military action against Iran, lowering perceived supply risks."
+    },
+    {
+     "id": "silver",
+     "rule": "not a cause (describes the price or its consequence)",
+     "action": "removed",
+     "text": "Declining silver prices led miners to lower high-silver lead concentrate pricing coefficients."
+    },
+    {
+     "id": "silver",
+     "rule": "not a cause (describes the price or its consequence)",
+     "action": "removed",
+     "text": "Prices fell significantly over the 3-month and 1-year horizons despite a persistent sixth straight annual supply deficit."
+    },
+    {
+     "id": "silver",
+     "rule": "no sourced cause explains the fall",
+     "action": "flagged",
+     "text": "Down 34% over 3 months, from about 64 to 42.42"
+    },
+    {
+     "id": "silver",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Prices rose slightly on the day as markets priced in future US Federal Reserve interest rate easing."
+    },
+    {
+     "id": "soyoil",
+     "rule": "contradicts our data on Brent (1 month -0.7%, 3 months -13%)",
+     "action": "removed",
+     "text": "Soybean oil prices followed downward pressure from crude oil markets, as biofuel feedstock links tied vegetable oil values to energy."
+    },
+    {
+     "id": "soyoil",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "General grain and agricultural commodity price drops dragged soybean oil futures lower during pre-holiday trade."
+    },
+    {
+     "id": "palmoil",
+     "rule": "contradicts our data on Brent (1 month -0.7%, 3 months -13%)",
+     "action": "removed",
+     "text": "Prices rose due to stronger crude oil markets and firm export demand."
+    },
+    {
+     "id": "palmoil",
+     "rule": "wrong direction: more supply pushes the price down",
+     "action": "relabelled up -> down",
+     "text": "Malaysian futures rose following the announcement of an upcoming Indonesian export verification fee."
+    },
+    {
+     "id": "palmoil",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Anticipated higher biodiesel demand in Indonesia tightened supplies and supported prices looking toward 2027."
+    },
+    {
+     "id": "sunoil",
+     "rule": "not a cause (describes the price or its consequence)",
+     "action": "removed",
+     "text": "Rising palm and soybean oil prices failed to support sunflower oil prices, leaving them lagging."
+    },
+    {
+     "id": "sunoil",
+     "rule": "causes pulling against the fall outweighed those behind it",
+     "action": "re-weighted 60/40",
+     "text": "Down 7% over a month, from about 1,502 to 1,396.9 USD/t"
+    },
+    {
+     "id": "sunoil",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Trade flows shifted as Argentina replaced the Black Sea region as India's top sunflower oil supplier."
+    }
+   ]
+  }
+ ]
+}

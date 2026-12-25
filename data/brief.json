@@ -389,6 +389,11 @@
       "action": ""
      },
      "at": "2026-12-25T19:32:38.466Z"
+    },
+    "audit": {
+     "at": "2026-12-25T19:51:03.540Z",
+     "mode": "rules",
+     "issues": 0
     }
    }
   },
@@ -1775,6 +1780,11 @@
       "action": ""
      },
      "at": "2026-12-25T19:32:38.466Z"
+    },
+    "audit": {
+     "at": "2026-12-25T19:51:03.540Z",
+     "mode": "rules",
+     "issues": 0
     }
    }
   },
@@ -3157,6 +3167,11 @@
       "action": ""
      },
      "at": "2026-12-25T19:32:38.466Z"
+    },
+    "audit": {
+     "at": "2026-12-25T19:51:03.540Z",
+     "mode": "rules",
+     "issues": 0
     }
    }
   },
@@ -4525,6 +4540,11 @@
       "action": ""
      },
      "at": "2026-12-25T19:32:38.466Z"
+    },
+    "audit": {
+     "at": "2026-12-25T19:51:03.540Z",
+     "mode": "rules",
+     "issues": 0
     }
    }
   },
@@ -5706,7 +5726,7 @@
     "move_fr": "En baisse de 15,6 % sur 3 mois, de ~4 321 à 3 646,70 USD/oz",
     "points": [
      {
-      "dir": "down",
+      "dir": "up",
       "w": 60,
       "src": [
        6
@@ -5724,7 +5744,7 @@
     ],
     "points_fr": [
      {
-      "dir": "down",
+      "dir": "up",
       "w": 60,
       "src": [
        6
@@ -5740,8 +5760,8 @@
       "text": "Les anticipations des banques tablant sur une reprise en 2027 après une forte baisse annuelle ont offert un soutien lié aux achats à bon compte."
      }
     ],
-    "en": "Prices dropped following soft U.S. durable goods data and a strong dollar environment.",
-    "fr": "Les prix ont baissé à la suite de données molles sur les biens durables américains et d'un environnement de dollar fort.",
+    "en": "The news found does not reliably explain this fall; treat the reasons below as partial.",
+    "fr": "Les informations trouvées n'expliquent pas de façon fiable cette baisse ; les raisons ci-dessous sont partielles.",
     "tags": [
      "Gold",
      "Macro Data"
@@ -5862,7 +5882,7 @@
     "i18n": {
      "fr": {
       "move": "En baisse de 15,6 % sur 3 mois, de ~4 321 à 3 646,70 USD/oz",
-      "en": "Les cours ont chuté à la suite de statistiques décevantes sur les biens durables aux États-Unis et d'un environnement de dollar fort.",
+      "en": "Les informations trouvées n'expliquent pas de façon fiable cette baisse ; les raisons ci-dessous sont partielles.",
       "points": [
        "Les commandes de biens durables aux États-Unis ont chuté de manière surprenante de 1,6 % en novembre, modifiant le sentiment macroéconomique et pesant sur le métal jaune.",
        "Les anticipations des banques tablant sur un rebond en 2027 après une forte baisse annuelle ont fourni un certain soutien aux achats à bon compte."
@@ -5887,7 +5907,7 @@
      },
      "ar": {
       "move": "انخفاض بنسبة 15.6% خلال 3 أشهر، من ~4321 إلى 3646.70 دولار/أوقية",
-      "en": "انخفضت الأسعار إثر بيانات السلع المعمرة الأمريكية الضعيفة وبيئة الدولار القوي.",
+      "en": "الأخبار المتاحة لا تفسر هذا الانخفاض بشكل موثوق؛ الأسباب أدناه جزئية.",
       "points": [
        "تراجعت طلبيات السلع المعمرة في الولايات المتحدة بصورة مفاجئة بنسبة 1.6% في نوفمبر، مما أدى إلى تغيير المعنويات الاقتصادية الكلية والضغط على المعدن النفيس.",
        "توقعات البنوك بتعافي الأسعار في عام 2027 بعد انخفاض سنوي حاد قدمت بعض الدعم لعمليات الشراء عند المستويات المنخفضة."
@@ -5911,6 +5931,12 @@
       "action": ""
      },
      "at": "2026-12-25T19:32:38.466Z"
+    },
+    "unexplained": true,
+    "audit": {
+     "at": "2026-12-25T19:51:03.540Z",
+     "mode": "rules",
+     "issues": 2
     }
    }
   },
@@ -7088,39 +7114,15 @@
     "move_fr": "En baisse de 34 % sur 3 mois, d'environ 64 à 42,42",
     "points": [
      {
-      "dir": "down",
-      "w": 50,
-      "src": [
-       5
-      ],
-      "text": "Prices fell significantly over the 3-month and 1-year horizons despite a persistent sixth straight annual supply deficit."
-     },
-     {
       "dir": "up",
       "w": 30,
       "src": [
        9
       ],
       "text": "Prices rose slightly on the day as markets priced in future US Federal Reserve interest rate easing."
-     },
-     {
-      "dir": "down",
-      "w": 20,
-      "src": [
-       6
-      ],
-      "text": "Declining silver prices led miners to lower high-silver lead concentrate pricing coefficients."
      }
     ],
     "points_fr": [
-     {
-      "dir": "down",
-      "w": 50,
-      "src": [
-       5
-      ],
-      "text": "Les prix ont chuté de manière significative sur 3 mois et 1 an malgré un sixième déficit d'offre annuel consécutif."
-     },
      {
       "dir": "up",
       "w": 30,
@@ -7128,18 +7130,10 @@
        9
       ],
       "text": "Les prix ont légèrement augmenté sur la journée alors que les marchés ont intégré l'assouplissement futur des taux de la Réserve fédérale américaine."
-     },
-     {
-      "dir": "down",
-      "w": 20,
-      "src": [
-       6
-      ],
-      "text": "La baisse des prix de l'argent a poussé les mineurs à réduire les coefficients de prix des concentrés de plomb à haute teneur en argent."
      }
     ],
-    "en": "Silver dropped sharply over three months as markets priced in lower interest rates while facing long-term supply deficits and shifting miner pricing.",
-    "fr": "L'argent a chuté fortement sur trois mois alors que les marchés anticipaient des baisses de taux d'intérêt tout en faisant face à des déficits d'approvisionnement à long terme et à l'évolution des prix pratiqués par les mines.",
+    "en": "The news found does not reliably explain this fall; treat the reasons below as partial.",
+    "fr": "Les informations trouvées n'expliquent pas de façon fiable cette baisse ; les raisons ci-dessous sont partielles.",
     "tags": [
      "supply deficit",
      "Fed easing"
@@ -7255,11 +7249,9 @@
     "i18n": {
      "fr": {
       "move": "En baisse de 34 % sur 3 mois, d'environ 64 à 42,42",
-      "en": "Silver dropped sharply over three months as markets priced in lower interest rates while facing long-term supply deficits and shifting miner pricing.",
+      "en": "Les informations trouvées n'expliquent pas de façon fiable cette baisse ; les raisons ci-dessous sont partielles.",
       "points": [
-       "Les prix ont chuté significativement sur les horizons de 3 mois et d'un an, malgré un déficit d'approvisionnement annuel persistant pour la sixième année consécutive.",
-       "Les prix ont légèrement augmenté sur la journée alors que les marchés intégraient une future baisse des taux d'intérêt de la Réserve fédérale américaine.",
-       "La baisse des cours de l'argent a incité les producteurs à revoir à la baisse les coefficients de prix des concentrés de plomb riches en argent."
+       "Les prix ont légèrement augmenté sur la journée alors que les marchés intégraient une future baisse des taux d'intérêt de la Réserve fédérale américaine."
       ],
       "corr": "Évolution corrélée à celle de l'or (0,89), tous deux faisant face à des facteurs macroéconomiques changeants tels que la dette souveraine et l'assouplissement attendu des banques centrales.",
       "tags": [
@@ -7280,11 +7272,9 @@
      },
      "ar": {
       "move": "انخفاض بنسبة 34% خلال 3 أشهر، من حوالي 64 إلى 42.42",
-      "en": "Silver dropped sharply over three months as markets priced in lower interest rates while facing long-term supply deficits and shifting miner pricing.",
+      "en": "الأخبار المتاحة لا تفسر هذا الانخفاض بشكل موثوق؛ الأسباب أدناه جزئية.",
       "points": [
-       "انخفضت الأسعار بشكل ملحوظ على مدى آفاق 3 أشهر وعام واحد على الرغم من استمرار العجز السنوي في الإمدادات للعام السادس على التوالي.",
-       "ارتفعت الأسعار قليلاً خلال اليوم مع تسعير الأسواق للتخفيضات المستقبلية المحتملة في أسعار الفائدة من قبل بنك الاحتياطي الفيدرالي الأمريكي.",
-       "دفع انخفاض أسعار الفضة شركات التعدين إلى خفض معاملات تسعير مركزات الرصاص الغنية بالفضة."
+       "ارتفعت الأسعار قليلاً خلال اليوم مع تسعير الأسواق للتخفيضات المستقبلية المحتملة في أسعار الفائدة من قبل بنك الاحتياطي الفيدرالي الأمريكي."
       ],
       "corr": " تتحرك ارتباطاً وثيقاً بالذهب (0.89)، وكلاهما يواجه محركات للاقتصاد الكلي تتطور باستمرار مثل الدين الحكومي والتيسير المتوقع من البنوك المركزية.",
       "tags": [
@@ -7304,6 +7294,12 @@
       "action": ""
      },
      "at": "2026-12-25T19:32:53.305Z"
+    },
+    "unexplained": true,
+    "audit": {
+     "at": "2026-12-25T19:51:03.540Z",
+     "mode": "rules",
+     "issues": 2
     }
    }
   },
@@ -7367,7 +7363,7 @@
       "text": "West African weather concerns and risks pushed prices higher, impacting chocolate manufacturing costs."
      },
      {
-      "dir": "up",
+      "dir": "down",
       "w": 40,
       "src": [
        4
@@ -7386,7 +7382,7 @@
       "text": "Les préoccupations météorologiques et les risques en Afrique de l'Ouest ont fait monter les prix, impactant les coûts de fabrication du chocolat."
      },
      {
-      "dir": "up",
+      "dir": "down",
       "w": 40,
       "src": [
        4
@@ -7394,8 +7390,8 @@
       "text": "Des exportations de cacao nigérian plus élevées ont fourni des signaux d'approvisionnement mitigés, bien que la tension globale du marché ait maintenu les prix à un niveau élevé."
      }
     ],
-    "en": "Cocoa prices rose over the month due to persistent West African weather concerns and tightening supplies impacting Valentine's Day and holiday shoppers.",
-    "fr": "Les prix du cacao ont augmenté sur le mois en raison de préoccupations persistantes concernant la météo en Afrique de l'Ouest et d'un resserrement de l'offre affectant les acheteurs de la Saint-Valentin et des fêtes.",
+    "en": "West African weather concerns and risks pushed prices higher, impacting chocolate manufacturing costs.",
+    "fr": "Les préoccupations météorologiques et les risques en Afrique de l'Ouest ont fait monter les prix, impactant les coûts de fabrication du chocolat.",
     "tags": [
      "weather risks",
      "West Africa"
@@ -7490,7 +7486,7 @@
       "Port arrivals data"
      ],
      "reco": {
-      "procurement": "Buy 4-6 weeks cover for upcoming production; avoid over-committing at multi-year highs.",
+      "procurement": "Buy 4-6 weeks cover for upcoming production.",
       "finance": "Factor higher input costs into Q1 product pricing to protect gross margins."
      },
      "at": "2026-12-25T19:32:22.512Z"
@@ -7498,7 +7494,7 @@
     "i18n": {
      "fr": {
       "move": "En hausse de 5,1 % sur un mois, d'environ 5 423 à 5 699 USD/t",
-      "en": "Cocoa prices rose over the month due to persistent West African weather concerns and tightening supplies impacting Valentine's Day and holiday shoppers.",
+      "en": "Les inquiétudes météorologiques et les risques en Afrique de l'Ouest ont poussé les prix à la hausse, impactant les coûts de fabrication du chocolat.",
       "points": [
        "Les inquiétudes météorologiques et les risques en Afrique de l'Ouest ont poussé les prix à la hausse, impactant les coûts de fabrication du chocolat.",
        "La hausse des exportations de cacao nigérian a fourni des signaux d'approvisionnement mitigés, bien que la tension globale sur le marché ait maintenu les prix à un niveau élevé."
@@ -7522,7 +7518,7 @@
      },
      "ar": {
       "move": "ارتفاع بنسبة 5.1% خلال شهر، من حوالي 5,423 إلى 5,699 دولار/طن",
-      "en": "Cocoa prices rose over the month due to persistent West African weather concerns and tightening supplies impacting Valentine's Day and holiday shoppers.",
+      "en": "دفع المخاوف المتعلقة بالطقس والمخاطر في غرب إفريقيا الأسعار إلى الأعلى، مما أثر على تكاليف تصنيع الشوكولاتة.",
       "points": [
        "دفع المخاوف المتعلقة بالطقس والمخاطر في غرب إفريقيا الأسعار إلى الأعلى، مما أثر على تكاليف تصنيع الشوكولاتة.",
        "قدمت صادرات الكاكاو النيجيرية المرتفعة إشارات إمداد متباينة، على الرغم من أن شح السوق الإجمالي حافظ على ارتفاع الأسعار."
@@ -7545,6 +7541,11 @@
       "action": ""
      },
      "at": "2026-12-25T19:32:53.305Z"
+    },
+    "audit": {
+     "at": "2026-12-25T19:51:03.540Z",
+     "mode": "rules",
+     "issues": 0
     }
    }
   },
@@ -8929,6 +8930,11 @@
       "action": ""
      },
      "at": "2026-12-25T19:32:53.305Z"
+    },
+    "audit": {
+     "at": "2026-12-25T19:51:03.540Z",
+     "mode": "rules",
+     "issues": 0
     }
    }
   },
@@ -9945,14 +9951,6 @@
        9
       ],
       "text": "Malaysian futures rose following the announcement of an upcoming Indonesian export verification fee."
-     },
-     {
-      "dir": "up",
-      "w": 20,
-      "src": [
-       10
-      ],
-      "text": "Prices rose due to stronger crude oil markets and firm export demand."
      }
     ],
     "points_fr": [
@@ -9971,18 +9969,10 @@
        9
       ],
       "text": "Les contrats malaisiens ont augmenté suite à l'annonce d'une future taxe de vérification des exportations indonésiennes."
-     },
-     {
-      "dir": "up",
-      "w": 20,
-      "src": [
-       10
-      ],
-      "text": "Les prix ont augmenté en raison de marchés pétroliers plus fermes et d'une solide demande à l'exportation."
      }
     ],
-    "en": "Palm oil rallied over the month, driven by stronger export demand, upcoming export verification fees, and anticipated tighter biodiesel supplies.",
-    "fr": "L'huile de palme a progressé sur le mois, portée par une demande à l'exportation plus forte, de futures taxes de vérification des exportations et un resserrement anticipé de l'offre de biodiesel.",
+    "en": "Anticipated higher biodiesel demand in Indonesia tightened supplies and supported prices looking toward 2027.",
+    "fr": "L'anticipation d'une demande accrue de biodiesel en Indonésie a resserré l'offre et soutenu les prix en perspective de 2027.",
     "tags": [
      "biodiesel demand",
      "export fees"
@@ -10110,11 +10100,10 @@
     "i18n": {
      "fr": {
       "move": "En hausse de 11,9 % sur un mois, d'environ 1 017 à 1 138 USD/t",
-      "en": "Palm oil rallied over the month, driven by stronger export demand, upcoming export verification fees, and anticipated tighter biodiesel supplies.",
+      "en": "L'anticipation d'une demande accrue de biodiesel en Indonésie a resserré l'offre et soutenu les prix en perspective de 2027.",
       "points": [
        "L'anticipation d'une demande accrue de biodiesel en Indonésie a resserré l'offre et soutenu les prix en perspective de 2027.",
-       "Les contrats à terme malaisiens ont progressé à la suite de l'annonce d'une taxe de vérification à l'exportation imminente en Indonésie.",
-       "Les prix ont augmenté en raison de marchés pétroliers plus fermes et d'une demande à l'exportation soutenue."
+       "Les contrats à terme malaisiens ont progressé à la suite de l'annonce d'une taxe de vérification à l'exportation imminente en Indonésie."
       ],
       "corr": "Évolution liée à l'huile de soja (0,31) et au Brent (0,33) ; le mois dernier, l'huile de palme a progressé de 10,5 % tandis que l'huile de soja a reculé de 0,2 %, se découplant alors que les moteurs du biodiesel et de la politique d'exportation ont pris le relais.",
       "tags": [
@@ -10135,11 +10124,10 @@
      },
      "ar": {
       "move": "ارتفاع بنسبة 11.9% خلال شهر، من حوالي 1,017 إلى 1,138 دولار/طن",
-      "en": "Palm oil rallied over the month, driven by stronger export demand, upcoming export verification fees, and anticipated tighter biodiesel supplies.",
+      "en": "أدى توقع زيادة الطلب على وقود الديزل الحيوي في إندونيسيا إلى تشديد الإمدادات ودعم الأسعار بالنظر إلى عام 2027.",
       "points": [
        "أدى توقع زيادة الطلب على وقود الديزل الحيوي في إندونيسيا إلى تشديد الإمدادات ودعم الأسعار بالنظر إلى عام 2027.",
-       "ارتفعت العقود الآجلة في ماليزيا عقب الإعلان عن رسوم تحقق من التصدير قادمة في إندونيسيا.",
-       "ارتفعت الأسعار بسبب أسواق النفط الخام الأقوى والطلب القوي على التصدير."
+       "ارتفعت العقود الآجلة في ماليزيا عقب الإعلان عن رسوم تحقق من التصدير قادمة في إندونيسيا."
       ],
       "corr": "تتحرك مع زيت الصويا (0.31) وخام برنت (0.33)؛ في الشهر الماضي ارتفع زيت النخيل بنسبة 10.5% بينما انخفض زيت الصويا بنسبة 0.2%، منفصلين حيث تولى وقود الديزل الحيوي ومحركات سياسات التصدير زمام الأمور.",
       "tags": [
@@ -10159,6 +10147,11 @@
       "action": ""
      },
      "at": "2026-12-25T19:32:53.305Z"
+    },
+    "audit": {
+     "at": "2026-12-25T19:51:03.540Z",
+     "mode": "rules",
+     "issues": 0
     }
    }
   },
@@ -11169,28 +11162,20 @@
     "move_fr": "En baisse de 7 % sur un mois, d'environ 1 502 à 1 396,9 USD/t",
     "points": [
      {
-      "dir": "up",
-      "w": 50,
-      "src": [
-       5
-      ],
-      "text": "Ukrainian sunflowerseed product exports fell due to reduced crushing activity caused by Russian attacks."
-     },
-     {
       "dir": "down",
-      "w": 30,
+      "w": 60,
       "src": [
        3
       ],
       "text": "Trade flows shifted as Argentina replaced the Black Sea region as India's top sunflower oil supplier."
      },
      {
-      "dir": "down",
-      "w": 20,
+      "dir": "up",
+      "w": 40,
       "src": [
-       2
+       5
       ],
-      "text": "Rising palm and soybean oil prices failed to support sunflower oil prices, leaving them lagging."
+      "text": "Ukrainian sunflowerseed product exports fell due to reduced crushing activity caused by Russian attacks."
      }
     ],
     "points_fr": [
@@ -11209,18 +11194,10 @@
        3
       ],
       "text": "Les flux commerciaux ont évolué alors que l'Argentine a remplacé la région de la mer Noire comme principal fournisseur d'huile de tournesol de l'Inde."
-     },
-     {
-      "dir": "down",
-      "w": 20,
-      "src": [
-       2
-      ],
-      "text": "La hausse des prix de l'huile de palme et de soja n'a pas réussi à soutenir les prix de l'huile de tournesol, qui sont restés à la traîne."
      }
     ],
-    "en": "Sunflower oil declined over the month as reduced crushing from regional attacks and shifts in Indian import sourcing competed with broader vegetable oil trends.",
-    "fr": "L'huile de tournesol a baissé sur le mois en raison de la réduction du broyage due aux attaques régionales et des changements dans l'approvisionnement des importations indiennes par rapport aux tendances globales des huiles végétales.",
+    "en": "Trade flows shifted as Argentina replaced the Black Sea region as India's top sunflower oil supplier.",
+    "fr": "Les exportations ukrainiennes de produits à base de tournesol ont chuté en raison de la réduction de l'activité de broyage provoquée par les attaques russes.",
     "tags": [
      "Black Sea disruption",
      "crushing reduction"
@@ -11348,11 +11325,10 @@
     "i18n": {
      "fr": {
       "move": "En baisse de 7 % sur un mois, d'environ 1 502 à 1 396,9 USD/t",
-      "en": "Sunflower oil declined over the month as reduced crushing from regional attacks and shifts in Indian import sourcing competed with broader vegetable oil trends.",
+      "en": "Les exportations de produits à base de graines de tournesol ukrainiennes ont chuté en raison de la réduction de l'activité de trituration causée par les attaques russes.",
       "points": [
        "Les exportations de produits à base de graines de tournesol ukrainiennes ont chuté en raison de la réduction de l'activité de trituration causée par les attaques russes.",
-       "Les flux commerciaux ont évolué, l'Argentine remplaçant la région de la mer Noire comme principal fournisseur d'huile de tournesol de l'Inde.",
-       "La hausse des prix de l'huile de palme et de soja n'a pas suffi à soutenir les prix de l'huile de tournesol, la laissant à la traîne."
+       "Les flux commerciaux ont évolué, l'Argentine remplaçant la région de la mer Noire comme principal fournisseur d'huile de tournesol de l'Inde."
       ],
       "corr": "Évolution indépendante de l'huile de palme (0,18) et de l'huile de soja (-0,1) ; le mois dernier, l'huile de tournesol a chuté de 7 % tandis que l'huile de palme a bondi de 10,9 %, les évolutions de l'offre en mer Noire et les problèmes de trituration créant une dynamique de prix distincte.",
       "tags": [
@@ -11373,11 +11349,10 @@
      },
      "ar": {
       "move": "انخفاض بنسبة 7% خلال شهر، من حوالي 1,502 إلى 1,396.9 دولار/طن",
-      "en": "Sunflower oil declined over the month as reduced crushing from regional attacks and shifts in Indian import sourcing competed with broader vegetable oil trends.",
+      "en": "انخفضت صادرات المنتجات المصنوعة من بذور دوار الشمس الأوكرانية بسبب انخفاض نشاط العصر الناتج عن الهجمات الروسية.",
       "points": [
        "انخفضت صادرات المنتجات المصنوعة من بذور دوار الشمس الأوكرانية بسبب انخفاض نشاط العصر الناتج عن الهجمات الروسية.",
-       "تحولت التدفقات التجارية حيث استبدلت الأرجنتين منطقة البحر الأسود كأكبر مورد لزيت دوار الشمس في الهند.",
-       "فشل ارتفاع أسعار زيت النخيل والصويا في دعم أسعار زيت دوار الشمس، مما تركها متخلفة عن الركب."
+       "تحولت التدفقات التجارية حيث استبدلت الأرجنتين منطقة البحر الأسود كأكبر مورد لزيت دوار الشمس في الهند."
       ],
       "corr": "تتحرك بشكل مستقل عن زيت النخيل (0.18) وزيت الصويا (-0.1)؛ في الشهر الماضي انخفض زيت دوار الشمس بنسبة 7% بينما قفز زيت النخيل بنسبة 10.9%، حيث أدت تحولات إمدادات البحر الأسود ومشاكل العصر إلى خلق ديناميكية تسعير منفصلة.",
       "tags": [
@@ -11397,6 +11372,11 @@
       "action": ""
      },
      "at": "2026-12-25T19:32:53.305Z"
+    },
+    "audit": {
+     "at": "2026-12-25T19:51:03.540Z",
+     "mode": "rules",
+     "issues": 0
     }
    }
   },
@@ -11627,6 +11607,11 @@
       "action": ""
      },
      "at": "2026-12-25T19:33:07.193Z"
+    },
+    "audit": {
+     "at": "2026-12-25T19:51:03.540Z",
+     "mode": "rules",
+     "issues": 0
     }
    }
   },
@@ -11817,6 +11802,11 @@
       "action": ""
      },
      "at": "2026-12-25T19:33:07.193Z"
+    },
+    "audit": {
+     "at": "2026-12-25T19:51:03.540Z",
+     "mode": "rules",
+     "issues": 0
     }
    }
   },
@@ -12013,6 +12003,11 @@
       "action": ""
      },
      "at": "2026-12-25T19:33:07.193Z"
+    },
+    "audit": {
+     "at": "2026-12-25T19:51:03.540Z",
+     "mode": "rules",
+     "issues": 0
     }
    }
   }
@@ -17178,5 +17173,11 @@
    "at": 1798224723898
   }
  },
- "prices_at": "2026-12-25T19:43:20.403Z"
+ "prices_at": "2026-12-25T19:43:20.403Z",
+ "audit": {
+  "at": "2026-12-25T19:51:03.540Z",
+  "mode": "rules",
+  "checked": 24,
+  "findings": 4
+ }
 }

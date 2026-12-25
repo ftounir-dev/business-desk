@@ -83,5 +83,34 @@ if (process.argv.includes("--brief")) {
   const S = (B.summary || {}).en || [];
   for (const x of S) { ok(String(x.detail || "").trim().toLowerCase() !== String(x.title || "").trim().toLowerCase(), `edition: summary repeats headline "${x.title}"`); ok(!actorSwap(x.title + " " + x.detail, x.impact), `edition: actor swap in "${x.title}"`); }
 }
+
+/* ---------- Market audit: known mistakes must never come back ---------- */
+{
+  const { execFileSync } = await import("node:child_process");
+  const os = await import("node:os"), fsx = await import("node:fs");
+  const mkt = (id, name, move, points, extra = {}) => ({ id, name, value: 100, hist: { m1: -5, m3: -10, ...(extra.hist || {}) }, drivers: { move, chg: -1, en: "x", points: points.map(([dir, w, text]) => ({ dir, w, src: [1], text })), outlook: { reco: extra.reco || {} } } });
+  const T = { markets: [
+    mkt("sunoil", "Sunflower oil", "Down 7% over a month", [["down", 50, "Ukrainian sunflowerseed product exports fell due to reduced crushing activity caused by Russian attacks."], ["down", 50, "Argentina replaced the Black Sea region as India's top supplier."]]),
+    mkt("cocoa", "Cocoa", "Up 5% over a month", [["up", 60, "West African weather concerns pushed prices higher."], ["up", 40, "Higher Nigerian cocoa exports provided mixed supply signals."]], { reco: { procurement: "Buy 4 weeks; avoid over-committing at multi-year highs." } }),
+    mkt("brent", "Brent", "Down 13% over 3 months", [["down", 70, "Prices slid nearly 3% after leaders ruled out military action against Iran, stripping away supply disruption fears."]]),
+    mkt("silver", "Silver", "Down 34% over 3 months", [["down", 50, "Prices fell significantly over the 3-month horizon despite a persistent supply deficit."], ["up", 50, "Markets priced in future interest rate easing."]]),
+    mkt("palmoil", "Palm oil", "Up 12% over a month", [["up", 60, "Higher biodiesel demand in Indonesia."], ["up", 40, "Prices rose due to stronger crude oil markets and firm export demand."]], { hist: { m1: 12, m3: 5 } }),
+    mkt("gold", "Gold", "Down 15% over 3 months", [["down", 60, "U.S. durable goods orders dropped by a surprise 1.6%, weighing on bullion."], ["down", 40, "Higher yields and a stronger dollar weighed on bullion."]])
+  ] };
+  const f = path.join(os.tmpdir(), "audit-test.json"); fsx.writeFileSync(f, JSON.stringify(T));
+  try {
+    execFileSync("node", [path.join(path.dirname(new URL(import.meta.url).pathname), "audit.mjs"), "--rules-only"], { env: { ...process.env, BD_AUDIT_FILE: f }, stdio: "ignore" });
+    const R = JSON.parse(fsx.readFileSync(f, "utf8")), g = id => R.markets.find(m => m.id === id).drivers;
+    ok(g("sunoil").points.find(p => /Ukrainian/.test(p.text)).dir === "up", "audit: a supply cut (Ukrainian exports fell) pushes the price up");
+    const sw = g("sunoil").points.reduce((a, p) => a + (p.dir === "down" ? p.w : -p.w), 0); ok(sw > 0, "audit: causes behind a fall outweigh those against it");
+    ok(g("cocoa").points.find(p => /Nigerian/.test(p.text)).dir === "down", "audit: more supply (higher exports) pushes the price down");
+    ok(!/multi-year/.test(g("cocoa").outlook.reco.procurement || ""), "audit: an unverifiable 'multi-year high' claim is removed");
+    ok(g("brent").points[0].dir === "down", "audit: an eased supply risk stays a reason for a fall");
+    ok(!g("silver").points.some(p => /despite/.test(p.text)), "audit: a description of the price is not kept as a cause");
+    ok(!g("palmoil").points.some(p => /crude/.test(p.text)), "audit: a claim that contradicts our own data on another market is removed (crude was down)");
+    ok(g("gold").points.find(p => /durable/.test(p.text)).dir === "up", "audit: weak US data supports gold");
+    ok(g("gold").points.find(p => /yields/.test(p.text)).dir === "down", "audit: higher yields weigh on gold");
+  } catch (e) { ok(false, "audit tests ran: " + e.message.slice(0, 80)); }
+}
 console.log(`checks: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
