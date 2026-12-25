@@ -1,6 +1,48 @@
 {
  "runs": [
   {
+   "at": "2026-12-25T22:13:02.912Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "brent",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: -0.7% is inside this market's usual range of about ±13.4% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "brent",
+     "rule": "no sourced cause explains the fall",
+     "action": "flagged",
+     "text": "Down 0.7% over a month, from about 91 to 90.8 USD/bbl"
+    },
+    {
+     "id": "silver",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Analysts project silver reaching $54 by Q4 2027 as markets eventually price in Fed easing, while government debt becomes a key longer-term driver."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (-1.0%): no market-moving news was reported for this period."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (0.0%): no market-moving news was reported for this period."
+    },
+    {
+     "id": "pet_eu",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (0.0%): no market-moving news was reported for this period."
+    }
+   ]
+  },
+  {
    "at": "2026-12-25T22:06:32.433Z",
    "mode": "rules",
    "findings": [
