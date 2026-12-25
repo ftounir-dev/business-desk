@@ -1,6 +1,78 @@
 {
  "runs": [
   {
+   "at": "2026-12-25T23:30:57.553Z",
+   "mode": "rules+ai",
+   "findings": [
+    {
+     "id": "usdxaf",
+     "rule": "the wording contradicts the direction (confusing for a reader)",
+     "action": "removed",
+     "text": "The dollar dipped as improving risk appetite lifted stock markets."
+    },
+    {
+     "id": "usdxaf",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (-0.3%): no market-moving news was reported for this period."
+    },
+    {
+     "id": "eurusd",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "The European Central Bank is set to keep the door open to further rate hikes in 2027 to fight inflation, which could support the single currency."
+    },
+    {
+     "id": "brent",
+     "rule": "causes pulling against the fall outweighed those behind it",
+     "action": "re-weighted 60/40",
+     "text": "Down 0.7% in a month, from about 91 to 90.8"
+    },
+    {
+     "id": "brent",
+     "rule": "summary says steady while the price moved",
+     "action": "replaced",
+     "text": "Brent held relatively steady as Middle East supply risks and refinery attacks offset oversupply concerns."
+    },
+    {
+     "id": "brent",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Analysts widely expect a 2027 oil glut, keeping broader sentiment cautious."
+    },
+    {
+     "id": "gold",
+     "rule": "causes pulling against the rise outweighed those behind it",
+     "action": "re-weighted 60/40",
+     "text": "Up 2.4% in a month, from about 3,561 to 3,647"
+    },
+    {
+     "id": "gold",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Wall Street banks predict a recovery in 2027 following a savage year-end sell-off, stimulating bargain hunting."
+    },
+    {
+     "id": "silver",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Analysts forecast silver reaching $54/oz by Q4 2027 as markets eventually price in Federal Reserve easing, with government debt emerging as a key price driver."
+    },
+    {
+     "id": "sunoil",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Argentina is securing market share as a top supplier to India, while Ukrainian and Moldovan suppliers quote steady FCA levels around EUR 0.39-0.58/kg."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (-1.0%): no market-moving news was reported for this period."
+    }
+   ]
+  },
+  {
    "at": "2026-12-25T23:22:17.259Z",
    "mode": "rules+ai",
    "findings": [
