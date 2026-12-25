@@ -295,7 +295,7 @@ async function news(n) {
   }
   if (n.cat === "congo") { for (const oc of ["congo", "cemac"]) { try { all.push(...(await officialNews(oc)).map(h => ({ ...h, cat: "congo" }))); } catch (e) { log.push("official: " + e.message); } } }
   const strict = !!SECTION[n.cat];
-  const fresh = all.filter(h => !JUNK.test(h.title || "") && (Date.now() - new Date(h.date)) / 36e5 <= (h.official ? 24 * 7 : n.cat === "lebanon" ? 96 : 48) && !isDRC(h.title + " " + (h.desc || "")));   // official notices stay a week   // nothing older than 48 hours; no DRC news
+  const fresh = all.filter(h => !JUNK.test(h.title || "") && !/\bundefined\b/i.test(h.title || "") && String(h.title || "").trim().split(/\s+/).length >= 5 && (Date.now() - new Date(h.date)) / 36e5 <= (h.official ? 24 * 7 : n.cat === "lebanon" ? 96 : 48) && !isDRC(h.title + " " + (h.desc || "")));   // official notices stay a week   // nothing older than 48 hours; no DRC news
   const rel = strict ? fresh.filter(h => sectionOk(n.cat, h.title) || (h.official && /Ministère des Finances|Impôts|BEAC|Dépêches/.test(h.source) && sectionOk(n.cat, "Congo " + h.title))) : fresh;   // v37: on-topic only; an official Congolese source counts as Congo news even when its title omits "Congo" (Beverages & packaging, CFO & treasury)
   if (strict) log.push(`${n.cat}: ${rel.length}/${all.length} on topic`);
   if (n.cat === "congo") log.push(`official: ${all.filter(h => h.official).length} found, ${rel.filter(h => h.official).length} recent; e.g. ${all.filter(h => h.official).slice(0, 3).map(h => h.date.slice(0, 10) + " " + h.title.slice(0, 50)).join(" | ")}`);
