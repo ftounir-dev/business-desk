@@ -206,7 +206,7 @@ const SC = ai || fallbackScript();
   SC.stories = S.map((st, i) => {
     const a = SC.stories && SC.stories[i]; if (!a || !a.text) return FB[i];
     const k1 = kw(st.title + " " + st.detail), k2 = kw(a.text); let hit = 0; for (const w of k2) if (k1.has(w)) hit++;
-    const own = hit >= Math.max(3, k2.size * 0.15);
+    const own = hit >= (String(st.detail || "").length > 40 ? Math.max(3, k2.size * 0.15) : Math.min(2, kw(st.title).size));   // a story with only a title shares fewer words
     const other = S.some((o, j) => { if (j === i) return false; const ko = kw(o.title); let h = 0; for (const w of kw(st.title)) if (ko.has(w)) h++; let h2 = 0; for (const w of ko) if (k2.has(w)) h2++; return h2 > hit && h2 >= 3; });
     if (!own || other) { console.log(`video: story ${i + 1} script did not match its story, using the plain text`); return { ...FB[i], broll: a.broll || "" }; }
     a.ok = true;
