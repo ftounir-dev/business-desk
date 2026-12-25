@@ -6,6 +6,7 @@
 // Wrong causes are corrected or removed; every finding is logged in data/audit.json and on the market (drivers.audit).
 import fs from "node:fs/promises";
 import path from "node:path";
+import { verdict } from "./sources.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const FILE = process.env.BD_AUDIT_FILE || path.join(ROOT, "data", "brief.json");
@@ -39,7 +40,7 @@ const moveDir = (d, m) => { const t = String(d.move || ""); if (/^\s*(up|rose|hi
 function arrays(d) {   // every list aligned with points, so a removal or flip stays in step in EN, FR and AR
   const L = [d.points];
   if (Array.isArray(d.points_fr)) L.push(d.points_fr);
-  for (const lg of ["fr", "ar"]) if (d.i18n && d.i18n[lg] && Array.isArray(d.i18n[lg].points)) L.push(d.i18n[lg].points);
+  for (const lg of ["fr", "ar"]) { if (d.i18n && d.i18n[lg] && Array.isArray(d.i18n[lg].points)) L.push(d.i18n[lg].points); if (d.i18n && d.i18n[lg] && Array.isArray(d.i18n[lg].hows)) L.push(d.i18n[lg].hows); }
   return L;
 }
 function drop(d, idx) { const L = arrays(d); for (const a of L) if (a !== d.points) a.splice(idx, 1); d.points.splice(idx, 1); }
@@ -74,6 +75,19 @@ function ruleAudit(m) {
     if ((p.dir === "up" && TXT_DOWN.test(t) && !TXT_UP.test(t)) || (p.dir === "down" && TXT_UP.test(t) && !TXT_DOWN.test(t))) { note(m.id, "the wording contradicts the direction (confusing for a reader)", "removed", t); drop(d, k); changed++; continue; }
     if (!p.how) note(m.id, "mechanism missing (how this moves the price is not explained)", "flagged", t);
   }
+  // verification: a cause is used only if a tier-1 source or two different outlets report it; the rest is set aside, labelled
+  const keepUnc = (d.unconfirmed || []).filter(u => u.at === NOW);
+  for (let k = d.points.length - 1; k >= 0; k--) {
+    const p = d.points[k], srcs = (p.src || []).map(n => ((d.heads || [])[n - 1] || {}).source).filter(Boolean), v = verdict(srcs);
+    p.verify = { level: v.level, by: v.by };
+    if (!v.ok) {
+      const tr = lg => { const X = d.i18n && d.i18n[lg]; return X ? { text: (X.points || [])[k] || "", how: (X.hows || [])[k] || "" } : null; };
+      keepUnc.push({ at: NOW, dir: p.dir, text: p.text, how: p.how || "", src: p.src, by: v.by, fr: Array.isArray(d.points_fr) && d.points_fr[k] ? { text: d.points_fr[k].text, how: d.points_fr[k].how || "" } : tr("fr"), ar: tr("ar") });
+      note(m.id, `not verified: only ${v.by.length ? v.by.join(", ") : "no source"} (needs a tier-1 source or two different outlets)`, "set aside as unconfirmed", p.text);
+      drop(d, k); changed++;
+    }
+  }
+  d.unconfirmed = keepUnc;
   // shares always add up to 100% of the pressure after removals
   { const tw = d.points.reduce((a, p) => a + (+p.w > 0 ? +p.w : 0), 0); if (tw > 0 && tw !== 100) { d.points.forEach(p => { p.w = Math.round((+p.w > 0 ? +p.w : 0) / tw * 100); }); } }
   // the causes must add up to the move that actually happened
@@ -82,7 +96,8 @@ function ruleAudit(m) {
     const opp = dir === "up" ? "down" : "up";
     const same = d.points.filter(p => p.dir === dir), other = d.points.filter(p => p.dir === opp);
     const ws = same.reduce((a, p) => a + (+p.w || 0), 0), wo = other.reduce((a, p) => a + (+p.w || 0), 0);
-    if (!same.length && d.points.length) { note(m.id, `no sourced cause explains the ${dir === "up" ? "rise" : "fall"}`, "flagged", d.move); d.unexplained = true; changed++; }
+    if (!d.points.length) { note(m.id, "no cause confirmed by reliable sources", "flagged", d.move); d.unexplained = true; changed++; }
+    else if (!same.length && d.points.length) { note(m.id, `no sourced cause explains the ${dir === "up" ? "rise" : "fall"}`, "flagged", d.move); d.unexplained = true; changed++; }
     else if (wo >= ws && wo > 0) {
       const f = 40 / wo, g = 60 / ws;   // the side that won keeps the larger share; the order inside each side is kept
       d.points.forEach(p => { p.w = Math.round((p.dir === dir ? +p.w * g : +p.w * f)); });
@@ -93,9 +108,9 @@ function ruleAudit(m) {
   // the one-line summary must agree with the audited causes
   const top = d.points.find(p => p.dir === dir) || (dir !== "up" && dir !== "down" ? d.points[0] : null);
   if (changed && !top && d.unexplained) {
-    d.en = `The news found does not reliably explain this ${dir === "up" ? "rise" : "fall"}; treat the reasons shown as partial.`;
-    d.fr = `Les informations trouvées n'expliquent pas de façon fiable cette ${dir === "up" ? "hausse" : "baisse"} ; les raisons indiquées sont partielles.`;
-    for (const lg of ["fr", "ar"]) if (d.i18n && d.i18n[lg]) d.i18n[lg].en = lg === "fr" ? d.fr : `الأخبار المتاحة لا تفسر هذا ${dir === "up" ? "الارتفاع" : "الانخفاض"} بشكل موثوق؛ الأسباب المعروضة جزئية.`;
+    d.en = `No cause of this ${dir === "up" ? "rise" : dir === "down" ? "fall" : "move"} is confirmed by reliable sources yet (a tier-1 source or two independent outlets).`;
+    d.fr = `Aucune cause de cette ${dir === "up" ? "hausse" : dir === "down" ? "baisse" : "évolution"} n'est encore confirmée par des sources fiables (une source de premier rang ou deux médias indépendants).`;
+    for (const lg of ["fr", "ar"]) if (d.i18n && d.i18n[lg]) d.i18n[lg].en = lg === "fr" ? d.fr : `لا يوجد حتى الآن سبب مؤكد لهذا ${dir === "up" ? "الارتفاع" : "الانخفاض"} من مصادر موثوقة (مصدر من الدرجة الأولى أو وسيلتان مستقلتان).`;
     note(m.id, "summary replaced: no reliable cause for the move", "updated", d.move);
   }
   if (changed && top) {

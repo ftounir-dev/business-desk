@@ -3,6 +3,7 @@
 // Env: ANTHROPIC_API_KEY, or free GEMINI_API_KEY / GROQ_API_KEY, or (OPENAI_API_KEY + OPENAI_MODEL). Optional: ANTHROPIC_MODEL. MOCK_DIR for offline tests.
 import fs from "node:fs/promises";
 import path from "node:path";
+import { verdict as srcVerdict, tierOf } from "./sources.mjs";
 import { assetHeadlineOk, sectionOk, isRepCongo, isDRC, readScore, sameStory, actorSwap, SECTION } from "./rules.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
@@ -789,9 +790,12 @@ for (const h of [...headlines].sort((a, b) => (b.score || 0) - (a.score || 0) ||
     const sharedNum = [...a.nums].some(x => b.nums.has(x) && x.length > 1);
     return small >= 3 && (common / small >= 0.6 || (sharedNum && common >= 3));
   });
-  if (dupOf >= 0) { dups++; continue; }
+  if (dupOf >= 0) { dups++; const k0 = kept[dupOf]; k0.also = [...new Set([...(k0.also || []), h.source].filter(x => x && x !== k0.source))].slice(0, 6); continue; }   // the same story from another outlet counts as confirmation
   kept.push(h); tk.push(a);
 }
+// Verification: a story is "verified" when an official body or tier-1 outlet reports it, or two different outlets do
+for (const h of kept) { const v = srcVerdict([h.source, ...(h.also || [])]); h.verify = { level: h.official && /Ministère|BEAC|COBAC|Impôts/i.test(h.source) ? "official" : v.level, by: v.by };
+  h.score = Math.max(0, Math.min(5, (h.score || 0) + (v.ok || h.verify.level === "official" ? 0.6 : tierOf(h.source) === 3 ? -0.8 : 0))); }
 headlines = headlines.filter(h => kept.includes(h) && !isDRC(txtOf(h) + " " + ((h.d && h.d.en) || h.desc || "")));   // no DRC news anywhere
 log.push(`dedupe: ${dups} duplicates removed, ${moved} re-filed by region`);
 

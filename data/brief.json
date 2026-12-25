@@ -230,7 +230,13 @@
        3
       ],
       "text": "The dollar fell against the euro as the EUR/USD exchange rate rose by 0.39%, directly strengthening the XAF due to its fixed euro peg.",
-      "how": "The CFA franc is fixed to the euro, so when the euro gains on the dollar, one dollar buys fewer CFA francs: dollar imports cost less in XAF."
+      "how": "The CFA franc is fixed to the euro, so when the euro gains on the dollar, one dollar buys fewer CFA francs: dollar imports cost less in XAF.",
+      "verify": {
+       "level": "tier1",
+       "by": [
+        "CME Group"
+       ]
+      }
      }
     ],
     "points_fr": [
@@ -399,10 +405,11 @@
      "at": "2026-12-25T19:32:38.466Z"
     },
     "audit": {
-     "at": "2026-12-25T20:07:13.526Z",
+     "at": "2026-12-25T20:13:52.278Z",
      "mode": "rules",
      "issues": 0
-    }
+    },
+    "unconfirmed": []
    }
   },
   {
@@ -1581,48 +1588,10 @@
     "chg": 0.3857598412424501,
     "move": "Down 5.8% over 3 months, from ~1.138 to 1.072",
     "move_fr": "En baisse de 5,8 % sur 3 mois, de ~1,138 à 1,072",
-    "points": [
-     {
-      "dir": "down",
-      "w": 60,
-      "src": [
-       4
-      ],
-      "text": "U.S. 10-year Treasury yields pushed back above 5.02%, reigniting selling pressure on the euro as dollar assets offered better returns.",
-      "how": "Higher US yields draw investors into dollar bonds; they sell euros to buy dollars, which pushes the euro down against the dollar."
-     },
-     {
-      "dir": "up",
-      "w": 40,
-      "src": [
-       1
-      ],
-      "text": "The European Central Bank kept the door open to further interest rate hikes in 2027, providing some underlying support to the euro.",
-      "how": "Higher euro-zone rates would make euro deposits and bonds pay more, so investors keep or buy euros, which supports its value."
-     }
-    ],
-    "points_fr": [
-     {
-      "dir": "down",
-      "w": 60,
-      "src": [
-       4
-      ],
-      "text": "Les rendements des bons du Trésor américain à 10 ans ont dépassé 5,02 %, relançant la pression vendeuse sur l'euro alors que les actifs en dollars offrent de meilleurs rendements.",
-      "how": "Des rendements américains plus élevés attirent les investisseurs vers les obligations en dollars : ils vendent des euros pour acheter des dollars, ce qui fait baisser l'euro."
-     },
-     {
-      "dir": "up",
-      "w": 40,
-      "src": [
-       1
-      ],
-      "text": "La Banque centrale européenne a laissé la porte ouverte à de nouvelles hausses de taux d'intérêt en 2027, offrant un soutien de fond à l'euro.",
-      "how": "Des taux plus élevés en zone euro rendraient les dépôts et obligations en euros plus rémunérateurs : les investisseurs gardent ou achètent des euros, ce qui le soutient."
-     }
-    ],
-    "en": "Resurgent dollar strength driven by high U.S. yields outweighed European Central Bank rate hike signals.",
-    "fr": "La vigueur persistante du dollar, soutenue par des rendements américains élevés, a lutté contre les signaux de hausses de taux de la BCE.",
+    "points": [],
+    "points_fr": [],
+    "en": "No cause of this fall is confirmed by reliable sources yet (a tier-1 source or two independent outlets).",
+    "fr": "Aucune cause de cette baisse n'est encore confirmée par des sources fiables (une source de premier rang ou deux médias indépendants).",
     "tags": [
      "EURUSD",
      "Treasury Yields"
@@ -1743,11 +1712,8 @@
     "i18n": {
      "fr": {
       "move": "En baisse de 5,8 % sur 3 mois, de ~1,138 à 1,072",
-      "en": "La vigueur persistante du dollar, portée par des rendements américains élevés, a eclipsé les signaux de hausse des taux de la Banque centrale européenne.",
-      "points": [
-       "Les rendements des bons du Trésor américain à 10 ans sont repassés au-dessus de 5,02 %, relançant la pression vendeuse sur l'euro alors que les actifs libellés en dollars offraient de meilleurs rendements.",
-       "La Banque centrale européenne a laissé la porte ouverte à de nouvelles hausses de taux d'intérêt en 2027, offrant un certain soutien de fond à l'euro."
-      ],
+      "en": "Aucune cause de cette baisse n'est encore confirmée par des sources fiables (une source de premier rang ou deux médias indépendants).",
+      "points": [],
       "corr": "Évolution corrélée au Brent (0,16) et à l'Or (0,09) sur 90 jours ; le mois dernier, cet actif a baissé de 1,9 % tandis que le Brent reculait de 0,7 % et que l'Or progressait de 2,4 %.",
       "tags": [
        "EURUSD",
@@ -1765,18 +1731,12 @@
       "reco_procurement": "Couvrir de manière proactive les commandes de matières premières libellées en USD avant une nouvelle faiblesse de l'euro.",
       "reco_finance": "Maintenir le budget de change du T1 ancré à 1.06 USD/EUR ; aucun réajustement immédiat des contrats en euros n'est requis.",
       "action": "",
-      "hows": [
-       "Des rendements américains plus élevés attirent les investisseurs vers les obligations en dollars : ils vendent des euros pour acheter des dollars, ce qui fait baisser l'euro.",
-       "Des taux plus élevés en zone euro rendraient les dépôts et obligations en euros plus rémunérateurs : les investisseurs gardent ou achètent des euros, ce qui le soutient."
-      ]
+      "hows": []
      },
      "ar": {
       "move": "انخفاض بنسبة 5.8% خلال 3 أشهر، من ~1.138 إلى 1.072",
-      "en": "أدى استمرار قوة الدولار المدفوعة بارتفاع العوائد الأمريكية إلى طغيان إشارات رفع أسعار الفائدة من البنك المركزي الأوروبي.",
-      "points": [
-       "ارتفعت عوائد سندات الخزانة الأمريكية لأجل 10 سنوات فوق 5.02%، مما أدى إلى تجدد ضغوط البيع على اليورو مع توفير الأصول المقومة بالدولار لعوائد أفضل.",
-       "أبقى البنك المركزي الأوروبي الباب مفتوحاً أمام مزيد من رفع أسعار الفائدة في عام 2027، مما يوفر بعض الدعم الأساسي لليورو."
-      ],
+      "en": "لا يوجد حتى الآن سبب مؤكد لهذا الانخفاض من مصادر موثوقة (مصدر من الدرجة الأولى أو وسيلتان مستقلتان).",
+      "points": [],
       "corr": "يتحرك مع خام برنت (0.16) والذهب (0.09) على مدى 90 يوماً؛ في الشهر الماضي انخفض هذا البند بنسبة 1.9% بينما انخفض برنت بنسبة 0.7% وارتفع الذهب بنسبة 2.4%.",
       "tags": [
        "EURUSD",
@@ -1794,18 +1754,58 @@
       "reco_procurement": "تحوط لطلبات المواد الخام المقومة بالدولار بشكل استباقي قبل أي ضعف إضافي لليورو.",
       "reco_finance": "إبقاء موازنة الصرف الأجنبي للربع الأول مثبتة عند 1.06 دولار/يورو؛ ولا حاجة لإعادة تسعير فورية لعقود اليورو.",
       "action": "",
-      "hows": [
-       "ارتفاع العوائد الأمريكية يجذب المستثمرين إلى السندات بالدولار، فيبيعون اليورو لشراء الدولار، ما يضغط على اليورو.",
-       "رفع الفائدة في منطقة اليورو يزيد عائد الودائع والسندات باليورو، فيحتفظ المستثمرون به أو يشترونه، ما يدعم قيمته."
-      ]
+      "hows": []
      },
      "at": "2026-12-25T19:32:38.466Z"
     },
     "audit": {
-     "at": "2026-12-25T20:07:13.526Z",
+     "at": "2026-12-25T20:13:52.278Z",
      "mode": "rules",
-     "issues": 0
-    }
+     "issues": 4
+    },
+    "unconfirmed": [
+     {
+      "at": "2026-12-25T20:13:52.278Z",
+      "dir": "up",
+      "text": "The European Central Bank kept the door open to further interest rate hikes in 2027, providing some underlying support to the euro.",
+      "how": "Higher euro-zone rates would make euro deposits and bonds pay more, so investors keep or buy euros, which supports its value.",
+      "src": [
+       1
+      ],
+      "by": [
+       "www.stonex.com"
+      ],
+      "fr": {
+       "text": "La Banque centrale européenne a laissé la porte ouverte à de nouvelles hausses de taux d'intérêt en 2027, offrant un soutien de fond à l'euro.",
+       "how": "Des taux plus élevés en zone euro rendraient les dépôts et obligations en euros plus rémunérateurs : les investisseurs gardent ou achètent des euros, ce qui le soutient."
+      },
+      "ar": {
+       "text": "أبقى البنك المركزي الأوروبي الباب مفتوحاً أمام مزيد من رفع أسعار الفائدة في عام 2027، مما يوفر بعض الدعم الأساسي لليورو.",
+       "how": "رفع الفائدة في منطقة اليورو يزيد عائد الودائع والسندات باليورو، فيحتفظ المستثمرون به أو يشترونه، ما يدعم قيمته."
+      }
+     },
+     {
+      "at": "2026-12-25T20:13:52.278Z",
+      "dir": "down",
+      "text": "U.S. 10-year Treasury yields pushed back above 5.02%, reigniting selling pressure on the euro as dollar assets offered better returns.",
+      "how": "Higher US yields draw investors into dollar bonds; they sell euros to buy dollars, which pushes the euro down against the dollar.",
+      "src": [
+       4
+      ],
+      "by": [
+       "BigGo Finance"
+      ],
+      "fr": {
+       "text": "Les rendements des bons du Trésor américain à 10 ans ont dépassé 5,02 %, relançant la pression vendeuse sur l'euro alors que les actifs en dollars offrent de meilleurs rendements.",
+       "how": "Des rendements américains plus élevés attirent les investisseurs vers les obligations en dollars : ils vendent des euros pour acheter des dollars, ce qui fait baisser l'euro."
+      },
+      "ar": {
+       "text": "ارتفعت عوائد سندات الخزانة الأمريكية لأجل 10 سنوات فوق 5.02%، مما أدى إلى تجدد ضغوط البيع على اليورو مع توفير الأصول المقومة بالدولار لعوائد أفضل.",
+       "how": "ارتفاع العوائد الأمريكية يجذب المستثمرين إلى السندات بالدولار، فيبيعون اليورو لشراء الدولار، ما يضغط على اليورو."
+      }
+     }
+    ],
+    "unexplained": true
    }
   },
   {
@@ -2982,34 +2982,22 @@
     "move_fr": "En baisse de 13 % sur 3 mois, de ~104 à 90,80 USD/bbl",
     "points": [
      {
-      "dir": "down",
-      "w": 70,
-      "src": [
-       4
-      ],
-      "text": "Prices slid nearly 3% after political leaders ruled out immediate military action against Iran, stripping away supply disruption fears.",
-      "how": "Fear of war near the Gulf adds a premium for possible supply losses; once strikes on Iran were ruled out, traders removed that premium and sold."
-     },
-     {
       "dir": "up",
-      "w": 30,
+      "w": 100,
       "src": [
        8
       ],
       "text": "Traders continued to selectively add back risk premiums amid ongoing regional Middle East attacks.",
-      "how": "Continued attacks keep some risk that oil shipments are disrupted, so some buyers still pay extra to secure supply, which cushions the fall."
+      "how": "Continued attacks keep some risk that oil shipments are disrupted, so some buyers still pay extra to secure supply, which cushions the fall.",
+      "verify": {
+       "level": "tier1",
+       "by": [
+        "WSJ"
+       ]
+      }
      }
     ],
     "points_fr": [
-     {
-      "dir": "down",
-      "w": 70,
-      "src": [
-       4
-      ],
-      "text": "Les prix ont chuté de près de 3 % après que des dirigeants politiques ont exclu une action militaire immédiate contre l'Iran, dissipant les craintes de perturbation de l'offre.",
-      "how": "La crainte d'une guerre près du Golfe ajoute une prime pour d'éventuelles pertes d'offre ; une fois les frappes sur l'Iran écartées, les opérateurs ont retiré cette prime et vendu."
-     },
      {
       "dir": "up",
       "w": 30,
@@ -3020,8 +3008,8 @@
       "how": "Les attaques continues maintiennent un risque de perturbation des livraisons : certains acheteurs paient encore une prime pour sécuriser l'offre, ce qui amortit la baisse."
      }
     ],
-    "en": "Prices dropped as easing geopolitical tensions with Iran reduced the Middle East risk premium.",
-    "fr": "Les prix ont chuté suite à la détente des tensions géopolitiques avec l'Iran, réduisant la prime de risque au Moyen-Orient.",
+    "en": "No cause of this fall is confirmed by reliable sources yet (a tier-1 source or two independent outlets).",
+    "fr": "Aucune cause de cette baisse n'est encore confirmée par des sources fiables (une source de premier rang ou deux médias indépendants).",
     "tags": [
      "Brent",
      "Geopolitics"
@@ -3142,9 +3130,8 @@
     "i18n": {
      "fr": {
       "move": "En baisse de 13 % sur 3 mois, de ~104 à 90,80 USD/bbl",
-      "en": "Les prix ont chuté suite à l'apaisement des tensions géopolitiques avec l'Iran, réduisant la prime de risque au Moyen-Orient.",
+      "en": "Aucune cause de cette baisse n'est encore confirmée par des sources fiables (une source de premier rang ou deux médias indépendants).",
       "points": [
-       "Les cours ont glissé de près de 3 % après que des dirigeants politiques ont écarter l'hypothèse d'une action militaire immédiate contre l'Iran, dissipant les craintes de perturbation de l'offre.",
        "Les opérateurs ont continué à réintégrer sélectivement des primes de risque sur fond d'attaques régionales persistantes au Moyen-Orient."
       ],
       "corr": "Évolution corrélée au WTI (0,85) sur 90 jours ; le mois dernier, cet actif a baissé de 0,7 % tandis que le WTI reculait de 1,4 % : le lien historique étroit s'est maintenu, les deux réagissant aux actualités de l'offre et de la géopolitique.",
@@ -3165,15 +3152,13 @@
       "reco_finance": "Intégrer la tendance baissière de l'énergie dans les hypothèses de coûts logistiques et de distribution du T1.",
       "action": "",
       "hows": [
-       "La crainte d'une guerre près du Golfe ajoute une prime pour d'éventuelles pertes d'offre ; une fois les frappes sur l'Iran écartées, les opérateurs ont retiré cette prime et vendu.",
        "Les attaques continues maintiennent un risque de perturbation des livraisons : certains acheteurs paient encore une prime pour sécuriser l'offre, ce qui amortit la baisse."
       ]
      },
      "ar": {
       "move": "انخفاض بنسبة 13% خلال 3 أشهر، من ~104 إلى 90.80 دولار/برميل",
-      "en": "انخفضت الأسعار مع تخفيف التوترات الجيوسياسية مع إيران مما قلل من علاوة المخاطر في الشرق الأوسط.",
+      "en": "لا يوجد حتى الآن سبب مؤكد لهذا الانخفاض من مصادر موثوقة (مصدر من الدرجة الأولى أو وسيلتان مستقلتان).",
       "points": [
-       "تراجعت الأسعار بنحو 3% بعد أن استبعد القادة السياسيون أي عمل عسكري فوري ضد إيران، مما أزال مخاوف تعطل الإمدادات.",
        "استمر المتداولون في إضافة علاوات المخاطر بشكل انتقائي وسط الهجمات الإقليمية المستمرة في الشرق الأوسط."
       ],
       "corr": "يتحرك بشكل وثيق مع خام غرب تكساس الوسيط (0.85) على مدى 90 يوماً؛ في الشهر الماضي انخفض هذا البند بنسبة 0.7% بينما انخفض خام غرب تكساس بنسبة 1.4%: حافظ الارتباط التاريخي القوي على تماسكه مع استجابة الاثنين لعناوين الإمدادات والسياسة.",
@@ -3194,17 +3179,39 @@
       "reco_finance": "إدخال اتجاهات الطاقة المتراجعة في افتراضات تكاليف الخدمات اللوجستية والتوزيع للربع الأول.",
       "action": "",
       "hows": [
-       "الخوف من حرب قرب الخليج يضيف علاوة تحسباً لانقطاع الإمدادات؛ وعند استبعاد ضرب إيران أزال المتعاملون هذه العلاوة وباعوا.",
        "استمرار الهجمات يبقي خطر تعطل الشحنات قائماً، فيدفع بعض المشترين علاوة لتأمين الإمدادات، ما يخفف الانخفاض."
       ]
      },
      "at": "2026-12-25T19:32:38.466Z"
     },
     "audit": {
-     "at": "2026-12-25T20:07:13.526Z",
+     "at": "2026-12-25T20:13:52.278Z",
      "mode": "rules",
-     "issues": 0
-    }
+     "issues": 3
+    },
+    "unconfirmed": [
+     {
+      "at": "2026-12-25T20:13:52.278Z",
+      "dir": "down",
+      "text": "Prices slid nearly 3% after political leaders ruled out immediate military action against Iran, stripping away supply disruption fears.",
+      "how": "Fear of war near the Gulf adds a premium for possible supply losses; once strikes on Iran were ruled out, traders removed that premium and sold.",
+      "src": [
+       4
+      ],
+      "by": [
+       "Sada Elbalad English"
+      ],
+      "fr": {
+       "text": "Les prix ont chuté de près de 3 % après que des dirigeants politiques ont exclu une action militaire immédiate contre l'Iran, dissipant les craintes de perturbation de l'offre.",
+       "how": "La crainte d'une guerre près du Golfe ajoute une prime pour d'éventuelles pertes d'offre ; une fois les frappes sur l'Iran écartées, les opérateurs ont retiré cette prime et vendu."
+      },
+      "ar": {
+       "text": "تراجعت الأسعار بنحو 3% بعد أن استبعد القادة السياسيون أي عمل عسكري فوري ضد إيران، مما أزال مخاوف تعطل الإمدادات.",
+       "how": "الخوف من حرب قرب الخليج يضيف علاوة تحسباً لانقطاع الإمدادات؛ وعند استبعاد ضرب إيران أزال المتعاملون هذه العلاوة وباعوا."
+      }
+     }
+    ],
+    "unexplained": true
    }
   },
   {
@@ -4386,22 +4393,19 @@
     "points": [
      {
       "dir": "down",
-      "w": 70,
+      "w": 100,
       "src": [
        4,
        5
       ],
       "text": "Prices settled lower after political decisions ruled out immediate military action against Iran, lowering perceived supply risks.",
-      "how": "Fear of war near the Gulf adds a premium for possible supply losses; once strikes on Iran were ruled out, traders removed that premium and sold."
-     },
-     {
-      "dir": "down",
-      "w": 30,
-      "src": [
-       7
-      ],
-      "text": "Rising U.S. crude inventories and job losses fueled underlying oversupply concerns, keeping pressure on values.",
-      "how": "Rising US stockpiles mean more oil than refiners need, and job losses point to weaker fuel demand; both leave sellers competing on price."
+      "how": "Fear of war near the Gulf adds a premium for possible supply losses; once strikes on Iran were ruled out, traders removed that premium and sold.",
+      "verify": {
+       "level": "tier1",
+       "by": [
+        "Reuters"
+       ]
+      }
      }
     ],
     "points_fr": [
@@ -4414,19 +4418,10 @@
       ],
       "text": "Les prix ont clôturé en baisse après que des décisions politiques ont écarté une action militaire immédiate contre l'Iran, réduisant les risques perçus sur l'offre.",
       "how": "La crainte d'une guerre près du Golfe ajoute une prime pour d'éventuelles pertes d'offre ; une fois les frappes sur l'Iran écartées, les opérateurs ont retiré cette prime et vendu."
-     },
-     {
-      "dir": "down",
-      "w": 30,
-      "src": [
-       7
-      ],
-      "text": "La hausse des stocks de brut américain et les pertes d'emplois ont alimenté les inquiétudes de surcapacité, maintenant la pression sur les cours.",
-      "how": "La hausse des stocks américains signifie plus de pétrole que les raffineurs n'en demandent, et les pertes d'emplois annoncent une demande de carburant plus faible : les vendeurs se font concurrence sur le prix."
      }
     ],
-    "en": "Futures declined as the removal of immediate military threats against Iran eased supply disruption fears.",
-    "fr": "Les contrats à terme ont reculé alors que la suppression des menaces militaires immédiates contre l'Iran a apaisé les craintes de rupture d'approvisionnement.",
+    "en": "Prices settled lower after political decisions ruled out immediate military action against Iran, lowering perceived supply risks.",
+    "fr": "Les prix ont clôturé en baisse après que des décisions politiques ont écarté une action militaire immédiate contre l'Iran, réduisant les risques perçus sur l'offre.",
     "tags": [
      "WTI",
      "Inventories"
@@ -4527,10 +4522,9 @@
     "i18n": {
      "fr": {
       "move": "En baisse de 12,4 % sur 3 mois, de ~92 à 80,93 USD/bbl",
-      "en": "Les contrats à terme ont reculé alors que la levée des menaces militaires immédiates contre l'Iran a apaisé les craintes de perturbations de l'offre.",
+      "en": "Les cours ont clôturé en baisse après que des décisions politiques ont exclu toute action militaire immédiate contre l'Iran, réduisant les risques perçus sur l'approvisionnement.",
       "points": [
-       "Les cours ont clôturé en baisse après que des décisions politiques ont exclu toute action militaire immédiate contre l'Iran, réduisant les risques perçus sur l'approvisionnement.",
-       "La hausse des stocks de brut américain et les pertes d'emplois ont alimenté les préoccupations sous-jacentes de surcapacité, maintenant la pression sur les cours."
+       "Les cours ont clôturé en baisse après que des décisions politiques ont exclu toute action militaire immédiate contre l'Iran, réduisant les risques perçus sur l'approvisionnement."
       ],
       "corr": "Évolution très corrélée au Brent (0,85) sur 90 jours ; le mois dernier, cet actif a baissé de 1,4 % contre -0,7 % pour le Brent, reflétant des réactions parallèles face à la réévaluation des risques au Moyen-Orient.",
       "tags": [
@@ -4550,16 +4544,14 @@
       "reco_finance": "Utiliser la trajectoire plus basse du WTI pour négocier des surcharges logistiques favorables avec les transporteurs régionaux.",
       "action": "",
       "hows": [
-       "La crainte d'une guerre près du Golfe ajoute une prime pour d'éventuelles pertes d'offre ; une fois les frappes sur l'Iran écartées, les opérateurs ont retiré cette prime et vendu.",
-       "La hausse des stocks américains signifie plus de pétrole que les raffineurs n'en demandent, et les pertes d'emplois annoncent une demande de carburant plus faible : les vendeurs se font concurrence sur le prix."
+       "La crainte d'une guerre près du Golfe ajoute une prime pour d'éventuelles pertes d'offre ; une fois les frappes sur l'Iran écartées, les opérateurs ont retiré cette prime et vendu."
       ]
      },
      "ar": {
       "move": "انخفاض بنسبة 12.4% خلال 3 أشهر، من ~92 إلى 80.93 دولار/برميل",
-      "en": "تراجعت العقود الآجلة مع إزالة التهديدات العسكرية الفورية ضد إيران مما خفف مخاوف تعطل الإمدادات.",
+      "en": "استقرت الأسعار على انخفاض بعد استبعاد القرارات السياسية لأي عمل عسكري فوري ضد إيران، مما قلل من مخاطر الإمداد المتوقعة.",
       "points": [
-       "استقرت الأسعار على انخفاض بعد استبعاد القرارات السياسية لأي عمل عسكري فوري ضد إيران، مما قلل من مخاطر الإمداد المتوقعة.",
-       "أدى ارتفاع مخزونات الخام الأمريكية وفقدان الوظائف إلى تغذية مخاوف تخمة المعروض الكامنة، مما حافظ على الضغط على الأسعار."
+       "استقرت الأسعار على انخفاض بعد استبعاد القرارات السياسية لأي عمل عسكري فوري ضد إيران، مما قلل من مخاطر الإمداد المتوقعة."
       ],
       "corr": "يتحرك بشكل وثيق مع برنت (0.85) على مدى 90 يوماً؛ في الشهر الماضي انخفض هذا البند بنسبة 1.4% مقابل -0.7% لبرنت، مما يعكس ردود فعل متوازية تجاه إعادة تقييم المخاطر في الشرق الأوسط.",
       "tags": [
@@ -4579,17 +4571,38 @@
       "reco_finance": "استخدام مسار خام غرب تكساس المنخفض للتفاوض على رسوم لوجستية تفضيلية مع شركات النقل الإقليمية.",
       "action": "",
       "hows": [
-       "الخوف من حرب قرب الخليج يضيف علاوة تحسباً لانقطاع الإمدادات؛ وعند استبعاد ضرب إيران أزال المتعاملون هذه العلاوة وباعوا.",
-       "ارتفاع المخزونات الأمريكية يعني نفطاً أكثر من حاجة المصافي، وفقدان الوظائف يشير إلى طلب أضعف على الوقود، فيتنافس البائعون بخفض السعر."
+       "الخوف من حرب قرب الخليج يضيف علاوة تحسباً لانقطاع الإمدادات؛ وعند استبعاد ضرب إيران أزال المتعاملون هذه العلاوة وباعوا."
       ]
      },
      "at": "2026-12-25T19:32:38.466Z"
     },
     "audit": {
-     "at": "2026-12-25T20:07:13.526Z",
+     "at": "2026-12-25T20:13:52.278Z",
      "mode": "rules",
-     "issues": 0
-    }
+     "issues": 2
+    },
+    "unconfirmed": [
+     {
+      "at": "2026-12-25T20:13:52.278Z",
+      "dir": "down",
+      "text": "Rising U.S. crude inventories and job losses fueled underlying oversupply concerns, keeping pressure on values.",
+      "how": "Rising US stockpiles mean more oil than refiners need, and job losses point to weaker fuel demand; both leave sellers competing on price.",
+      "src": [
+       7
+      ],
+      "by": [
+       "EnergyNow.com"
+      ],
+      "fr": {
+       "text": "La hausse des stocks de brut américain et les pertes d'emplois ont alimenté les inquiétudes de surcapacité, maintenant la pression sur les cours.",
+       "how": "La hausse des stocks américains signifie plus de pétrole que les raffineurs n'en demandent, et les pertes d'emplois annoncent une demande de carburant plus faible : les vendeurs se font concurrence sur le prix."
+      },
+      "ar": {
+       "text": "أدى ارتفاع مخزونات الخام الأمريكية وفقدان الوظائف إلى تغذية مخاوف تخمة المعروض الكامنة، مما حافظ على الضغط على الأسعار.",
+       "how": "ارتفاع المخزونات الأمريكية يعني نفطاً أكثر من حاجة المصافي، وفقدان الوظائف يشير إلى طلب أضعف على الوقود، فيتنافس البائعون بخفض السعر."
+      }
+     }
+    ]
    }
   },
   {
@@ -5768,30 +5781,10 @@
     "chg": 0.7765393455282599,
     "move": "Down 15.6% over 3 months, from ~4,321 to 3,646.70 USD/oz",
     "move_fr": "En baisse de 15,6 % sur 3 mois, de ~4 321 à 3 646,70 USD/oz",
-    "points": [
-     {
-      "dir": "up",
-      "w": 100,
-      "src": [
-       5
-      ],
-      "text": "Expectations among banks for a recovery in 2027 after a sharp annual decline provided some bargain-hunting support.",
-      "how": "After a large fall, banks expecting a 2027 recovery see gold as cheap; their buying adds demand and slows the decline."
-     }
-    ],
-    "points_fr": [
-     {
-      "dir": "up",
-      "w": 40,
-      "src": [
-       5
-      ],
-      "text": "Les anticipations des banques tablant sur une reprise en 2027 après une forte baisse annuelle ont offert un soutien lié aux achats à bon compte.",
-      "how": "Après une forte baisse, les banques qui anticipent une reprise en 2027 jugent l'or bon marché ; leurs achats ajoutent de la demande et freinent la chute."
-     }
-    ],
-    "en": "The news found does not reliably explain this fall; treat the reasons shown as partial.",
-    "fr": "Les informations trouvées n'expliquent pas de façon fiable cette baisse ; les raisons indiquées sont partielles.",
+    "points": [],
+    "points_fr": [],
+    "en": "No cause of this fall is confirmed by reliable sources yet (a tier-1 source or two independent outlets).",
+    "fr": "Aucune cause de cette baisse n'est encore confirmée par des sources fiables (une source de premier rang ou deux médias indépendants).",
     "tags": [
      "Gold",
      "Macro Data"
@@ -5912,10 +5905,8 @@
     "i18n": {
      "fr": {
       "move": "En baisse de 15,6 % sur 3 mois, de ~4 321 à 3 646,70 USD/oz",
-      "en": "Les informations trouvées n'expliquent pas de façon fiable cette baisse ; les raisons indiquées sont partielles.",
-      "points": [
-       "Les anticipations des banques tablant sur un rebond en 2027 après une forte baisse annuelle ont fourni un certain soutien aux achats à bon compte."
-      ],
+      "en": "Aucune cause de cette baisse n'est encore confirmée par des sources fiables (une source de premier rang ou deux médias indépendants).",
+      "points": [],
       "corr": "Évolution corrélée à l'Argent (0,89) sur 90 jours ; le mois dernier, cet actif a progressé de 2,4 % tandis que l'Argent montait de 4,1 % : le lien positif fort s'est maintenu, les métaux précieux évoluant de concert.",
       "tags": [
        "Or",
@@ -5933,16 +5924,12 @@
       "reco_procurement": "Non applicable aux activités de PGC (FMCG) ; à suivre comme indicateur général du sentiment macroéconomique.",
       "reco_finance": "Aucun impact direct sur le bilan ; utiliser la faiblesse de l'or comme indicateur de flux généraux d'aversion au risque vers le dollar.",
       "action": "",
-      "hows": [
-       "Après une forte baisse, les banques qui anticipent une reprise en 2027 jugent l'or bon marché ; leurs achats ajoutent de la demande et freinent la chute."
-      ]
+      "hows": []
      },
      "ar": {
       "move": "انخفاض بنسبة 15.6% خلال 3 أشهر، من ~4321 إلى 3646.70 دولار/أوقية",
-      "en": "الأخبار المتاحة لا تفسر هذا الانخفاض بشكل موثوق؛ الأسباب المعروضة جزئية.",
-      "points": [
-       "توقعات البنوك بتعافي الأسعار في عام 2027 بعد انخفاض سنوي حاد قدمت بعض الدعم لعمليات الشراء عند المستويات المنخفضة."
-      ],
+      "en": "لا يوجد حتى الآن سبب مؤكد لهذا الانخفاض من مصادر موثوقة (مصدر من الدرجة الأولى أو وسيلتان مستقلتان).",
+      "points": [],
       "corr": "يتحرك بشكل وثيق مع الفضة (0.89) على مدى 90 يوماً؛ في الشهر الماضي ارتفع هذا البند بنسبة 2.4% بينما ارتفعت الفضة بنسبة 4.1%: حافظ الارتباط الإيجابي القوي على تماسكه مع تحرك المعادن الثمينة معاً.",
       "tags": [
        "الذهب",
@@ -5960,18 +5947,38 @@
       "reco_procurement": "لا ينطبق على عمليات السلع الاستهلاكية السريعة؛ يجب مراقبته كمقياس عام لمعنويات الاقتصاد الكلي.",
       "reco_finance": "لا يوجد تأثير مباشر على الميزانية العمومية؛ استخدم ضعف الذهب كمؤشر على التدفقات الأوسع نحو الدولار هرباً من المخاطر.",
       "action": "",
-      "hows": [
-       "بعد هبوط كبير ترى البنوك التي تتوقع تعافياً في 2027 أن الذهب رخيص، فيضيف شراؤها طلباً ويبطئ التراجع."
-      ]
+      "hows": []
      },
      "at": "2026-12-25T19:32:38.466Z"
     },
     "unexplained": true,
     "audit": {
-     "at": "2026-12-25T20:07:13.526Z",
+     "at": "2026-12-25T20:13:52.278Z",
      "mode": "rules",
-     "issues": 2
-    }
+     "issues": 3
+    },
+    "unconfirmed": [
+     {
+      "at": "2026-12-25T20:13:52.278Z",
+      "dir": "up",
+      "text": "Expectations among banks for a recovery in 2027 after a sharp annual decline provided some bargain-hunting support.",
+      "how": "After a large fall, banks expecting a 2027 recovery see gold as cheap; their buying adds demand and slows the decline.",
+      "src": [
+       5
+      ],
+      "by": [
+       "Startup Fortune"
+      ],
+      "fr": {
+       "text": "Les anticipations des banques tablant sur une reprise en 2027 après une forte baisse annuelle ont offert un soutien lié aux achats à bon compte.",
+       "how": "Après une forte baisse, les banques qui anticipent une reprise en 2027 jugent l'or bon marché ; leurs achats ajoutent de la demande et freinent la chute."
+      },
+      "ar": {
+       "text": "توقعات البنوك بتعافي الأسعار في عام 2027 بعد انخفاض سنوي حاد قدمت بعض الدعم لعمليات الشراء عند المستويات المنخفضة.",
+       "how": "بعد هبوط كبير ترى البنوك التي تتوقع تعافياً في 2027 أن الذهب رخيص، فيضيف شراؤها طلباً ويبطئ التراجع."
+      }
+     }
+    ]
    }
   },
   {
@@ -7146,30 +7153,10 @@
     "chg": 2.3226677727120837,
     "move": "Down 34% over 3 months, from about 64 to 42.42",
     "move_fr": "En baisse de 34 % sur 3 mois, d'environ 64 à 42,42",
-    "points": [
-     {
-      "dir": "up",
-      "w": 100,
-      "src": [
-       9
-      ],
-      "text": "Prices rose slightly on the day as markets priced in future US Federal Reserve interest rate easing.",
-      "how": "Lower US interest rates cut the return on cash and bonds, which pay interest while silver does not, so silver becomes more attractive to hold."
-     }
-    ],
-    "points_fr": [
-     {
-      "dir": "up",
-      "w": 30,
-      "src": [
-       9
-      ],
-      "text": "Les prix ont légèrement augmenté sur la journée alors que les marchés ont intégré l'assouplissement futur des taux de la Réserve fédérale américaine.",
-      "how": "Des taux américains plus bas réduisent le rendement de la trésorerie et des obligations, qui rapportent des intérêts contrairement à l'argent : détenir de l'argent devient plus intéressant."
-     }
-    ],
-    "en": "The news found does not reliably explain this fall; treat the reasons shown as partial.",
-    "fr": "Les informations trouvées n'expliquent pas de façon fiable cette baisse ; les raisons indiquées sont partielles.",
+    "points": [],
+    "points_fr": [],
+    "en": "No cause of this fall is confirmed by reliable sources yet (a tier-1 source or two independent outlets).",
+    "fr": "Aucune cause de cette baisse n'est encore confirmée par des sources fiables (une source de premier rang ou deux médias indépendants).",
     "tags": [
      "supply deficit",
      "Fed easing"
@@ -7285,10 +7272,8 @@
     "i18n": {
      "fr": {
       "move": "En baisse de 34 % sur 3 mois, d'environ 64 à 42,42",
-      "en": "Les informations trouvées n'expliquent pas de façon fiable cette baisse ; les raisons indiquées sont partielles.",
-      "points": [
-       "Les prix ont légèrement augmenté sur la journée alors que les marchés intégraient une future baisse des taux d'intérêt de la Réserve fédérale américaine."
-      ],
+      "en": "Aucune cause de cette baisse n'est encore confirmée par des sources fiables (une source de premier rang ou deux médias indépendants).",
+      "points": [],
       "corr": "Évolution corrélée à celle de l'or (0,89), tous deux faisant face à des facteurs macroéconomiques changeants tels que la dette souveraine et l'assouplissement attendu des banques centrales.",
       "tags": [
        "déficit d'approvisionnement",
@@ -7305,16 +7290,12 @@
       "reco_procurement": "S/O pour les intrants PGC ; surveiller les métaux précieux uniquement pour le sentiment de risque macroéconomique global.",
       "reco_finance": "Aucun impact direct sur les activités de boissons ; surveiller les flux généraux de valeur refuge influençant l'USD.",
       "action": "",
-      "hows": [
-       "Des taux américains plus bas réduisent le rendement de la trésorerie et des obligations, qui rapportent des intérêts contrairement à l'argent : détenir de l'argent devient plus intéressant."
-      ]
+      "hows": []
      },
      "ar": {
       "move": "انخفاض بنسبة 34% خلال 3 أشهر، من حوالي 64 إلى 42.42",
-      "en": "الأخبار المتاحة لا تفسر هذا الانخفاض بشكل موثوق؛ الأسباب المعروضة جزئية.",
-      "points": [
-       "ارتفعت الأسعار قليلاً خلال اليوم مع تسعير الأسواق للتخفيضات المستقبلية المحتملة في أسعار الفائدة من قبل بنك الاحتياطي الفيدرالي الأمريكي."
-      ],
+      "en": "لا يوجد حتى الآن سبب مؤكد لهذا الانخفاض من مصادر موثوقة (مصدر من الدرجة الأولى أو وسيلتان مستقلتان).",
+      "points": [],
       "corr": " تتحرك ارتباطاً وثيقاً بالذهب (0.89)، وكلاهما يواجه محركات للاقتصاد الكلي تتطور باستمرار مثل الدين الحكومي والتيسير المتوقع من البنوك المركزية.",
       "tags": [
        "عجز الإمدادات",
@@ -7331,18 +7312,38 @@
       "reco_procurement": "لا ينطبق على مدخلات السلع الاستهلاكية السريعة؛ مراقبة المعادن الثمينة فقط لمعرفة معنويات المخاطر الكلية.",
       "reco_finance": "لا تأثير مباشر على عمليات المشروبات؛ مراقبة تدفقات الملاذ الآمن العامة التي تؤثر على الدولار الأمريكي.",
       "action": "",
-      "hows": [
-       "خفض الفائدة الأمريكية يقلل عائد النقد والسندات التي تدر فوائد بخلاف الفضة، فتصبح حيازة الفضة أكثر جاذبية."
-      ]
+      "hows": []
      },
      "at": "2026-12-25T19:32:53.305Z"
     },
     "unexplained": true,
     "audit": {
-     "at": "2026-12-25T20:07:13.526Z",
+     "at": "2026-12-25T20:13:52.278Z",
      "mode": "rules",
-     "issues": 2
-    }
+     "issues": 3
+    },
+    "unconfirmed": [
+     {
+      "at": "2026-12-25T20:13:52.278Z",
+      "dir": "up",
+      "text": "Prices rose slightly on the day as markets priced in future US Federal Reserve interest rate easing.",
+      "how": "Lower US interest rates cut the return on cash and bonds, which pay interest while silver does not, so silver becomes more attractive to hold.",
+      "src": [
+       9
+      ],
+      "by": [
+       "Kitco"
+      ],
+      "fr": {
+       "text": "Les prix ont légèrement augmenté sur la journée alors que les marchés ont intégré l'assouplissement futur des taux de la Réserve fédérale américaine.",
+       "how": "Des taux américains plus bas réduisent le rendement de la trésorerie et des obligations, qui rapportent des intérêts contrairement à l'argent : détenir de l'argent devient plus intéressant."
+      },
+      "ar": {
+       "text": "ارتفعت الأسعار قليلاً خلال اليوم مع تسعير الأسواق للتخفيضات المستقبلية المحتملة في أسعار الفائدة من قبل بنك الاحتياطي الفيدرالي الأمريكي.",
+       "how": "خفض الفائدة الأمريكية يقلل عائد النقد والسندات التي تدر فوائد بخلاف الفضة، فتصبح حيازة الفضة أكثر جاذبية."
+      }
+     }
+    ]
    }
   },
   {
@@ -7394,32 +7395,10 @@
     "chg": 0.14,
     "move": "Up 5.1% over a month, from about 5,423 to 5,699 USD/t",
     "move_fr": "En hausse de 5,1 % sur un mois, d'environ 5 423 à 5 699 USD/t",
-    "points": [
-     {
-      "dir": "up",
-      "w": 100,
-      "src": [
-       2,
-       10
-      ],
-      "text": "West African weather concerns and risks pushed prices higher, impacting chocolate manufacturing costs.",
-      "how": "Most cocoa comes from Côte d'Ivoire and Ghana; bad weather threatens the next harvest, so buyers pay more now to secure beans before supply shrinks."
-     }
-    ],
-    "points_fr": [
-     {
-      "dir": "up",
-      "w": 60,
-      "src": [
-       2,
-       10
-      ],
-      "text": "Les préoccupations météorologiques et les risques en Afrique de l'Ouest ont fait monter les prix, impactant les coûts de fabrication du chocolat.",
-      "how": "L'essentiel du cacao vient de Côte d'Ivoire et du Ghana ; la mauvaise météo menace la prochaine récolte, donc les acheteurs paient plus cher maintenant pour sécuriser les fèves."
-     }
-    ],
-    "en": "West African weather concerns and risks pushed prices higher, impacting chocolate manufacturing costs.",
-    "fr": "Les préoccupations météorologiques et les risques en Afrique de l'Ouest ont fait monter les prix, impactant les coûts de fabrication du chocolat.",
+    "points": [],
+    "points_fr": [],
+    "en": "No cause of this rise is confirmed by reliable sources yet (a tier-1 source or two independent outlets).",
+    "fr": "Aucune cause de cette hausse n'est encore confirmée par des sources fiables (une source de premier rang ou deux médias indépendants).",
     "tags": [
      "weather risks",
      "West Africa"
@@ -7522,10 +7501,8 @@
     "i18n": {
      "fr": {
       "move": "En hausse de 5,1 % sur un mois, d'environ 5 423 à 5 699 USD/t",
-      "en": "Les inquiétudes météorologiques et les risques en Afrique de l'Ouest ont poussé les prix à la hausse, impactant les coûts de fabrication du chocolat.",
-      "points": [
-       "Les inquiétudes météorologiques et les risques en Afrique de l'Ouest ont poussé les prix à la hausse, impactant les coûts de fabrication du chocolat."
-      ],
+      "en": "Aucune cause de cette hausse n'est encore confirmée par des sources fiables (une source de premier rang ou deux médias indépendants).",
+      "points": [],
       "corr": "",
       "tags": [
        "risques météorologiques",
@@ -7542,16 +7519,12 @@
       "reco_procurement": "Couvrir 4 à 6 semaines de production à venir ; éviter de s'engager excessivement à des sommets pluriannuels.",
       "reco_finance": "Intégrer la hausse des coûts des intrants dans la tarification des produits du T1 pour protéger les marges brutes.",
       "action": "",
-      "hows": [
-       "L'essentiel du cacao vient de Côte d'Ivoire et du Ghana ; la mauvaise météo menace la prochaine récolte, donc les acheteurs paient plus cher maintenant pour sécuriser les fèves."
-      ]
+      "hows": []
      },
      "ar": {
       "move": "ارتفاع بنسبة 5.1% خلال شهر، من حوالي 5,423 إلى 5,699 دولار/طن",
-      "en": "دفع المخاوف المتعلقة بالطقس والمخاطر في غرب إفريقيا الأسعار إلى الأعلى، مما أثر على تكاليف تصنيع الشوكولاتة.",
-      "points": [
-       "دفع المخاوف المتعلقة بالطقس والمخاطر في غرب إفريقيا الأسعار إلى الأعلى، مما أثر على تكاليف تصنيع الشوكولاتة."
-      ],
+      "en": "لا يوجد حتى الآن سبب مؤكد لهذا الارتفاع من مصادر موثوقة (مصدر من الدرجة الأولى أو وسيلتان مستقلتان).",
+      "points": [],
       "corr": "",
       "tags": [
        "مخاطر الطقس",
@@ -7568,17 +7541,39 @@
       "reco_procurement": "شراء تغطية لمدة 4-6 أسابيع للإنتاج القادم؛ وتجنب الإفراط في الالتزام عند أعلى مستويات في عدة سنوات.",
       "reco_finance": "إدخال تكاليف المدخلات الأعلى في تسعير منتجات الربع الأول لحماية هوامش الربح الإجمالية.",
       "action": "",
-      "hows": [
-       "معظم الكاكاو يأتي من ساحل العاج وغانا؛ والطقس السيئ يهدد المحصول القادم، فيدفع المشترون أكثر الآن لتأمين الحبوب قبل تراجع المعروض."
-      ]
+      "hows": []
      },
      "at": "2026-12-25T19:32:53.305Z"
     },
     "audit": {
-     "at": "2026-12-25T20:07:13.526Z",
+     "at": "2026-12-25T20:13:52.278Z",
      "mode": "rules",
-     "issues": 0
-    }
+     "issues": 3
+    },
+    "unconfirmed": [
+     {
+      "at": "2026-12-25T20:13:52.278Z",
+      "dir": "up",
+      "text": "West African weather concerns and risks pushed prices higher, impacting chocolate manufacturing costs.",
+      "how": "Most cocoa comes from Côte d'Ivoire and Ghana; bad weather threatens the next harvest, so buyers pay more now to secure beans before supply shrinks.",
+      "src": [
+       2,
+       10
+      ],
+      "by": [
+       "Barchart.com"
+      ],
+      "fr": {
+       "text": "Les préoccupations météorologiques et les risques en Afrique de l'Ouest ont fait monter les prix, impactant les coûts de fabrication du chocolat.",
+       "how": "L'essentiel du cacao vient de Côte d'Ivoire et du Ghana ; la mauvaise météo menace la prochaine récolte, donc les acheteurs paient plus cher maintenant pour sécuriser les fèves."
+      },
+      "ar": {
+       "text": "دفع المخاوف المتعلقة بالطقس والمخاطر في غرب إفريقيا الأسعار إلى الأعلى، مما أثر على تكاليف تصنيع الشوكولاتة.",
+       "how": "معظم الكاكاو يأتي من ساحل العاج وغانا؛ والطقس السيئ يهدد المحصول القادم، فيدفع المشترون أكثر الآن لتأمين الحبوب قبل تراجع المعروض."
+      }
+     }
+    ],
+    "unexplained": true
    }
   },
   {
@@ -8751,22 +8746,20 @@
     "points": [
      {
       "dir": "down",
-      "w": 60,
+      "w": 100,
       "src": [
        1,
        9
       ],
       "text": "Soybean oil prices followed downward pressure from crude oil markets, as biofuel feedstock links tied vegetable oil values to energy.",
-      "how": "Soybean oil is used to make biodiesel; when crude falls, biodiesel is less competitive, demand for soybean oil as fuel drops, and its price follows crude down."
-     },
-     {
-      "dir": "down",
-      "w": 40,
-      "src": [
-       8
-      ],
-      "text": "General grain and agricultural commodity price drops dragged soybean oil futures lower during pre-holiday trade.",
-      "how": "When grains and oilseeds fall broadly, soybeans themselves get cheaper, so crushers can sell the oil made from them for less."
+      "how": "Soybean oil is used to make biodiesel; when crude falls, biodiesel is less competitive, demand for soybean oil as fuel drops, and its price follows crude down.",
+      "verify": {
+       "level": "multi",
+       "by": [
+        "www.stonex.com",
+        "Yahoo Finance"
+       ]
+      }
      }
     ],
     "points_fr": [
@@ -8779,19 +8772,10 @@
       ],
       "text": "Les prix de l'huile de soja ont suivi la pression baissière des marchés pétroliers, les liens avec les biocarburants connectant la valeur des huiles végétales à l'énergie.",
       "how": "L'huile de soja sert à produire du biodiesel ; quand le brut baisse, le biodiesel est moins compétitif, la demande d'huile de soja comme carburant recule et son prix suit le brut."
-     },
-     {
-      "dir": "down",
-      "w": 40,
-      "src": [
-       8
-      ],
-      "text": "Les baisses générales des prix des céréales et des matières premières agricoles ont entraîné les contrats à terme sur l'huile de soja vers le bas lors des échanges pré-festifs.",
-      "how": "Quand céréales et oléagineux baissent dans l'ensemble, le soja lui-même devient moins cher, et les triturateurs peuvent vendre l'huile qui en est tirée à plus bas prix."
      }
     ],
-    "en": "Soybean oil fell significantly over three months as weaker crude oil markets reduced feedstock demand and grain prices softened.",
-    "fr": "L'huile de soja a chuté significativement sur trois mois alors que la faiblesse des marchés pétroliers a réduit la demande de matière première et que les prix des céréales ont fléchi.",
+    "en": "Soybean oil prices followed downward pressure from crude oil markets, as biofuel feedstock links tied vegetable oil values to energy.",
+    "fr": "Les prix de l'huile de soja ont suivi la pression baissière des marchés pétroliers, les liens avec les biocarburants connectant la valeur des huiles végétales à l'énergie.",
     "tags": [
      "crude oil linkage",
      "agricultural softening"
@@ -8919,10 +8903,9 @@
     "i18n": {
      "fr": {
       "move": "En baisse de 13,8 % sur 3 mois, d'environ 1 483 à 1 278,46 USD/t",
-      "en": "Soybean oil fell significantly over three months as weaker crude oil markets reduced feedstock demand and grain prices softened.",
+      "en": "Les prix de l'huile de soja ont suivi la pression à la baisse des marchés pétroliers, les liens avec les matières premières pour biocarburants rattachant la valeur des huiles végétales à celle de l'énergie.",
       "points": [
-       "Les prix de l'huile de soja ont suivi la pression à la baisse des marchés pétroliers, les liens avec les matières premières pour biocarburants rattachant la valeur des huiles végétales à celle de l'énergie.",
-       "Les baisses générales des prix des céréales et des matières premières agricoles ont entraîné les contrats à terme sur l'huile de soja vers le bas lors des échanges pré-festifs."
+       "Les prix de l'huile de soja ont suivi la pression à la baisse des marchés pétroliers, les liens avec les matières premières pour biocarburants rattachant la valeur des huiles végétales à celle de l'énergie."
       ],
       "corr": "Évolution liée au Brent (0,37) et à l'huile de palme (0,31) ; le mois dernier, l'huile de soja a légèrement baissé de 0,2 % tandis que l'huile de palme a progressé de 10,5 %, suivant les pressions plus larges du marché de l'énergie.",
       "tags": [
@@ -8941,16 +8924,14 @@
       "reco_finance": "Budgétiser les intrants du T1 de manière conservatrice en supposant une faiblesse continue des huiles agricoles liées au brut.",
       "action": "",
       "hows": [
-       "L'huile de soja sert à produire du biodiesel ; quand le brut baisse, le biodiesel est moins compétitif, la demande d'huile de soja comme carburant recule et son prix suit le brut.",
-       "Quand céréales et oléagineux baissent dans l'ensemble, le soja lui-même devient moins cher, et les triturateurs peuvent vendre l'huile qui en est tirée à plus bas prix."
+       "L'huile de soja sert à produire du biodiesel ; quand le brut baisse, le biodiesel est moins compétitif, la demande d'huile de soja comme carburant recule et son prix suit le brut."
       ]
      },
      "ar": {
       "move": "انخفاض بنسبة 13.8% خلال 3 أشهر، من حوالي 1,483 إلى 1,278.46 دولار/طن",
-      "en": "Soybean oil fell significantly over three months as weaker crude oil markets reduced feedstock demand and grain prices softened.",
+      "en": "اتبعت أسعار زيت الصويا الضغط النزولي من أسواق النفط الخام، حيث ربطت روابط مواد تغذية الوقود الحيوي قيم الزيوت النباتية بالطاقة.",
       "points": [
-       "اتبعت أسعار زيت الصويا الضغط النزولي من أسواق النفط الخام، حيث ربطت روابط مواد تغذية الوقود الحيوي قيم الزيوت النباتية بالطاقة.",
-       "أدت الانخفاضات العامة في أسعار الحبوب والسلع الزراعية إلى انخفاض العقود الآجلة لزيت الصويا خلال التداول الذي سبقب العطلات."
+       "اتبعت أسعار زيت الصويا الضغط النزولي من أسواق النفط الخام، حيث ربطت روابط مواد تغذية الوقود الحيوي قيم الزيوت النباتية بالطاقة."
       ],
       "corr": "تتحرك مع خام برنت (0.37) وزيت النخيل (0.31)؛ في الشهر الماضي تراجع زيت الصويا بنسبة 0.2% بينما ارتفع زيت النخيل بنسبة 10.5%، متبعة ضغوط سوق الطاقة الأوسع.",
       "tags": [
@@ -8969,17 +8950,38 @@
       "reco_finance": "إعداد ميزانية مواد التغذية للربع الأول بحذر بافتراض استمرار الضعف في الزيوت الزراعية المرتبطة بالخام.",
       "action": "",
       "hows": [
-       "يُستخدم زيت الصويا في إنتاج الديزل الحيوي؛ وعندما ينخفض النفط الخام يقل الطلب عليه كوقود، فيتبع سعره النفط نزولاً.",
-       "عندما تنخفض الحبوب والبذور الزيتية عموماً يرخص فول الصويا نفسه، فيستطيع المعاصرون بيع زيته بسعر أقل."
+       "يُستخدم زيت الصويا في إنتاج الديزل الحيوي؛ وعندما ينخفض النفط الخام يقل الطلب عليه كوقود، فيتبع سعره النفط نزولاً."
       ]
      },
      "at": "2026-12-25T19:32:53.305Z"
     },
     "audit": {
-     "at": "2026-12-25T20:07:13.526Z",
+     "at": "2026-12-25T20:13:52.278Z",
      "mode": "rules",
-     "issues": 0
-    }
+     "issues": 2
+    },
+    "unconfirmed": [
+     {
+      "at": "2026-12-25T20:13:52.278Z",
+      "dir": "down",
+      "text": "General grain and agricultural commodity price drops dragged soybean oil futures lower during pre-holiday trade.",
+      "how": "When grains and oilseeds fall broadly, soybeans themselves get cheaper, so crushers can sell the oil made from them for less.",
+      "src": [
+       8
+      ],
+      "by": [
+       "AgroLatam"
+      ],
+      "fr": {
+       "text": "Les baisses générales des prix des céréales et des matières premières agricoles ont entraîné les contrats à terme sur l'huile de soja vers le bas lors des échanges pré-festifs.",
+       "how": "Quand céréales et oléagineux baissent dans l'ensemble, le soja lui-même devient moins cher, et les triturateurs peuvent vendre l'huile qui en est tirée à plus bas prix."
+      },
+      "ar": {
+       "text": "أدت الانخفاضات العامة في أسعار الحبوب والسلع الزراعية إلى انخفاض العقود الآجلة لزيت الصويا خلال التداول الذي سبقب العطلات.",
+       "how": "عندما تنخفض الحبوب والبذور الزيتية عموماً يرخص فول الصويا نفسه، فيستطيع المعاصرون بيع زيته بسعر أقل."
+      }
+     }
+    ]
    }
   },
   {
@@ -9982,33 +9984,21 @@
     "points": [
      {
       "dir": "up",
-      "w": 56,
-      "src": [
-       6
-      ],
-      "text": "Anticipated higher biodiesel demand in Indonesia tightened supplies and supported prices looking toward 2027.",
-      "how": "Indonesia blends more palm oil into its diesel; that keeps more oil at home and leaves less to export, so buyers abroad must pay more."
-     },
-     {
-      "dir": "up",
-      "w": 44,
+      "w": 100,
       "src": [
        9
       ],
       "text": "Malaysian futures rose following the announcement of an upcoming Indonesian export verification fee.",
-      "how": "A new Indonesian fee raises the cost of exporting palm oil; buyers shift part of their demand to Malaysian oil, which lifts Malaysian prices."
+      "how": "A new Indonesian fee raises the cost of exporting palm oil; buyers shift part of their demand to Malaysian oil, which lifts Malaysian prices.",
+      "verify": {
+       "level": "tier1",
+       "by": [
+        "Oils & Fats International"
+       ]
+      }
      }
     ],
     "points_fr": [
-     {
-      "dir": "up",
-      "w": 45,
-      "src": [
-       6
-      ],
-      "text": "L'anticipation d'une demande accrue de biodiesel en Indonésie a resserré l'offre et soutenu les prix en perspective de 2027.",
-      "how": "L'Indonésie incorpore davantage d'huile de palme dans son diesel : plus d'huile reste sur place et moins est exportée, donc les acheteurs étrangers paient plus cher."
-     },
      {
       "dir": "up",
       "w": 35,
@@ -10019,8 +10009,8 @@
       "how": "Une nouvelle redevance indonésienne renchérit l'exportation d'huile de palme ; les acheteurs reportent une partie de leur demande sur l'huile malaisienne, dont le prix monte."
      }
     ],
-    "en": "Anticipated higher biodiesel demand in Indonesia tightened supplies and supported prices looking toward 2027.",
-    "fr": "L'anticipation d'une demande accrue de biodiesel en Indonésie a resserré l'offre et soutenu les prix en perspective de 2027.",
+    "en": "Malaysian futures rose following the announcement of an upcoming Indonesian export verification fee.",
+    "fr": "Les contrats malaisiens ont augmenté suite à l'annonce d'une future taxe de vérification des exportations indonésiennes.",
     "tags": [
      "biodiesel demand",
      "export fees"
@@ -10148,9 +10138,8 @@
     "i18n": {
      "fr": {
       "move": "En hausse de 11,9 % sur un mois, d'environ 1 017 à 1 138 USD/t",
-      "en": "L'anticipation d'une demande accrue de biodiesel en Indonésie a resserré l'offre et soutenu les prix en perspective de 2027.",
+      "en": "Les contrats à terme malaisiens ont progressé à la suite de l'annonce d'une taxe de vérification à l'exportation imminente en Indonésie.",
       "points": [
-       "L'anticipation d'une demande accrue de biodiesel en Indonésie a resserré l'offre et soutenu les prix en perspective de 2027.",
        "Les contrats à terme malaisiens ont progressé à la suite de l'annonce d'une taxe de vérification à l'exportation imminente en Indonésie."
       ],
       "corr": "Évolution liée à l'huile de soja (0,31) et au Brent (0,33) ; le mois dernier, l'huile de palme a progressé de 10,5 % tandis que l'huile de soja a reculé de 0,2 %, se découplant alors que les moteurs du biodiesel et de la politique d'exportation ont pris le relais.",
@@ -10170,15 +10159,13 @@
       "reco_finance": "Budgétiser l'huile de palme à 1 130 USD/t ; surveiller l'impact de la parité USD/EUR sur les coûts d'importation.",
       "action": "",
       "hows": [
-       "L'Indonésie incorpore davantage d'huile de palme dans son diesel : plus d'huile reste sur place et moins est exportée, donc les acheteurs étrangers paient plus cher.",
        "Une nouvelle redevance indonésienne renchérit l'exportation d'huile de palme ; les acheteurs reportent une partie de leur demande sur l'huile malaisienne, dont le prix monte."
       ]
      },
      "ar": {
       "move": "ارتفاع بنسبة 11.9% خلال شهر، من حوالي 1,017 إلى 1,138 دولار/طن",
-      "en": "أدى توقع زيادة الطلب على وقود الديزل الحيوي في إندونيسيا إلى تشديد الإمدادات ودعم الأسعار بالنظر إلى عام 2027.",
+      "en": "ارتفعت العقود الآجلة في ماليزيا عقب الإعلان عن رسوم تحقق من التصدير قادمة في إندونيسيا.",
       "points": [
-       "أدى توقع زيادة الطلب على وقود الديزل الحيوي في إندونيسيا إلى تشديد الإمدادات ودعم الأسعار بالنظر إلى عام 2027.",
        "ارتفعت العقود الآجلة في ماليزيا عقب الإعلان عن رسوم تحقق من التصدير قادمة في إندونيسيا."
       ],
       "corr": "تتحرك مع زيت الصويا (0.31) وخام برنت (0.33)؛ في الشهر الماضي ارتفع زيت النخيل بنسبة 10.5% بينما انخفض زيت الصويا بنسبة 0.2%، منفصلين حيث تولى وقود الديزل الحيوي ومحركات سياسات التصدير زمام الأمور.",
@@ -10198,17 +10185,38 @@
       "reco_finance": "إعداد ميزانية زيت النخيل عند 1,130 دولار/طن؛ ومراقبة تأثير الدولار/اليورو على تكاليف الاستيراد.",
       "action": "",
       "hows": [
-       "تخلط إندونيسيا مزيداً من زيت النخيل في الديزل، فيبقى زيت أكثر محلياً ويقل التصدير، فيدفع المشترون في الخارج أكثر.",
        "رسم إندونيسي جديد يرفع كلفة تصدير زيت النخيل، فينقل المشترون جزءاً من طلبهم إلى الزيت الماليزي، فيرتفع سعره."
       ]
      },
      "at": "2026-12-25T19:32:53.305Z"
     },
     "audit": {
-     "at": "2026-12-25T20:07:13.526Z",
+     "at": "2026-12-25T20:13:52.278Z",
      "mode": "rules",
-     "issues": 0
-    }
+     "issues": 2
+    },
+    "unconfirmed": [
+     {
+      "at": "2026-12-25T20:13:52.278Z",
+      "dir": "up",
+      "text": "Anticipated higher biodiesel demand in Indonesia tightened supplies and supported prices looking toward 2027.",
+      "how": "Indonesia blends more palm oil into its diesel; that keeps more oil at home and leaves less to export, so buyers abroad must pay more.",
+      "src": [
+       6
+      ],
+      "by": [
+       "BioEnergy Times"
+      ],
+      "fr": {
+       "text": "L'anticipation d'une demande accrue de biodiesel en Indonésie a resserré l'offre et soutenu les prix en perspective de 2027.",
+       "how": "L'Indonésie incorpore davantage d'huile de palme dans son diesel : plus d'huile reste sur place et moins est exportée, donc les acheteurs étrangers paient plus cher."
+      },
+      "ar": {
+       "text": "أدى توقع زيادة الطلب على وقود الديزل الحيوي في إندونيسيا إلى تشديد الإمدادات ودعم الأسعار بالنظر إلى عام 2027.",
+       "how": "تخلط إندونيسيا مزيداً من زيت النخيل في الديزل، فيبقى زيت أكثر محلياً ويقل التصدير، فيدفع المشترون في الخارج أكثر."
+      }
+     }
+    ]
    }
   },
   {
@@ -11218,34 +11226,22 @@
     "move_fr": "En baisse de 7 % sur un mois, d'environ 1 502 à 1 396,9 USD/t",
     "points": [
      {
-      "dir": "down",
-      "w": 60,
-      "src": [
-       3
-      ],
-      "text": "Trade flows shifted as Argentina replaced the Black Sea region as India's top sunflower oil supplier.",
-      "how": "India is the largest buyer of sunflower oil; when it switches to Argentine oil, Black Sea sellers lose orders and must cut prices to find other buyers."
-     },
-     {
       "dir": "up",
-      "w": 40,
+      "w": 100,
       "src": [
        5
       ],
       "text": "Ukrainian sunflowerseed product exports fell due to reduced crushing activity caused by Russian attacks.",
-      "how": "Ukraine is the largest exporter; attacks on crushing plants mean less oil produced and shipped, so buyers compete for fewer cargoes, which supports prices."
+      "how": "Ukraine is the largest exporter; attacks on crushing plants mean less oil produced and shipped, so buyers compete for fewer cargoes, which supports prices.",
+      "verify": {
+       "level": "tier1",
+       "by": [
+        "Oils & Fats International"
+       ]
+      }
      }
     ],
     "points_fr": [
-     {
-      "dir": "up",
-      "w": 50,
-      "src": [
-       5
-      ],
-      "text": "Les exportations ukrainiennes de produits à base de tournesol ont chuté en raison de la réduction de l'activité de broyage provoquée par les attaques russes.",
-      "how": "L'Inde est le premier acheteur d'huile de tournesol ; quand elle se tourne vers l'huile argentine, les vendeurs de la mer Noire perdent des commandes et doivent baisser leurs prix pour trouver d'autres acheteurs."
-     },
      {
       "dir": "up",
       "w": 30,
@@ -11256,8 +11252,8 @@
       "how": "L'Ukraine est le premier exportateur ; les attaques contre les usines de trituration réduisent la production et les expéditions, et les acheteurs se disputent moins de cargaisons, ce qui soutient les prix."
      }
     ],
-    "en": "Trade flows shifted as Argentina replaced the Black Sea region as India's top sunflower oil supplier.",
-    "fr": "Les exportations ukrainiennes de produits à base de tournesol ont chuté en raison de la réduction de l'activité de broyage provoquée par les attaques russes.",
+    "en": "No cause of this fall is confirmed by reliable sources yet (a tier-1 source or two independent outlets).",
+    "fr": "Aucune cause de cette baisse n'est encore confirmée par des sources fiables (une source de premier rang ou deux médias indépendants).",
     "tags": [
      "Black Sea disruption",
      "crushing reduction"
@@ -11385,9 +11381,8 @@
     "i18n": {
      "fr": {
       "move": "En baisse de 7 % sur un mois, d'environ 1 502 à 1 396,9 USD/t",
-      "en": "Les exportations de produits à base de graines de tournesol ukrainiennes ont chuté en raison de la réduction de l'activité de trituration causée par les attaques russes.",
+      "en": "Aucune cause de cette baisse n'est encore confirmée par des sources fiables (une source de premier rang ou deux médias indépendants).",
       "points": [
-       "Les exportations de produits à base de graines de tournesol ukrainiennes ont chuté en raison de la réduction de l'activité de trituration causée par les attaques russes.",
        "Les flux commerciaux ont évolué, l'Argentine remplaçant la région de la mer Noire comme principal fournisseur d'huile de tournesol de l'Inde."
       ],
       "corr": "Évolution indépendante de l'huile de palme (0,18) et de l'huile de soja (-0,1) ; le mois dernier, l'huile de tournesol a chuté de 7 % tandis que l'huile de palme a bondi de 10,9 %, les évolutions de l'offre en mer Noire et les problèmes de trituration créant une dynamique de prix distincte.",
@@ -11407,15 +11402,13 @@
       "reco_finance": "Retarder les couvertures à terme agressives ; profiter de l'assouplissement des tendances des huiles comestibles pour alléger les marges.",
       "action": "",
       "hows": [
-       "L'Inde est le premier acheteur d'huile de tournesol ; quand elle se tourne vers l'huile argentine, les vendeurs de la mer Noire perdent des commandes et doivent baisser leurs prix pour trouver d'autres acheteurs.",
        "L'Ukraine est le premier exportateur ; les attaques contre les usines de trituration réduisent la production et les expéditions, et les acheteurs se disputent moins de cargaisons, ce qui soutient les prix."
       ]
      },
      "ar": {
       "move": "انخفاض بنسبة 7% خلال شهر، من حوالي 1,502 إلى 1,396.9 دولار/طن",
-      "en": "انخفضت صادرات المنتجات المصنوعة من بذور دوار الشمس الأوكرانية بسبب انخفاض نشاط العصر الناتج عن الهجمات الروسية.",
+      "en": "لا يوجد حتى الآن سبب مؤكد لهذا الانخفاض من مصادر موثوقة (مصدر من الدرجة الأولى أو وسيلتان مستقلتان).",
       "points": [
-       "انخفضت صادرات المنتجات المصنوعة من بذور دوار الشمس الأوكرانية بسبب انخفاض نشاط العصر الناتج عن الهجمات الروسية.",
        "تحولت التدفقات التجارية حيث استبدلت الأرجنتين منطقة البحر الأسود كأكبر مورد لزيت دوار الشمس في الهند."
       ],
       "corr": "تتحرك بشكل مستقل عن زيت النخيل (0.18) وزيت الصويا (-0.1)؛ في الشهر الماضي انخفض زيت دوار الشمس بنسبة 7% بينما قفز زيت النخيل بنسبة 10.9%، حيث أدت تحولات إمدادات البحر الأسود ومشاكل العصر إلى خلق ديناميكية تسعير منفصلة.",
@@ -11435,17 +11428,39 @@
       "reco_finance": "تأخير التثبيت الآجل العدواني؛ والاستفادة من تخفيف اتجاهات الزيوت النباتية لتخفيف الهوامش.",
       "action": "",
       "hows": [
-       "الهند أكبر مشترٍ لزيت دوار الشمس؛ وعندما تتحول إلى الزيت الأرجنتيني يخسر بائعو البحر الأسود طلبيات ويضطرون لخفض الأسعار لإيجاد مشترين آخرين.",
        "أوكرانيا أكبر مُصدّر؛ والهجمات على مصانع العصر تقلل الإنتاج والشحن، فيتنافس المشترون على شحنات أقل، ما يدعم الأسعار."
       ]
      },
      "at": "2026-12-25T19:32:53.305Z"
     },
     "audit": {
-     "at": "2026-12-25T20:07:13.526Z",
+     "at": "2026-12-25T20:13:52.278Z",
      "mode": "rules",
-     "issues": 0
-    }
+     "issues": 3
+    },
+    "unconfirmed": [
+     {
+      "at": "2026-12-25T20:13:52.278Z",
+      "dir": "down",
+      "text": "Trade flows shifted as Argentina replaced the Black Sea region as India's top sunflower oil supplier.",
+      "how": "India is the largest buyer of sunflower oil; when it switches to Argentine oil, Black Sea sellers lose orders and must cut prices to find other buyers.",
+      "src": [
+       3
+      ],
+      "by": [
+       "ChemAnalyst"
+      ],
+      "fr": {
+       "text": "Les exportations ukrainiennes de produits à base de tournesol ont chuté en raison de la réduction de l'activité de broyage provoquée par les attaques russes.",
+       "how": "L'Inde est le premier acheteur d'huile de tournesol ; quand elle se tourne vers l'huile argentine, les vendeurs de la mer Noire perdent des commandes et doivent baisser leurs prix pour trouver d'autres acheteurs."
+      },
+      "ar": {
+       "text": "انخفضت صادرات المنتجات المصنوعة من بذور دوار الشمس الأوكرانية بسبب انخفاض نشاط العصر الناتج عن الهجمات الروسية.",
+       "how": "الهند أكبر مشترٍ لزيت دوار الشمس؛ وعندما تتحول إلى الزيت الأرجنتيني يخسر بائعو البحر الأسود طلبيات ويضطرون لخفض الأسعار لإيجاد مشترين آخرين."
+      }
+     }
+    ],
+    "unexplained": true
    }
   },
   {
@@ -11500,48 +11515,10 @@
     "chg": -0.10370754472387445,
     "move": "Down 1% over one week, from about 1,033 to 1,022 USD/t",
     "move_fr": "En baisse de 1% sur une semaine, d'environ 1 033 à 1 022 USD/t",
-    "points": [
-     {
-      "dir": "down",
-      "w": 60,
-      "src": [
-       7
-      ],
-      "text": "PE and resin prices flattened as market buyers weighed risks and uncertainties heading into 2027, pressuring spot values.",
-      "how": "When buyers expect uncertainty they buy only what they need now; fewer orders leave producers with stock, so they lower spot prices."
-     },
-     {
-      "dir": "down",
-      "w": 40,
-      "src": [
-       2
-      ],
-      "text": "Developed countries launched a record number of safeguard investigations and China-targeted curbs, creating broader export and demand uncertainty.",
-      "how": "Trade curbs aimed at China make it harder for Chinese producers to export; resin that cannot leave China stays on the local market and pushes prices down."
-     }
-    ],
-    "points_fr": [
-     {
-      "dir": "down",
-      "w": 60,
-      "src": [
-       7
-      ],
-      "text": "Les prix du PE et des résines se sont stabilisés alors que les acheteurs ont évalué les risques pour 2027, exerçant une pression sur les valeurs au comptant.",
-      "how": "Face à l'incertitude, les acheteurs n'achètent que le strict nécessaire ; avec moins de commandes, les producteurs ont du stock et baissent les prix spot."
-     },
-     {
-      "dir": "down",
-      "w": 40,
-      "src": [
-       2
-      ],
-      "text": "Les pays développés ont lancé un nombre record d'enquêtes de sauvegarde et de restrictions ciblées sur la Chine, créant une incertitude accrue sur les exportations.",
-      "how": "Les restrictions visant la Chine compliquent les exportations des producteurs chinois ; la résine qui ne peut pas sortir reste sur le marché local et fait baisser les prix."
-     }
-    ],
-    "en": "Resin prices eased slightly as buyers weighed risks heading into 2027 amid global trade friction.",
-    "fr": "Les prix des résines ont légèrement baissé alors que les acheteurs pesaient les risques pour 2027 sur fond de tensions commerciales mondiales.",
+    "points": [],
+    "points_fr": [],
+    "en": "No cause of this fall is confirmed by reliable sources yet (a tier-1 source or two independent outlets).",
+    "fr": "Aucune cause de cette baisse n'est encore confirmée par des sources fiables (une source de premier rang ou deux médias indépendants).",
     "tags": [
      "Trade Risks",
      "Resin Demand"
@@ -11632,11 +11609,8 @@
     "i18n": {
      "fr": {
       "move": "En baisse de 1% sur une semaine, d'environ 1 033 à 1 022 USD/t",
-      "en": "Resin prices eased slightly as buyers weighed risks heading into 2027 amid global trade friction.",
-      "points": [
-       "Les prix du PE et des résines se sont stabilisés alors que les acheteurs évaluent les risques et les incertitudes à l'approche de 2027, exerçant une pression sur les cours au comptant.",
-       "Les pays développés ont lancé un nombre record d'enquêtes de sauvegarde et de mesures ciblées contre la Chine, créant une incertitude accrue sur les exportations et la demande."
-      ],
+      "en": "Aucune cause de cette baisse n'est encore confirmée par des sources fiables (une source de premier rang ou deux médias indépendants).",
+      "points": [],
       "corr": "",
       "tags": [
        "Risques commerciaux",
@@ -11653,18 +11627,12 @@
       "reco_procurement": "Acheter au compte-gouttes pour 2 semaines ; attendre que les prix testent 1 000 USD/t avant de sécuriser les volumes du T1.",
       "reco_finance": "Budgétiser les importations de PET chinois à 1 025 USD/t ; surveiller les hausses des coûts de fret liées aux perturbations en mer Rouge.",
       "action": "",
-      "hows": [
-       "Face à l'incertitude, les acheteurs n'achètent que le strict nécessaire ; avec moins de commandes, les producteurs ont du stock et baissent les prix spot.",
-       "Les restrictions visant la Chine compliquent les exportations des producteurs chinois ; la résine qui ne peut pas sortir reste sur le marché local et fait baisser les prix."
-      ]
+      "hows": []
      },
      "ar": {
       "move": "انخفض بنسبة 1% على مدار أسبوع، من حوالي 1,033 إلى 1,022 دولار/طن",
-      "en": "Resin prices eased slightly as buyers weighed risks heading into 2027 amid global trade friction.",
-      "points": [
-       "استقرت أسعار البولي إيثيلين والراتنجات بينما وزن المشترون المخاطر وعدم اليقين قبيل عام 2027، مما شكل ضغطاً على القيم الفورية.",
-       "أطلقت الدول المتقدمة عدداً قياسياً من تحقيقات الحماية والقيود الموجهة ضد الصين، مما خلق حالة من عدم اليقين بشأن الصادرات والطلب بشكل عام."
-      ],
+      "en": "لا يوجد حتى الآن سبب مؤكد لهذا الانخفاض من مصادر موثوقة (مصدر من الدرجة الأولى أو وسيلتان مستقلتان).",
+      "points": [],
       "corr": "",
       "tags": [
        "المخاطر التجارية",
@@ -11681,18 +11649,58 @@
       "reco_procurement": "الشراء حسب الحاجة الفورية لمدة أسبوعين؛ وانتظار اختبار الأسعار لمستوى 1,000 دولار/طن قبل تأمين حجم الربع الأول.",
       "reco_finance": "إعداد الموازنة لواردات PET الصينية عند 1,025 دولار/طن؛ ومراقبة طفرات تكاليف الشحن الناتجة عن اضطرابات البحر الأحمر.",
       "action": "",
-      "hows": [
-       "عند توقع الغموض يشتري المشترون حاجتهم الفورية فقط، فتتراكم المخزونات لدى المنتجين فيخفضون الأسعار الفورية.",
-       "القيود التجارية على الصين تصعّب التصدير على المنتجين الصينيين، فتبقى الراتنجات في السوق المحلية وتضغط على الأسعار."
-      ]
+      "hows": []
      },
      "at": "2026-12-25T19:33:07.193Z"
     },
     "audit": {
-     "at": "2026-12-25T20:07:13.526Z",
+     "at": "2026-12-25T20:13:52.278Z",
      "mode": "rules",
-     "issues": 0
-    }
+     "issues": 4
+    },
+    "unconfirmed": [
+     {
+      "at": "2026-12-25T20:13:52.278Z",
+      "dir": "down",
+      "text": "Developed countries launched a record number of safeguard investigations and China-targeted curbs, creating broader export and demand uncertainty.",
+      "how": "Trade curbs aimed at China make it harder for Chinese producers to export; resin that cannot leave China stays on the local market and pushes prices down.",
+      "src": [
+       2
+      ],
+      "by": [
+       "BigGo Finance"
+      ],
+      "fr": {
+       "text": "Les pays développés ont lancé un nombre record d'enquêtes de sauvegarde et de restrictions ciblées sur la Chine, créant une incertitude accrue sur les exportations.",
+       "how": "Les restrictions visant la Chine compliquent les exportations des producteurs chinois ; la résine qui ne peut pas sortir reste sur le marché local et fait baisser les prix."
+      },
+      "ar": {
+       "text": "أطلقت الدول المتقدمة عدداً قياسياً من تحقيقات الحماية والقيود الموجهة ضد الصين، مما خلق حالة من عدم اليقين بشأن الصادرات والطلب بشكل عام.",
+       "how": "القيود التجارية على الصين تصعّب التصدير على المنتجين الصينيين، فتبقى الراتنجات في السوق المحلية وتضغط على الأسعار."
+      }
+     },
+     {
+      "at": "2026-12-25T20:13:52.278Z",
+      "dir": "down",
+      "text": "PE and resin prices flattened as market buyers weighed risks and uncertainties heading into 2027, pressuring spot values.",
+      "how": "When buyers expect uncertainty they buy only what they need now; fewer orders leave producers with stock, so they lower spot prices.",
+      "src": [
+       7
+      ],
+      "by": [
+       "Plastics News"
+      ],
+      "fr": {
+       "text": "Les prix du PE et des résines se sont stabilisés alors que les acheteurs ont évalué les risques pour 2027, exerçant une pression sur les valeurs au comptant.",
+       "how": "Face à l'incertitude, les acheteurs n'achètent que le strict nécessaire ; avec moins de commandes, les producteurs ont du stock et baissent les prix spot."
+      },
+      "ar": {
+       "text": "استقرت أسعار البولي إيثيلين والراتنجات بينما وزن المشترون المخاطر وعدم اليقين قبيل عام 2027، مما شكل ضغطاً على القيم الفورية.",
+       "how": "عند توقع الغموض يشتري المشترون حاجتهم الفورية فقط، فتتراكم المخزونات لدى المنتجين فيخفضون الأسعار الفورية."
+      }
+     }
+    ],
+    "unexplained": true
    }
   },
   {
@@ -11719,48 +11727,10 @@
     "chg": -2.564102564102564,
     "move": "Down 2.56% in a single day, settling at 1,140 USD/t",
     "move_fr": "En baisse de 2,56% en une seule journée, s'établissant à 1 140 USD/t",
-    "points": [
-     {
-      "dir": "down",
-      "w": 60,
-      "src": [
-       6
-      ],
-      "text": "European PET spot prices fell due to seasonal demand weakness, dragging down broader export sentiment.",
-      "how": "Europe buys less PET in winter; with fewer European orders, Asian exporters compete harder for the remaining buyers and cut their offers."
-     },
-     {
-      "dir": "down",
-      "w": 40,
-      "src": [
-       3
-      ],
-      "text": "Resin buyers weighed risks heading into 2027, keeping procurement flat and pushing spot prices down.",
-      "how": "Cautious buyers delay purchases; producers facing fewer orders cut spot prices to keep their plants running."
-     }
-    ],
-    "points_fr": [
-     {
-      "dir": "down",
-      "w": 60,
-      "src": [
-       6
-      ],
-      "text": "Les prix au comptant du PET en Europe ont baissé en raison de la faiblesse saisonnière de la demande, entraînant le sentiment à l'exportation.",
-      "how": "L'Europe achète moins de PET en hiver ; avec moins de commandes européennes, les exportateurs asiatiques se disputent les acheteurs restants et baissent leurs offres."
-     },
-     {
-      "dir": "down",
-      "w": 40,
-      "src": [
-       3
-      ],
-      "text": "Les acheteurs de résine ont pesé les risques pour 2027, maintenant les achats à un niveau stable et poussant les prix au comptant à la baisse.",
-      "how": "Prudents, les acheteurs retardent leurs achats ; face à moins de commandes, les producteurs baissent les prix spot pour faire tourner leurs usines."
-     }
-    ],
-    "en": "Spot values softened as European demand showed seasonal weakness and buyers assessed risk factors.",
-    "fr": "Les valeurs au comptant ont faibli alors que la demande européenne montrait une faiblesse saisonnière et que les acheteurs évaluaient les facteurs de risque.",
+    "points": [],
+    "points_fr": [],
+    "en": "No cause of this fall is confirmed by reliable sources yet (a tier-1 source or two independent outlets).",
+    "fr": "Aucune cause de cette baisse n'est encore confirmée par des sources fiables (une source de premier rang ou deux médias indépendants).",
     "tags": [
      "Seasonal Demand",
      "Resin Risk"
@@ -11839,11 +11809,8 @@
     "i18n": {
      "fr": {
       "move": "En baisse de 2,56% en une seule journée, s'établissant à 1 140 USD/t",
-      "en": "Spot values softened as European demand showed seasonal weakness and buyers assessed risk factors.",
-      "points": [
-       "Les prix au comptant du PET en Europe ont chuté en raison de la faiblesse de la demande saisonnière, entraînant dans leur sillage le sentiment général à l'exportation.",
-       "Les acheteurs de résine ont pesé les risques à l'approche de 2027, maintenant les achats au strict minimum et poussant les prix au comptant à la baisse."
-      ],
+      "en": "Aucune cause de cette baisse n'est encore confirmée par des sources fiables (une source de premier rang ou deux médias indépendants).",
+      "points": [],
       "corr": "",
       "tags": [
        "Demande saisonnière",
@@ -11860,18 +11827,12 @@
       "reco_procurement": "Couvrir 4 semaines de besoins en résine d'Asie de l'Est aux niveaux actuels proches de 1 130 USD/t.",
       "reco_finance": "Maintenir la liquidité en devises pour les règlements en USD ; la volatilité du fret reste le principal risque sur le coût rendu.",
       "action": "",
-      "hows": [
-       "L'Europe achète moins de PET en hiver ; avec moins de commandes européennes, les exportateurs asiatiques se disputent les acheteurs restants et baissent leurs offres.",
-       "Prudents, les acheteurs retardent leurs achats ; face à moins de commandes, les producteurs baissent les prix spot pour faire tourner leurs usines."
-      ]
+      "hows": []
      },
      "ar": {
       "move": "انخفض بنسبة 2.56% في يوم واحد، ليستقر عند 1,140 دولار/طن",
-      "en": "Spot values softened as European demand showed seasonal weakness and buyers assessed risk factors.",
-      "points": [
-       "انخفضت الأسعار الفورية لـ PET في أوروبا بسبب ضعف الطلب الموسمي، مما أدى إلى سحب معنويات التصدير الأوسع نطاقاً نحو الانخفاض.",
-       "درس مشترو الراتنجات المخاطر المتجهة نحو عام 2027، مما حافظ على ثبات المشتريات ودفع الأسعار الفورية للأسفل."
-      ],
+      "en": "لا يوجد حتى الآن سبب مؤكد لهذا الانخفاض من مصادر موثوقة (مصدر من الدرجة الأولى أو وسيلتان مستقلتان).",
+      "points": [],
       "corr": "",
       "tags": [
        "الطلب الموسمي",
@@ -11888,18 +11849,58 @@
       "reco_procurement": "تغطية احتياجات 4 أسابيع من راتنجات شرق آسيا عند الانخفاضات الحالية قرب 1,130 دولار/طن.",
       "reco_finance": "الحفاظ على السيولة بالعملات الأجنبية تسويات الدولار الأمريكي؛ وتظل تقلبات الشحن المخاطر الرئيسي على التكلفة الواصلة.",
       "action": "",
-      "hows": [
-       "تشتري أوروبا كميات أقل من البولي إيثيلين تيريفثالات في الشتاء، فيتنافس المصدرون الآسيويون على المشترين المتبقين ويخفضون عروضهم.",
-       "المشترون الحذرون يؤجلون الشراء، فيخفض المنتجون الأسعار الفورية لإبقاء مصانعهم تعمل."
-      ]
+      "hows": []
      },
      "at": "2026-12-25T19:33:07.193Z"
     },
     "audit": {
-     "at": "2026-12-25T20:07:13.526Z",
+     "at": "2026-12-25T20:13:52.278Z",
      "mode": "rules",
-     "issues": 0
-    }
+     "issues": 4
+    },
+    "unconfirmed": [
+     {
+      "at": "2026-12-25T20:13:52.278Z",
+      "dir": "down",
+      "text": "Resin buyers weighed risks heading into 2027, keeping procurement flat and pushing spot prices down.",
+      "how": "Cautious buyers delay purchases; producers facing fewer orders cut spot prices to keep their plants running.",
+      "src": [
+       3
+      ],
+      "by": [
+       "Plastics News"
+      ],
+      "fr": {
+       "text": "Les acheteurs de résine ont pesé les risques pour 2027, maintenant les achats à un niveau stable et poussant les prix au comptant à la baisse.",
+       "how": "Prudents, les acheteurs retardent leurs achats ; face à moins de commandes, les producteurs baissent les prix spot pour faire tourner leurs usines."
+      },
+      "ar": {
+       "text": "درس مشترو الراتنجات المخاطر المتجهة نحو عام 2027، مما حافظ على ثبات المشتريات ودفع الأسعار الفورية للأسفل.",
+       "how": "المشترون الحذرون يؤجلون الشراء، فيخفض المنتجون الأسعار الفورية لإبقاء مصانعهم تعمل."
+      }
+     },
+     {
+      "at": "2026-12-25T20:13:52.278Z",
+      "dir": "down",
+      "text": "European PET spot prices fell due to seasonal demand weakness, dragging down broader export sentiment.",
+      "how": "Europe buys less PET in winter; with fewer European orders, Asian exporters compete harder for the remaining buyers and cut their offers.",
+      "src": [
+       6
+      ],
+      "by": [
+       "Polymerupdate"
+      ],
+      "fr": {
+       "text": "Les prix au comptant du PET en Europe ont baissé en raison de la faiblesse saisonnière de la demande, entraînant le sentiment à l'exportation.",
+       "how": "L'Europe achète moins de PET en hiver ; avec moins de commandes européennes, les exportateurs asiatiques se disputent les acheteurs restants et baissent leurs offres."
+      },
+      "ar": {
+       "text": "انخفضت الأسعار الفورية لـ PET في أوروبا بسبب ضعف الطلب الموسمي، مما أدى إلى سحب معنويات التصدير الأوسع نطاقاً نحو الانخفاض.",
+       "how": "تشتري أوروبا كميات أقل من البولي إيثيلين تيريفثالات في الشتاء، فيتنافس المصدرون الآسيويون على المشترين المتبقين ويخفضون عروضهم."
+      }
+     }
+    ],
+    "unexplained": true
    }
   },
   {
@@ -11926,28 +11927,8 @@
     "chg": -0.7194244604316548,
     "move": "Flat over the past week at around 1,479 USD/t",
     "move_fr": "Stable sur la semaine écoulée autour de 1 479 USD/t",
-    "points": [
-     {
-      "dir": "down",
-      "w": 100,
-      "src": [
-       3
-      ],
-      "text": "Resin buyers kept purchasing flat as they weighed risks heading into 2027, preventing upward price momentum.",
-      "how": "With buyers purchasing only what they need, there is no extra demand that would allow European producers to raise prices."
-     }
-    ],
-    "points_fr": [
-     {
-      "dir": "down",
-      "w": 60,
-      "src": [
-       3
-      ],
-      "text": "Les acheteurs de résine ont maintenu des achats stables en pesant les risques pour 2027, empêchant toute dynamique haussière.",
-      "how": "Les acheteurs n'achetant que le nécessaire, il n'y a pas de demande supplémentaire qui permettrait aux producteurs européens d'augmenter leurs prix."
-     }
-    ],
+    "points": [],
+    "points_fr": [],
     "en": "Resin buyers kept purchasing flat as they weighed risks heading into 2027, preventing upward price momentum.",
     "fr": "Les acheteurs de résine ont maintenu des achats stables en pesant les risques pour 2027, empêchant toute dynamique haussière.",
     "tags": [
@@ -12035,9 +12016,7 @@
      "fr": {
       "move": "Stable sur la semaine écoulée autour de 1 479 USD/t",
       "en": "Les acheteurs de résine ont maintenu leurs achats stables en soupesant les risques à l'approche de 2027, freinant toute dynamique haussière des prix.",
-      "points": [
-       "Les acheteurs de résine ont maintenu leurs achats stables en soupesant les risques à l'approche de 2027, freinant toute dynamique haussière des prix."
-      ],
+      "points": [],
       "corr": "",
       "tags": [
        "Marché européen",
@@ -12054,16 +12033,12 @@
       "reco_procurement": "Bloquer dès à présent 6 semaines de couverture en qualité européenne pour se prémunir contre les pics de demande printaniers.",
       "reco_finance": "Privilégier les flux de trésorerie en EUR pour les fournisseurs européens ; la parité EUR/XAF protège le coût en monnaie locale.",
       "action": "",
-      "hows": [
-       "Les acheteurs n'achetant que le nécessaire, il n'y a pas de demande supplémentaire qui permettrait aux producteurs européens d'augmenter leurs prix."
-      ]
+      "hows": []
      },
      "ar": {
       "move": "استقر على مدار الأسبوع الماضي عند حوالي 1,479 دولار/طن",
       "en": "أبقى مشترو الراتنجات على مشترياتهم ثابتة أثناء قيامهم بوزن المخاطر المتجهة نحو عام 2027، مما يمنع الزخم الصعودي للأسعار.",
-      "points": [
-       "أبقى مشترو الراتنجات على مشترياتهم ثابتة أثناء قيامهم بوزن المخاطر المتجهة نحو عام 2027، مما يمنع الزخم الصعودي للأسعار."
-      ],
+      "points": [],
       "corr": "",
       "tags": [
        "السوق الأوروبي",
@@ -12080,17 +12055,37 @@
       "reco_procurement": "تثبيت تغطية لمدة 6 أسابيع من الدرجة الأوروبية الآن للتحوط ضد طفرات الطلب الربيعي.",
       "reco_finance": "الحفاظ على التدفقات النقدية باليورو للموردين الأوروبيين؛ تكافؤ اليورو/الفرنك الإفريقي يحمي تكلفة العملة المحلية.",
       "action": "",
-      "hows": [
-       "مع شراء المشترين حاجتهم فقط، لا يوجد طلب إضافي يسمح للمنتجين الأوروبيين برفع الأسعار."
-      ]
+      "hows": []
      },
      "at": "2026-12-25T19:33:07.193Z"
     },
     "audit": {
-     "at": "2026-12-25T20:07:13.526Z",
+     "at": "2026-12-25T20:13:52.278Z",
      "mode": "rules",
-     "issues": 0
-    }
+     "issues": 1
+    },
+    "unconfirmed": [
+     {
+      "at": "2026-12-25T20:13:52.278Z",
+      "dir": "down",
+      "text": "Resin buyers kept purchasing flat as they weighed risks heading into 2027, preventing upward price momentum.",
+      "how": "With buyers purchasing only what they need, there is no extra demand that would allow European producers to raise prices.",
+      "src": [
+       3
+      ],
+      "by": [
+       "Plastics News"
+      ],
+      "fr": {
+       "text": "Les acheteurs de résine ont maintenu des achats stables en pesant les risques pour 2027, empêchant toute dynamique haussière.",
+       "how": "Les acheteurs n'achetant que le nécessaire, il n'y a pas de demande supplémentaire qui permettrait aux producteurs européens d'augmenter leurs prix."
+      },
+      "ar": {
+       "text": "أبقى مشترو الراتنجات على مشترياتهم ثابتة أثناء قيامهم بوزن المخاطر المتجهة نحو عام 2027، مما يمنع الزخم الصعودي للأسعار.",
+       "how": "مع شراء المشترين حاجتهم فقط، لا يوجد طلب إضافي يسمح للمنتجين الأوروبيين برفع الأسعار."
+      }
+     }
+    ]
    }
   }
  ],
@@ -17153,10 +17148,10 @@
   }
  },
  "audit": {
-  "at": "2026-12-25T20:07:13.526Z",
+  "at": "2026-12-25T20:13:52.278Z",
   "mode": "rules",
-  "checked": 21,
-  "findings": 4
+  "checked": 6,
+  "findings": 34
  },
  "prices_at": "2026-12-25T20:13:40.980Z"
 }

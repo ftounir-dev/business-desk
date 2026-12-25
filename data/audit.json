@@ -1,6 +1,216 @@
 {
  "runs": [
   {
+   "at": "2026-12-25T20:13:52.278Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "eurusd",
+     "rule": "not verified: only www.stonex.com (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "The European Central Bank kept the door open to further interest rate hikes in 2027, providing some underlying support to the euro."
+    },
+    {
+     "id": "eurusd",
+     "rule": "not verified: only BigGo Finance (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "U.S. 10-year Treasury yields pushed back above 5.02%, reigniting selling pressure on the euro as dollar assets offered better returns."
+    },
+    {
+     "id": "eurusd",
+     "rule": "no cause confirmed by reliable sources",
+     "action": "flagged",
+     "text": "Down 5.8% over 3 months, from ~1.138 to 1.072"
+    },
+    {
+     "id": "eurusd",
+     "rule": "summary replaced: no reliable cause for the move",
+     "action": "updated",
+     "text": "Down 5.8% over 3 months, from ~1.138 to 1.072"
+    },
+    {
+     "id": "brent",
+     "rule": "not verified: only Sada Elbalad English (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Prices slid nearly 3% after political leaders ruled out immediate military action against Iran, stripping away supply disruption fears."
+    },
+    {
+     "id": "brent",
+     "rule": "no sourced cause explains the fall",
+     "action": "flagged",
+     "text": "Down 13% over 3 months, from ~104 to 90.80 USD/bbl"
+    },
+    {
+     "id": "brent",
+     "rule": "summary replaced: no reliable cause for the move",
+     "action": "updated",
+     "text": "Down 13% over 3 months, from ~104 to 90.80 USD/bbl"
+    },
+    {
+     "id": "wti",
+     "rule": "not verified: only EnergyNow.com (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Rising U.S. crude inventories and job losses fueled underlying oversupply concerns, keeping pressure on values."
+    },
+    {
+     "id": "wti",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Prices settled lower after political decisions ruled out immediate military action against Iran, lowering perceived supply risks."
+    },
+    {
+     "id": "gold",
+     "rule": "not verified: only Startup Fortune (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Expectations among banks for a recovery in 2027 after a sharp annual decline provided some bargain-hunting support."
+    },
+    {
+     "id": "gold",
+     "rule": "no cause confirmed by reliable sources",
+     "action": "flagged",
+     "text": "Down 15.6% over 3 months, from ~4,321 to 3,646.70 USD/oz"
+    },
+    {
+     "id": "gold",
+     "rule": "summary replaced: no reliable cause for the move",
+     "action": "updated",
+     "text": "Down 15.6% over 3 months, from ~4,321 to 3,646.70 USD/oz"
+    },
+    {
+     "id": "silver",
+     "rule": "not verified: only Kitco (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Prices rose slightly on the day as markets priced in future US Federal Reserve interest rate easing."
+    },
+    {
+     "id": "silver",
+     "rule": "no cause confirmed by reliable sources",
+     "action": "flagged",
+     "text": "Down 34% over 3 months, from about 64 to 42.42"
+    },
+    {
+     "id": "silver",
+     "rule": "summary replaced: no reliable cause for the move",
+     "action": "updated",
+     "text": "Down 34% over 3 months, from about 64 to 42.42"
+    },
+    {
+     "id": "cocoa",
+     "rule": "not verified: only Barchart.com (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "West African weather concerns and risks pushed prices higher, impacting chocolate manufacturing costs."
+    },
+    {
+     "id": "cocoa",
+     "rule": "no cause confirmed by reliable sources",
+     "action": "flagged",
+     "text": "Up 5.1% over a month, from about 5,423 to 5,699 USD/t"
+    },
+    {
+     "id": "cocoa",
+     "rule": "summary replaced: no reliable cause for the move",
+     "action": "updated",
+     "text": "Up 5.1% over a month, from about 5,423 to 5,699 USD/t"
+    },
+    {
+     "id": "soyoil",
+     "rule": "not verified: only AgroLatam (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "General grain and agricultural commodity price drops dragged soybean oil futures lower during pre-holiday trade."
+    },
+    {
+     "id": "soyoil",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Soybean oil prices followed downward pressure from crude oil markets, as biofuel feedstock links tied vegetable oil values to energy."
+    },
+    {
+     "id": "palmoil",
+     "rule": "not verified: only BioEnergy Times (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Anticipated higher biodiesel demand in Indonesia tightened supplies and supported prices looking toward 2027."
+    },
+    {
+     "id": "palmoil",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Malaysian futures rose following the announcement of an upcoming Indonesian export verification fee."
+    },
+    {
+     "id": "sunoil",
+     "rule": "not verified: only ChemAnalyst (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Trade flows shifted as Argentina replaced the Black Sea region as India's top sunflower oil supplier."
+    },
+    {
+     "id": "sunoil",
+     "rule": "no sourced cause explains the fall",
+     "action": "flagged",
+     "text": "Down 7% over a month, from about 1,502 to 1,396.9 USD/t"
+    },
+    {
+     "id": "sunoil",
+     "rule": "summary replaced: no reliable cause for the move",
+     "action": "updated",
+     "text": "Down 7% over a month, from about 1,502 to 1,396.9 USD/t"
+    },
+    {
+     "id": "pet_cn",
+     "rule": "not verified: only BigGo Finance (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Developed countries launched a record number of safeguard investigations and China-targeted curbs, creating broader export and demand uncertainty."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "not verified: only Plastics News (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "PE and resin prices flattened as market buyers weighed risks and uncertainties heading into 2027, pressuring spot values."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "no cause confirmed by reliable sources",
+     "action": "flagged",
+     "text": "Down 1% over one week, from about 1,033 to 1,022 USD/t"
+    },
+    {
+     "id": "pet_cn",
+     "rule": "summary replaced: no reliable cause for the move",
+     "action": "updated",
+     "text": "Down 1% over one week, from about 1,033 to 1,022 USD/t"
+    },
+    {
+     "id": "pet_fea",
+     "rule": "not verified: only Plastics News (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Resin buyers weighed risks heading into 2027, keeping procurement flat and pushing spot prices down."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "not verified: only Polymerupdate (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "European PET spot prices fell due to seasonal demand weakness, dragging down broader export sentiment."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "no cause confirmed by reliable sources",
+     "action": "flagged",
+     "text": "Down 2.56% in a single day, settling at 1,140 USD/t"
+    },
+    {
+     "id": "pet_fea",
+     "rule": "summary replaced: no reliable cause for the move",
+     "action": "updated",
+     "text": "Down 2.56% in a single day, settling at 1,140 USD/t"
+    },
+    {
+     "id": "pet_eu",
+     "rule": "not verified: only Plastics News (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Resin buyers kept purchasing flat as they weighed risks heading into 2027, preventing upward price momentum."
+    }
+   ]
+  },
+  {
    "at": "2026-12-25T20:07:13.526Z",
    "mode": "rules",
    "findings": [

@@ -6,6 +6,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { execSync } from "node:child_process";
+import { tierOf, TOP_SITES } from "./sources.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const FILE = path.join(ROOT, "data", "brief.json");
@@ -33,7 +34,7 @@ const ids = Object.keys(DQ).filter(id => item(B, id));
 const prev = Object.fromEntries(ids.map(id => [id, item(P, id) && item(P, id).drivers]).filter(([, d]) => d));
 
 const force = process.argv.includes("--force");
-const stale = force || ids.some(id => { const p = prev[id], m = item(B, id); return !p || !p.outlook || p.points === undefined || p.corr_data === undefined || !p.i18n || !p.i18n.ar || (p.points.length && (!p.points[0].src || p.points[0].w === undefined || !p.points[0].how)) || (p.outlook.short && p.outlook.short.base === undefined) || !p.outlook.reco || /XAF depreciat|depreciation of the XAF|weaker XAF/i.test(JSON.stringify(p.outlook.reco)) || Date.now() - new Date(p.at || 0) > 6 * 36e5 || (p.chg != null && Math.abs((m.change_pct || 0) - p.chg) > 1); });
+const stale = force || ids.some(id => { const p = prev[id], m = item(B, id); return !p || p.srcv !== 2 || !p.outlook || p.points === undefined || p.corr_data === undefined || !p.i18n || !p.i18n.ar || (p.points.length && (!p.points[0].src || p.points[0].w === undefined || !p.points[0].how)) || (p.outlook.short && p.outlook.short.base === undefined) || !p.outlook.reco || /XAF depreciat|depreciation of the XAF|weaker XAF/i.test(JSON.stringify(p.outlook.reco)) || Date.now() - new Date(p.at || 0) > 6 * 36e5 || (p.chg != null && Math.abs((m.change_pct || 0) - p.chg) > 1); });
 if (!stale) { for (const id of ids) item(B, id).drivers = prev[id]; await fs.writeFile(FILE, JSON.stringify(B, null, 1)); log("still fresh, kept"); process.exit(0); }
 
 // ---- Headlines ----
@@ -48,8 +49,11 @@ async function heads(q, hl = "en-US", gl = "US", days = 3) {
 }
 const H = {};
 await Promise.all(ids.map(async id => { const [q, , hl, gl] = DQ[id];
+  // the most reliable outlets first (wires, price agencies, official bodies), then the wider press
+  const top = id.startsWith("s:") ? [] : await heads(q.replace(/ OR .*$/, "") + " " + TOP_SITES, "en-US", "US", 14);
   const a = await heads(q, hl, gl, id.startsWith("s:") ? 30 : 3), b = id.startsWith("s:") ? [] : await heads(q, hl, gl, 30), seen = new Set();
-  H[id] = [...a, ...b].filter(h => { const k = h.title.toLowerCase().slice(0, 60); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 10); }));
+  H[id] = [...top, ...a, ...b].filter(h => { const k = h.title.toLowerCase().slice(0, 60); if (seen.has(k)) return false; seen.add(k); return true; })
+    .sort((x, y) => tierOf(x.source) - tierOf(y.source)).slice(0, 12); }));
 // ---- Correlations from the daily price log (real numbers, not opinion) ----
 let HJ = {}; try { HJ = JSON.parse(await fs.readFile(path.join(path.dirname(FILE), "history.json"), "utf8")); } catch {}
 const seriesOf = id => { const m = item(B, id) || {}; const map = new Map(); for (const p of [...(m.long || []), ...(HJ[id] || [])]) map.set(String(p[0]).slice(0, 10), +p[1]); return map; };
@@ -122,11 +126,12 @@ for (const ch of chunks) {
     const t = await llm(`You are a legendary market strategist (think the clarity of Warren Buffett's letters and the market sense of a top commodities and FX trader) explaining price moves to a busy CFO in Brazzaville who buys PET resin, sugar and edible oils, pays suppliers in USD/EUR and earns in XAF (pegged to the euro).
 Explain each move directly and professionally, in simple words, as cause and effect, and always one level deeper: never stop at a label like "weak demand", "supply concerns" or "risk sentiment"; say what is behind it (who is buying or selling less, which policy, weather, data or event), as far as the numbered headlines allow. Look at the whole picture: if the price moved a lot over the past weeks or month (more than about 3%), explain that bigger move first, then the day. Use ONLY the headlines given for each item as evidence for the causes; you may add well-known market mechanics to connect them (e.g. "a stronger dollar makes dollar-priced oil dearer for other buyers, so demand and prices ease"). Never invent events or numbers. If the headlines do not explain it, say "No clear news trigger in the sources" and do not guess, not certain.
 Reference rates (ids starting with s:) change rarely: say what sets them and whether anything in the headlines could move them.
-${ch.map(id => `\n[${id}] ${fmtItem(id)}${movesOf(id) ? "\n" + movesOf(id) : ""}${DQ[id][1] ? "\nNote: " + DQ[id][1] : ""}\n${corrText(id) ? "Correlation with related markets (computed from daily prices):\n" + corrText(id) + "\n" : ""}Headlines (numbered sources):\n${(H[id] || []).map((h, k) => `[${k + 1}] ${h.title} (${h.source}, ${h.date.slice(0, 10)})`).join("\n") || "- none"}`).join("\n")}
+${ch.map(id => `\n[${id}] ${fmtItem(id)}${movesOf(id) ? "\n" + movesOf(id) : ""}${DQ[id][1] ? "\nNote: " + DQ[id][1] : ""}\n${corrText(id) ? "Correlation with related markets (computed from daily prices):\n" + corrText(id) + "\n" : ""}Headlines (numbered sources):\n${(H[id] || []).map((h, k) => `[${k + 1}] ${h.title} (${h.source}, ${h.date.slice(0, 10)}, reliability tier ${tierOf(h.source)})`).join("\n") || "- none"}`).join("\n")}
 
 RELIABILITY (an internal auditor checks every line and removes failures): a cause is something that HAPPENED and moved the price, never a description of the price itself ("prices fell despite…") or a consequence of it ("lower prices led miners to…"); never state that another market rose or fell unless the correlation figures above show it; never claim a "multi-year" or "record" high or low; for gold and silver, weak economic data, lower rates or a weaker dollar push UP, higher yields or a stronger dollar push DOWN.
 DIRECTION: "dir" is the way that cause pushes THIS price, by plain economics, not the way the price moved: less supply (lower output, crushing or exports cut by war, attacks, drought, strikes or bans) pushes prices UP; more supply, weak demand, cheaper substitutes and lost buyers push them DOWN. If the price fell while a cause pushes up, keep it "up", say in its text that it was outweighed, and make sure the "down" causes explain the fall.
 WEIGHT: give each cause "w", your estimate of its share of the move in percent (all causes together = 100), from how directly and how strongly the sources tie it to the price; the biggest first.
+VERIFICATION: a cause is only published if it is backed by one tier-1 source (official body, exchange, wire, price agency) or by two DIFFERENT outlets; so list in "src" EVERY headline that reports it, and prefer causes reported by tier-1 outlets. Tier-3 sources alone are never enough.
 STRICT SOURCING: every cause in "points" must be stated or directly implied by one or more of the numbered headlines, and lists them in "src". Prefer causes confirmed by two different outlets. Never write a cause that no headline supports; if the headlines do not explain the move, write fewer points and say so in "en". Never speculate.
 CORRELATION: when correlation figures are given, add "corr": one plain sentence that explains how this item moves with its related markets, using the numbers (e.g. "Moves closely with palm oil (0.72) but last month fell 6.6% while palm rose 3.1%: the link broke because ..." only with a sourced reason, citing it in "corr_src").
 
@@ -157,7 +162,7 @@ for (const id of ids) {
     m.drivers.points_fr = (m.drivers.points_fr || []).map(x => ({ ...x, src: keep(x.src) })).filter(x => x.src.length);
     m.drivers.corr = String(a.corr || "").trim(); m.drivers.corr_fr = String(a.corr_fr || "").trim(); m.drivers.corr_src = keep(a.corr_src); }
   m.drivers.corr_data = CORR[id] || [];
-  m.drivers.heads = (H[id] || []).map(h => ({ title: h.title, source: h.source, url: h.url, date: h.date }));
+  m.drivers.heads = (H[id] || []).map(h => ({ title: h.title, source: h.source, url: h.url, date: h.date })); if (a && a.en) m.drivers.srcv = 2;
   if (!m.drivers.heads.length && p && p.heads) m.drivers.heads = p.heads;
 }
 
