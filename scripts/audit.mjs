@@ -46,8 +46,41 @@ function arrays(d) {   // every list aligned with points, so a removal or flip s
 function drop(d, idx) { const L = arrays(d); for (const a of L) if (a !== d.points) a.splice(idx, 1); d.points.splice(idx, 1); }
 function flip(d, idx, dir) { d.points[idx].dir = dir; if (Array.isArray(d.points_fr) && d.points_fr[idx] && typeof d.points_fr[idx] === "object") d.points_fr[idx].dir = dir; }
 
+// ---------- answers from our own price data when the news is thin ----------
+const SUBS = { sunoil: ["palmoil", "soyoil"], palmoil: ["soyoil", "sunoil"], soyoil: ["palmoil", "sunoil"], pet_fea: ["pet_cn"], pet_cn: ["pet_fea"] };
+const valAgo = (q, days) => { const L = (q.long || []).filter(x => Array.isArray(x)); if (!L.length) return null; const t = new Date(L[L.length - 1][0]); t.setDate(t.getDate() - days); const k = L.filter(x => String(x[0]).slice(0, 10) <= t.toISOString().slice(0, 10)).pop(); return k ? +k[1] : null; };
+const N = x => Math.round(Math.abs(x)).toLocaleString("en-US");
+function substitution(m, dir) {
+  for (const sid of SUBS[m.id] || []) {
+    const q = mk(sid); if (!q || q.unit !== m.unit || !isFinite(q.value)) continue;
+    const a1 = valAgo(m, 30), b1 = valAgo(q, 30); if (a1 == null || b1 == null) continue;
+    const g1 = a1 - b1, g0 = m.value - q.value, mq = (q.value / b1 - 1) * 100, mm = (m.value / a1 - 1) * 100;
+    if (dir === "down" && g1 > 0 && g0 < g1 * 0.75 && mq > mm) return {
+      dir: "down", w: 60, data: true, src: [],
+      text: `${m.name} had become ${N(g1)} ${m.unit} dearer than ${q.name} a month ago; the gap has since narrowed to ${N(g0)} (${m.name} ${mm.toFixed(1)}%, ${q.name} ${mq > 0 ? "+" : ""}${mq.toFixed(1)}%).`,
+      how: `Refiners and food makers can switch between oils; when one is much dearer, they buy more of the cheaper one, so demand for the dear oil falls and its price moves back toward the others.`,
+      fr: { text: `L'${m.id === "sunoil" ? "huile de tournesol" : m.name} était devenue ${N(g1)} ${m.unit} plus chère que ${q.name} il y a un mois ; l'écart s'est réduit à ${N(g0)}.`, how: "Les raffineurs et industriels peuvent passer d'une huile à l'autre : quand l'une est beaucoup plus chère, ils achètent davantage la moins chère, la demande pour la plus chère baisse et son prix se rapproche des autres." },
+      ar: { text: `أصبح ${m.name} أغلى من ${q.name} بمقدار ${N(g1)} ${m.unit} قبل شهر؛ وتقلص الفارق منذ ذلك الحين إلى ${N(g0)}.`, how: "يمكن للمصافي والمصنّعين التحول بين الزيوت؛ فعندما يغلو أحدها كثيراً يشترون الأرخص، فيتراجع الطلب على الأغلى ويقترب سعره من الآخرين." } };
+    if (dir === "up" && g1 < 0 && g0 > g1 * 0.75 && mq < mm) return {
+      dir: "up", w: 60, data: true, src: [],
+      text: `${m.name} had become ${N(g1)} ${m.unit} cheaper than ${q.name} a month ago; the gap has since narrowed to ${N(g0)} (${m.name} ${mm > 0 ? "+" : ""}${mm.toFixed(1)}%, ${q.name} ${mq > 0 ? "+" : ""}${mq.toFixed(1)}%).`,
+      how: `When one oil is much cheaper, buyers who can switch move to it; that extra demand lifts its price back toward the others.`,
+      fr: { text: `${m.name} était devenue ${N(g1)} ${m.unit} moins chère que ${q.name} il y a un mois ; l'écart s'est réduit à ${N(g0)}.`, how: "Quand une huile est nettement moins chère, les acheteurs qui le peuvent s'y reportent ; ce surcroît de demande fait remonter son prix vers celui des autres." },
+      ar: { text: `أصبح ${m.name} أرخص من ${q.name} بمقدار ${N(g1)} ${m.unit} قبل شهر؛ وتقلص الفارق منذ ذلك الحين إلى ${N(g0)}.`, how: "عندما يكون زيت أرخص بكثير يتحول إليه المشترون القادرون على ذلك، فيرفع هذا الطلب الإضافي سعره نحو الآخرين." } };
+  }
+  return null;
+}
+function volOf(m) { const v = (m.hist || {}).vol_ann; if (isFinite(v) && v > 0) return v;
+  const L = (m.long || []).filter(x => Array.isArray(x) && +x[1] > 0).slice(-120); if (L.length < 15) return null;
+  const r = [], gaps = []; for (let i = 1; i < L.length; i++) { r.push(Math.log(L[i][1] / L[i - 1][1])); gaps.push((new Date(L[i][0]) - new Date(L[i - 1][0])) / 864e5); }
+  const mu = r.reduce((a, b) => a + b, 0) / r.length, sd = Math.sqrt(r.reduce((a, b) => a + (b - mu) ** 2, 0) / (r.length - 1)), step = Math.max(1, gaps.reduce((a, b) => a + b, 0) / gaps.length * 252 / 365);
+  return sd * Math.sqrt(252 / step) * 100; }
+const HKEY = { 63: "m3", 21: "m1", 5: "w1" };
+function horizonMove(d, m) { const t = String(d.move || ""), h = m.hist || {};
+  if (/3 months|3 mois/i.test(t)) return [h.m3, 63]; if (/month|mois/i.test(t)) return [h.m1, 21]; if (/week|semaine/i.test(t)) return [h.w1, 5]; return [m.change_pct, 1]; }
+
 function ruleAudit(m) {
-  const d = m.drivers; if (!d || !Array.isArray(d.points) || !d.points.length) return 0;
+  const d = m.drivers; if (!d) return 0; if (!Array.isArray(d.points)) d.points = [];
   let changed = 0;
   for (let k = d.points.length - 1; k >= 0; k--) {
     const p = d.points[k], t = p.text || "";
@@ -78,7 +111,13 @@ function ruleAudit(m) {
   // verification: a cause is used only if a tier-1 source or two different outlets report it; the rest is set aside, labelled
   const keepUnc = (d.unconfirmed || []).filter(u => u.at === NOW);
   for (let k = d.points.length - 1; k >= 0; k--) {
-    const p = d.points[k], srcs = (p.src || []).map(n => ((d.heads || [])[n - 1] || {}).source).filter(Boolean), vs = verdict(srcs);
+    const p = d.points[k], maxAge = { 63: 100, 21: 40, 5: 14, 1: 7 }[horizonMove(d, m)[1]] || 40;
+    p.src = [...(p.src || [])].sort((x, y) => String(((d.heads || [])[y - 1] || {}).date || "").localeCompare(String(((d.heads || [])[x - 1] || {}).date || "")));   // newest source first
+    const hs = (p.src || []).map(n => (d.heads || [])[n - 1]).filter(Boolean), fresh = hs.filter(h => !h.date || (Date.now() - new Date(h.date)) / 864e5 <= maxAge);
+    const srcs = fresh.map(h => h.source), vs = verdict(srcs), vAll = verdict(hs.map(h => h.source));
+    if (!p.data && !vs.ok && vAll.ok) {   // well sourced but older than the move: background, not a cause of this move
+      d.context = [...(d.context || []), { text: p.text, src: p.src, verify: { level: vAll.level, by: vAll.by } }].slice(-3);
+      note(m.id, `sources are older than the move (over ${maxAge} days)`, "moved to background", p.text); drop(d, k); changed++; continue; }
     const dataOk = p.data === true && /\d/.test(p.text || "") && /premium|gap|spread|cheaper|dearer|expensive|discount|relative|than/i.test(p.text || "");
     const v = vs.ok ? vs : dataOk ? { ok: true, level: "data", by: ["price data"] } : vs;
     p.verify = { level: v.level, by: v.by };
@@ -91,6 +130,44 @@ function ruleAudit(m) {
   }
   d.unconfirmed = keepUnc;
   if (Array.isArray(d.context)) d.context = d.context.filter(c => { const v = verdict((c.src || []).map(n => ((d.heads || [])[n - 1] || {}).source)); c.verify = { level: v.level, by: v.by }; if (!v.ok) note(m.id, "background not verified", "removed", c.text); return v.ok; });
+  // the news is thin: answer from our own price data, labelled as such
+  { const dirM = moveDir(d, m);
+    if ((dirM === "up" || dirM === "down") && !d.points.some(p => p.dir === dirM)) {
+      const sp = substitution(m, dirM);
+      if (sp && !d.points.some(p => p.data)) {
+        const k = d.points.length; d.points.push({ dir: sp.dir, w: sp.w, data: true, src: [], text: sp.text, how: sp.how, verify: { level: "data", by: ["price data"] } });
+        if (Array.isArray(d.points_fr)) d.points_fr[k] = { dir: sp.dir, w: sp.w, data: true, src: [], text: sp.fr.text, how: sp.fr.how };
+        for (const lg of ["fr", "ar"]) { const X = d.i18n && d.i18n[lg]; if (X) { (X.points = X.points || [])[k] = sp[lg].text; (X.hows = X.hows || [])[k] = sp[lg].how; } }
+        note(m.id, "no news cause for the move: explained from our price data (relative price vs a substitute)", "added", sp.text); changed++; d.unexplained = false;
+      }
+      // a small move inside the usual range needs no news cause: say so
+      const [pct, days] = horizonMove(d, m), vol = volOf(m);
+      if (!d.points.some(p => p.dir === dirM) && isFinite(pct) && (isFinite(vol) && vol > 0 || Math.abs(pct) < 2)) {
+        const band = isFinite(vol) && vol > 0 ? vol * Math.sqrt(days / 252) : 2;
+        if (Math.abs(pct) < band) { d.noise = { pct: +pct.toFixed(2), band: +band.toFixed(1) };
+          d.en = `A normal fluctuation: ${pct > 0 ? "+" : ""}${pct.toFixed(1)}% is inside this market's usual range of about ±${band.toFixed(1)}% over this period, so no specific event is needed to explain it.`;
+          if (!(isFinite(vol) && vol > 0)) { d.en = `A small move (${pct > 0 ? "+" : ""}${pct.toFixed(1)}%): no market-moving news was reported for this period.`; d.fr = `Un mouvement limité (${pct > 0 ? "+" : ""}${pct.toFixed(1)} %) : aucune information de nature à faire bouger le marché n'a été publiée sur la période.`; }
+          d.fr = `Une fluctuation normale : ${pct > 0 ? "+" : ""}${pct.toFixed(1)} % reste dans la fourchette habituelle de ce marché (environ ±${band.toFixed(1)} % sur cette période) ; aucun événement particulier n'est nécessaire pour l'expliquer.`;
+          if (d.i18n && d.i18n.fr) d.i18n.fr.en = d.fr; if (d.i18n && d.i18n.ar) d.i18n.ar.en = !(isFinite(vol) && vol > 0) ? `حركة محدودة (${pct.toFixed(1)}%): لم تُنشر أخبار مؤثرة في السوق خلال هذه الفترة.` : `تذبذب طبيعي: ${pct.toFixed(1)}% ضمن النطاق المعتاد لهذه السوق (نحو ±${band.toFixed(1)}% خلال هذه الفترة)، فلا حاجة لحدث محدد لتفسيره.`;
+          d.unexplained = false; note(m.id, "move inside the usual range", "explained as a normal fluctuation", d.en); changed++; }
+      }
+      // part of a wider move: a closely linked market moved the same way over the same period
+      const [pct0, days0] = horizonMove(d, m), key = HKEY[days0];
+      if (!d.points.some(p => p.dir === dirM) && !d.noise && key && isFinite(pct0)) {
+        for (const c of (d.corr_data || []).filter(c => Math.abs(c.r) >= 0.6)) {
+          const q = mk(c.peer); const qp = q && q.hist && q.hist[key]; if (!isFinite(qp) || Math.sign(qp) !== Math.sign(pct0) || Math.abs(qp) < 2 || c.r < 0) continue;
+          const qd = q.drivers || {}, qc = (qd.points || []).find(p => p.dir === dirM && p.verify && p.verify.level !== "data");
+          const per = { 63: "3 months", 21: "a month", 5: "a week" }[days0], perF = { 63: "3 mois", 21: "un mois", 5: "une semaine" }[days0];
+          const text = `Part of a wider move: ${q.name} ${qp < 0 ? "fell" : "rose"} ${Math.abs(qp).toFixed(1)}% over ${per} too; the two move together (correlation ${c.r}).` + (qc ? ` Main verified driver: ${qc.text.replace(/\.$/, "")} (${(qc.verify.by || []).join(", ")}).` : "");
+          const how = `${m.name} and ${q.name} react to the same forces (interest rates, the dollar, investor flows), so when investors sell or buy one as a group, the other follows, often by more.`;
+          const k = d.points.length; d.points.push({ dir: dirM, w: 60, data: true, src: [], text, how, verify: { level: "data", by: ["price data"] } });
+          if (Array.isArray(d.points_fr)) d.points_fr[k] = { dir: dirM, w: 60, data: true, src: [], text: `Mouvement d'ensemble : ${q.name} a ${qp < 0 ? "baissé" : "monté"} de ${Math.abs(qp).toFixed(1)} % sur ${perF} également ; les deux évoluent ensemble (corrélation ${c.r}).`, how: `${m.name} et ${q.name} réagissent aux mêmes facteurs (taux, dollar, flux des investisseurs) : quand les investisseurs vendent ou achètent l'un, l'autre suit, souvent plus fortement.` };
+          for (const lg of ["fr", "ar"]) { const X = d.i18n && d.i18n[lg]; if (X) { (X.points = X.points || [])[k] = lg === "fr" ? d.points_fr?.[k]?.text || text : `حركة جماعية: ${q.name} ${qp < 0 ? "انخفض" : "ارتفع"} ${Math.abs(qp).toFixed(1)}% خلال الفترة نفسها؛ والسوقان تتحركان معاً (ارتباط ${c.r}).`; (X.hows = X.hows || [])[k] = lg === "fr" ? d.points_fr?.[k]?.how || how : `تتأثر السوقان بالعوامل نفسها (الفائدة والدولار وتدفقات المستثمرين)، فعندما يبيع المستثمرون إحداهما أو يشترونها تتبعها الأخرى، غالباً بقوة أكبر.`; } }
+          note(m.id, "no news cause: part of a wider move in a closely linked market", "added", text); changed++; d.unexplained = false; break;
+        }
+      }
+    }
+  }
   // shares always add up to 100% of the pressure after removals
   { const tw = d.points.reduce((a, p) => a + (+p.w > 0 ? +p.w : 0), 0); if (tw > 0 && tw !== 100) { d.points.forEach(p => { p.w = Math.round((+p.w > 0 ? +p.w : 0) / tw * 100); }); } }
   // the causes must add up to the move that actually happened
@@ -99,7 +176,7 @@ function ruleAudit(m) {
     const opp = dir === "up" ? "down" : "up";
     const same = d.points.filter(p => p.dir === dir), other = d.points.filter(p => p.dir === opp);
     const ws = same.reduce((a, p) => a + (+p.w || 0), 0), wo = other.reduce((a, p) => a + (+p.w || 0), 0);
-    if (!d.points.length) { note(m.id, "no cause confirmed by reliable sources", "flagged", d.move); d.unexplained = true; changed++; }
+    if (!d.points.length && !d.noise) { note(m.id, "no cause confirmed by reliable sources", "flagged", d.move); d.unexplained = true; changed++; }
     else if (!same.length && d.points.length) { note(m.id, `no sourced cause explains the ${dir === "up" ? "rise" : "fall"}`, "flagged", d.move); d.unexplained = true; changed++; }
     else if (wo >= ws && wo > 0) {
       const f = 40 / wo, g = 60 / ws;   // the side that won keeps the larger share; the order inside each side is kept
@@ -124,7 +201,7 @@ function ruleAudit(m) {
   }
   // the one-line summary must agree with the audited causes
   const top = d.points.find(p => p.dir === dir) || (dir !== "up" && dir !== "down" ? d.points[0] : null);
-  if (changed && !top && d.unexplained && !d.analyst) {
+  if (changed && !top && d.unexplained && !d.analyst && !d.noise) {
     d.en = `No cause of this ${dir === "up" ? "rise" : dir === "down" ? "fall" : "move"} is confirmed by reliable sources yet (a tier-1 source or two independent outlets).`;
     d.fr = `Aucune cause de cette ${dir === "up" ? "hausse" : dir === "down" ? "baisse" : "évolution"} n'est encore confirmée par des sources fiables (une source de premier rang ou deux médias indépendants).`;
     for (const lg of ["fr", "ar"]) if (d.i18n && d.i18n[lg]) d.i18n[lg].en = lg === "fr" ? d.fr : `لا يوجد حتى الآن سبب مؤكد لهذا ${dir === "up" ? "الارتفاع" : "الانخفاض"} من مصادر موثوقة (مصدر من الدرجة الأولى أو وسيلتان مستقلتان).`;

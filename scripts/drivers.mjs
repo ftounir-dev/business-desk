@@ -119,7 +119,7 @@ const movesOf = (id) => {
   return parts.length ? "Moves: " + parts.join(" · ") : "";
 };
 // ---- Verified price data: how this item's price moved against its substitutes (our own daily prices, not opinion) ----
-const SUBS = { sunoil: ["palmoil", "soyoil"], palmoil: ["soyoil", "sunoil"], soyoil: ["palmoil", "sunoil"], brent: ["wti"], wti: ["brent"], gold: ["silver"], silver: ["gold"], pet_fea: ["pet_cn"], pet_cn: ["pet_fea"] };
+const SUBS = { sunoil: ["palmoil", "soyoil"], palmoil: ["soyoil", "sunoil"], soyoil: ["palmoil", "sunoil"], brent: ["wti"], wti: ["brent"],  pet_fea: ["pet_cn"], pet_cn: ["pet_fea"] };
 const valAgo = (id, days) => { const S = seriesOf(id), keys = [...S.keys()].sort(); if (!keys.length) return null; const t = new Date(keys[keys.length - 1]); t.setDate(t.getDate() - days); const k = keys.filter(x => x <= t.toISOString().slice(0, 10)).pop(); return k ? S.get(k) : null; };
 const fmtN = x => Math.round(x).toLocaleString("en-US");
 function dataFacts(id) {

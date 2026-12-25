@@ -1,6 +1,354 @@
 {
  "runs": [
   {
+   "at": "2026-12-25T21:01:29.779Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "gold",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: +2.4% is inside this market's usual range of about ±7.4% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "silver",
+     "rule": "no news cause: part of a wider move in a closely linked market",
+     "action": "added",
+     "text": "Part of a wider move: Gold fell 15.6% over 3 months too; the two move together (correlation 0.89)."
+    },
+    {
+     "id": "silver",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Part of a wider move: Gold fell 15.6% over 3 months too; the two move together (correlation 0.89)."
+    },
+    {
+     "id": "cocoa",
+     "rule": "sources are older than the move (over 40 days)",
+     "action": "moved to background",
+     "text": "Main cocoa harvests in Ivory Coast are expected to decline sharply for the third consecutive year."
+    },
+    {
+     "id": "cocoa",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Ivory Coast cocoa arrivals slumped due to El Niño drought and regional weather concerns."
+    },
+    {
+     "id": "sunoil",
+     "rule": "no news cause for the move: explained from our price data (relative price vs a substitute)",
+     "action": "added",
+     "text": "Sunflower oil had become 472 USD/t dearer than Palm oil a month ago; the gap has since narrowed to 259 (Sunflower oil -7.0%, Palm oil +10.5%)."
+    },
+    {
+     "id": "sunoil",
+     "rule": "causes pulling against the fall outweighed those behind it",
+     "action": "re-weighted 60/40",
+     "text": "Down 7% over a month, from ~1,502 to 1,396.9 USD/t."
+    },
+    {
+     "id": "sunoil",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Sunflower oil had become 472 USD/t dearer than Palm oil a month ago; the gap has since narrowed to 259 (Sunflower oil -7.0%, Palm oil +10.5%)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (-1.0%): no market-moving news was reported for this period."
+    },
+    {
+     "id": "pet_eu",
+     "rule": "sources are older than the move (over 14 days)",
+     "action": "moved to background",
+     "text": "The EU opened a safeguard investigation into PET-chain imports, raising regulatory risks for foreign suppliers."
+    }
+   ]
+  },
+  {
+   "at": "2026-12-25T21:01:14.453Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "gold",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: +2.4% is inside this market's usual range of about ±7.4% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "silver",
+     "rule": "no news cause: part of a wider move in a closely linked market",
+     "action": "added",
+     "text": "Part of a wider move: Gold fell 15.6% over 3 months too; the two move together (correlation 0.89)."
+    },
+    {
+     "id": "silver",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Part of a wider move: Gold fell 15.6% over 3 months too; the two move together (correlation 0.89)."
+    },
+    {
+     "id": "cocoa",
+     "rule": "sources are older than the move (over 40 days)",
+     "action": "moved to background",
+     "text": "Main cocoa harvests in Ivory Coast are expected to decline sharply for the third consecutive year."
+    },
+    {
+     "id": "cocoa",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Ivory Coast cocoa arrivals slumped due to El Niño drought and regional weather concerns."
+    },
+    {
+     "id": "sunoil",
+     "rule": "no news cause for the move: explained from our price data (relative price vs a substitute)",
+     "action": "added",
+     "text": "Sunflower oil had become 472 USD/t dearer than Palm oil a month ago; the gap has since narrowed to 259 (Sunflower oil -7.0%, Palm oil +10.5%)."
+    },
+    {
+     "id": "sunoil",
+     "rule": "causes pulling against the fall outweighed those behind it",
+     "action": "re-weighted 60/40",
+     "text": "Down 7% over a month, from ~1,502 to 1,396.9 USD/t."
+    },
+    {
+     "id": "sunoil",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Sunflower oil had become 472 USD/t dearer than Palm oil a month ago; the gap has since narrowed to 259 (Sunflower oil -7.0%, Palm oil +10.5%)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (-1.0%): no market-moving news was reported for this period."
+    },
+    {
+     "id": "pet_eu",
+     "rule": "sources are older than the move (over 14 days)",
+     "action": "moved to background",
+     "text": "The EU opened a safeguard investigation into PET-chain imports, raising regulatory risks for foreign suppliers."
+    }
+   ]
+  },
+  {
+   "at": "2026-12-25T21:00:39.823Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "gold",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: +2.4% is inside this market's usual range of about ±7.4% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "silver",
+     "rule": "no news cause: part of a wider move in a closely linked market",
+     "action": "added",
+     "text": "Part of a wider move: Gold fell 15.6% over 3 months too; the two move together (correlation 0.89)."
+    },
+    {
+     "id": "silver",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Part of a wider move: Gold fell 15.6% over 3 months too; the two move together (correlation 0.89)."
+    },
+    {
+     "id": "sunoil",
+     "rule": "no news cause for the move: explained from our price data (relative price vs a substitute)",
+     "action": "added",
+     "text": "Sunflower oil had become 472 USD/t dearer than Palm oil a month ago; the gap has since narrowed to 259 (Sunflower oil -7.0%, Palm oil +10.5%)."
+    },
+    {
+     "id": "sunoil",
+     "rule": "causes pulling against the fall outweighed those behind it",
+     "action": "re-weighted 60/40",
+     "text": "Down 7% over a month, from ~1,502 to 1,396.9 USD/t."
+    },
+    {
+     "id": "sunoil",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Sunflower oil had become 472 USD/t dearer than Palm oil a month ago; the gap has since narrowed to 259 (Sunflower oil -7.0%, Palm oil +10.5%)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (-1.0%): no market-moving news was reported for this period."
+    }
+   ]
+  },
+  {
+   "at": "2026-12-25T21:00:25.176Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "gold",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: +2.4% is inside this market's usual range of about ±7.4% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "silver",
+     "rule": "no news cause: part of a wider move in a closely linked market",
+     "action": "added",
+     "text": "Part of a wider move: Gold fell 15.6% over 3 months too; the two move together (correlation 0.89)."
+    },
+    {
+     "id": "silver",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Part of a wider move: Gold fell 15.6% over 3 months too; the two move together (correlation 0.89)."
+    },
+    {
+     "id": "sunoil",
+     "rule": "no news cause for the move: explained from our price data (relative price vs a substitute)",
+     "action": "added",
+     "text": "Sunflower oil had become 472 USD/t dearer than Palm oil a month ago; the gap has since narrowed to 259 (Sunflower oil -7.0%, Palm oil +10.5%)."
+    },
+    {
+     "id": "sunoil",
+     "rule": "causes pulling against the fall outweighed those behind it",
+     "action": "re-weighted 60/40",
+     "text": "Down 7% over a month, from ~1,502 to 1,396.9 USD/t."
+    },
+    {
+     "id": "sunoil",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Sunflower oil had become 472 USD/t dearer than Palm oil a month ago; the gap has since narrowed to 259 (Sunflower oil -7.0%, Palm oil +10.5%)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: -1.0% is inside this market's usual range of about ±2.0% over this period, so no specific event is needed to explain it."
+    }
+   ]
+  },
+  {
+   "at": "2026-12-25T21:00:16.695Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "gold",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: +2.4% is inside this market's usual range of about ±7.4% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "gold",
+     "rule": "no news cause: part of a wider move in a closely linked market",
+     "action": "added",
+     "text": "Part of a wider move: Silver rose 4.1% over a month too; the two move together (correlation 0.89)."
+    },
+    {
+     "id": "gold",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Part of a wider move: Silver rose 4.1% over a month too; the two move together (correlation 0.89)."
+    },
+    {
+     "id": "silver",
+     "rule": "no news cause: part of a wider move in a closely linked market",
+     "action": "added",
+     "text": "Part of a wider move: Gold fell 15.6% over 3 months too; the two move together (correlation 0.89)."
+    },
+    {
+     "id": "silver",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Part of a wider move: Gold fell 15.6% over 3 months too; the two move together (correlation 0.89)."
+    },
+    {
+     "id": "sunoil",
+     "rule": "no news cause for the move: explained from our price data (relative price vs a substitute)",
+     "action": "added",
+     "text": "Sunflower oil had become 472 USD/t dearer than Palm oil a month ago; the gap has since narrowed to 259 (Sunflower oil -7.0%, Palm oil +10.5%)."
+    },
+    {
+     "id": "sunoil",
+     "rule": "causes pulling against the fall outweighed those behind it",
+     "action": "re-weighted 60/40",
+     "text": "Down 7% over a month, from ~1,502 to 1,396.9 USD/t."
+    },
+    {
+     "id": "sunoil",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Sunflower oil had become 472 USD/t dearer than Palm oil a month ago; the gap has since narrowed to 259 (Sunflower oil -7.0%, Palm oil +10.5%)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "no cause confirmed by reliable sources",
+     "action": "flagged",
+     "text": "Down 1% over a week, from ~1,033 to 1,022.2 USD/t."
+    }
+   ]
+  },
+  {
+   "at": "2026-12-25T21:00:09.296Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "gold",
+     "rule": "no news cause: part of a wider move in a closely linked market",
+     "action": "added",
+     "text": "Part of a wider move: Silver rose 4.1% over a month too; the two move together (correlation 0.89)."
+    },
+    {
+     "id": "gold",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Part of a wider move: Silver rose 4.1% over a month too; the two move together (correlation 0.89)."
+    },
+    {
+     "id": "silver",
+     "rule": "no news cause: part of a wider move in a closely linked market",
+     "action": "added",
+     "text": "Part of a wider move: Gold fell 15.6% over 3 months too; the two move together (correlation 0.89)."
+    },
+    {
+     "id": "silver",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Part of a wider move: Gold fell 15.6% over 3 months too; the two move together (correlation 0.89)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "no cause confirmed by reliable sources",
+     "action": "flagged",
+     "text": "Down 1% over a week, from ~1,033 to 1,022.2 USD/t."
+    }
+   ]
+  },
+  {
+   "at": "2026-12-25T20:59:35.251Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "sunoil",
+     "rule": "no news cause for the move: explained from our price data (relative price vs a substitute)",
+     "action": "added",
+     "text": "Sunflower oil had become 472 USD/t dearer than Palm oil a month ago; the gap has since narrowed to 259 (Sunflower oil -7.0%, Palm oil +10.5%)."
+    },
+    {
+     "id": "sunoil",
+     "rule": "causes pulling against the fall outweighed those behind it",
+     "action": "re-weighted 60/40",
+     "text": "Down 7% over a month, from ~1,502 to 1,396.9 USD/t."
+    },
+    {
+     "id": "sunoil",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Sunflower oil had become 472 USD/t dearer than Palm oil a month ago; the gap has since narrowed to 259 (Sunflower oil -7.0%, Palm oil +10.5%)."
+    }
+   ]
+  },
+  {
    "at": "2026-12-25T20:51:32.935Z",
    "mode": "rules+ai",
    "findings": [
