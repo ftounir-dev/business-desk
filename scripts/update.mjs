@@ -297,6 +297,7 @@ async function news(n) {
   const fresh = all.filter(h => (Date.now() - new Date(h.date)) / 36e5 <= (h.official ? 24 * 7 : 48) && !isDRC(h.title + " " + (h.desc || "")));   // official notices stay a week   // nothing older than 48 hours; no DRC news
   const rel = strict ? fresh.filter(h => sectionOk(n.cat, h.title) || (h.official && /Ministère des Finances|Impôts|BEAC|Dépêches/.test(h.source) && sectionOk(n.cat, "Congo " + h.title))) : fresh;   // v37: on-topic only; an official Congolese source counts as Congo news even when its title omits "Congo" (Beverages & packaging, CFO & treasury)
   if (strict) log.push(`${n.cat}: ${rel.length}/${all.length} on topic`);
+  if (n.cat === "congo") log.push(`official: ${all.filter(h => h.official).length} found, ${rel.filter(h => h.official).length} recent; e.g. ${all.filter(h => h.official).slice(0, 3).map(h => h.date.slice(0, 10) + " " + h.title.slice(0, 50)).join(" | ")}`);
   rel.forEach(h => h.score = Math.min(5, importance(h) + (h.official ? 2 : 0)));   // official and regulatory notices lead
   const keep = rel.filter(h => h.score >= 1.5);                 // drop the filler when there is enough real news
   const pool = strict ? keep : keep.length >= 5 ? keep : rel;   // strict sections: fewer stories rather than off-topic ones
@@ -773,7 +774,7 @@ let moved = 0;
 for (const h of headlines) {
   const tx = txtOf(h), drc = /\b(rdc|drc|kinshasa|démocratique|democratic)\b/i.test(tx) && !/brazzaville|cemac|cémac|beac/i.test(tx);
   const cem = CEMAC_RE.test(tx) && !drc, oth = OTHER_AFR_RE.test(tx) || drc;
-  if (h.cat === "congo" && !cem) { h.cat = "africa"; moved++; }   // not about Congo or CEMAC: file under Africa
+  if (h.cat === "congo" && !cem && !(h.official && /Ministère des Finances|Impôts|Dépêches|adiac/i.test(h.source + " " + (h.url || "")))) { h.cat = "africa"; moved++; }   // official Congolese sources stay in Congo   // not about Congo or CEMAC: file under Africa
   else if (h.cat === "africa" && cem && !oth) { h.cat = "congo"; moved++; }
 }
 const toks = h => { const w = words((h.t && h.t.en) || h.title); return { set: new Set(w), nums: new Set(w.filter(x => /\d/.test(x))) }; };
