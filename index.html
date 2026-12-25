@@ -2356,7 +2356,7 @@ async function loadVideo(){
 function srcChips(d,src){const H=d.heads||[];const L=(src||[]).map(k=>H[k-1]).filter(Boolean);if(!L.length)return"";
   return`<span class="xs">${L.map(h=>`<a href="${esc(h.url)}" target="_blank" rel="noopener">${esc(h.source)} · ${new Date(h.date).toLocaleDateString(loc(),{day:"numeric",month:"short"})}</a>`).join("")}</span>`;}
 /* correlation with related markets, computed from daily prices */
-function vb(x){const n=(window.__NB||{})[x.url]||(window.__NT||{})[(x.title||"").slice(0,60).toLowerCase()],v=x.verify||(n&&n.verify);if(!v)return"";
+function vb(x){const L=(e,f,a)=>lang==="ar"?a:lang==="fr"?f:e;const n=(window.__NB||{})[x.url]||(window.__NT||{})[(x.title||"").slice(0,60).toLowerCase()],v=x.verify||(n&&n.verify);if(!v)return"";
 const t=v.level==="official"?`🏛 ${L("Official","Officiel","رسمي")}`:v.level==="tier1"?`✓ ${L("Verified","Vérifié","موثّق")}`:v.level==="multi"?`✓ ${(v.by||[]).length} ${L("sources","sources","مصادر")}`:`${L("Single source","Source unique","مصدر واحد")}`;
 return `<span class="vb ${v.level}" title="${esc((v.by||[]).join(", "))}">${t}</span>`;}
 function corrLi(d,fr){const C=d.corr_data||[];if(!C.length&&!d.corr)return"";const t=d.corr,X=(e,f,a)=>lang==="ar"?a:lang==="fr"?f:e;
