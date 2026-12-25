@@ -25,6 +25,7 @@ const REGIONS = [
   { cat: "worldwide", n: 1, mkt: "en-US", qs: ["global economy", "world economy central banks", "oil prices global economy"], must: /econom|inflation|interest rate|central bank|tariff|trade|growth|recession|oil|markets?\b/i },
   { cat: "lebanon", n: 1, mkt: "en-US", qs: ["Lebanon economy", "Lebanon"], must: /leban|beirut|liban/i },
 ];
+const ECON = /écono|budget|banqu|bank|financ|dette|debt|investi|pétrol|oil|prix|price|march|market|entreprise|PME|SME|crédit|credit|impôt|tax|fiscal|douane|customs|commerce|trade|export|import|BEAC|COBAC|FMI|IMF|croissance|growth|inflation|énergie|energy|électricit|port|mine|mining|agricul|industri|usine|factory|emploi|job|salaire|wage|bourse|BVMAC|obligat|bond|eurobond|monnaie|currency|CFA|XAF|taux|rate|subvention|tarif|transport|carburant|fuel|gaz|gas|bois|timber|cacao|ciment|réforme|reform|privatis|contrat|contract|financement|funding/i;
 const NOTNEWS = /\b(vs\.?|prediction|bowl|football|soccer|basketball|NBA|NFL|match|league|horoscope|recipe|celebrity|odds|betting)\b/i;
 let SHOWN = []; try { SHOWN = JSON.parse(await fs.readFile(path.join(ROOT, "data", "shown.json"), "utf8")); } catch {}
 const seenT = SHOWN.map(x => String(x.title || "").toLowerCase().slice(0, 50));
@@ -44,7 +45,7 @@ async function deskStories() {
       for (const m of xml.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
         const b = m[1], title = xtag(b, "title"), desc = xtag(b, "description"), when = Date.parse(xtag(b, "pubDate")) || 0, key = title.toLowerCase().slice(0, 50);
         if (!title || pool.has(key) || seenT.includes(key) || Date.now() - when > 60 * 3600e3) continue;
-        const both = title + " " + desc; if (!R.must.test(both) || (R.not && R.not.test(both)) || NOTNEWS.test(title)) continue;
+        const both = title + " " + desc; if (!R.must.test(both) || (R.not && R.not.test(both)) || NOTNEWS.test(title) || (R.cat !== "worldwide" && !ECON.test(both))) continue;
         let link = ""; try { link = new URL(xtag(b, "link")).searchParams.get("url") || xtag(b, "link"); } catch {}
         pool.set(key, { title, desc, when, link, source: xtag(b, "News:Source"), thumb: unent((b.match(/<News:Image>([\s\S]*?)<\/News:Image>/i) || [])[1] || "") });
       }
@@ -231,7 +232,7 @@ ${DRV.map(([id, name]) => `${name} (${dirw(M[id].change_pct).replace(/^, /, "") 
 COMING UP: ${events.map(e => e.say).join("; ") || "none"}
 ON THIS DAY: ${otd ? otd.year + ": " + otd.text : "none"}
 
-Return ONLY JSON: {"intro": "${WEEK ? "one sentence on the week's big theme, no greeting" : "one short sentence saying we start with the markets, then the news, no greeting"}", "stories": [{"text": "${WEEK ? "40-48" : "42-52"} words for story 1, in 3 parts: WHAT happened; WHY it happened (the cause) and HOW it works (the mechanism, who does what, what changes concretely); and WHAT it means for business, prices or cash in Congo and CEMAC (or the region concerned). Take every fact from its ARTICLE text; if the article does not say why or how, say what is known and never invent", "location": "short place tag, e.g. Brazzaville, Congo", "broll": "2-4 word English search term for stock video footage that shows this story (e.g. oil tanker sea, bottling factory line, Beirut city street), no brand or person names", "why": "why it matters for business in Congo/CEMAC (or the region concerned), max 18 words, from the facts only", "fig": "the single most striking number in the story's facts, copied exactly with its unit (e.g. 35%, 50.24 BN FCFA), or empty"}, ... one per story, same order, ${S.length} items], "markets": "12-18 words, brisk, opening the report (start with We start with the markets), only the biggest moves", "why": {"eurusd": "one short clause, 6-11 words, why the euro moved, from the headlines only, or empty", "gold": "same for gold", "brent": "same for Brent crude"}, "events": "15-25 words", "onthisday": "one sentence, 15-25 words, starting \"And on this day in <year>\"", "outro": "short sign-off"}
+Return ONLY JSON: {"intro": "${WEEK ? "one sentence on the week's big theme, no greeting" : "one short sentence saying we start with the markets, then the news, no greeting"}", "stories": [{"text": "${WEEK ? "40-48" : "42-52"} words for story 1, in 3 parts: WHAT happened; WHY it happened (the cause) and HOW it works (the mechanism, who does what, what changes concretely); and WHAT it means for business, prices or cash in Congo and CEMAC (or the region concerned). Take every fact from its ARTICLE text; if the article does not say why or how, say what is known and never invent", "headline": "the story's headline in English, max 10 words, faithful to the facts", "location": "short place tag, e.g. Brazzaville, Congo", "broll": "2-4 word English search term for stock video footage that shows this story (e.g. oil tanker sea, bottling factory line, Beirut city street), no brand or person names", "why": "why it matters for business in Congo/CEMAC (or the region concerned), max 18 words, from the facts only", "fig": "the single most striking number in the story's facts, copied exactly with its unit (e.g. 35%, 50.24 BN FCFA), or empty"}, ... one per story, same order, ${S.length} items], "markets": "12-18 words, brisk, opening the report (start with We start with the markets), only the biggest moves", "why": {"eurusd": "one short clause, 6-11 words, why the euro moved, from the headlines only, or empty", "gold": "same for gold", "brent": "same for Brent crude"}, "events": "15-25 words", "onthisday": "one sentence, 15-25 words, starting \"And on this day in <year>\"", "outro": "short sign-off"}
 Rules: never mention any person's name, never greet, and never mention a weekday or a date (the opening line is added separately).`;
   for (const model of [process.env.GEMINI_MODEL, "gemini-flash-latest", "gemini-flash-lite-latest"].filter(Boolean)) {
     try {
@@ -257,7 +258,7 @@ const SC = ai || fallbackScript();
     const a = SC.stories && SC.stories[i]; if (!a || !a.text) return FB[i];
     const k1 = kw(st.title + " " + st.detail + " " + (st.facts || "")), k2 = kw(a.text); let hit = 0; for (const w of k2) if (k1.has(w)) hit++;
     const own = hit >= (String(st.detail || "").length > 40 ? Math.max(3, k2.size * 0.15) : Math.min(2, kw(st.title).size));   // a story with only a title shares fewer words
-    const other = S.some((o, j) => { if (j === i) return false; const ko = kw(o.title); let h = 0; for (const w of kw(st.title)) if (ko.has(w)) h++; let h2 = 0; for (const w of ko) if (k2.has(w)) h2++; return h2 > hit && h2 >= 3; });
+    const other = S.some((o, j) => { if (j === i) return false; const ko = kw(o.title); let h = 0; for (const w of kw(st.title)) if (ko.has(w)) h++; let h2 = 0; for (const w of ko) if (k2.has(w)) h2++; return h2 > hit + 2 && h2 >= 4; });
     if (!own || other) { console.log(`video: story ${i + 1} script did not match its story, using the plain text`); return { ...FB[i], broll: a.broll || "" }; }
     a.ok = true;
     return a;
@@ -278,7 +279,7 @@ const segs = [
   { kind: "intro", say: SC.intro },
   ...(tiles.length && SC.markets ? [{ kind: "markets", tiles, chart, chart_label: "USD / XAF · last 30 days", chart_last: usd ? usd.value.toFixed(1) : "", say: clean(SC.markets) }] : []),
   ...(OILS.length ? [{ kind: "oils", oils: OILS, say: oilSay }] : []),
-  ...S.map((s, i) => ({ kind: "story", i, title: clean(s.title), source: s.source || "", kicker: KICK[s.cat] || String(s.cat || "").toUpperCase(), location: clean(SC.stories[i].location) || LOC[s.cat] || "",
+  ...S.map((s, i) => ({ kind: "story", i, title: (SC.stories[i] && SC.stories[i].ok && clean(SC.stories[i].headline || "").slice(0, 110)) || clean(s.title), source: s.source || "", kicker: KICK[s.cat] || String(s.cat || "").toUpperCase(), location: clean(SC.stories[i].location) || LOC[s.cat] || "",
     section: !!s.section, img: s.img || "", url: s.url || "", broll: clean((SC.stories[i] && SC.stories[i].broll) || ""), cat: s.cat, ...figOf(s, SC.stories[i]), why: (SC.stories[i] && SC.stories[i].ok && clean(SC.stories[i].why || "").slice(0, 170)) || sentence1(String(s.impact || "").replace(/^\s*(?:impact[^:]{0,30})\s*:\s*/i, "")).slice(0, 170), say: clean(SC.stories[i].text) })),
   ...(events.length && SC.events ? [{ kind: "events", events, say: clean(SC.events) }] : []),
   ...(otd && !WEEK ? [{ kind: "otd", year: String(otd.year), text: otd.text, img: otd.img, say: clean(SC.onthisday) || `And on this day in ${otd.year}: ${otd.text}` }] : []),
