@@ -1,6 +1,132 @@
 {
  "runs": [
   {
+   "at": "2026-12-25T20:51:32.935Z",
+   "mode": "rules+ai",
+   "findings": [
+    {
+     "id": "eurusd",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "The European Central Bank keeps the door open to further hikes in 2027, but the euro remains constrained by the broad strength of the US economy."
+    },
+    {
+     "id": "eurusd",
+     "rule": "causes pulling against the rise outweighed those behind it",
+     "action": "re-weighted 60/40",
+     "text": "Up 0.39% on the day to 1.0716; down 2.3% over the past month"
+    },
+    {
+     "id": "eurusd",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "The dollar slipped slightly ahead of PCE inflation data, offering temporary relief to the euro."
+    },
+    {
+     "id": "gold",
+     "rule": "the wording contradicts the direction (confusing for a reader)",
+     "action": "removed",
+     "text": "Persistent US rate-hike bets and energy-driven inflation fears lifted Treasury yields, pressuring non-yielding gold."
+    },
+    {
+     "id": "gold",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Wall Street banks projected gold to recover in 2027 following a savage year-end sell-off."
+    },
+    {
+     "id": "silver",
+     "rule": "the wording contradicts the direction (confusing for a reader)",
+     "action": "removed",
+     "text": "Persisting US rate-hike bets and energy-driven inflation fears lifted yields, pushing precious metals down."
+    },
+    {
+     "id": "silver",
+     "rule": "no sourced cause explains the fall",
+     "action": "flagged",
+     "text": "Down 34% over 3 months, from ~64 to 42.42"
+    },
+    {
+     "id": "silver",
+     "rule": "summary replaced: no reliable cause for the move",
+     "action": "updated",
+     "text": "Down 34% over 3 months, from ~64 to 42.42"
+    },
+    {
+     "id": "soyoil",
+     "rule": "not verified: only www.stonex.com (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Soybean oil prices have come to closely follow crude oil markets due to biofuel demand."
+    },
+    {
+     "id": "soyoil",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Grain prices fell as soybean oil slumped alongside pre-holiday trade pullbacks."
+    },
+    {
+     "id": "sunoil",
+     "rule": "no sourced cause explains the fall",
+     "action": "flagged",
+     "text": "Down 7% over a month, from ~1,502 to 1,396.9 USD/t."
+    },
+    {
+     "id": "sunoil",
+     "rule": "summary replaced: no reliable cause for the move",
+     "action": "updated",
+     "text": "Down 7% over a month, from ~1,502 to 1,396.9 USD/t."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "not verified: only Polymerupdate (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Spot prices in Europe fell amid seasonal demand weakness while contract values remained stable."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Global PET resin supply trends remain closely tied to regional trade policies and feedstock capacity shifts."
+    },
+    {
+     "id": "gold",
+     "rule": "AI reviewer: Future price projections are not causal drivers of current price.",
+     "action": "removed",
+     "text": "Wall Street banks projected gold to recover in 2027 following a savage year-end sell-off."
+    },
+    {
+     "id": "silver",
+     "rule": "AI reviewer: Gold price movements are not a valid supply/demand cause for silver.",
+     "action": "removed",
+     "text": "On the day, gold settled higher as oil prices and the dollar slipped."
+    },
+    {
+     "id": "sunoil",
+     "rule": "AI reviewer: Reduced exports and crushing output should push prices down, not up.",
+     "action": "relabelled up -> down",
+     "text": "Black Sea sunflowerseed product exports and Ukrainian crushing dropped due to regional attacks and reduced export capacity."
+    },
+    {
+     "id": "sunoil",
+     "rule": "wrong direction: less supply pushes the price up",
+     "action": "relabelled down -> up",
+     "text": "Black Sea sunflowerseed product exports and Ukrainian crushing dropped due to regional attacks and reduced export capacity."
+    },
+    {
+     "id": "sunoil",
+     "rule": "no sourced cause explains the fall",
+     "action": "flagged",
+     "text": "Down 7% over a month, from ~1,502 to 1,396.9 USD/t."
+    },
+    {
+     "id": "sunoil",
+     "rule": "summary replaced: no reliable cause for the move",
+     "action": "updated",
+     "text": "Down 7% over a month, from ~1,502 to 1,396.9 USD/t."
+    }
+   ]
+  },
+  {
    "at": "2026-12-25T20:21:48.195Z",
    "mode": "rules+ai",
    "findings": [
