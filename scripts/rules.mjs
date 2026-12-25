@@ -32,15 +32,13 @@ export const SECTION = {
     must: /\b(leban\w*|liban\w*|beirut|beyrouth|hezbollah|hizbollah|bekaa|tripoli|sidon|saïda|tyre|tyr|aoun|salam|bdl|banque du liban|لبنان|بيروت)\b/i,
     exclude: /\b(nba|nfl|play-by-play|knicks|spurs|lakers|football|soccer|horoscope|recipe)\b/i
   },
-  worldwide: {
-    must: /./,
-    exclude: /\b(stock price, news, quote|quote and history|play-by-play|choose a nudge|nudge word|horoscope|recipe|starts new role|joins as|appointed (as )?(vice president|vp|director)|named (vice president|vp)|price prediction|stock forecast|should you buy|is it a buy|dividend stocks? picked)\b/i
-  },
   cfo: {
     must: /\b(treasury|trésor(erie)?|cash|liquidit\w*|working capital|fonds de roulement|banks?|banques?|bancaires?|banking|financ\w*|loans?|prêts?|crédits?|credit|bonds?|obligat\w*|eurobonds?|sukuk|debt|dette|tax\w*|fiscal\w*|impôts?|tva|vat|ifrs|ohada|syscohada|audit\w*|accounting|comptab\w*|payments?|paiements?|mobile money|fintech|interest rates?|taux|rates?|beac|bceao|cobac|cemac|uemoa|capital|cfo|daf|factoring|affacturage|leasing|crédit-bail|budget|exchange rate|currency|devises?|fx\b|hedg\w*|couverture|insurance|assurance|controls?|contrôle interne|compliance|conformité|anti-money|blanchiment|trade finance|letters? of credit|lettre de crédit|ipo|bourse|bvmac|brvm|listing|dividend\w*|reserves?|réserves?)\b/i,
     exclude: /\b(CFO (says|said|confirms|sells|sold|to step|steps|departs|exits|resigns)|(names|appoints|installs|hires|taps) [^.]{0,60}\bCFO|découverts? sur un voyageur|discovered on a traveller|found on a traveler|voyageur|traveller|traveler|smuggl\w*|contrebande|saisi[es]?|seized|seizure|arrested|arrêtés?|interpell\w*|police|gendarmerie|trafiquants?|braquage|robbery|stolen|volés?|kidnap\w*|enlèvement|murder|meurtre|faux billets|counterfeit notes|drug|drogue|names? (new )?(cfo|ceo|chief financial officer)|taps .{0,40} as (cfo|ceo|chief financial officer)|appoints?|appointed|joins? .{0,30} as cfo|joined .{0,30} as cfo|nomm[ée]e? (directeur|dg|daf))\b/i
   }
 };
+// Never news: stock-quote pages, sports scores, quizzes, job moves, price-prediction spam (any section)
+export const JUNK = /\b(stock price, news, quote|quote and history|interactive stock chart|play-by-play|box score|choose a nudge|nudge word|horoscope|recipe|starts new role|joins as|appointed (as )?(vice president|vp|director)|named (vice president|vp)|price prediction|stock forecast|should you buy|is it a buy|dividend stocks? picked|nba|nfl|knicks|lakers)\b/i;
 export function sectionOk(cat, text) {
   const s = SECTION[cat]; if (!s) return true;
   return s.must.test(text) && !s.exclude.test(text);

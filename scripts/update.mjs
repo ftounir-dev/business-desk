@@ -4,7 +4,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { verdict as srcVerdict, tierOf } from "./sources.mjs";
-import { assetHeadlineOk, sectionOk, isRepCongo, isDRC, readScore, sameStory, actorSwap, SECTION } from "./rules.mjs";
+import { JUNK, assetHeadlineOk, sectionOk, isRepCongo, isDRC, readScore, sameStory, actorSwap, SECTION } from "./rules.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const cfg = JSON.parse(await fs.readFile(path.join(ROOT, "config.json"), "utf8"));
@@ -295,13 +295,13 @@ async function news(n) {
   }
   if (n.cat === "congo") { for (const oc of ["congo", "cemac"]) { try { all.push(...(await officialNews(oc)).map(h => ({ ...h, cat: "congo" }))); } catch (e) { log.push("official: " + e.message); } } }
   const strict = !!SECTION[n.cat];
-  const fresh = all.filter(h => (Date.now() - new Date(h.date)) / 36e5 <= (h.official ? 24 * 7 : 48) && !isDRC(h.title + " " + (h.desc || "")));   // official notices stay a week   // nothing older than 48 hours; no DRC news
+  const fresh = all.filter(h => !JUNK.test(h.title || "") && (Date.now() - new Date(h.date)) / 36e5 <= (h.official ? 24 * 7 : n.cat === "lebanon" ? 96 : 48) && !isDRC(h.title + " " + (h.desc || "")));   // official notices stay a week   // nothing older than 48 hours; no DRC news
   const rel = strict ? fresh.filter(h => sectionOk(n.cat, h.title) || (h.official && /Ministère des Finances|Impôts|BEAC|Dépêches/.test(h.source) && sectionOk(n.cat, "Congo " + h.title))) : fresh;   // v37: on-topic only; an official Congolese source counts as Congo news even when its title omits "Congo" (Beverages & packaging, CFO & treasury)
   if (strict) log.push(`${n.cat}: ${rel.length}/${all.length} on topic`);
   if (n.cat === "congo") log.push(`official: ${all.filter(h => h.official).length} found, ${rel.filter(h => h.official).length} recent; e.g. ${all.filter(h => h.official).slice(0, 3).map(h => h.date.slice(0, 10) + " " + h.title.slice(0, 50)).join(" | ")}`);
   rel.forEach(h => h.score = h.official ? Math.min(5, Math.max(4, importance(h) + 2)) : importance(h));   // official and regulatory notices lead
   const keep = rel.filter(h => h.score >= 1.5);                 // drop the filler when there is enough real news
-  const pool = strict ? keep : keep.length >= 5 ? keep : rel;   // strict sections: fewer stories rather than off-topic ones
+  const pool = strict ? (keep.length >= 3 ? keep : rel) : keep.length >= 5 ? keep : rel;   // strict sections: fewer stories rather than off-topic ones
   const sorted = pool.sort((a, b) => b.score - a.score || b.date.localeCompare(a.date));
   const off = sorted.filter(h => h.official).slice(0, 3);          // up to 3 official notices always make the section
   return [...off, ...sorted.filter(h => !off.includes(h))].slice(0, cfg.news_per_category);
