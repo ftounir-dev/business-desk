@@ -26,7 +26,7 @@ const REGIONS = [
   { cat: "lebanon", n: 1, mkt: "en-US", qs: ["Lebanon economy", "Lebanon"], must: /leban|beirut|liban/i },
 ];
 const ECON = /écono|budget|banqu|bank|financ|dette|debt|investi|pétrol|oil|prix|price|march|market|entreprise|PME|SME|crédit|credit|impôt|tax|fiscal|douane|customs|commerce|trade|export|import|BEAC|COBAC|FMI|IMF|croissance|growth|inflation|énergie|energy|électricit|port|mine|mining|agricul|industri|usine|factory|emploi|job|salaire|wage|bourse|BVMAC|obligat|bond|eurobond|monnaie|currency|CFA|XAF|taux|rate|subvention|tarif|transport|carburant|fuel|gaz|gas|bois|timber|cacao|ciment|réforme|reform|privatis|contrat|contract|financement|funding/i;
-const NOTNEWS = /portrait|lauréa|award|honou?red|distinction|hommage|cérémonie|ceremony|cadeaux|gift|\b(vs\.?|prediction|bowl|football|soccer|basketball|NBA|NFL|match|league|horoscope|recipe|celebrity|odds|betting)\b/i;
+const NOTNEWS = /portrait|lauréa|award|honou?red|distinction|hommage|primé|récompens|honneur|décor|cérémonie|ceremony|cadeaux|gift|\b(vs\.?|prediction|bowl|football|soccer|basketball|NBA|NFL|match|league|horoscope|recipe|celebrity|odds|betting)\b/i;
 let SHOWN = []; try { SHOWN = JSON.parse(await fs.readFile(path.join(ROOT, "data", "shown.json"), "utf8")); } catch {}
 const seenT = SHOWN.map(x => String(x.title || "").toLowerCase().slice(0, 50));
 async function getText(url, ms = 9000) { const r = await fetch(url, { signal: AbortSignal.timeout(ms), headers: { "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36", "accept-language": "fr,en;q=0.8" } }); if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); }
@@ -45,14 +45,16 @@ async function deskStories() {
       for (const m of xml.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
         const b = m[1], title = xtag(b, "title"), desc = xtag(b, "description"), when = Date.parse(xtag(b, "pubDate")) || 0, key = title.toLowerCase().slice(0, 50);
         if (!title || pool.has(key) || seenT.includes(key) || Date.now() - when > 60 * 3600e3) continue;
-        const both = title + " " + desc; if (!R.must.test(both) || (R.not && R.not.test(both)) || NOTNEWS.test(title) || (R.cat !== "worldwide" && !ECON.test(both))) continue;
+        const both = title + " " + desc; if (!R.must.test(both) || (R.not && R.not.test(both)) || NOTNEWS.test(both) || ((R.cat === "congo" || R.cat === "cemac") && !ECON.test(both))) continue;
         let link = ""; try { link = new URL(xtag(b, "link")).searchParams.get("url") || xtag(b, "link"); } catch {}
         pool.set(key, { title, desc, when, link, source: xtag(b, "News:Source"), thumb: unent((b.match(/<News:Image>([\s\S]*?)<\/News:Image>/i) || [])[1] || "") });
       }
     }
-    const cands = [...pool.values()].sort((a, b) => b.when - a.when).slice(0, R.n + 3), got = [];
+    const econ = c => ECON.test(c.title + " " + c.desc) ? 1 : 0, sig = t => new Set(t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").match(/[a-z0-9]{4,}/g) || []);
+    const cands = [...pool.values()].sort((a, b) => econ(b) - econ(a) || b.when - a.when).slice(0, R.n + 4), got = [];
     for (const c of cands) {
       if (got.length >= R.n) break;
+      const ws = sig(c.title); if (got.some(g => { const gs = sig(g.title); let h = 0; for (const w of ws) if (gs.has(w)) h++; return h >= Math.min(ws.size, gs.size) * 0.5; })) continue;   // the same story from another outlet
       let facts = "", img = "", desc = c.desc;
       if (/^https:\/\//.test(c.link)) try { const html = await getText(c.link); facts = articleText(html); img = meta(html, "og:image"); desc = meta(html, "og:description") || desc; } catch (e) { console.log(`desk: ${R.cat} article unreadable (${e.message})`); }
       if (facts.length < 300 && got.length + (cands.length - cands.indexOf(c) - 1) >= R.n) continue;   // prefer stories whose article we could read
