@@ -235,7 +235,7 @@ ${DRV.map(([id, name]) => `${name} (${dirw(M[id].change_pct).replace(/^, /, "") 
 COMING UP: ${events.map(e => e.say).join("; ") || "none"}
 ON THIS DAY: ${otd ? otd.year + ": " + otd.text : "none"}
 
-Return ONLY JSON: {"intro": "${WEEK ? "one sentence on the week's big theme, no greeting" : "one short sentence saying we start with the markets, then the news, no greeting"}", "stories": [{"text": "${WEEK ? "40-48" : "42-52"} words for story 1, in 3 parts: WHAT happened; WHY it happened (the cause) and HOW it works (the mechanism, who does what, what changes concretely); and WHAT it means for business, prices or cash in Congo and CEMAC (or the region concerned). Take every fact from its ARTICLE text; if the article does not say why or how, say what is known and never invent", "n": the story's number as given (1 for story 1), "headline": "the story's headline in English, max 10 words, faithful to the facts, numbers in digits (2027, 23, 5%)", "location": "short place tag, e.g. Brazzaville, Congo", "broll": "2-4 word English search term for stock video footage that shows this story (e.g. oil tanker sea, bottling factory line, Beirut city street), no brand or person names", "why": "why it matters for business in Congo/CEMAC (or the region concerned), max 18 words, from the facts only", "fig": "the single most striking number in the story's facts, copied exactly with its unit (e.g. 35%, 50.24 BN FCFA), or empty"}, ... one per story, same order, ${S.length} items], "markets": "12-18 words, brisk, opening the report (start with We start with the markets), only the biggest moves", "why": {"eurusd": "one short clause, 6-11 words, why the euro moved, from the headlines only, or empty", "gold": "same for gold", "brent": "same for Brent crude"}, "events": "15-25 words", "onthisday": "one sentence, 15-25 words, starting \"And on this day in <year>\"", "outro": "short sign-off"}
+Return ONLY JSON: {"intro": "${WEEK ? "one sentence on the week's big theme, no greeting" : "one short sentence saying we start with the markets, then the news, no greeting"}", "stories": [{"text": "${WEEK ? "40-48" : "42-52"} words for story 1, in 3 parts: WHAT happened; WHY it happened (the cause) and HOW it works (the mechanism, who does what, what changes concretely); and WHAT it means for business, prices or cash in Congo and CEMAC (or the region concerned). Take every fact from its ARTICLE text; if the article does not say why or how, say what is known and never invent", "n": the story's number as given (1 for story 1), "headline": "the story's headline in English, max 10 words, faithful to the facts, numbers in digits (2027, 23, 5%)", "location": "short place tag, e.g. Brazzaville, Congo", "broll": "2-4 word English search term for stock video footage of the THING the story is about, never people or portraits (e.g. oil tanker sea, oil pump field, bottling factory line, container port cranes, Beirut city street); a different scene for every story, no brand or person names", "why": "why it matters for business in Congo/CEMAC (or the region concerned), max 18 words, from the facts only", "fig": "the single most striking number in the story's facts, copied exactly with its unit (e.g. 35%, 50.24 BN FCFA), or empty"}, ... one per story, same order, ${S.length} items], "markets": "12-18 words, brisk, opening the report (start with We start with the markets), only the biggest moves", "why": {"eurusd": "one short clause, 6-11 words, why the euro moved, from the headlines only, or empty", "gold": "same for gold", "brent": "same for Brent crude"}, "events": "15-25 words", "onthisday": "one sentence, 15-25 words, starting \"And on this day in <year>\"", "outro": "short sign-off"}
 Rules: never mention any person's name, never greet, and never mention a weekday or a date (the opening line is added separately).`;
   for (const model of [process.env.GEMINI_MODEL, "gemini-flash-latest", "gemini-flash-lite-latest"].filter(Boolean)) {
     try {
@@ -283,7 +283,7 @@ const segs = [
   ...(tiles.length && SC.markets ? [{ kind: "markets", tiles, chart, chart_label: "USD / XAF · last 30 days", chart_last: usd ? usd.value.toFixed(1) : "", say: clean(SC.markets) }] : []),
   ...(OILS.length ? [{ kind: "oils", oils: OILS, say: oilSay }] : []),
   ...S.map((s, i) => ({ kind: "story", i, title: (SC.stories[i] && SC.stories[i].ok && clean(SC.stories[i].headline || "").slice(0, 110)) || clean(s.title), source: s.source || "", kicker: KICK[s.cat] || String(s.cat || "").toUpperCase(), location: clean(SC.stories[i].location) || LOC[s.cat] || "",
-    section: !!s.section, img: s.img || "", url: s.url || "", broll: clean((SC.stories[i] && SC.stories[i].broll) || ""), cat: s.cat, ...figOf(s, SC.stories[i]), why: (SC.stories[i] && SC.stories[i].ok && clean(SC.stories[i].why || "").slice(0, 170)) || sentence1(String(s.impact || "").replace(/^\s*(?:impact[^:]{0,30})\s*:\s*/i, "")).slice(0, 170), say: clean(SC.stories[i].text) })),
+    section: !!s.section, img: s.img || "", url: s.url || "", broll: clean((SC.stories[i] && SC.stories[i].broll) || ""), cat: s.cat, ...figOf(s, SC.stories[i]), whyOff: (SC.stories[i] && SC.stories[i].ok && clean(SC.stories[i].why || "").slice(0, 170)) || sentence1(String(s.impact || "").replace(/^\s*(?:impact[^:]{0,30})\s*:\s*/i, "")).slice(0, 170), say: clean(SC.stories[i].text) })),
   ...(events.length && SC.events ? [{ kind: "events", events, say: clean(SC.events) }] : []),
   ...(otd && !WEEK ? [{ kind: "otd", year: String(otd.year), text: otd.text, img: otd.img, say: clean(SC.onthisday) || `And on this day in ${otd.year}: ${otd.text}` }] : []),
   { kind: "outro", say: clean(SC.outro) || "That's the report." }
@@ -421,13 +421,16 @@ async function grab(u, ref) {
   } catch { return null; }
 }
 const BROLL = { congo: "Brazzaville city", cemac: "Central Africa city traffic", bev: "bottling factory line", tech: "data center servers", cfo: "stock market screens", lebanon: "Beirut city", africa: "African port containers", worldwide: "world city skyline", fmcg: "supermarket shelves", pet: "plastic bottle production" };
+const MARKET_RE = /\b(oil|crude|brent|wti|opec|gas|lng|pétrole|petrole|brut|gold|or\b|copper|cuivre|cocoa|cacao|coffee|café|wheat|blé|sugar|sucre|palm|palme|soy|soja|sunflower|tournesol|commodit|matières premières|freight|fret|tanker|pétrolier|barrel|baril|price|prix|tarif)/i;
+const USED_IMG = new Set(), USED_CLIP = new Set(), USED_SRC = new Set();
+const sig = (b) => b.length + ":" + b.subarray(0, 64).toString("hex");
 async function commonsPhoto(q) {
   if (!q || FAKE) return null;
   try {
     const u = `https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=10&gsrsearch=${encodeURIComponent("filetype:bitmap " + q)}&prop=imageinfo&iiprop=url|size|mime&iiurlwidth=1280`;
     const r = await (await fetch(u, { headers: { "user-agent": "BusinessDesk/1.0 (personal news app)" }, signal: AbortSignal.timeout(15000) })).json();
     for (const p of Object.values((r.query && r.query.pages) || {}).sort((a, b) => (a.index || 0) - (b.index || 0))) {
-      const ii = (p.imageinfo || [])[0]; if (!ii || ii.width < 900 || ii.width < ii.height || !/jpeg|png/.test(ii.mime || "")) continue;
+      const ii = (p.imageinfo || [])[0]; if (!ii || ii.width < 900 || ii.width < ii.height || !/jpeg|png/.test(ii.mime || "") || USED_SRC.has(ii.url) || /portrait|minister|ministre|president|président|official photo|headshot|meeting|conference|sommet|summit/i.test(p.title || "")) continue; USED_SRC.add(ii.url);
       const res = await fetch(ii.thumburl || ii.url, { headers: { "user-agent": "BusinessDesk/1.0 (personal news app)" }, signal: AbortSignal.timeout(20000) });
       if (res.ok) return Buffer.from(await res.arrayBuffer());
     }
@@ -451,8 +454,12 @@ async function getPhoto(img, url) {
 for (const [k, s] of segs.entries()) {
   if (s.kind === "cold") continue;
   if (!["story", "otd"].includes(s.kind) || !(s.img || s.url)) continue;
-  let buf = await getPhoto(s.img, s.url);
-  if (!buf && s.kind === "story") buf = await commonsPhoto(s.broll || BROLL[s.cat] || s.title);   // every story gets a picture
+  // a market or commodity story shows the thing itself (oil, tankers, fields, ports), never the article's photo of a person
+  const thing = s.kind === "story" && MARKET_RE.test(s.title + " " + (s.broll || ""));
+  let buf = thing ? null : await getPhoto(s.img, s.url);
+  if (buf && USED_IMG.has(sig(buf))) buf = null;
+  if (!buf && s.kind === "story") for (const q of [s.broll, BROLL[s.cat], s.title].filter(Boolean)) { buf = await commonsPhoto(q); if (buf) break; }   // every story gets a picture, each a different one
+  if (buf) USED_IMG.add(sig(buf));
   if (buf) { s.img = path.join(OUT, `img${k}`); await fs.writeFile(s.img, buf); } else s.img = "";
 }
 
@@ -464,7 +471,7 @@ async function clipFor(q, k) {
     const r = await (await fetch(`https://api.pexels.com/videos/search?query=${encodeURIComponent(q)}&orientation=landscape&size=medium&per_page=8`, { headers: { Authorization: process.env.PEXELS_KEY }, signal: AbortSignal.timeout(15000) })).json();
     for (const v of (r.videos || []).filter(v => v.duration >= 5)) {
       const f = (v.video_files || []).filter(f => f.width >= 960 && f.width <= 1920 && /mp4/.test(f.file_type)).sort((a, b) => Math.abs(a.width - 1280) - Math.abs(b.width - 1280))[0];
-      if (f && await save(f.link)) return out;
+      if (f && !USED_CLIP.has(v.id) && await save(f.link)) { USED_CLIP.add(v.id); return out; }
     }
   } catch {}
   try {
@@ -473,7 +480,7 @@ async function clipFor(q, k) {
     for (const p of Object.values((r.query && r.query.pages) || {})) {
       const vi = (p.videoinfo || [])[0]; if (!vi || (vi.duration && vi.duration < 5)) continue;
       const d = (vi.derivatives || []).filter(x => /720p|480p/.test(x.transcodekey || "")).sort((a, b) => (/720p/.test(b.transcodekey) ? 1 : 0) - (/720p/.test(a.transcodekey) ? 1 : 0))[0];
-      if (d && await save(d.src)) return out;
+      if (d && !USED_CLIP.has(p.title) && await save(d.src)) { USED_CLIP.add(p.title); return out; }
     }
   } catch {}
   return "";
