@@ -295,7 +295,7 @@ async function news(n) {
   if (n.cat === "congo") { for (const oc of ["congo", "cemac"]) { try { all.push(...(await officialNews(oc)).map(h => ({ ...h, cat: "congo" }))); } catch (e) { log.push("official: " + e.message); } } }
   const strict = !!SECTION[n.cat];
   const fresh = all.filter(h => (Date.now() - new Date(h.date)) / 36e5 <= (h.official ? 24 * 7 : 48) && !isDRC(h.title + " " + (h.desc || "")));   // official notices stay a week   // nothing older than 48 hours; no DRC news
-  const rel = strict ? fresh.filter(h => sectionOk(n.cat, h.title)) : fresh;   // v37: on-topic only (Beverages & packaging, CFO & treasury)
+  const rel = strict ? fresh.filter(h => sectionOk(n.cat, h.title) || (h.official && /Ministère des Finances|Impôts|BEAC|Dépêches/.test(h.source) && sectionOk(n.cat, "Congo " + h.title)))   // an official Congolese source is Congo news even when its title does not say "Congo" : fresh;   // v37: on-topic only; an official Congolese source counts as Congo news even when its title omits "Congo" (Beverages & packaging, CFO & treasury)
   if (strict) log.push(`${n.cat}: ${rel.length}/${all.length} on topic`);
   rel.forEach(h => h.score = Math.min(5, importance(h) + (h.official ? 2 : 0)));   // official and regulatory notices lead
   const keep = rel.filter(h => h.score >= 1.5);                 // drop the filler when there is enough real news
