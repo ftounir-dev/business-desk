@@ -47,7 +47,7 @@
   "translate": "google",
   "static_days": 88
  },
- "generated_at": "2026-12-25T11:49:46.981Z",
+ "generated_at": "2026-12-25T12:13:05.642Z",
  "follow": [
   "BEAC",
   "CEMAC",
@@ -1550,7 +1550,11 @@
     "ma200": 1.13998,
     "vol_ann": 5.6,
     "y2": 3,
-    "since": "2024-12-25"
+    "since": "2024-12-25",
+    "hi3m": 1.13408,
+    "hi3m_date": "2026-09-29",
+    "lo3m": 1.06717,
+    "lo3m_date": "2026-12-17"
    },
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/EURUSD%3DX",
@@ -2940,7 +2944,11 @@
     "ma200": 96.3022,
     "vol_ann": 46.4,
     "y2": 23.9,
-    "since": "2024-12-26"
+    "since": "2024-12-26",
+    "hi3m": 117.64,
+    "hi3m_date": "2026-10-30",
+    "lo3m": 83.17,
+    "lo3m_date": "2026-12-15"
    },
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/BZ%3DF",
@@ -4326,7 +4334,11 @@
     "ma200": 89.5458,
     "vol_ann": 44.4,
     "y2": 16.2,
-    "since": "2024-12-26"
+    "since": "2024-12-26",
+    "hi3m": 104.12,
+    "hi3m_date": "2026-10-30",
+    "lo3m": 76.08,
+    "lo3m_date": "2026-12-15"
    },
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/CL%3DF",
@@ -5700,7 +5712,11 @@
     "ma200": 4280.67,
     "vol_ann": 25.8,
     "y2": 37.4,
-    "since": "2024-12-26"
+    "since": "2024-12-26",
+    "hi3m": 4216.3,
+    "hi3m_date": "2026-10-09",
+    "lo3m": 3515.4,
+    "lo3m_date": "2026-11-20"
    },
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/GC%3DF",
@@ -7072,7 +7088,11 @@
     "ma200": 62.9134,
     "vol_ann": 47.6,
     "y2": 41.2,
-    "since": "2024-12-26"
+    "since": "2024-12-26",
+    "hi3m": 61.22,
+    "hi3m_date": "2026-09-28",
+    "lo3m": 40.052,
+    "lo3m_date": "2026-11-25"
    },
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/SI%3DF",
@@ -7325,7 +7345,8 @@
    "series": [],
    "hist": {
     "m1": 5.1,
-    "y1": -4.2
+    "y1": -4.2,
+    "w1": 2.2
    },
    "source": "Trading Economics",
    "url": "https://tradingeconomics.com/commodity/cocoa",
@@ -7352,7 +7373,7 @@
     ],
     [
      "2026-12-25",
-     5700.14
+     5700.3
     ]
    ],
    "drivers": {
@@ -8730,7 +8751,11 @@
     "ma200": 1506.56235092,
     "vol_ann": 23,
     "y2": 46.9,
-    "since": "2024-12-26"
+    "since": "2024-12-26",
+    "hi3m": 1533.97,
+    "hi3m_date": "2026-10-06",
+    "lo3m": 1198.65,
+    "lo3m_date": "2026-12-15"
    },
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/ZL%3DF",
@@ -8997,7 +9022,24 @@
    "series": [],
    "hist": {
     "m1": 11.9,
-    "y1": 17.3
+    "y1": 17.3,
+    "w1": 4.6,
+    "m3": -0.7,
+    "hi3m": 1179.77,
+    "hi3m_date": "2026-10-20",
+    "lo3m": 998.05,
+    "lo3m_date": "2026-12-08",
+    "m6": 2.9,
+    "hi52": 1242.54,
+    "lo52": 984.21,
+    "hi52_date": "2026-08-21",
+    "lo52_date": "2026-01-02",
+    "ma20": 1054.89,
+    "ma50": 1084.06,
+    "ma200": 1132.58,
+    "vol_ann": 25.8,
+    "y2": null,
+    "since": "2025-12-25"
    },
    "source": "Trading Economics",
    "url": "https://tradingeconomics.com/commodity/palm-oil",
@@ -10243,7 +10285,24 @@
    "series": [],
    "hist": {
     "m1": -7,
-    "y1": -2.4
+    "y1": -2.4,
+    "w1": -1.5,
+    "m3": -7,
+    "hi3m": 1605.2,
+    "hi3m_date": "2026-10-22",
+    "lo3m": 1396.9,
+    "lo3m_date": "2026-12-24",
+    "m6": -11.6,
+    "hi52": 1694.1,
+    "lo52": 1396.9,
+    "hi52_date": "2026-08-21",
+    "lo52_date": "2026-12-24",
+    "ma20": 1459.43,
+    "ma50": 1508.42,
+    "ma200": 1576.67,
+    "vol_ann": 9,
+    "y2": null,
+    "since": "2025-12-26"
    },
    "source": "Trading Economics",
    "url": "https://tradingeconomics.com/commodity/sunflower-oil",
@@ -16140,21 +16199,7 @@
  },
  "news": [
   {
-   "id": "n0-2026-12-25",
-   "cat": "worldwide",
-   "title": "Elfin Forest air quality map",
-   "source": "IQAir",
-   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5OSDRmNURucVVUSS1aWTF5U0o4UkhOZ3RIQjNzMElraDhqQk80R1BPLUJmX2piOXRmMDduR1RBVy1JZnBUTHlxazVmUmRTLVRFWmM3RzdfT0FWZWdpT0tpcFFmMnFMUldWcVIwc3lKTHNsV192SlY0?oc=5",
-   "date": "2026-12-25T04:26:35.000Z",
-   "score": 1,
-   "t": {
-    "en": "Elfin Forest air quality map",
-    "fr": "Carte de la qualité de l’air à Elfin Forest",
-    "ar": "خريطة جودة الهواء في غابة إلفين"
-   }
-  },
-  {
-   "id": "n1-2026-12-24",
+   "id": "n0-2026-12-24",
    "cat": "worldwide",
    "title": "Delta Plane Slides Off Runway At Minneapolis Airport",
    "source": "WIOD",
@@ -16166,6 +16211,21 @@
     "en": "Delta Plane Slides Off Runway At Minneapolis Airport",
     "fr": "Un avion Delta glisse hors de la piste à l'aéroport de Minneapolis",
     "ar": "طائرة دلتا تنزلق خارج المدرج في مطار مينيابوليس"
+   }
+  },
+  {
+   "id": "n1-2026-12-24",
+   "cat": "worldwide",
+   "title": "Trump To Sign Sweeping Export Controls Bill Despite Concerns",
+   "source": "WIOD",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQZDRQM3B1TnlYVC10VjNpS2N5MDBYU3l0ZVFsUHVRYkx2SVc5dkJDWkNMREh3aU5BM2NNVFgzQm15b2UtY0Z0ZXBXQWRFT0NQOVFHQW1qZE1ma1daNG5LUy1qNGxkVnZZR2x3d0tBOHVUT3RwODgyeGRzd3RFOHFIU090RHVDZWRhNXN1MGtTbjl0UkVnRmo1Nm12TkJYSmhfaTJlek1mUldXRldmOUhsamlHZkRDa214SkU0OU5oVQ?oc=5",
+   "date": "2026-12-24T20:37:00.000Z",
+   "score": 0.9,
+   "img": "https://www.bing.com/th?id=ONUT.3ibFD_jJY6d15QxYvHz5xA&pid=News&w=900&h=1200&c=7&rs=1",
+   "t": {
+    "en": "Trump To Sign Sweeping Export Controls Bill Despite Concerns",
+    "fr": "Trump va signer un projet de loi radical sur le contrôle des exportations malgré les inquiétudes",
+    "ar": "ترامب يوقع على مشروع قانون شامل لضوابط التصدير رغم المخاوف"
    }
   },
   {
@@ -16197,7 +16257,7 @@
    "source": "Jeune Afrique",
    "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNc240NlhlajdSTDduYWl3bHZnRnJjMkJhR0ZhZHRWZzdsSW5XM2lBekFMQ1M2dm1zemp0WEcyRExwVEppOU1mR0VDSlJSRlRFcjVJaTBwaHBicFJUcFhGTkRYSmFEWEdBc3VpWDZxd1ZBd3UyWGw1ajZHQXduZ0d4QnVuWHFYUlpweElxaWtrcnMwYk52MlJydWtiY0pYTE1Vd2VTYWgyd1dGWWFFZjQxVkxxMHc3SnEyRDZkei1ZelVXZzVCTTJWSDI3S2tOVjJJc2c?oc=5",
    "date": "2026-12-24T15:44:48.000Z",
-   "score": 3.9,
+   "score": 3.8,
    "img": "https://prod.cdn-medias.jeuneafrique.com/cdn-cgi/image/q=auto,f=auto,metadata=none,width=1280,height=720,fit=cover/https://prod.cdn-medias.jeuneafrique.com/medias/2026/12/23/jad20261223-eco-compagnie-turkish-airlines.jpg",
    "t": {
     "fr": "Pétrole, Ebola, Trump : les compagnies aériennes africaines à l’épreuve des crises",
@@ -16660,7 +16720,7 @@
    "source": "Togo First",
    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQVEdyQkloQmVTU091R09senN6ZWZoNjZnNlB2TWdlellFR0dDNlJwTVluQ2xxdzdDbUxrSzZsbHVIQjVhTThoN2plYl9Bem0wR3kzc2YxQm9pVVpqakg2VDRyWU16SVJuZHV1OS1QaGJ3TUVXQktoWlJnajJnUFF5M3FQaVZRb3FyOW5JQTFBb3dIaVRHeEhOczVmNGx1dlNDVXVsODBRMWR4U3ZlX2hhN0l1ZG5sUEpKNkFvdUVtS2xzTURfUVhr?oc=5",
    "date": "2026-12-24T08:15:00.000Z",
-   "score": 1.8,
+   "score": 1.7,
    "img": "https://www.togofirst.com/media/k2/items/cache/e422aa830dac85e2d5ca8905078e01f2_L.jpg",
    "t": {
     "fr": "UEMOA : le Togo parmi les pays où les collectivités empruntent le moins aux banques",
@@ -16676,21 +16736,6 @@
   {
    "id": "n29-2026-12-24",
    "cat": "lebanon",
-   "title": "Trump To Sign Sweeping Export Controls Bill Despite Concerns",
-   "source": "WIOD",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQZDRQM3B1TnlYVC10VjNpS2N5MDBYU3l0ZVFsUHVRYkx2SVc5dkJDWkNMREh3aU5BM2NNVFgzQm15b2UtY0Z0ZXBXQWRFT0NQOVFHQW1qZE1ma1daNG5LUy1qNGxkVnZZR2x3d0tBOHVUT3RwODgyeGRzd3RFOHFIU090RHVDZWRhNXN1MGtTbjl0UkVnRmo1Nm12TkJYSmhfaTJlek1mUldXRldmOUhsamlHZkRDa214SkU0OU5oVQ?oc=5",
-   "date": "2026-12-24T20:37:00.000Z",
-   "score": 0.9,
-   "img": "https://www.bing.com/th?id=ONUT.3ibFD_jJY6d15QxYvHz5xA&pid=News&w=900&h=1200&c=7&rs=1",
-   "t": {
-    "en": "Trump To Sign Sweeping Export Controls Bill Despite Concerns",
-    "fr": "Trump va signer un projet de loi radical sur le contrôle des exportations malgré les inquiétudes",
-    "ar": "ترامب يوقع على مشروع قانون شامل لضوابط التصدير رغم المخاوف"
-   }
-  },
-  {
-   "id": "n30-2026-12-24",
-   "cat": "lebanon",
    "title": "Wyoming vs. Tulane Prediction: New Mexico Bowl December 24, 2026",
    "source": "NewsBreak: Local News & Alerts",
    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPOHJrYzVyMHlnNVZTMjJMNDBPX3BnNkNQQTFBcWVmZUNvX2hkQ1ZRdC1YbnRjTW5HS055Q3FSRFlaNlJTV3d1ZW9ZZVhSY1VXRmtndXk4WHA1QVUtMVl5SU1GdTB1VVpSbG5IOFhxbG5UMEJrWXZiUFFSM2VJWHlCRUFLMkpTY3VETWFJVU54NXhQTmVMcVFKUFJrQnpxc1V5dGd3dVNZREZxUQ?oc=5",
@@ -16701,6 +16746,21 @@
     "en": "Wyoming vs. Tulane Prediction: New Mexico Bowl December 24, 2026",
     "fr": "Prédiction Wyoming vs Tulane : New Mexico Bowl 24 décembre 2026",
     "ar": "توقع وايومنغ ضد تولين: نيو مكسيكو باول 24 ديسمبر 2026"
+   }
+  },
+  {
+   "id": "n30-2026-12-24",
+   "cat": "lebanon",
+   "title": "Buccaneers' Irving Deletes Retirement Post",
+   "source": "WIOD",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNeElZUDZuWkQzcmVvdVhibF9QalpVUEwtRmlPdVpoV2FvT2RWRXZ4SjBNd1BYV0dDdzNpT25uM0JkSmhKY0UyR09hUmZaaWhvbkV2WnBGRWQwNGhiVG9UMUoxemNnNFNrcHpqM3Rjd1U5YkhIZWFGeGc4Wml3VzNZVllqUUhoZTdSb0ZMeGlwOGl5aGQyMzlXdW9SdEFzaTV6LWlocDVn?oc=5",
+   "date": "2026-12-24T16:14:00.000Z",
+   "score": 0.7,
+   "img": "https://www.bing.com/th?id=ONUT.lvF46va55eNXW4N_y5ggNw&pid=News&w=900&h=1200&c=7&rs=1",
+   "t": {
+    "en": "Buccaneers' Irving Deletes Retirement Post",
+    "fr": "Irving des Buccaneers supprime son message de retraite",
+    "ar": "إيرفينغ القراصنة يحذف وظيفة التقاعد"
    }
   },
   {
@@ -16774,28 +16834,11 @@
    "id": "n35-2026-12-24",
    "cat": "tech",
    "lang": "en",
-   "title": "The Morning Risk Report: Nvidia’s China Boom Relied on Compliance Shortcuts, Lax Oversight",
-   "source": "WSJ",
-   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQSVdVMlZQUURnVTEtR0xiOWNLU3BrdlJsUHFQY241RW82d1pfNHdSQjl0Y1preXJUZmNIWTVQOUxHNkxxT19JRGc2aThVcVlMSFlYdndaVVpKZ0RucG1NaHhQVFM1MEpuSDNYZy02QVlFcU53Z0hhM0NtRDl3eVZ1emxvV2sxQlgxYU1NQW53QTAzNFNLVWc5TXlMUzN3SXR2bXhFN0JpUkxsMVZJc2JDeFJHR0htNEpoWEF1WDdsenlPX08wODdoWlcwN1p0eWRKZjRNc252RQ?oc=5",
-   "date": "2026-12-24T21:34:46.000Z",
-   "score": 2.4,
-   "img": "https://www.bing.com/th?id=ONUT.dsNIlQhMRtL9sUGO-6p8QA&pid=News&w=900&h=1200&c=7&rs=1",
-   "t": {
-    "en": "The Morning Risk Report: Nvidia’s China Boom Relied on Compliance Shortcuts, Lax Oversight",
-    "fr": "Le rapport sur les risques du matin : le boom chinois de Nvidia s'est appuyé sur des raccourcis de conformité et une surveillance laxiste",
-    "ar": "تقرير المخاطر الصباحي: طفرة Nvidia في الصين اعتمدت على اختصارات الامتثال والرقابة المتساهلة"
-   }
-  },
-  {
-   "id": "n36-2026-12-24",
-   "cat": "tech",
-   "lang": "en",
    "title": "Stock Market Today, Dec. 24: Nvidia Stock Climbs as SpaceX Reportedly Plans $250 Billion AI Chip Spending Spree",
    "source": "Yahoo Finance",
    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQcVR4WFdQTFZfQ21OZkIxNWxINTE4X0xPN3B0YVRLTDlhRVFHWGNXU3h2djZiYmtDSVpWMUpkckZ5aDB6ODR6MVlERUo0M1p3RnRZa0dCSEJKb1V4VU9pSlFqSUpvQzBKSjhKYUZyZkxmWXkydmNoUW9kNEh0bWJYSkRKa053SmlqaWluT1VZVm5YVzZP?oc=5",
    "date": "2026-12-24T22:24:47.000Z",
    "score": 2.3,
-   "desc": "On Dec. 23, 2026, Nvidia shares climbed as easing export-ban worries and fresh AI-chip demand headlines lifted the stock.",
    "img": "https://www.bing.com/th?id=ONUT.nu_1ktl4fU2-ME1czdqYXQ&pid=News&w=900&h=1200&c=7&rs=1",
    "t": {
     "en": "Stock Market Today, Dec. 24: Nvidia Stock Climbs as SpaceX Reportedly Plans $250 Billion AI Chip Spending Spree",
@@ -16809,7 +16852,7 @@
    }
   },
   {
-   "id": "n37-2026-12-24",
+   "id": "n36-2026-12-24",
    "cat": "tech",
    "lang": "fr",
    "title": "La police ghanéenne déploie des drones pour lutter contre les pickpockets sur les marchés d'Accra pendant la période des fêtes.",
@@ -16830,46 +16873,56 @@
    }
   },
   {
-   "id": "n38-2026-12-24",
+   "id": "n37-2026-12-23",
    "cat": "tech",
    "lang": "en",
-   "title": "Singapore to charge Megaspeed, cloud firm at centre of Nvidia chip-smuggling scandal",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQbjZaT19aUWotZWlvS2QtUlNGamt5YVJsWkpHUUE2T3RUY3ZuNUVlcXhRSURFNkhqNXBVeVYtUzBSUFc0Uk5HaUticm5jbVpwOTF1bkZXd0FuRFJDTC1kWkFWNTAwa0JRN0JoREQ2eFZ3SGZ4a2ZZMW5hcGFRbHRjX3FXZElmX0NIN1dEZncwUmZrTzAzUFJYV2ZobnM1Qmo3SDVlX0s1eWctX25TcHZrTmR3?oc=5",
-   "date": "2026-12-24T17:06:54.000Z",
+   "title": "Benin: Maroc Telecom to Acquire 61% of the Moov-Celtiis Merger",
+   "source": "Financial Afrik",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQcE12b25UaldhRklwWnV3eUtFemRWWWpWaHpVaEJGZ0dnSmNuUVFtVlRyNFNrTWVfc1h4M1NZejF6dmdpaHEyeUhpOEhqUFNVZUdiaTNxWGNMaHduU2h5VXFESmJLcmlRSVNYemRUUTJFU2hMRFNHX2c5NUIxaVJhazZVR09GWjNDWlZmbzBUbDk0WVliUlNSN2FvVDJuUW9GQXFnaEhabjFWUQ?oc=5",
+   "date": "2026-12-23T23:28:04.000Z",
    "score": 2.2,
-   "img": "https://www.bing.com/th?id=ONUT._adwiOJL53DWuwwkm1jVKw&pid=News&w=900&h=1200&c=7&rs=1",
+   "img": "https://www.bing.com/th?id=ONUT.Ck6v4uV1NHGmloXzZFRewA&pid=News&w=900&h=1200&c=7&rs=1",
    "t": {
-    "en": "Singapore to charge Megaspeed, cloud firm at centre of Nvidia chip-smuggling scandal",
-    "fr": "Singapour va inculper Megaspeed, une société cloud au centre du scandale de contrebande de puces Nvidia",
-    "ar": "سنغافورة تتهم شركة Megaspeed، وهي شركة سحابية كانت مركزًا لفضيحة تهريب شرائح Nvidia"
-   },
-   "d": {
-    "en": "By Jun Yuan Yong and Eduardo Baptista SINGAPORE/BEIJING, Dec 24 (Reuters) - Singapore will charge cloud-computing firm Megaspeed on Monday with offences linked to the handling of criminal proceeds, ...",
-    "fr": "Par Jun Yuan Yong et Eduardo Baptista SINGAPOUR/BEIJING, 24 décembre (Reuters) - Singapour va inculper lundi la société de cloud computing Megaspeed d'infractions liées au traitement des produits du crime, ...",
-    "ar": "سنغافورة/بكين (رويترز) - ستوجه سنغافورة اتهامات لشركة الحوسبة السحابية ميجاسبيد يوم الاثنين بارتكاب جرائم مرتبطة بالتعامل مع العائدات الإجرامية."
+    "en": "Benin: Maroc Telecom to Acquire 61% of the Moov-Celtiis Merger",
+    "fr": "Bénin : Maroc Telecom va acquérir 61% de la fusion Moov-Celtiis",
+    "ar": "بنين: اتصالات المغرب تستحوذ على 61% من صفقة اندماج Moov-Celtiis"
+   }
+  },
+  {
+   "id": "n38-2026-12-23",
+   "cat": "tech",
+   "lang": "en",
+   "title": "South Africa: Sanlam Completes Acquisition of Remaining Shares in Santam",
+   "source": "Financial Afrik",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOenJYY0RRRlg3Y2ppNGx1SklKRVdkSjhhWTNRNkRqNVZVMndRM3o5enF0b1JlbmNvbWpHaWhsSUNITkFiZE41VnliVENkTmg5ajhTV1Btei1xUmpBbXBQX0NZLTRJbnhBaGxhQ09TdzRpanAyQkczRWRVakp2VGdEUlYza0hLaWlPdHRCcTJUSG56YVFQamx5Y1E2dzEtb0phUFBjdnFfam1XdzhSVXVyRElyd3NQLWta?oc=5",
+   "date": "2026-12-23T23:08:00.000Z",
+   "score": 2.2,
+   "t": {
+    "en": "South Africa: Sanlam Completes Acquisition of Remaining Shares in Santam",
+    "fr": "Afrique du Sud : Sanlam finalise l'acquisition des actions restantes de Santam",
+    "ar": "جنوب أفريقيا: سانلام تكمل عملية الاستحواذ على الأسهم المتبقية في سانتام"
    }
   }
  ],
  "log": [
   "te soyoil: price sentence not found (using fallback)",
-  "bev: 113/215 on topic",
-  "cfo: 64/106 on topic",
-  "photos: 29/39 {\"cached\":26,\"gnsig\":5,\"gnpage\":\"<!doctype html><html lang=\\\"en-US\\\" dir=\\\"ltr\\\"><head><base href\",\"empty\":15,\"othersrc\":51,\"nomatch\":21,\"sameStoryOtherOutlet\":2}",
-  "translated 5 new, reused 34, of 39",
+  "bev: 109/211 on topic",
+  "cfo: 65/106 on topic",
+  "photos: 29/39 {\"cached\":27,\"empty\":13,\"othersrc\":72,\"nomatch\":23,\"gnsig\":3,\"gnpage\":\"<!doctype html><html lang=\\\"en-US\\\" dir=\\\"ltr\\\"><head><base href\",\"sameStoryOtherOutlet\":2}",
+  "translated 3 new, reused 36, of 39",
   "dedupe: 0 duplicates removed, 3 re-filed by region",
-  "edition kept (4.7 h old)"
+  "edition kept (5.0 h old)"
  ],
  "gn_cache": {
-  "https://news.google.com/rss/articles/CBMid0FVX3lxTE5OSDRmNURucVVUSS1aWTF5U0o4UkhOZ3RIQjNzMElraDhqQk80R1BPLUJmX2piOXRmMDduR1RBVy1JZnBUTHlxazVmUmRTLVRFWmM3RzdfT0FWZWdpT0tpcFFmMnFMUldWcVIwc3lKTHNsV192SlY0?oc=5": {
-   "v": 2,
-   "img": null,
-   "at": 1798199309268
-  },
   "https://news.google.com/rss/articles/CBMitAFBVV95cUxPYTdMeF91YkdaV1JDd2l5TkdXRmNZb1NrQnBhY2FuWFM0MXU0Y21helc4YW9hU0JEY21NYUlaX21IYk1Vdm9rRGdoV1lZOWRWOVZPb1NuOXFCWWtVbVBDeHNwYTIyVU9NVkdrdmlyQmRidmFxZ0RmRGRwcWlmdzZpdUlxWDlnaE9nc2prem80R3lhMk5NM1YtdExFM2d0dnc2NTdHY0tyaHNPZHN6OHhCdmREajc?oc=5": {
    "v": 2,
    "img": "https://www.bing.com/th?id=ONUT.ACz-fDoe-A4KeZvjcWGzdg&pid=News&w=900&h=1200&c=7&rs=1",
    "at": 1798182270581
+  },
+  "https://news.google.com/rss/articles/CBMivwFBVV95cUxQZDRQM3B1TnlYVC10VjNpS2N5MDBYU3l0ZVFsUHVRYkx2SVc5dkJDWkNMREh3aU5BM2NNVFgzQm15b2UtY0Z0ZXBXQWRFT0NQOVFHQW1qZE1ma1daNG5LUy1qNGxkVnZZR2x3d0tBOHVUT3RwODgyeGRzd3RFOHFIU090RHVDZWRhNXN1MGtTbjl0UkVnRmo1Nm12TkJYSmhfaTJlek1mUldXRldmOUhsamlHZkRDa214SkU0OU5oVQ?oc=5": {
+   "v": 2,
+   "img": "https://www.bing.com/th?id=ONUT.3ibFD_jJY6d15QxYvHz5xA&pid=News&w=900&h=1200&c=7&rs=1",
+   "at": 1798182270848
   },
   "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNYnJ6dHBCUEk3ZzFaTXc1YnBjMUh3UHFzR2RjdmxGSTlidk9aSWpKM0hOczBwOW1WZU05TFVSUzNjZkszZ2c5R1hDa2I5WkRCS05pWHBPVTVSRW5lQ3l1OGFLSTJlR3A5UHNSMmZ6MjBqLWdxbDdlLTQ0T2lLcVluYVFXLTFYek8tcXZGNHdoZ1NpQU9rNEUwcG1ja0NlUXRYcWI3cUtIczNDa2Q1V2VfbjJ2ai1QRnVVYkNUNUt6YS1obG9QX2dhZEJEbEtWVWJEbFE?oc=5": {
    "v": 2,
@@ -16884,7 +16937,7 @@
   "https://news.google.com/rss/articles/CBMiswFBVV95cUxOWlptaEVzTFlTZWk2QXRBSGJ5aHd5ZVhqZEc2OUlySUV3UWpIZE1WX0xaampRQWttUkZIaVRvR0gtZXdHODktWEZkZkFJRW96SkZ0bFZTSzNuRGx5aE5TZnpuRmlCaFlsVUhiR09CR0VoM0I5RFJXVWMta2xCb052MTJfajN5UHBya3BFME1SVkFwMGJMajIyeU9uMlR3UmRRTGFRcjJDSDJBZG5hV1JCRC0wSQ?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798199309165
+   "at": 1798200722061
   },
   "https://news.google.com/rss/articles/CBMimwFBVV95cUxNWk1wVTFpQzFSWjFTaWI5WmF1Z05Vd2xKeU4tX01fRGtYVzQ5RjJ4b1h1dWRQNG9iZ1NBazNPT2haOXJ2UHVGYWhERTExMzZCSUlpSGh5cTlUbkFYb1F4S20yY1JxeGVjY2F5UzJlcV9jWlpBaTVMQWZ0cTFPQ3BFTmVXTGVnLUYxTExncWtGMHFwZUpCcHJ1Y3NDcw?oc=5": {
    "v": 2,
@@ -16934,7 +16987,7 @@
   "https://news.google.com/rss/articles/CBMiowFBVV95cUxQNjA2MmRaRHBERlFOUk54eHB3dmlZTjRKUmtOa3BKbXI4MW9CYWZKaXY4empBMUthOExaa0luZkIxU3dtYmZjUFhncnA5dHJ2YzZaLUcwamJGdVhiREJFRXJ6UzJVVmp1dmVWb0doX29CemxTVG9WemdDWG84aGpDTjZGQnhoSmtIaGF4cFMxLUlOYWM2OWxpWl9QLTJhVzZTSXAw?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798199309050
+   "at": 1798200721925
   },
   "https://news.google.com/rss/articles/CBMitAFBVV95cUxPVWhNNkdXeHh1a1V4UU9XTHE4aThLazFwUm9hOXBkdWdSNEJkMEgxd1VyYXlKUjVfLTNBeGNnOGNPZmxDX0NkRlVYVmhuS2lyU1pSeW0xUkNZNnZoUDZzSVA2emdyeHdwWXY5ekd5WU9ORFZ5SXk3UU96TndwMDdsbTBkNXdvMmR2czYyQ0pVbEF0Mmc3RWgwcVg5ZmtaQ3NCZzlBdUJTZjJtX2dnSkt6cnMxeF8?oc=5": {
    "v": 2,
@@ -16944,12 +16997,12 @@
   "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPd21zMHZ6V1YyeUZHMjFPU1o2RTdkZ0FZd2I3LUU0ajRpdWR2SmdjR3l5X3VIYkJ0d3Y4cGdKMzRTWk9rajdsM0kzMWJVejZZNU5EOEV5Y2NfVHZ5LWk4VHlDTm9hYlNzcW5MdVhCUlI4cFQ4eGFYbTlMUThjSDJuOTd2NmhJWGhYVGZN?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798199309017
+   "at": 1798200721988
   },
   "https://news.google.com/rss/articles/CBMigAFBVV95cUxQS3ExM0EzdEd5R2R2cnZFMWZycV8xUDVjdjE1NUpuTVYxNkUzT1FsVzNRS0ZzV1ZBeGtHRWU4UjRxNFJSYVNZaVNvTmVQaXRyLUgyWDZDak1jRlU0V2xQTWM4b1dQNHFiMU4yRXdVeGhEdHR1ZFRWYkV4cFh3OE9kOQ?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798199309709
+   "at": 1798200722105
   },
   "https://news.google.com/rss/articles/CBMiswFBVV95cUxQRkFiN0VIdlpNY2JUeXlIRFR2ekllUWhGUmotSzhaaC13QkJNMkpib0IwVkRHU19pSG9CcjFPenJFcGNkT3BMLVU2RVdwbFNBN0JlR2NGbDc2dU5WMkZNMjlOZVVLVWdyTWlXaWxKZ1pyT1BOUHhOeWRyUzE2VkRubWMyNE8xaDh2OUhuNTJIaG0zdHN3YXRla1h1d3BWWXJ5X3czOTZLNU9XcU5IZ1N6aUxJSQ?oc=5": {
    "v": 2,
@@ -16974,7 +17027,7 @@
   "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQblM4ZGNnLWZSV2F5TVpQNGs4TVBIQlExdEl2eU1iSnhMeHo4NUY0TGh4a05FVkI5N0l0UDdnSWRZTzIxNlVJa2c5b19HNVJ1SU4zZk9aVHlfbGlSZDJtR2VnXzI0TzU4YTh0UUFRZkxyakMxM1ZuampsZkRsVmZ4c2F0cGRYbk9NOEZHWEJKVEx5dnFfaXZrSTJoZUdXSF9Ock1hQTh1QUJLNFMtcUxSdVdtTlpVczdhSVRpd1BXWXdDT21ST1lQakIydm9CdndoUTFmSw?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798199309773
+   "at": 1798200722708
   },
   "https://news.google.com/rss/articles/CBMirAFBVV95cUxNYTFhOUVGcVYwVW4tWWhCYlRPVXgtXzJ0bzhqeTEwaU9Na2FlQmVMc3c2eWJBczJDam55d1VSSzFtRjhKeGJGaUk2MDg1dThiTUFjUzVKX2tXM0V6VjRHRTNPRjV1XzRnVVJ0OFVZWDNfUGZhWWQ0blhGWVZYNnQ0a0ZPaDVrUlhGUTRNS1V1X19Tc05YMTVpMFVIX3BwaDBuWVFMOHJpU2IwWHBG?oc=5": {
    "v": 2,
@@ -16984,7 +17037,7 @@
   "https://news.google.com/rss/articles/CBMiogFBVV95cUxNQTN3cEJiNjZKVWhlZ2UxZlFEdnBsQlZ5ZDNqcHdBdDdBWENrN2EtNWdYY3piUjhtQ1NXeWpKTUh4b1lhLUppRFhhcmJYWUdrR0c3SEI5VlNQSlpmQktvNUw2OWNSU0hPZW51SHFlOW9UZzgzeEFnUkJRODRHWnpBUGY4WDdfVVZUNjB3UDVaTHR4MXh4OUN6Zml2Yy16WkMyY2c?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798199310059
+   "at": 1798200722791
   },
   "https://news.google.com/rss/articles/CBMitAFBVV95cUxNNE9xVkx5dzJobWNtajJlOXZpYnhhSUtjU2tfeHpOejNPZE12VkxVUGJfMVFrN2l0MGdISHNoWkRTUTR2cWNkNlVaREhtQ18yZ1M3eTl6dWNqZlNMRFdma1g2RG9CTzlOcFpoNnRCRUdNUEc4bDcxOV81SDF3VUs5aXgxalRjZjdRR015bUNoalRpSkhpOTZhWmRNOGRCTFNsUHNWazhLZW9wZEtrTENweHNtOS0?oc=5": {
    "v": 2,
@@ -16999,27 +17052,27 @@
   "https://news.google.com/rss/articles/CBMiygFBVV95cUxQUTZBVFBwYTZ2eHRLejdGVTRWME9OZ2JkbnVHR3hHcENRS0NSQXZRdG5sZHkwQ1RzLTVEU0N6NjNvVTB5UlpiLWROdFRwS3VWblZPaEVURVBlQmFZaXIyYUdzdEp6Rm5KaG1NWGx6aUwxQzNablVPU2dJcW5QOXZuTkhqVk1tUzFBdjAyNWNBM1lidVJWYlR2QWFfX3ZMVVVxZ2JCdEpJU2hVTjEtZjRKYWUzR0hnVnFzd0JNdW0tcmlJWXNmVTc4VUFB?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798199310298
+   "at": 1798200722839
   },
   "https://news.google.com/rss/articles/CBMixwFBVV95cUxQVEdyQkloQmVTU091R09senN6ZWZoNjZnNlB2TWdlellFR0dDNlJwTVluQ2xxdzdDbUxrSzZsbHVIQjVhTThoN2plYl9Bem0wR3kzc2YxQm9pVVpqakg2VDRyWU16SVJuZHV1OS1QaGJ3TUVXQktoWlJnajJnUFF5M3FQaVZRb3FyOW5JQTFBb3dIaVRHeEhOczVmNGx1dlNDVXVsODBRMWR4U3ZlX2hhN0l1ZG5sUEpKNkFvdUVtS2xzTURfUVhr?oc=5": {
    "v": 2,
    "img": "https://www.togofirst.com/media/k2/items/cache/e422aa830dac85e2d5ca8905078e01f2_L.jpg",
    "at": 1798106707499
   },
-  "https://news.google.com/rss/articles/CBMivwFBVV95cUxQZDRQM3B1TnlYVC10VjNpS2N5MDBYU3l0ZVFsUHVRYkx2SVc5dkJDWkNMREh3aU5BM2NNVFgzQm15b2UtY0Z0ZXBXQWRFT0NQOVFHQW1qZE1ma1daNG5LUy1qNGxkVnZZR2x3d0tBOHVUT3RwODgyeGRzd3RFOHFIU090RHVDZWRhNXN1MGtTbjl0UkVnRmo1Nm12TkJYSmhfaTJlek1mUldXRldmOUhsamlHZkRDa214SkU0OU5oVQ?oc=5": {
-   "v": 2,
-   "img": "https://www.bing.com/th?id=ONUT.3ibFD_jJY6d15QxYvHz5xA&pid=News&w=900&h=1200&c=7&rs=1",
-   "at": 1798182270848
-  },
   "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPOHJrYzVyMHlnNVZTMjJMNDBPX3BnNkNQQTFBcWVmZUNvX2hkQ1ZRdC1YbnRjTW5HS055Q3FSRFlaNlJTV3d1ZW9ZZVhSY1VXRmtndXk4WHA1QVUtMVl5SU1GdTB1VVpSbG5IOFhxbG5UMEJrWXZiUFFSM2VJWHlCRUFLMkpTY3VETWFJVU54NXhQTmVMcVFKUFJrQnpxc1V5dGd3dVNZREZxUQ?oc=5": {
    "v": 2,
    "img": "https://www.bing.com/th?id=ONUT.j5Kd8MamOhIGnXRGOFAuUA&pid=News&w=900&h=1200&c=7&rs=1",
    "at": 1798182273484
   },
+  "https://news.google.com/rss/articles/CBMipgFBVV95cUxNeElZUDZuWkQzcmVvdVhibF9QalpVUEwtRmlPdVpoV2FvT2RWRXZ4SjBNd1BYV0dDdzNpT25uM0JkSmhKY0UyR09hUmZaaWhvbkV2WnBGRWQwNGhiVG9UMUoxemNnNFNrcHpqM3Rjd1U5YkhIZWFGeGc4Wml3VzNZVllqUUhoZTdSb0ZMeGlwOGl5aGQyMzlXdW9SdEFzaTV6LWlocDVn?oc=5": {
+   "v": 2,
+   "img": "https://www.bing.com/th?id=ONUT.lvF46va55eNXW4N_y5ggNw&pid=News&w=900&h=1200&c=7&rs=1",
+   "at": 1798200723267
+  },
   "https://news.google.com/rss/articles/CBMisgFBVV95cUxPREtjZWZVQmliNVRSbTRBaWlLUHFtYWhqRnZJQWlZUW9OLVBDNTRhdjdMUzllZXJvOFF3MUY0VnpLWUhNNURWa1R0bGpNQTdBWlVFbE05Z1BVNnl5Z1NRSENGaGhyX2xOaUlESGp0ZFZsQmFUVmgwRlRFM3FtS0JTRldKSDZDODVsNU9yVDZvM1AtSW1PRWM5NmtrSEpBRmN6UVZ0azZCaENSV2oxLVZwajVB?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798199310334
+   "at": 1798200723375
   },
   "https://news.google.com/rss/articles/CBMinAFBVV95cUxOcDhoTmpEOWFlTzZ1UV9qOTlzNUVIcS1JRW9tbkhjaHZqY3BMZlpIWmJfdWhybFMyYTZKSElnbHVIOXBIWnhkVEJJcVd6a0hqeERRWEJFbHUtUC0yRGR0ejBtQk5lMzh4ZVhwRlJEZF9CYmQ4LWQ1VmhvQ00wX1E2X0FKOUdfWDVTdXl0SnFhNU02OFRBbTRncU1yNUo?oc=5": {
    "v": 2,
@@ -17029,17 +17082,12 @@
   "https://news.google.com/rss/articles/CBMipgFBVV95cUxQbHRIb24xWGRKemRSakJfRDBFaTJKQ1BmdzhfT3VBRWdPUE1Sb2llMExKNVNGejhHN2RpMWV1dWFmS2t5T2dUUTU3a0tMU0VyUURLRWg3TnZBXzBUekJUZUx5T2V1YVF1bkNlRkxRSk1JbjNrSUQycXUyeHQzcWdLcHR0WkZLQ2pMOGd0VUktVHNqWFFNNDVyX2hUOENhQ3p3ejdsOGJB?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798199310641
+   "at": 1798200723627
   },
   "https://news.google.com/rss/articles/CBMic0FVX3lxTFB6b1hFX2lTeFlDWk9KUXh2dWhPS1p3N3c1RlhfMi1ZLXQ1Wlk2aHJzOHhEYm9lNDZWLUl2VmF6ZHJLTVB5YVNyMVdGTW5zY2JkbWdTYkFmb2FlQmE5UTlTcnFKbFpOc0d1Qm1fRF9RUjJGSjQ?oc=5": {
    "v": 2,
    "img": "https://www.bing.com/th?id=ONUT.Buq60lnnvNcZX0D3nPcmbQ&pid=News&w=900&h=1200&c=7&rs=1",
    "at": 1798182274388
-  },
-  "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQSVdVMlZQUURnVTEtR0xiOWNLU3BrdlJsUHFQY241RW82d1pfNHdSQjl0Y1preXJUZmNIWTVQOUxHNkxxT19JRGc2aThVcVlMSFlYdndaVVpKZ0RucG1NaHhQVFM1MEpuSDNYZy02QVlFcU53Z0hhM0NtRDl3eVZ1emxvV2sxQlgxYU1NQW53QTAzNFNLVWc5TXlMUzN3SXR2bXhFN0JpUkxsMVZJc2JDeFJHR0htNEpoWEF1WDdsenlPX08wODdoWlcwN1p0eWRKZjRNc252RQ?oc=5": {
-   "v": 2,
-   "img": "https://www.bing.com/th?id=ONUT.dsNIlQhMRtL9sUGO-6p8QA&pid=News&w=900&h=1200&c=7&rs=1",
-   "at": 1798199310880
   },
   "https://news.google.com/rss/articles/CBMilAFBVV95cUxQcVR4WFdQTFZfQ21OZkIxNWxINTE4X0xPN3B0YVRLTDlhRVFHWGNXU3h2djZiYmtDSVpWMUpkckZ5aDB6ODR6MVlERUo0M1p3RnRZa0dCSEJKb1V4VU9pSlFqSUpvQzBKSjhKYUZyZkxmWXkydmNoUW9kNEh0bWJYSkRKa053SmlqaWluT1VZVm5YVzZP?oc=5": {
    "v": 2,
@@ -17051,11 +17099,15 @@
    "img": "https://ichef.bbci.co.uk/news/1200/branded_afrique/441f/live/194408f0-ffa2-11f1-ac92-95e673322aa2.png",
    "at": 1798152321633
   },
-  "https://news.google.com/rss/articles/CBMisgFBVV95cUxQbjZaT19aUWotZWlvS2QtUlNGamt5YVJsWkpHUUE2T3RUY3ZuNUVlcXhRSURFNkhqNXBVeVYtUzBSUFc0Uk5HaUticm5jbVpwOTF1bkZXd0FuRFJDTC1kWkFWNTAwa0JRN0JoREQ2eFZ3SGZ4a2ZZMW5hcGFRbHRjX3FXZElmX0NIN1dEZncwUmZrTzAzUFJYV2ZobnM1Qmo3SDVlX0s1eWctX25TcHZrTmR3?oc=5": {
+  "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQcE12b25UaldhRklwWnV3eUtFemRWWWpWaHpVaEJGZ0dnSmNuUVFtVlRyNFNrTWVfc1h4M1NZejF6dmdpaHEyeUhpOEhqUFNVZUdiaTNxWGNMaHduU2h5VXFESmJLcmlRSVNYemRUUTJFU2hMRFNHX2c5NUIxaVJhazZVR09GWjNDWlZmbzBUbDk0WVliUlNSN2FvVDJuUW9GQXFnaEhabjFWUQ?oc=5": {
    "v": 2,
-   "img": "https://www.bing.com/th?id=ONUT._adwiOJL53DWuwwkm1jVKw&pid=News&w=900&h=1200&c=7&rs=1",
-   "at": 1798193509794
+   "img": "https://www.bing.com/th?id=ONUT.Ck6v4uV1NHGmloXzZFRewA&pid=News&w=900&h=1200&c=7&rs=1",
+   "at": 1798200723942
+  },
+  "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOenJYY0RRRlg3Y2ppNGx1SklKRVdkSjhhWTNRNkRqNVZVMndRM3o5enF0b1JlbmNvbWpHaWhsSUNITkFiZE41VnliVENkTmg5ajhTV1Btei1xUmpBbXBQX0NZLTRJbnhBaGxhQ09TdzRpanAyQkczRWRVakp2VGdEUlYza0hLaWlPdHRCcTJUSG56YVFQamx5Y1E2dzEtb0phUFBjdnFfam1XdzhSVXVyRElyd3NQLWta?oc=5": {
+   "v": 2,
+   "img": null,
+   "at": 1798200724413
   }
- },
- "prices_at": "2026-12-25T12:08:07.735Z"
+ }
 }
