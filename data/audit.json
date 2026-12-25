@@ -1,6 +1,258 @@
 {
  "runs": [
   {
+   "at": "2026-12-25T21:21:31.987Z",
+   "mode": "rules+ai",
+   "findings": [
+    {
+     "id": "usdxaf",
+     "rule": "the wording contradicts the direction (confusing for a reader)",
+     "action": "removed",
+     "text": "The dollar dipped as improving risk appetite lifted stocks, reducing safe-haven demand."
+    },
+    {
+     "id": "usdxaf",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (-0.4%): no market-moving news was reported for this period."
+    },
+    {
+     "id": "eurusd",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "The ECB keeps the door open to further hikes in 2027, while the broader technical trend shows the November breakdown holding as bears face exhaustion risk."
+    },
+    {
+     "id": "brent",
+     "rule": "not verified: only EnergyNow.com (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Weaker demand outlook and higher US crude stocks added downward pressure on prices."
+    },
+    {
+     "id": "brent",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Refinery attacks forced Russia to cut oil output to a 23-year low, while Middle East attacks revived supply risk premiums."
+    },
+    {
+     "id": "wti",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "U.S. crude previously posted sharp monthly losses amid concerns over inventory builds and oversupply."
+    },
+    {
+     "id": "gold",
+     "rule": "the wording contradicts the direction (confusing for a reader)",
+     "action": "removed",
+     "text": "Energy-driven inflation fears lifted yields further."
+    },
+    {
+     "id": "gold",
+     "rule": "wrong direction: weak data, lower rates or a weaker dollar support precious metals",
+     "action": "relabelled down -> up",
+     "text": "US rate-hike bets persisted despite soft inflation data, lifting yields and driving gold down."
+    },
+    {
+     "id": "gold",
+     "rule": "no news cause: part of a wider move in a closely linked market",
+     "action": "added",
+     "text": "Part of a wider move: Silver fell 34.0% over 3 months too; the two move together (correlation 0.89)."
+    },
+    {
+     "id": "gold",
+     "rule": "causes pulling against the fall outweighed those behind it",
+     "action": "re-weighted 60/40",
+     "text": "Down 15.6% in 3 months, from ~4,321 to 3,646.70 USD/oz"
+    },
+    {
+     "id": "gold",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Part of a wider move: Silver fell 34.0% over 3 months too; the two move together (correlation 0.89)."
+    },
+    {
+     "id": "silver",
+     "rule": "the wording contradicts the direction (confusing for a reader)",
+     "action": "removed",
+     "text": "Persisting US rate-hike bets and energy-driven inflation fears lifted bond yields, reducing the appeal of non-yielding silver."
+    },
+    {
+     "id": "silver",
+     "rule": "no news cause: part of a wider move in a closely linked market",
+     "action": "added",
+     "text": "Part of a wider move: Gold fell 15.6% over 3 months too; the two move together (correlation 0.89)."
+    },
+    {
+     "id": "silver",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Part of a wider move: Gold fell 15.6% over 3 months too; the two move together (correlation 0.89)."
+    },
+    {
+     "id": "cocoa",
+     "rule": "not verified: only Nasdaq (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "ICE exchange inventories surged, offsetting some supply concerns."
+    },
+    {
+     "id": "cocoa",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Ivory Coast cocoa arrivals slumped due to El Niño droughts and rain-affected roads, signaling a third consecutive year of harvest declines."
+    },
+    {
+     "id": "soyoil",
+     "rule": "correlation explanation rested on an unverified source",
+     "action": "replaced by the computed figures",
+     "text": "Over 90 days it moves partly with Palm oil (0.31), largely independently of Sunflower oil (-0.1), partly with Brent (0.37)."
+    },
+    {
+     "id": "soyoil",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Grain prices fell as soybean oil slumped and broader agricultural markets experienced pre-holiday trade pullbacks."
+    },
+    {
+     "id": "sunoil",
+     "rule": "the wording contradicts the direction (confusing for a reader)",
+     "action": "removed",
+     "text": "High price levels caused buyers to step back, and surging palm and soybean oil prices failed to provide support for sunflower oil."
+    },
+    {
+     "id": "sunoil",
+     "rule": "no sourced cause explains the fall",
+     "action": "flagged",
+     "text": "Down 7% over 1 month, from ~1,502 to 1,397 USD/t"
+    },
+    {
+     "id": "sunoil",
+     "rule": "correlation explanation rested on an unverified source",
+     "action": "replaced by the computed figures",
+     "text": "Over 90 days it moves largely independently of Palm oil (0.18), largely independently of Soybean oil (-0.1), largely independently of Brent (0.07)."
+    },
+    {
+     "id": "sunoil",
+     "rule": "summary replaced: no reliable cause for the move",
+     "action": "updated",
+     "text": "Down 7% over 1 month, from ~1,502 to 1,397 USD/t"
+    },
+    {
+     "id": "pet_cn",
+     "rule": "sources are older than the move (over 14 days)",
+     "action": "moved to background",
+     "text": "Tighter paraxylene (PX) supply supported upstream costs, while PTA faced capacity overload."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "not verified: only no source (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Buyers flattened their resin purchases as they weighed market risks heading into 2027."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (-1.0%): no market-moving news was reported for this period."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "procurement advice does not match the 3-month outlook (up)",
+     "action": "flagged",
+     "text": "Secure 4 weeks of cover now; wait for dips toward 1,005 before adding further volume."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "sources are older than the move (over 14 days)",
+     "action": "moved to background",
+     "text": "Geopolitical escalation in Iran created upstream cost pressures that supported baseline resin prices."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "not verified: only no source (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "European spot prices fell amid seasonal demand weakness, limiting upward momentum for Asian exports."
+    },
+    {
+     "id": "pet_eu",
+     "rule": "not a confirmed cause (hedged or mixed wording)",
+     "action": "removed",
+     "text": "The European Union opened a safeguard investigation into PET-chain imports, potentially restricting supply paths."
+    },
+    {
+     "id": "gold",
+     "rule": "AI reviewer: Higher yields driven by rate-hike bets push gold down.",
+     "action": "relabelled up -> down",
+     "text": "US rate-hike bets persisted despite soft inflation data, lifting yields and driving gold down."
+    },
+    {
+     "id": "gold",
+     "rule": "AI reviewer: No sources provided to support this claim.",
+     "action": "removed",
+     "text": "Part of a wider move: Silver fell 34.0% over 3 months too; the two move together (correlation 0.89)."
+    },
+    {
+     "id": "silver",
+     "rule": "AI reviewer: No sources provided to support this claim.",
+     "action": "removed",
+     "text": "Part of a wider move: Gold fell 15.6% over 3 months too; the two move together (correlation 0.89)."
+    },
+    {
+     "id": "sunoil",
+     "rule": "AI reviewer: Steady supplies and alternative shipments from Argentina increase supply, pushing prices down.",
+     "action": "relabelled up -> down",
+     "text": "Supplies remained steady in Ukraine and the Black Sea region, with Argentina supplying alternative shipments to India."
+    },
+    {
+     "id": "usdxaf",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (-0.4%): no market-moving news was reported for this period."
+    },
+    {
+     "id": "gold",
+     "rule": "wrong direction: weak data, lower rates or a weaker dollar support precious metals",
+     "action": "relabelled down -> up",
+     "text": "US rate-hike bets persisted despite soft inflation data, lifting yields and driving gold down."
+    },
+    {
+     "id": "gold",
+     "rule": "no news cause: part of a wider move in a closely linked market",
+     "action": "added",
+     "text": "Part of a wider move: Silver fell 34.0% over 3 months too; the two move together (correlation 0.89)."
+    },
+    {
+     "id": "gold",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Part of a wider move: Silver fell 34.0% over 3 months too; the two move together (correlation 0.89)."
+    },
+    {
+     "id": "silver",
+     "rule": "no news cause: part of a wider move in a closely linked market",
+     "action": "added",
+     "text": "Part of a wider move: Gold fell 15.6% over 3 months too; the two move together (correlation 0.89)."
+    },
+    {
+     "id": "silver",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Part of a wider move: Gold fell 15.6% over 3 months too; the two move together (correlation 0.89)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (-1.0%): no market-moving news was reported for this period."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "procurement advice does not match the 3-month outlook (up)",
+     "action": "flagged",
+     "text": "Secure 4 weeks of cover now; wait for dips toward 1,005 before adding further volume."
+    }
+   ]
+  },
+  {
    "at": "2026-12-25T21:01:29.779Z",
    "mode": "rules",
    "findings": [
