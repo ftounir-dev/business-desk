@@ -232,6 +232,43 @@ async function newsQuery(cat, q) {
     return { cat, lang: q.hl, title, source: source || "Google News", url: tag(b, "link"), date: new Date(tag(b, "pubDate") || Date.now()).toISOString() };
   }).filter(x => x.title && x.url);
 }
+/* ---------- Official & regulatory sources: Ministry of Finance, tax administration, BEAC, COBAC, Les Dépêches de Brazzaville ---------- */
+const OFFICIAL_FEEDS = [
+  { name: "Ministère des Finances", cat: "congo", urls: ["https://www.finances.gouv.cg/feed/", "https://finances.gouv.cg/feed/", "https://www.finances.gouv.cg/rss.xml"] },
+  { name: "Impôts (DGID)", cat: "congo", urls: ["https://www.impots.cg/feed/", "https://impots.gouv.cg/feed/"] },
+  { name: "BEAC", cat: "cemac", urls: ["https://www.beac.int/feed/"] },
+  { name: "Les Dépêches de Brazzaville", cat: "congo", urls: ["https://www.adiac-congo.com/rss.xml", "https://www.adiac-congo.com/feed"] },
+];
+const OFFICIAL_Q = [
+  { cat: "congo", q: "ministère des finances Congo Brazzaville circulaire OR note OR communiqué", hl: "fr", gl: "CG" },
+  { cat: "congo", q: "impôts Congo Brazzaville NIU OR DGID OR fiscalité", hl: "fr", gl: "CG" },
+  { cat: "congo", q: "douanes Congo Brazzaville OR \"loi de finances\" Congo", hl: "fr", gl: "CG" },
+  { cat: "congo", q: "site:adiac-congo.com économie OR finances OR impôts", hl: "fr", gl: "CG" },
+  { cat: "cemac", q: "BEAC communiqué OR décision OR \"comité de politique monétaire\"", hl: "fr", gl: "CM" },
+  { cat: "cemac", q: "COBAC règlement OR banques CEMAC", hl: "fr", gl: "CM" },
+];
+const ECON_OFF = /financ|budget|impôt|impot|fiscal|NIU|douane|taxe|tva|loi de finances|banque|bancaire|monétaire|crédit|dette|trésor|BEAC|COBAC|CEMAC|économ|entreprise|investiss|marché public|circulaire|décret|arrêté|règlement|réforme/i;
+async function officialNews(cat) {
+  const out = [];
+  for (const f of OFFICIAL_FEEDS.filter(f => f.cat === cat)) {
+    let ok = false;
+    for (const u of f.urls) {
+      try {
+        const xml = await get(u, "xml"); const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(m => m[1]);
+        if (!items.length) continue;
+        for (const b of items.slice(0, 15)) { const title = cleanTitle(tag(b, "title"), f.name), date = new Date(tag(b, "pubDate") || Date.now()).toISOString();
+          if (title && ECON_OFF.test(title + " " + tag(b, "description"))) out.push({ cat, lang: "fr", title, source: f.name, url: tag(b, "link"), date, official: true }); }
+        ok = true; log.push(`official ${f.name}: ${items.length} items from ${u}`); break;
+      } catch (e) { /* try the next address */ }
+    }
+    if (!ok) log.push(`official ${f.name}: no readable feed`);
+  }
+  for (const q of OFFICIAL_Q.filter(q => q.cat === cat)) {
+    try { const got = await newsQuery(cat, { ...q, q: q.q }); out.push(...got.filter(h => ECON_OFF.test(h.title)).map(h => ({ ...h, official: /adiac|dépêches|gouv|beac|cobac|ministère|finances|impôts/i.test(h.source + " " + h.title) }))); }
+    catch (e) { log.push(`official query: ${e.message}`); }
+  }
+  return out;
+}
 /* ---------- Importance score: keeps the big stories, drops the filler ---------- */
 const SRC_TOP = /\b(reuters|bloomberg|financial times|ft\.com|the economist|wall street journal|wsj|associated press|ap news|afp|bbc|cnbc|nikkei|le monde|les echos|jeune afrique|agence ecofin|ecofin|rfi|the africa report|african business|business insider africa|semafor|la tribune|france 24|tv5monde|imf|banque mondiale|world bank|beac|bceao|sika finance|financial afrik|investir au cameroun|ecomatin|la nouvelle tribune|forbes afrique|capital finance)\b/i;
 const SRC_LOW = /\b(blog|wordpress|medium|tv\b|web tv|radio|news24\.cd|benin web)\b/i;
@@ -255,11 +292,12 @@ async function news(n) {
   for (const q of n.queries) {
     try { all.push(...await newsQuery(n.cat, q)); } catch (e) { log.push(`news ${n.cat} (${q.hl}): ${e.message}`); }
   }
+  if (n.cat === "congo") { for (const oc of ["congo", "cemac"]) { try { all.push(...(await officialNews(oc)).map(h => ({ ...h, cat: "congo" }))); } catch (e) { log.push("official: " + e.message); } } }
   const strict = !!SECTION[n.cat];
-  const fresh = all.filter(h => (Date.now() - new Date(h.date)) / 36e5 <= 48 && !isDRC(h.title + " " + (h.desc || "")));   // nothing older than 48 hours; no DRC news
+  const fresh = all.filter(h => (Date.now() - new Date(h.date)) / 36e5 <= (h.official ? 24 * 7 : 48) && !isDRC(h.title + " " + (h.desc || "")));   // official notices stay a week   // nothing older than 48 hours; no DRC news
   const rel = strict ? fresh.filter(h => sectionOk(n.cat, h.title)) : fresh;   // v37: on-topic only (Beverages & packaging, CFO & treasury)
   if (strict) log.push(`${n.cat}: ${rel.length}/${all.length} on topic`);
-  rel.forEach(h => h.score = importance(h));
+  rel.forEach(h => h.score = Math.min(5, importance(h) + (h.official ? 2 : 0)));   // official and regulatory notices lead
   const keep = rel.filter(h => h.score >= 1.5);                 // drop the filler when there is enough real news
   const pool = strict ? keep : keep.length >= 5 ? keep : rel;   // strict sections: fewer stories rather than off-topic ones
   return pool.sort((a, b) => b.score - a.score || b.date.localeCompare(a.date)).slice(0, cfg.news_per_category);
