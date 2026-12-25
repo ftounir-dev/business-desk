@@ -1,6 +1,204 @@
 {
  "runs": [
   {
+   "at": "2026-12-25T21:37:29.106Z",
+   "mode": "rules+ai",
+   "findings": [
+    {
+     "id": "usdxaf",
+     "rule": "the wording contradicts the direction (confusing for a reader)",
+     "action": "removed",
+     "text": "The dollar dipped as improving risk appetite lifted stocks, reducing safe-haven demand for the greenback."
+    },
+    {
+     "id": "usdxaf",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (-0.4%): no market-moving news was reported for this period."
+    },
+    {
+     "id": "eurusd",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "The European Central Bank is keeping the door open to further rate hikes in 2027, which may offer future support to the euro against ongoing dollar strength."
+    },
+    {
+     "id": "wti",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Oil executives continue to monitor capital expenditures and production efficiency, which will dictate U.S. shale supply responses through 2027."
+    },
+    {
+     "id": "gold",
+     "rule": "the wording contradicts the direction (confusing for a reader)",
+     "action": "removed",
+     "text": "Persistent U.S. rate-hike bets and energy-driven inflation fears lifted yields, increasing the opportunity cost of holding gold."
+    },
+    {
+     "id": "gold",
+     "rule": "no news cause: part of a wider move in a closely linked market",
+     "action": "added",
+     "text": "Part of a wider move: Silver fell 34.0% over 3 months too; the two move together (correlation 0.89)."
+    },
+    {
+     "id": "gold",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Part of a wider move: Silver fell 34.0% over 3 months too; the two move together (correlation 0.89)."
+    },
+    {
+     "id": "silver",
+     "rule": "the wording contradicts the direction (confusing for a reader)",
+     "action": "removed",
+     "text": "Energy-driven inflation fears lifted yields further, putting pressure on precious metals."
+    },
+    {
+     "id": "silver",
+     "rule": "wrong direction: less supply pushes the price up",
+     "action": "relabelled down -> up",
+     "text": "Persisting US rate-hike bets drove up Treasury yields, reducing the appeal of non-yielding silver."
+    },
+    {
+     "id": "silver",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: -2.1% is inside this market's usual range of about ±6.7% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "silver",
+     "rule": "no sourced cause explains the fall",
+     "action": "flagged",
+     "text": "Down 2.1% over one week, from about 43 to 42.42"
+    },
+    {
+     "id": "palmoil",
+     "rule": "wrong direction: more supply pushes the price down",
+     "action": "relabelled up -> down",
+     "text": "Upcoming Indonesian export verification fees increased transaction costs for traders."
+    },
+    {
+     "id": "palmoil",
+     "rule": "causes pulling against the rise outweighed those behind it",
+     "action": "re-weighted 60/40",
+     "text": "Up 11.9% over one month, from about 1,017 to 1,138 USD/t"
+    },
+    {
+     "id": "palmoil",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Escalating vessel attacks in the Middle East drove up crude oil prices, boosting biofuel feedstock demand."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "sources are older than the move (over 14 days)",
+     "action": "moved to background",
+     "text": "Resin buyers weighed growing trade safeguard investigations and macroeconomic risks heading into 2027, flattening purchasing activity."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (-1.0%): no market-moving news was reported for this period."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "not verified: only no source (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Spot prices in key regions faced seasonal demand weakness, keeping buying pressure subdued."
+    },
+    {
+     "id": "pet_eu",
+     "rule": "not verified: only no source (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "PET resin buyers weighed risks heading into 2027, leading to a flat price trend as purchasing slowed."
+    },
+    {
+     "id": "pet_eu",
+     "rule": "sources are older than the move (over 14 days)",
+     "action": "moved to background",
+     "text": "The European Union opened a safeguard investigation into PET-chain imports, creating potential supply protection for local producers."
+    },
+    {
+     "id": "eurusd",
+     "rule": "AI reviewer: Analyst commentary/consequence, not an independent economic cause of the price move.",
+     "action": "removed",
+     "text": "Strong U.S. economic performance led the WSJ to note the euro could struggle against the dollar."
+    },
+    {
+     "id": "gold",
+     "rule": "AI reviewer: Silver's price drop is not an independent economic cause for gold.",
+     "action": "removed",
+     "text": "Part of a wider move: Silver fell 34.0% over 3 months too; the two move together (correlation 0.89)."
+    },
+    {
+     "id": "silver",
+     "rule": "AI reviewer: Higher yields and rate-hike bets reduce silver appeal, pushing price down.",
+     "action": "relabelled up -> down",
+     "text": "Persisting US rate-hike bets drove up Treasury yields, reducing the appeal of non-yielding silver."
+    },
+    {
+     "id": "palmoil",
+     "rule": "AI reviewer: Export fees increase costs, which contradicts the stated down verdict.",
+     "action": "relabelled down -> up",
+     "text": "Upcoming Indonesian export verification fees increased transaction costs for traders."
+    },
+    {
+     "id": "usdxaf",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (-0.4%): no market-moving news was reported for this period."
+    },
+    {
+     "id": "gold",
+     "rule": "no news cause: part of a wider move in a closely linked market",
+     "action": "added",
+     "text": "Part of a wider move: Silver fell 34.0% over 3 months too; the two move together (correlation 0.89). Main verified driver: Persisting US rate-hike bets drove up Treasury yields, reducing the appeal of non-yielding silver"
+    },
+    {
+     "id": "gold",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Part of a wider move: Silver fell 34.0% over 3 months too; the two move together (correlation 0.89). Main verified driver: Persisting US rate-hike bets drove up Treasury yields, reducing the appeal of non-yielding silver"
+    },
+    {
+     "id": "silver",
+     "rule": "wrong direction: less supply pushes the price up",
+     "action": "relabelled down -> up",
+     "text": "Persisting US rate-hike bets drove up Treasury yields, reducing the appeal of non-yielding silver."
+    },
+    {
+     "id": "silver",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: -2.1% is inside this market's usual range of about ±6.7% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "silver",
+     "rule": "no sourced cause explains the fall",
+     "action": "flagged",
+     "text": "Down 2.1% over one week, from about 43 to 42.42"
+    },
+    {
+     "id": "palmoil",
+     "rule": "wrong direction: more supply pushes the price down",
+     "action": "relabelled up -> down",
+     "text": "Upcoming Indonesian export verification fees increased transaction costs for traders."
+    },
+    {
+     "id": "palmoil",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Escalating vessel attacks in the Middle East drove up crude oil prices, boosting biofuel feedstock demand."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (-1.0%): no market-moving news was reported for this period."
+    }
+   ]
+  },
+  {
    "at": "2026-12-25T21:21:31.987Z",
    "mode": "rules+ai",
    "findings": [
