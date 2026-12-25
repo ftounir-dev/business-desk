@@ -1,6 +1,270 @@
 {
  "runs": [
   {
+   "at": "2026-12-25T22:06:32.433Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "usdxaf",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (-0.3%): no market-moving news was reported for this period."
+    },
+    {
+     "id": "eurusd",
+     "rule": "wrong direction: a stronger dollar pushes EUR/USD down",
+     "action": "relabelled up -> down",
+     "text": "Strong U.S. economic and inflation data backed Fed rate hike bets, pushing the dollar higher against the euro."
+    },
+    {
+     "id": "eurusd",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Strong U.S. economic and inflation data backed Fed rate hike bets, pushing the dollar higher against the euro."
+    },
+    {
+     "id": "brent",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: -0.7% is inside this market's usual range of about ±13.4% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "brent",
+     "rule": "no sourced cause explains the fall",
+     "action": "flagged",
+     "text": "Down 0.7% over a month, from about 91 to 90.8 USD/bbl"
+    },
+    {
+     "id": "silver",
+     "rule": "cause written in French in the English text",
+     "action": "removed",
+     "text": "Repli du dollar et des prix du pétrole soutenant les métaux précieux."
+    },
+    {
+     "id": "silver",
+     "rule": "cause written in French in the English text",
+     "action": "removed",
+     "text": "Persistants paris de hausse des taux et craintes d'inflation liée à l'énergie poussant les rendements obligataires à la hausse."
+    },
+    {
+     "id": "silver",
+     "rule": "no news cause: part of a wider move in a closely linked market",
+     "action": "added",
+     "text": "Part of a wider move: Gold fell 15.6% over 3 months too; the two move together (correlation 0.89)."
+    },
+    {
+     "id": "silver",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Part of a wider move: Gold fell 15.6% over 3 months too; the two move together (correlation 0.89)."
+    },
+    {
+     "id": "sunoil",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "European vegetable oil prices have diverged due to Ukrainian export logistics constraints, with sunflower oil moving independently from rapeseed and palm oil."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (-1.0%): no market-moving news was reported for this period."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (0.0%): no market-moving news was reported for this period."
+    },
+    {
+     "id": "pet_eu",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (0.0%): no market-moving news was reported for this period."
+    }
+   ]
+  },
+  {
+   "at": "2026-12-25T22:06:16.399Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "usdxaf",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (-0.3%): no market-moving news was reported for this period."
+    },
+    {
+     "id": "eurusd",
+     "rule": "wrong direction: a stronger dollar pushes EUR/USD down",
+     "action": "relabelled up -> down",
+     "text": "Strong U.S. economic and inflation data backed Fed rate hike bets, pushing the dollar higher against the euro."
+    },
+    {
+     "id": "eurusd",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Strong U.S. economic and inflation data backed Fed rate hike bets, pushing the dollar higher against the euro."
+    },
+    {
+     "id": "brent",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: -0.7% is inside this market's usual range of about ±13.4% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "brent",
+     "rule": "no sourced cause explains the fall",
+     "action": "flagged",
+     "text": "Down 0.7% over a month, from about 91 to 90.8 USD/bbl"
+    },
+    {
+     "id": "sunoil",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "European vegetable oil prices have diverged due to Ukrainian export logistics constraints, with sunflower oil moving independently from rapeseed and palm oil."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (-1.0%): no market-moving news was reported for this period."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (0.0%): no market-moving news was reported for this period."
+    },
+    {
+     "id": "pet_eu",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (0.0%): no market-moving news was reported for this period."
+    }
+   ]
+  },
+  {
+   "at": "2026-12-25T22:06:00.470Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "usdxaf",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (-0.3%): no market-moving news was reported for this period."
+    },
+    {
+     "id": "eurusd",
+     "rule": "wrong direction: a stronger dollar pushes EUR/USD down",
+     "action": "relabelled up -> down",
+     "text": "Strong U.S. economic and inflation data backed Fed rate hike bets, pushing the dollar higher against the euro."
+    },
+    {
+     "id": "eurusd",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Strong U.S. economic and inflation data backed Fed rate hike bets, pushing the dollar higher against the euro."
+    },
+    {
+     "id": "brent",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: -0.7% is inside this market's usual range of about ±13.4% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "brent",
+     "rule": "no sourced cause explains the fall",
+     "action": "flagged",
+     "text": "Down 0.7% over a month, from about 91 to 90.8 USD/bbl"
+    },
+    {
+     "id": "sunoil",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "European vegetable oil prices have diverged due to Ukrainian export logistics constraints, with sunflower oil moving independently from rapeseed and palm oil."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (-1.0%): no market-moving news was reported for this period."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (0.0%): no market-moving news was reported for this period."
+    },
+    {
+     "id": "pet_eu",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (0.0%): no market-moving news was reported for this period."
+    }
+   ]
+  },
+  {
+   "at": "2026-12-25T22:05:44.327Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "usdxaf",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (-0.3%): no market-moving news was reported for this period."
+    },
+    {
+     "id": "eurusd",
+     "rule": "wrong direction: a stronger dollar pushes EUR/USD down",
+     "action": "relabelled up -> down",
+     "text": "Strong U.S. economic and inflation data backed Fed rate hike bets, pushing the dollar higher against the euro."
+    },
+    {
+     "id": "eurusd",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Strong U.S. economic and inflation data backed Fed rate hike bets, pushing the dollar higher against the euro."
+    },
+    {
+     "id": "brent",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: -0.7% is inside this market's usual range of about ±13.4% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "brent",
+     "rule": "no sourced cause explains the fall",
+     "action": "flagged",
+     "text": "Down 0.7% over a month, from about 91 to 90.8 USD/bbl"
+    },
+    {
+     "id": "sunoil",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "European vegetable oil prices have diverged due to Ukrainian export logistics constraints, with sunflower oil moving independently from rapeseed and palm oil."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (-1.0%): no market-moving news was reported for this period."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (0.0%): no market-moving news was reported for this period."
+    },
+    {
+     "id": "pet_eu",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (0.0%): no market-moving news was reported for this period."
+    }
+   ]
+  },
+  {
    "at": "2026-12-25T21:58:12.636Z",
    "mode": "rules",
    "findings": [

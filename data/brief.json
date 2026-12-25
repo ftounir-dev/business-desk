@@ -219,12 +219,30 @@
    "drivers": {
     "at": "2026-12-25T21:51:38.962Z",
     "chg": -0.384277453149251,
-    "move": "Down 0.38% on the day, tracking euro strength",
+    "move": "Up 2.4% over a month, to 612.8 XAF per USD (mirror of EUR/USD)",
     "move_fr": "En baisse de 0,38% sur la journée, suivant la force de l'euro",
-    "points": [],
+    "points": [
+     {
+      "dir": "up",
+      "w": 100,
+      "src": [
+       2,
+       1
+      ],
+      "text": "Strong U.S. economic and inflation data backed Fed rate hike bets, pushing the dollar higher against the euro.",
+      "how": "Higher U.S. interest rate expectations attract global capital into dollar-denominated assets, increasing demand for dollars and weakening the euro. The CFA franc is fixed to the euro, so this moves USD/XAF the opposite way.",
+      "verify": {
+       "level": "tier1",
+       "by": [
+        "Reuters",
+        "WSJ"
+       ]
+      }
+     }
+    ],
     "points_fr": [],
-    "en": "A small move (-0.4%): no market-moving news was reported for this period.",
-    "fr": "Une fluctuation normale : -0.4 % reste dans la fourchette habituelle de ce marché (environ ±2.0 % sur cette période) ; aucun événement particulier n'est nécessaire pour l'expliquer.",
+    "en": "The CFA franc is fixed to the euro (655.957 XAF per euro), so USD/XAF moves exactly opposite to EUR/USD: over a month the euro fell 2.4% against the dollar, so one dollar buys 2.4% more francs. Behind the euro's move: Strong U.S. economic and inflation data backed Fed rate hike bets, pushing the dollar higher against the euro.",
+    "fr": "Le franc CFA est arrimé à l'euro (655,957 XAF pour 1 euro) : l'USD/XAF évolue exactement à l'inverse de l'EUR/USD ; sur un mois, l'euro a reculé de 2.4 % face au dollar, donc un dollar achète 2.4 % de francs en plus.",
     "tags": [
      "USD/XAF",
      "FX"
@@ -242,34 +260,10 @@
     "data_facts": "",
     "heads": [
      {
-      "title": "Dollar dips as improving risk appetite lifts stocks",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNWXJwWVJxVVNTRnB3QXZ0RzN6R1ozR1lDM1pHSGVqQ3dVaGVjLWpKMHEtZktPcEZkWmdtQU1raklhSTFZalRSOC1BRUxvbmJLTWpjSG1keVlRSmE5azg5Nmc1WHRHMW9uRnZaNTFiTzRKdEk5RDlyTUZ0RUphTEtnTGZsanBfVG5MY2xPM0V1Y3RTZDJVLWlfYTNUR1J2U08tT1BKR09jOFFKOVlwZzlqag?oc=5",
-      "date": "2026-12-21T22:23:37.000Z"
-     },
-     {
       "title": "Euro Could Struggle Against Dollar Due to Strong U.S. Economy",
       "source": "WSJ",
       "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQd0NzaE9yNUE3WndENkpVTUpkX3lfdnVWSHJVQmZGMWVwOGcxR3JIbHpkSml6MjVvd2ctSDZUcGFmVS1GWXdqSmJ0aFUwaUdFc0w0NGxlV0tRS3BSUzBwUmU1eFBvQ3k2b0ZYM21abHFtNFpQeTJlZXZxem9KUU1TaGk4N2JqQS12TTE4LUJadDVZLTJLQTVxVVJGZU1fa2d6QnFReVRqOXdXcGdHdHpGZzFiOS1rRDNrMkp5Y1A4ckFLOUk?oc=5",
       "date": "2026-12-21T16:19:00.000Z"
-     },
-     {
-      "title": "Dollar heads for best year since 2022 on Fed rate outlook, yuan gains",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNSTV0bERUNHV5QVIxUUswY01oa2dLVGxHSlVUUHR5VXgzRGZLRTJhbERqM0tCSVJrWjVTY2ZnWXRJZW10UUlyVW1DY1M3M0ZwcmpfNWFZUGlvNU0yMVpTeDV1YmVtQWFCODYyd3pEN2dTdHFVVE13UzZHZi10QTlTaU9rYw?oc=5",
-      "date": "2026-12-24T20:36:53.000Z"
-     },
-     {
-      "title": "Dollar on Track for Best Year Since 2015",
-      "source": "WSJ",
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNM2E5dV9HZWNqbkRrVHlfUEgxdWxia1BxY0pWNlVZZHQ4NmJ4enk4NkJCTlVYb3pBWU5iNTVHS2tNY3lpVVd4b3l2anh3WDFCanhjNUw4ZzVXdU8tSDlFMGhoRGpXaWoxXy1kdnVMQW9EdjZ5SkR2SVh1cnJ5VVBCcFV6d250LS1Rd001Q2RhcW53QQ?oc=5",
-      "date": "2026-12-22T16:30:00.000Z"
-     },
-     {
-      "title": "U.S. Dollar Little Changed",
-      "source": "WSJ",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPeDd5NkUtZVpNbzhiNjF4LVZvZkUyWDRkV2Q3REVaYzJRRm1uZEZ2N1YxT0J0b0JZT2NPNXVyeldEUWY2ZVVuSkdFeFZnT1M4U2o1RXlSa0lWUkpnZkd1a0Nhc1ppaC1ZaDdCOHpBUnBJWGdRYnJRMnlSVkt1UERxb3hiZDdodUhqajVJcHBua05NM1JIWXlCLTNkYWJBWDd6YnhRVzdLWkp2a292eDZ2cDktMmQ?oc=5",
-      "date": "2026-12-24T20:36:00.000Z"
      },
      {
       "title": "Dollar gains as inflation, growth data back Fed hike bets",
@@ -278,10 +272,28 @@
       "date": "2026-12-23T08:22:59.000Z"
      },
      {
-      "title": "Official exchange rates on selected date | Bank of Russia",
-      "source": "Центральный Банк России",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5YcldQcEpOMEd0OGVlTzFTZnlKM2lYZ1JxQ2FvLUVUMDI2WnQ0bnk2SzlEV01pb2RKNW40WVJTTzNUTTdDeFJmSDFJN3pnZE5tS3QtakRR?oc=5",
-      "date": "2026-12-25T20:14:48.000Z"
+      "title": "Dollar may wrong-foot bears again in 2027, investors say",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPUFFzMUkwazRwM0xMa0FpNkduZGNNVnhJbHV2QWFBQVl3N3VwZDRTN25vdVZUbzZGd0lsUVlHRWFxX3VyTmtjVWFscWszMFc5UE9BaE9iRkhHWmt2dnRrZ2dTZXZKNm5QRng1VlRfdFZyWEJKeXZKeTZnbUdBNVluSjdFRWlSbmMxeGNjU1dHRXZVU3ZlRGhnbEsyRFFVUQ?oc=5",
+      "date": "2026-12-23T06:03:00.000Z"
+     },
+     {
+      "title": "The WSJ Dollar Index Falls 0.02% to 100.39",
+      "source": "WSJ",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNcUJsRTdRb1N3ZGNOOFM2TnVaTjZidUVteHBrd2MwcTk3RnRaTkY1dGdENkVLNDhhVkJQdkQyTUlVZjgzZXVaTUFiejNFWWVVSTdlMWdraWljLXhmalhzX0E5cWFZbGR6UGpBQ25SY29aQ2lVTlVyNUVSX3NFQmZxeTJIam83TUFYZWlqWnhRdXFLdzJmVjNkYzVqNTMxSXVVWFE?oc=5",
+      "date": "2026-12-22T22:47:00.000Z"
+     },
+     {
+      "title": "Dollar slips ahead of PCE inflation data",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQbXdoV0F4MER1Y2RROHMxRjRlY2R2VGhDTVlDMFQzMEdXclVDWDdiUEU0a2lHVTlDdFI4LUN6OUZjWTZUcFRjWnhQY3p5VGQ1dmwtVVk2LUJPa0RReW51UXdiQVlYdE5zYXRNY3d5T2lkbTVPWjFzUDBHaUpoVm40aE43aG1NR1NfaWFwWHQ3emw3Wm1JcmpqSEFsOGR2a0lp?oc=5",
+      "date": "2026-12-22T08:20:50.000Z"
+     },
+     {
+      "title": "Dollar on Track for Best Year Since 2015",
+      "source": "WSJ",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNM2E5dV9HZWNqbkRrVHlfUEgxdWxia1BxY0pWNlVZZHQ4NmJ4enk4NkJCTlVYb3pBWU5iNTVHS2tNY3lpVVd4b3l2anh3WDFCanhjNUw4ZzVXdU8tSDlFMGhoRGpXaWoxXy1kdnVMQW9EdjZ5SkR2SVh1cnJ5VVBCcFV6d250LS1Rd001Q2RhcW53QQ?oc=5",
+      "date": "2026-12-22T16:30:00.000Z"
      },
      {
       "title": "EUR/USD",
@@ -296,22 +308,28 @@
       "date": "2026-12-01T08:00:00.000Z"
      },
      {
-      "title": "Euro - Singapore Dollar (EUR - SGD) Exchange Rate",
-      "source": "Business Insider",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE51Z19mNVBaRmVYTGQyMTVMUDB6MzNBV0d6UE83eHBlMS1IZUFFdnYtZHcwS050ejNqN09lRVJrNm8yQnFfY0NtR2I4UnVQcFpGTGtCZFJETFdCLUpubmV4aEk0VWJaTEUwYUE?oc=5",
-      "date": "2026-12-23T04:19:46.000Z"
+      "title": "EUR/USD forecast: ECB set to keep door open to further hikes in 2027",
+      "source": "www.stonex.com",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQTjlzeGlaWE1mNXJUTjk2QUtxYU1QOEY0a1NsQm5fWGFlVTZkUHlyX0ZSMWx5ZWRueUNTcU1UMWVCdlBoTnRXUnExbHRneTlvLUNxLVNULWdKalM5Z3U2SFAyVUVaSE0tcTA0RzdraFNnWk1wT1NqaHkzOUpMR1NHSGNmaTJPQWItbmxfM0oxMFl0OExCc3RIVF94YjczeGREV3h5NDJZMGxpS1NXVUUxZHA1bXVRUQ?oc=5",
+      "date": "2026-12-25T15:53:54.000Z"
      },
      {
-      "title": "United States Dollar - Euro (USD - EUR) Exchange Rate",
-      "source": "Business Insider",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9udllLWXZXeTFhSVhEUUFCblg4VF9wMXFEVUNCQ1lQV1AxNUpJTFJmdDAxMlF6QWlkYnJ5aTJvTTVCWS1jUDhhS3cyLWt5d1M0UGpxSmtLWFNjamt2Zlp2SG5xVUhpbjNGZmc?oc=5",
-      "date": "2026-12-07T19:13:32.000Z"
+      "title": "Euro Technical Outlook: EUR/USD November Breakdown Holds—Bears Face Exhaustion Risk",
+      "source": "www.stonex.com",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPbWNCalZzQjZEMjJ0SENnQ2g2RGdKbmhtY29MV25FdXctQ2VvX093alVSb0ZqS0JJU1Nna3VMYXpBRnZLaGdXMEVaME5kN1pvWHdIZ0VkN2R3WHFkeTZZSWd3WWVfNGstLTZkR2l1YzhBeEpSNjlocVVmXzVqcjl4NkhBVUwyUkVXMXBfc1VhbVRNd2NyUzEyRVBWRnlFTzVRSG0tcnZreGIzMFNhMVVRcHdDWVNyYXBfLW4tZ3N5VjRmRnVqTDhIZS13?oc=5",
+      "date": "2026-12-25T09:43:49.000Z"
      },
      {
-      "title": "Euro to US Dollar Exchange Rate December 29 2026",
-      "source": "Robinhood",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxON280LWRfQnhGY1c3V2QzeFFpYjlRVmtkWm1DdGUteVMyYWZjX01OUE1CRjk3R2MtQWtUODdaQkplQ1hVT0IyWk9ydWlGRFd4WVg0enhlcW5FZkpEY1J4UkFfZGZKX0lZTHBNamNsLTU2V21MaUo1dTNEdWJ0NmVmOTRsZWFXblZGblY0Qlh4aGFrNzl1TFhROWdTRFM1M2hBdGJDWDJMaUJhbXlqbkU1TzJRUllvVmxqOGc?oc=5",
-      "date": "2026-12-24T22:52:10.000Z"
+      "title": "U.S. 10-Year Treasury Yield Back Above 5.02% Reignites Euro Selling; Dollar-Yen Edges Up in Upper 161 Range",
+      "source": "BigGo Finance",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9CRjhIS1o2T2JwOFpucFoyb1BuckNvSDIycTZDZ2hNYjQ2VWJCZTNoSjhDOTlqLUtES1c2WGlYUXdGSEFfakhDTG9RWlljcFlsbzNTYzhGUGRWem8xWi1PdC1OSXlPMkVlV1d4YTdVRmFqdjVDcnc?oc=5",
+      "date": "2026-12-25T16:32:47.000Z"
+     },
+     {
+      "title": "EUR/USD Analysis: Is the Dollar Back in Control?",
+      "source": "Forex.com",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPWFVGU3ZNOFhnaXlYXy1NMUJwcDd0bGNUOXZuUzdfTUVFU3RJNG9MNi1SVFJmaGlBZVVUQjE4dms1UXQxcHp5WHRaT09zd2pDLXFhRnNITUZxSVBSc09xS0MtUVREc3JuTzFnWWZBYVVtLWgwOGw2Um5ublFuWHZLUzNUUjU1NFo5VzlJMGVHb2RQdHVo?oc=5",
+      "date": "2026-12-23T15:12:43.000Z"
      }
     ],
     "context": [
@@ -360,7 +378,7 @@
     "i18n": {
      "fr": {
       "move": "En baisse de 0,38 % sur la séance, suivant la fermeté de l'euro",
-      "en": "Une fluctuation normale : -0.4 % reste dans la fourchette habituelle de ce marché (environ ±2.0 % sur cette période) ; aucun événement particulier n'est nécessaire pour l'expliquer.",
+      "en": "Le franc CFA est arrimé à l'euro (655,957 XAF pour 1 euro) : l'USD/XAF évolue exactement à l'inverse de l'EUR/USD ; sur un mois, l'euro a reculé de 2.4 % face au dollar, donc un dollar achète 2.4 % de francs en plus.",
       "points": [],
       "analysis": "",
       "context": [
@@ -387,7 +405,7 @@
      },
      "ar": {
       "move": "انخفض بنسبة 0.38% خلال الجلسة، محاكياً قوة اليورو",
-      "en": "حركة محدودة (-0.4%): لم تُنشر أخبار مؤثرة في السوق خلال هذه الفترة.",
+      "en": "الفرنك الأفريقي مربوط باليورو (655.957 فرنكاً لليورو)، لذا يتحرك الدولار/الفرنك عكس اليورو/الدولار تماماً: انخفض اليورو 2.4% أمام الدولار، فصار الدولار يشتري فرنكات أكثر بنسبة 2.4%.",
       "points": [],
       "analysis": "",
       "context": [
@@ -411,17 +429,11 @@
       "reco_procurement": "تثبيت فواتير الموردين بالدولار الأمريكي عند التراجعات الطفيفة للدولار؛ والحفاظ على جداول الدفع القياسية دون مبالغة في التحوط.",
       "reco_finance": "إعداد موازنة نفقات الربع الأول بالدولار الأمريكي على أساس متوسط أقوى عند 618؛ وضمان السيولة الكافية بالفرنك الأفريقي لإدارة شح السيولة النقدية.",
       "action": ""
-     },
-     "at": "2026-12-25T21:53:00.895Z"
+     }
     },
     "unconfirmed": [],
-    "noise": {
-     "pct": -0.38,
-     "band": 2
-    },
-    "unexplained": false,
     "audit": {
-     "at": "2026-12-25T21:58:12.636Z",
+     "at": "2026-12-25T22:06:32.433Z",
      "mode": "rules",
      "issues": 1
     }
@@ -1605,7 +1617,7 @@
     "move_fr": "En baisse de 2,3% en un mois, de ~1,097 à 1,071",
     "points": [
      {
-      "dir": "up",
+      "dir": "down",
       "w": 100,
       "src": [
        2,
@@ -1624,7 +1636,7 @@
     ],
     "points_fr": [
      {
-      "dir": "up",
+      "dir": "down",
       "w": 60,
       "src": [
        1,
@@ -1634,8 +1646,8 @@
       "how": "Des taux d'intérêt américains plus élevés attirent des capitaux mondiaux vers les actifs en dollars, augmentant la demande de dollars et affaiblissant l'euro."
      }
     ],
-    "en": "No cause of this fall is confirmed by reliable sources yet (a tier-1 source or two independent outlets).",
-    "fr": "Aucune cause de cette baisse n'est encore confirmée par des sources fiables (une source de premier rang ou deux médias indépendants).",
+    "en": "Strong U.S. economic and inflation data backed Fed rate hike bets, pushing the dollar higher against the euro.",
+    "fr": "De solides données économiques et d'inflation aux États-Unis ont soutenu les paris sur une hausse des taux de la Fed, poussant le dollar à la hausse.",
     "tags": [
      "EUR/USD",
      "FX"
@@ -1773,7 +1785,7 @@
     "i18n": {
      "fr": {
       "move": "En baisse de 2,3 % sur un mois, de ~1,097 à 1,071",
-      "en": "Aucune cause de cette baisse n'est encore confirmée par des sources fiables (une source de premier rang ou deux médias indépendants).",
+      "en": "De solides données économiques et d'inflation aux États-Unis ont soutenu les paris sur une hausse des taux de la Fed, poussant le dollar à la hausse face à l'euro.",
       "points": [
        "De solides données économiques et d'inflation aux États-Unis ont soutenu les paris sur une hausse des taux de la Fed, poussant le dollar à la hausse face à l'euro."
       ],
@@ -1804,7 +1816,7 @@
      },
      "ar": {
       "move": "انخفض بنسبة 2.3% في شهر، من نحو 1.097 إلى 1.071",
-      "en": "لا يوجد حتى الآن سبب مؤكد لهذا الانخفاض من مصادر موثوقة (مصدر من الدرجة الأولى أو وسيلتان مستقلتان).",
+      "en": "أدت البيانات الاقتصادية والتضخمية الأمريكية القوية إلى دعم رهانات رفع الفائدة من قبل الفيدرالي، مما دفع الدولار للارتفاع مقابل اليورو.",
       "points": [
        "أدت البيانات الاقتصادية والتضخمية الأمريكية القوية إلى دعم رهانات رفع الفائدة من قبل الفيدرالي، مما دفع الدولار للارتفاع مقابل اليورو."
       ],
@@ -1838,7 +1850,7 @@
     "unconfirmed": [],
     "unexplained": true,
     "audit": {
-     "at": "2026-12-25T21:58:12.636Z",
+     "at": "2026-12-25T22:06:32.433Z",
      "mode": "rules",
      "issues": 2
     }
@@ -3318,7 +3330,7 @@
     },
     "unexplained": true,
     "audit": {
-     "at": "2026-12-25T21:58:12.636Z",
+     "at": "2026-12-25T22:06:32.433Z",
      "mode": "rules",
      "issues": 2
     }
@@ -4770,7 +4782,7 @@
     },
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-25T21:58:12.636Z",
+     "at": "2026-12-25T22:06:32.433Z",
      "mode": "rules",
      "issues": 0
     }
@@ -6199,7 +6211,7 @@
     },
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-25T21:58:12.636Z",
+     "at": "2026-12-25T22:06:32.433Z",
      "mode": "rules",
      "issues": 0
     }
@@ -7380,33 +7392,15 @@
     "points": [
      {
       "dir": "down",
-      "w": 60,
-      "src": [
-       2,
-       3,
-       4
-      ],
-      "text": "Persistants paris de hausse des taux et craintes d'inflation liée à l'énergie poussant les rendements obligataires à la hausse.",
-      "how": "Higher bond yields increase the opportunity cost of holding non-yielding assets like silver, prompting investors to sell and driving prices down.",
+      "w": 100,
+      "data": true,
+      "src": [],
+      "text": "Part of a wider move: Gold fell 15.6% over 3 months too; the two move together (correlation 0.89).",
+      "how": "Silver and Gold react to the same forces (interest rates, the dollar, investor flows), so when investors sell or buy one as a group, the other follows, often by more.",
       "verify": {
-       "level": "tier1",
+       "level": "data",
        "by": [
-        "Reuters"
-       ]
-      }
-     },
-     {
-      "dir": "down",
-      "w": 40,
-      "src": [
-       1
-      ],
-      "text": "Repli du dollar et des prix du pétrole soutenant les métaux précieux.",
-      "how": "A weaker dollar makes dollar-denominated silver cheaper for foreign buyers, lifting demand and prices.",
-      "verify": {
-       "level": "tier1",
-       "by": [
-        "WSJ"
+        "price data"
        ]
       }
      }
@@ -7415,26 +7409,14 @@
      {
       "dir": "down",
       "w": 60,
-      "src": [
-       2,
-       3,
-       4
-      ],
-      "text": "Persistent rate-hike bets and energy-driven inflation fears lifted yields.",
-      "how": "Des rendements obligataires plus élevés augmentent le coût d'opportunité de détention de l'argent, incitant les investisseurs à vendre et faisant baisser les prix."
-     },
-     {
-      "dir": "down",
-      "w": 40,
-      "src": [
-       1
-      ],
-      "text": "The dollar and oil prices slipped, lifting precious metals.",
-      "how": "Un dollar plus faible rend l'argent moins cher pour les acheteurs étrangers, ce qui soutient la demande et les prix."
+      "data": true,
+      "src": [],
+      "text": "Mouvement d'ensemble : Gold a baissé de 15.6 % sur 3 mois également ; les deux évoluent ensemble (corrélation 0.89).",
+      "how": "Silver et Gold réagissent aux mêmes facteurs (taux, dollar, flux des investisseurs) : quand les investisseurs vendent ou achètent l'un, l'autre suit, souvent plus fortement."
      }
     ],
-    "en": "Silver prices fell as persistent US rate-hike bets and higher yields reduced the appeal of non-yielding precious metals.",
-    "fr": "Les cours de l'argent ont baissé en raison de paris persistants sur une hausse des taux aux États-Unis et de rendements obligataires plus élevés, réduisant l'attrait des métaux précieux.",
+    "en": "Part of a wider move: Gold fell 15.6% over 3 months too; the two move together (correlation 0.89).",
+    "fr": "Mouvement d'ensemble : Gold a baissé de 15.6 % sur 3 mois également ; les deux évoluent ensemble (corrélation 0.89).",
     "tags": [
      "US Rates",
      "Yields",
@@ -7584,18 +7566,16 @@
     "i18n": {
      "fr": {
       "move": "En baisse de 34 % sur 3 mois, de 61 à 42,42",
-      "en": "Silver prices fell as persistent US rate-hike bets and higher yields reduced the appeal of non-yielding precious metals.",
+      "en": "Mouvement d'ensemble : Gold a baissé de 15.6 % sur 3 mois également ; les deux évoluent ensemble (corrélation 0.89).",
       "points": [
-       "Persistants paris de hausse des taux et craintes d'inflation liée à l'énergie poussant les rendements obligataires à la hausse.",
-       "Repli du dollar et des prix du pétrole soutenant les métaux précieux."
+       "Mouvement d'ensemble : Gold a baissé de 15.6 % sur 3 mois également ; les deux évoluent ensemble (corrélation 0.89)."
       ],
       "analysis": "",
       "context": [
        "Analysts project silver reaching $54 by Q4 2027 as markets eventually price in Fed easing, while government debt becomes a key longer-term driver."
       ],
       "hows": [
-       "Higher bond yields increase the opportunity cost of holding non-yielding assets like silver, prompting investors to sell and driving prices down.",
-       "A weaker dollar makes dollar-denominated silver cheaper for foreign buyers, lifting demand and prices."
+       "Silver et Gold réagissent aux mêmes facteurs (taux, dollar, flux des investisseurs) : quand les investisseurs vendent ou achètent l'un, l'autre suit, souvent plus fortement."
       ],
       "corr": "Évolution corrélée à l'or (0,89) ; le mois dernier, l'argent a progressé de 4,1 % tandis que l'or a gagné 2,4 %, suivant la tendance générale des métaux précieux dictée par les anticipations de politique monétaire américaine.",
       "tags": [
@@ -7617,18 +7597,16 @@
      },
      "ar": {
       "move": "انخفاض بنسبة 34% على مدى 3 أشهر، من 61 إلى 42.42",
-      "en": "Silver prices fell as persistent US rate-hike bets and higher yields reduced the appeal of non-yielding precious metals.",
+      "en": "حركة جماعية: Gold انخفض 15.6% خلال الفترة نفسها؛ والسوقان تتحركان معاً (ارتباط 0.89).",
       "points": [
-       "رهانات مستمرة على رفع أسعار الفائدة الأمريكية ومخاوف التضخم المرتبطة بالطاقة تدفع عوائد السندات نحو الارتفاع.",
-       "تراجع الدولار وأسعار النفط يدعم المعادن النفيسة."
+       "حركة جماعية: Gold انخفض 15.6% خلال الفترة نفسها؛ والسوقان تتحركان معاً (ارتباط 0.89)."
       ],
       "analysis": "",
       "context": [
        "Analysts project silver reaching $54 by Q4 2027 as markets eventually price in Fed easing, while government debt becomes a key longer-term driver."
       ],
       "hows": [
-       "Higher bond yields increase the opportunity cost of holding non-yielding assets like silver, prompting investors to sell and driving prices down.",
-       "A weaker dollar makes dollar-denominated silver cheaper for foreign buyers, lifting demand and prices."
+       "تتأثر السوقان بالعوامل نفسها (الفائدة والدولار وتدفقات المستثمرين)، فعندما يبيع المستثمرون إحداهما أو يشترونها تتبعها الأخرى، غالباً بقوة أكبر."
       ],
       "corr": "يتحرك بشكل وثيق مع الذهب (0.89)؛ في الشهر الماضي ارتفعت الفضة بنسبة 4.1% بينما ربح الذهب 2.4%， تتبعاً لمعنويات المعادن النفيسة الأوسع المدفوعة بتوقعات السياسة النقدية الأمريكية.",
       "tags": [
@@ -7652,10 +7630,11 @@
     },
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-25T21:58:12.636Z",
+     "at": "2026-12-25T22:06:32.433Z",
      "mode": "rules",
-     "issues": 0
-    }
+     "issues": 4
+    },
+    "unexplained": false
    }
   },
   {
@@ -7988,7 +7967,7 @@
     },
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-25T21:58:12.636Z",
+     "at": "2026-12-25T22:06:32.433Z",
      "mode": "rules",
      "issues": 0
     }
@@ -9447,7 +9426,7 @@
     },
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-25T21:58:12.636Z",
+     "at": "2026-12-25T22:06:32.433Z",
      "mode": "rules",
      "issues": 0
     }
@@ -10741,7 +10720,7 @@
     },
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-25T21:58:12.636Z",
+     "at": "2026-12-25T22:06:32.433Z",
      "mode": "rules",
      "issues": 0
     }
@@ -11756,12 +11735,13 @@
      {
       "dir": "down",
       "w": 45,
-      "src": [
-       22,
-       21
-      ],
       "text": "More sunflower oil is available: Argentine stocks rose about 25% to ~150,000 t with a bigger 2026/27 crop forecast (7.8 Mt), and Ukrainian exports kept recovering (430,000 t in November).",
       "how": "With more oil on offer from Argentina and the Black Sea, sellers compete for the same buyers in India, Turkey and Europe, so they cut their offers to secure sales.",
+      "src": [
+       1,
+       2
+      ],
+      "desk": true,
       "verify": {
        "level": "multi",
        "by": [
@@ -11773,12 +11753,13 @@
      {
       "dir": "down",
       "w": 30,
-      "src": [
-       23,
-       21
-      ],
       "text": "Crude oil and diesel fell to multi-month lows in early December (Brent −4.6% in a week), cutting the value of vegetable oils used to make biodiesel.",
       "how": "Part of world vegetable oil goes into biodiesel; when diesel gets cheaper, blending vegetable oil pays less, demand from that sector drops and oil prices follow crude down.",
+      "src": [
+       3,
+       4
+      ],
+      "desk": true,
       "verify": {
        "level": "multi",
        "by": [
@@ -11790,11 +11771,12 @@
      {
       "dir": "up",
       "w": 25,
-      "src": [
-       13
-      ],
       "text": "Reduced crushing following Russian attacks lowered Ukrainian sunflowerseed product exports.",
       "how": "Ukraine is the largest sunflower oil exporter; when plants stop crushing, less oil is produced and shipped, so buyers compete for fewer cargoes, which holds prices up.",
+      "src": [
+       5
+      ],
+      "desk": true,
       "verify": {
        "level": "tier1",
        "by": [
@@ -11808,8 +11790,8 @@
       "dir": "down",
       "w": 45,
       "src": [
-       22,
-       21
+       1,
+       2
       ],
       "text": "Davantage d'huile de tournesol disponible : stocks argentins en hausse d'environ 25 % (~150 000 t), récolte 2026/27 revue à 7,8 Mt, et exportations ukrainiennes en reprise (430 000 t en novembre).",
       "how": "Avec plus d'huile proposée par l'Argentine et la mer Noire, les vendeurs se disputent les mêmes acheteurs (Inde, Turquie, Europe) et baissent leurs offres pour conclure."
@@ -11818,8 +11800,8 @@
       "dir": "down",
       "w": 30,
       "src": [
-       21,
-       23
+       3,
+       4
       ],
       "text": "Le pétrole et le diesel sont tombés à des plus bas de plusieurs mois début décembre (Brent −4,6 % en une semaine), réduisant la valeur des huiles végétales utilisées pour le biodiesel.",
       "how": "Une partie des huiles végétales sert au biodiesel ; quand le diesel baisse, l'incorporation rapporte moins, la demande de ce secteur recule et les prix des huiles suivent le pétrole."
@@ -11828,7 +11810,7 @@
       "dir": "up",
       "w": 25,
       "src": [
-       13
+       5
       ],
       "text": "Reduced crushing following Russian attacks lowered Ukrainian sunflowerseed product exports.",
       "how": "L'Ukraine est le premier exportateur d'huile de tournesol ; quand les usines cessent de triturer, moins d'huile est produite et expédiée, et les acheteurs se disputent moins de cargaisons, ce qui soutient les prix."
@@ -11880,124 +11862,10 @@
     "data_facts": "Sunflower oil vs Palm oil: gap now +259 USD/t, a month ago +472, 3 months ago +383\nSunflower oil vs Soybean oil: gap now +118 USD/t, a month ago +221, 3 months ago +76",
     "heads": [
      {
-      "title": "Indian edible oil buyers move to secure prompt shipments as prices surge",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOclJhQVd2VWlWbGhxbzBGbjFJUUxJUDd1RExwZ1Nld0JBSUVjQlNBWDRqMUtiaEpuMmdpcVBkVWlsWE51aTZvWTJ1YzJmZlZkRjhnQzlsWXdHU3d1U3JfbW9FekpfMjRkWWstVVloR1hwejJlT1pmLUFiZHdDdVF1WWkxZ24zZFN4ejhWY3ljNTRhWVl4SmNVTGtiamNBTmlrVkFUeTc5MTZOSEFHNHFrYzByZ3o?oc=5",
-      "date": "2026-03-10T07:00:00.000Z"
-     },
-     {
-      "title": "FAO September Vegetable Oil Price Index up 18.3% on last year’s level",
-      "source": "Oils & Fats International",
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQaVpSTmctbjVqOGVBcDFmWVNaMW5zUmNWaVpJcmI3MmZwUUJtTjdQTGppZ1hLbUdKaFZVbjN0RlI0Sk1vTHJmMzh1ZUR0WDF1UG1sMEs4U2VNVlFJb3l2c3NYc0luemhuYjcxN19xSU8tdjJubDdyb3pIZUlpRE9TWmY5NVRXZTFHd3JydzJBR1Iwd01XdU1kNVN5VWpfLUcxYlE?oc=5",
-      "date": "2026-10-09T07:00:00.000Z"
-     },
-     {
-      "title": "India's vegetable oil buyers step back, betting war-driven rally will ease",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQNjNvSnFpNWlhaE1MNEJyRDhtQVRIUktXdzJzMzZEaVpKTEcxMHEzWmtLVkl0WXc1NjVhcWpKTmFrWWdWY0dUeFgwSlhDQnpRV2I0c2hRVlNtRUdYYVBFMGphR3VwSTVGcTM3UjZVZFhnTms5TXRTMy13VzlUb2tKTFlJbmdHTGdBNUh5cHdCVWo1TUV1NjQtVFk0NHEyX1dMeXk1RzhSekRqR2NwMHZPUVR1TDYweHRfQllCWUNOY3hxTWRRMUs2QVFtQXBUNmN3YU1MYg?oc=5",
-      "date": "2026-03-24T07:00:00.000Z"
-     },
-     {
-      "title": "Sharpest rise in palm oil price in seven months",
-      "source": "Oils & Fats International",
-      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNVFAzdVhIczhEQ0RvbnRkTjEwYkxZdjVpM1RpTHF4R3hyMk9wdnU0aFFqNHlwVzdCYjgxanNQZWp1ZjAyRzNUT3hmTUZSck9KU0RRRkNxaEhzLTV4bkp0TDNiclBHb0tHSWJvS1cySFU4cDV6Wk1jT1FuRHAwaGRkZHNfNnhfanc?oc=5",
-      "date": "2026-10-21T07:00:00.000Z"
-     },
-     {
-      "title": "India's Nov palm oil imports rise as lower prices spur buying",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPNm1PbzB6VmJFRHpnb0ZJVGN6cmM5cjhxNnI3ajJNb3VLaDc1bkhZNGxJTE9uZ2NRdUlVbjBnRUMtcUxQelRHZm1xc2I4MFAtSExNX2txUFVuU3d4anh3MTBqRUlnaUFHeTNtbU16a1psZ0swaHpETmVDRWN1Uk83b0g2ME9ULXBuQXRRdEtQWkFUNzlobEpCYXNKZTBKcGFIYTdnOWlQdFE?oc=5",
-      "date": "2025-12-14T08:00:00.000Z"
-     },
-     {
-      "title": "Ukraine crisis threatens sunoil supply, fuels vegoils rally",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOdVR0OWRSaExxb3dFVjVRUlFaaGZybEk2SFlNWEFrWUhGbEJxb25XTUJ2UXNpRkVCalZEd1ZCbjVLcUxzZW9CRmxUeHZKR0V5RVJxQ3JsUEJXQWlLV3gxX3A3d29rc2lfVVhpdlRxejUxOEQ1ZXc1M1Y3V09NNVhhd0MydERfaTNtSExJblMzdzI0MVdNZDdNcVFvVV9pbWR0U1JsTVk4VS1XNVdwLUZN?oc=5",
-      "date": "2022-02-23T08:00:00.000Z"
-     },
-     {
-      "title": "Top palm oil buyer India's May imports set to fall to 27-month low",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOeXhPYzFXak0wWElnNDNtZ2FVTEVtc0FoRmxaSDY3bXphTFFsSVNRVWRxWkt6LVFLcHdZUlQ4X0JvNVN1bTBFSEVzcXRNMF9jNmFHTG5samZDY21HRWhETDRJUDhlYXVQLXFabWF3T0hDMVBrZFphRFFQZlN4YjBuekhBcDYzd09XRlVURVdDeGwzNFNoN28xdDFkZ3cyX1pzcDI5VkRWcGNPT3hNZWE1U09UdlR3dw?oc=5",
-      "date": "2023-05-23T07:00:00.000Z"
-     },
-     {
-      "title": "European vegetable oil prices diverge as sunflower oil rises while rapeseed and palm oil fall",
-      "source": "Fastmarkets",
-      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPbHRvdzZuVFFuVkp5Vzc1N1QyS3hsVzFucVdiYS1NTmNLTGtMZ21QQnN0WGJibmJ1MXpMOWtPVnp5NzAzQU5DeEJEdzE3dzhWSG55clF4SFRRU0lqODBMOHVxVXJBeUdzVGJZN0JjM0gtTjJpeVhUc2RpblRlTjVTTjdHbVpvUFYyYnJQZUpmaDVDeXBIX3JpT1hibzVqNGh6ZmVnd1BnVXJkVHBwMUNvQWFiSkhIMzRiYjdlMUFvdXdZbVNacERyM3daSQ?oc=5",
-      "date": "2026-09-21T07:00:00.000Z"
-     },
-     {
-      "title": "India cuts edible oil import duty to lower prices ahead of festivals",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOWUVVRjViazBlTGt2c1RDV2M2UVhGajQ3S2w4eTJBNHNtNllBWUNMYUtVdlEwZS1EbDJQMmxxYkV4TklIanpCZldKcXhrU042U1NqblFvcW11U0xUVzJPdDExV0xadThIVzM5VHMtMEcydTlvSy1OdHEyQWF6aUR5MzB1Vng4Yk1VTGxIRTI3clppMVF2d2hqaDhNZTBlSXJ2OWc?oc=5",
-      "date": "2026-09-23T07:00:00.000Z"
-     },
-     {
-      "title": "Eye-Watering Palm Oil Price Sees India Turn to Sunflower Oil",
-      "source": "Bloomberg.com",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQQkRzQm1nS1h4SkZxZUgzUHdKX01Wc09tUnJHZTVXRmc2bGtUT2lkOVdHc3B1S3I5ejBlV29CTlV2aUt3S3k2V053Z0F5ajlrMEpTaWxoNm5SRmlJNk1jbUFEMy1kcGRtWlZETF8ydVc0QmRwaE1vNDZvR3FmdHY1TlVtR2hxVU5YVjdXR1BHUV9YN2xDcUdYcUNRamFiY2pHb3dsM1gxVVJGQzRHS2VvZjAtRQ?oc=5",
-      "date": "2019-12-11T08:00:00.000Z"
-     },
-     {
-      "title": "India's March palm oil imports fall 19% to three-month low",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxON0puaUlkUE5QNEhTbGVfRDBsQ2RxeUgxVlhGcElQT3hLR1RkSVA3QTU1d0JIUzgyYUh4eTliM0ctMkp3ckM4dDhFcEI5d194TlRKM084dlJ2dWhKNHZOZDhzQU1sanFHMlJ3VTc5cV9VVzQyVi1rb1RDRGJTRHlaWDFMbFdTV0s0VUpmWnB3S3ZaZFZPMHRZSnRRb3hudFBoNzlV?oc=5",
-      "date": "2026-04-13T07:00:00.000Z"
-     },
-     {
-      "title": "Ukrainian new-crop sunflower prices fall due to export logistics constraints",
-      "source": "Oils & Fats International",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOSWJ5c1hEcUZ4WDgtVmJEdXdoMHM0aVNrMGFfU0c3bk9PSjBTZVpFdVEyenMwX29tTjhsOW9TV0lfWk14SnpLTVU4ZDRmVzU5VU93c2ZIT2FkN2ViRGk5QjFQVXVtRm13bW93SFBSRUtYb3puS1c3TWI4aXJ5Rk1sSWEtV285YkI2SGhBZTNudGJLaTRheDZHY2FKd0Y2a3BpZXJCLWEzamdvNkJWSkE?oc=5",
-      "date": "2026-08-24T07:00:00.000Z"
-     },
-     {
-      "title": "Ukrainian sunflowerseed product exports down due to reduced crushing following Russian attacks",
-      "source": "Oils & Fats International",
-      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPZlo1QVB6MHY4T2dVcHJkZ29DVXZ0VGlEYk13NDNOb1VrNUxmeWxDNE5GdUNHSHNNZEx6a1lWQjltTkQyamZlVlFoRTVaU0RpVnR4SGp6MUQ0TVVRR0ZGYmVncGhfak1ZT1hFeGdyR3ZWVzFodXRIZzRFQjhFZmxYYUpHbHVkWV9RbkM5Vzl1YXBSNnJfelk3QzNyeUU3dVdib2c2Z0syWnI4ZkxPa0RLTC1Eekp0b1FwcGltS1luRzV6WWQyLUE?oc=5",
-      "date": "2026-12-23T07:32:57.000Z"
-     },
-     {
-      "title": "India’s edible oil imports surge by 34% in July",
-      "source": "Oils & Fats International",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOYlBRNm9TOGNYNldvYzd3VHNxUkRldmhQN0NWcVBtalBFcEsyWURucFhkZnk3TVFkV3VId05NRVotbmlvVi1xV0dub1RSWUcxUnJJaENzM2ZMMGRSN1NlaTBKbHEyRENPNkttTUw3cFZzbnJnQnVDbUlRUE1iV3BJa29qbnY?oc=5",
-      "date": "2026-08-10T07:00:00.000Z"
-     },
-     {
-      "title": "India's edible oil imports hit 10-month high in July on festival demand",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNcnh1TFgyaU5URUo5WjVYZFNNNDA3WEFkRTVTaS1pd1EzRExJVXJPeEptMC1WWlJEQlZ2RVNfUWFJYklKMlJIc1d3Mko4QVJwcENqVndld1VWOWdjM3MxcWN4NWRyOWtSWHlVTVlFdjh2RFoyY0lxRkVIRjJEeWdYZFJDenBQNjY3OEFkMlZQTXFsOXNnUWlwRE5JU3EtWklFNEljekpITUpUYW9OMy1pUm9n?oc=5",
-      "date": "2026-08-13T07:00:00.000Z"
-     },
-     {
-      "title": "Russia set to increase sunflower oil exports to India",
-      "source": "Oils & Fats International",
-      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNMWNZQi1fQU5ic0ExSnA5bXRwTFVCRk1md09RVFgtbmU4ekEtbzRvM0VoMjhTZW9pWndCaXZvMFl2VmtESldSb0czSnBOOWVMY0tld1dfZm1rLTFoNUdDcTBmb1ZQTHR2QmRwMGRUZUkzZFEzdVNzTEg4Y2RaVi1zMG5DTEFUX0Zsa2djdy1qOA?oc=5",
-      "date": "2025-10-10T07:00:00.000Z"
-     },
-     {
-      "title": "EXCLUSIVE: India buys record Argentine soyoil volume after export duty scrapped, sources say",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNeENyaElHSEZfUlB2bGxVZnV4OHNPemxkcGpqMjgzcG1MalQ3cF9QTHRMVXZsQkk2bWdpSzljTkMyT1NTSTJRYk1zSXQ3Y0RLYTJDU1dtV0ZCeFg2NlFIMjBLZlhqbzdERFpFVjdNakktWHY0MkJ6cHB5b2lUYVU2VlcwSlUtMHRzbFEtR1hQQUEyY0F6dFl3SjduREp0VEFpb2hTZ0NlWnRUekRIQ19pZW4zSXp1N3hzV3FmMjYtU3NWcEFlMlBN?oc=5",
-      "date": "2025-09-25T07:00:00.000Z"
-     },
-     {
-      "title": "India's edible oil imports hit 10-month peak in July on higher palm buying, dealers say",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNR1lzdEYzQ1IyR0VOSkxhRlYxWm9UcGVXeGY1MDQxeUhPMFVtcGU4cnNEUGF2UmR6MlFiQ0ZuaDBwdmZSRDNHbkE0b3BqWl9vOFZlV0k3VnhHWDNGZjNGU09XLXVJU1F5V0Rlc0l2X0RQUWo0bmw1NUEzX2MwOHI0RXYzaTBGRDBzbGpmcTk1T3VudnFWeWV4UzVkUzFPQ3lqU1Iwdl9GWnBWbTV6dUc3NXdwN2pFcDhsNElkUkxwSm8xTG5SZXc?oc=5",
-      "date": "2026-08-03T07:00:00.000Z"
-     },
-     {
-      "title": "Oil Prices Rise as Middle East Shipping Risks Escalate",
-      "source": "WSJ",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNOE95TlZNZHJDdm1xUEZ5YW1NeXJyQ05Da2NDNmtOTkRGWm91aHpYdGxnRkh0bGlIS3pGaEFDcVloUUE2RDlUVnFDTW44T1ZleC1jT2FDYldjZl9WaFJqNEx2VlAyYTdJQ0doWTZxekJHRVFUVnR5b3JYMHBOZlJ5Nnp5d2dBR01xVTlYR1hjNFZMaEZpRnV4NmtWQjNlZjVEblFLYjluTm9yNzhkaXJ4NzR1aGwwZmIxMlpQNA?oc=5",
-      "date": "2026-12-22T20:10:00.000Z"
-     },
-     {
-      "title": "Oil Falls After Trump Rules Out Immediate Military Action Against Iran",
-      "source": "WSJ",
-      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNdUVpeWgzRHZXSU9OYmtPT0JCUjJIVm14eUVVRFNmVnJIOFgycWlGX2QwZzBvTHdhcmlrUFR3UkdJMndfOVlfUDNDczZpMmkzNVZQYzRFV0NJeDQxcTRnZ3pOQ2VXVnRXaDZBTVYyeDc0czJGbHNGbVhfZWpwSWFSUWJyZVJaSmh5LV9NSi02dGZsd2lDVXVLRGN1b1VUV1RkSTEyTmppMmZ3aUZhc0hFcHB6S09oTzF6a0JvcERDYktGcE9yN2Q2SjBObXYtZGc?oc=5",
-      "date": "2026-12-23T20:13:00.000Z"
+      "title": "Sunflower prices ease as Argentina oil stocks climb and Black Sea competes",
+      "source": "CMB News",
+      "url": "https://commodity-board.com/sunflower-prices-ease-as-argentina-oil-stocks-climb-and-black-sea-competes",
+      "date": "2026-12-14T08:00:00Z"
      },
      {
       "title": "Growing global supplies and falling crude oil prices increase pressure on edible oil prices",
@@ -12006,34 +11874,25 @@
       "date": "2026-12-09T13:48:00Z"
      },
      {
-      "title": "Sunflower prices ease as Argentina oil stocks climb and Black Sea competes",
-      "source": "CMB News",
-      "url": "https://commodity-board.com/sunflower-prices-ease-as-argentina-oil-stocks-climb-and-black-sea-competes",
-      "date": "2026-12-14T08:00:00Z"
-     },
-     {
       "title": "Sunflower prices mixed as SAFEX softens and Black Sea logistics tighten",
       "source": "CMB News",
       "url": "https://commodity-board.com/sunflower-prices-mixed-as-safex-softens-and-black-sea-logistics-tighten",
       "date": "2026-12-11T08:00:00Z"
-     }
-    ],
-    "context": [
+     },
      {
-      "text": "European vegetable oil prices have diverged due to Ukrainian export logistics constraints, with sunflower oil moving independently from rapeseed and palm oil.",
-      "src": [
-       8,
-       12
-      ],
-      "verify": {
-       "level": "tier1",
-       "by": [
-        "Fastmarkets",
-        "Oils & Fats International"
-       ]
-      }
+      "title": "Growing global supplies and falling crude oil prices increase pressure on edible oil prices",
+      "source": "UkrAgroConsult",
+      "url": "https://ukragroconsult.com/en/news/growing-global-supplies-and-falling-crude-oil-prices-increase-pressure-on-edible-oil-prices/",
+      "date": "2026-12-09T13:48:00Z"
+     },
+     {
+      "title": "Ukrainian sunflowerseed product exports down due to reduced crushing following Russian attacks",
+      "source": "Oils & Fats International",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPZlo1QVB6MHY4T2dVcHJkZ29DVXZ0VGlEYk13NDNOb1VrNUxmeWxDNE5GdUNHSHNNZEx6a1lWQjltTkQyamZlVlFoRTVaU0RpVnR4SGp6MUQ0TVVRR0ZGYmVncGhfak1ZT1hFeGdyR3ZWVzFodXRIZzRFQjhFZmxYYUpHbHVkWV9RbkM5Vzl1YXBSNnJfelk3QzNyeUU3dVdib2c2Z0syWnI4ZkxPa0RLTC1Eekp0b1FwcGltS1luRzV6WWQyLUE?oc=5",
+      "date": "2026-12-23T07:32:57.000Z"
      }
     ],
+    "context": [],
     "srcv": 6,
     "outlook": {
      "short": {
@@ -12067,7 +11926,7 @@
       "points": [
        "Davantage d'huile de tournesol disponible : stocks argentins en hausse d'environ 25 % (~150 000 t), récolte 2026/27 revue à 7,8 Mt, et exportations ukrainiennes en reprise (430 000 t en novembre).",
        "Le pétrole et le diesel sont tombés à des plus bas de plusieurs mois début décembre (Brent −4,6 % en une semaine), réduisant la valeur des huiles végétales utilisées pour le biodiesel.",
-       "La baisse du broyage suite aux attaques russes a réduit les exportations ukrainiennes de produits à base de tournesol."
+       "Reduced crushing following Russian attacks lowered Ukrainian sunflowerseed product exports."
       ],
       "analysis": "",
       "context": [
@@ -12135,10 +11994,11 @@
     },
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-25T21:58:12.636Z",
+     "at": "2026-12-25T22:06:32.433Z",
      "mode": "rules",
-     "issues": 0
-    }
+     "issues": 1
+    },
+    "desk": "2026-12-25T21:45:00Z"
    }
   },
   {
@@ -12423,7 +12283,7 @@
     },
     "unexplained": false,
     "audit": {
-     "at": "2026-12-25T21:58:12.636Z",
+     "at": "2026-12-25T22:06:32.433Z",
      "mode": "rules",
      "issues": 1
     }
@@ -12661,7 +12521,7 @@
     },
     "unexplained": false,
     "audit": {
-     "at": "2026-12-25T21:58:12.636Z",
+     "at": "2026-12-25T22:06:32.433Z",
      "mode": "rules",
      "issues": 1
     }
@@ -12857,7 +12717,7 @@
     },
     "unexplained": false,
     "audit": {
-     "at": "2026-12-25T21:58:12.636Z",
+     "at": "2026-12-25T22:06:32.433Z",
      "mode": "rules",
      "issues": 1
     }
@@ -17958,10 +17818,10 @@
   }
  },
  "audit": {
-  "at": "2026-12-25T21:58:12.636Z",
+  "at": "2026-12-25T22:06:32.433Z",
   "mode": "rules",
   "checked": 15,
-  "findings": 8
+  "findings": 13
  },
  "prices_at": "2026-12-25T22:05:00.745Z"
 }

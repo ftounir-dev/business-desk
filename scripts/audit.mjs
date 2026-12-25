@@ -32,6 +32,10 @@ const TXT_UP = /\b(pushed (?:\w+ ){0,2}(?:higher|up)|kept (?:prices|values|it) (
 const HEDGED = /\b(mixed (?:supply )?signals|created debate|potentially|it is unclear|unclear whether)\b/i;
 const METAL_UP = /\b(rate[- ]cuts?|easing|lower (interest )?rates|weak(er)? dollar|dollar (fell|weak)|safe[- ]haven|geopolit|(weak|soft|disappoint|drop|fell|declin|slow)\w*[^.]{0,30}\b(data|orders|jobs|payrolls?|gdp|growth|economy|inflation)|\b(data|orders|jobs|payrolls?|gdp|growth|sales)\b[^.]{0,20}\b(dropped|fell|declined|slowed|disappointed|missed))/i;
 const METAL_DOWN = /\b(rate[- ]hikes?|rate[- ]hike bets|reduc\w* (?:the )?appeal|higher (yields|rates)|yields? (rose|climb|jump)|strong(er)? dollar|dollar (rose|strength|rall))/i;
+// EUR/USD is the price of one euro in dollars: a stronger dollar pushes it DOWN, a stronger euro pushes it UP. USD/XAF is the reverse.
+const USD_UP = /\b(dollar (?:\w+ ){0,2}(?:higher|rose|rises|rising|gain\w*|strength\w*|rall\w*|firm\w*|jump\w*)|strong(?:er)? dollar|(?:fed|federal reserve)[^.]{0,30}(?:hike|hawkish)|rate[- ]hike (?:bets|expectations)|(?:us|u\.s\.|treasury) yields? (?:rose|rise|rising|climb\w*|jump\w*|above|higher)|strong (?:u\.s\.|us) (?:economic|data|growth|jobs))/i;
+const USD_DOWN = /\b(dollar (?:\w+ ){0,2}(?:lower|fell|falls|falling|slip\w*|dip\w*|weak\w*|eas\w*|declin\w*)|weak(?:er)? dollar|(?:fed|federal reserve)[^.]{0,30}(?:cut|dovish)|rate[- ]cut (?:bets|expectations)|(?:us|u\.s\.|treasury) yields? (?:fell|fall|falling|drop\w*|declin\w*))/i;
+const EUR_UP = /\b(ecb[^.]{0,40}(?:hike|hawkish)|euro (?:\w+ ){0,2}(?:rose|gain\w*|strength\w*|rall\w*|firm\w*))/i;
 const PEERWORD = { palmoil: /palm(?: oil)?/i, soyoil: /soy(?:bean)?(?: oil)?/i, sunoil: /sunflower(?: oil)?/i, brent: /(?:crude|brent)(?: oil)?/i, gold: /gold/i, silver: /silver/i, cocoa: /cocoa/i };
 const SAME = { brent: ["wti"], wti: ["brent"] };
 const mk = id => (B.markets || []).find(m => m.id === id);
@@ -82,6 +86,9 @@ function horizonMove(d, m) { const t = String(d.move || ""), h = m.hist || {};
 function ruleAudit(m) {
   const d = m.drivers; if (!d) return 0; if (!Array.isArray(d.points)) d.points = [];
   let changed = 0;
+  // English is the master: a cause written in French in the English list is swapped for its English version or removed
+  const FR = t => (String(t).match(/\b(des|les|du|et|une|liée|lié|hausse|baisse|prix|soutenant|poussant|craintes|taux)\b/gi) || []).length >= 3;
+  for (let k = d.points.length - 1; k >= 0; k--) if (FR(d.points[k].text)) { note(m.id, "cause written in French in the English text", "removed", d.points[k].text); drop(d, k); changed++; }
   for (let k = d.points.length - 1; k >= 0; k--) {
     const p = d.points[k], t = p.text || "";
     if (NONCAUSE.some(r => r.test(t))) { note(m.id, "not a cause (describes the price or its consequence)", "removed", t); drop(d, k); changed++; continue; }
@@ -102,6 +109,11 @@ function ruleAudit(m) {
     if (EASED_RISK.test(t)) { /* a supply RISK that eased pushes prices down: the AI's label is usually right; leave it */ }
     else if (!DEMAND.test(tc) && SUPPLY_CUT.test(tc) && !SUPPLY_UP.test(tc)) { want = "up"; why = "less supply pushes the price up"; }
     else if (!DEMAND.test(tc) && SUPPLY_UP.test(tc) && !SUPPLY_CUT.test(tc)) { want = "down"; why = "more supply pushes the price down"; }
+    if (m.id === "eurusd" || m.id === "usdxaf") {
+      const usdUp = USD_UP.test(tc) && !USD_DOWN.test(tc), usdDown = USD_DOWN.test(tc) && !USD_UP.test(tc), eurUp = EUR_UP.test(tc);
+      const eur = usdUp && !eurUp ? "down" : (usdDown || eurUp) && !usdUp ? "up" : null;   // direction for EUR/USD
+      if (eur) { want = m.id === "eurusd" ? eur : (eur === "up" ? "down" : "up"); why = m.id === "eurusd" ? (eur === "down" ? "a stronger dollar pushes EUR/USD down" : "a weaker dollar or stronger euro pushes EUR/USD up") : (eur === "down" ? "a stronger dollar pushes USD/XAF up" : "a weaker dollar pushes USD/XAF down"); }
+    }
     if (METALS.has(m.id)) { if (METAL_UP.test(tc) && !METAL_DOWN.test(tc)) { want = "up"; why = "weak data, lower rates or a weaker dollar support precious metals"; } else if (METAL_DOWN.test(tc) && !METAL_UP.test(tc)) { want = "down"; why = "higher rates or a stronger dollar weigh on precious metals"; } }
     if (want && p.dir && p.dir !== want) { note(m.id, `wrong direction: ${why}`, `relabelled ${p.dir} -> ${want}`, t); flip(d, k, want); changed++; }
     if (HEDGED.test(t)) { note(m.id, "not a confirmed cause (hedged or mixed wording)", "removed", t); drop(d, k); changed++; continue; }
@@ -252,6 +264,7 @@ async function aiAudit(list) {
   for (const m of list) { const d = m.drivers; (d.points || []).forEach((p, k) => items.push({ ref: `${m.id}#${k}`, market: m.name, move: d.move, dir: p.dir, cause: p.text, sources: (p.src || []).map(n => ((d.heads || [])[n - 1] || {}).title).filter(Boolean) })); }
   if (!items.length) return 0;
   const prompt = `You are the internal auditor of a CFO's market briefing. A wrong direction can cost money. Check each cause independently.
+Quotes: EUR/USD = dollars per euro (a stronger dollar pushes it DOWN); USD/XAF = CFA francs per dollar (a stronger dollar pushes it UP; XAF is pegged to the euro).
 For each item give "verdict": "up" or "down" = the way this cause pushes THIS market's price by plain economics, whatever the wording of the text says (less supply = up; more supply, weak demand, cheaper substitutes = down; for gold and silver weak data, lower rates or a weaker dollar = up, higher yields or a stronger dollar = down), or "drop" if it is not a cause (a description of the price or a consequence of it) or its sources do not support it.
 Be strict but do not invent problems. Return ONLY JSON: {"items": [{"ref": "...", "verdict": "up|down|drop", "why": "max 15 words"}]}
 ITEMS:
@@ -291,6 +304,22 @@ for (const [id, A] of Object.entries(DESK)) {
   console.log(`audit ${id}: analyst desk explanation applied (${A.at})`);
 }
 
+// USD/XAF is EUR/USD turned upside down (XAF fixed at 655.957 per euro): its explanation is always the mirror of EUR/USD's
+function mirrorXaf() {
+  const x = mk("usdxaf"), e = mk("eurusd"); if (!x || !e || !x.drivers || !e.drivers) return;
+  const d = x.drivers, ed = e.drivers, [ecH, days] = horizonMove(ed, e), key = HKEY[days];
+  const ec = isFinite(ecH) ? ecH : e.change_pct, c = key && x.hist && isFinite(x.hist[key]) ? x.hist[key] : -ec;
+  const per = { 63: "over 3 months", 21: "over a month", 5: "over a week" }[days] || "today", perF = { 63: "sur 3 mois", 21: "sur un mois", 5: "sur une semaine" }[days] || "aujourd'hui";
+  d.move = `${c >= 0 ? "Up" : "Down"} ${Math.abs(c).toFixed(1)}% ${per}, to ${x.value.toFixed(1)} XAF per USD (mirror of EUR/USD)`;
+  const pts = (ed.points || []).map(p => ({ ...p, dir: p.dir === "up" ? "down" : "up", how: (p.how ? p.how + " " : "") + "The CFA franc is fixed to the euro, so this moves USD/XAF the opposite way.", src: [...(p.src || [])] }));
+  d.points = pts; d.heads = ed.heads || []; d.points_fr = []; delete d.noise; delete d.unexplained; d.unconfirmed = [];
+  const dir = c < 0 ? "down" : c > 0 ? "up" : "flat";
+  d.en = `The CFA franc is fixed to the euro (655.957 XAF per euro), so USD/XAF moves exactly opposite to EUR/USD: ${per} the euro ${ec >= 0 ? "rose" : "fell"} ${Math.abs(ec).toFixed(1)}% against the dollar, so one dollar buys ${Math.abs(c).toFixed(1)}% ${dir === "down" ? "fewer" : "more"} francs.` + (ed.en ? ` Behind the euro's move: ${ed.en.replace(/\.$/, "")}.` : "");
+  d.fr = `Le franc CFA est arrimé à l'euro (655,957 XAF pour 1 euro) : l'USD/XAF évolue exactement à l'inverse de l'EUR/USD ; ${perF}, l'euro a ${ec >= 0 ? "progressé" : "reculé"} de ${Math.abs(ec).toFixed(1)} % face au dollar, donc un dollar achète ${Math.abs(c).toFixed(1)} % de francs en ${dir === "down" ? "moins" : "plus"}.`;
+  d.i18n = { fr: { ...((d.i18n || {}).fr || {}), en: d.fr, points: [], hows: [] }, ar: { ...((d.i18n || {}).ar || {}), en: `الفرنك الأفريقي مربوط باليورو (655.957 فرنكاً لليورو)، لذا يتحرك الدولار/الفرنك عكس اليورو/الدولار تماماً: ${ec >= 0 ? "ارتفع" : "انخفض"} اليورو ${Math.abs(ec).toFixed(1)}% أمام الدولار، فصار الدولار يشتري فرنكات ${dir === "down" ? "أقل" : "أكثر"} بنسبة ${Math.abs(c).toFixed(1)}%.`, points: [], hows: [] } };
+  console.log("audit usdxaf: mirrored from EUR/USD (fixed peg)");
+}
+
 // ---------- run ----------
 const list = (B.markets || []).filter(m => m.drivers && Array.isArray(m.drivers.points));
 let fixed = 0;
@@ -300,6 +329,7 @@ if (!process.argv.includes("--rules-only")) {
   try { const n = await aiAudit(list); mode = "rules+ai"; if (n) { fixed += n; for (const m of list) fixed += ruleAudit(m); } }   // re-run the rules after AI changes so weights and summaries stay consistent
   catch (e) { console.log("audit: AI reviewer unavailable (" + e.message.slice(0, 80) + "), rules only"); }
 }
+mirrorXaf();
 for (const m of list) m.drivers.audit = { at: NOW, mode, issues: findings.filter(f => f.id === m.id).length };
 B.audit = { at: NOW, mode, checked: list.reduce((a, m) => a + m.drivers.points.length, 0), findings: findings.length };
 await fs.writeFile(FILE, JSON.stringify(B, null, 1));
