@@ -27,11 +27,11 @@ const DEMAND = /demand|buyer|consum|purchas|appetite/i;
 const NONCAUSE = [/\b(remained|remain|held|stayed|holding|steady)\b[^.]{0,20}\b(steady|stable|firm|unchanged|flat)\b|\bprices? (were|was) steady\b/i, /\bfailed to (support|lift|help)\b/i, /\bled (miners|producers|sellers|suppliers|processors) to\b/i, /\b(declining|falling|rising|higher|lower) [a-z ]*prices? (led|forced|prompted|caused)\b/i,
   /^(prices?|values?|futures|it)\s+(fell|rose|dropped|slid|climbed|declined|gained)[^.]*\bdespite\b/i, /^(prices?|futures)\s+(fell|rose|dropped|declined)\s+(significantly|sharply|slightly)?\s*over the\b/i];
 const METALS = new Set(["gold", "silver"]);
-const TXT_DOWN = /\b(weigh(?:ed|ing|s)? on|pushed (?:\w+ ){0,2}(?:lower|down)|dragg\w* (?:\w+ ){0,3}(?:lower|down)|pressur\w* on (?:prices|values)|keeping pressure)\b/i;
+const TXT_DOWN = /\b(weigh(?:ed|ing|s)? on|reduc\w* (?:the )?appeal|pushed (?:\w+ ){0,2}(?:lower|down)|dragg\w* (?:\w+ ){0,3}(?:lower|down)|pressur\w* on (?:prices|values)|keeping pressure)\b/i;
 const TXT_UP = /\b(pushed (?:\w+ ){0,2}(?:higher|up)|kept (?:prices|values|it) (?:elevated|high|firm)|support(?:ed|ing|s)? (?:\w+ ){0,2}(?:prices|values|the euro|the dollar)|provid\w* (?:\w+ ){0,3}support|lifted)\b/i;
 const HEDGED = /\b(mixed (?:supply )?signals|created debate|potentially|it is unclear|unclear whether)\b/i;
-const METAL_UP = /\b(rate cuts?|easing|lower (interest )?rates|weak(er)? dollar|dollar (fell|weak)|safe[- ]haven|geopolit|(weak|soft|disappoint|drop|fell|declin|slow)\w*[^.]{0,30}\b(data|orders|jobs|payrolls?|gdp|growth|economy|inflation)|\b(data|orders|jobs|payrolls?|gdp|growth|sales)\b[^.]{0,20}\b(dropped|fell|declined|slowed|disappointed|missed))/i;
-const METAL_DOWN = /\b(rate hikes?|higher (yields|rates)|yields? (rose|climb|jump)|strong(er)? dollar|dollar (rose|strength|rall))/i;
+const METAL_UP = /\b(rate[- ]cuts?|easing|lower (interest )?rates|weak(er)? dollar|dollar (fell|weak)|safe[- ]haven|geopolit|(weak|soft|disappoint|drop|fell|declin|slow)\w*[^.]{0,30}\b(data|orders|jobs|payrolls?|gdp|growth|economy|inflation)|\b(data|orders|jobs|payrolls?|gdp|growth|sales)\b[^.]{0,20}\b(dropped|fell|declined|slowed|disappointed|missed))/i;
+const METAL_DOWN = /\b(rate[- ]hikes?|rate[- ]hike bets|reduc\w* (?:the )?appeal|higher (yields|rates)|yields? (rose|climb|jump)|strong(er)? dollar|dollar (rose|strength|rall))/i;
 const PEERWORD = { palmoil: /palm(?: oil)?/i, soyoil: /soy(?:bean)?(?: oil)?/i, sunoil: /sunflower(?: oil)?/i, brent: /(?:crude|brent)(?: oil)?/i, gold: /gold/i, silver: /silver/i, cocoa: /cocoa/i };
 const SAME = { brent: ["wti"], wti: ["brent"] };
 const mk = id => (B.markets || []).find(m => m.id === id);

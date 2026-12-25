@@ -34,7 +34,7 @@ const ids = Object.keys(DQ).filter(id => item(B, id));
 const prev = Object.fromEntries(ids.map(id => [id, item(P, id) && item(P, id).drivers]).filter(([, d]) => d));
 
 const force = process.argv.includes("--force");
-const stale = force || ids.some(id => { const p = prev[id], m = item(B, id); const md = /^\s*up/i.test(p && p.move || "") ? "up" : /^\s*down/i.test(p && p.move || "") ? "down" : null; return !p || p.srcv !== 5 || (md && !(p.points || []).some(x => x.dir === md && x.verify && x.verify.level !== "data") && (!p.grounded || Date.now() - new Date(p.grounded) > 6 * 36e5)) || !p.outlook || p.points === undefined || p.corr_data === undefined || !p.i18n || !p.i18n.ar || (p.points.length && (!p.points[0].src || p.points[0].w === undefined || !p.points[0].how)) || (p.outlook.short && p.outlook.short.base === undefined) || !p.outlook.reco || /XAF depreciat|depreciation of the XAF|weaker XAF/i.test(JSON.stringify(p.outlook.reco)) || Date.now() - new Date(p.at || 0) > 6 * 36e5 || (p.chg != null && Math.abs((m.change_pct || 0) - p.chg) > 1); });
+const stale = force || ids.some(id => { const p = prev[id], m = item(B, id); const md = /^\s*up/i.test(p && p.move || "") ? "up" : /^\s*down/i.test(p && p.move || "") ? "down" : null; return !p || p.srcv !== 6 || (md && !(p.points || []).some(x => x.dir === md && x.verify && x.verify.level !== "data") && (!p.grounded || Date.now() - new Date(p.grounded) > 6 * 36e5)) || !p.outlook || p.points === undefined || p.corr_data === undefined || !p.i18n || !p.i18n.ar || (p.points.length && (!p.points[0].src || p.points[0].w === undefined || !p.points[0].how)) || (p.outlook.short && p.outlook.short.base === undefined) || !p.outlook.reco || /XAF depreciat|depreciation of the XAF|weaker XAF/i.test(JSON.stringify(p.outlook.reco)) || Date.now() - new Date(p.at || 0) > 6 * 36e5 || (p.chg != null && Math.abs((m.change_pct || 0) - p.chg) > 1); });
 if (!stale) { for (const id of ids) item(B, id).drivers = prev[id]; await fs.writeFile(FILE, JSON.stringify(B, null, 1)); log("still fresh, kept"); process.exit(0); }
 
 // ---- Headlines ----
@@ -178,7 +178,7 @@ function build(id) {
     m.drivers.points_fr = (m.drivers.points_fr || []).map(x => ({ ...x, src: keep(x.src) })).filter(x => x.src.length || x.data === true);
     m.drivers.corr = String(a.corr || "").trim(); m.drivers.corr_fr = String(a.corr_fr || "").trim(); m.drivers.corr_src = keep(a.corr_src); }
   m.drivers.corr_data = CORR[id] || []; if (a && a.en) { m.drivers.analysis = String(a.analysis || "").trim(); m.drivers.analysis_fr = String(a.analysis_fr || "").trim(); m.drivers.data_facts = dataFacts(id); }
-  m.drivers.heads = (H[id] || []).map(h => ({ title: h.title, source: h.source, url: h.url, date: h.date })); if (a && Array.isArray(a.context)) m.drivers.context = a.context.slice(0, 2).filter(c => c && c.text).map(c => ({ text: String(c.text), src: (Array.isArray(c.src) ? c.src : []).map(Number).filter(k => k >= 1 && k <= (H[id] || []).length) })).filter(c => c.src.length); if (a && a.en) m.drivers.srcv = 5;
+  m.drivers.heads = (H[id] || []).map(h => ({ title: h.title, source: h.source, url: h.url, date: h.date })); if (a && Array.isArray(a.context)) m.drivers.context = a.context.slice(0, 2).filter(c => c && c.text).map(c => ({ text: String(c.text), src: (Array.isArray(c.src) ? c.src : []).map(Number).filter(k => k >= 1 && k <= (H[id] || []).length) })).filter(c => c.src.length); if (a && a.en) m.drivers.srcv = 6;
   if (!m.drivers.heads.length && p && p.heads) m.drivers.heads = p.heads;
 }
 for (const id of ids) build(id);
@@ -222,11 +222,11 @@ Return ONLY JSON: {"points": [{"dir": "up|down", "w": 50, "text": "max 26 words"
   }
   return null;
 }
-const gIds = ids.filter(id => !id.startsWith("s:") && weak(id));
-if (gIds.length && left() > 120e3) {
+const gIds = ids.filter(id => !id.startsWith("s:") && WHY[id]).sort((a, b) => weak(b) - weak(a));   // every market gets a grounded look (weakest explanations first), time and quota permitting
+if (gIds.length && left() > 90e3) {
   log("grounded research for " + gIds.join(", "));
   for (const id of gIds) {
-    if (left() < 100e3) break;
+    if (left() < 75e3) break;
     const g = await grounded(id); if (!g) continue;
     const d = item(B, id).drivers, base = (d.heads || []).length;
     // the search results become numbered sources; a cause keeps only sites that the search really returned
@@ -237,7 +237,7 @@ if (gIds.length && left() > 120e3) {
       const src = (p.sites || []).flatMap(s0 => heads.map((h, i) => dom(h.source).includes(dom(s0).split(".")[0]) || dom(s0).includes(dom(h.source).split(".")[0]) ? base + i + 1 : null)).filter(Boolean);
       return { dir: p.dir, w: +p.w || 50, text: String(p.text), how: String(p.how || ""), src: [...new Set(src)], grounded: true };
     }).filter(p => p.src.length);
-    if (pts.length) { d.points = [...pts, ...(d.points || []).filter(p => !VAGUE.test(p.text || ""))].slice(0, 5); d.points_fr = []; if (g.out.en) d.en = String(g.out.en); d.grounded = new Date().toISOString(); delete d.i18n; log(`grounded ${id}: ${pts.length} sourced causes`); }
+    if (pts.length) { d.points = pts.slice(0, 5); d.points_fr = []; if (g.out.en) d.en = String(g.out.en); d.grounded = new Date().toISOString(); delete d.i18n; log(`grounded ${id}: ${pts.length} sourced causes`); }
   }
 }
 

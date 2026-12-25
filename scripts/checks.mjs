@@ -93,7 +93,7 @@ if (process.argv.includes("--brief")) {
     mkt("sunoil", "Sunflower oil", "Down 7% over a month", [["down", 50, "Ukrainian sunflowerseed product exports fell due to reduced crushing activity caused by Russian attacks."], ["down", 50, "Argentina replaced the Black Sea region as India's top supplier."]]),
     mkt("cocoa", "Cocoa", "Up 5% over a month", [["up", 60, "West African weather concerns pushed prices higher."], ["up", 30, "Higher Nigerian cocoa exports reached markets."], ["up", 10, "Higher Ivorian arrivals provided mixed supply signals."]], { reco: { procurement: "Buy 4 weeks; avoid over-committing at multi-year highs." } }),
     mkt("brent", "Brent", "Down 13% over 3 months", [["down", 70, "Prices slid nearly 3% after leaders ruled out military action against Iran, stripping away supply disruption fears."]]),
-    mkt("silver", "Silver", "Down 34% over 3 months", [["down", 50, "Prices fell significantly over the 3-month horizon despite a persistent supply deficit."], ["up", 50, "Markets priced in future interest rate easing."]]),
+    mkt("silver", "Silver", "Down 34% over 3 months", [["down", 40, "Prices fell significantly over the 3-month horizon despite a persistent supply deficit."], ["up", 30, "Markets priced in future interest rate easing."], ["up", 30, "Persisting US rate-hike bets drove up Treasury yields, reducing the appeal of silver."]]),
     mkt("palmoil", "Palm oil", "Up 12% over a month", [["up", 60, "Higher biodiesel demand in Indonesia."], ["up", 40, "Prices rose due to stronger crude oil markets and firm export demand."]], { hist: { m1: 12, m3: 5 } }),
     mkt("wti", "WTI", "Down 5% over a month", [["down", 50, "OPEC+ agreed to raise output from January.", [2]], ["down", 50, "US inventories rose for a third week.", [3, 4]]]),
     mkt("gold", "Gold", "Down 15% over 3 months", [["down", 50, "U.S. durable goods orders dropped by a surprise 1.6%."], ["down", 30, "Higher yields and a stronger dollar weighed on bullion."], ["up", 20, "Weak jobs data was weighing on bullion."]])
@@ -113,6 +113,7 @@ if (process.argv.includes("--brief")) {
     ok(g("gold").points.find(p => /yields/.test(p.text)).dir === "down", "audit: higher yields weigh on gold");
     ok(!g("wti").points.some(p => /OPEC/.test(p.text)) && g("wti").unconfirmed.some(u => /OPEC/.test(u.text)), "audit: a cause backed by one weak source only is set aside as unconfirmed");
     ok(g("wti").points.some(p => /inventories/.test(p.text)), "audit: a cause reported by two different reliable outlets is kept");
+    ok(g("silver").points.every(p => !/rate-hike/.test(p.text) || p.dir === "down"), "audit: rate-hike bets weigh on silver");
     ok(!g("gold").points.some(p => /jobs/.test(p.text)), "audit: a cause whose wording contradicts its direction is removed");
     ok(!g("cocoa").points.some(p => /mixed/.test(p.text)), "audit: a hedged 'mixed signals' line is not kept as a cause");
   } catch (e) { ok(false, "audit tests ran: " + e.message.slice(0, 80)); }
