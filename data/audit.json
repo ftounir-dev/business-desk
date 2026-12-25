@@ -1,6 +1,78 @@
 {
  "runs": [
   {
+   "at": "2026-12-25T23:13:06.421Z",
+   "mode": "rules+ai",
+   "findings": [
+    {
+     "id": "usdxaf",
+     "rule": "the wording contradicts the direction (confusing for a reader)",
+     "action": "removed",
+     "text": "Improving risk appetite lifted global stocks, reducing safe-haven demand for the U.S. dollar."
+    },
+    {
+     "id": "usdxaf",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (-0.3%): no market-moving news was reported for this period."
+    },
+    {
+     "id": "silver",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Analysts project future prices could be driven by government debt rather than just Fed rate moves, with forecasts reaching $54/oz by late 2027 as easing eventually returns."
+    },
+    {
+     "id": "silver",
+     "rule": "correlation explanation rested on an unverified source",
+     "action": "replaced by the computed figures",
+     "text": "Over 90 days it moves closely with Gold (0.89)."
+    },
+    {
+     "id": "silver",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "US prices rose 0.4% in October and core PCE inflation hit 3.3%, so markets priced Fed hikes; 10-year yields briefly topped 5% and the Fed raised rates to 4.00–4.25% on 9 December."
+    },
+    {
+     "id": "sunoil",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Black Sea physical prices remain quoted at EUR 0.39/kg FCA in Ukraine and EUR 1.104/kg CPT, showing regional production continues despite trade shifts."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Developed countries launched a record number of safeguard investigations, leading to trade curbs that target South Korean exports and impact global flow."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (-1.0%): no market-moving news was reported for this period."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Resin buyers are carefully weighing risks and potential tariff backfires heading into 2027, keeping procurement cautious across major markets."
+    },
+    {
+     "id": "pet_eu",
+     "rule": "sources are older than the move (over 14 days)",
+     "action": "moved to background",
+     "text": "The European Union opened a safeguard investigation into PET-chain imports, raising the prospect of future trade restrictions."
+    },
+    {
+     "id": "pet_eu",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "EU member states press for swift PFAS restrictions, which may force packaging redesigns and alter long-term resin selection."
+    }
+   ]
+  },
+  {
    "at": "2026-12-25T22:51:24.305Z",
    "mode": "rules+ai",
    "findings": [
