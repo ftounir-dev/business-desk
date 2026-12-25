@@ -272,6 +272,25 @@ ${JSON.stringify(items)}`;
   return n;
 }
 
+// ---------- the analyst desk: researched, sourced explanations written twice a day take priority ----------
+let DESK = {}; if (!process.env.BD_AUDIT_FILE) try { DESK = JSON.parse(await fs.readFile(path.join(ROOT, "data", "analyst.json"), "utf8")); } catch {}
+for (const [id, A] of Object.entries(DESK)) {
+  const m = mk(id); if (!m || !m.drivers || !A || !Array.isArray(A.points) || !A.points.length) continue;
+  const d = m.drivers, age = (Date.now() - new Date(A.at)) / 36e5;
+  const dirNow = moveDir(d, m), dirA = /^\s*up/i.test(A.move || "") ? "up" : /^\s*down/i.test(A.move || "") ? "down" : null;
+  if (age > 36 || (dirA && dirNow !== "flat" && dirA !== dirNow)) continue;   // stale or about a different move: the automatic analysis stands
+  const heads = []; const srcOf = list => (list || []).map(h => { heads.push({ title: h.title, source: h.source, url: h.url, date: h.date }); return heads.length; });
+  d.points = A.points.map(p => ({ dir: p.dir, w: p.w, text: p.text, how: p.how || "", src: srcOf(p.sources), desk: true }));
+  d.heads = heads; d.points_fr = A.points.map((p, k) => ({ dir: p.dir, w: p.w, src: d.points[k].src, text: (p.fr && p.fr.text) || p.text, how: (p.fr && p.fr.how) || p.how || "" }));
+  d.i18n = d.i18n || {};
+  for (const lg of ["fr", "ar"]) { d.i18n[lg] = { ...(d.i18n[lg] || {}), points: A.points.map(p => (p[lg] && p[lg].text) || p.text), hows: A.points.map(p => (p[lg] && p[lg].how) || p.how || "") }; }
+  if (A.move) d.move = A.move; d.en = A.en || d.en; d.fr = A.fr || d.fr; if (A.fr) d.i18n.fr.en = A.fr; if (A.ar) d.i18n.ar.en = A.ar;
+  if (Array.isArray(A.context)) d.context = A.context.map(c => ({ text: c.text, src: srcOf(c.sources) }));
+  if (A.reco) { d.outlook = d.outlook || {}; d.outlook.reco = { ...(d.outlook.reco || {}), ...A.reco }; }
+  d.desk = A.at; delete d.unexplained; delete d.noise; delete d.analyst; d.unconfirmed = [];
+  console.log(`audit ${id}: analyst desk explanation applied (${A.at})`);
+}
+
 // ---------- run ----------
 const list = (B.markets || []).filter(m => m.drivers && Array.isArray(m.drivers.points));
 let fixed = 0;
