@@ -1,14 +1,14 @@
 {
  "runs": [
   {
-   "at": "2026-12-25T23:13:06.421Z",
+   "at": "2026-12-25T23:22:17.259Z",
    "mode": "rules+ai",
    "findings": [
     {
      "id": "usdxaf",
      "rule": "the wording contradicts the direction (confusing for a reader)",
      "action": "removed",
-     "text": "Improving risk appetite lifted global stocks, reducing safe-haven demand for the U.S. dollar."
+     "text": "Improving risk appetite lifted stocks, reducing safe-haven demand for the greenback."
     },
     {
      "id": "usdxaf",
@@ -17,10 +17,40 @@
      "text": "A small move (-0.3%): no market-moving news was reported for this period."
     },
     {
+     "id": "wti",
+     "rule": "causes pulling against the fall outweighed those behind it",
+     "action": "re-weighted 60/40",
+     "text": "Down 12.4% over 3 months, falling from ~92 to 80.93 USD/bbl"
+    },
+    {
+     "id": "wti",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Rising U.S. crude oil stock builds pointed to sluggish domestic demand."
+    },
+    {
+     "id": "gold",
+     "rule": "the wording contradicts the direction (confusing for a reader)",
+     "action": "removed",
+     "text": "Persistent rate-hike bets and energy-driven inflation fears pushed bond yields higher."
+    },
+    {
+     "id": "gold",
+     "rule": "no news cause: part of a wider move in a closely linked market",
+     "action": "added",
+     "text": "Part of a wider move: Silver fell 34.0% over 3 months too; the two move together (correlation 0.89)."
+    },
+    {
+     "id": "gold",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Part of a wider move: Silver fell 34.0% over 3 months too; the two move together (correlation 0.89)."
+    },
+    {
      "id": "silver",
      "rule": "background not verified",
      "action": "removed",
-     "text": "Analysts project future prices could be driven by government debt rather than just Fed rate moves, with forecasts reaching $54/oz by late 2027 as easing eventually returns."
+     "text": "Analysts eye 2027 government debt and Federal Reserve easing expectations as key structural price drivers for precious metals."
     },
     {
      "id": "silver",
@@ -35,16 +65,16 @@
      "text": "US prices rose 0.4% in October and core PCE inflation hit 3.3%, so markets priced Fed hikes; 10-year yields briefly topped 5% and the Fed raised rates to 4.00–4.25% on 9 December."
     },
     {
-     "id": "sunoil",
+     "id": "cocoa",
      "rule": "background not verified",
      "action": "removed",
-     "text": "Black Sea physical prices remain quoted at EUR 0.39/kg FCA in Ukraine and EUR 1.104/kg CPT, showing regional production continues despite trade shifts."
+     "text": "Chocolate manufacturers face higher input costs from pricey cocoa, impacting profitability and trickling down to retail shoppers ahead of Valentine's Day."
     },
     {
      "id": "pet_cn",
      "rule": "background not verified",
      "action": "removed",
-     "text": "Developed countries launched a record number of safeguard investigations, leading to trade curbs that target South Korean exports and impact global flow."
+     "text": "Developed countries launched safeguard investigations and targeted South Korean exports, which could shift trade flows and regional resin availability."
     },
     {
      "id": "pet_cn",
@@ -56,19 +86,61 @@
      "id": "pet_fea",
      "rule": "background not verified",
      "action": "removed",
-     "text": "Resin buyers are carefully weighing risks and potential tariff backfires heading into 2027, keeping procurement cautious across major markets."
+     "text": "European spot prices fell due to seasonal demand weakness, while contract values remained stable, highlighting a disjoint between prompt spot and longer-term obligations."
     },
     {
      "id": "pet_eu",
      "rule": "sources are older than the move (over 14 days)",
      "action": "moved to background",
-     "text": "The European Union opened a safeguard investigation into PET-chain imports, raising the prospect of future trade restrictions."
+     "text": "The EU opened a safeguard investigation into PET-chain imports, raising trade barrier risks."
     },
     {
-     "id": "pet_eu",
-     "rule": "background not verified",
+     "id": "wti",
+     "rule": "AI reviewer: Ruling out military action eased supply disruption fears, pushing prices down.",
+     "action": "relabelled up -> down",
+     "text": "Political decisions ruling out immediate military action against Iran eased fears of a major supply disruption."
+    },
+    {
+     "id": "gold",
+     "rule": "AI reviewer: Bank recovery forecasts describe future expectations following a sell-off, not a price-driving cause.",
+     "action": "relabelled up -> down",
+     "text": "Wall Street banks forecasting a recovery in 2027 provided a floor following savage year-end sell-offs."
+    },
+    {
+     "id": "gold",
+     "rule": "AI reviewer: Correlation with silver describes a relationship, not an independent economic cause.",
      "action": "removed",
-     "text": "EU member states press for swift PFAS restrictions, which may force packaging redesigns and alter long-term resin selection."
+     "text": "Part of a wider move: Silver fell 34.0% over 3 months too; the two move together (correlation 0.89)."
+    },
+    {
+     "id": "sunoil",
+     "rule": "AI reviewer: Reduced crushing lowers sunflowerseed product exports, which should push products up; contradicts the downward price move.",
+     "action": "relabelled up -> down",
+     "text": "Reduced crushing following Russian attacks lowered Ukrainian sunflowerseed product exports."
+    },
+    {
+     "id": "usdxaf",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (-0.3%): no market-moving news was reported for this period."
+    },
+    {
+     "id": "sunoil",
+     "rule": "wrong direction: less supply pushes the price up",
+     "action": "relabelled down -> up",
+     "text": "Reduced crushing following Russian attacks lowered Ukrainian sunflowerseed product exports."
+    },
+    {
+     "id": "sunoil",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "More sunflower oil is available: Argentine stocks rose about 25% to ~150,000 t with a bigger 2026/27 crop forecast (7.8 Mt), and Ukrainian exports kept recovering (430,000 t in November)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (-1.0%): no market-moving news was reported for this period."
     }
    ]
   },
