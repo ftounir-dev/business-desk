@@ -135,8 +135,8 @@ async function aiAudit(list) {
   for (const m of list) { const d = m.drivers; (d.points || []).forEach((p, k) => items.push({ ref: `${m.id}#${k}`, market: m.name, move: d.move, dir: p.dir, cause: p.text, sources: (p.src || []).map(n => ((d.heads || [])[n - 1] || {}).title).filter(Boolean) })); }
   if (!items.length) return 0;
   const prompt = `You are the internal auditor of a CFO's market briefing. A wrong direction can cost money. Check each cause independently.
-For each item answer: "ok", "flip" (the cause pushes THIS market's price the other way by plain economics: less supply = up, more supply/weak demand/cheaper substitutes = down; for gold and silver weak data, lower rates or a weaker dollar = up), or "drop" (it is not a cause but a description of the price or a consequence of it, or its sources do not support it).
-Be strict but do not invent problems. Return ONLY JSON: {"items": [{"ref": "...", "verdict": "ok|flip|drop", "why": "max 15 words"}]}
+For each item give "verdict": "up" or "down" = the way this cause pushes THIS market's price by plain economics, whatever the wording of the text says (less supply = up; more supply, weak demand, cheaper substitutes = down; for gold and silver weak data, lower rates or a weaker dollar = up, higher yields or a stronger dollar = down), or "drop" if it is not a cause (a description of the price or a consequence of it) or its sources do not support it.
+Be strict but do not invent problems. Return ONLY JSON: {"items": [{"ref": "...", "verdict": "up|down|drop", "why": "max 15 words"}]}
 ITEMS:
 ${JSON.stringify(items)}`;
   const t = await llm(prompt);
@@ -149,7 +149,7 @@ ${JSON.stringify(items)}`;
     for (const v of vs.sort((a, b) => b.k - a.k)) {
       const p = d.points[v.k]; if (!p) continue;
       if (v.verdict === "drop") { note(id, "AI reviewer: " + v.why, "removed", p.text); drop(d, v.k); n++; }
-      else if (v.verdict === "flip") { const to = p.dir === "up" ? "down" : "up"; note(id, "AI reviewer: " + v.why, `relabelled ${p.dir} -> ${to}`, p.text); flip(d, v.k, to); n++; }
+      else if ((v.verdict === "up" || v.verdict === "down") && p.dir && v.verdict !== p.dir) { note(id, "AI reviewer: " + v.why, `relabelled ${p.dir} -> ${v.verdict}`, p.text); flip(d, v.k, v.verdict); n++; }
     }
   }
   return n;
