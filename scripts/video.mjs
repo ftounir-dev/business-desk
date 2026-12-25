@@ -235,7 +235,7 @@ Return ONLY JSON: {"intro": "${WEEK ? "one sentence on the week's big theme, no 
 Rules: never mention any person's name, never greet, and never mention a weekday or a date (the opening line is added separately).`;
   for (const model of [process.env.GEMINI_MODEL, "gemini-flash-latest", "gemini-flash-lite-latest"].filter(Boolean)) {
     try {
-      const r = await fetch("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", { method: "POST", signal: AbortSignal.timeout(120000),
+      const r = await fetch("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", { method: "POST", signal: AbortSignal.timeout(180000),
         headers: { authorization: "Bearer " + key, "content-type": "application/json" },
         body: JSON.stringify({ model, max_tokens: 5000, reasoning_effort: "low", messages: [{ role: "user", content: prompt }] }) });
       if (!r.ok) { console.log(`video ai ${model}: HTTP ${r.status} ${(await r.text()).slice(0, 120)}`); continue; }
@@ -255,7 +255,7 @@ const SC = ai || fallbackScript();
   const kw = (t) => new Set(String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").match(/[a-z0-9%]{3,}/g)?.filter(w => !STOP.has(w)) || []);
   SC.stories = S.map((st, i) => {
     const a = SC.stories && SC.stories[i]; if (!a || !a.text) return FB[i];
-    const k1 = kw(st.title + " " + st.detail), k2 = kw(a.text); let hit = 0; for (const w of k2) if (k1.has(w)) hit++;
+    const k1 = kw(st.title + " " + st.detail + " " + (st.facts || "")), k2 = kw(a.text); let hit = 0; for (const w of k2) if (k1.has(w)) hit++;
     const own = hit >= (String(st.detail || "").length > 40 ? Math.max(3, k2.size * 0.15) : Math.min(2, kw(st.title).size));   // a story with only a title shares fewer words
     const other = S.some((o, j) => { if (j === i) return false; const ko = kw(o.title); let h = 0; for (const w of kw(st.title)) if (ko.has(w)) h++; let h2 = 0; for (const w of ko) if (k2.has(w)) h2++; return h2 > hit && h2 >= 3; });
     if (!own || other) { console.log(`video: story ${i + 1} script did not match its story, using the plain text`); return { ...FB[i], broll: a.broll || "" }; }
