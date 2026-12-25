@@ -1362,7 +1362,7 @@ footer{color:var(--muted);font-size:.76rem;padding:30px 0 0}
 .xnet.dn{background:color-mix(in srgb,#e5484d 13%,transparent);color:#e5484d}.xnet.up{background:color-mix(in srgb,#30a46c 14%,transparent);color:#2f9e68}.xnet.fl{background:color-mix(in srgb,var(--muted) 14%,transparent)}
 .xg{margin:0 0 12px;padding:4px 0 2px 12px;border-left:3px solid var(--line)}.xg.dn{border-left-color:#e5484d}.xg.up{border-left-color:#30a46c}
 .xg-h{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin:4px 0 6px}.xg.dn .xg-h{color:#e5484d}.xg.up .xg-h{color:#2f9e68}.xg-h small{font-weight:700;opacity:.8;margin-left:4px}
-.xwt1{font-weight:600}.ol-base b small{font-size:.6em;font-weight:600;color:var(--muted)}.ol-base b em{display:block;font-style:normal;font-size:.55em;font-weight:700;text-align:right}.ol-base b em.up{color:#2f9e68}.ol-base b em.dn{color:#e5484d}.xan,.xdf{margin:6px 0 8px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,#60a5fa 9%,transparent);line-height:1.5}.xan p{margin:4px 0 6px}.xan small{color:var(--muted);font-size:.78rem}.xan-h{font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#60a5fa}.xdf div{font-family:var(--mono,monospace);font-size:.82rem;margin-top:3px}.xg.ctx{border-left-color:#60a5fa}.xg.ctx .xg-h{color:#60a5fa}.vb{display:inline-block;margin-left:6px;padding:0 7px;border-radius:6px;font-size:.7rem;font-weight:700;line-height:1.6;vertical-align:1px;white-space:nowrap}.vb.official,.vb.tier1,.vb.multi{background:color-mix(in srgb,#30a46c 15%,transparent);color:#2f9e68}.vb.single,.vb.none{background:color-mix(in srgb,var(--muted) 14%,transparent);color:var(--muted)}.xver{display:inline-block;margin:6px 8px 0 0;padding:1px 8px;border-radius:6px;font-size:.74rem;font-weight:700;background:color-mix(in srgb,#30a46c 15%,transparent);color:#2f9e68}
+.xwt1{font-weight:600}.ol-top{flex-wrap:wrap;gap:6px}.ol-cf{white-space:nowrap;font-size:.62rem!important}.ol-base b small{font-size:.6em;font-weight:600;color:var(--muted)}.ol-base b em{display:block;font-style:normal;font-size:.55em;font-weight:700;text-align:right}.ol-base b em.up{color:#2f9e68}.ol-base b em.dn{color:#e5484d}.xan,.xdf{margin:6px 0 8px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,#60a5fa 9%,transparent);line-height:1.5}.xan p{margin:4px 0 6px}.xan small{color:var(--muted);font-size:.78rem}.xan-h{font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#60a5fa}.xdf div{font-family:var(--mono,monospace);font-size:.82rem;margin-top:3px}.xg.ctx{border-left-color:#60a5fa}.xg.ctx .xg-h{color:#60a5fa}.vb{display:inline-block;margin-left:6px;padding:0 7px;border-radius:6px;font-size:.7rem;font-weight:700;line-height:1.6;vertical-align:1px;white-space:nowrap}.vb.official,.vb.tier1,.vb.multi{background:color-mix(in srgb,#30a46c 15%,transparent);color:#2f9e68}.vb.single,.vb.none{background:color-mix(in srgb,var(--muted) 14%,transparent);color:var(--muted)}.xver{display:inline-block;margin:6px 8px 0 0;padding:1px 8px;border-radius:6px;font-size:.74rem;font-weight:700;background:color-mix(in srgb,#30a46c 15%,transparent);color:#2f9e68}
 .xunc{margin:4px 0 12px;padding:8px 12px;border:1px dashed var(--line);border-radius:12px;font-size:.88rem;color:var(--muted)}.xunc summary{cursor:pointer;font-weight:700}.xunc ul{margin:6px 0 0;padding-left:18px}.xunc li{margin:4px 0}.xhow{display:block;margin-top:5px;font-size:.88em;line-height:1.5;color:var(--muted)}
 .xbl{margin:4px 0 10px;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,#d9a441 10%,transparent);line-height:1.5}
 .xwg{display:inline-block;min-width:42px;font-family:var(--mono,monospace);font-size:.78rem;font-weight:700;color:#d9a441}.xwh{font-size:.68rem;font-weight:500;text-transform:none;letter-spacing:0;color:var(--muted)}
@@ -1450,7 +1450,7 @@ footer{color:var(--muted);font-size:.76rem;padding:30px 0 0}
 }
 /* wide panel (laptop): numbers + chart on the left, the explanation on the right, outlook and decisions below */
 @container (min-width:880px){
-  .detail .xpl{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-areas:"xm xw" "cc xw" "xo xo" "xwt rec" "n n";grid-template-rows:auto 1fr auto auto auto;column-gap:28px;align-items:start}
+  .detail .xpl{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-areas:"xm xw" "cc xw" "xo xw" "rec xw" "xwt xw" "n n";grid-template-rows:auto auto auto auto 1fr auto;column-gap:32px;align-items:start}
   .detail .xpl>.xm{grid-area:xm}.detail .xpl>.cc{grid-area:cc}.detail .xpl>.xw{grid-area:xw}.detail .xpl>.xo{grid-area:xo}
   .detail .xpl>.xwt{grid-area:xwt}.detail .xpl>.rec{grid-area:rec}.detail .xpl>.xpl-n{grid-area:n}
   .detail .xpl>.rec .rec-g{grid-template-columns:1fr}
@@ -1479,6 +1479,47 @@ footer{color:var(--muted);font-size:.76rem;padding:30px 0 0}
   #agenda.ag2 li.ag-c{margin:0}
   .ag-hero{padding:22px 26px!important}
   .agh-t div{font-size:1.4rem}
+}
+
+/* ---------- Markets v2: tiles ---------- */
+#mk .mrow.mt2{display:flex!important;flex-direction:column;align-items:stretch;gap:10px;padding:14px 16px 15px}
+#mk .mrow.mt2 .t-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+#mk .mrow.mt2 .nm{font-size:1rem;font-weight:700;letter-spacing:-.005em;line-height:1.25}
+#mk .mrow.mt2 .un{margin-top:2px;font-size:.74rem;color:var(--muted)}
+#mk .mrow.mt2 .t-px{text-align:right;flex:none}
+#mk .mrow.mt2 .t-px .v{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:1.32rem;font-weight:700;line-height:1.1;letter-spacing:-.01em}
+#mk .mrow.mt2 .t-ref{margin-top:4px;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+#mk .mrow.mt2 .t-sp{margin:0 -2px}
+#mk .mrow.mt2 .t-sp svg{display:block;width:100%;height:40px}
+#mk .mrow.mt2 .t-hz{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#mk .mrow.mt2 .hz{display:inline-flex;align-items:baseline;gap:5px;padding:3px 8px;border-radius:8px;background:var(--sunk);font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:.76rem}
+#mk .mrow.mt2 .hz em{font-style:normal;font-size:.66rem;font-weight:700;letter-spacing:.04em;color:var(--muted);font-family:var(--sans,inherit)}
+#mk .mrow.mt2 .hz b{font-weight:700}
+#mk .mrow.mt2 .hz.pressure b{color:var(--pressure)}#mk .mrow.mt2 .hz.relief b{color:var(--relief)}
+#mk .mrow.mt2 .tc{display:inline-block;margin-top:6px;padding:3px 9px;border-radius:999px;font-size:.7rem;font-weight:800;letter-spacing:.02em;white-space:nowrap}
+#mk .mrow.mt2 .tc.pressure{background:color-mix(in srgb,var(--pressure) 15%,transparent);color:var(--pressure)}
+#mk .mrow.mt2 .tc.relief{background:color-mix(in srgb,var(--relief) 15%,transparent);color:var(--relief)}
+#mk .mrow.mt2 .t-why{font-size:.86rem;line-height:1.5;color:color-mix(in srgb,var(--text) 82%,var(--muted));display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;padding-top:9px;border-top:1px solid var(--line)}
+#mk .mrow.mt2 .tv{display:inline-grid;place-items:center;width:16px;height:16px;margin-right:6px;border-radius:50%;background:color-mix(in srgb,var(--relief) 18%,transparent);color:var(--relief);font-size:.62rem;font-style:normal;font-weight:900;vertical-align:1px}
+#mk .mrow.mt2.isopen .t-why{display:none}
+#mk .mrow.mt2.static .t-px .v{font-size:1.15rem}
+.mk-key{display:flex;flex-wrap:wrap;gap:6px 14px;margin:2px 0 14px;font-size:.74rem;color:var(--muted)}
+.mk-key b{font-weight:700}.mk-key .p{color:var(--pressure)}.mk-key .r{color:var(--relief)}
+@media (max-width:879px){
+  #mk .mlist{display:flex;flex-direction:column;gap:10px;background:none;border:0;box-shadow:none;overflow:visible}
+  #mk .mrow.mt2{border:1px solid var(--line)!important;border-radius:16px;background:var(--surface)}
+  #mk .mrow.mt2.isopen{border-color:#d9a441!important;border-bottom-left-radius:0;border-bottom-right-radius:0;box-shadow:none}
+  #mk .mrow.mt2.isopen+.detail{margin-top:-10px;border:1px solid #d9a441;border-top:0;border-radius:0 0 16px 16px}
+}
+@media (min-width:880px){
+  #mk .mlist{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))!important;gap:14px!important}
+}
+
+/* detail: no repeat of the tile's period moves; on phones the decision comes right after the headline */
+#mk .detail .xm-z,#mk .detail .xm-h{display:none}#mk .detail .xm:not(:has(.xm-r)){display:none}
+@container (max-width:879px){
+  .detail .xpl{display:flex!important;flex-direction:column}
+  .detail .xpl>.xm{order:1}.detail .xpl>.rec{order:2}.detail .xpl>.cc{order:3}.detail .xpl>.xw{order:4}.detail .xpl>.xo{order:5}.detail .xpl>.xwt{order:6}.detail .xpl>.xpl-n{order:7}
 }
 </style>
 </head>
@@ -2441,7 +2482,7 @@ const U=(d.unconfirmed||[]).map(u=>({...u,...(lang!=="en"&&u[lang]&&u[lang].text
 const unc=U.length?`<details class="xunc"><summary>${L("Unconfirmed reports, not used in the analysis","Informations non confirmées, non utilisées dans l'analyse","تقارير غير مؤكدة، غير مستخدمة في التحليل")} (${U.length})</summary><p class="xhow">${L("Reported by a single outlet that is not a tier-1 source, so it is not verified.","Rapportées par un seul média qui n'est pas une source de premier rang : non vérifiées.","وردت من وسيلة واحدة ليست من الدرجة الأولى، لذا لم يتم التحقق منها.")}</p><ul>${U.map(u=>`<li>${esc(u.text)}${u.by&&u.by.length?` <small>(${esc(u.by.join(", "))})</small>`:""}</li>`).join("")}</ul></details>`:"";
 const TC=(lang!=="en"&&d.i18n&&d.i18n[lang]&&d.i18n[lang].context)||[];
 const ctx=(d.context||[]).length?`<div class="xg ctx"><div class="xg-h">${L("Background: what is changing in this market","Contexte : ce qui change sur ce marché","الخلفية: ما الذي يتغير في هذه السوق")}</div><ul class="xw-p">${d.context.map((c,k)=>`<li class="fl"><i>●</i><span>${esc(TC[k]||c.text)}${c.verify?`<span class="xver">✓ ${esc((c.verify.by||[]).join(", "))}</span>`:""}${srcChips(d,c.src)}</span></li>`).join("")}</ul></div>`:"";
-return `<div class="xnet ${net}">${netTxt}</div>${none||grp(...first)}${grp(...second)}${bl}${ctx}${unc}<ul class="xw-p">${corrLi(d,fr)}</ul>`;})()}${tags.length?`<div class="xw-t">${tags.map(t2=>`<span>${esc(t2)}</span>`).join("")}</div>`:""}${(d.heads||[]).length?`<details class="xw-s"><summary>${L("Sources","Sources","المصادر")}</summary><ul>${d.heads.map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a> <small>${esc(x.source)}</small></li>`).join("")}</ul></details>`:""}</div>`:""}
+return `<div class="xnet ${net}">${netTxt}</div>${none||grp(...first)}${grp(...second)}${bl}${ctx}${unc}<ul class="xw-p">${corrLi(d,fr)}</ul>`;})()}${(d.heads||[]).length?`<details class="xw-s"><summary>${L("Sources","Sources","المصادر")}</summary><ul>${d.heads.map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a> <small>${esc(x.source)}</small></li>`).join("")}</ul></details>`:""}</div>`:""}
     ${o&&(o.short||o.medium)?`<div class="xo"><h4>${L("Where it may go","Où ça peut aller","إلى أين قد يتجه")}</h4><div class="ol">${box(L("Next 2 weeks","2 semaines","أسبوعان"),o.short)}${box(L("Next 3 months","3 mois","3 أشهر"),o.medium)}</div><div class="ol-k"><span><i class="k-r"></i>${L("likely range","fourchette probable","النطاق المرجح")}</span><span><i class="k-b"></i>${L("most likely","le plus probable","الأرجح")}</span><span><i class="k-n"></i>${L("today","aujourd'hui","اليوم")}</span></div></div>`:""}
     ${o&&(o.watch||[]).length?`<div class="xwt"><h4>${L("Watch for","À surveiller","راقب")}</h4>${o.watch.map(w=>`<div>👁 ${esc(w)}</div>`).join("")}</div>`:""}
     ${o&&(o.reco||o.action)?`<div class="rec"><div class="rec-h">${L("Recommendation","Recommandation","التوصية")}</div>${o.reco&&(o.reco.procurement||o.reco.finance)?`<div class="rec-g">${o.reco.procurement?`<div class="rec-i pr"><div class="rec-l">${L("Procurement","Achats","المشتريات")}</div><p>${esc(o.reco.procurement)}</p></div>`:""}${o.reco.finance?`<div class="rec-i fi"><div class="rec-l">${L("Finance & management","Finance & direction","المالية والإدارة")}</div><p>${esc(o.reco.finance)}</p></div>`:""}</div>`:`<div class="rec-g"><div class="rec-i fi"><p>${esc(o.action)}</p></div></div>`}</div>`:""}
@@ -2491,20 +2532,43 @@ function mkCols(){
 }
 if(!window.__mkColsBound){window.__mkColsBound=1;let w=innerWidth;addEventListener("resize",()=>{if((w<1024)!==(innerWidth<1024)||(w<1600)!==(innerWidth<1600)){w=innerWidth;if(document.getElementById("mk"))renderMarkets();}else w=innerWidth;});}
 
+
+// ---------- market tile (list): name, price, 30-day line, moves over 1D/1W/1M/3M, the main reason ----------
+function tile(m,e){
+  const L=(a,b,c)=>lang==="ar"?c:lang==="fr"?b:a, d=m.drivers||null, h=m.hist||{};
+  const eff=x=>!m.cost||!x?"neutral":Math.sign(x)*m.cost>0?"pressure":"relief";
+  const pc=x=>isFinite(x)?`${x>0?"+":x<0?"−":""}${Math.abs(x).toFixed(Math.abs(x)<10?1:0)}%`:"–";
+  const ser=(m.long&&m.long.length>=10?m.long.slice(-30):m.series)||[];
+  const LS=(m.long||[]).filter(x=>Array.isArray(x)&&isFinite(+x[1]));
+  const ago=dd=>{if(LS.length<3||!isFinite(m.value))return null;const t0=new Date(LS[LS.length-1][0]);t0.setDate(t0.getDate()-dd);const k=LS.filter(x=>String(x[0]).slice(0,10)<=t0.toISOString().slice(0,10)).pop();return k?(m.value/+k[1]-1)*100:null;};
+  if(h.w1==null)h.w1=ago(7);if(h.m1==null)h.m1=ago(30);if(h.m3==null)h.m3=ago(91);
+  const m1=isFinite(h.m1)?h.m1:null;
+  const stale=!m.historical&&m.date&&(Date.now()-new Date(m.date))/864e5>(m.static?(/^(beac|beac_fpm|beac_fd|pet_\w+)$/.test(m.id)?120:45):/week/i.test((m.period||"")+m.unit)?14:/month|\d{4}/i.test((m.period||"")+m.unit)?45:5);
+  const why=d&&((lang==="fr"&&d.fr)||d.en)||"";
+  const okWhy=why&&!/no (clear )?(news|market-moving|trigger)/i.test(why);
+  const hz=m.static?"":[[L("1D","1J","يوم"),m.change_pct],[L("1W","1S","أسبوع"),h.w1],[L("1M","1M","شهر"),h.m1],[L("3M","3M","3 أشهر"),h.m3]].filter(([,x])=>x!=null&&isFinite(x)).map(([k,x])=>`<span class="hz ${eff(x)}"><em>${k}</em><b>${pc(x)}</b></span>`).join("");
+  const cost=m.cost&&m1!=null&&Math.abs(m1)>=2?`<span class="tc ${eff(m1)}">${m1*m.cost>0?L("Your cost ↑","Votre coût ↑","تكلفتك ↑"):L("Your cost ↓","Votre coût ↓","تكلفتك ↓")}</span>`:"";
+  const ver=d&&(d.desk||(d.points||[]).some(p=>p.verify&&p.verify.level&&p.verify.level!=="single"))?`<i class="tv" title="${L("Researched and verified","Recherché et vérifié","مبحوث وموثّق")}">✓</i>`:"";
+  return`<button class="mrow mt2${tripped(m)?" tripped":""}${open===m.id?" isopen":""}${m.static?" static":""}" type="button" data-m="${m.id}" aria-expanded="${open===m.id}">
+    <div class="t-hd"><div class="t-id"><div class="nm">${esc(mkName(m))}</div><div class="un">${esc(m.unit)} · ${m.period?esc(m.period):fdate(m.date)}${m.historical?` · <span class="hist">${L("historical","historique","تاريخي")}</span>`:""}${stale?` <span class="stale">⚠ ${L("may be out of date","peut-être pas à jour","قد لا يكون محدّثًا")}</span>`:""}</div></div>
+      <div class="t-px"><div class="v">${fmt(m.value,m.dp)}</div>${m.static?`<div class="t-ref">${esc(t("ref"))}</div>`:cost}</div></div>
+    ${!m.static&&ser.length>1?`<div class="t-sp">${spark(ser,eff(ser[ser.length-1][1]-ser[0][1]),320,46).replace('<svg','<svg preserveAspectRatio="none"').replace(/<circle[^>]*\/>/,'').replace(/stroke-width="1.6"/,'stroke-width="1.8" vector-effect="non-scaling-stroke"')}</div>`:""}
+    ${hz?`<div class="t-hz">${hz}</div>`:""}
+    ${okWhy?`<div class="t-why">${ver}${esc(why)}</div>`:""}
+  </button>`;
+}
 function renderMarkets(){
   const st=(B.static_rates||[]).map(r=>({...r,dp:r.dp??2,cost:0,change_pct:0,static:true}));
   const rows=[...B.markets,...st].map(m=>m.drivers?{...m,drivers:locD(m.drivers)}:m);
   $("#mk").innerHTML=GROUPS.map(g=>{const list=rows.filter(m=>(m.group||"commod")===g);if(!list.length)return"";
     return`<div class="mgroup" id="mkg-${g}" style="--gi:${GROUPS.indexOf(g)}"><h3><span class="gic">${MK_IC[g]||"•"}</span>${t("g_"+g)}</h3><div class="mlist">${list.map(m=>{const e=effect(m);
-      const nosp=m.static||!(m.series&&m.series.length>1);const row=`<button class="mrow${tripped(m)?" tripped":""}${open===m.id?" isopen":""}${nosp?" nosp":""}" type="button" data-m="${m.id}" aria-expanded="${open===m.id}">
-        <div><div class="nm">${esc(mkName(m))}</div><div class="un">${esc(m.unit)} · ${m.period?esc(m.period):fdate(m.date)}${m.historical?` · <span class="hist">${lang==="ar"?"تاريخي":lang==="fr"?"historique":"historical"}</span>`:""}${!m.historical&&m.date&&(Date.now()-new Date(m.date))/864e5>(m.static?(/^(beac|beac_fpm|beac_fd|pet_\w+)$/.test(m.id)?120:45):/week/i.test((m.period||"")+m.unit)?14:/month|\d{4}/i.test((m.period||"")+m.unit)?45:5)?` <span class="stale">⚠ ${lang==="ar"?"قد لا يكون محدّثًا":lang==="fr"?"peut-être pas à jour":"may be out of date"}</span>`:""}</div></div>
-        ${nosp?"":spark(m.series,e)}
-        <div class="px"><div class="v">${fmt(m.value,m.dp)}</div><div class="c ${e}${m.static?"":" pill"}">${m.static?esc(t("ref")):(m.change_pct>0?"▲ ":m.change_pct<0?"▼ ":"")+fmt(Math.abs(m.change_pct),2)+"%"}</div></div>${m.drivers&&((lang==="fr"&&m.drivers.fr)||m.drivers.en)?`<div class="mwhy">${((lang==="fr"&&m.drivers.tags_fr&&m.drivers.tags_fr.length?m.drivers.tags_fr:m.drivers.tags)||[]).filter(x=>!/no (clear )?(news|trigger)/i.test(x)).length?`<span class="mtags">${((lang==="fr"&&m.drivers.tags_fr&&m.drivers.tags_fr.length?m.drivers.tags_fr:m.drivers.tags)||[]).filter(x=>!/no (clear )?(news|trigger)/i.test(x)).map(x=>`<i>${esc(x)}</i>`).join("")}</span>`:""}${((lang==="fr"&&m.drivers.move_fr)||m.drivers.move)?`<span class="mmove">${esc((lang==="fr"&&m.drivers.move_fr)||m.drivers.move)}</span>`:""}<b>${lang==="fr"?"Pourquoi :":lang==="ar"?"السبب:":"Why:"}</b> ${esc((lang==="fr"&&m.drivers.fr)||m.drivers.en)}</div>`:m.why&&m.why[lang]?`<div class="mwhy">${m.why.source?`<b>${lang==="ar"?"في الأخبار:":lang==="fr"?"Dans l'actualité :":"In the news:"}</b> ${esc(m.why[lang])} <span>· ${esc(m.why.source)}</span>`:`<b>${Math.abs(m.change_pct)<0.2?"•":m.change_pct>0?"▲":"▼"}</b> ${esc(m.why[lang])}`}</div>`:""}</button>`;
+      const nosp=m.static||!(m.series&&m.series.length>1);const row=tile(m,e);
       const det=open===m.id?`<div class="detail">${mkExplain(m)}${m.static?(m.grade?`<dl class="mdl"><dt>${lang==="fr"?"Produit":lang==="ar"?"المنتج":"Product"}</dt><dd>${esc(m.grade)}</dd><dt>${lang==="fr"?"Région":lang==="ar"?"المنطقة":"Region"}</dt><dd>${esc(m.region||"")}</dd><dt>${lang==="fr"?"Prix":lang==="ar"?"السعر":"Price"}</dt><dd>${m.low?fmt(m.low,0)+"–"+fmt(m.high,0)+" ":""}${esc(m.unit)}${m.currency?" ("+esc(m.currency)+")":""}</dd><dt>${lang==="fr"?"Base":lang==="ar"?"الأساس":"Basis"}</dt><dd>${esc(m.basis||"")}</dd><dt>${lang==="fr"?"Période":lang==="ar"?"الفترة":"Period"}</dt><dd>${esc(m.period||"")}</dd></dl>`:"")+esc(m.note||"")+(m.url?` · <a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.source)} ↗</a>`:""):(!m.drivers&&m.why&&m.why.url?`<div class="mnews">${lang==="fr"?"Dans l'actualité":lang==="ar"?"في الأخبار":"In the news"}: <a href="${esc(m.why.url)}" target="_blank" rel="noopener">${esc(m.why[lang]||m.why.en)} ↗</a></div>`:"")+(!m.drivers&&m.series&&m.series.length>1?`<div>${t("chart")}</div>${spark(m.series,e,600,90).replace("<svg",'<svg style="width:100%;height:90px"')}`:"")+`
         <div class="share" style="padding:0"><button class="btn" type="button" data-alert="${m.id}">${alerts[m.id]?`${t("alert")} ${alerts[m.id].dir==="above"?">":"<"} ${fmt(alerts[m.id].v,m.dp)}`:t("setalert")}</button>${m.url?`<a class="btn" href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.source)} ↗</a>`:""}</div>`}</div>`:"";
       return row+det;}).join("")}</div></div>`;}).join("");
 
   { const G2=GROUPS.filter(g=>rows.some(m=>(m.group||"commod")===g));
+    $("#mk").insertAdjacentHTML("afterbegin",`<div class="mk-key"><span>${lang==="fr"?"Couleurs = effet sur vos coûts :":lang==="ar"?"الألوان = الأثر على تكاليفك:":"Colours = effect on your costs:"} <b class="r">${lang==="fr"?"vert, moins cher":lang==="ar"?"أخضر، أرخص":"green, cheaper"}</b> · <b class="p">${lang==="fr"?"orange, plus cher":lang==="ar"?"برتقالي، أغلى":"orange, dearer"}</b></span></div>`);
     $("#mk").insertAdjacentHTML("afterbegin",`<div class="mk-jump" id="mk-jump">${G2.map(g=>{const l=rows.filter(m=>(m.group||"commod")===g&&!m.static&&isFinite(m.change_pct));const av=l.length?l.reduce((a,m)=>a+m.change_pct,0)/l.length:0;return`<button type="button" data-jump="${g}" class="${av>0.05?"up":av<-0.05?"dn":"fl"}"><span>${MK_IC[g]||"•"}</span>${t("g_"+g)}</button>`;}).join("")}</div>`); }
   $("#mk").insertAdjacentHTML("beforeend",quotesHTML());
   document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{
