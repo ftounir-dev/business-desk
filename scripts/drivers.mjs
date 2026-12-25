@@ -180,6 +180,16 @@ function build(id) {
   m.drivers.corr_data = CORR[id] || []; if (a && a.en) { m.drivers.analysis = String(a.analysis || "").trim(); m.drivers.analysis_fr = String(a.analysis_fr || "").trim(); m.drivers.data_facts = dataFacts(id); }
   m.drivers.heads = (H[id] || []).map(h => ({ title: h.title, source: h.source, url: h.url, date: h.date })); if (a && Array.isArray(a.context)) m.drivers.context = a.context.slice(0, 2).filter(c => c && c.text).map(c => ({ text: String(c.text), src: (Array.isArray(c.src) ? c.src : []).map(Number).filter(k => k >= 1 && k <= (H[id] || []).length) })).filter(c => c.src.length); if (a && a.en) m.drivers.srcv = 6;
   if (!m.drivers.heads.length && p && p.heads) m.drivers.heads = p.heads;
+  // never swap a verified explanation for a weaker one: keep the previous verified causes for the same move (up to 7 days)
+  if (a && a.en && p && Array.isArray(p.points)) {
+    const md = /^\s*up/i.test(m.drivers.move) ? "up" : /^\s*down/i.test(m.drivers.move) ? "down" : null, pmd = /^\s*up/i.test(p.move || "") ? "up" : /^\s*down/i.test(p.move || "") ? "down" : null;
+    const newOk = (m.drivers.points || []).some(x => x.dir === md && verdict((x.src || []).map(n => ((m.drivers.heads || [])[n - 1] || {}).source)).ok);
+    const prevOk = (p.points || []).some(x => x.dir === md && x.verify && x.verify.level !== "data");
+    if (md && md === pmd && !newOk && prevOk && Date.now() - new Date(p.carried_at || p.at || 0) < 7 * 864e5) {
+      Object.assign(m.drivers, { points: p.points, points_fr: p.points_fr || [], heads: p.heads || [], en: p.en, fr: p.fr, i18n: p.i18n, carried_at: p.carried_at || p.at });
+      log(`${id}: kept the previous verified explanation (the new one was weaker)`);
+    }
+  }
 }
 for (const id of ids) build(id);
 

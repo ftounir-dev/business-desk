@@ -1,6 +1,60 @@
 {
  "runs": [
   {
+   "at": "2026-12-25T21:58:12.636Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "usdxaf",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (-0.4%): no market-moving news was reported for this period."
+    },
+    {
+     "id": "eurusd",
+     "rule": "no sourced cause explains the fall",
+     "action": "flagged",
+     "text": "Down 2.3% in a month, from ~1.097 to 1.071"
+    },
+    {
+     "id": "eurusd",
+     "rule": "summary replaced: no reliable cause for the move",
+     "action": "updated",
+     "text": "Down 2.3% in a month, from ~1.097 to 1.071"
+    },
+    {
+     "id": "brent",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: -0.7% is inside this market's usual range of about ±13.4% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "brent",
+     "rule": "no sourced cause explains the fall",
+     "action": "flagged",
+     "text": "Down 0.7% over a month, from about 91 to 90.8 USD/bbl"
+    },
+    {
+     "id": "pet_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (-1.0%): no market-moving news was reported for this period."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (0.0%): no market-moving news was reported for this period."
+    },
+    {
+     "id": "pet_eu",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (0.0%): no market-moving news was reported for this period."
+    }
+   ]
+  },
+  {
    "at": "2026-12-25T21:53:47.232Z",
    "mode": "rules+ai",
    "findings": [
