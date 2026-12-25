@@ -1,14 +1,14 @@
 {
  "runs": [
   {
-   "at": "2026-12-25T23:30:57.553Z",
+   "at": "2026-12-25T23:43:44.464Z",
    "mode": "rules+ai",
    "findings": [
     {
      "id": "usdxaf",
      "rule": "the wording contradicts the direction (confusing for a reader)",
      "action": "removed",
-     "text": "The dollar dipped as improving risk appetite lifted stock markets."
+     "text": "The dollar dipped as improving risk appetite lifted stocks."
     },
     {
      "id": "usdxaf",
@@ -20,55 +20,97 @@
      "id": "eurusd",
      "rule": "background not verified",
      "action": "removed",
-     "text": "The European Central Bank is set to keep the door open to further rate hikes in 2027 to fight inflation, which could support the single currency."
+     "text": "Forecasters see persistent dollar strength pushing weakness calls into 2027, though the ECB keeps its hike door open."
     },
     {
      "id": "brent",
      "rule": "causes pulling against the fall outweighed those behind it",
      "action": "re-weighted 60/40",
-     "text": "Down 0.7% in a month, from about 91 to 90.8"
-    },
-    {
-     "id": "brent",
-     "rule": "summary says steady while the price moved",
-     "action": "replaced",
-     "text": "Brent held relatively steady as Middle East supply risks and refinery attacks offset oversupply concerns."
+     "text": "Down 0.7% over a month, from about 91 to 90.80 USD/bbl"
     },
     {
      "id": "brent",
      "rule": "summary rewritten from the audited main cause",
      "action": "updated",
-     "text": "Analysts widely expect a 2027 oil glut, keeping broader sentiment cautious."
+     "text": "Analysts expect a 2027 oil glut, creating forward-looking oversupply concerns."
     },
     {
      "id": "gold",
-     "rule": "causes pulling against the rise outweighed those behind it",
-     "action": "re-weighted 60/40",
-     "text": "Up 2.4% in a month, from about 3,561 to 3,647"
+     "rule": "the wording contradicts the direction (confusing for a reader)",
+     "action": "removed",
+     "text": "Persist rate-hike bets and energy-driven inflation fears lifted yields, driving gold to multi-week lows."
     },
     {
      "id": "gold",
      "rule": "summary rewritten from the audited main cause",
      "action": "updated",
-     "text": "Wall Street banks predict a recovery in 2027 following a savage year-end sell-off, stimulating bargain hunting."
+     "text": "Earlier in the period, a softer Fed rate outlook and crypto sell-off rallied gold to higher levels."
     },
     {
      "id": "silver",
      "rule": "background not verified",
      "action": "removed",
-     "text": "Analysts forecast silver reaching $54/oz by Q4 2027 as markets eventually price in Federal Reserve easing, with government debt emerging as a key price driver."
+     "text": "Analysts project government debt and future Fed easing could drive silver toward $54/oz by late 2027, shifting focus away from near-term rate hikes."
+    },
+    {
+     "id": "silver",
+     "rule": "correlation explanation rested on an unverified source",
+     "action": "replaced by the computed figures",
+     "text": "Over 90 days it moves closely with Gold (0.89)."
+    },
+    {
+     "id": "silver",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "US prices rose 0.4% in October and core PCE inflation hit 3.3%, so markets priced Fed hikes; 10-year yields briefly topped 5% and the Fed raised rates to 4.00–4.25% on 9 December."
     },
     {
      "id": "sunoil",
      "rule": "background not verified",
      "action": "removed",
-     "text": "Argentina is securing market share as a top supplier to India, while Ukrainian and Moldovan suppliers quote steady FCA levels around EUR 0.39-0.58/kg."
+     "text": "Rising palm and soybean oil prices have yet to support sunflower oil prices, keeping the premium of sunoil over palm oil at +259 USD/t."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "sources are older than the move (over 14 days)",
+     "action": "moved to background",
+     "text": "Weaker regional currencies in emerging markets impacted broader import demand dynamics."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "sources are older than the move (over 14 days)",
+     "action": "moved to background",
+     "text": "Resin buyers weighed risks heading into 2027 amidst targeted trade curbs hitting exports."
     },
     {
      "id": "pet_cn",
      "rule": "move inside the usual range",
      "action": "explained as a normal fluctuation",
      "text": "A small move (-1.0%): no market-moving news was reported for this period."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "sources are older than the move (over 14 days)",
+     "action": "moved to background",
+     "text": "Seasonal demand weakness in downstream markets led buyers to cut back spot purchases."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Proposed international tariffs generated caution among plastics processors and resin producers regarding 2027 supply chains."
+    },
+    {
+     "id": "pet_eu",
+     "rule": "sources are older than the move (over 14 days)",
+     "action": "moved to background",
+     "text": "The European Union opened a safeguard investigation into PET-chain imports."
+    },
+    {
+     "id": "pet_eu",
+     "rule": "not verified: only no source (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Resin buyers flattened procurement volumes as they weighed various market risks heading into 2027."
     }
    ]
   },
