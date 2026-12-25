@@ -420,6 +420,20 @@ async function grab(u, ref) {
     const b = Buffer.from(await r.arrayBuffer()); return b.length > 8000 ? b : null;
   } catch { return null; }
 }
+const BROLL = { congo: "Brazzaville city", cemac: "Central Africa city traffic", bev: "bottling factory line", tech: "data center servers", cfo: "stock market screens", lebanon: "Beirut city", africa: "African port containers", worldwide: "world city skyline", fmcg: "supermarket shelves", pet: "plastic bottle production" };
+async function commonsPhoto(q) {
+  if (!q || FAKE) return null;
+  try {
+    const u = `https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=10&gsrsearch=${encodeURIComponent("filetype:bitmap " + q)}&prop=imageinfo&iiprop=url|size|mime&iiurlwidth=1280`;
+    const r = await (await fetch(u, { headers: { "user-agent": "BusinessDesk/1.0 (personal news app)" }, signal: AbortSignal.timeout(15000) })).json();
+    for (const p of Object.values((r.query && r.query.pages) || {}).sort((a, b) => (a.index || 0) - (b.index || 0))) {
+      const ii = (p.imageinfo || [])[0]; if (!ii || ii.width < 900 || ii.width < ii.height || !/jpeg|png/.test(ii.mime || "")) continue;
+      const res = await fetch(ii.thumburl || ii.url, { headers: { "user-agent": "BusinessDesk/1.0 (personal news app)" }, signal: AbortSignal.timeout(20000) });
+      if (res.ok) return Buffer.from(await res.arrayBuffer());
+    }
+  } catch {}
+  return null;
+}
 async function getPhoto(img, url) {
   let ref = ""; try { ref = url ? new URL(url).origin + "/" : ""; } catch {}
   if (img) { const b = await grab(img, ref) || await grab(img, ""); if (b) return b; }
@@ -437,12 +451,12 @@ async function getPhoto(img, url) {
 for (const [k, s] of segs.entries()) {
   if (s.kind === "cold") continue;
   if (!["story", "otd"].includes(s.kind) || !(s.img || s.url)) continue;
-  const buf = await getPhoto(s.img, s.url);
+  let buf = await getPhoto(s.img, s.url);
+  if (!buf && s.kind === "story") buf = await commonsPhoto(s.broll || BROLL[s.cat] || s.title);   // every story gets a picture
   if (buf) { s.img = path.join(OUT, `img${k}`); await fs.writeFile(s.img, buf); } else s.img = "";
 }
 
 // Living footage for each story: a short real video clip (Pexels with PEXELS_KEY, else Wikimedia Commons)
-const BROLL = { congo: "Brazzaville city", cemac: "Central Africa city traffic", bev: "bottling factory line", tech: "data center servers", cfo: "stock market screens", lebanon: "Beirut city", africa: "African port containers", worldwide: "world city skyline", fmcg: "supermarket shelves", pet: "plastic bottle production" };
 async function clipFor(q, k) {
   const out = path.join(OUT, `clip${k}.mp4`);
   const save = async (u) => { try { const r = await fetch(u, { signal: AbortSignal.timeout(40000), headers: { "user-agent": "BusinessDesk/1.0 (personal news app)" } }); if (!r.ok) return false; const b = Buffer.from(await r.arrayBuffer()); if (b.length < 150000 || b.length > 60e6) return false; await fs.writeFile(out + ".src", b); ff(["-i", out + ".src", "-t", "14", "-an", "-vf", "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,fps=25", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", out]); return true; } catch { return false; } };
