@@ -2,8 +2,8 @@
  "health": {
   "sections": {
    "worldwide": {
-    "fresh": 5,
-    "total": 5,
+    "fresh": 8,
+    "total": 8,
     "ok": true
    },
    "africa": {
@@ -27,9 +27,9 @@
     "ok": true
    },
    "cfo": {
-    "fresh": 2,
-    "total": 4,
-    "ok": false
+    "fresh": 5,
+    "total": 5,
+    "ok": true
    },
    "lebanon": {
     "fresh": 8,
@@ -47,7 +47,7 @@
   "translate": "google",
   "static_days": 88
  },
- "generated_at": "2026-12-25T19:30:31.257Z",
+ "generated_at": "2026-12-25T19:55:00.536Z",
  "follow": [
   "BEAC",
   "CEMAC",
@@ -67,9 +67,9 @@
   "sub_topic": "bd-rayan-push-8dc2b9425e0b"
  },
  "alerts": "https://ntfy.sh/bd-rayan-fc9d86a0e5",
- "summary_at": "2026-12-25T19:29:42.416Z",
+ "summary_at": "2026-12-25T19:53:57.563Z",
  "edition": "evening",
- "summary_mode": "rules",
+ "summary_mode": "ai",
  "peg": 655.957,
  "fx": {
   "eurusd": 1.0715816020965576,
@@ -391,8 +391,8 @@
      "at": "2026-12-25T19:32:38.466Z"
     },
     "audit": {
-     "at": "2026-12-25T19:51:03.540Z",
-     "mode": "rules",
+     "at": "2026-12-25T19:55:00.926Z",
+     "mode": "rules+ai",
      "issues": 0
     }
    }
@@ -1555,7 +1555,11 @@
     "ma200": 1.13998,
     "vol_ann": 5.6,
     "y2": 3,
-    "since": "2024-12-25"
+    "since": "2024-12-25",
+    "hi3m": 1.13408,
+    "hi3m_date": "2026-09-29",
+    "lo3m": 1.06717,
+    "lo3m_date": "2026-12-17"
    },
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/EURUSD%3DX",
@@ -1782,8 +1786,8 @@
      "at": "2026-12-25T19:32:38.466Z"
     },
     "audit": {
-     "at": "2026-12-25T19:51:03.540Z",
-     "mode": "rules",
+     "at": "2026-12-25T19:55:00.926Z",
+     "mode": "rules+ai",
      "issues": 0
     }
    }
@@ -2946,7 +2950,11 @@
     "ma200": 96.3022,
     "vol_ann": 46.4,
     "y2": 23.9,
-    "since": "2024-12-26"
+    "since": "2024-12-26",
+    "hi3m": 117.64,
+    "hi3m_date": "2026-10-30",
+    "lo3m": 83.17,
+    "lo3m_date": "2026-12-15"
    },
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/BZ%3DF",
@@ -3169,8 +3177,8 @@
      "at": "2026-12-25T19:32:38.466Z"
     },
     "audit": {
-     "at": "2026-12-25T19:51:03.540Z",
-     "mode": "rules",
+     "at": "2026-12-25T19:55:00.926Z",
+     "mode": "rules+ai",
      "issues": 0
     }
    }
@@ -4333,7 +4341,11 @@
     "ma200": 89.5458,
     "vol_ann": 44.4,
     "y2": 16.2,
-    "since": "2024-12-26"
+    "since": "2024-12-26",
+    "hi3m": 104.12,
+    "hi3m_date": "2026-10-30",
+    "lo3m": 76.08,
+    "lo3m_date": "2026-12-15"
    },
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/CL%3DF",
@@ -4542,8 +4554,8 @@
      "at": "2026-12-25T19:32:38.466Z"
     },
     "audit": {
-     "at": "2026-12-25T19:51:03.540Z",
-     "mode": "rules",
+     "at": "2026-12-25T19:55:00.926Z",
+     "mode": "rules+ai",
      "issues": 0
     }
    }
@@ -5706,7 +5718,11 @@
     "ma200": 4280.67,
     "vol_ann": 25.8,
     "y2": 37.4,
-    "since": "2024-12-26"
+    "since": "2024-12-26",
+    "hi3m": 4216.3,
+    "hi3m_date": "2026-10-09",
+    "lo3m": 3515.4,
+    "lo3m_date": "2026-11-20"
    },
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/GC%3DF",
@@ -5934,9 +5950,9 @@
     },
     "unexplained": true,
     "audit": {
-     "at": "2026-12-25T19:51:03.540Z",
-     "mode": "rules",
-     "issues": 2
+     "at": "2026-12-25T19:55:00.926Z",
+     "mode": "rules+ai",
+     "issues": 6
     }
    }
   },
@@ -7098,7 +7114,11 @@
     "ma200": 62.9134,
     "vol_ann": 47.6,
     "y2": 41.2,
-    "since": "2024-12-26"
+    "since": "2024-12-26",
+    "hi3m": 61.22,
+    "hi3m_date": "2026-09-28",
+    "lo3m": 40.052,
+    "lo3m_date": "2026-11-25"
    },
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/SI%3DF",
@@ -7297,9 +7317,9 @@
     },
     "unexplained": true,
     "audit": {
-     "at": "2026-12-25T19:51:03.540Z",
-     "mode": "rules",
-     "issues": 2
+     "at": "2026-12-25T19:55:00.926Z",
+     "mode": "rules+ai",
+     "issues": 4
     }
    }
   },
@@ -7317,7 +7337,8 @@
    "series": [],
    "hist": {
     "m1": 5.1,
-    "y1": -4.3
+    "y1": -4.3,
+    "w1": 2.2
    },
    "source": "Trading Economics",
    "url": "https://tradingeconomics.com/commodity/cocoa",
@@ -7344,7 +7365,7 @@
     ],
     [
      "2026-12-25",
-     5699.79
+     5699.72
     ]
    ],
    "drivers": {
@@ -7543,9 +7564,9 @@
      "at": "2026-12-25T19:32:53.305Z"
     },
     "audit": {
-     "at": "2026-12-25T19:51:03.540Z",
-     "mode": "rules",
-     "issues": 0
+     "at": "2026-12-25T19:55:00.926Z",
+     "mode": "rules+ai",
+     "issues": 3
     }
    }
   },
@@ -8707,7 +8728,11 @@
     "ma200": 1506.56235092,
     "vol_ann": 23,
     "y2": 46.9,
-    "since": "2024-12-26"
+    "since": "2024-12-26",
+    "hi3m": 1533.97,
+    "hi3m_date": "2026-10-06",
+    "lo3m": 1198.65,
+    "lo3m_date": "2026-12-15"
    },
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/ZL%3DF",
@@ -8932,8 +8957,8 @@
      "at": "2026-12-25T19:32:53.305Z"
     },
     "audit": {
-     "at": "2026-12-25T19:51:03.540Z",
-     "mode": "rules",
+     "at": "2026-12-25T19:55:00.926Z",
+     "mode": "rules+ai",
      "issues": 0
     }
    }
@@ -8952,7 +8977,24 @@
    "series": [],
    "hist": {
     "m1": 11.9,
-    "y1": 17.3
+    "y1": 17.3,
+    "w1": 4.6,
+    "m3": -0.7,
+    "hi3m": 1179.77,
+    "hi3m_date": "2026-10-20",
+    "lo3m": 998.05,
+    "lo3m_date": "2026-12-08",
+    "m6": 2.9,
+    "hi52": 1242.54,
+    "lo52": 984.21,
+    "hi52_date": "2026-08-21",
+    "lo52_date": "2026-01-02",
+    "ma20": 1054.89,
+    "ma50": 1084.06,
+    "ma200": 1132.58,
+    "vol_ann": 25.8,
+    "y2": null,
+    "since": "2025-12-25"
    },
    "source": "Trading Economics",
    "url": "https://tradingeconomics.com/commodity/palm-oil",
@@ -10149,8 +10191,8 @@
      "at": "2026-12-25T19:32:53.305Z"
     },
     "audit": {
-     "at": "2026-12-25T19:51:03.540Z",
-     "mode": "rules",
+     "at": "2026-12-25T19:55:00.926Z",
+     "mode": "rules+ai",
      "issues": 0
     }
    }
@@ -10169,7 +10211,24 @@
    "series": [],
    "hist": {
     "m1": -7,
-    "y1": -2.4
+    "y1": -2.4,
+    "w1": -1.5,
+    "m3": -7,
+    "hi3m": 1605.2,
+    "hi3m_date": "2026-10-22",
+    "lo3m": 1396.9,
+    "lo3m_date": "2026-12-24",
+    "m6": -11.6,
+    "hi52": 1694.1,
+    "lo52": 1396.9,
+    "hi52_date": "2026-08-21",
+    "lo52_date": "2026-12-24",
+    "ma20": 1459.43,
+    "ma50": 1508.42,
+    "ma200": 1576.67,
+    "vol_ann": 9,
+    "y2": null,
+    "since": "2025-12-26"
    },
    "source": "Trading Economics",
    "url": "https://tradingeconomics.com/commodity/sunflower-oil",
@@ -11188,7 +11247,7 @@
       "text": "Les exportations ukrainiennes de produits à base de tournesol ont chuté en raison de la réduction de l'activité de broyage provoquée par les attaques russes."
      },
      {
-      "dir": "down",
+      "dir": "up",
       "w": 30,
       "src": [
        3
@@ -11374,9 +11433,9 @@
      "at": "2026-12-25T19:32:53.305Z"
     },
     "audit": {
-     "at": "2026-12-25T19:51:03.540Z",
-     "mode": "rules",
-     "issues": 0
+     "at": "2026-12-25T19:55:00.926Z",
+     "mode": "rules+ai",
+     "issues": 3
     }
    }
   },
@@ -11609,8 +11668,8 @@
      "at": "2026-12-25T19:33:07.193Z"
     },
     "audit": {
-     "at": "2026-12-25T19:51:03.540Z",
-     "mode": "rules",
+     "at": "2026-12-25T19:55:00.926Z",
+     "mode": "rules+ai",
      "issues": 0
     }
    }
@@ -11804,8 +11863,8 @@
      "at": "2026-12-25T19:33:07.193Z"
     },
     "audit": {
-     "at": "2026-12-25T19:51:03.540Z",
-     "mode": "rules",
+     "at": "2026-12-25T19:55:00.926Z",
+     "mode": "rules+ai",
      "issues": 0
     }
    }
@@ -12005,8 +12064,8 @@
      "at": "2026-12-25T19:33:07.193Z"
     },
     "audit": {
-     "at": "2026-12-25T19:51:03.540Z",
-     "mode": "rules",
+     "at": "2026-12-25T19:55:00.926Z",
+     "mode": "rules+ai",
      "issues": 0
     }
    }
@@ -13386,626 +13445,562 @@
  "summary": {
   "en": [
    {
-    "level": "high",
-    "kind": "news",
-    "cat": "tech",
-    "owner": "Technology",
-    "title": "South Korea's 'Divorce of the Century' Ends in US$700 Million Settlement",
-    "detail": "This court decision ends a nine-year legal battle between the president of the SK group and his ex-wife.",
-    "source": "BBC",
-    "date": "2026-12-25T13:03:11.000Z",
-    "impact": "",
-    "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9qcnBJc3R6aTF1dzNRSGVhcWFvX0V0OWhhX0xyQ01kZWlDTVcwVlNieTZmclVnTFdlQ3ZvN3BrWXpvYWswblM3MXgtcjVTZ3ZpNElDSWxXZ2pNT0pudFhv0gFkQVVfeXFMTmsyNjFNcTFhdWtVamhZR1NxYjh3YWpPYW9GU21URk1SaUczVmh1Q0s5b0xjdFJPQUxiYzRJS3c3VGlQS1RJS25YVWZVNjIyc2x2THkteXVidU12SHZ1TlJmOTk4YQ?oc=5",
-    "img": "https://ichef.bbci.co.uk/news/1200/branded_afrique/a38e/live/7bffbb50-ff80-11f1-83aa-1be806eb3ef7.png"
-   },
-   {
-    "level": "high",
-    "kind": "news",
+    "level": "med",
+    "score": 4,
     "cat": "congo",
-    "owner": "Congo & CEMAC",
-    "title": "Circular Note No. 1700/MFBPP-CAB relating to the use of the NIU",
-    "detail": "",
-    "source": "Ministère des Finances",
-    "date": "2026-12-24T16:50:09.000Z",
-    "impact": "",
-    "url": "https://www.finances.gouv.cg/fr/note-circulaire-n%C2%B0-1700mfbpp-cab-relative-%C3%A0-lusage-du-niu",
-    "img": null
-   },
-   {
-    "level": "high",
-    "kind": "news",
-    "cat": "lebanon",
-    "owner": "Lebanon",
-    "title": "Want to be more hopeful in 2027? Choose a nudge word to set the tone.",
-    "detail": "Select a word, and we’ll share a story that brings that quality to life, as we aim to be more optimistic in 2027.",
-    "source": "The Washington Post",
-    "date": "2026-12-25T18:00:00.000Z",
-    "impact": "",
-    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPa3RLbUJkM294SkxyYVhDVV8wUVd0Um9BaE10Y2NVSUdfQkUyN2U4VG5Rd3g4U3JRenJCZkNXejR5dVREVW81LTcxS2tyRnpzVGhzZjdnWjNzb1JCZHY1YTVNSkxQYVJ4V0pJRHZvWDFIQTgydldzNEJZSG9HWl9yTWFuMkJOWHJHNl9nWTJiVHEzZUJmc1N2WVhMXzBieUhyYkRfclE0M0Y4M0hlSnl2SEdvcGV2NFFC?oc=5",
-    "img": "https://www.washingtonpost.com/wp-apps/imrs.php?src=https://cloudfront-us-east-1.images.arcpublishing.com/wapo/NH6OKDOYJNGD3D55W5CGEXW4AM.jpg&w=1200"
-   },
-   {
-    "level": "",
-    "kind": "news",
-    "cat": "bev",
-    "owner": "Beverages & packaging",
-    "title": "PepsiCo India unveils campaign, plans ₹5,700 crore investment",
-    "detail": "",
-    "source": "The News Mill",
-    "date": "2026-12-25T11:15:48.000Z",
-    "impact": "",
-    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNQTN3cEJiNjZKVWhlZ2UxZlFEdnBsQlZ5ZDNqcHdBdDdBWENrN2EtNWdYY3piUjhtQ1NXeWpKTUh4b1lhLUppRFhhcmJYWUdrR0c3SEI5VlNQSlpmQktvNUw2OWNSU0hPZW51SHFlOW9UZzgzeEFnUkJRODRHWnpBUGY4WDdfVVZUNjB3UDVaTHR4MXh4OUN6Zml2Yy16WkMyY2c?oc=5",
-    "img": null
-   },
-   {
-    "level": "",
-    "kind": "news",
-    "cat": "cfo",
-    "owner": "CFO & treasury",
-    "title": "Premium Cash Management F (0P0001R31X.TO) interactive stock chart",
-    "detail": "",
-    "source": "Yahoo Finance UK",
-    "date": "2026-12-25T13:55:55.000Z",
-    "impact": "",
-    "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9QYnJLRmJ5SXdlVnM4aGEwUUlOcENCdUQzVzVfbzZIdkYza2ROcjVjcXJCUlA1WGZjZG83dFNxenBPR2pxbmdPM09UbnVYRE5MdU8yT1JWZGY0TmI1dlJOTTYyTGpTdw?oc=5",
-    "img": null
-   },
-   {
-    "level": "",
-    "kind": "news",
-    "cat": "worldwide",
-    "owner": "Worldwide",
-    "title": "UiPath, Inc. (PATH) stock price, news, quote and history",
-    "detail": "On September 22, UBS cut its price target on UiPath, Inc. (NYSE:PATH) from $19 to $15 and kept its Neutral rating on the stock. This update comes after the company's investor day and investor ...",
-    "source": "Yahoo Finance Australia",
-    "date": "2026-12-24T16:06:58.000Z",
-    "impact": "",
-    "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBpcC12X2p6dFA4aE9zQVlEOUdOUXUwZndLSW5pTnR6UWlqZkU5TmIwQTh5d1ktNHEwbm42Y0hrNlUzcm9wN0dYdEJwajlYR25SLVE?oc=5",
-    "img": null
-   },
-   {
-    "level": "",
-    "kind": "news",
-    "cat": "tech",
-    "owner": "Technology",
-    "title": "Nvidia’s biggest bull resets his stock price target for 2027",
-    "detail": "",
-    "source": "Yahoo Finance",
-    "date": "2026-12-25T18:17:00.000Z",
-    "impact": "",
-    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQX1M0NHk3Qk0tbEFFVDRyU0RlTW14NWdfbjR4dUZ2b2dQdWV4ZkNvVGt1dlp0eGVwaUY2UV91ZFdfcmF0ai1iWDBLOEZ4UGFNM1BmTjRmT2JsZDNIaUwtWldMSkZlV1FIcHgwaGpvSW9Ec2ttYk5qWW1kVmFWMlY0WUNHWnFQUXJrdVpkaGZLVUdTazV0cUhXUVNLMW5QUQ?oc=5",
-    "img": "https://www.bing.com/th?id=ONUT.JXAdLi8LY6sfB6MpGFQD0w&pid=News&w=900&h=1200&c=7&rs=1"
-   },
-   {
-    "level": "",
-    "kind": "news",
-    "cat": "congo",
-    "owner": "Congo & CEMAC",
-    "title": "Debt statistical bulletin - 3rd quarter 2026",
-    "detail": "",
-    "source": "Ministère des Finances",
-    "date": "2026-12-24T16:47:39.000Z",
-    "impact": "",
-    "url": "https://www.finances.gouv.cg/fr/bulletin-statistique-de-la-dette-3%C3%A8me-trimestre-2026",
-    "img": null
-   },
-   {
-    "level": "",
-    "kind": "news",
-    "cat": "congo",
-    "owner": "Congo & CEMAC",
-    "title": "Hiswaca project: the budget for the 2027 financial year set at 14 billion FCFA",
-    "detail": "The members of the Steering Committee of the Harmonization and Improvement of Statistics in West and Central Africa (Hiswaca) project validated, on December 23 in Brazzaville, the Work Plan and...",
     "source": "Adiac",
     "date": "2026-12-24T07:41:00.000Z",
-    "impact": "",
-    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOSmktdkZqc0FCMW5mTkpoanZlVXc0d1hXZnN2UDBvMFZ3YXlxVzJGdEwwLWMweVkwcVZSRUlvejQtcEkyczU3VDh4a0o4UGtFeUZidmozbkJjd1BVVTFhMXBaVEVTM0Q3RzgwVnF3TF9vLTJrSVBQVk55TUl5bzBMR1pkN2JhTkJidEt5Qkk3cVcwOS1pM0tLSUpfOWgxWjlVMmluMVg1UjFYamt0?oc=5",
     "img": "https://www.bing.com/th?id=ONUT.S8imuh5mmUuBSb1X_ycQxg&pid=News&w=900&h=1200&c=7&rs=1",
+    "owner": "Congo & CEMAC",
+    "title": "Hiswaca project budget for 2027 financial year set at 14 billion FCFA",
+    "kind": "news",
+    "detail": "The Steering Committee of the Harmonization and Improvement of Statistics in West and Central Africa (Hiswaca) project validated a 14 billion FCFA work plan in Brazzaville on December 23.",
+    "impact": "This funding will bolster statistical capacity and economic monitoring across the Republic of Congo.",
+    "gist": "validated by steering committee in Brazzaville",
+    "short": "Hiswaca sets 2027 budget",
+    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOSmktdkZqc0FCMW5mTkpoanZlVXc0d1hXZnN2UDBvMFZ3YXlxVzJGdEwwLWMweVkwcVZSRUlvejQtcEkyczU3VDh4a0o4UGtFeUZidmozbkJjd1BVVTFhMXBaVEVTM0Q3RzgwVnF3TF9vLTJrSVBQVk55TUl5bzBMR1pkN2JhTkJidEt5Qkk3cVcwOS1pM0tLSUpfOWgxWjlVMmluMVg1UjFYamt0?oc=5",
     "ctx": "USD/XAF −0.4% at the last close"
    },
    {
-    "level": "",
-    "kind": "news",
+    "level": "med",
+    "score": 4,
     "cat": "tech",
+    "source": "Yahoo Finance",
+    "date": "2026-12-25T18:17:00.000Z",
+    "img": "https://www.bing.com/th?id=ONUT.JXAdLi8LY6sfB6MpGFQD0w&pid=News&w=900&h=1200&c=7&rs=1",
     "owner": "Technology",
-    "title": "They Ordered Google’s Pricey Smartphones. They Got Empty Packages Instead.",
-    "detail": "",
-    "source": "WSJ",
-    "date": "2026-12-25T16:02:16.000Z",
-    "impact": "",
-    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQSW53VHBXYjNHdjRaQXBBLVdOei1acDAxNWF0Y0ZiLTFhYWdxRjFDOGc3UHZsSWgtRjNpekhET21oSVVxRlJOWWtmNFhxb0U5MGI1eGw5NGxhZXlBMXRiSXhmR0d4c2JVai1VSzRDME1CZ01hdXFsWjZlWUdVcFFXa09iMTdVa2R6MDhETmY4NlMwY2t2OVhNMDdWZ2dMNXpPWUJhbjY5ZWlCd0hfSm5BMHA0aFFTT0hnTXFz?oc=5",
-    "img": "https://www.bing.com/th?id=ONUT.cTMbgblaj7Jhljr4NLcc_w&pid=News&w=900&h=1200&c=7&rs=1"
+    "title": "Nvidia’s biggest bull resets his stock price target for 2027",
+    "kind": "news",
+    "detail": "Analysts have updated their projections and price targets for Nvidia heading into the 2027 market cycle, reflecting shifting expectations for AI hardware demand.",
+    "impact": "Changes in mega-cap tech valuations can sway broader equity indexes and risk sentiment.",
+    "gist": "adjusts 2027 outlook amid tech shifts",
+    "short": "Nvidia bull resets target",
+    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQX1M0NHk3Qk0tbEFFVDRyU0RlTW14NWdfbjR4dUZ2b2dQdWV4ZkNvVGt1dlp0eGVwaUY2UV91ZFdfcmF0ai1iWDBLOEZ4UGFNM1BmTjRmT2JsZDNIaUwtWldMSkZlV1FIcHgwaGpvSW9Ec2ttYk5qWW1kVmFWMlY0WUNHWnFQUXJrdVpkaGZLVUdTazV0cUhXUVNLMW5QUQ?oc=5"
    },
    {
-    "level": "",
-    "kind": "news",
+    "level": "med",
+    "score": 4,
     "cat": "bev",
+    "source": "The News Mill",
+    "date": "2026-12-25T11:15:48.000Z",
+    "img": null,
     "owner": "Beverages & packaging",
-    "title": "Sugar market forecasts price hikes, leaving candy customers with a bitter taste",
-    "detail": "",
+    "title": "PepsiCo India unveils campaign, plans ₹5,700 crore investment",
+    "kind": "news",
+    "detail": "PepsiCo India announced a major strategic expansion backed by a ₹5,700 crore investment alongside a new marketing campaign.",
+    "impact": "This capital injection will scale up local bottling and packaging operations, influencing regional supply chains.",
+    "gist": "commits ₹5,700 crore for expansion",
+    "short": "PepsiCo India plans investment",
+    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNQTN3cEJiNjZKVWhlZ2UxZlFEdnBsQlZ5ZDNqcHdBdDdBWENrN2EtNWdYY3piUjhtQ1NXeWpKTUh4b1lhLUppRFhhcmJYWUdrR0c3SEI5VlNQSlpmQktvNUw2OWNSU0hPZW51SHFlOW9UZzgzeEFnUkJRODRHWnpBUGY4WDdfVVZUNjB3UDVaTHR4MXh4OUN6Zml2Yy16WkMyY2c?oc=5"
+   },
+   {
+    "level": "med",
+    "score": 3,
+    "cat": "congo",
+    "source": "Ministère des Finances",
+    "date": "2026-12-24T16:50:09.000Z",
+    "img": null,
+    "owner": "Congo & CEMAC",
+    "title": "Ministry of Finance issues circular note on the use of the NIU",
+    "kind": "news",
+    "detail": "The Ministry of Finance in Brazzaville released Circular Note No. 1700/MFBPP-CAB to regulate and clarify the mandatory use of the Unique Identification Number (NIU).",
+    "impact": "Compliance requirements for corporate tax filers and local businesses will tighten.",
+    "gist": "clarifies taxpayer identification rules",
+    "short": "New circular on NIU use",
+    "url": "https://www.finances.gouv.cg/fr/note-circulaire-n%C2%B0-1700mfbpp-cab-relative-%C3%A0-lusage-du-niu"
+   },
+   {
+    "level": "med",
+    "score": 3,
+    "cat": "cfo",
+    "source": "https://hrtoday.in/",
+    "date": "2026-12-25T10:03:06.000Z",
+    "img": null,
+    "owner": "CFO & treasury",
+    "title": "Rajiv Reddy starts new role as Vice President, CFO Process Automation at Honeywell",
+    "kind": "news",
+    "detail": "Rajiv Reddy has transitioned into a new executive leadership position as Vice President and CFO of Process Automation at Honeywell Technologies.",
+    "impact": "",
+    "gist": "Rajiv Reddy takes automation finance role",
+    "short": "Honeywell appoints new CFO",
+    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQR1ZZUjBWemFlWWRSM1JURzJWcTFxdDlMUS1ZTTBHMFlFV1c5OVBkNm1vM09PUWo1MG9ub05VWmc0T3M0X1p0Rlc2YU5udjMwMFZWSGFDcXlRV3U3Y2szME84QjRTZlhZVU9LcUxqQ1lHX2YzdnJUQkY0QlJma2lRZ2JhcTNEcXNhZ2NNaktDNGk2T052ZWRkdTlZajB1UllpcXZuZ1h6TDJ5U3JlRldBX0tyREg?oc=5"
+   },
+   {
+    "level": "med",
+    "score": 3,
+    "cat": "congo",
+    "source": "Ministère des Finances",
+    "date": "2026-12-24T16:47:39.000Z",
+    "img": null,
+    "owner": "Congo & CEMAC",
+    "title": "Ministry of Finance publishes debt statistical bulletin for Q3 2026",
+    "kind": "news",
+    "detail": "The Congolese Ministry of Finance released its official statistical bulletin detailing public debt figures for the third quarter of 2026.",
+    "impact": "Provides transparency on national borrowing levels and debt service obligations for investors.",
+    "gist": "details public borrowing statistics",
+    "short": "Q3 2026 debt bulletin published",
+    "url": "https://www.finances.gouv.cg/fr/bulletin-statistique-de-la-dette-3%C3%A8me-trimestre-2026"
+   },
+   {
+    "level": "med",
+    "score": 3,
+    "cat": "bev",
     "source": "Louisville Public Media",
     "date": "2026-12-25T09:00:00.000Z",
-    "impact": "",
-    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNNE9xVkx5dzJobWNtajJlOXZpYnhhSUtjU2tfeHpOejNPZE12VkxVUGJfMVFrN2l0MGdISHNoWkRTUTR2cWNkNlVaREhtQ18yZ1M3eTl6dWNqZlNMRFdma1g2RG9CTzlOcFpoNnRCRUdNUEc4bDcxOV81SDF3VUs5aXgxalRjZjdRR015bUNoalRpSkhpOTZhWmRNOGRCTFNsUHNWazhLZW9wZEtrTENweHNtOS0?oc=5",
-    "img": "https://www.bing.com/th?id=ONUT.FG3aSPA8625DXY7Kxvol2g&pid=News&w=900&h=1200&c=7&rs=1"
+    "img": "https://www.bing.com/th?id=ONUT.FG3aSPA8625DXY7Kxvol2g&pid=News&w=900&h=1200&c=7&rs=1",
+    "owner": "Beverages & packaging",
+    "title": "Sugar market forecasts price hikes, leaving candy customers with a bitter trend",
+    "kind": "analysis",
+    "detail": "Global commodity forecasts point to rising sugar prices driven by production constraints, impacting downstream food and beverage manufacturers.",
+    "impact": "Input costs for sweeteners will increase margins pressure across soft drink and confectionery producers.",
+    "gist": "production constraints drive cost pressures",
+    "short": "Sugar market faces hikes",
+    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNNE9xVkx5dzJobWNtajJlOXZpYnhhSUtjU2tfeHpOejNPZE12VkxVUGJfMVFrN2l0MGdISHNoWkRTUTR2cWNkNlVaREhtQ18yZ1M3eTl6dWNqZlNMRFdma1g2RG9CTzlOcFpoNnRCRUdNUEc4bDcxOV81SDF3VUs5aXgxalRjZjdRR015bUNoalRpSkhpOTZhWmRNOGRCTFNsUHNWazhLZW9wZEtrTENweHNtOS0?oc=5"
    }
   ],
   "fr": [
    {
-    "level": "high",
-    "kind": "news",
-    "cat": "tech",
-    "owner": "Technologie",
-    "title": "Le « divorce du siècle » en Corée du Sud s'achève sur un accord de 700 millions de dollars américains",
-    "detail": "Cette décision de justice met fin à une bataille juridique de neuf ans entre le président du groupe SK et son ex-épouse.",
-    "source": "BBC",
-    "date": "2026-12-25T13:03:11.000Z",
-    "impact": "",
-    "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9qcnBJc3R6aTF1dzNRSGVhcWFvX0V0OWhhX0xyQ01kZWlDTVcwVlNieTZmclVnTFdlQ3ZvN3BrWXpvYWswblM3MXgtcjVTZ3ZpNElDSWxXZ2pNT0pudFhv0gFkQVVfeXFMTmsyNjFNcTFhdWtVamhZR1NxYjh3YWpPYW9GU21URk1SaUczVmh1Q0s5b0xjdFJPQUxiYzRJS3c3VGlQS1RJS25YVWZVNjIyc2x2THkteXVidU12SHZ1TlJmOTk4YQ?oc=5",
-    "img": "https://ichef.bbci.co.uk/news/1200/branded_afrique/a38e/live/7bffbb50-ff80-11f1-83aa-1be806eb3ef7.png"
-   },
-   {
-    "level": "high",
-    "kind": "news",
+    "level": "med",
+    "score": 4,
     "cat": "congo",
-    "owner": "Congo & CEMAC",
-    "title": "Note circulaire n° 1700/MFBPP-CAB relative à l'usage du NIU",
-    "detail": "",
-    "source": "Ministère des Finances",
-    "date": "2026-12-24T16:50:09.000Z",
-    "impact": "",
-    "url": "https://www.finances.gouv.cg/fr/note-circulaire-n%C2%B0-1700mfbpp-cab-relative-%C3%A0-lusage-du-niu",
-    "img": null
-   },
-   {
-    "level": "high",
-    "kind": "news",
-    "cat": "lebanon",
-    "owner": "Liban",
-    "title": "Vous voulez avoir plus d’espoir en 2027 ? Choisissez un mot d’encouragement pour donner le ton.",
-    "detail": "Sélectionnez un mot et nous partagerons une histoire qui donne vie à cette qualité, alors que nous visons à être plus optimistes en 2027.",
-    "source": "The Washington Post",
-    "date": "2026-12-25T18:00:00.000Z",
-    "impact": "",
-    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPa3RLbUJkM294SkxyYVhDVV8wUVd0Um9BaE10Y2NVSUdfQkUyN2U4VG5Rd3g4U3JRenJCZkNXejR5dVREVW81LTcxS2tyRnpzVGhzZjdnWjNzb1JCZHY1YTVNSkxQYVJ4V0pJRHZvWDFIQTgydldzNEJZSG9HWl9yTWFuMkJOWHJHNl9nWTJiVHEzZUJmc1N2WVhMXzBieUhyYkRfclE0M0Y4M0hlSnl2SEdvcGV2NFFC?oc=5",
-    "img": "https://www.washingtonpost.com/wp-apps/imrs.php?src=https://cloudfront-us-east-1.images.arcpublishing.com/wapo/NH6OKDOYJNGD3D55W5CGEXW4AM.jpg&w=1200"
-   },
-   {
-    "level": "",
-    "kind": "news",
-    "cat": "bev",
-    "owner": "Boissons & emballage",
-    "title": "PepsiCo India dévoile sa campagne et prévoit un investissement de 5 700 crores ₹",
-    "detail": "",
-    "source": "The News Mill",
-    "date": "2026-12-25T11:15:48.000Z",
-    "impact": "",
-    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNQTN3cEJiNjZKVWhlZ2UxZlFEdnBsQlZ5ZDNqcHdBdDdBWENrN2EtNWdYY3piUjhtQ1NXeWpKTUh4b1lhLUppRFhhcmJYWUdrR0c3SEI5VlNQSlpmQktvNUw2OWNSU0hPZW51SHFlOW9UZzgzeEFnUkJRODRHWnpBUGY4WDdfVVZUNjB3UDVaTHR4MXh4OUN6Zml2Yy16WkMyY2c?oc=5",
-    "img": null
-   },
-   {
-    "level": "",
-    "kind": "news",
-    "cat": "cfo",
-    "owner": "DAF & trésorerie",
-    "title": "Graphique interactif des actions Premium Cash Management F (0P0001R31X.TO)",
-    "detail": "",
-    "source": "Yahoo Finance UK",
-    "date": "2026-12-25T13:55:55.000Z",
-    "impact": "",
-    "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9QYnJLRmJ5SXdlVnM4aGEwUUlOcENCdUQzVzVfbzZIdkYza2ROcjVjcXJCUlA1WGZjZG83dFNxenBPR2pxbmdPM09UbnVYRE5MdU8yT1JWZGY0TmI1dlJOTTYyTGpTdw?oc=5",
-    "img": null
-   },
-   {
-    "level": "",
-    "kind": "news",
-    "cat": "worldwide",
-    "owner": "Monde",
-    "title": "Cours de l'action UiPath, Inc. (PATH), actualités, cotation et historique",
-    "detail": "Le 22 septembre, UBS a abaissé son objectif de cours sur UiPath, Inc. (NYSE : PATH) de 19 $ à 15 $ et a conservé sa note neutre sur le titre. Cette mise à jour intervient après la journée des investisseurs de l'entreprise et celle des investisseurs...",
-    "source": "Yahoo Finance Australia",
-    "date": "2026-12-24T16:06:58.000Z",
-    "impact": "",
-    "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBpcC12X2p6dFA4aE9zQVlEOUdOUXUwZndLSW5pTnR6UWlqZkU5TmIwQTh5d1ktNHEwbm42Y0hrNlUzcm9wN0dYdEJwajlYR25SLVE?oc=5",
-    "img": null
-   },
-   {
-    "level": "",
-    "kind": "news",
-    "cat": "tech",
-    "owner": "Technologie",
-    "title": "Le plus gros taureau de Nvidia réinitialise son objectif de cours de bourse pour 2027",
-    "detail": "",
-    "source": "Yahoo Finance",
-    "date": "2026-12-25T18:17:00.000Z",
-    "impact": "",
-    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQX1M0NHk3Qk0tbEFFVDRyU0RlTW14NWdfbjR4dUZ2b2dQdWV4ZkNvVGt1dlp0eGVwaUY2UV91ZFdfcmF0ai1iWDBLOEZ4UGFNM1BmTjRmT2JsZDNIaUwtWldMSkZlV1FIcHgwaGpvSW9Ec2ttYk5qWW1kVmFWMlY0WUNHWnFQUXJrdVpkaGZLVUdTazV0cUhXUVNLMW5QUQ?oc=5",
-    "img": "https://www.bing.com/th?id=ONUT.JXAdLi8LY6sfB6MpGFQD0w&pid=News&w=900&h=1200&c=7&rs=1"
-   },
-   {
-    "level": "",
-    "kind": "news",
-    "cat": "congo",
-    "owner": "Congo & CEMAC",
-    "title": "Bulletin statistique de la dette - 3ème trimestre 2026",
-    "detail": "",
-    "source": "Ministère des Finances",
-    "date": "2026-12-24T16:47:39.000Z",
-    "impact": "",
-    "url": "https://www.finances.gouv.cg/fr/bulletin-statistique-de-la-dette-3%C3%A8me-trimestre-2026",
-    "img": null
-   },
-   {
-    "level": "",
-    "kind": "news",
-    "cat": "congo",
-    "owner": "Congo & CEMAC",
-    "title": "Projet Hiswaca : le budget de l’exercice 2027 fixé à 14 milliards FCFA",
-    "detail": "Les membres du Comité de pilotage du projet Harmonisation et amélioration des statistiques en Afrique de l’Ouest et du centre (Hiswaca) ont validé, le 23 décembre à Brazzaville, le Plan de travail et ...",
     "source": "Adiac",
     "date": "2026-12-24T07:41:00.000Z",
-    "impact": "",
-    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOSmktdkZqc0FCMW5mTkpoanZlVXc0d1hXZnN2UDBvMFZ3YXlxVzJGdEwwLWMweVkwcVZSRUlvejQtcEkyczU3VDh4a0o4UGtFeUZidmozbkJjd1BVVTFhMXBaVEVTM0Q3RzgwVnF3TF9vLTJrSVBQVk55TUl5bzBMR1pkN2JhTkJidEt5Qkk3cVcwOS1pM0tLSUpfOWgxWjlVMmluMVg1UjFYamt0?oc=5",
     "img": "https://www.bing.com/th?id=ONUT.S8imuh5mmUuBSb1X_ycQxg&pid=News&w=900&h=1200&c=7&rs=1",
+    "owner": "Congo & CEMAC",
+    "title": "Le budget du projet Hiswaca pour l'exercice 2027 fixé à 14 milliards de FCFA",
+    "kind": "news",
+    "detail": "Les membres du comité de pilotage du projet d'harmonisation et d'amélioration des statistiques en Afrique de l'Ouest et centrale ont validé un plan de travail de 14 milliards de FCFA à Brazzaville le 23 décembre.",
+    "impact": "Ce financement renforcera les capacités statistiques et le suivi économique à travers la République du Congo.",
+    "gist": "validé par le comité de pilotage à Brazzaville",
+    "short": "Le projet Hiswaca fixe son budget",
+    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOSmktdkZqc0FCMW5mTkpoanZlVXc0d1hXZnN2UDBvMFZ3YXlxVzJGdEwwLWMweVkwcVZSRUlvejQtcEkyczU3VDh4a0o4UGtFeUZidmozbkJjd1BVVTFhMXBaVEVTM0Q3RzgwVnF3TF9vLTJrSVBQVk55TUl5bzBMR1pkN2JhTkJidEt5Qkk3cVcwOS1pM0tLSUpfOWgxWjlVMmluMVg1UjFYamt0?oc=5",
     "ctx": "USD/XAF −0,4 % à la dernière clôture"
    },
    {
-    "level": "",
-    "kind": "news",
+    "level": "med",
+    "score": 4,
     "cat": "tech",
+    "source": "Yahoo Finance",
+    "date": "2026-12-25T18:17:00.000Z",
+    "img": "https://www.bing.com/th?id=ONUT.JXAdLi8LY6sfB6MpGFQD0w&pid=News&w=900&h=1200&c=7&rs=1",
     "owner": "Technologie",
-    "title": "Ils ont commandé les smartphones coûteux de Google. Ils ont plutôt reçu des colis vides.",
-    "detail": "",
-    "source": "WSJ",
-    "date": "2026-12-25T16:02:16.000Z",
-    "impact": "",
-    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQSW53VHBXYjNHdjRaQXBBLVdOei1acDAxNWF0Y0ZiLTFhYWdxRjFDOGc3UHZsSWgtRjNpekhET21oSVVxRlJOWWtmNFhxb0U5MGI1eGw5NGxhZXlBMXRiSXhmR0d4c2JVai1VSzRDME1CZ01hdXFsWjZlWUdVcFFXa09iMTdVa2R6MDhETmY4NlMwY2t2OVhNMDdWZ2dMNXpPWUJhbjY5ZWlCd0hfSm5BMHA0aFFTT0hnTXFz?oc=5",
-    "img": "https://www.bing.com/th?id=ONUT.cTMbgblaj7Jhljr4NLcc_w&pid=News&w=900&h=1200&c=7&rs=1"
+    "title": "Le principal analyste haussier de Nvidia révise son objectif de cours pour 2027",
+    "kind": "news",
+    "detail": "Les analystes ont actualisé leurs prévisions et objectifs de cours pour Nvidia à l'approche du cycle de marché 2027, reflétant l'évolution de la demande en matériel d'IA.",
+    "impact": "Les variations des valorisations des géants technologiques peuvent influencer les indices boursiers mondiaux.",
+    "gist": "ajuste les perspectives face aux mutations tech",
+    "short": "Nvidia : révision de l'objectif",
+    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQX1M0NHk3Qk0tbEFFVDRyU0RlTW14NWdfbjR4dUZ2b2dQdWV4ZkNvVGt1dlp0eGVwaUY2UV91ZFdfcmF0ai1iWDBLOEZ4UGFNM1BmTjRmT2JsZDNIaUwtWldMSkZlV1FIcHgwaGpvSW9Ec2ttYk5qWW1kVmFWMlY0WUNHWnFQUXJrdVpkaGZLVUdTazV0cUhXUVNLMW5QUQ?oc=5"
    },
    {
-    "level": "",
-    "kind": "news",
+    "level": "med",
+    "score": 4,
     "cat": "bev",
+    "source": "The News Mill",
+    "date": "2026-12-25T11:15:48.000Z",
+    "img": null,
     "owner": "Boissons & emballage",
-    "title": "Le marché du sucre prévoit des hausses de prix, laissant un goût amer aux clients des bonbons",
-    "detail": "",
+    "title": "PepsiCo Inde dévoile une campagne et prévoit un investissement de 5 700 crores de roupies",
+    "kind": "news",
+    "detail": "PepsiCo Inde a annoncé une expansion stratégique majeure soutenue par un investissement de 5 700 crores de roupies aux côtés d'une nouvelle campagne marketing.",
+    "impact": "Cette injection de capitaux permettra d'étendre les opérations locales d'embouteillage et d'influencer la chaîne d'approvisionnement.",
+    "gist": "soutient l'expansion de l'embouteillage local",
+    "short": "PepsiCo Inde investit 5700 crores",
+    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNQTN3cEJiNjZKVWhlZ2UxZlFEdnBsQlZ5ZDNqcHdBdDdBWENrN2EtNWdYY3piUjhtQ1NXeWpKTUh4b1lhLUppRFhhcmJYWUdrR0c3SEI5VlNQSlpmQktvNUw2OWNSU0hPZW51SHFlOW9UZzgzeEFnUkJRODRHWnpBUGY4WDdfVVZUNjB3UDVaTHR4MXh4OUN6Zml2Yy16WkMyY2c?oc=5"
+   },
+   {
+    "level": "med",
+    "score": 3,
+    "cat": "congo",
+    "source": "Ministère des Finances",
+    "date": "2026-12-24T16:50:09.000Z",
+    "img": null,
+    "owner": "Congo & CEMAC",
+    "title": "Le ministère des Finances publie une note circulaire relative à l'utilisation du NIU",
+    "kind": "news",
+    "detail": "Le ministère des Finances à Brazzaville a diffusé la note circulaire n° 1700/MFBPP-CAB pour réglementer et clarifier l'utilisation obligatoire du Numéro d'Identification Unique.",
+    "impact": "Les exigences de conformité fiscale pour les entreprises locales seront renforcées.",
+    "gist": "précise les règles d'identification fiscale",
+    "short": "Nouvelle circulaire sur le NIU",
+    "url": "https://www.finances.gouv.cg/fr/note-circulaire-n%C2%B0-1700mfbpp-cab-relative-%C3%A0-lusage-du-niu"
+   },
+   {
+    "level": "med",
+    "score": 3,
+    "cat": "cfo",
+    "source": "https://hrtoday.in/",
+    "date": "2026-12-25T10:03:06.000Z",
+    "img": null,
+    "owner": "DAF & trésorerie",
+    "title": "Rajiv Reddy prend de nouvelles fonctions de vice-président et directeur financier chez Honeywell",
+    "kind": "news",
+    "detail": "Rajiv Reddy a pris ses fonctions de vice-président et directeur financier de la division Process Automation chez Honeywell Technologies.",
+    "impact": "",
+    "gist": "Rajiv Reddy prend la direction financière",
+    "short": "Nouveau directeur financier chez Honeywell",
+    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQR1ZZUjBWemFlWWRSM1JURzJWcTFxdDlMUS1ZTTBHMFlFV1c5OVBkNm1vM09PUWo1MG9ub05VWmc0T3M0X1p0Rlc2YU5udjMwMFZWSGFDcXlRV3U3Y2szME84QjRTZlhZVU9LcUxqQ1lHX2YzdnJUQkY0QlJma2lRZ2JhcTNEcXNhZ2NNaktDNGk2T052ZWRkdTlZajB1UllpcXZuZ1h6TDJ5U3JlRldBX0tyREg?oc=5"
+   },
+   {
+    "level": "med",
+    "score": 3,
+    "cat": "congo",
+    "source": "Ministère des Finances",
+    "date": "2026-12-24T16:47:39.000Z",
+    "img": null,
+    "owner": "Congo & CEMAC",
+    "title": "Le ministère des Finances publie le bulletin statistique de la dette au T3 2026",
+    "kind": "news",
+    "detail": "Le ministère congolais des Finances a rendu public son bulletin statistique officiel détaillant les chiffres de la dette publique pour le troisième trimestre 2026.",
+    "impact": "Fournit aux investisseurs de la transparence sur les niveaux d'emprunt et les obligations de service de la dette.",
+    "gist": "détaille les statistiques d'emprunt public",
+    "short": "Publication de la dette au T3",
+    "url": "https://www.finances.gouv.cg/fr/bulletin-statistique-de-la-dette-3%C3%A8me-trimestre-2026"
+   },
+   {
+    "level": "med",
+    "score": 3,
+    "cat": "bev",
     "source": "Louisville Public Media",
     "date": "2026-12-25T09:00:00.000Z",
-    "impact": "",
-    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNNE9xVkx5dzJobWNtajJlOXZpYnhhSUtjU2tfeHpOejNPZE12VkxVUGJfMVFrN2l0MGdISHNoWkRTUTR2cWNkNlVaREhtQ18yZ1M3eTl6dWNqZlNMRFdma1g2RG9CTzlOcFpoNnRCRUdNUEc4bDcxOV81SDF3VUs5aXgxalRjZjdRR015bUNoalRpSkhpOTZhWmRNOGRCTFNsUHNWazhLZW9wZEtrTENweHNtOS0?oc=5",
-    "img": "https://www.bing.com/th?id=ONUT.FG3aSPA8625DXY7Kxvol2g&pid=News&w=900&h=1200&c=7&rs=1"
+    "img": "https://www.bing.com/th?id=ONUT.FG3aSPA8625DXY7Kxvol2g&pid=News&w=900&h=1200&c=7&rs=1",
+    "owner": "Boissons & emballage",
+    "title": "Le marché du sucre anticipe des hausses de prix, pesant sur la filière",
+    "kind": "analysis",
+    "detail": "Les prévisions mondiales sur les matières premières indiquent une hausse des cours du sucre en raison de contraintes de production, impactant les fabricants de boissons.",
+    "impact": "La hausse du coût des édulcorants augmentera la pression sur les marges des producteurs de boissons.",
+    "gist": "les contraintes de production pèsent sur les coûts",
+    "short": "Hausse prévue du sucre",
+    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNNE9xVkx5dzJobWNtajJlOXZpYnhhSUtjU2tfeHpOejNPZE12VkxVUGJfMVFrN2l0MGdISHNoWkRTUTR2cWNkNlVaREhtQ18yZ1M3eTl6dWNqZlNMRFdma1g2RG9CTzlOcFpoNnRCRUdNUEc4bDcxOV81SDF3VUs5aXgxalRjZjdRR015bUNoalRpSkhpOTZhWmRNOGRCTFNsUHNWazhLZW9wZEtrTENweHNtOS0?oc=5"
    }
   ],
   "ar": [
    {
-    "level": "high",
-    "kind": "news",
-    "cat": "tech",
-    "owner": "التكنولوجيا",
-    "title": "\"طلاق القرن\" في كوريا الجنوبية ينتهي بتسوية بقيمة 700 مليون دولار أمريكي",
-    "detail": "ينهي قرار المحكمة هذا معركة قانونية استمرت تسع سنوات بين رئيس مجموعة SK وزوجته السابقة.",
-    "source": "BBC",
-    "date": "2026-12-25T13:03:11.000Z",
-    "impact": "",
-    "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9qcnBJc3R6aTF1dzNRSGVhcWFvX0V0OWhhX0xyQ01kZWlDTVcwVlNieTZmclVnTFdlQ3ZvN3BrWXpvYWswblM3MXgtcjVTZ3ZpNElDSWxXZ2pNT0pudFhv0gFkQVVfeXFMTmsyNjFNcTFhdWtVamhZR1NxYjh3YWpPYW9GU21URk1SaUczVmh1Q0s5b0xjdFJPQUxiYzRJS3c3VGlQS1RJS25YVWZVNjIyc2x2THkteXVidU12SHZ1TlJmOTk4YQ?oc=5",
-    "img": "https://ichef.bbci.co.uk/news/1200/branded_afrique/a38e/live/7bffbb50-ff80-11f1-83aa-1be806eb3ef7.png"
-   },
-   {
-    "level": "high",
-    "kind": "news",
+    "level": "med",
+    "score": 4,
     "cat": "congo",
-    "owner": "Congo & CEMAC",
-    "title": "المذكرة التعميمية رقم 1700/MFBPP-CAB المتعلقة باستخدام وحدة NIU",
-    "detail": "",
-    "source": "Ministère des Finances",
-    "date": "2026-12-24T16:50:09.000Z",
-    "impact": "",
-    "url": "https://www.finances.gouv.cg/fr/note-circulaire-n%C2%B0-1700mfbpp-cab-relative-%C3%A0-lusage-du-niu",
-    "img": null
-   },
-   {
-    "level": "high",
-    "kind": "news",
-    "cat": "lebanon",
-    "owner": "Lebanon",
-    "title": "هل تريد أن تكون أكثر تفاؤلاً في عام 2027؟ اختر كلمة تنبيه لضبط النغمة.",
-    "detail": "اختر كلمة وسنشارك قصة تضفي الحيوية على هذه الجودة، حيث نهدف إلى أن نكون أكثر تفاؤلاً في عام 2027.",
-    "source": "The Washington Post",
-    "date": "2026-12-25T18:00:00.000Z",
-    "impact": "",
-    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPa3RLbUJkM294SkxyYVhDVV8wUVd0Um9BaE10Y2NVSUdfQkUyN2U4VG5Rd3g4U3JRenJCZkNXejR5dVREVW81LTcxS2tyRnpzVGhzZjdnWjNzb1JCZHY1YTVNSkxQYVJ4V0pJRHZvWDFIQTgydldzNEJZSG9HWl9yTWFuMkJOWHJHNl9nWTJiVHEzZUJmc1N2WVhMXzBieUhyYkRfclE0M0Y4M0hlSnl2SEdvcGV2NFFC?oc=5",
-    "img": "https://www.washingtonpost.com/wp-apps/imrs.php?src=https://cloudfront-us-east-1.images.arcpublishing.com/wapo/NH6OKDOYJNGD3D55W5CGEXW4AM.jpg&w=1200"
-   },
-   {
-    "level": "",
-    "kind": "news",
-    "cat": "bev",
-    "owner": "Beverages & packaging",
-    "title": "شركة PepsiCo India تكشف عن حملتها وتخطط لاستثمار 5,700 كرور روبية",
-    "detail": "",
-    "source": "The News Mill",
-    "date": "2026-12-25T11:15:48.000Z",
-    "impact": "",
-    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNQTN3cEJiNjZKVWhlZ2UxZlFEdnBsQlZ5ZDNqcHdBdDdBWENrN2EtNWdYY3piUjhtQ1NXeWpKTUh4b1lhLUppRFhhcmJYWUdrR0c3SEI5VlNQSlpmQktvNUw2OWNSU0hPZW51SHFlOW9UZzgzeEFnUkJRODRHWnpBUGY4WDdfVVZUNjB3UDVaTHR4MXh4OUN6Zml2Yy16WkMyY2c?oc=5",
-    "img": null
-   },
-   {
-    "level": "",
-    "kind": "news",
-    "cat": "cfo",
-    "owner": "CFO & treasury",
-    "title": "مخطط الأسهم التفاعلي Premium Cash Management F (0P0001R31X.TO).",
-    "detail": "",
-    "source": "Yahoo Finance UK",
-    "date": "2026-12-25T13:55:55.000Z",
-    "impact": "",
-    "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9QYnJLRmJ5SXdlVnM4aGEwUUlOcENCdUQzVzVfbzZIdkYza2ROcjVjcXJCUlA1WGZjZG83dFNxenBPR2pxbmdPM09UbnVYRE5MdU8yT1JWZGY0TmI1dlJOTTYyTGpTdw?oc=5",
-    "img": null
-   },
-   {
-    "level": "",
-    "kind": "news",
-    "cat": "worldwide",
-    "owner": "Worldwide",
-    "title": "سعر سهم UiPath, Inc. (PATH) والأخبار والاقتباس والتاريخ",
-    "detail": "في 22 سبتمبر، خفض UBS السعر المستهدف لسهم UiPath, Inc. (NYSE:PATH) من 19 دولارًا إلى 15 دولارًا واحتفظ بتصنيفه المحايد للسهم. ويأتي هذا التحديث بعد يوم المستثمر للشركة والمستثمر ...",
-    "source": "Yahoo Finance Australia",
-    "date": "2026-12-24T16:06:58.000Z",
-    "impact": "",
-    "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBpcC12X2p6dFA4aE9zQVlEOUdOUXUwZndLSW5pTnR6UWlqZkU5TmIwQTh5d1ktNHEwbm42Y0hrNlUzcm9wN0dYdEJwajlYR25SLVE?oc=5",
-    "img": null
-   },
-   {
-    "level": "",
-    "kind": "news",
-    "cat": "tech",
-    "owner": "التكنولوجيا",
-    "title": "أكبر ثور في Nvidia يعيد ضبط هدف سعر سهمه لعام 2027",
-    "detail": "",
-    "source": "Yahoo Finance",
-    "date": "2026-12-25T18:17:00.000Z",
-    "impact": "",
-    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQX1M0NHk3Qk0tbEFFVDRyU0RlTW14NWdfbjR4dUZ2b2dQdWV4ZkNvVGt1dlp0eGVwaUY2UV91ZFdfcmF0ai1iWDBLOEZ4UGFNM1BmTjRmT2JsZDNIaUwtWldMSkZlV1FIcHgwaGpvSW9Ec2ttYk5qWW1kVmFWMlY0WUNHWnFQUXJrdVpkaGZLVUdTazV0cUhXUVNLMW5QUQ?oc=5",
-    "img": "https://www.bing.com/th?id=ONUT.JXAdLi8LY6sfB6MpGFQD0w&pid=News&w=900&h=1200&c=7&rs=1"
-   },
-   {
-    "level": "",
-    "kind": "news",
-    "cat": "congo",
-    "owner": "Congo & CEMAC",
-    "title": "النشرة الإحصائية للديون – الربع الثالث 2026",
-    "detail": "",
-    "source": "Ministère des Finances",
-    "date": "2026-12-24T16:47:39.000Z",
-    "impact": "",
-    "url": "https://www.finances.gouv.cg/fr/bulletin-statistique-de-la-dette-3%C3%A8me-trimestre-2026",
-    "img": null
-   },
-   {
-    "level": "",
-    "kind": "news",
-    "cat": "congo",
-    "owner": "Congo & CEMAC",
-    "title": "مشروع هيسواكا: ميزانية السنة المالية 2027 محددة بمبلغ 14 مليار فرنك أفريقي",
-    "detail": "صادق أعضاء اللجنة التوجيهية لمشروع تنسيق وتحسين الإحصاءات في غرب ووسط أفريقيا (هيسواكا)، في 23 ديسمبر في برازافيل، على خطة العمل و...",
     "source": "Adiac",
     "date": "2026-12-24T07:41:00.000Z",
-    "impact": "",
-    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOSmktdkZqc0FCMW5mTkpoanZlVXc0d1hXZnN2UDBvMFZ3YXlxVzJGdEwwLWMweVkwcVZSRUlvejQtcEkyczU3VDh4a0o4UGtFeUZidmozbkJjd1BVVTFhMXBaVEVTM0Q3RzgwVnF3TF9vLTJrSVBQVk55TUl5bzBMR1pkN2JhTkJidEt5Qkk3cVcwOS1pM0tLSUpfOWgxWjlVMmluMVg1UjFYamt0?oc=5",
     "img": "https://www.bing.com/th?id=ONUT.S8imuh5mmUuBSb1X_ycQxg&pid=News&w=900&h=1200&c=7&rs=1",
+    "owner": "Congo & CEMAC",
+    "title": "ميزانية مشروع Hiswaca للسنة المالية 2027 محددة بمبلغ 14 مليار فرنك أفريقي",
+    "kind": "news",
+    "detail": "صادقت اللجنة التوجيهية لمشروع تنسيق وتحسين الإحصاءات في غرب ووسط أفريقيا (هيسواكا) على خطة عمل بقيمة 14 مليار فرنك أفريقي في برازافيل في 23 ديسمبر/كانون الأول.",
+    "impact": "وسيعمل هذا التمويل على تعزيز القدرات الإحصائية والرصد الاقتصادي في جميع أنحاء جمهورية الكونغو.",
+    "gist": "validated by steering committee in Brazzaville",
+    "short": "Hiswaca sets 2027 budget",
+    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOSmktdkZqc0FCMW5mTkpoanZlVXc0d1hXZnN2UDBvMFZ3YXlxVzJGdEwwLWMweVkwcVZSRUlvejQtcEkyczU3VDh4a0o4UGtFeUZidmozbkJjd1BVVTFhMXBaVEVTM0Q3RzgwVnF3TF9vLTJrSVBQVk55TUl5bzBMR1pkN2JhTkJidEt5Qkk3cVcwOS1pM0tLSUpfOWgxWjlVMmluMVg1UjFYamt0?oc=5",
     "ctx": "الدولار/الفرنك −0.4% عند آخر إغلاق"
    },
    {
-    "level": "",
-    "kind": "news",
+    "level": "med",
+    "score": 4,
     "cat": "tech",
-    "owner": "التكنولوجيا",
-    "title": "لقد طلبوا هواتف Google الذكية باهظة الثمن. لقد حصلوا على حزم فارغة بدلاً من ذلك.",
-    "detail": "",
-    "source": "WSJ",
-    "date": "2026-12-25T16:02:16.000Z",
-    "impact": "",
-    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQSW53VHBXYjNHdjRaQXBBLVdOei1acDAxNWF0Y0ZiLTFhYWdxRjFDOGc3UHZsSWgtRjNpekhET21oSVVxRlJOWWtmNFhxb0U5MGI1eGw5NGxhZXlBMXRiSXhmR0d4c2JVai1VSzRDME1CZ01hdXFsWjZlWUdVcFFXa09iMTdVa2R6MDhETmY4NlMwY2t2OVhNMDdWZ2dMNXpPWUJhbjY5ZWlCd0hfSm5BMHA0aFFTT0hnTXFz?oc=5",
-    "img": "https://www.bing.com/th?id=ONUT.cTMbgblaj7Jhljr4NLcc_w&pid=News&w=900&h=1200&c=7&rs=1"
+    "source": "Yahoo Finance",
+    "date": "2026-12-25T18:17:00.000Z",
+    "img": "https://www.bing.com/th?id=ONUT.JXAdLi8LY6sfB6MpGFQD0w&pid=News&w=900&h=1200&c=7&rs=1",
+    "owner": "Technology",
+    "title": "أكبر ثور في Nvidia يعيد ضبط هدف سعر سهمه لعام 2027",
+    "kind": "news",
+    "detail": "قام المحللون بتحديث توقعاتهم وأهداف الأسعار الخاصة بشركة Nvidia متجهة إلى دورة السوق لعام 2027، مما يعكس التوقعات المتغيرة للطلب على أجهزة الذكاء الاصطناعي.",
+    "impact": "يمكن للتغيرات في تقييمات التكنولوجيا الضخمة أن تؤثر على مؤشرات الأسهم الأوسع ومعنويات المخاطرة.",
+    "gist": "adjusts 2027 outlook amid tech shifts",
+    "short": "Nvidia bull resets target",
+    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQX1M0NHk3Qk0tbEFFVDRyU0RlTW14NWdfbjR4dUZ2b2dQdWV4ZkNvVGt1dlp0eGVwaUY2UV91ZFdfcmF0ai1iWDBLOEZ4UGFNM1BmTjRmT2JsZDNIaUwtWldMSkZlV1FIcHgwaGpvSW9Ec2ttYk5qWW1kVmFWMlY0WUNHWnFQUXJrdVpkaGZLVUdTazV0cUhXUVNLMW5QUQ?oc=5"
    },
    {
-    "level": "",
-    "kind": "news",
+    "level": "med",
+    "score": 4,
     "cat": "bev",
+    "source": "The News Mill",
+    "date": "2026-12-25T11:15:48.000Z",
+    "img": null,
     "owner": "Beverages & packaging",
-    "title": "ويتوقع سوق السكر ارتفاع الأسعار، مما يترك عملاء الحلوى بطعم مرير",
-    "detail": "",
+    "title": "شركة PepsiCo India تكشف عن حملتها وتخطط لاستثمار 5,700 كرور روبية",
+    "kind": "news",
+    "detail": "أعلنت شركة PepsiCo India عن توسع استراتيجي كبير مدعوم باستثمار بقيمة 5700 كرور روبية إلى جانب حملة تسويقية جديدة.",
+    "impact": "سيؤدي ضخ رأس المال هذا إلى توسيع نطاق عمليات التعبئة والتغليف المحلية، مما يؤثر على سلاسل التوريد الإقليمية.",
+    "gist": "commits ₹5,700 crore for expansion",
+    "short": "PepsiCo India plans investment",
+    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNQTN3cEJiNjZKVWhlZ2UxZlFEdnBsQlZ5ZDNqcHdBdDdBWENrN2EtNWdYY3piUjhtQ1NXeWpKTUh4b1lhLUppRFhhcmJYWUdrR0c3SEI5VlNQSlpmQktvNUw2OWNSU0hPZW51SHFlOW9UZzgzeEFnUkJRODRHWnpBUGY4WDdfVVZUNjB3UDVaTHR4MXh4OUN6Zml2Yy16WkMyY2c?oc=5"
+   },
+   {
+    "level": "med",
+    "score": 3,
+    "cat": "congo",
+    "source": "Ministère des Finances",
+    "date": "2026-12-24T16:50:09.000Z",
+    "img": null,
+    "owner": "Congo & CEMAC",
+    "title": "وزارة المالية تصدر مذكرة تعميمية بشأن استخدام وحدة NIU",
+    "kind": "news",
+    "detail": "أصدرت وزارة المالية في برازافيل المذكرة الدورية رقم 1700/MFBPP-CAB لتنظيم وتوضيح الاستخدام الإلزامي لرقم التعريف الفريد (NIU).",
+    "impact": "سيتم تشديد متطلبات الامتثال لمقدمي ضرائب الشركات والشركات المحلية.",
+    "gist": "clarifies taxpayer identification rules",
+    "short": "New circular on NIU use",
+    "url": "https://www.finances.gouv.cg/fr/note-circulaire-n%C2%B0-1700mfbpp-cab-relative-%C3%A0-lusage-du-niu"
+   },
+   {
+    "level": "med",
+    "score": 3,
+    "cat": "cfo",
+    "source": "https://hrtoday.in/",
+    "date": "2026-12-25T10:03:06.000Z",
+    "img": null,
+    "owner": "CFO & treasury",
+    "title": "يبدأ راجيف ريدي منصبه الجديد كنائب للرئيس، المدير المالي لأتمتة العمليات في شركة Honeywell",
+    "kind": "news",
+    "detail": "انتقل راجيف ريدي إلى منصب قيادي تنفيذي جديد كنائب الرئيس والمدير المالي لأتمتة العمليات في شركة Honeywell Technologies.",
+    "impact": "",
+    "gist": "Rajiv Reddy takes automation finance role",
+    "short": "Honeywell appoints new CFO",
+    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQR1ZZUjBWemFlWWRSM1JURzJWcTFxdDlMUS1ZTTBHMFlFV1c5OVBkNm1vM09PUWo1MG9ub05VWmc0T3M0X1p0Rlc2YU5udjMwMFZWSGFDcXlRV3U3Y2szME84QjRTZlhZVU9LcUxqQ1lHX2YzdnJUQkY0QlJma2lRZ2JhcTNEcXNhZ2NNaktDNGk2T052ZWRkdTlZajB1UllpcXZuZ1h6TDJ5U3JlRldBX0tyREg?oc=5"
+   },
+   {
+    "level": "med",
+    "score": 3,
+    "cat": "congo",
+    "source": "Ministère des Finances",
+    "date": "2026-12-24T16:47:39.000Z",
+    "img": null,
+    "owner": "Congo & CEMAC",
+    "title": "وزارة المالية تنشر النشرة الإحصائية للديون للربع الثالث من عام 2026",
+    "kind": "news",
+    "detail": "أصدرت وزارة المالية الكونغولية نشرتها الإحصائية الرسمية التي تتضمن تفاصيل أرقام الدين العام للربع الثالث من عام 2026.",
+    "impact": "توفر الشفافية بشأن مستويات الاقتراض الوطنية والتزامات خدمة الديون للمستثمرين.",
+    "gist": "details public borrowing statistics",
+    "short": "Q3 2026 debt bulletin published",
+    "url": "https://www.finances.gouv.cg/fr/bulletin-statistique-de-la-dette-3%C3%A8me-trimestre-2026"
+   },
+   {
+    "level": "med",
+    "score": 3,
+    "cat": "bev",
     "source": "Louisville Public Media",
     "date": "2026-12-25T09:00:00.000Z",
-    "impact": "",
-    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNNE9xVkx5dzJobWNtajJlOXZpYnhhSUtjU2tfeHpOejNPZE12VkxVUGJfMVFrN2l0MGdISHNoWkRTUTR2cWNkNlVaREhtQ18yZ1M3eTl6dWNqZlNMRFdma1g2RG9CTzlOcFpoNnRCRUdNUEc4bDcxOV81SDF3VUs5aXgxalRjZjdRR015bUNoalRpSkhpOTZhWmRNOGRCTFNsUHNWazhLZW9wZEtrTENweHNtOS0?oc=5",
-    "img": "https://www.bing.com/th?id=ONUT.FG3aSPA8625DXY7Kxvol2g&pid=News&w=900&h=1200&c=7&rs=1"
+    "img": "https://www.bing.com/th?id=ONUT.FG3aSPA8625DXY7Kxvol2g&pid=News&w=900&h=1200&c=7&rs=1",
+    "owner": "Beverages & packaging",
+    "title": "ويتوقع سوق السكر ارتفاع الأسعار، مما يترك عملاء الحلوى في اتجاه مرير",
+    "kind": "analysis",
+    "detail": "تشير توقعات السلع العالمية إلى ارتفاع أسعار السكر بسبب قيود الإنتاج، مما يؤثر على شركات تصنيع الأغذية والمشروبات.",
+    "impact": "ستؤدي تكاليف المدخلات الخاصة بالمحليات إلى زيادة ضغط الهوامش عبر منتجي المشروبات الغازية والحلويات.",
+    "gist": "production constraints drive cost pressures",
+    "short": "Sugar market faces hikes",
+    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNNE9xVkx5dzJobWNtajJlOXZpYnhhSUtjU2tfeHpOejNPZE12VkxVUGJfMVFrN2l0MGdISHNoWkRTUTR2cWNkNlVaREhtQ18yZ1M3eTl6dWNqZlNMRFdma1g2RG9CTzlOcFpoNnRCRUdNUEc4bDcxOV81SDF3VUs5aXgxalRjZjdRR015bUNoalRpSkhpOTZhWmRNOGRCTFNsUHNWazhLZW9wZEtrTENweHNtOS0?oc=5"
    }
   ]
  },
  "takeaway": {
-  "en": "Markets: Brent +0.2%, USD/XAF −0.4%, gold +0.8%. Top story: South Korea's 'Divorce of the Century' Ends in US$700 Million Settlement",
-  "fr": "Marchés : Brent +0,2%, USD/XAF −0,4%, or +0,8%. À la une : Le « divorce du siècle » en Corée du Sud s'achève sur un accord de 700 millions de dollars américains"
+  "en": "Congo sets its Hiswaca budget at 14 billion FCFA as PepsiCo invests ₹5,700 crore, with Brent steady at $90.80.",
+  "fr": "Le Congo fixe son budget Hiswaca à 14 milliards de FCFA tandis que PepsiCo investit 5700 crores, Brent stable à 90,80 $."
  },
  "podcast": {
-  "id": "my3dxqxi",
+  "id": "my3et5c1",
   "edition": "evening",
-  "ai": true,
   "en": [
    {
     "k": "intro",
-    "text": "Good evening Rayan, and welcome to your evening briefing for Friday, December twenty-fifth, two thousand twenty-six, where we examine how global markets and local policies are shaping the financial landscape for Central Africa."
+    "text": "Good evening Rayan. It's Friday 25 December. Here is your Business Desk brief."
    },
    {
     "k": "markets",
-    "text": "Let us turn to the markets. Brent crude trades around ninety dollars and eight cents per barrel, up zero point one seven percent today, as easing US-Iran tensions offset Middle East supply concerns, with prices projected to gain forty-eight percent annually. For Congo, this strong price level supports national budget revenues. Gold holds at three thousand six hundred forty-six dollars and seventy cents, rising zero point eight percent today as inflation data offers clues to the Federal Reserve interest rate path. The US dollar stands at six hundred twelve point fourteen CFA francs, down zero point three eight percent today, while the euro against the dollar sits at one point zero seven. For Central African importers using the CFA franc pegged to the euro, a softer dollar helps moderate the cost of dollar-denominated goods, while stable oil prices sustain regional foreign exchange reserves."
+    "text": "First, the markets. Brent crude is flat. Gold is up 0.8 percent. The dollar is down 0.4 percent."
+   },
+   {
+    "k": "lead",
+    "text": "Now, five things to know."
    },
    {
     "k": "point",
-    "text": "First, in Congo, authorities have issued Circular Note number seventeen hundred relating to the use of the Unique Identification Number, known as the NIU, reinforcing tax and administrative compliance for businesses and individuals operating across the national territory."
+    "cat": "congo",
+    "url": "https://www.finances.gouv.cg/fr/note-circulaire-n%C2%B0-1700mfbpp-cab-relative-%C3%A0-lusage-du-niu",
+    "text": "First, Congo & CEMAC. Circular Note No. 1700/MFBPP-CAB relating to the use of the NIU."
    },
    {
     "k": "point",
-    "text": "Second, also in Congo, the third quarter debt statistical bulletin for two thousand twenty-six has been released, giving financial executives a detailed update on public liabilities, debt servicing, and macroeconomic stability indicators."
+    "cat": "africa",
+    "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPMkYyV1ZHRy1fS3VSRkRNcXl4OG5KV3FQZWVJZ3hrLWFzR3VmSkZ6WWVEazM4S0xWUHZVZ1FzelJRNTZuUWFQQWZKSW1jN2h4VGF0VFUzV3FxUG1sTFhzaC1WZkVLTmJfZ1VzZjFpMVgtdVp0UXZKM1UxWEFWeFNXQ3F1QzNRNUFEZ1Y3TGEwSFBJb2NDQkM5VHlPUHhXelFB?oc=5",
+    "text": "Second, Africa. Senegal, after the IMF and the World Bank, the ADB rains down 300 million euros. The ADB approves a budget loan of 300 million euros (196.8 billion FCFA) to Senegal, after the IMF and the World Bank, for energy and agriculture."
    },
    {
     "k": "point",
-    "text": "Third, looking at regional development, the Steering Committee of the Hiswaca project validated a budget of fourteen billion CFA francs in Brazzaville on December twenty-third, aiming to harmonize and improve statistical data systems across West and Central Africa."
+    "cat": "cfo",
+    "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNYnJ6dHBCUEk3ZzFaTXc1YnBjMUh3UHFzR2RjdmxGSTlidk9aSWpKM0hOczBwOW1WZU05TFVSUzNjZkszZ2c5R1hDa2I5WkRCS05pWHBPVTVSRW5lQ3l1OGFLSTJlR3A5UHNSMmZ6MjBqLWdxbDdlLTQ0T2lLcVluYVFXLTFYek8tcXZGNHdoZ1NpQU9rNEUwcG1ja0NlUXRYcWI3cUtIczNDa2Q1V2VfbjJ2ai1QRnVVYkNUNUt6YS1obG9QX2dhZEJEbEtWVWJEbFE?oc=5",
+    "text": "Third, CFO & treasury. Congo launches a new mechanism to facilitate access to bank credit for SMEs."
    },
    {
     "k": "point",
-    "text": "Fourth, in the banking sector, the Central African Banking Commission, COBAC, is strengthening its system for protecting consumers of banking products and services, making customer security and transparency a top priority across the CEMAC zone."
+    "cat": "tech",
+    "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBJZ2dZblJMZW1lcDBCc0wyRUJIRVRxaXdZUXlTMXpQWHJYc3VVNUhWRlZzMzFiNVNfNDZWOXlNQmthMzdBZHhWWERNT3JiaW84a0l5VnFGamJyRElXV3fSAWNBVV95cUxOZm1QUVpPcHB4TEJfd0RCck8wY3ZIbTgwWlJJRXZoNFRtYzVKRTlhS3JRSEdMdU9kSVJhZTBRNmp3LWtkVVVERXVxMlFvX0pvdXZRUVNXZ1JuQWNWOVZRSGFLZnM?oc=5",
+    "text": "Fourth, Technology. Why is the ocean getting darker?."
    },
    {
     "k": "point",
-    "text": "Fifth, in West Africa, the African Development Bank has approved a budget loan of three hundred million euros, equivalent to one hundred ninety-six point eight billion CFA francs, for Senegal, focusing on energy and agricultural development following support from the International Monetary Fund and the World Bank."
+    "cat": "worldwide",
+    "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBpcC12X2p6dFA4aE9zQVlEOUdOUXUwZndLSW5pTnR6UWlqZkU5TmIwQTh5d1ktNHEwbm42Y0hrNlUzcm9wN0dYdEJwajlYR25SLVE?oc=5",
+    "text": "Finally, Worldwide. UiPath, Inc. (PATH) stock price, news, quote and history. On September 22, UBS cut its price target on UiPath, Inc."
    },
    {
     "k": "number",
-    "text": "Our number of the day is fourteen billion. That is the budget in CFA francs validated in Brazzaville for the Hiswaca project, dedicated to improving statistical systems across West and Central Africa to better guide economic planning."
-   },
-   {
-    "k": "watch",
-    "text": "Keep a close eye on year-end liquidity conditions across CEMAC banks and further updates on regulatory compliance regarding the National Identification Number in Congo."
+    "text": "The number of the day: 14 milliards FCFA. Hiswaca project: the budget for the 2027 financial year set at 14 billion FCFA."
    },
    {
     "k": "outro",
-    "text": "Thank you for listening, Rayan, and have a wonderful evening."
+    "text": "That's your brief. The full edition is in the app. Have a good day."
    }
   ],
-  "mins_en": 3,
+  "mins_en": 1,
   "fr": [
    {
     "k": "intro",
-    "text": "Bonsoir Rayan, et bienvenu dans votre point d'information du vendredi vingt-cinq décembre deux mille vingt-six, pour analyser l'actualité économique et financière qui retient l'attention en Afrique centrale et dans le monde."
+    "text": "Bonsoir Rayan. Nous sommes le vendredi 25 décembre. Voici votre brief Business Desk."
    },
    {
     "k": "markets",
-    "text": "Regardons les marchés. Le brent s'établit à quatre-vingt-dix virgule huit dollars le baril, en hausse de zéro virgule dix-sept pour cent aujourd'hui, alors que la détente entre les Etats-Unis et l'Iran compense les inquiétudes sur l'offre au Moyen-Orient. Pour le Congo, ces niveaux de prix soutiennent les recettes budgétaires. L'or se maintient à trois mille six cent quarante-six virgule sept dollars, progressant de zéro point soixante-dix-huit pour cent, soutenu par les données d'inflation et la politique de la Réserve fédérale. Le dollar américain vaut six cent douze virgule quatorze francs CFA, en baisse de zéro point trente-huit pour cent, tandis que l'euro s'échange à un virgule zéro sept contre le dollar. Pour les importateurs de la zone CEMAC, un dollar plus faible aide à modérer le coût des importations libellées en dollars, tandis que la stabilité du pétrole préserve les réserves de change."
+    "text": "D'abord, les marchés. Le Brent est stable. L'or gagne 0,8 pour cent. Le dollar perd 0,4 pour cent."
+   },
+   {
+    "k": "lead",
+    "text": "Maintenant, cinq choses à savoir."
    },
    {
     "k": "point",
-    "text": "Premier point, au Congo, une note circulaire a été émise concernant l'utilisation du Numéro d'Identification Unique, le NIU, afin de renforcer la conformité fiscale et administrative des entreprises et des citoyens sur l'ensemble du territoire national."
+    "cat": "congo",
+    "url": "https://www.finances.gouv.cg/fr/note-circulaire-n%C2%B0-1700mfbpp-cab-relative-%C3%A0-lusage-du-niu",
+    "text": "Premier point, Congo & CEMAC. Note circulaire n° 1700/MFBPP-CAB relative à l'usage du NIU."
    },
    {
     "k": "point",
-    "text": "Deuxième point, toujours au Congo, le bulletin statistique de la dette pour le troisième trimestre de deux thousand vingt-six a été publié, offrant aux professionnels de la finance une mise à jour détaillée sur les engagements publics et la viabilité macroéconomique."
+    "cat": "africa",
+    "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPMkYyV1ZHRy1fS3VSRkRNcXl4OG5KV3FQZWVJZ3hrLWFzR3VmSkZ6WWVEazM4S0xWUHZVZ1FzelJRNTZuUWFQQWZKSW1jN2h4VGF0VFUzV3FxUG1sTFhzaC1WZkVLTmJfZ1VzZjFpMVgtdVp0UXZKM1UxWEFWeFNXQ3F1QzNRNUFEZ1Y3TGEwSFBJb2NDQkM5VHlPUHhXelFB?oc=5",
+    "text": "Deuxième point, Afrique. Sénégal, après le FMI et la Banque mondiale, la BAD fait pleuvoir 300 millions d’euros. La BAD approuve un prêt budgétaire de 300 millions d’euros (196,8 milliards FCFA) au Sénégal, après le FMI et la Banque mondiale, pour l’énergie et l’agriculture."
    },
    {
     "k": "point",
-    "text": "Troisième point, en matière de coopération régionale, le comité de pilotage du projet Hiswaca a validé à Brazzaville un budget de quatorze milliards de francs CFA pour l'exercice deux mille vingt-sept, destiné à harmoniser et améliorer la statistique en Afrique."
+    "cat": "cfo",
+    "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNYnJ6dHBCUEk3ZzFaTXc1YnBjMUh3UHFzR2RjdmxGSTlidk9aSWpKM0hOczBwOW1WZU05TFVSUzNjZkszZ2c5R1hDa2I5WkRCS05pWHBPVTVSRW5lQ3l1OGFLSTJlR3A5UHNSMmZ6MjBqLWdxbDdlLTQ0T2lLcVluYVFXLTFYek8tcXZGNHdoZ1NpQU9rNEUwcG1ja0NlUXRYcWI3cUtIczNDa2Q1V2VfbjJ2ai1QRnVVYkNUNUt6YS1obG9QX2dhZEJEbEtWVWJEbFE?oc=5",
+    "text": "Troisième point, DAF & trésorerie. Le Congo lance un nouveau mécanisme pour faciliter l'accès des PME au crédit bancaire."
    },
    {
     "k": "point",
-    "text": "Quatrième point, dans le secteur bancaire, la Commission bancaire de l'Afrique centrale, la COBAC, renforce son dispositif de protection des consommateurs de services bancaires, faisant de la transparence et de la sécurité des clients une priorité absolue dans la zone CEMAC."
+    "cat": "tech",
+    "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBJZ2dZblJMZW1lcDBCc0wyRUJIRVRxaXdZUXlTMXpQWHJYc3VVNUhWRlZzMzFiNVNfNDZWOXlNQmthMzdBZHhWWERNT3JiaW84a0l5VnFGamJyRElXV3fSAWNBVV95cUxOZm1QUVpPcHB4TEJfd0RCck8wY3ZIbTgwWlJJRXZoNFRtYzVKRTlhS3JRSEdMdU9kSVJhZTBRNmp3LWtkVVVERXVxMlFvX0pvdXZRUVNXZ1JuQWNWOVZRSGFLZnM?oc=5",
+    "text": "Quatrième point, Technologie. Pourquoi l'océan devient-il plus sombre ?."
    },
    {
     "k": "point",
-    "text": "Cinquième point, en Afrique de l'Ouest, la Banque africaine de développement a accordé un prêt budgétaire de trois cents millions d'euros, soit cent quatre-vingt-seize virgule huit milliards de francs CFA, au Sénégal pour l'énergie et l'agriculture, après les interventions du Fonds monétaire international et de la Banque mondiale."
+    "cat": "worldwide",
+    "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBpcC12X2p6dFA4aE9zQVlEOUdOUXUwZndLSW5pTnR6UWlqZkU5TmIwQTh5d1ktNHEwbm42Y0hrNlUzcm9wN0dYdEJwajlYR25SLVE?oc=5",
+    "text": "Enfin, Monde. Cours de l'action UiPath, Inc. (PATH), actualités, cotation et historique. Le 22 septembre, UBS a abaissé son objectif de cours sur UiPath, Inc."
    },
    {
     "k": "number",
-    "text": "Notre chiffre du jour est quatorze milliards. C'est le montant en francs CFA du budget validé à Brazzaville pour le projet Hiswaca, visant à moderniser les systèmes statistiques en Afrique de l'Ouest et centrale."
-   },
-   {
-    "k": "watch",
-    "text": "Surveillez de près la gestion de fin d'année de la liquidité bancaire dans la zone CEMAC et l'application des nouvelles obligations liées au numéro d'identification unique au Congo."
+    "text": "Le chiffre du jour : 14 milliards FCFA. Projet Hiswaca : le budget de l’exercice 2027 fixé à 14 milliards FCFA."
    },
    {
     "k": "outro",
-    "text": "Merci pour votre écoute, Rayan, et très belle soirée à vous."
+    "text": "C'est tout pour ce brief. L'édition complète est dans l'application. Bonne journée."
    }
   ],
-  "mins_fr": 3,
+  "mins_fr": 1,
   "ar": [
    {
     "k": "intro",
-    "text": "مساء الخير ريان، وأهلاً بك في موجزك المسائي ليوم الجمعة الخامس والعشرين من ديسمبر عام ألفين وستة وعشرين، حيث نستعرض أبرز تطورات المشهد الاقتصادي والمالي في وسط إفريقيا والعالم."
+    "text": "مساء الخير يا ريان. اليوم الجمعة، 25 ديسمبر. إليك موجز Business Desk."
    },
    {
     "k": "markets",
-    "text": "ننتقل إلى الأسواق. يتداول خام برنت عند تسعين دولاراً وثمانية سنتات للبرميل، مرتفعاً بنسبة صفر فئة سبعة عشر بالمائة اليوم، بدعم من تراجع التوترات بين أمريكا وإيران، بينما تتجه الأسعار لتحقيق مكاسب سنوية قوية. وبالنسبة للكونغو، تدعم هذه الأسعار إيرادات الميزانية. ويستقر الذهب عند ثلاثة آلاف وستمائة وستة وأربعين دولاراً وسبعين سنتاً، مرتفعاً بنسبة صفر فئة ثانية وسبعين بالمائة. ويبلغ سعر صرف الدولار الأمريكي سِتَّ مائة وثني عشر فرانكاً واثني عشر سنتماً في معاملات فرانك سيفا، منخفضاً بنسبة صفر فئة ثمانية وثلاثين بالمائة، بينما سجل اليورو مقابل الدولار واحداً وسبعة من مائة. بالنسبة للمستوردين في منطقة سيماك، يساعد ضعف الدولار في تخفيف تكلفة الواردات، بينما تحافظ استقرار أسعار النفط على الاحتياطيات الأجنبية."
+    "text": "أولًا، الأسواق. خام برنت مستقر. الذهب يرتفع 0.8 بالمئة. الدولار ينخفض 0.4 بالمئة."
+   },
+   {
+    "k": "lead",
+    "text": "والآن، خمسة أمور يجب معرفتها."
    },
    {
     "k": "point",
-    "text": "أولاً، في الكونغو، أصدرت السلطات مذكرة دائرية تتعلق باستخدام رقم التعريف الفريد، بهدف تعزيز الامتثال الضريبي والإداري للشركات والأفراد العاملين في جميع أنحاء البلاد."
+    "cat": "congo",
+    "url": "https://www.finances.gouv.cg/fr/note-circulaire-n%C2%B0-1700mfbpp-cab-relative-%C3%A0-lusage-du-niu",
+    "text": "أولًا، الكونغو وCEMAC. المذكرة التعميمية رقم 1700/MFBPP-CAB المتعلقة باستخدام وحدة NIU."
    },
    {
     "k": "point",
-    "text": "ثانياً، في الكونغو أيضاً، تم نشر النشرة الإحصائية للديون للربع الثالث من عام ألفين وستة وعشرين، مما يمنح المديرين الماليين تحديثاً مفصلاً حول الالتزامات العامة ومؤشرات الاستقرار الاقتصادي."
+    "cat": "africa",
+    "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPMkYyV1ZHRy1fS3VSRkRNcXl4OG5KV3FQZWVJZ3hrLWFzR3VmSkZ6WWVEazM4S0xWUHZVZ1FzelJRNTZuUWFQQWZKSW1jN2h4VGF0VFUzV3FxUG1sTFhzaC1WZkVLTmJfZ1VzZjFpMVgtdVp0UXZKM1UxWEFWeFNXQ3F1QzNRNUFEZ1Y3TGEwSFBJb2NDQkM5VHlPUHhXelFB?oc=5",
+    "text": "ثانيًا، أفريقيا. السنغال، بعد صندوق النقد الدولي والبنك الدولي، يقدم بنك التنمية الآسيوي 300 مليون يورو. وافق بنك التنمية الآسيوي على قرض ميزانية بقيمة 300 مليون يورو (196.8 مليار فرنك أفريقي) للسنغال، بعد صندوق النقد الدولي والبنك الدولي، في مجالات الطاقة والزراعة."
    },
    {
     "k": "point",
-    "text": "ثالثاً، على صعيد التنمية الإقليمية، صادقت لجنة توجيه مشروع هارمويزيشن في برازافيل على ميزانية قدرها أربعة عشر مليار فرانك سيفا لعام ألفين وسبعة وعشرين، بهدف تحسين النظام الإحصائي في وسط وغرب إفريقيا."
+    "cat": "cfo",
+    "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNYnJ6dHBCUEk3ZzFaTXc1YnBjMUh3UHFzR2RjdmxGSTlidk9aSWpKM0hOczBwOW1WZU05TFVSUzNjZkszZ2c5R1hDa2I5WkRCS05pWHBPVTVSRW5lQ3l1OGFLSTJlR3A5UHNSMmZ6MjBqLWdxbDdlLTQ0T2lLcVluYVFXLTFYek8tcXZGNHdoZ1NpQU9rNEUwcG1ja0NlUXRYcWI3cUtIczNDa2Q1V2VfbjJ2ai1QRnVVYkNUNUt6YS1obG9QX2dhZEJEbEtWVWJEbFE?oc=5",
+    "text": "ثالثًا، المالية والخزينة. الكونغو تطلق آلية جديدة لتسهيل حصول الشركات الصغيرة والمتوسطة على الائتمان المصرفي."
    },
    {
     "k": "point",
-    "text": "رابعاً، في القطاع المصرفي، تقوم لجنة المصارف في وسط إفريقيا بتعزيز نظامها لحماية مستهلكي الخدمات المصرفية، مما يجعل أمان العملاء وشفافية المعاملات أولوية قصوى في منطقة سيماك."
+    "cat": "tech",
+    "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBJZ2dZblJMZW1lcDBCc0wyRUJIRVRxaXdZUXlTMXpQWHJYc3VVNUhWRlZzMzFiNVNfNDZWOXlNQmthMzdBZHhWWERNT3JiaW84a0l5VnFGamJyRElXV3fSAWNBVV95cUxOZm1QUVpPcHB4TEJfd0RCck8wY3ZIbTgwWlJJRXZoNFRtYzVKRTlhS3JRSEdMdU9kSVJhZTBRNmp3LWtkVVVERXVxMlFvX0pvdXZRUVNXZ1JuQWNWOVZRSGFLZnM?oc=5",
+    "text": "رابعًا، التكنولوجيا. لماذا يصبح المحيط أكثر قتامة؟."
    },
    {
     "k": "point",
-    "text": "خامساً، في غرب إفريقيا، وافق بنك التنمية الإفريقي على قرض ميزانية بقرض قدره ثلاث مائة مليون يورو لصالح السنغال، لدعم قطاعي الطاقة الزراعة، عقب دعم صندوق النقد الدولي والبنك الدولي."
+    "cat": "worldwide",
+    "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBpcC12X2p6dFA4aE9zQVlEOUdOUXUwZndLSW5pTnR6UWlqZkU5TmIwQTh5d1ktNHEwbm42Y0hrNlUzcm9wN0dYdEJwajlYR25SLVE?oc=5",
+    "text": "وأخيرًا، العالم. سعر سهم UiPath, Inc. (PATH) والأخبار والاقتباس والتاريخ. في 22 سبتمبر، خفض UBS السعر المستهدف لسهم UiPath, Inc."
    },
    {
     "k": "number",
-    "text": "رقم اليوم هو أربعة عشر مليار. وهي قيمة الميزانية بالفرانك الإفريقي التي تم اعتمادها في برازافيل لمشروع تحسين البيانات الإحصائية في المنطقة."
-   },
-   {
-    "k": "watch",
-    "text": "راقب عن كثب ظروف السيولة المصرفية في نهاية العام بمنتصف إفريقيا وتطورات تطبيق رقم التعريف الضريبي في الكونغو."
+    "text": "رقم اليوم: 14 milliards FCFA. مشروع هيسواكا: ميزانية السنة المالية 2027 محددة بمبلغ 14 مليار فرنك أفريقي."
    },
    {
     "k": "outro",
-    "text": "شكراً لحسن استماعك ريان، ونتمنى لك مساية طيبة."
+    "text": "هذا هو موجزك. العدد الكامل في التطبيق. يومًا موفقًا."
    }
   ],
-  "mins_ar": 3,
+  "mins_ar": 1,
   "audio": {
-   "en": "data/brief-en.mp3?v=my3dxqxi",
-   "fr": "data/brief-fr.mp3?v=my3dxqxi",
-   "ar": "data/brief-ar.mp3?v=my3dxqxi"
+   "en": "data/brief-en.mp3?v=my3et5c1",
+   "fr": "data/brief-fr.mp3?v=my3et5c1",
+   "ar": "data/brief-ar.mp3?v=my3et5c1"
   },
   "audio_secs": {
-   "en": 172,
-   "fr": 159,
-   "ar": 214
+   "en": 94,
+   "fr": 92,
+   "ar": 139
   },
   "marks": {
    "en": [
     0,
-    13,
-    67.3,
-    82.9,
-    97.1,
-    112.3,
-    126.5,
-    144.4,
-    158.5,
-    168.2
+    7.7,
+    18.6,
+    21.2,
+    29.6,
+    49.9,
+    57.8,
+    62.8,
+    76.6,
+    87.5
    ],
    "fr": [
     0,
-    11.5,
-    58.8,
-    73.2,
-    86.9,
-    101.4,
-    116.9,
-    133.5,
-    145.5,
-    154.7
+    7.8,
+    18,
+    21,
+    29.2,
+    48.9,
+    57,
+    62.6,
+    76,
+    85.5
    ],
    "ar": [
     0,
-    17.5,
-    91,
-    107.4,
-    125.5,
-    146.1,
-    164.2,
-    183,
-    196.9,
-    207.6
+    10.8,
+    25,
+    29.8,
+    42.4,
+    74.9,
+    87.6,
+    95,
+    114.7,
+    130.2
    ]
   }
  },
@@ -15533,91 +15528,91 @@
  ],
  "weekly": {
   "week": "2026-12-25",
-  "at": "2026-12-25T19:30:31.257Z",
+  "at": "2026-12-25T19:55:00.536Z",
   "stories": [
    {
-    "cat": "tech",
-    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQRFpWY3dybEllclM5ajY2M2dHWFlNRlNfV09tUEllOWZyMWs1LWltWlJBUzlGdFF0U1dlaGtIWkRvNXBsZWRpVGpJSlY5Mkx0djItUm93eUplazBEYmt4RnlCZ08zeVo4MnNKbTQ4OFpLUjZlM0pJREh1Nm91ZVJOaU8zWEhwYU94S1RXVGpDTXFkRURQN2RDMEhCel8?oc=5",
-    "source": "CNBC",
-    "date": "2026-12-23T13:12:24.000Z",
-    "img": "https://www.bing.com/th?id=ONUT.VQ26wUG0EpahqjRByeK8Dg&pid=News&w=900&h=1200&c=7&rs=1",
-    "t": {
-     "en": "S&P cuts Nvidia credit rating to AA- over export controls and governance concerns",
-     "fr": "S&P abaisse la note de crédit de Nvidia à AA- sur fond d'enquêtes réglementaires",
-     "ar": "خفضت وكالة S&P التصنيف الائتماني لـ Nvidia إلى AA- بسبب ضوابط التصدير ومخاوف الحوكمة"
-    },
-    "why": {
-     "en": "S&P Global Ratings downgraded Nvidia's long-term debt rating from AA to AA- due to potential export-control violations and governance risks.",
-     "fr": "S&P Global Ratings a abaissé la note de la dette à long terme de Nvidia de AA à AA- en raison de violations potentielles des contrôles à l'exportation et de risques de gouvernance.",
-     "ar": "خفضت وكالة S&P Global Ratings تصنيف ديون Nvidia طويلة الأجل من AA إلى AA- بسبب الانتهاكات المحتملة لمراقبة الصادرات ومخاطر الحوكمة."
-    }
-   },
-   {
     "cat": "lebanon",
-    "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1YWmxUZlI1aDNMeVRicTRDeFVINGNkaTlRS2NadE9LbXlENWNyZHhma2hvNTRzaVdrejFFTlk5UGhHNU82clNHRUU5ZEtvdG9EQ2hCdkJuTTFEMmN6bU1nSkhNdWZuTnFqSmhoMWJpS2FDUFJ2bWdrU0lMeGg?oc=5",
-    "source": "Businessnews.com.lb",
-    "date": "2026-12-22T10:52:18.000Z",
-    "img": null,
+    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPa3RLbUJkM294SkxyYVhDVV8wUVd0Um9BaE10Y2NVSUdfQkUyN2U4VG5Rd3g4U3JRenJCZkNXejR5dVREVW81LTcxS2tyRnpzVGhzZjdnWjNzb1JCZHY1YTVNSkxQYVJ4V0pJRHZvWDFIQTgydldzNEJZSG9HWl9yTWFuMkJOWHJHNl9nWTJiVHEzZUJmc1N2WVhMXzBieUhyYkRfclE0M0Y4M0hlSnl2SEdvcGV2NFFC?oc=5",
+    "source": "The Washington Post",
+    "date": "2026-12-25T18:00:00.000Z",
+    "img": "https://www.washingtonpost.com/wp-apps/imrs.php?src=https://cloudfront-us-east-1.images.arcpublishing.com/wapo/NH6OKDOYJNGD3D55W5CGEXW4AM.jpg&w=1200",
     "t": {
-     "en": "World Bank Projects Lebanon GDP Contraction Exceeding 7% in 2026",
-     "fr": "Liban : la Banque mondiale prévoit une contraction du PIB supérieure à 7 %",
-     "ar": "يتوقع البنك الدولي انكماش الناتج المحلي الإجمالي للبنان بما يتجاوز 7% في 2026"
+     "en": "Want to be more hopeful in 2027? Choose a nudge word to set the tone.",
+     "fr": "Vous voulez avoir plus d’espoir en 2027 ? Choisissez un mot d’encouragement pour donner le ton.",
+     "ar": "هل تريد أن تكون أكثر تفاؤلاً في عام 2027؟ اختر كلمة تنبيه لضبط النغمة."
     },
     "why": {
-     "en": "A World Bank report projects Lebanon's economy will shrink by more than 7% in 2026, deepening the multi-year liquidity crisis affecting domestic banks.",
-     "fr": "Un rapport de la Banque mondiale prévoit que l'économie libanaise se contractera de plus de 7 % en 2026, aggravant la crise de liquidité pluriannuelle qui touche les banques domestiques.",
-     "ar": "يتوقع تقرير للبنك الدولي أن ينكمش الاقتصاد اللبناني بأكثر من 7% في عام 2026، مما يؤدي إلى تفاقم أزمة السيولة المستمرة منذ عدة سنوات والتي تؤثر على البنوك المحلية."
+     "en": "Select a word, and we’ll share a story that brings that quality to life, as we aim to be more optimistic in 2027.",
+     "fr": "Sélectionnez un mot et nous partagerons une histoire qui donne vie à cette qualité, alors que nous visons à être plus optimistes en 2027.",
+     "ar": "اختر كلمة وسنشارك قصة تضفي الحيوية على هذه الجودة، حيث نهدف إلى أن نكون أكثر تفاؤلاً في عام 2027."
     }
    },
    {
-    "cat": "cfo",
-    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOVWVHN2ZGWElsdGxobEhiSThOTjRrZVBLdjBxMTNxejkxZHBZcVFVWDV1OGRQV1YwRVhhdGFlTUVWMnhoZGdEclZTZGJkYjlKMnIyMEw4SXl4SlREclZQU2s0SEdfakVfUkdGOVBBeGdiaFY5UFBVQzZaMmoxVndsOFJjaVVJUUsxNU9zSTdwZ0hycTR4UDc0UFY2ZktuNnlqeW1aYzlCYWhUNEJvaDlkODNycw?oc=5",
-    "source": "EcoMatin",
-    "date": "2026-12-22T16:18:04.000Z",
-    "img": "https://ecomatin.net/_next/image?url=https%3A%2F%2Fprod-backsite.ecomatin.be%2Fwp-content%2Fuploads%2F2026%2F12%2Fcloture-emprunt-obligataire-vert-fmct-baie-des-rois-exca.jpg&w=1200&q=75",
+    "cat": "tech",
+    "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9qcnBJc3R6aTF1dzNRSGVhcWFvX0V0OWhhX0xyQ01kZWlDTVcwVlNieTZmclVnTFdlQ3ZvN3BrWXpvYWswblM3MXgtcjVTZ3ZpNElDSWxXZ2pNT0pudFhv0gFkQVVfeXFMTmsyNjFNcTFhdWtVamhZR1NxYjh3YWpPYW9GU21URk1SaUczVmh1Q0s5b0xjdFJPQUxiYzRJS3c3VGlQS1RJS25YVWZVNjIyc2x2THkteXVidU12SHZ1TlJmOTk4YQ?oc=5",
+    "source": "BBC",
+    "date": "2026-12-25T13:03:11.000Z",
+    "img": "https://ichef.bbci.co.uk/news/1200/branded_afrique/a38e/live/7bffbb50-ff80-11f1-83aa-1be806eb3ef7.png",
     "t": {
-     "en": "Gabon's FMCT Raises 12.2 Billion FCFA in Landmark Green Bond",
-     "fr": "Gabon : FMCT lève 12,2 milliards FCFA par emprunt obligataire vert",
-     "ar": "معاهدة وقف إنتاج المواد الانشطارية في غابون تجمع 12.2 مليار فرنك أفريقي من السندات الخضراء التاريخية"
+     "en": "South Korea's 'Divorce of the Century' Ends in US$700 Million Settlement",
+     "fr": "Le « divorce du siècle » en Corée du Sud s'achève sur un accord de 700 millions de dollars américains",
+     "ar": "\"طلاق القرن\" في كوريا الجنوبية ينتهي بتسوية بقيمة 700 مليون دولار أمريكي"
     },
     "why": {
-     "en": "Gabon's Façade Maritime du Champ Triomphal secured 12.2 billion FCFA in an oversubscribed maiden green bond issuance on the regional debt market.",
-     "fr": "La Façade Maritime du Champ Triomphal du Gabon a levé 12,2 milliards de FCFA lors d'une première émission d'obligations vertes surévaluée sur le marché régional de la dette.",
-     "ar": "حصلت واجهة Maritime du Champ Triomphal في الجابون على 12.2 مليار فرنك أفريقي في أول إصدار لسندات خضراء تجاوزت الاكتتاب فيها في سوق الديون الإقليمية."
+     "en": "This court decision ends a nine-year legal battle between the president of the SK group and his ex-wife.",
+     "fr": "Cette décision de justice met fin à une bataille juridique de neuf ans entre le président du groupe SK et son ex-épouse.",
+     "ar": "ينهي قرار المحكمة هذا معركة قانونية استمرت تسع سنوات بين رئيس مجموعة SK وزوجته السابقة."
     }
    },
    {
     "cat": "congo",
-    "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQNnI2ZENnUUJiMFBHUk5Eb0JlWTFNMEdfNU9wS21YbDRRSVdsZUw1bkZCclRuRDhOUDVmNzlfMkFMZnJ0T05tTkswdjZpeUtCVE1qVlpWZ3JJeDdYaWFyczltOHRJeGdMZmtsRm0yeUdNbFl6bzNSemozem1jTkxUVzU2Y0JhLUotRjhfUUU4YWxtUVd6V3RWSXFYV05CWGNYUW1uN1pldWFxX0hsc2pNQTlwMGdjeFZBa3I4Q2tyRWlZWlVjYzNXdktEMGUyUXY4NWtFbQ?oc=5",
-    "source": "Sika Finance",
-    "date": "2026-12-24T17:53:30.000Z",
-    "img": "https://www.sikafinance.com/i/info/b/BRVMC0_9b3eb254-b797-477c-98ee-9e2bff8b787c_b.jpg",
+    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQX3dydDMxeVVzYmFadzNiaENGMTh4ZEk2Sk1RbXB2cjd3X2dzbG8zdjR0azVNT1E0TDc0S09ZVS14STFQWTRpNFhrblV2d0JHMW9MYnpqWlNtUFVWMlpwZWltdWQzYjV6OHk2dElob1BxZmlsSmJza0FUZGNGYUg1M185cmpMNjlYQUxHTFNNakd1OEpUZEZmRUxtZVNpU09STy1tV08ycVR0cURUODhwcEVhemcxdw?oc=5",
+    "source": "Financial Afrik",
+    "date": "2026-12-25T11:09:13.000Z",
+    "img": "https://www.financialafrik.com/wp-content/uploads/2026/12/ve19_GIC.jpg",
     "t": {
-     "en": "Congo: machines, stocks and receivables can now be mobilized to facilitate access to credit for SMEs",
-     "fr": "Congo : machines, stocks et créances désormais mobilisables pour faciliter l’accès des PME au crédit",
-     "ar": "الكونغو: يمكن الآن تعبئة الآلات والأرصدة والمستحقات لتسهيل حصول الشركات الصغيرة والمتوسطة على الائتمان"
+     "en": "Cameroon: GIC Rating reveals its BB+ and BB ratings, negative outlook",
+     "fr": "Cameroun : GIC Rating dévoile ses notes BB+ et BB, perspective négative",
+     "ar": "الكاميرون: كشف تصنيف GIC عن تصنيفاته BB+ وBB، ونظرة مستقبلية سلبية"
     },
     "why": {
-     "en": "Small and medium-sized enterprises in the Republic of Congo can now mobilize equipment, vehicles, stocks, or receivables to facilitate access to bank credit.",
-     "fr": "Les petites et moyennes entreprises en République du Congo peuvent désormais mobiliser leurs équipements, véhicules, stocks ou créances pour faciliter l'accès au crédit bancaire.",
-     "ar": "وبوسع الشركات الصغيرة والمتوسطة الحجم في جمهورية الكونغو الآن أن تقوم بتعبئة المعدات، أو المركبات، أو المخزونات، أو المستحقات لتسهيل الوصول إلى الائتمان المصرفي."
+     "en": "GIC Rating presents its first sovereign rating of Cameroon, BB+ in local currency, BB in foreign currencies and negative outlook.",
+     "fr": "GIC Rating présente sa première notation souveraine du Cameroun, BB+ en monnaie locale, BB en devises et perspective négative.",
+     "ar": "تقدم مؤسسة GIC للتصنيف الائتماني أول تصنيف سيادي للكاميرون، BB+ بالعملة المحلية، وBB بالعملات الأجنبية مع توقعات سلبية."
     }
    },
    {
     "cat": "bev",
-    "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPN29Kb241dXBiZ093S091SFFTY0c3dVdTV0hlUXhWVnM4YkpvbGdneVhlTXotTzlNZTJSdkZiOEg4SFhtNEtSOG96RmZKcUJQdDNoSGFINHN3M3g5LVZSVWY4aExTckJpVWJfVDlsSzVNamVIMmlIZEU1ZmVLWTRvZHh1czRFYTdnQklQUEY2cnFjdERSeldSOXdoZlZaQkx1UXFTdkNPUjFYcjRDaU0zc0xVN21GcW8yUk0wMGNEV2dhelFVTnNYUFdDVUJNM0JMX1E?oc=5",
-    "source": "Business Insider Africa",
-    "date": "2026-12-23T09:49:35.000Z",
-    "img": "https://www.bing.com/th?id=ONUT.fbUc-yqoeLhHMjlHI7XyCw&pid=News&w=900&h=1200&c=7&rs=1",
+    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNNE9xVkx5dzJobWNtajJlOXZpYnhhSUtjU2tfeHpOejNPZE12VkxVUGJfMVFrN2l0MGdISHNoWkRTUTR2cWNkNlVaREhtQ18yZ1M3eTl6dWNqZlNMRFdma1g2RG9CTzlOcFpoNnRCRUdNUEc4bDcxOV81SDF3VUs5aXgxalRjZjdRR015bUNoalRpSkhpOTZhWmRNOGRCTFNsUHNWazhLZW9wZEtrTENweHNtOS0?oc=5",
+    "source": "Louisville Public Media",
+    "date": "2026-12-25T09:00:00.000Z",
+    "img": "https://www.bing.com/th?id=ONUT.FG3aSPA8625DXY7Kxvol2g&pid=News&w=900&h=1200&c=7&rs=1",
     "t": {
-     "en": "Diageo delays $3 billion African brewing divestment to Asahi following Kenyan court injunction",
-     "fr": "Diageo reporte à 2027 la cession d'actifs africains à Asahi pour 3 milliards de dollars",
-     "ar": "دياجيو تؤجل سحب استثماراتها في قطاع التخمير الأفريقي بقيمة 3 مليارات دولار إلى أساهي بعد أمر قضائي من المحكمة الكينية"
+     "en": "Sugar market forecasts price hikes, leaving candy customers with a bitter taste",
+     "fr": "Le marché du sucre prévoit des hausses de prix, laissant un goût amer aux clients des bonbons",
+     "ar": "ويتوقع سوق السكر ارتفاع الأسعار، مما يترك عملاء الحلوى بطعم مرير"
     },
     "why": {
-     "en": "Diageo delayed the completion of its $3 billion sale of a stake in East African Breweries to Asahi into 2027 amid Kenyan court proceedings.",
-     "fr": "Diageo a reporté à 2027 la finalisation de sa vente de 3 milliards de dollars d'une participation dans East African Breweries à Asahi en raison de procédures judiciaires kényanes.",
-     "ar": "أجلت شركة Diageo استكمال بيع حصتها في شركة East African Breweries بقيمة 3 مليارات دولار إلى Asahi حتى عام 2027 وسط إجراءات المحكمة الكينية."
+     "en": "",
+     "fr": "",
+     "ar": "."
+    }
+   },
+   {
+    "cat": "tech",
+    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPREtjZWZVQmliNVRSbTRBaWlLUHFtYWhqRnZJQWlZUW9OLVBDNTRhdjdMUzllZXJvOFF3MUY0VnpLWUhNNURWa1R0bGpNQTdBWlVFbE05Z1BVNnl5Z1NRSENGaGhyX2xOaUlESGp0ZFZsQmFUVmgwRlRFM3FtS0JTRldKSDZDODVsNU9yVDZvM1AtSW1PRWM5NmtrSEpBRmN6UVZ0azZCaENSV2oxLVZwajVB?oc=5",
+    "source": "Bloomberg.com",
+    "date": "2026-12-25T04:32:54.000Z",
+    "img": null,
+    "t": {
+     "en": "Google Bets Big on Chips With Search Revenue Under Pressure",
+     "fr": "Google mise gros sur les puces alors que les revenus de recherche sont sous pression",
+     "ar": "جوجل تراهن بشكل كبير على الرقائق مع تعرض إيرادات البحث للضغط"
+    },
+    "why": {
+     "en": "",
+     "fr": "",
+     "ar": "."
     }
    }
   ],
@@ -15655,11 +15650,7 @@
     "dp": 0
    }
   ],
-  "takeaway": {
-   "en": "Global tech scrutiny and credit downgrades intersected with significant regional financing developments and corporate transactions across Africa.",
-   "fr": "La surveillance mondiale de la tech et les dégradations de crédit se sont croisées avec des développements de financement régional majeurs et des transactions d'entreprises à travers l'Afrique.",
-   "ar": "وتقاطع التدقيق التكنولوجي العالمي وخفض التصنيف الائتماني مع تطورات تمويل إقليمية كبيرة ومعاملات الشركات في جميع أنحاء أفريقيا."
-  },
+  "takeaway": null,
   "beac": {
    "value": 4.5,
    "unit": "%",
@@ -15932,11 +15923,11 @@
    "img": "https://imgproxy.divecdn.com/OSlvrRObpdD4N7RKIHaez6PfTiLlGtkjvahLzCoKtL4/g:ce/rs:fit:770:435/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy0yMTQ4OTk4NzQyLmpwZw==.webp",
    "ai": {
     "en": {
-     "why": "To demonstrate measurable results from AI, CFOs must document pain points, set goals, and time current workflows before launching any tools. Establishing this baseline is essential to proving the actual impact of your initiatives."
+     "why": "A CFO in Brazzaville can learn that successfully measuring AI's impact requires documenting pain points, setting goals, and timing current workflows before launching any new tools. Without establishing this baseline upfront, finance leaders cannot prove measurable results."
     },
     "fr": {
-     "title": "Mesurer l'impact de l'IA en finance commence par une base de référence",
-     "why": "Pour démontrer des résultats mesurables grâce à l'IA, les DAF doivent documenter les points de douleur, fixer des objectifs et chronométrer les flux de travail actuels avant le lancement. Cette base de référence est indispensable pour prouver le succès de leurs projets."
+     "title": "Mesurer l'impact de l'IA en finance commence par une référence",
+     "why": "Un directeur financier à Brazzaville peut apprendre que pour mesurer efficacement l'impact de l'IA, il est nécessaire de documenter les points de friction, de fixer des objectifs et de chronométrer les flux de travail actuels avant tout lancement. Sans cette référence initiale, il est impossible de démontrer des résultats mesurables."
     }
    },
    "t": {
@@ -15974,6 +15965,19 @@
     }
    },
    {
+    "title": "- MIT Sloan Management Review",
+    "source": "MIT Sloan Management Review",
+    "lang": "en",
+    "paywall": false,
+    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQdWstcUpiazVUNzF0TjZGR2xZVUsyTElJeDkzY0xmX19tUkNLT2ZEX0c3eERMNDQzWjJQR1B0MlFmSTZjMks3UEEyVUlpejZnQ1U0MHJCQUl4c3o2cldkZXdvbDVkTHQ0UklGU0w4dWJ4dHBsSG90WEtrVl9ScnBVM2hRZ2d1QUVUZUtsVHUxN1lCeXVFOVVoSnZRaFhnNTQtVGItUmNJemhVMjQ?oc=5",
+    "date": "2026-12-25T07:31:48.000Z",
+    "t": {
+     "en": "- MIT Sloan Management Review",
+     "fr": "- Revue de gestion du MIT Sloan",
+     "ar": "- مراجعة إدارة معهد ماساتشوستس للتكنولوجيا سلون"
+    }
+   },
+   {
     "title": "Manager | Record to Report | Bengaluru Eco space | Finance Transformation | Finance Operate",
     "source": "Deloitte Insights",
     "lang": "en",
@@ -15998,20 +16002,7 @@
     "t": {
      "en": "Fed’s inflation gauge rises to three-year high, odds of rate hike grow",
      "fr": "L’indicateur d’inflation de la Fed atteint son plus haut niveau depuis trois ans et les chances d’une hausse des taux augmentent",
-     "ar": "ارتفع مقياس التضخم في بنك الاحتياطي الفيدرالي إلى أعلى مستوى له منذ ثلاث سنوات، وتزايدت احتمالات رفع أسعار الفائدة"
-    }
-   },
-   {
-    "title": "Global Practice Management Senior Director - Public Sector in London, United Kingdom | ビジネスオペレーション at BCG",
-    "source": "BCG",
-    "lang": "en",
-    "paywall": false,
-    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQSXFlVWZFZk5aRnVRNjV6Qm9JeXdCVWlEZnNHR0JJZzlUaUdZX3VXbkEwNnVXUGNDWEFndDU3dk52V1E4MUFyRmMwaUVEaGxIWmNzVGl0N1pqaWlmNlRDaGVGWVp0VUZ5VDhTWWY3eU5EcUdXYXRoQ0x2VHZlSlhCMzVhT1phSmFnOW8yaHQweU9VQ1hlT19vQmZNalc?oc=5",
-    "date": "2026-12-24T17:37:34.000Z",
-    "t": {
-     "en": "Global Practice Management Senior Director - Public Sector in London, United Kingdom | ビジネスオペレーション at BCG",
-     "fr": "Directeur principal de la gestion des pratiques mondiales - Secteur public à Londres, Royaume-Uni | ビジネスオペレーション au BCG",
-     "ar": "مدير أول لإدارة الممارسات العالمية - القطاع العام في لندن، المملكة المتحدة | اتصل بنا في BCG"
+     "ar": "ارتفع مقياس التضخم لدى بنك الاحتياطي الفيدرالي إلى أعلى مستوى له منذ ثلاث سنوات، وتزايدت احتمالات رفع أسعار الفائدة"
     }
    },
    {
@@ -16036,7 +16027,6 @@
     "paywall": false,
     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPVnZPbTd0djV3YUcyVHcySk1UdHo2cXliYjRrRURFVGtSLXVXSkFPQ2VEaUcxQkpyQVNJaGZWQnNHR2pVTVRUUlEtU2s5NEdwdnNVVVVTVm1uVVNSalhqSGRyVUEyeFhDRUNidWNqVUQ5QmFqa09UNC11UzdISkRPclFlYnV3cjZZcjBqOUdvVGNwQ2gtTlNLaGlScXROSkpBZXE2bHAtREpoZw?oc=5",
     "date": "2026-12-21T11:06:58.000Z",
-    "img": "https://www.bing.com/th?id=ONUT.wpJ_3nE0vKeFZfcQhkIbgA&pid=News&w=900&h=1200&c=7&rs=1",
     "t": {
      "en": "Rising Debt Continues to Push Up Long-Term Interest Rates",
      "fr": "La hausse de la dette continue de faire monter les taux d’intérêt à long terme",
@@ -16222,7 +16212,7 @@
    "source": "Yahoo Finance Australia",
    "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBpcC12X2p6dFA4aE9zQVlEOUdOUXUwZndLSW5pTnR6UWlqZkU5TmIwQTh5d1ktNHEwbm42Y0hrNlUzcm9wN0dYdEJwajlYR25SLVE?oc=5",
    "date": "2026-12-24T16:06:58.000Z",
-   "score": 1.8,
+   "score": 1.7,
    "desc": "On September 22, UBS cut its price target on UiPath, Inc. (NYSE:PATH) from $19 to $15 and kept its Neutral rating on the stock. This update comes after the company's investor day and investor ...",
    "t": {
     "en": "UiPath, Inc. (PATH) stock price, news, quote and history",
@@ -16335,28 +16325,7 @@
    }
   },
   {
-   "id": "n6-2026-12-23",
-   "cat": "africa",
-   "lang": "fr",
-   "title": "Sénégal – Programme FMI : l'APBEF-SN salue un « tournant » et réaffirme le soutien du secteur bancaire",
-   "source": "Financial Afrik",
-   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQUGFsZ0lfdjdZaTdSVzR6V0VLaURHWl93VUpHUk5yR1VsZVRuUlBPYWhveEZyaGZiQ296MUx4LTktVmhGZDk1N2Rzd05lR1QxRkR0VzVaaXp0UVJJXy03LWJYZG9qSnFyWXQ0VW50MDdPWGpuX3FHRzM4S0t1b2xyMll2X0lwOUZhb1Z5R0kyTGxuVENjZU5IMTBKRUhUWS1rdlVHMjI1NndTbzRSbGFvV18xTS0xY2IxX1N5dzN4dVRFdjRLNk52Z0FhT2N0MXhTYkE?oc=5",
-   "date": "2026-12-23T23:10:08.000Z",
-   "score": 2.6,
-   "img": "https://www.financialafrik.com/wp-content/uploads/2026/12/IMG_7729-1200x675.jpeg",
-   "t": {
-    "fr": "Sénégal – Programme FMI : l'APBEF-SN salue un « tournant » et réaffirme le soutien du secteur bancaire",
-    "en": "Senegal – IMF Program: APBEF-SN welcomes a “turning point” and reaffirms the support of the banking sector",
-    "ar": "السنغال - برنامج صندوق النقد الدولي: APBEF-SN يرحب بـ \"نقطة التحول\" ويؤكد مجددًا دعم القطاع المصرفي"
-   },
-   "d": {
-    "fr": "À la suite de l'approbation par le Conseil d'administration du Fonds monétaire international (FMI) du nouveau programme économique et financier du Sénégal ...",
-    "en": "Following the approval by the Executive Board of the International Monetary Fund (IMF) of Senegal's new economic and financial program...",
-    "ar": "بعد موافقة المجلس التنفيذي لصندوق النقد الدولي على البرنامج الاقتصادي والمالي الجديد للسنغال..."
-   }
-  },
-  {
-   "id": "n7-2026-12-25",
+   "id": "n6-2026-12-25",
    "cat": "africa",
    "lang": "fr",
    "title": "Côte d’Ivoire : le chiffre d’affaires de l’industrie progresse de 19,5 % en septembre 2026",
@@ -16372,7 +16341,7 @@
    }
   },
   {
-   "id": "n8-2026-12-24",
+   "id": "n7-2026-12-24",
    "cat": "congo",
    "lang": "fr",
    "title": "Note circulaire n° 1700/MFBPP-CAB relative à l'usage du NIU",
@@ -16388,7 +16357,7 @@
    }
   },
   {
-   "id": "n9-2026-12-24",
+   "id": "n8-2026-12-24",
    "cat": "congo",
    "lang": "fr",
    "title": "Bulletin statistique de la dette - 3ème trimestre 2026",
@@ -16404,7 +16373,7 @@
    }
   },
   {
-   "id": "n10-2026-12-24",
+   "id": "n9-2026-12-24",
    "cat": "congo",
    "lang": "fr",
    "title": "Projet Hiswaca : le budget de l’exercice 2027 fixé à 14 milliards FCFA",
@@ -16426,7 +16395,7 @@
    }
   },
   {
-   "id": "n11-2026-12-24",
+   "id": "n10-2026-12-24",
    "cat": "congo",
    "lang": "fr",
    "title": "CEMAC, la COBAC renforce son dispositif de protection des consommateurs des services bancaires",
@@ -16448,7 +16417,7 @@
    }
   },
   {
-   "id": "n12-2026-12-21",
+   "id": "n11-2026-12-21",
    "cat": "congo",
    "lang": "fr",
    "title": "TOFE au 30.09.2026",
@@ -16464,7 +16433,7 @@
    }
   },
   {
-   "id": "n13-2026-12-18",
+   "id": "n12-2026-12-18",
    "cat": "congo",
    "lang": "fr",
    "title": "Communiqué de presse du Conseil d'administration de la BEAC - session ordinaire du 15 décembre 2026",
@@ -16480,7 +16449,7 @@
    }
   },
   {
-   "id": "n14-2026-12-24",
+   "id": "n13-2026-12-24",
    "cat": "africa",
    "lang": "fr",
    "title": "Sénégal : après le FMI et la Banque mondiale, la BAD fait pleuvoir 300 millions d’euros",
@@ -16501,7 +16470,7 @@
    }
   },
   {
-   "id": "n15-2026-12-25",
+   "id": "n14-2026-12-25",
    "cat": "markets",
    "lang": "en",
    "title": "Watch Everybody’s Business: In a Year of Runaway Inflation, Oil Prices Cool",
@@ -16516,7 +16485,7 @@
    }
   },
   {
-   "id": "n16-2026-12-24",
+   "id": "n15-2026-12-24",
    "cat": "markets",
    "lang": "en",
    "title": "Gold Holds Gain as Inflation Data Offers Clues to Fed Rate Path",
@@ -16537,7 +16506,7 @@
    }
   },
   {
-   "id": "n17-2026-12-25",
+   "id": "n16-2026-12-25",
    "cat": "markets",
    "lang": "en",
    "title": "The Global Oil Shock That Wasn’t",
@@ -16552,7 +16521,7 @@
    }
   },
   {
-   "id": "n18-2026-12-25",
+   "id": "n17-2026-12-25",
    "cat": "markets",
    "lang": "en",
    "title": "Canadian oil producers eye growth in 2027 despite forecasts of lower crude prices",
@@ -16568,7 +16537,7 @@
    }
   },
   {
-   "id": "n19-2026-12-25",
+   "id": "n18-2026-12-25",
    "cat": "markets",
    "lang": "en",
    "title": "Oil Prices Steady At $90 As Brent Eyes 48% Annual Gain",
@@ -16589,7 +16558,7 @@
    }
   },
   {
-   "id": "n20-2026-12-25",
+   "id": "n19-2026-12-25",
    "cat": "markets",
    "lang": "en",
    "title": "Brent crude oil price on Dec 28, 2026 at 5:00 PM EST",
@@ -16605,7 +16574,7 @@
    }
   },
   {
-   "id": "n21-2026-12-25",
+   "id": "n20-2026-12-25",
    "cat": "bev",
    "lang": "en",
    "title": "PepsiCo India unveils campaign, plans ₹5,700 crore investment",
@@ -16620,7 +16589,7 @@
    }
   },
   {
-   "id": "n22-2026-12-25",
+   "id": "n21-2026-12-25",
    "cat": "bev",
    "lang": "en",
    "title": "Sugar market forecasts price hikes, leaving candy customers with a bitter taste",
@@ -16636,7 +16605,7 @@
    }
   },
   {
-   "id": "n23-2026-12-24",
+   "id": "n22-2026-12-24",
    "cat": "bev",
    "lang": "en",
    "title": "India: rPET prices firm amid high bottle bale prices as crude, virgin PET gains lift sentiment",
@@ -16651,14 +16620,14 @@
    }
   },
   {
-   "id": "n24-2026-12-24",
+   "id": "n23-2026-12-24",
    "cat": "bev",
    "lang": "en",
    "title": "Coca-Cola Europacific Partners: The Price Of Growth Is Getting Steep (CCEP)",
    "source": "Seeking Alpha",
    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNYTFhOUVGcVYwVW4tWWhCYlRPVXgtXzJ0bzhqeTEwaU9Na2FlQmVMc3c2eWJBczJDam55d1VSSzFtRjhKeGJGaUk2MDg1dThiTUFjUzVKX2tXM0V6VjRHRTNPRjV1XzRnVVJ0OFVZWDNfUGZhWWQ0blhGWVZYNnQ0a0ZPaDVrUlhGUTRNS1V1X19Tc05YMTVpMFVIX3BwaDBuWVFMOHJpU2IwWHBG?oc=5",
    "date": "2026-12-24T13:48:00.000Z",
-   "score": 1.7,
+   "score": 1.6,
    "img": "https://www.bing.com/th?id=ONUT.IKN0uM3OcQ8YU4K0faTS3A&pid=News&w=900&h=1200&c=7&rs=1",
    "t": {
     "en": "Coca-Cola Europacific Partners: The Price Of Growth Is Getting Steep (CCEP)",
@@ -16672,7 +16641,7 @@
    }
   },
   {
-   "id": "n25-2026-12-24",
+   "id": "n24-2026-12-24",
    "cat": "cfo",
    "lang": "fr",
    "title": "Le Congo lance un nouveau mécanisme pour faciliter l'accès des PME au crédit bancaire",
@@ -16690,6 +16659,22 @@
     "fr": "Avec le lancement du Répertoire national des sûretés mobilières, Brazzaville entend diversifier les garanties acceptées par les banques. Cette ...",
     "en": "With the launch of the National Directory of Personal Property Securities, Brazzaville intends to diversify the guarantees accepted by banks. This...",
     "ar": "ومع إطلاق الدليل الوطني لأوراق الملكية الشخصية، تعتزم برازافيل تنويع الضمانات التي تقبلها البنوك. هذا..."
+   }
+  },
+  {
+   "id": "n25-2026-12-25",
+   "cat": "cfo",
+   "lang": "en",
+   "title": "The Case For Moving Your Best Finance Employee Into a New Role",
+   "source": "WSJ",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPcHQxZFFfc21OYTZBd0lnZ3VtcWdWZEsyOVg1Q2RuVUpBU082cTlQMTcxWWJUcWpoUTlEWE4tbFJNalM5eDR2bHlTV3BCOFB3bDF5TG9WTjhQdl8yeFJDc0pGLTFNWHlldnQ0THRkWVZCM2FyUVlNWDFzNjVPcVV1X3NNMmJNR0tSamxoZ1VVek5KQWRCclRzbTE0UU9PTnlSTTJJNlR3?oc=5",
+   "date": "2026-12-25T19:31:22.000Z",
+   "score": 2.5,
+   "img": "https://www.bing.com/th?id=ONUT.C4NGw3vDZ9Q8hZm1apf9Xg&pid=News&w=900&h=1200&c=7&rs=1",
+   "t": {
+    "en": "The Case For Moving Your Best Finance Employee Into a New Role",
+    "fr": "Les arguments en faveur du transfert de votre meilleur employé financier vers un nouveau rôle",
+    "ar": "الحجة لنقل أفضل موظف مالي لديك إلى دور جديد"
    }
   },
   {
@@ -16714,7 +16699,7 @@
    }
   },
   {
-   "id": "n25-2026-12-25",
+   "id": "n27-2026-12-25",
    "cat": "cfo",
    "lang": "en",
    "title": "Premium Cash Management F (0P0001R31X.TO) interactive stock chart",
@@ -16729,49 +16714,22 @@
    }
   },
   {
-   "id": "n26-2026-12-24",
+   "id": "n28-2026-12-25",
    "cat": "cfo",
-   "lang": "fr",
-   "title": "UEMOA : le Togo parmi les pays où les collectivités empruntent le moins aux banques",
-   "source": "Togo First",
-   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQVEdyQkloQmVTU091R09senN6ZWZoNjZnNlB2TWdlellFR0dDNlJwTVluQ2xxdzdDbUxrSzZsbHVIQjVhTThoN2plYl9Bem0wR3kzc2YxQm9pVVpqakg2VDRyWU16SVJuZHV1OS1QaGJ3TUVXQktoWlJnajJnUFF5M3FQaVZRb3FyOW5JQTFBb3dIaVRHeEhOczVmNGx1dlNDVXVsODBRMWR4U3ZlX2hhN0l1ZG5sUEpKNkFvdUVtS2xzTURfUVhr?oc=5",
-   "date": "2026-12-24T08:15:00.000Z",
-   "score": 1.5,
-   "img": "https://www.togofirst.com/media/k2/items/cache/e422aa830dac85e2d5ca8905078e01f2_L.jpg",
+   "lang": "en",
+   "title": "Rajiv Reddy Starts New Role as Vice President, CFO Process Automation at Honeywell Technologies",
+   "source": "https://hrtoday.in/",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQR1ZZUjBWemFlWWRSM1JURzJWcTFxdDlMUS1ZTTBHMFlFV1c5OVBkNm1vM09PUWo1MG9ub05VWmc0T3M0X1p0Rlc2YU5udjMwMFZWSGFDcXlRV3U3Y2szME84QjRTZlhZVU9LcUxqQ1lHX2YzdnJUQkY0QlJma2lRZ2JhcTNEcXNhZ2NNaktDNGk2T052ZWRkdTlZajB1UllpcXZuZ1h6TDJ5U3JlRldBX0tyREg?oc=5",
+   "date": "2026-12-25T10:03:06.000Z",
+   "score": 1.7,
    "t": {
-    "fr": "UEMOA : le Togo parmi les pays où les collectivités empruntent le moins aux banques",
-    "en": "UEMOA: Togo among the countries where communities borrow the least from banks",
-    "ar": "الاتحاد الاقتصادي والنقدي لغرب أفريقيا: توغو من بين البلدان التي تقترض فيها المجتمعات الأقل من البنوك"
-   },
-   "d": {
-    "fr": "Les administrations locales togolaises avaient un encours de crédit bancaire de 500 millions FCFA à fin septembre 2026, selon les statistiques de la B...",
-    "en": "Togolese local administrations had outstanding bank credit of 500 million FCFA at the end of September 2026, according to statistics from the Bank...",
-    "ar": "كان لدى الإدارات المحلية في توغو ائتمان مصرفي مستحق بقيمة 500 مليون فرنك أفريقي في نهاية سبتمبر 2026، وفقًا لإحصائيات البنك..."
+    "en": "Rajiv Reddy Starts New Role as Vice President, CFO Process Automation at Honeywell Technologies",
+    "fr": "Rajiv Reddy assume un nouveau rôle en tant que vice-président, CFO Process Automation chez Honeywell Technologies",
+    "ar": "يبدأ راجيف ريدي دورًا جديدًا كنائب الرئيس، المدير المالي لأتمتة العمليات في شركة Honeywell Technologies"
    }
   },
   {
    "id": "n29-2026-12-25",
-   "cat": "lebanon",
-   "title": "Want to be more hopeful in 2027? Choose a nudge word to set the tone.",
-   "source": "The Washington Post",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPa3RLbUJkM294SkxyYVhDVV8wUVd0Um9BaE10Y2NVSUdfQkUyN2U4VG5Rd3g4U3JRenJCZkNXejR5dVREVW81LTcxS2tyRnpzVGhzZjdnWjNzb1JCZHY1YTVNSkxQYVJ4V0pJRHZvWDFIQTgydldzNEJZSG9HWl9yTWFuMkJOWHJHNl9nWTJiVHEzZUJmc1N2WVhMXzBieUhyYkRfclE0M0Y4M0hlSnl2SEdvcGV2NFFC?oc=5",
-   "date": "2026-12-25T18:00:00.000Z",
-   "score": 1,
-   "desc": "Select a word, and we’ll share a story that brings that quality to life, as we aim to be more optimistic in 2027.",
-   "img": "https://www.washingtonpost.com/wp-apps/imrs.php?src=https://cloudfront-us-east-1.images.arcpublishing.com/wapo/NH6OKDOYJNGD3D55W5CGEXW4AM.jpg&w=1200",
-   "t": {
-    "en": "Want to be more hopeful in 2027? Choose a nudge word to set the tone.",
-    "fr": "Vous voulez avoir plus d’espoir en 2027 ? Choisissez un mot d’encouragement pour donner le ton.",
-    "ar": "هل تريد أن تكون أكثر تفاؤلاً في عام 2027؟ اختر كلمة تنبيه لضبط النغمة."
-   },
-   "d": {
-    "en": "Select a word, and we’ll share a story that brings that quality to life, as we aim to be more optimistic in 2027.",
-    "fr": "Sélectionnez un mot et nous partagerons une histoire qui donne vie à cette qualité, alors que nous visons à être plus optimistes en 2027.",
-    "ar": "اختر كلمة وسنشارك قصة تضفي الحيوية على هذه الجودة، حيث نهدف إلى أن نكون أكثر تفاؤلاً في عام 2027."
-   }
-  },
-  {
-   "id": "n30-2026-12-25",
    "cat": "lebanon",
    "title": "Goblins to Go Into Lendel Thomas Classic After Wins",
    "source": "NewsBreak: Local News & Alerts",
@@ -16785,58 +16743,21 @@
    }
   },
   {
-   "id": "n31-2026-12-25",
+   "id": "n30-2026-12-25",
    "cat": "lebanon",
-   "title": "The Man with the Bag, undefined",
-   "source": "Flicks.com.au",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1Pc3MtUnRBVHRXbWN6d1NkMGgyZnE4WFUtaVd5a0hjb2FHem1RaGZtdE9YRWZ3Vmx5MjBOaHVnX215WW1tTzRvSnJWTkFnYWpuaVNMcjROeFdTTFhnRVNLWGdkSExKZlY2ZHJhQ1pB?oc=5",
-   "date": "2026-12-25T05:22:50.000Z",
+   "title": "Elfin Forest air quality map",
+   "source": "IQAir",
+   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5OSDRmNURucVVUSS1aWTF5U0o4UkhOZ3RIQjNzMElraDhqQk80R1BPLUJmX2piOXRmMDduR1RBVy1JZnBUTHlxazVmUmRTLVRFWmM3RzdfT0FWZWdpT0tpcFFmMnFMUldWcVIwc3lKTHNsV192SlY0?oc=5",
+   "date": "2026-12-25T04:26:35.000Z",
    "score": 0.9,
    "t": {
-    "en": "The Man with the Bag, undefined",
-    "fr": "L'homme au sac, undefined",
-    "ar": "الرجل ذو الحقيبة، غير محدد"
+    "en": "Elfin Forest air quality map",
+    "fr": "Carte de la qualité de l’air à Elfin Forest",
+    "ar": "خريطة جودة الهواء في غابة إلفين"
    }
   },
   {
-   "id": "n32-2026-12-25",
-   "cat": "tech",
-   "lang": "fr",
-   "title": "Le « divorce du siècle » en Corée du Sud s'achève sur un accord de 700 millions de dollars américains",
-   "source": "BBC",
-   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9qcnBJc3R6aTF1dzNRSGVhcWFvX0V0OWhhX0xyQ01kZWlDTVcwVlNieTZmclVnTFdlQ3ZvN3BrWXpvYWswblM3MXgtcjVTZ3ZpNElDSWxXZ2pNT0pudFhv0gFkQVVfeXFMTmsyNjFNcTFhdWtVamhZR1NxYjh3YWpPYW9GU21URk1SaUczVmh1Q0s5b0xjdFJPQUxiYzRJS3c3VGlQS1RJS25YVWZVNjIyc2x2THkteXVidU12SHZ1TlJmOTk4YQ?oc=5",
-   "date": "2026-12-25T13:03:11.000Z",
-   "score": 3.5,
-   "img": "https://ichef.bbci.co.uk/news/1200/branded_afrique/a38e/live/7bffbb50-ff80-11f1-83aa-1be806eb3ef7.png",
-   "t": {
-    "fr": "Le « divorce du siècle » en Corée du Sud s'achève sur un accord de 700 millions de dollars américains",
-    "en": "South Korea's 'Divorce of the Century' Ends in US$700 Million Settlement",
-    "ar": "\"طلاق القرن\" في كوريا الجنوبية ينتهي بتسوية بقيمة 700 مليون دولار أمريكي"
-   },
-   "d": {
-    "fr": "Cette décision de justice met fin à une bataille juridique de neuf ans entre le président du groupe SK et son ex-épouse.",
-    "en": "This court decision ends a nine-year legal battle between the president of the SK group and his ex-wife.",
-    "ar": "ينهي قرار المحكمة هذا معركة قانونية استمرت تسع سنوات بين رئيس مجموعة SK وزوجته السابقة."
-   }
-  },
-  {
-   "id": "n33-2026-12-25",
-   "cat": "tech",
-   "lang": "en",
-   "title": "They Ordered Google’s Pricey Smartphones. They Got Empty Packages Instead.",
-   "source": "WSJ",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQSW53VHBXYjNHdjRaQXBBLVdOei1acDAxNWF0Y0ZiLTFhYWdxRjFDOGc3UHZsSWgtRjNpekhET21oSVVxRlJOWWtmNFhxb0U5MGI1eGw5NGxhZXlBMXRiSXhmR0d4c2JVai1VSzRDME1CZ01hdXFsWjZlWUdVcFFXa09iMTdVa2R6MDhETmY4NlMwY2t2OVhNMDdWZ2dMNXpPWUJhbjY5ZWlCd0hfSm5BMHA0aFFTT0hnTXFz?oc=5",
-   "date": "2026-12-25T16:02:16.000Z",
-   "score": 2.5,
-   "img": "https://www.bing.com/th?id=ONUT.cTMbgblaj7Jhljr4NLcc_w&pid=News&w=900&h=1200&c=7&rs=1",
-   "t": {
-    "en": "They Ordered Google’s Pricey Smartphones. They Got Empty Packages Instead.",
-    "fr": "Ils ont commandé les smartphones coûteux de Google. Ils ont plutôt reçu des colis vides.",
-    "ar": "لقد طلبوا هواتف Google الذكية باهظة الثمن. لقد حصلوا على حزم فارغة بدلاً من ذلك."
-   }
-  },
-  {
-   "id": "n34-2026-12-25",
+   "id": "n31-2026-12-25",
    "cat": "tech",
    "lang": "fr",
    "title": "Pourquoi l'océan devient-il plus sombre ?",
@@ -16857,7 +16778,7 @@
    }
   },
   {
-   "id": "n35-2026-12-25",
+   "id": "n32-2026-12-25",
    "cat": "tech",
    "lang": "en",
    "title": "Nvidia’s biggest bull resets his stock price target for 2027",
@@ -16865,7 +16786,6 @@
    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQX1M0NHk3Qk0tbEFFVDRyU0RlTW14NWdfbjR4dUZ2b2dQdWV4ZkNvVGt1dlp0eGVwaUY2UV91ZFdfcmF0ai1iWDBLOEZ4UGFNM1BmTjRmT2JsZDNIaUwtWldMSkZlV1FIcHgwaGpvSW9Ec2ttYk5qWW1kVmFWMlY0WUNHWnFQUXJrdVpkaGZLVUdTazV0cUhXUVNLMW5QUQ?oc=5",
    "date": "2026-12-25T18:17:00.000Z",
    "score": 2.4,
-   "desc": "But even long-time Nvidia bulls are becoming less optimistic, as demonstrated by Bank of America slashing its price target to $180 from $280, while reiterating a Buy rating. Wells Fargo also lowered ...",
    "img": "https://www.bing.com/th?id=ONUT.JXAdLi8LY6sfB6MpGFQD0w&pid=News&w=900&h=1200&c=7&rs=1",
    "t": {
     "en": "Nvidia’s biggest bull resets his stock price target for 2027",
@@ -16874,7 +16794,7 @@
    }
   },
   {
-   "id": "n36-2026-12-24",
+   "id": "n33-2026-12-24",
    "cat": "tech",
    "lang": "en",
    "title": "AfDB: Sidi Ould Tah Aims for Reform with Zero Job Losses",
@@ -16889,7 +16809,7 @@
    }
   },
   {
-   "id": "n37-2026-12-24",
+   "id": "n34-2026-12-24",
    "cat": "tech",
    "lang": "en",
    "title": "OpenAI says its model helped solve another major math problem",
@@ -16904,7 +16824,7 @@
    }
   },
   {
-   "id": "n38-2026-12-24",
+   "id": "n35-2026-12-24",
    "cat": "tech",
    "lang": "fr",
    "title": "La police ghanéenne déploie des drones pour lutter contre les pickpockets sur les marchés d'Accra pendant la période des fêtes.",
@@ -16925,14 +16845,58 @@
    }
   },
   {
-   "id": "n39-2026-12-23",
+   "id": "n36-2026-12-24",
+   "cat": "tech",
+   "lang": "fr",
+   "title": "Inclusion numérique : la Centrafrique mise sur des centres numériques communautaires",
+   "source": "AGENCE ECOFIN",
+   "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQUjkyM2pIWjdKUkJyUk8wZnV6N1RvTHkwblRseXdnNHhNdVFMOVdQYWc4NTVCeFFxUFVyV0ZhcV8tSFd5SGJlMkVzUW9qSjRscEZ5cXNYREozMldzeWs5SWxGbFRnUzlvOTFQY0M5X2pIaUNsSEZ4Y19SOHJseFJnYkR5cmowWjhKcUJmaGVvb0hZcy1fNmNkaW9lblJFbzNCbkhvUUxjSmpCT0I3dzdPbFg2MzZUc2pMX3Nfa0pfR3JxUUdTcmtkdnZ4RjhIdi1Gbm1YMXBpaU00M1Bi?oc=5",
+   "date": "2026-12-24T14:57:00.000Z",
+   "score": 1.8,
+   "desc": "Pour accélérer leur transformation numérique, les pays africains cherchent à élargir l’accès à Internet au-delà des seules infrastructures physiques.",
+   "img": "https://www.bing.com/th?id=ONUT.TCEXALJDXa0HzGrap9xegQ&pid=News&w=900&h=1200&c=7&rs=1",
+   "t": {
+    "fr": "Inclusion numérique : la Centrafrique mise sur des centres numériques communautaires",
+    "en": "Digital inclusion: the Central African Republic is banking on community digital centers",
+    "ar": "الشمول الرقمي: تعتمد جمهورية أفريقيا الوسطى على المراكز الرقمية المجتمعية"
+   },
+   "d": {
+    "fr": "Pour accélérer leur transformation numérique, les pays africains cherchent à élargir l’accès à Internet au-delà des seules infrastructures physiques.",
+    "en": "To accelerate their digital transformation, African countries are seeking to expand Internet access beyond just physical infrastructure.",
+    "ar": "ولتسريع تحولها الرقمي، تسعى البلدان الأفريقية إلى توسيع نطاق الوصول إلى الإنترنت بما يتجاوز مجرد البنية التحتية المادية."
+   }
+  },
+  {
+   "id": "n37-2026-12-24",
+   "cat": "tech",
+   "lang": "fr",
+   "title": "Des peintures rupestres les plus anciennes du monde à Artemis II : les succès scientifiques de 2026",
+   "source": "BBC",
+   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE0tNWFza1k3X3NNdTAyNWdkQWJCS2t4RlFseVBzdllRWDNFbTNYMDlzY3NYMTV1S0ZBMkoyZnIydzlERkMwU1dvUjk1bjNXTmN6LWl1c0N5SXJrMkVEUU1j?oc=5",
+   "date": "2026-12-24T14:09:46.000Z",
+   "score": 1.8,
+   "desc": "Des particules minuscules aux nouvelles espèces, l'année 2026 nous a offert de nombreuses découvertes à célébrer. Retour sur sept des plus grandes découvertes scientifiques de l'année. Lisez jusqu'au ...",
+   "img": "https://ichef.bbci.co.uk/news/1200/branded_afrique/5243/live/4dc14cf0-f872-11f1-aaf2-df08abe20933.jpg",
+   "t": {
+    "fr": "Des peintures rupestres les plus anciennes du monde à Artemis II : les succès scientifiques de 2026",
+    "en": "From the world's oldest cave paintings to Artemis II: the scientific successes of 2026",
+    "ar": "من أقدم لوحات الكهف في العالم إلى أرتميس الثاني: النجاحات العلمية لعام 2026"
+   },
+   "d": {
+    "fr": "Des particules minuscules aux nouvelles espèces, l'année 2026 nous a offert de nombreuses découvertes à célébrer. Retour sur sept des plus grandes découvertes scientifiques de l'année. Lisez jusqu'au ...",
+    "en": "From tiny particles to new species, the year 2026 has given us many discoveries to celebrate. A look back at seven of the biggest scientific discoveries of the year. Read until...",
+    "ar": "من الجسيمات الصغيرة إلى الأنواع الجديدة، قدم لنا عام 2026 العديد من الاكتشافات التي تستحق الاحتفال. نظرة إلى الوراء على سبعة من أكبر الاكتشافات العلمية لهذا العام. إقرأ حتى..."
+   }
+  },
+  {
+   "id": "n38-2026-12-23",
    "cat": "tech",
    "lang": "en",
    "title": "Benin: Maroc Telecom to Acquire 61% of the Moov-Celtiis Merger",
    "source": "Financial Afrik",
    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQcE12b25UaldhRklwWnV3eUtFemRWWWpWaHpVaEJGZ0dnSmNuUVFtVlRyNFNrTWVfc1h4M1NZejF6dmdpaHEyeUhpOEhqUFNVZUdiaTNxWGNMaHduU2h5VXFESmJLcmlRSVNYemRUUTJFU2hMRFNHX2c5NUIxaVJhazZVR09GWjNDWlZmbzBUbDk0WVliUlNSN2FvVDJuUW9GQXFnaEhabjFWUQ?oc=5",
    "date": "2026-12-23T23:28:04.000Z",
-   "score": 1.9,
+   "score": 1.8,
    "img": "https://www.bing.com/th?id=ONUT.Ck6v4uV1NHGmloXzZFRewA&pid=News&w=900&h=1200&c=7&rs=1",
    "t": {
     "en": "Benin: Maroc Telecom to Acquire 61% of the Moov-Celtiis Merger",
@@ -16948,34 +16912,31 @@
   "official Les Dépêches de Brazzaville: 10 items from https://www.adiac-congo.com/rss.xml",
   "official BEAC: no readable feed",
   "official: 12 found, 6 recent; e.g. 2026-12-24 Note circulaire n° 1700/MFBPP-CAB relative à l'usa | 2026-12-24 Bulletin statistique de la dette - 3ème trimestre  | 2026-12-21 TOFE au 30.09.2026",
-  "bev: 89/183 on topic",
-  "cfo: 65/106 on topic",
-  "reused 2 earlier cfo stories",
-  "photos: 25/41 {\"cached\":21,\"gnsig\":6,\"gnpage\":\"<!doctype html><html lang=\\\"en-US\\\" dir=\\\"ltr\\\"><head><base href\",\"empty\":22,\"nomatch\":29,\"othersrc\":54,\"sameStoryOtherOutlet\":1}",
-  "translated 9 new, reused 33, of 42",
-  "dedupe: 2 duplicates removed, 1 re-filed by region",
-  "photos: 8/13 {\"cached\":21,\"gnsig\":19,\"gnpage\":\"<!doctype html><html lang=\\\"en-US\\\" dir=\\\"ltr\\\"><head><base href\",\"empty\":33,\"nomatch\":44,\"othersrc\":81,\"sameStoryOtherOutlet\":4}",
+  "bev: 92/187 on topic",
+  "cfo: 66/106 on topic",
+  "photos: 25/42 {\"cached\":20,\"gnsig\":8,\"gnpage\":\"<!doctype html><html lang=\\\"en-US\\\" dir=\\\"ltr\\\"><head><base href\",\"nomatch\":27,\"othersrc\":38,\"empty\":27,\"sameStoryOtherOutlet\":1}",
+  "translated 8 new, reused 34, of 42",
+  "dedupe: 3 duplicates removed, 1 re-filed by region",
+  "photos: 7/13 {\"cached\":20,\"gnsig\":21,\"gnpage\":\"<!doctype html><html lang=\\\"en-US\\\" dir=\\\"ltr\\\"><head><base href\",\"nomatch\":46,\"othersrc\":81,\"empty\":34,\"sameStoryOtherOutlet\":3}",
   "ai try gemini-flash-latest 429 [{ \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error",
   "ai: gemini gemini-flash-lite-latest",
-  "edition: 6 stories already in the evening edition left out",
+  "edition: 5 stories already in the evening edition left out",
+  "ai try gemini-flash-latest 429 [{ \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error",
+  "ai: gemini gemini-flash-lite-latest",
+  "ai try gemini-flash-latest 429 [{ \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error",
+  "ai: gemini gemini-flash-lite-latest",
+  "podcast ai: Unexpected non-whitespace character after JSON at position 9491",
+  "podcast: 5 points, 1 min",
   "ai try gemini-flash-latest 429 [{ \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error",
   "ai try gemini-flash-lite-latest 503 [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again late",
-  "ai: gemini gemini-flash-lite-latest 503 [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again late",
-  "ai try gemini-flash-latest 429 [{ \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error",
-  "ai: gemini gemini-flash-lite-latest",
-  "ai try gemini-flash-latest 429 [{ \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error",
-  "ai: gemini gemini-flash-lite-latest",
-  "podcast retry: Expected ':' after property name in JSON at position 4463",
-  "podcast: AI, 10 parts, ~3 min",
-  "ai try gemini-flash-latest 429 [{ \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error",
-  "ai: gemini gemini-flash-lite-latest",
+  "weekly ai: gemini gemini-flash-lite-latest 503 [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again late",
   "weekly: 5 stories from 80 logged"
  ],
  "gn_cache": {
   "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBpcC12X2p6dFA4aE9zQVlEOUdOUXUwZndLSW5pTnR6UWlqZkU5TmIwQTh5d1ktNHEwbm42Y0hrNlUzcm9wN0dYdEJwajlYR25SLVE?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798226918714
+   "at": 1798228349167
   },
   "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNc240NlhlajdSTDduYWl3bHZnRnJjMkJhR0ZhZHRWZzdsSW5XM2lBekFMQ1M2dm1zemp0WEcyRExwVEppOU1mR0VDSlJSRlRFcjVJaTBwaHBicFJUcFhGTkRYSmFEWEdBc3VpWDZxd1ZBd3UyWGw1ajZHQXduZ0d4QnVuWHFYUlpweElxaWtrcnMwYk52MlJydWtiY0pYTE1Vd2VTYWgyd1dGWWFFZjQxVkxxMHc3SnEyRDZkei1ZelVXZzVCTTJWSDI3S2tOVjJJc2c?oc=5": {
    "v": 2,
@@ -16985,7 +16946,7 @@
   "https://news.google.com/rss/articles/CBMiswFBVV95cUxOWlptaEVzTFlTZWk2QXRBSGJ5aHd5ZVhqZEc2OUlySUV3UWpIZE1WX0xaampRQWttUkZIaVRvR0gtZXdHODktWEZkZkFJRW96SkZ0bFZTSzNuRGx5aE5TZnpuRmlCaFlsVUhiR09CR0VoM0I5RFJXVWMta2xCb052MTJfajN5UHBya3BFME1SVkFwMGJMajIyeU9uMlR3UmRRTGFRcjJDSDJBZG5hV1JCRC0wSQ?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798226917792
+   "at": 1798228348664
   },
   "https://news.google.com/rss/articles/CBMimwFBVV95cUxNWk1wVTFpQzFSWjFTaWI5WmF1Z05Vd2xKeU4tX01fRGtYVzQ5RjJ4b1h1dWRQNG9iZ1NBazNPT2haOXJ2UHVGYWhERTExMzZCSUlpSGh5cTlUbkFYb1F4S20yY1JxeGVjY2F5UzJlcV9jWlpBaTVMQWZ0cTFPQ3BFTmVXTGVnLUYxTExncWtGMHFwZUpCcHJ1Y3NDcw?oc=5": {
    "v": 2,
@@ -17002,11 +16963,6 @@
    "img": "https://www.bing.com/th?id=ONUT.OM8kN5agQeCgoMDWBHrbqg&pid=News&w=900&h=1200&c=7&rs=1",
    "at": 1798182270687
   },
-  "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQUGFsZ0lfdjdZaTdSVzR6V0VLaURHWl93VUpHUk5yR1VsZVRuUlBPYWhveEZyaGZiQ296MUx4LTktVmhGZDk1N2Rzd05lR1QxRkR0VzVaaXp0UVJJXy03LWJYZG9qSnFyWXQ0VW50MDdPWGpuX3FHRzM4S0t1b2xyMll2X0lwOUZhb1Z5R0kyTGxuVENjZU5IMTBKRUhUWS1rdlVHMjI1NndTbzRSbGFvV18xTS0xY2IxX1N5dzN4dVRFdjRLNk52Z0FhT2N0MXhTYkE?oc=5": {
-   "v": 2,
-   "img": "https://www.financialafrik.com/wp-content/uploads/2026/12/IMG_7729-1200x675.jpeg",
-   "at": 1798094869502
-  },
   "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQNkpGMG40WXpsQ3lBMXloZFNYclhnUTQzS0phV3ZuOTdDSFN5aUdELW9IcFRfb1ZzSVRkQVpULXplMTNlaGZBR2EzQmtJMk1STTRrLUZSWXNvRVhHNlkxaUszU2hscC1oVlkzVlVGVEhQeGhtaVM2ZUdZekJ2cTFqM29HbkJqQS0xUW1xX0JZNHFfdGRPU2ZsYVNPY29JNjZZT0dUWWtpS01EdkpFako0X3lmelBmZWJGWkhiNTc0SDIwNll1eUcxN25PR05lNW1PZzhsTA?oc=5": {
    "v": 2,
    "img": "https://www.bing.com/th?id=ONUT.tvgf9rNDl3OqKQ-WwjBvgg&pid=News&w=900&h=1200&c=7&rs=1",
@@ -17015,12 +16971,12 @@
   "https://www.finances.gouv.cg/fr/note-circulaire-n%C2%B0-1700mfbpp-cab-relative-%C3%A0-lusage-du-niu": {
    "v": 2,
    "img": null,
-   "at": 1798226917733
+   "at": 1798228349230
   },
   "https://www.finances.gouv.cg/fr/bulletin-statistique-de-la-dette-3%C3%A8me-trimestre-2026": {
    "v": 2,
    "img": null,
-   "at": 1798226917988
+   "at": 1798228349264
   },
   "https://news.google.com/rss/articles/CBMirAFBVV95cUxOSmktdkZqc0FCMW5mTkpoanZlVXc0d1hXZnN2UDBvMFZ3YXlxVzJGdEwwLWMweVkwcVZSRUlvejQtcEkyczU3VDh4a0o4UGtFeUZidmozbkJjd1BVVTFhMXBaVEVTM0Q3RzgwVnF3TF9vLTJrSVBQVk55TUl5bzBMR1pkN2JhTkJidEt5Qkk3cVcwOS1pM0tLSUpfOWgxWjlVMmluMVg1UjFYamt0?oc=5": {
    "v": 2,
@@ -17035,12 +16991,12 @@
   "https://www.finances.gouv.cg/fr/tofe-au-30092026": {
    "v": 2,
    "img": null,
-   "at": 1798226918448
+   "at": 1798228349325
   },
   "https://www.finances.gouv.cg/fr/communiqu%C3%A9-de-presse-du-conseil-dadministration-de-la-beac-session-ordinaire-du-15-d%C3%A9cembre-2026": {
    "v": 2,
    "img": null,
-   "at": 1798226918492
+   "at": 1798228349806
   },
   "https://news.google.com/rss/articles/CBMioAFBVV95cUxPMkYyV1ZHRy1fS3VSRkRNcXl4OG5KV3FQZWVJZ3hrLWFzR3VmSkZ6WWVEazM4S0xWUHZVZ1FzelJRNTZuUWFQQWZKSW1jN2h4VGF0VFUzV3FxUG1sTFhzaC1WZkVLTmJfZ1VzZjFpMVgtdVp0UXZKM1UxWEFWeFNXQ3F1QzNRNUFEZ1Y3TGEwSFBJb2NDQkM5VHlPUHhXelFB?oc=5": {
    "v": 2,
@@ -17050,7 +17006,7 @@
   "https://news.google.com/rss/articles/CBMiowFBVV95cUxQNjA2MmRaRHBERlFOUk54eHB3dmlZTjRKUmtOa3BKbXI4MW9CYWZKaXY4empBMUthOExaa0luZkIxU3dtYmZjUFhncnA5dHJ2YzZaLUcwamJGdVhiREJFRXJ6UzJVVmp1dmVWb0doX29CemxTVG9WemdDWG84aGpDTjZGQnhoSmtIaGF4cFMxLUlOYWM2OWxpWl9QLTJhVzZTSXAw?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798226918714
+   "at": 1798228349730
   },
   "https://news.google.com/rss/articles/CBMitAFBVV95cUxPVWhNNkdXeHh1a1V4UU9XTHE4aThLazFwUm9hOXBkdWdSNEJkMEgxd1VyYXlKUjVfLTNBeGNnOGNPZmxDX0NkRlVYVmhuS2lyU1pSeW0xUkNZNnZoUDZzSVA2emdyeHdwWXY5ekd5WU9ORFZ5SXk3UU96TndwMDdsbTBkNXdvMmR2czYyQ0pVbEF0Mmc3RWgwcVg5ZmtaQ3NCZzlBdUJTZjJtX2dnSkt6cnMxeF8?oc=5": {
    "v": 2,
@@ -17060,7 +17016,7 @@
   "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPd21zMHZ6V1YyeUZHMjFPU1o2RTdkZ0FZd2I3LUU0ajRpdWR2SmdjR3l5X3VIYkJ0d3Y4cGdKMzRTWk9rajdsM0kzMWJVejZZNU5EOEV5Y2NfVHZ5LWk4VHlDTm9hYlNzcW5MdVhCUlI4cFQ4eGFYbTlMUThjSDJuOTd2NmhJWGhYVGZN?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798226919031
+   "at": 1798228349929
   },
   "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNSnN4Ulo1Ukp3RHlhV2RNLU52ajh0dzRESGpqMDZwbVl2N1pvZ2FSaFZpZFpVT3cwSnBZamNtTTk4b0VPZ2J2aXpwMXVSeEdRZzA0YWhhc19wR3YwSFJheWJwal9BTFR2SUJiNWZDUVd1MVNyYmhRcC0xUi1IVlp5a0JQajE3TmtkRS1MSkdjdElHVzlOSWktaUtXNVQ2QUwzbHVFa1VHcnlVTVJHMjVRRFZlWE5jOVdGaTh3?oc=5": {
    "v": 2,
@@ -17080,7 +17036,7 @@
   "https://news.google.com/rss/articles/CBMiogFBVV95cUxNQTN3cEJiNjZKVWhlZ2UxZlFEdnBsQlZ5ZDNqcHdBdDdBWENrN2EtNWdYY3piUjhtQ1NXeWpKTUh4b1lhLUppRFhhcmJYWUdrR0c3SEI5VlNQSlpmQktvNUw2OWNSU0hPZW51SHFlOW9UZzgzeEFnUkJRODRHWnpBUGY4WDdfVVZUNjB3UDVaTHR4MXh4OUN6Zml2Yy16WkMyY2c?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798226919302
+   "at": 1798228350272
   },
   "https://news.google.com/rss/articles/CBMitAFBVV95cUxNNE9xVkx5dzJobWNtajJlOXZpYnhhSUtjU2tfeHpOejNPZE12VkxVUGJfMVFrN2l0MGdISHNoWkRTUTR2cWNkNlVaREhtQ18yZ1M3eTl6dWNqZlNMRFdma1g2RG9CTzlOcFpoNnRCRUdNUEc4bDcxOV81SDF3VUs5aXgxalRjZjdRR015bUNoalRpSkhpOTZhWmRNOGRCTFNsUHNWazhLZW9wZEtrTENweHNtOS0?oc=5": {
    "v": 2,
@@ -17090,7 +17046,7 @@
   "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQblM4ZGNnLWZSV2F5TVpQNGs4TVBIQlExdEl2eU1iSnhMeHo4NUY0TGh4a05FVkI5N0l0UDdnSWRZTzIxNlVJa2c5b19HNVJ1SU4zZk9aVHlfbGlSZDJtR2VnXzI0TzU4YTh0UUFRZkxyakMxM1ZuampsZkRsVmZ4c2F0cGRYbk9NOEZHWEJKVEx5dnFfaXZrSTJoZUdXSF9Ock1hQTh1QUJLNFMtcUxSdVdtTlpVczdhSVRpd1BXWXdDT21ST1lQakIydm9CdndoUTFmSw?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798226919540
+   "at": 1798228350197
   },
   "https://news.google.com/rss/articles/CBMirAFBVV95cUxNYTFhOUVGcVYwVW4tWWhCYlRPVXgtXzJ0bzhqeTEwaU9Na2FlQmVMc3c2eWJBczJDam55d1VSSzFtRjhKeGJGaUk2MDg1dThiTUFjUzVKX2tXM0V6VjRHRTNPRjV1XzRnVVJ0OFVZWDNfUGZhWWQ0blhGWVZYNnQ0a0ZPaDVrUlhGUTRNS1V1X19Tc05YMTVpMFVIX3BwaDBuWVFMOHJpU2IwWHBG?oc=5": {
    "v": 2,
@@ -17102,6 +17058,11 @@
    "img": "https://www.bing.com/th?id=ONUT.ifDxGn_zoeM2lng7JkrE8w&pid=News&w=900&h=1200&c=7&rs=1",
    "at": 1798135470518
   },
+  "https://news.google.com/rss/articles/CBMipgFBVV95cUxPcHQxZFFfc21OYTZBd0lnZ3VtcWdWZEsyOVg1Q2RuVUpBU082cTlQMTcxWWJUcWpoUTlEWE4tbFJNalM5eDR2bHlTV3BCOFB3bDF5TG9WTjhQdl8yeFJDc0pGLTFNWHlldnQ0THRkWVZCM2FyUVlNWDFzNjVPcVV1X3NNMmJNR0tSamxoZ1VVek5KQWRCclRzbTE0UU9PTnlSTTJJNlR3?oc=5": {
+   "v": 2,
+   "img": "https://www.bing.com/th?id=ONUT.C4NGw3vDZ9Q8hZm1apf9Xg&pid=News&w=900&h=1200&c=7&rs=1",
+   "at": 1798228350673
+  },
   "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNQkNVdGFHSGMzRU53ekNfYWplc1g4c1QyalhzZkcwRDl3S05mMmJjR0U2d0lHeFNoWmRCTnFoaDZTYkNZT2NEWGV3ZlZJUkVESlFZN1YwZXNOLUNHeE1GUGhINFh6aF9JdDVUY3d6STV0WWNlaGJERWpWRk9VMlhXLVY3YWt4dll2OVR1aC13SExkLWpqYzJoNTljR2lWRmtRMjNoQ3V4NmhkVlpxZDZ4UVFma3ZqM1ZLdGlvdEtJT3J3LTQ4TTA4UU0wUkpRWjI2UDdIMFhfSnE?oc=5": {
    "v": 2,
    "img": "https://www.bing.com/th?id=ONUT.nls1RES37GWYl3S8t0YzsA&pid=News&w=900&h=1200&c=7&rs=1",
@@ -17110,37 +17071,22 @@
   "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9QYnJLRmJ5SXdlVnM4aGEwUUlOcENCdUQzVzVfbzZIdkYza2ROcjVjcXJCUlA1WGZjZG83dFNxenBPR2pxbmdPM09UbnVYRE5MdU8yT1JWZGY0TmI1dlJOTTYyTGpTdw?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798226919825
+   "at": 1798228350745
   },
-  "https://news.google.com/rss/articles/CBMixwFBVV95cUxQVEdyQkloQmVTU091R09senN6ZWZoNjZnNlB2TWdlellFR0dDNlJwTVluQ2xxdzdDbUxrSzZsbHVIQjVhTThoN2plYl9Bem0wR3kzc2YxQm9pVVpqakg2VDRyWU16SVJuZHV1OS1QaGJ3TUVXQktoWlJnajJnUFF5M3FQaVZRb3FyOW5JQTFBb3dIaVRHeEhOczVmNGx1dlNDVXVsODBRMWR4U3ZlX2hhN0l1ZG5sUEpKNkFvdUVtS2xzTURfUVhr?oc=5": {
+  "https://news.google.com/rss/articles/CBMitAFBVV95cUxQR1ZZUjBWemFlWWRSM1JURzJWcTFxdDlMUS1ZTTBHMFlFV1c5OVBkNm1vM09PUWo1MG9ub05VWmc0T3M0X1p0Rlc2YU5udjMwMFZWSGFDcXlRV3U3Y2szME84QjRTZlhZVU9LcUxqQ1lHX2YzdnJUQkY0QlJma2lRZ2JhcTNEcXNhZ2NNaktDNGk2T052ZWRkdTlZajB1UllpcXZuZ1h6TDJ5U3JlRldBX0tyREg?oc=5": {
    "v": 2,
-   "img": "https://www.togofirst.com/media/k2/items/cache/e422aa830dac85e2d5ca8905078e01f2_L.jpg",
-   "at": 1798106707499
-  },
-  "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPa3RLbUJkM294SkxyYVhDVV8wUVd0Um9BaE10Y2NVSUdfQkUyN2U4VG5Rd3g4U3JRenJCZkNXejR5dVREVW81LTcxS2tyRnpzVGhzZjdnWjNzb1JCZHY1YTVNSkxQYVJ4V0pJRHZvWDFIQTgydldzNEJZSG9HWl9yTWFuMkJOWHJHNl9nWTJiVHEzZUJmc1N2WVhMXzBieUhyYkRfclE0M0Y4M0hlSnl2SEdvcGV2NFFC?oc=5": {
-   "v": 2,
-   "img": "https://www.washingtonpost.com/wp-apps/imrs.php?src=https://cloudfront-us-east-1.images.arcpublishing.com/wapo/NH6OKDOYJNGD3D55W5CGEXW4AM.jpg&w=1200",
-   "at": 1798226920183
+   "img": null,
+   "at": 1798228350876
   },
   "https://news.google.com/rss/articles/CBMinAFBVV95cUxPLWlsd3RlR01KVEF3dEtjVHFJTlpCWlNHelpiWFFDaHA3akExTldpQlBJN3pja2RBd2hscllsek5pLUZJZjN6bzFLdDVVNzg2anpyOUVwMTlDZllIUFRUczdfcEt1dExGX0gyZUhzcWZjZktuNXpha2tva1hjcWhZSG5kaVdTS2FFbTAzYWdDTlhhTDdXaHZzQjJrT3k?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798226920186
+   "at": 1798228350793
   },
-  "https://news.google.com/rss/articles/CBMibkFVX3lxTE1Pc3MtUnRBVHRXbWN6d1NkMGgyZnE4WFUtaVd5a0hjb2FHem1RaGZtdE9YRWZ3Vmx5MjBOaHVnX215WW1tTzRvSnJWTkFnYWpuaVNMcjROeFdTTFhnRVNLWGdkSExKZlY2ZHJhQ1pB?oc=5": {
+  "https://news.google.com/rss/articles/CBMid0FVX3lxTE5OSDRmNURucVVUSS1aWTF5U0o4UkhOZ3RIQjNzMElraDhqQk80R1BPLUJmX2piOXRmMDduR1RBVy1JZnBUTHlxazVmUmRTLVRFWmM3RzdfT0FWZWdpT0tpcFFmMnFMUldWcVIwc3lKTHNsV192SlY0?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798226920029
-  },
-  "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9qcnBJc3R6aTF1dzNRSGVhcWFvX0V0OWhhX0xyQ01kZWlDTVcwVlNieTZmclVnTFdlQ3ZvN3BrWXpvYWswblM3MXgtcjVTZ3ZpNElDSWxXZ2pNT0pudFhv0gFkQVVfeXFMTmsyNjFNcTFhdWtVamhZR1NxYjh3YWpPYW9GU21URk1SaUczVmh1Q0s5b0xjdFJPQUxiYzRJS3c3VGlQS1RJS25YVWZVNjIyc2x2THkteXVidU12SHZ1TlJmOTk4YQ?oc=5": {
-   "v": 2,
-   "img": "https://ichef.bbci.co.uk/news/1200/branded_afrique/a38e/live/7bffbb50-ff80-11f1-83aa-1be806eb3ef7.png",
-   "at": 1798209671486
-  },
-  "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQSW53VHBXYjNHdjRaQXBBLVdOei1acDAxNWF0Y0ZiLTFhYWdxRjFDOGc3UHZsSWgtRjNpekhET21oSVVxRlJOWWtmNFhxb0U5MGI1eGw5NGxhZXlBMXRiSXhmR0d4c2JVai1VSzRDME1CZ01hdXFsWjZlWUdVcFFXa09iMTdVa2R6MDhETmY4NlMwY2t2OVhNMDdWZ2dMNXpPWUJhbjY5ZWlCd0hfSm5BMHA0aFFTT0hnTXFz?oc=5": {
-   "v": 2,
-   "img": "https://www.bing.com/th?id=ONUT.cTMbgblaj7Jhljr4NLcc_w&pid=News&w=900&h=1200&c=7&rs=1",
-   "at": 1798226920658
+   "at": 1798228351375
   },
   "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBJZ2dZblJMZW1lcDBCc0wyRUJIRVRxaXdZUXlTMXpQWHJYc3VVNUhWRlZzMzFiNVNfNDZWOXlNQmthMzdBZHhWWERNT3JiaW84a0l5VnFGamJyRElXV3fSAWNBVV95cUxOZm1QUVpPcHB4TEJfd0RCck8wY3ZIbTgwWlJJRXZoNFRtYzVKRTlhS3JRSEdMdU9kSVJhZTBRNmp3LWtkVVVERXVxMlFvX0pvdXZRUVNXZ1JuQWNWOVZRSGFLZnM?oc=5": {
    "v": 2,
@@ -17155,17 +17101,27 @@
   "https://news.google.com/rss/articles/CBMiowFBVV95cUxPTHdrQ1FjRTVyQkJiUW4zZFFkRWYzek1DLUhHSDExZF94RjdlQVJISWZKcHFKenl3UnhtUnEyNHJfbzBaWHNSalEzR3UtTkl2Sm5GMnJCbzVnWFlyYjhMTlNOQlY4cGpTQm1NMkFSaE04aWo0TzgyYS1UVmZ2Snc0QkdSRzJJY2JxNU5KLWVjZl9zOUhwVTRhQ2E4S2F4TnRTWkVv?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798226920920
+   "at": 1798228351262
   },
   "https://news.google.com/rss/articles/CBMipgFBVV95cUxQbHRIb24xWGRKemRSakJfRDBFaTJKQ1BmdzhfT3VBRWdPUE1Sb2llMExKNVNGejhHN2RpMWV1dWFmS2t5T2dUUTU3a0tMU0VyUURLRWg3TnZBXzBUekJUZUx5T2V1YVF1bkNlRkxRSk1JbjNrSUQycXUyeHQzcWdLcHR0WkZLQ2pMOGd0VUktVHNqWFFNNDVyX2hUOENhQ3p3ejdsOGJB?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798226920716
+   "at": 1798228351346
   },
   "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9GRVhTRDlwX1g4OTN2V2JuUmdVTTc0TUZrODRkUkNIUURXeWYxWUZwdjRxcjEzZEpVNkwxUGFhdGJadzhKcHd0X09semNpOWZUQ0RPLUdOQ3REZV9QR3o40gFkQVVfeXFMT0lxaHJNbWgxNEdPaFlyMmhEY2RGOW15T2hDUFgwajBBUXpHZTZxU3NLWlgyazU2UGJ3VWh3Si1NTEhpb25UYWdoeGY0SEJVMHRZLUdlWXhsUmlRai1pZUpCWDhyVA?oc=5": {
    "v": 2,
    "img": "https://ichef.bbci.co.uk/news/1200/branded_afrique/441f/live/194408f0-ffa2-11f1-ac92-95e673322aa2.png",
    "at": 1798152321633
+  },
+  "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQUjkyM2pIWjdKUkJyUk8wZnV6N1RvTHkwblRseXdnNHhNdVFMOVdQYWc4NTVCeFFxUFVyV0ZhcV8tSFd5SGJlMkVzUW9qSjRscEZ5cXNYREozMldzeWs5SWxGbFRnUzlvOTFQY0M5X2pIaUNsSEZ4Y19SOHJseFJnYkR5cmowWjhKcUJmaGVvb0hZcy1fNmNkaW9lblJFbzNCbkhvUUxjSmpCT0I3dzdPbFg2MzZUc2pMX3Nfa0pfR3JxUUdTcmtkdnZ4RjhIdi1Gbm1YMXBpaU00M1Bi?oc=5": {
+   "v": 2,
+   "img": "https://www.bing.com/th?id=ONUT.TCEXALJDXa0HzGrap9xegQ&pid=News&w=900&h=1200&c=7&rs=1",
+   "at": 1798228351355
+  },
+  "https://news.google.com/rss/articles/CBMiX0FVX3lxTE0tNWFza1k3X3NNdTAyNWdkQWJCS2t4RlFseVBzdllRWDNFbTNYMDlzY3NYMTV1S0ZBMkoyZnIydzlERkMwU1dvUjk1bjNXTmN6LWl1c0N5SXJrMkVEUU1j?oc=5": {
+   "v": 2,
+   "img": "https://ichef.bbci.co.uk/news/1200/branded_afrique/5243/live/4dc14cf0-f872-11f1-aaf2-df08abe20933.jpg",
+   "at": 1798228352026
   },
   "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQcE12b25UaldhRklwWnV3eUtFemRWWWpWaHpVaEJGZ0dnSmNuUVFtVlRyNFNrTWVfc1h4M1NZejF6dmdpaHEyeUhpOEhqUFNVZUdiaTNxWGNMaHduU2h5VXFESmJLcmlRSVNYemRUUTJFU2hMRFNHX2c5NUIxaVJhazZVR09GWjNDWlZmbzBUbDk0WVliUlNSN2FvVDJuUW9GQXFnaEhabjFWUQ?oc=5": {
    "v": 2,
@@ -17173,11 +17129,10 @@
    "at": 1798224723898
   }
  },
- "prices_at": "2026-12-25T19:53:26.460Z",
  "audit": {
-  "at": "2026-12-25T19:51:03.540Z",
-  "mode": "rules",
+  "at": "2026-12-25T19:55:00.926Z",
+  "mode": "rules+ai",
   "checked": 24,
-  "findings": 4
+  "findings": 16
  }
 }

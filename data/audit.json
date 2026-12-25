@@ -1,6 +1,108 @@
 {
  "runs": [
   {
+   "at": "2026-12-25T19:55:00.926Z",
+   "mode": "rules+ai",
+   "findings": [
+    {
+     "id": "gold",
+     "rule": "no sourced cause explains the fall",
+     "action": "flagged",
+     "text": "Down 15.6% over 3 months, from ~4,321 to 3,646.70 USD/oz"
+    },
+    {
+     "id": "gold",
+     "rule": "summary replaced: no reliable cause for the move",
+     "action": "updated",
+     "text": "Down 15.6% over 3 months, from ~4,321 to 3,646.70 USD/oz"
+    },
+    {
+     "id": "silver",
+     "rule": "no sourced cause explains the fall",
+     "action": "flagged",
+     "text": "Down 34% over 3 months, from about 64 to 42.42"
+    },
+    {
+     "id": "silver",
+     "rule": "summary replaced: no reliable cause for the move",
+     "action": "updated",
+     "text": "Down 34% over 3 months, from about 64 to 42.42"
+    },
+    {
+     "id": "gold",
+     "rule": "AI reviewer: Weak durable goods data and negative sentiment should push gold up, not weigh on it.",
+     "action": "relabelled up -> down",
+     "text": "U.S. durable goods orders dropped by a surprise 1.6% in November, shifting macroeconomic sentiment and weighing on bullion."
+    },
+    {
+     "id": "cocoa",
+     "rule": "AI reviewer: Higher exports increase supply, which should push prices down, not keep them elevated.",
+     "action": "relabelled down -> up",
+     "text": "Higher Nigerian cocoa exports provided mixed supply signals, though overall market tightness kept prices elevated."
+    },
+    {
+     "id": "sunoil",
+     "rule": "AI reviewer: Lower Ukrainian exports mean less supply, which pushes prices up, not down.",
+     "action": "relabelled up -> down",
+     "text": "Ukrainian sunflowerseed product exports fell due to reduced crushing activity caused by Russian attacks."
+    },
+    {
+     "id": "gold",
+     "rule": "wrong direction: weak data, lower rates or a weaker dollar support precious metals",
+     "action": "relabelled down -> up",
+     "text": "U.S. durable goods orders dropped by a surprise 1.6% in November, shifting macroeconomic sentiment and weighing on bullion."
+    },
+    {
+     "id": "gold",
+     "rule": "no sourced cause explains the fall",
+     "action": "flagged",
+     "text": "Down 15.6% over 3 months, from ~4,321 to 3,646.70 USD/oz"
+    },
+    {
+     "id": "gold",
+     "rule": "summary replaced: no reliable cause for the move",
+     "action": "updated",
+     "text": "Down 15.6% over 3 months, from ~4,321 to 3,646.70 USD/oz"
+    },
+    {
+     "id": "silver",
+     "rule": "no sourced cause explains the fall",
+     "action": "flagged",
+     "text": "Down 34% over 3 months, from about 64 to 42.42"
+    },
+    {
+     "id": "silver",
+     "rule": "summary replaced: no reliable cause for the move",
+     "action": "updated",
+     "text": "Down 34% over 3 months, from about 64 to 42.42"
+    },
+    {
+     "id": "cocoa",
+     "rule": "wrong direction: more supply pushes the price down",
+     "action": "relabelled up -> down",
+     "text": "Higher Nigerian cocoa exports provided mixed supply signals, though overall market tightness kept prices elevated."
+    },
+    {
+     "id": "cocoa",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "West African weather concerns and risks pushed prices higher, impacting chocolate manufacturing costs."
+    },
+    {
+     "id": "sunoil",
+     "rule": "wrong direction: less supply pushes the price up",
+     "action": "relabelled down -> up",
+     "text": "Ukrainian sunflowerseed product exports fell due to reduced crushing activity caused by Russian attacks."
+    },
+    {
+     "id": "sunoil",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Trade flows shifted as Argentina replaced the Black Sea region as India's top sunflower oil supplier."
+    }
+   ]
+  },
+  {
    "at": "2026-12-25T19:51:03.540Z",
    "mode": "rules",
    "findings": [
