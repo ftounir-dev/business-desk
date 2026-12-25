@@ -33,7 +33,7 @@ const ids = Object.keys(DQ).filter(id => item(B, id));
 const prev = Object.fromEntries(ids.map(id => [id, item(P, id) && item(P, id).drivers]).filter(([, d]) => d));
 
 const force = process.argv.includes("--force");
-const stale = force || ids.some(id => { const p = prev[id], m = item(B, id); return !p || !p.outlook || p.points === undefined || p.corr_data === undefined || !p.i18n || !p.i18n.ar || (p.points.length && (!p.points[0].src || p.points[0].w === undefined)) || (p.outlook.short && p.outlook.short.base === undefined) || !p.outlook.reco || /XAF depreciat|depreciation of the XAF|weaker XAF/i.test(JSON.stringify(p.outlook.reco)) || Date.now() - new Date(p.at || 0) > 6 * 36e5 || (p.chg != null && Math.abs((m.change_pct || 0) - p.chg) > 1); });
+const stale = force || ids.some(id => { const p = prev[id], m = item(B, id); return !p || !p.outlook || p.points === undefined || p.corr_data === undefined || !p.i18n || !p.i18n.ar || (p.points.length && (!p.points[0].src || p.points[0].w === undefined || !p.points[0].how)) || (p.outlook.short && p.outlook.short.base === undefined) || !p.outlook.reco || /XAF depreciat|depreciation of the XAF|weaker XAF/i.test(JSON.stringify(p.outlook.reco)) || Date.now() - new Date(p.at || 0) > 6 * 36e5 || (p.chg != null && Math.abs((m.change_pct || 0) - p.chg) > 1); });
 if (!stale) { for (const id of ids) item(B, id).drivers = prev[id]; await fs.writeFile(FILE, JSON.stringify(B, null, 1)); log("still fresh, kept"); process.exit(0); }
 
 // ---- Headlines ----
@@ -136,7 +136,7 @@ Return ONLY JSON with these keys: ${ch.join(", ")}. Each:
  "en": "one short sentence in plain words: the main reason, no percentages",
  "fr": "same in French",
  "corr": "one sentence or empty", "corr_fr": "same in French", "corr_src": [numbers],
- "points": [{"dir": "up|down", "w": 50, "src": [1, 3], "text": "one cause, max 24 words, always going to the root: what happened AND why it happened (e.g. not just 'weak demand' but 'weak demand because Indian buyers cut imports after a duty rise'), and how it pushed the price"}, ... 3 or 4 causes, the biggest first],
+ "points": [{"dir": "up|down", "w": 50, "src": [1, 3], "text": "one cause, max 24 words, always going to the root: what happened AND why it happened (e.g. not just 'weak demand' but 'weak demand because Indian buyers cut imports after a duty rise'); no words like 'weighing on' or 'supported' that could contradict dir", "how": "one plain sentence (max 30 words) for a non-trader: the MECHANISM from this event to THIS price - who now buys or sells more or less, and what that does to the price (e.g. 'India is the biggest buyer; when it switches to Argentine oil, Black Sea sellers lose orders and cut prices to find other buyers.')"}, ... 3 or 4 causes, the biggest first],
  "points_fr": [same in French],
  "tags": ["2-3 very short driver labels"], "tags_fr": ["same in French"]}`, 5500);
     Object.assign(WHY, loose(t));
@@ -186,7 +186,7 @@ for (const id of ids) { const m = item(B, id), o = OUT[id]; if (o && (o.short ||
 
 // ---- French and Arabic: one translation pass over everything written in English (English stays the master) ----
 const enOf = id => { const d = item(B, id).drivers || {}, o = d.outlook || {};
-  return { move: d.move || "", en: d.en || "", points: (d.points || []).map(x => x.text), corr: d.corr || "", tags: d.tags || [],
+  return { move: d.move || "", en: d.en || "", points: (d.points || []).map(x => x.text), hows: (d.points || []).map(x => x.how || ""), corr: d.corr || "", tags: d.tags || [],
     short_base: o.short?.base || "", short_why: o.short?.why || "", medium_base: o.medium?.base || "", medium_why: o.medium?.why || "",
     watch: o.watch || [], reco_procurement: o.reco?.procurement || "", reco_finance: o.reco?.finance || "", action: o.action || "" }; };
 for (const ch of chunks) {

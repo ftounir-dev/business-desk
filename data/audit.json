@@ -1,6 +1,222 @@
 {
  "runs": [
   {
+   "at": "2026-12-25T20:07:13.526Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "gold",
+     "rule": "no sourced cause explains the fall",
+     "action": "flagged",
+     "text": "Down 15.6% over 3 months, from ~4,321 to 3,646.70 USD/oz"
+    },
+    {
+     "id": "gold",
+     "rule": "summary replaced: no reliable cause for the move",
+     "action": "updated",
+     "text": "Down 15.6% over 3 months, from ~4,321 to 3,646.70 USD/oz"
+    },
+    {
+     "id": "silver",
+     "rule": "no sourced cause explains the fall",
+     "action": "flagged",
+     "text": "Down 34% over 3 months, from about 64 to 42.42"
+    },
+    {
+     "id": "silver",
+     "rule": "summary replaced: no reliable cause for the move",
+     "action": "updated",
+     "text": "Down 34% over 3 months, from about 64 to 42.42"
+    }
+   ]
+  },
+  {
+   "at": "2026-12-25T20:06:08.882Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "usdxaf",
+     "rule": "mechanism missing (how this moves the price is not explained)",
+     "action": "flagged",
+     "text": "The dollar fell against the euro as the EUR/USD exchange rate rose by 0.39%, directly strengthening the XAF due to its fixed euro peg."
+    },
+    {
+     "id": "eurusd",
+     "rule": "mechanism missing (how this moves the price is not explained)",
+     "action": "flagged",
+     "text": "The European Central Bank kept the door open to further interest rate hikes in 2027, providing some underlying support to the euro."
+    },
+    {
+     "id": "eurusd",
+     "rule": "mechanism missing (how this moves the price is not explained)",
+     "action": "flagged",
+     "text": "U.S. 10-year Treasury yields pushed back above 5.02%, reigniting selling pressure on the euro as dollar assets offered better returns."
+    },
+    {
+     "id": "brent",
+     "rule": "mechanism missing (how this moves the price is not explained)",
+     "action": "flagged",
+     "text": "Traders continued to selectively add back risk premiums amid ongoing regional Middle East attacks."
+    },
+    {
+     "id": "brent",
+     "rule": "mechanism missing (how this moves the price is not explained)",
+     "action": "flagged",
+     "text": "Prices slid nearly 3% after political leaders ruled out immediate military action against Iran, stripping away supply disruption fears."
+    },
+    {
+     "id": "wti",
+     "rule": "mechanism missing (how this moves the price is not explained)",
+     "action": "flagged",
+     "text": "Rising U.S. crude inventories and job losses fueled underlying oversupply concerns, keeping pressure on values."
+    },
+    {
+     "id": "wti",
+     "rule": "mechanism missing (how this moves the price is not explained)",
+     "action": "flagged",
+     "text": "Prices settled lower after political decisions ruled out immediate military action against Iran, lowering perceived supply risks."
+    },
+    {
+     "id": "gold",
+     "rule": "mechanism missing (how this moves the price is not explained)",
+     "action": "flagged",
+     "text": "Expectations among banks for a recovery in 2027 after a sharp annual decline provided some bargain-hunting support."
+    },
+    {
+     "id": "gold",
+     "rule": "the wording contradicts the direction (confusing for a reader)",
+     "action": "removed",
+     "text": "U.S. durable goods orders dropped by a surprise 1.6% in November, shifting macroeconomic sentiment and weighing on bullion."
+    },
+    {
+     "id": "gold",
+     "rule": "no sourced cause explains the fall",
+     "action": "flagged",
+     "text": "Down 15.6% over 3 months, from ~4,321 to 3,646.70 USD/oz"
+    },
+    {
+     "id": "gold",
+     "rule": "summary replaced: no reliable cause for the move",
+     "action": "updated",
+     "text": "Down 15.6% over 3 months, from ~4,321 to 3,646.70 USD/oz"
+    },
+    {
+     "id": "silver",
+     "rule": "mechanism missing (how this moves the price is not explained)",
+     "action": "flagged",
+     "text": "Prices rose slightly on the day as markets priced in future US Federal Reserve interest rate easing."
+    },
+    {
+     "id": "silver",
+     "rule": "no sourced cause explains the fall",
+     "action": "flagged",
+     "text": "Down 34% over 3 months, from about 64 to 42.42"
+    },
+    {
+     "id": "silver",
+     "rule": "summary replaced: no reliable cause for the move",
+     "action": "updated",
+     "text": "Down 34% over 3 months, from about 64 to 42.42"
+    },
+    {
+     "id": "cocoa",
+     "rule": "not a confirmed cause (hedged or mixed wording)",
+     "action": "removed",
+     "text": "Higher Nigerian cocoa exports provided mixed supply signals, though overall market tightness kept prices elevated."
+    },
+    {
+     "id": "cocoa",
+     "rule": "mechanism missing (how this moves the price is not explained)",
+     "action": "flagged",
+     "text": "West African weather concerns and risks pushed prices higher, impacting chocolate manufacturing costs."
+    },
+    {
+     "id": "cocoa",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "West African weather concerns and risks pushed prices higher, impacting chocolate manufacturing costs."
+    },
+    {
+     "id": "soyoil",
+     "rule": "mechanism missing (how this moves the price is not explained)",
+     "action": "flagged",
+     "text": "General grain and agricultural commodity price drops dragged soybean oil futures lower during pre-holiday trade."
+    },
+    {
+     "id": "soyoil",
+     "rule": "mechanism missing (how this moves the price is not explained)",
+     "action": "flagged",
+     "text": "Soybean oil prices followed downward pressure from crude oil markets, as biofuel feedstock links tied vegetable oil values to energy."
+    },
+    {
+     "id": "palmoil",
+     "rule": "mechanism missing (how this moves the price is not explained)",
+     "action": "flagged",
+     "text": "Malaysian futures rose following the announcement of an upcoming Indonesian export verification fee."
+    },
+    {
+     "id": "palmoil",
+     "rule": "mechanism missing (how this moves the price is not explained)",
+     "action": "flagged",
+     "text": "Anticipated higher biodiesel demand in Indonesia tightened supplies and supported prices looking toward 2027."
+    },
+    {
+     "id": "sunoil",
+     "rule": "mechanism missing (how this moves the price is not explained)",
+     "action": "flagged",
+     "text": "Ukrainian sunflowerseed product exports fell due to reduced crushing activity caused by Russian attacks."
+    },
+    {
+     "id": "sunoil",
+     "rule": "mechanism missing (how this moves the price is not explained)",
+     "action": "flagged",
+     "text": "Trade flows shifted as Argentina replaced the Black Sea region as India's top sunflower oil supplier."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "mechanism missing (how this moves the price is not explained)",
+     "action": "flagged",
+     "text": "Developed countries launched a record number of safeguard investigations and China-targeted curbs, creating broader export and demand uncertainty."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "mechanism missing (how this moves the price is not explained)",
+     "action": "flagged",
+     "text": "PE and resin prices flattened as market buyers weighed risks and uncertainties heading into 2027, pressuring spot values."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "mechanism missing (how this moves the price is not explained)",
+     "action": "flagged",
+     "text": "Resin buyers weighed risks heading into 2027, keeping procurement flat and pushing spot prices down."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "mechanism missing (how this moves the price is not explained)",
+     "action": "flagged",
+     "text": "European PET spot prices fell due to seasonal demand weakness, dragging down broader export sentiment."
+    },
+    {
+     "id": "pet_eu",
+     "rule": "not a confirmed cause (hedged or mixed wording)",
+     "action": "removed",
+     "text": "Proposed tariffs on resin created debate, potentially benefiting processors while putting pressure on resin producers."
+    },
+    {
+     "id": "pet_eu",
+     "rule": "mechanism missing (how this moves the price is not explained)",
+     "action": "flagged",
+     "text": "Resin buyers kept purchasing flat as they weighed risks heading into 2027, preventing upward price momentum."
+    },
+    {
+     "id": "pet_eu",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Resin buyers kept purchasing flat as they weighed risks heading into 2027, preventing upward price momentum."
+    }
+   ]
+  },
+  {
    "at": "2026-12-25T19:55:00.926Z",
    "mode": "rules+ai",
    "findings": [

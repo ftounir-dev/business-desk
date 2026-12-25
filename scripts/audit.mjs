@@ -26,6 +26,9 @@ const DEMAND = /demand|buyer|consum|purchas|appetite/i;
 const NONCAUSE = [/\bfailed to (support|lift|help)\b/i, /\bled (miners|producers|sellers|suppliers|processors) to\b/i, /\b(declining|falling|rising|higher|lower) [a-z ]*prices? (led|forced|prompted|caused)\b/i,
   /^(prices?|values?|futures|it)\s+(fell|rose|dropped|slid|climbed|declined|gained)[^.]*\bdespite\b/i, /^(prices?|futures)\s+(fell|rose|dropped|declined)\s+(significantly|sharply|slightly)?\s*over the\b/i];
 const METALS = new Set(["gold", "silver"]);
+const TXT_DOWN = /\b(weigh(?:ed|ing|s)? on|pushed (?:\w+ ){0,2}(?:lower|down)|dragg\w* (?:\w+ ){0,3}(?:lower|down)|pressur\w* on (?:prices|values)|keeping pressure)\b/i;
+const TXT_UP = /\b(pushed (?:\w+ ){0,2}(?:higher|up)|kept (?:prices|values|it) (?:elevated|high|firm)|support(?:ed|ing|s)? (?:\w+ ){0,2}(?:prices|values|the euro|the dollar)|provid\w* (?:\w+ ){0,3}support|lifted)\b/i;
+const HEDGED = /\b(mixed (?:supply )?signals|created debate|potentially|it is unclear|unclear whether)\b/i;
 const METAL_UP = /\b(rate cuts?|easing|lower (interest )?rates|weak(er)? dollar|dollar (fell|weak)|safe[- ]haven|geopolit|(weak|soft|disappoint|drop|fell|declin|slow)\w*[^.]{0,30}\b(data|orders|jobs|payrolls?|gdp|growth|economy|inflation)|\b(data|orders|jobs|payrolls?|gdp|growth|sales)\b[^.]{0,20}\b(dropped|fell|declined|slowed|disappointed|missed))/i;
 const METAL_DOWN = /\b(rate hikes?|higher (yields|rates)|yields? (rose|climb|jump)|strong(er)? dollar|dollar (rose|strength|rall))/i;
 const PEERWORD = { palmoil: /palm(?: oil)?/i, soyoil: /soy(?:bean)?(?: oil)?/i, sunoil: /sunflower(?: oil)?/i, brent: /(?:crude|brent)(?: oil)?/i, gold: /gold/i, silver: /silver/i, cocoa: /cocoa/i };
@@ -67,7 +70,12 @@ function ruleAudit(m) {
     else if (!DEMAND.test(tc) && SUPPLY_UP.test(tc) && !SUPPLY_CUT.test(tc)) { want = "down"; why = "more supply pushes the price down"; }
     if (METALS.has(m.id)) { if (METAL_UP.test(tc) && !METAL_DOWN.test(tc)) { want = "up"; why = "weak data, lower rates or a weaker dollar support precious metals"; } else if (METAL_DOWN.test(tc) && !METAL_UP.test(tc)) { want = "down"; why = "higher rates or a stronger dollar weigh on precious metals"; } }
     if (want && p.dir && p.dir !== want) { note(m.id, `wrong direction: ${why}`, `relabelled ${p.dir} -> ${want}`, t); flip(d, k, want); changed++; }
+    if (HEDGED.test(t)) { note(m.id, "not a confirmed cause (hedged or mixed wording)", "removed", t); drop(d, k); changed++; continue; }
+    if ((p.dir === "up" && TXT_DOWN.test(t) && !TXT_UP.test(t)) || (p.dir === "down" && TXT_UP.test(t) && !TXT_DOWN.test(t))) { note(m.id, "the wording contradicts the direction (confusing for a reader)", "removed", t); drop(d, k); changed++; continue; }
+    if (!p.how) note(m.id, "mechanism missing (how this moves the price is not explained)", "flagged", t);
   }
+  // shares always add up to 100% of the pressure after removals
+  { const tw = d.points.reduce((a, p) => a + (+p.w > 0 ? +p.w : 0), 0); if (tw > 0 && tw !== 100) { d.points.forEach(p => { p.w = Math.round((+p.w > 0 ? +p.w : 0) / tw * 100); }); } }
   // the causes must add up to the move that actually happened
   const dir = moveDir(d, m);
   if (dir === "up" || dir === "down") {
@@ -85,9 +93,9 @@ function ruleAudit(m) {
   // the one-line summary must agree with the audited causes
   const top = d.points.find(p => p.dir === dir) || (dir !== "up" && dir !== "down" ? d.points[0] : null);
   if (changed && !top && d.unexplained) {
-    d.en = `The news found does not reliably explain this ${dir === "up" ? "rise" : "fall"}; treat the reasons below as partial.`;
-    d.fr = `Les informations trouvées n'expliquent pas de façon fiable cette ${dir === "up" ? "hausse" : "baisse"} ; les raisons ci-dessous sont partielles.`;
-    for (const lg of ["fr", "ar"]) if (d.i18n && d.i18n[lg]) d.i18n[lg].en = lg === "fr" ? d.fr : `الأخبار المتاحة لا تفسر هذا ${dir === "up" ? "الارتفاع" : "الانخفاض"} بشكل موثوق؛ الأسباب أدناه جزئية.`;
+    d.en = `The news found does not reliably explain this ${dir === "up" ? "rise" : "fall"}; treat the reasons shown as partial.`;
+    d.fr = `Les informations trouvées n'expliquent pas de façon fiable cette ${dir === "up" ? "hausse" : "baisse"} ; les raisons indiquées sont partielles.`;
+    for (const lg of ["fr", "ar"]) if (d.i18n && d.i18n[lg]) d.i18n[lg].en = lg === "fr" ? d.fr : `الأخبار المتاحة لا تفسر هذا ${dir === "up" ? "الارتفاع" : "الانخفاض"} بشكل موثوق؛ الأسباب المعروضة جزئية.`;
     note(m.id, "summary replaced: no reliable cause for the move", "updated", d.move);
   }
   if (changed && top) {
