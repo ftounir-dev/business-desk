@@ -1,6 +1,72 @@
 {
  "runs": [
   {
+   "at": "2026-12-25T20:21:48.195Z",
+   "mode": "rules+ai",
+   "findings": [
+    {
+     "id": "usdxaf",
+     "rule": "the wording contradicts the direction (confusing for a reader)",
+     "action": "removed",
+     "text": "Improving risk appetite lifted global stocks, causing investors to sell safe-haven dollars."
+    },
+    {
+     "id": "usdxaf",
+     "rule": "no cause confirmed by reliable sources",
+     "action": "flagged",
+     "text": "Down 0.38% on the day to 612.14 XAF per USD"
+    },
+    {
+     "id": "usdxaf",
+     "rule": "summary replaced: no reliable cause for the move",
+     "action": "updated",
+     "text": "Down 0.38% on the day to 612.14 XAF per USD"
+    },
+    {
+     "id": "cocoa",
+     "rule": "not verified: only Barchart.com (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Higher Nigerian cocoa exports increased available regional supplies."
+    },
+    {
+     "id": "cocoa",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Adverse West African weather concerns threatened upcoming crop yields."
+    },
+    {
+     "id": "soyoil",
+     "rule": "causes pulling against the fall outweighed those behind it",
+     "action": "re-weighted 60/40",
+     "text": "Down 0.2% in a month, from ~1,281 to 1,278 USD/t"
+    },
+    {
+     "id": "soyoil",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "General weakness across agricultural commodities and grain markets pressured prices."
+    },
+    {
+     "id": "sunoil",
+     "rule": "not verified: only ChemAnalyst (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Argentina replaced the Black Sea as a competitive top supplier for buyers like India."
+    },
+    {
+     "id": "sunoil",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Prices remained steady in producing regions despite gains in other vegoils."
+    },
+    {
+     "id": "sunoil",
+     "rule": "AI reviewer: Steady prices in producing regions do not explain a price drop.",
+     "action": "removed",
+     "text": "Prices remained steady in producing regions despite gains in other vegoils."
+    }
+   ]
+  },
+  {
    "at": "2026-12-25T20:13:52.278Z",
    "mode": "rules",
    "findings": [
