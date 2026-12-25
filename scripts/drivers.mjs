@@ -124,6 +124,7 @@ Explain each move directly and professionally, in simple words, as cause and eff
 Reference rates (ids starting with s:) change rarely: say what sets them and whether anything in the headlines could move them.
 ${ch.map(id => `\n[${id}] ${fmtItem(id)}${movesOf(id) ? "\n" + movesOf(id) : ""}${DQ[id][1] ? "\nNote: " + DQ[id][1] : ""}\n${corrText(id) ? "Correlation with related markets (computed from daily prices):\n" + corrText(id) + "\n" : ""}Headlines (numbered sources):\n${(H[id] || []).map((h, k) => `[${k + 1}] ${h.title} (${h.source}, ${h.date.slice(0, 10)})`).join("\n") || "- none"}`).join("\n")}
 
+DIRECTION: "dir" is the way that cause pushes THIS price, by plain economics, not the way the price moved: less supply (lower output, crushing or exports cut by war, attacks, drought, strikes or bans) pushes prices UP; more supply, weak demand, cheaper substitutes and lost buyers push them DOWN. If the price fell while a cause pushes up, keep it "up", say in its text that it was outweighed, and make sure the "down" causes explain the fall.
 WEIGHT: give each cause "w", your estimate of its share of the move in percent (all causes together = 100), from how directly and how strongly the sources tie it to the price; the biggest first.
 STRICT SOURCING: every cause in "points" must be stated or directly implied by one or more of the numbered headlines, and lists them in "src". Prefer causes confirmed by two different outlets. Never write a cause that no headline supports; if the headlines do not explain the move, write fewer points and say so in "en". Never speculate.
 CORRELATION: when correlation figures are given, add "corr": one plain sentence that explains how this item moves with its related markets, using the numbers (e.g. "Moves closely with palm oil (0.72) but last month fell 6.6% while palm rose 3.1%: the link broke because ..." only with a sourced reason, citing it in "corr_src").
@@ -146,6 +147,10 @@ for (const id of ids) {
     : p && Date.now() - new Date(p.at || 0) < 36 * 36e5 ? { ...p } : { at: new Date().toISOString(), chg: m.change_pct ?? null, en: "", fr: "", tags: [], tags_fr: [] };
   if (a && a.en) { const keep = x => Array.isArray(x) ? x.map(Number).filter(k => k >= 1 && k <= (H[id] || []).length) : [];
     m.drivers.points = (m.drivers.points || []).map(x => ({ ...x, src: keep(x.src) })).filter(x => x.src.length);   // a cause without a source is dropped
+    // sanity check: a supply cut never pushes a price down (unless the text names a demand or price reason)
+    const SUPPLY_CUT = /\b(fell|fall|drop|declin|reduc|cut|lower|smaller|shortage|disrupt|halt|ban|attack|war|drought|frost|strike|outage)\w*\b.*\b(export|output|production|crush|harvest|crop|supply|shipment)|\b(export|output|production|crush|harvest|crop|supply|shipment)\w*\b.*\b(fell|fall|drop|declin|reduc|cut|lower|halt|disrupt)/i;
+    const DEMAND = /demand|buyer|import|cheap|glut|surplus|record|bumper|competit|substitut|replac|stock build|inventor/i;
+    m.drivers.points.forEach((x, k) => { if (x.dir === "down" && SUPPLY_CUT.test(x.text) && !DEMAND.test(x.text)) { x.dir = "up"; if (m.drivers.points_fr && m.drivers.points_fr[k]) m.drivers.points_fr[k].dir = "up"; log(`why ${id}: supply cut relabelled as pushing up`); } });
     const tw = m.drivers.points.reduce((t, x) => t + (+x.w > 0 ? +x.w : 0), 0);
     if (tw > 0) m.drivers.points.forEach((x, k) => { x.w = Math.round((+x.w > 0 ? +x.w : 0) / tw * 100); if (m.drivers.points_fr[k]) m.drivers.points_fr[k].w = x.w; });
     m.drivers.points_fr = (m.drivers.points_fr || []).map(x => ({ ...x, src: keep(x.src) })).filter(x => x.src.length);
