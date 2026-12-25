@@ -16,7 +16,7 @@ const T2 = [
   /investing\.com/i, /fxempire/i, /\bstonex\b/i, /rigzone/i, /oilprice/i, /energynow/i, /\bmint\b|livemint/i, /economic times/i, /business standard/i, /hindu businessline/i, /\bscmp\b|south china morning post/i,
   /plastics news/i, /chemanalyst/i, /polymerupdate/i, /\bmintec\b/i, /ukragroconsult|украгроконсалт/i, /agrolatam/i, /western producer/i, /bioenergy times/i, /successful farming/i, /farm progress/i, /\bdtn\b/i, /\bbusinessline\b/i,
   /agence ecofin/i, /jeune afrique/i, /financial afrik/i, /les d[ée]p[êe]ches de brazzaville|\badiac\b/i, /\brfi\b/i, /le monde/i, /les [ée]chos/i, /la tribune/i, /\bsemafor\b/i, /l'orient[- ]le jour/i, /\bnna\b|national news agency/i,
-  /\bthe guardian\b/i, /\bcnn\b/i, /al jazeera/i, /\bseeking alpha\b/i, /shanghai metals market|\bsmm\b/i, /bullionvault/i, /\bcmb news\b/i, /\bbigmint\b/i
+  /\bthe guardian\b/i, /\bcnn\b/i, /al jazeera/i, /\bseeking alpha\b/i, /shanghai metals market|\bsmm\b/i, /bullionvault/i, /\bcmb news\b/i, /commodity-board/i, /\bbigmint\b/i, /\bworld-grain\b|world grain/i, /\bagricensus\b/i, /\bchemorbis\b/i
 ];
 const T3 = [/openpr|pr newswire|prnewswire|globe ?newswire|business ?wire|einpresswire|accesswire/i, /startup fortune/i, /biggo/i, /robinhood/i, /newsbreak/i, /coinpaper/i, /tradingnews/i, /24\/7 wall st/i];
 

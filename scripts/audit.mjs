@@ -24,7 +24,7 @@ const EASED_RISK = /\b(fears?|risks?|concerns?|worr\w*|premium|threat\w*)\b[^.]{
 const PRICE_VERB = /\b(prices?|futures|values?|quotes?|contracts?)\s+(\w+\s+){0,2}(rose|fell|slid|dropped|climbed|declined|gained|eased|settled \w+|rallied)\b/gi;
 const SUPPLY_CUT = reBoth(CUT, SUPPLY), SUPPLY_UP = reBoth(RISE, SUPPLY);
 const DEMAND = /demand|buyer|consum|purchas|appetite/i;
-const NONCAUSE = [/\bfailed to (support|lift|help)\b/i, /\bled (miners|producers|sellers|suppliers|processors) to\b/i, /\b(declining|falling|rising|higher|lower) [a-z ]*prices? (led|forced|prompted|caused)\b/i,
+const NONCAUSE = [/\b(remained|remain|held|stayed|holding|steady)\b[^.]{0,20}\b(steady|stable|firm|unchanged|flat)\b|\bprices? (were|was) steady\b/i, /\bfailed to (support|lift|help)\b/i, /\bled (miners|producers|sellers|suppliers|processors) to\b/i, /\b(declining|falling|rising|higher|lower) [a-z ]*prices? (led|forced|prompted|caused)\b/i,
   /^(prices?|values?|futures|it)\s+(fell|rose|dropped|slid|climbed|declined|gained)[^.]*\bdespite\b/i, /^(prices?|futures)\s+(fell|rose|dropped|declined)\s+(significantly|sharply|slightly)?\s*over the\b/i];
 const METALS = new Set(["gold", "silver"]);
 const TXT_DOWN = /\b(weigh(?:ed|ing|s)? on|pushed (?:\w+ ){0,2}(?:lower|down)|dragg\w* (?:\w+ ){0,3}(?:lower|down)|pressur\w* on (?:prices|values)|keeping pressure)\b/i;
