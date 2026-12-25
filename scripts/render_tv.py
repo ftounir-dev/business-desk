@@ -344,7 +344,7 @@ def why_beat(img, d, s, u):
     T(d, (118, 560), s["title"][:90], F(20, False), MUTED, ease((u - 0.8) / 0.4))
 
 def seg_story(img, d, s, t):
-    B = beats(s); k = max(i for i, (st, _) in enumerate(B) if t >= st); st, kind = B[k]; u = t - st
+    B = beats(s); k = max((i for i, (st, _) in enumerate(B) if t >= st), default=0); st, kind = B[k]; u = t - st
     if kind == "studio": studio_shot(img, d, s, t)
     elif kind == "report":
         if s.get("photo") is None and not s.get("clip"):
