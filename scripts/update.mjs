@@ -172,9 +172,21 @@ async function sinaPrice(m) {
   if (!isFinite(last) || last <= 0) throw new Error("no quote for " + m.sina);
   const fx = await price0({ id: "fx", ticker: "CNY=X" });
   const usd = v => v / (m.vat || 1) / fx.value;
+  // daily closes of the main contract (Sina's public K-line feed): gives the 1W/1M/3M changes and the chart from day one
+  let series = [], long, hist;
+  try {
+    const k = await fetch(`https://stock2.finance.sina.com.cn/futures/api/json.php/IndexService.getInnerFuturesDailyKLine?symbol=${m.code || "PR0"}`, { headers: { "Referer": "https://finance.sina.com.cn/", "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(15000) });
+    const rows = k.ok ? JSON.parse(await k.text()) : [];
+    const S = (Array.isArray(rows) ? rows : []).map(r => [String(r[0]).slice(0, 10), parseFloat(r[4])]).filter(p => /^\d{4}-\d\d-\d\d$/.test(p[0]) && isFinite(p[1]) && p[1] > 0);
+    if (S.length >= 30) {
+      if (S[S.length - 1][0] < day) S.push([day, last]); else S[S.length - 1][1] = last;
+      const U = S.map(([d, v]) => [d, +usd(v).toFixed(1)]);       // at today's CNY rate, so the % changes are the market's own
+      series = U.slice(-22); long = U.slice(-260); hist = histStats(U);
+    }
+  } catch {}
   return { id: m.id, group: m.group, name: m.name, unit: "USD/t", dp: 0, cost: m.cost,
     value: usd(last), prev: isFinite(prevSettle) ? usd(prevSettle) : null, change_pct: isFinite(prevSettle) ? (last / prevSettle - 1) * 100 : null,
-    date: day, series: [], local: { value: last, unit: "RMB/t", prev: isFinite(prevSettle) ? prevSettle : null }, source: (m.exch || "Zhengzhou Commodity Exchange") + " via Sina Finance", url: `https://finance.sina.com.cn/futures/quotes/${m.code || "PR0"}.shtml` };
+    date: day, series, ...(long ? { long, hist } : {}), local: { value: last, unit: "RMB/t", prev: isFinite(prevSettle) ? prevSettle : null }, source: (m.exch || "Zhengzhou Commodity Exchange") + " via Sina Finance", url: `https://finance.sina.com.cn/futures/quotes/${m.code || "PR0"}.shtml` };
 }
 
 /* Monthly world prices (IMF primary commodity prices, published on FRED) — for markets with no free daily quote */
