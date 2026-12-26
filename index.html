@@ -1759,23 +1759,18 @@ html.mkv-lock,html.mkv-lock body{overflow:hidden}
   .mkv-bg{background:rgba(5,8,14,.35)}
 }
 
-/* ---- Memo flash cards ---- */
+/* ---- Memo flash cards (everything on the card) ---- */
 #v-decide .fc-sec{margin:18px 0 0}
 #v-decide .fc-sec h4{margin:0 0 8px;color:var(--fc)!important}
-#v-decide .fc-row{display:grid;grid-auto-flow:column;grid-auto-columns:78%;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;scrollbar-width:none;margin:0 -2px}
+#v-decide .fc-row{display:grid;grid-auto-flow:column;grid-auto-columns:84%;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;scrollbar-width:none;margin:0 -2px;align-items:stretch}
 #v-decide .fc-row::-webkit-scrollbar{display:none}
-.fc{scroll-snap-align:start;border:0;padding:0;background:none;font:inherit;color:inherit;text-align:start;cursor:pointer;perspective:1000px;min-height:190px}
-.fc-in{display:grid;height:100%;transition:transform .45s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
-.fc.flip .fc-in{transform:rotateY(180deg)}
-.fc-f,.fc-b{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;padding:14px 15px;display:flex;flex-direction:column;gap:6px;border:1px solid color-mix(in srgb,var(--fc) 40%,var(--line));background:linear-gradient(160deg,color-mix(in srgb,var(--fc) 16%,var(--surface)),var(--surface) 70%)}
-.fc-b{transform:rotateY(180deg);background:var(--surface)}
+.fc{scroll-snap-align:start;border-radius:16px;padding:14px 15px;display:flex;flex-direction:column;gap:7px;border:1px solid color-mix(in srgb,var(--fc) 40%,var(--line));background:linear-gradient(165deg,color-mix(in srgb,var(--fc) 14%,var(--surface)),var(--surface) 55%)}
 .fc small{font-size:.62rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--fc)}
-.fc-f b{font-family:var(--display);font-size:1.12rem;line-height:1.25;color:var(--text)}
-.fc-f em{font-style:normal;font-family:var(--mono);font-weight:700;font-size:1.02rem;color:var(--text);margin-top:auto;padding:6px 10px;border-radius:10px;background:color-mix(in srgb,var(--fc) 20%,transparent);align-self:flex-start}
-.fc-f i{font-style:normal;font-size:.66rem;color:var(--muted)}
-.fc-b>span{font-size:.86rem;line-height:1.5;color:var(--text)}
-.fc-b u{text-decoration:none;margin-top:auto;font-size:.68rem;color:var(--muted)}
-@media (min-width:720px){#v-decide .fc-row{grid-auto-columns:minmax(240px,1fr);grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));overflow:visible}}
+.fc b{font-family:var(--display);font-size:1.08rem;line-height:1.25;color:var(--text)}
+.fc em{font-style:normal;font-family:var(--mono);font-weight:700;font-size:1rem;color:var(--text);padding:5px 10px;border-radius:10px;background:color-mix(in srgb,var(--fc) 20%,transparent);align-self:flex-start}
+.fc>span{font-size:.86rem;line-height:1.5;color:var(--text)}
+.fc u{text-decoration:none;margin-top:auto;padding-top:4px;font-size:.68rem;color:var(--muted)}
+@media (min-width:720px){#v-decide .fc-row{grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));overflow:visible}}
 </style>
 </head>
 <body>
@@ -2605,7 +2600,7 @@ function renderDecide(){
       V0.sections.forEach((sc,k)=>{T2.push(`*${k+1}. ${sc.h}*`);sc.items.forEach(it=>T2.push(`• ${it.tag}: ${it.text}`));T2.push("");});
       memo=T2.join("\n").trim();
       const COL=["#d9a441","#5aa9e6","#3fbf8f","#f0743e","#a78bfa"];
-      html=`<h4>${esc(V0.title)} · ${esc(dt)}</h4><p class="mm-tk">${esc(V0.takeaway)}</p>`+V0.sections.map((sc,k)=>`<div class="fc-sec" style="--fc:${COL[k%COL.length]}"><h4>${esc(sc.h)}</h4><div class="fc-row">${sc.items.map(it=>`<button type="button" class="fc" aria-pressed="false"><span class="fc-in"><span class="fc-f"><small>${esc(it.tag)}</small><b>${esc(it.head||it.tag)}</b>${it.fig?`<em>${esc(it.fig)}</em>`:""}<i>${L("Tap for details","Touchez pour le détail","انقر للتفاصيل")} ↻</i></span><span class="fc-b"><small>${esc(it.tag)}</small><span>${esc(it.text)}</span>${it.basis?`<u>${esc(it.basis)}</u>`:""}</span></span></button>`).join("")}</div></div>`).join("")+`<p class="mm-asof">${esc(L("Data: ","Données : ","البيانات: ")+(J.data_as_of||""))}</p>`;
+      html=`<h4>${esc(V0.title)} · ${esc(dt)}</h4><p class="mm-tk">${esc(V0.takeaway)}</p>`+V0.sections.map((sc,k)=>`<div class="fc-sec" style="--fc:${COL[k%COL.length]}"><h4>${esc(sc.h)}</h4><div class="fc-row">${sc.items.map(it=>`<div class="fc"><small>${esc(it.tag)}</small><b>${esc(it.head||it.tag)}</b>${it.fig?`<em>${esc(it.fig)}</em>`:""}<span>${esc(it.text)}</span>${it.basis?`<u>${esc(it.basis)}</u>`:""}</div>`).join("")}</div></div>`).join("")+`<p class="mm-asof">${esc(L("Data: ","Données : ","البيانات: ")+(J.data_as_of||""))}</p>`;
     } }
   // ---- Risk radar: where cost pressure sits today, one light per exposure ----
   const st=(name,id,val,txt,lv)=>({name,id,val,txt,lv});
@@ -2627,7 +2622,6 @@ function renderDecide(){
   <div class="mm-body">${html}</div><p class="mm-n">${L("Built from the verified market research, the agenda and official notices. Switch the app to FR for the French version.","Construite à partir de l'analyse vérifiée des marchés, de l'agenda et des textes officiels. Passez l'application en EN pour la version anglaise.","مبنية على تحليل الأسواق الموثّق والأجندة والبلاغات الرسمية.")}</p></div>
   <details class="mm-tools" ${store.get("mm_tools",false)?"open":""}><summary>${L("Converter: XAF · EUR · USD","Convertisseur : XAF · EUR · USD","المحوّل: فرنك · يورو · دولار")}</summary>
   <div class="dc-cv"><input type="number" id="cv-a" inputmode="decimal" value="${store.get("cv_a",1000000)}"><select id="cv-c">${["XAF","EUR","USD"].map(c=>`<option ${store.get("cv_c","XAF")===c?"selected":""}>${c}</option>`).join("")}</select><div id="cv-o"></div></div></details>`;
-  el.querySelectorAll(".fc").forEach(c=>c.onclick=()=>{const on=c.classList.toggle("flip");c.setAttribute("aria-pressed",on);});
   if($("#mm-say"))$("#mm-say").onclick=()=>{const S=window.speechSynthesis;if(!S)return;if(S.speaking){S.cancel();$("#mm-say").textContent=L("▶ Listen","▶ Écouter","▶ استمع");return;}
     const u=new SpeechSynthesisUtterance(memo.replace(/\*/g,"").replace(/•/g,"").replace(/USD\/XAF/g,lang==="fr"?"dollar franc CFA":"dollar to CFA franc"));u.lang=lang==="fr"?"fr-FR":lang==="ar"?"ar-SA":"en-GB";u.rate=1.02;
     const v=S.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith(u.lang.slice(0,2)));if(v)u.voice=v;u.onend=()=>{$("#mm-say").textContent=L("▶ Listen","▶ Écouter","▶ استمع");};S.speak(u);$("#mm-say").textContent=L("■ Stop","■ Arrêter","■ إيقاف");};
@@ -2902,9 +2896,9 @@ function tile(m,e){
     ${hz?`<div class="t-hz">${hz}</div>`:""}
   </button>`;
 }
-function marginTxt(m){const L=(e,f,a)=>lang==="ar"?a:lang==="fr"?f:e;const v=m.local.value,c=m.local.cost_rmb;const f=x=>fmt(x,0);
-  const st=v<400?L("thin: producers tend to cut output, which supports prices","faible : les producteurs réduisent souvent la production, ce qui soutient les prix","ضعيف: يميل المنتجون إلى خفض الإنتاج مما يدعم الأسعار"):v>1000?L("wide (near the 2026 highs): room for PET makers to cut prices","large (proche des plus hauts de 2026) : marge pour baisser les prix","واسع (قرب أعلى مستويات 2026): مجال لخفض الأسعار"):L("normal range","niveau normal","ضمن المعتاد");
-  return L(`${f(v)} RMB/t over a feedstock cost of ${f(c)} RMB/t — ${st}.`,`${f(v)} RMB/t au-dessus d'un coût matières de ${f(c)} RMB/t — ${st}.`,`${f(v)} يوان/طن فوق كلفة مواد خام ${f(c)} يوان/طن — ${st}.`);}
+function marginTxt(m){const L=(e,f,a)=>lang==="ar"?a:lang==="fr"?f:e;const r=m.local.value,k=m.value/(r||1),v=m.value,c=m.local.cost_rmb*k;const f=x=>fmt(x,0);
+  const st=r<400?L("thin: producers tend to cut output, which supports prices","faible : les producteurs réduisent souvent la production, ce qui soutient les prix","ضعيف: يميل المنتجون إلى خفض الإنتاج مما يدعم الأسعار"):r>1000?L("wide (near the 2026 highs): room for PET makers to cut prices","large (proche des plus hauts de 2026) : marge pour baisser les prix","واسع (قرب أعلى مستويات 2026): مجال لخفض الأسعار"):L("normal range","niveau normal","ضمن المعتاد");
+  return L(`${f(v)} USD/t over a feedstock cost of ${f(c)} USD/t — ${st}.`,`${f(v)} USD/t au-dessus d'un coût matières de ${f(c)} USD/t — ${st}.`,`${f(v)} دولار/طن فوق كلفة مواد خام ${f(c)} دولار/طن — ${st}.`);}
 function renderMarkets(){
   const st=(B.static_rates||[]).map(r=>({...r,key:"ref:"+r.id,dp:r.dp??2,cost:0,mchg:r.change_pct,change_pct:0,static:true}));
   const rows=[...B.markets,...st].map(m=>m.drivers?{...m,drivers:locD(m.drivers)}:m);
