@@ -817,7 +817,7 @@ nav.tabs svg{width:22px;height:22px}
 @media (prefers-reduced-motion:reduce){.view:not([hidden]){animation:none}}
 
 /* Sheet + toast */
-.sheet{position:fixed;inset:0;z-index:20;background:rgba(5,10,12,.5);display:grid;align-items:end}
+.sheet{position:fixed;inset:0;z-index:90;background:rgba(5,10,12,.5);display:grid;align-items:end}
 .sheet .box{background:var(--surface);border-radius:18px 18px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));max-width:640px;width:100%;margin:0 auto;display:grid;gap:12px}
 .sheet h3{margin:0;font-family:var(--display);font-size:1.25rem}
 .seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
@@ -1695,6 +1695,59 @@ footer{color:var(--muted);font-size:.76rem;padding:30px 0 0}
   #mk .mrow.mt2.isopen+.detail{grid-column:1/-1}
   #agenda.ag2{display:grid;grid-template-columns:repeat(2,1fr);gap:0 16px}
   #agenda.ag2 .ag-hero,#agenda.ag2 .ag-bk{grid-column:1/-1}
+}
+
+/* ---- Markets v3: calmer tiles and a market viewer ---- */
+#mk .mrow.mt2{transition:transform .18s ease,border-color .18s ease,background .18s ease}
+#mk .mrow.mt2:active{transform:scale(.985)}
+#mk .mrow.mt2 .t-hd .nm{font-weight:700;letter-spacing:-.005em}
+#mk .mrow.mt2 .t-px .v{font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+#mk .mrow.mt2 .t-why{color:var(--muted)}
+#mk .mrow.mt2.isopen{border-color:#d9a441!important;box-shadow:0 0 0 1px #d9a441 inset}
+#mk .mgroup>h3{position:sticky;top:calc(var(--mk-top,0px) + 46px);z-index:3;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:8px 0;margin-left:0;margin-right:0}
+html.mkv-lock,html.mkv-lock body{overflow:hidden}
+.mkv{position:fixed;inset:0;z-index:80;display:none}
+.mkv.on{display:block}
+.mkv-bg{position:absolute;inset:0;background:rgba(5,8,14,.55);backdrop-filter:blur(2px);animation:mkvF .2s ease both}
+.mkv-p{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--bg);animation:mkvUp .28s cubic-bezier(.2,.8,.2,1) both}
+.mkv.out .mkv-p{animation:mkvDn .22s ease both}.mkv.out .mkv-bg{animation:mkvF .22s ease reverse both}
+@keyframes mkvF{from{opacity:0}to{opacity:1}}
+@keyframes mkvUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes mkvDn{to{transform:translateY(40px);opacity:0}}
+.mkv-h{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 12px;border-bottom:1px solid var(--line);background:var(--surface)}
+.mkv-x{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--sunk);color:var(--text);font-size:.95rem;cursor:pointer}
+.mkv-t{min-width:0;display:grid;gap:1px}
+.mkv-t small{font-size:.64rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.mkv-t b{font-family:var(--display);font-size:1.15rem;line-height:1.2;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mkv-t span{font-size:.72rem;color:var(--muted)}
+.mkv-px{text-align:end;display:grid;gap:4px;justify-items:end}
+.mkv-px b{font-family:var(--mono);font-size:1.35rem;font-variant-numeric:tabular-nums;color:var(--text)}
+.mkv-c{font-family:var(--mono);font-size:.74rem;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--sunk);color:var(--muted)}
+.mkv-c.pressure{color:var(--pressure);background:color-mix(in srgb,var(--pressure) 14%,transparent)}
+.mkv-c.relief{color:var(--relief);background:color-mix(in srgb,var(--relief) 14%,transparent)}
+.mkv-s{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;border-bottom:1px solid var(--line);scrollbar-width:none;background:var(--surface)}
+.mkv-s:empty{display:none}.mkv-s::-webkit-scrollbar{display:none}
+.mkv-s button{flex:none;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font:inherit;font-size:.74rem;font-weight:700;cursor:pointer;transition:all .15s}
+.mkv-s button.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+.mkv-b{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.mkv-in{padding:4px 2px 24px}
+.mkv-in>.detail{border:0!important;background:none!important;padding:14px 16px 10px;animation:none}
+.mkv-in.fromR{animation:mkvR .26s cubic-bezier(.2,.8,.2,1) both}.mkv-in.fromL{animation:mkvL .26s cubic-bezier(.2,.8,.2,1) both}
+@keyframes mkvR{from{transform:translateX(36px);opacity:0}to{transform:none;opacity:1}}
+@keyframes mkvL{from{transform:translateX(-36px);opacity:0}to{transform:none;opacity:1}}
+.mkv-f{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 14px calc(env(safe-area-inset-bottom,0px) + 10px);border-top:1px solid var(--line);background:var(--surface)}
+.mkv-nb{display:grid;gap:1px;padding:9px 14px;border-radius:14px;border:1px solid var(--line);background:var(--sunk);color:var(--text);font:inherit;text-align:start;cursor:pointer;min-width:0}
+.mkv-nb.nx{text-align:end}
+.mkv-nb small{font-size:.62rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.mkv-nb.pv small::before{content:"‹ "}.mkv-nb.nx small::after{content:" ›"}
+.mkv-nb b{font-size:.86rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mkv-nb.off{visibility:hidden}
+@media (min-width:720px){
+  .mkv-p{left:auto;width:min(620px,92vw);border-left:1px solid var(--line);box-shadow:-24px 0 60px rgba(0,0,0,.35);animation:mkvSide .28s cubic-bezier(.2,.8,.2,1) both}
+  .mkv.out .mkv-p{animation:mkvSideOut .22s ease both}
+  @keyframes mkvSide{from{transform:translateX(60px);opacity:0}to{transform:none;opacity:1}}
+  @keyframes mkvSideOut{to{transform:translateX(60px);opacity:0}}
+  .mkv-bg{background:rgba(5,8,14,.35)}
 }
 </style>
 </head>
@@ -2804,7 +2857,8 @@ function tile(m,e){
   const hz=m.static?(isFinite(m.mchg)&&m.mchg?`<span class="hz ${m.mchg>0?"pressure":"relief"}"><em>${L("vs prev. month","vs mois préc.","مقابل الشهر السابق")}</em><b>${pc(m.mchg)}</b></span>`:""):[[L("1D","1J","يوم"),m.change_pct],[L("1W","1S","أسبوع"),h.w1],[L("1M","1M","شهر"),h.m1],[L("3M","3M","3 أشهر"),h.m3]].filter(([,x])=>x!=null&&isFinite(x)).map(([k,x])=>`<span class="hz ${eff(x)}"><em>${k}</em><b>${pc(x)}</b></span>`).join("");
   const cost=m.cost&&m1!=null&&Math.abs(m1)>=2?`<span class="tc ${eff(m1)}">${m1*m.cost>0?L("Your cost ↑","Votre coût ↑","تكلفتك ↑"):L("Your cost ↓","Votre coût ↓","تكلفتك ↓")}</span>`:"";
   const ver=d&&(d.desk||(d.points||[]).some(p=>p.verify&&p.verify.level&&p.verify.level!=="single"))?`<i class="tv" title="${L("Researched and verified","Recherché et vérifié","مبحوث وموثّق")}">✓</i>`:"";
-  return`<button class="mrow mt2${tripped(m)?" tripped":""}${open===m.id?" isopen":""}${m.static?" static":""}" type="button" data-m="${m.id}" aria-expanded="${open===m.id}">
+  const K=m.key||m.id;
+  return`<button class="mrow mt2${tripped(m)?" tripped":""}${open===K?" isopen":""}${m.static?" static":""}" type="button" data-m="${K}" aria-expanded="${open===K}">
     <div class="t-hd"><div class="t-id"><div class="nm">${esc(mkName(m))}</div><div class="un">${esc(m.unit)} · ${m.period?esc(m.period):fdate(m.date)}${m.historical?((Date.now()-new Date(m.date))/864e5<75?` · <span class="mon">${L("latest monthly","dernier mensuel","آخر رقم شهري")}</span>`:` · <span class="hist">${L("latest public figure","dernier chiffre public","آخر رقم منشور")}</span>`):""}${stale?` <span class="stale">⚠ ${L("may be out of date","peut-être pas à jour","قد لا يكون محدّثًا")}</span>`:""}</div></div>
       <div class="t-px"><div class="v">${fmt(m.value,m.dp)}</div>${m.static?`<div class="t-ref">${esc(t("ref"))}</div>`:cost}</div></div>
     ${!m.static&&ser.length>1?`<div class="t-sp">${spark(ser,eff(ser[ser.length-1][1]-ser[0][1]),320,46).replace('<svg','<svg preserveAspectRatio="none"').replace(/<circle[^>]*\/>/,'').replace(/stroke-width="1.6"/,'stroke-width="1.8" vector-effect="non-scaling-stroke"')}</div>`:""}
@@ -2817,48 +2871,68 @@ function marginTxt(m){const L=(e,f,a)=>lang==="ar"?a:lang==="fr"?f:e;const v=m.l
   const st=v<400?L("thin: producers tend to cut output, which supports prices","faible : les producteurs réduisent souvent la production, ce qui soutient les prix","ضعيف: يميل المنتجون إلى خفض الإنتاج مما يدعم الأسعار"):v>1000?L("wide (near the 2026 highs): room for PET makers to cut prices","large (proche des plus hauts de 2026) : marge pour baisser les prix","واسع (قرب أعلى مستويات 2026): مجال لخفض الأسعار"):L("normal range","niveau normal","ضمن المعتاد");
   return L(`${f(v)} RMB/t over a feedstock cost of ${f(c)} RMB/t — ${st}.`,`${f(v)} RMB/t au-dessus d'un coût matières de ${f(c)} RMB/t — ${st}.`,`${f(v)} يوان/طن فوق كلفة مواد خام ${f(c)} يوان/طن — ${st}.`);}
 function renderMarkets(){
-  const st=(B.static_rates||[]).map(r=>({...r,dp:r.dp??2,cost:0,mchg:r.change_pct,change_pct:0,static:true}));
+  const st=(B.static_rates||[]).map(r=>({...r,key:"ref:"+r.id,dp:r.dp??2,cost:0,mchg:r.change_pct,change_pct:0,static:true}));
   const rows=[...B.markets,...st].map(m=>m.drivers?{...m,drivers:locD(m.drivers)}:m);
+  window.__mkDet="";
   $("#mk").innerHTML=GROUPS.map(g=>{const list=rows.filter(m=>(m.group||"commod")===g);if(!list.length)return"";
     return`<div class="mgroup" id="mkg-${g}" style="--gi:${GROUPS.indexOf(g)}"><h3><span class="gic">${MK_IC[g]||"•"}</span>${t("g_"+g)}</h3><div class="mlist">${list.map(m=>{const e=effect(m);
       const nosp=m.static||!(m.series&&m.series.length>1);const row=tile(m,e);
-      const det=open===m.id?`<div class="detail">${mkExplain(m)}${m.static?(m.grade?`<dl class="mdl"><dt>${lang==="fr"?"Produit":lang==="ar"?"المنتج":"Product"}</dt><dd>${esc(m.grade)}</dd><dt>${lang==="fr"?"Région":lang==="ar"?"المنطقة":"Region"}</dt><dd>${esc(m.region||"")}</dd><dt>${lang==="fr"?"Prix":lang==="ar"?"السعر":"Price"}</dt><dd>${m.low?fmt(m.low,0)+"–"+fmt(m.high,0)+" ":""}${esc(m.unit)}${m.currency?" ("+esc(m.currency)+")":""}</dd><dt>${lang==="fr"?"Base":lang==="ar"?"الأساس":"Basis"}</dt><dd>${esc(m.basis||"")}</dd><dt>${lang==="fr"?"Période":lang==="ar"?"الفترة":"Period"}</dt><dd>${esc(m.period||"")}</dd></dl>`:"")+esc(m.note||"")+(m.url?` · <a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.source)} ↗</a>`:""):(!m.drivers&&m.why&&m.why.url?`<div class="mnews">${lang==="fr"?"Dans l'actualité":lang==="ar"?"في الأخبار":"In the news"}: <a href="${esc(m.why.url)}" target="_blank" rel="noopener">${esc(m.why[lang]||m.why.en)} ↗</a></div>`:"")+(!m.drivers&&m.series&&m.series.length>1?`<div>${t("chart")}</div>${spark(m.series,e,600,90).replace("<svg",'<svg style="width:100%;height:90px"')}`:"")+`
+      const det=open===(m.key||m.id)?`<div class="detail">${mkExplain(m)}${m.static?(m.grade?`<dl class="mdl"><dt>${lang==="fr"?"Produit":lang==="ar"?"المنتج":"Product"}</dt><dd>${esc(m.grade)}</dd><dt>${lang==="fr"?"Région":lang==="ar"?"المنطقة":"Region"}</dt><dd>${esc(m.region||"")}</dd><dt>${lang==="fr"?"Prix":lang==="ar"?"السعر":"Price"}</dt><dd>${m.low?fmt(m.low,0)+"–"+fmt(m.high,0)+" ":""}${esc(m.unit)}${m.currency?" ("+esc(m.currency)+")":""}</dd><dt>${lang==="fr"?"Base":lang==="ar"?"الأساس":"Basis"}</dt><dd>${esc(m.basis||"")}</dd><dt>${lang==="fr"?"Période":lang==="ar"?"الفترة":"Period"}</dt><dd>${esc(m.period||"")}</dd></dl>`:"")+esc(m.note||"")+(m.url?` · <a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.source)} ↗</a>`:""):(!m.drivers&&m.why&&m.why.url?`<div class="mnews">${lang==="fr"?"Dans l'actualité":lang==="ar"?"في الأخبار":"In the news"}: <a href="${esc(m.why.url)}" target="_blank" rel="noopener">${esc(m.why[lang]||m.why.en)} ↗</a></div>`:"")+(!m.drivers&&m.series&&m.series.length>1?`<div>${t("chart")}</div>${spark(m.series,e,600,90).replace("<svg",'<svg style="width:100%;height:90px"')}`:"")+`
         <div class="share" style="padding:0"><button class="btn" type="button" data-alert="${m.id}">${alerts[m.id]?`${t("alert")} ${alerts[m.id].dir==="above"?">":"<"} ${fmt(alerts[m.id].v,m.dp)}`:t("setalert")}</button>${m.url?`<a class="btn" href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.source)} ↗</a>`:""}</div>`}</div>`:"";
-      return row+det;}).join("")}</div></div>`;}).join("");
+      if(det){window.__mkDet=det;}return row;}).join("")}</div></div>`;}).join("");
+  window.__mkRows=rows;
 
   { const G2=GROUPS.filter(g=>rows.some(m=>(m.group||"commod")===g));
     $("#mk").insertAdjacentHTML("afterbegin",`<div class="mk-key"><span>${lang==="fr"?"Couleurs = effet sur vos coûts :":lang==="ar"?"الألوان = الأثر على تكاليفك:":"Colours = effect on your costs:"} <b class="r">${lang==="fr"?"vert, moins cher":lang==="ar"?"أخضر، أرخص":"green, cheaper"}</b> · <b class="p">${lang==="fr"?"orange, plus cher":lang==="ar"?"برتقالي، أغلى":"orange, dearer"}</b></span></div>`);
     $("#mk").insertAdjacentHTML("afterbegin",`<div class="mk-jump" id="mk-jump">${G2.map(g=>{const l=rows.filter(m=>(m.group||"commod")===g&&!m.static&&isFinite(m.change_pct));const av=l.length?l.reduce((a,m)=>a+m.change_pct,0)/l.length:0;return`<button type="button" data-jump="${g}" class="${av>0.05?"up":av<-0.05?"dn":"fl"}"><span>${MK_IC[g]||"•"}</span>${t("g_"+g)}</button>`;}).join("")}</div>`); }
   $("#mk").insertAdjacentHTML("beforeend",quotesHTML());
-  document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{
-    // keep the tapped row exactly where it was on screen, whatever opens or closes above it
-    const id=b.dataset.m,top=b.getBoundingClientRect().top;
-    open=open===id?null:id;renderMarkets();
-    const nb=document.querySelector(`[data-m="${CSS.escape(id)}"]`);
-    if(nb){const d=nb.getBoundingClientRect().top-top;if(Math.abs(d)>1)window.scrollBy({top:d,left:0,behavior:"instant"});   // no jump first
-      if(open===id){const hd=document.querySelector("header"),jb=document.getElementById("mk-jump");
-        const off=(hd&&getComputedStyle(hd).position!=="static"?hd.offsetHeight:0)+(jb?jb.offsetHeight:0)+8;
-        requestAnimationFrame(()=>window.scrollTo({top:nb.getBoundingClientRect().top+window.scrollY-off,behavior:"smooth"}));}}
-    window.__mkOpenedAt=Date.now();
-  });
-  // moving on to other items closes the open one, without shifting what is on screen
-  if(!window.__mkAutoClose){window.__mkAutoClose=1;let tk=0;
-    window.addEventListener("scroll",()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;
-      if(!open||Date.now()-(window.__mkOpenedAt||0)<900)return;
-      const row=document.querySelector(`.mrow.isopen`),det=row&&row.nextElementSibling;if(!row||!det||!det.classList.contains("detail"))return;
-      const hd=document.querySelector("header"),top=(hd&&getComputedStyle(hd).position!=="static"?hd.offsetHeight:0)+40;
-      const r=det.getBoundingClientRect(),rr=row.getBoundingClientRect();
-      if(r.bottom<top){const h=r.height+rr.height,id=open,y0=window.scrollY;open=null;renderMarkets();
-        const nb=document.querySelector(`[data-m="${CSS.escape(id)}"]`);const nh=nb?nb.getBoundingClientRect().height:0;window.scrollTo({top:y0-(h-nh),behavior:"instant"});}
-      else if(rr.top>innerHeight){open=null;renderMarkets();}
-    });},{passive:true});}
+  document.querySelectorAll("#mk [data-m]").forEach(b=>b.onclick=()=>{open=b.dataset.m;window.__mkDir=0;renderMarkets();});
   mkCols();
   // section shortcuts (stick just under the header)
   { const hd=document.querySelector("header"); if(hd&&getComputedStyle(hd).position!=="static") document.documentElement.style.setProperty("--mk-top",hd.offsetHeight+"px"); else document.documentElement.style.setProperty("--mk-top","0px"); }
   document.querySelectorAll("#mk-jump [data-jump]").forEach(b=>b.onclick=()=>{const g=document.getElementById("mkg-"+b.dataset.jump);if(g){const y=g.getBoundingClientRect().top+window.scrollY-(document.querySelector("header")?.offsetHeight||0)-60;window.scrollTo({top:y,behavior:"smooth"});}});
   document.querySelectorAll("[data-alert]").forEach(b=>b.onclick=e=>{e.stopPropagation();openSheet(b.dataset.alert);});
   bindQuotes();
+  mkViewer();
 }
+/* market viewer: one market at a time in a panel (full screen on phones, a side drawer on laptops),
+   with previous / next, swipe, arrow keys, and shortcuts to each section of the explanation */
+function mkViewer(){
+  const L=(e,f,a)=>lang==="ar"?a:lang==="fr"?f:e;
+  let v=document.getElementById("mkv");
+  if(!v){v=document.createElement("div");v.id="mkv";v.className="mkv";document.body.appendChild(v);
+    document.addEventListener("keydown",e=>{if(!v.classList.contains("on"))return;if(e.key==="Escape")mkClose();else if(e.key==="ArrowRight")mkGo(lang==="ar"?-1:1);else if(e.key==="ArrowLeft")mkGo(lang==="ar"?1:-1);});}
+  const rows=window.__mkRows||[],m=open&&rows.find(x=>(x.key||x.id)===open);
+  if(!m||!window.__mkDet){v.classList.remove("on");document.documentElement.classList.remove("mkv-lock");return;}
+  const i=rows.indexOf(m),pv=rows[i-1],nx=rows[i+1],e=effect(m);
+  const eff=x=>!m.cost||!x?"neutral":Math.sign(x)*m.cost>0?"pressure":"relief";
+  const chg=!m.static&&isFinite(m.change_pct)?`<span class="mkv-c ${eff(m.change_pct)}">${m.change_pct>0?"▲":m.change_pct<0?"▼":"■"} ${Math.abs(m.change_pct).toFixed(2)}%</span>`:(m.static?`<span class="mkv-c neutral">${esc(t("ref"))}</span>`:"");
+  const nb=(x,d)=>x?`<button type="button" class="mkv-nb ${d<0?"pv":"nx"}" data-go="${d}"><small>${d<0?L("Previous","Précédent","السابق"):L("Next","Suivant","التالي")}</small><b>${esc(mkName(x))}</b></button>`:`<span class="mkv-nb off"></span>`;
+  v.innerHTML=`<div class="mkv-bg" data-x></div><section class="mkv-p" role="dialog" aria-modal="true" aria-label="${esc(mkName(m))}">
+    <header class="mkv-h"><button type="button" class="mkv-x" data-x aria-label="${L("Close","Fermer","إغلاق")}">✕</button>
+      <div class="mkv-t"><small>${MK_IC[m.group||"commod"]||""} ${esc(t("g_"+(m.group||"commod")))}</small><b>${esc(mkName(m))}</b><span>${esc(m.unit)} · ${m.period?esc(m.period):fdate(m.date)}</span></div>
+      <div class="mkv-px"><b>${fmt(m.value,m.dp)}</b>${chg}</div></header>
+    <div class="mkv-s" id="mkv-s"></div>
+    <div class="mkv-b" id="mkv-b"><div class="mkv-in${window.__mkDir>0?" fromR":window.__mkDir<0?" fromL":""}">${window.__mkDet}</div></div>
+    <footer class="mkv-f">${nb(pv,-1)}${nb(nx,1)}</footer></section>`;
+  v.classList.add("on");document.documentElement.classList.add("mkv-lock");
+  v.querySelectorAll("[data-x]").forEach(b=>b.onclick=mkClose);
+  v.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>mkGo(+b.dataset.go));
+  v.querySelectorAll("[data-alert]").forEach(b=>b.onclick=ev=>{ev.stopPropagation();openSheet(b.dataset.alert);});
+  // section shortcuts from the explanation's own headings
+  const body=v.querySelector("#mkv-b"),hs=[...body.querySelectorAll(".rec-h,.xpl h4,.xg-h,.xwh")].filter(h=>h.offsetParent!==null&&h.textContent.trim());
+  const short=s0=>s0.replace(/[:：].*$/,"").split(/ · |\s~|\s\(|\s—/)[0].replace(/\s+/g," ").trim().slice(0,26);
+  hs.sort((a,b)=>a.getBoundingClientRect().top-b.getBoundingClientRect().top);
+  v.querySelector("#mkv-s").innerHTML=hs.length>1?hs.map((h,k)=>{h.id="mkv-h"+k;return`<button type="button" data-sec="${k}">${esc(short(h.textContent))}</button>`;}).join(""):"";
+  v.querySelectorAll("[data-sec]").forEach(b=>b.onclick=()=>{const h=document.getElementById("mkv-h"+b.dataset.sec);if(h)body.scrollTo({top:h.offsetTop-12,behavior:"smooth"});});
+  if(hs.length>1){const chips=[...v.querySelectorAll("[data-sec]")];body.onscroll=()=>{let k=0;hs.forEach((h,j)=>{if(h.offsetTop-40<=body.scrollTop)k=j;});chips.forEach((c,j)=>c.classList.toggle("on",j===k));};body.onscroll();}
+  // swipe between markets
+  let x0=null,y0=0;body.ontouchstart=ev=>{const t0=ev.touches[0];x0=t0.clientX;y0=t0.clientY;};
+  body.ontouchend=ev=>{if(x0==null)return;const t1=ev.changedTouches[0],dx=t1.clientX-x0,dy=t1.clientY-y0;x0=null;if(Math.abs(dx)>70&&Math.abs(dy)<45){mkGo((dx<0?1:-1)*(lang==="ar"?-1:1));}};
+  const row=document.querySelector(`#mk [data-m="${CSS.escape(open)}"]`);if(row&&matchMedia("(min-width:1024px)").matches)row.scrollIntoView({block:"nearest",behavior:"smooth"});
+}
+function mkGo(d){const rows=window.__mkRows||[],i=rows.findIndex(x=>(x.key||x.id)===open),n=rows[i+d];if(!n)return;open=n.key||n.id;window.__mkDir=d;renderMarkets();}
+function mkClose(){const v=document.getElementById("mkv");if(v){v.classList.add("out");setTimeout(()=>{v.classList.remove("on","out");},220);}document.documentElement.classList.remove("mkv-lock");const id=open;open=null;document.querySelectorAll("#mk .mrow.isopen").forEach(r=>{r.classList.remove("isopen");r.setAttribute("aria-expanded","false");});}
 /* My quotes: supplier offers typed in by Rayan, compared with the market benchmark (kept on this phone) */
 const QB=[["pet_cn","PET bottle grade"],["sunoil","Sunflower oil"],["palmoil","Palm oil"],["soyoil","Soybean oil"],["cocoa","Cocoa"]];
 function getQ(){try{return JSON.parse(localStorage.getItem("bd_quotes")||"[]")}catch{return[]}}
