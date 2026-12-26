@@ -1,6 +1,42 @@
 {
  "runs": [
   {
+   "at": "2026-12-26T18:10:33.804Z",
+   "mode": "rules+ai",
+   "findings": [
+    {
+     "id": "eurusd",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "The ECB is keeping the door open to further rate hikes in 2027, which may offer future support to the euro."
+    },
+    {
+     "id": "silver",
+     "rule": "correlation explanation rested on an unverified source",
+     "action": "replaced by the computed figures",
+     "text": "Over 90 days it moves closely with Gold (0.89)."
+    },
+    {
+     "id": "silver",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Hotter US inflation in November raised bets on bigger Fed hikes; the Fed raised rates to 4.00–4.25% on 9 December and markets price about an 85% chance of another hike in January."
+    },
+    {
+     "id": "sunoil",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Argentina has successfully replaced the Black Sea region as India's top sunflower oil supplier, altering traditional trade routes for buyers."
+    },
+    {
+     "id": "cocoa",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "High cocoa costs continue to squeeze chocolate makers' profit margins and push up retail prices for shoppers ahead of Valentine's Day."
+    }
+   ]
+  },
+  {
    "at": "2026-12-26T17:51:39.060Z",
    "mode": "rules+ai",
    "findings": [
