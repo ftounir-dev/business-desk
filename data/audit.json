@@ -1,6 +1,66 @@
 {
  "runs": [
   {
+   "at": "2026-12-26T17:51:39.060Z",
+   "mode": "rules+ai",
+   "findings": [
+    {
+     "id": "sunoil",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Argentina has increasingly replaced the Black Sea as a top supplier to key importing nations like India."
+    },
+    {
+     "id": "soyoil",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Soybean oil prices increasingly track crude oil energy markets rather than traditional grain fundamentals."
+    },
+    {
+     "id": "cocoa",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Chocolate makers report profits below forecasts due to pricey cocoa, leading to soaring retail prices for shoppers."
+    },
+    {
+     "id": "brent",
+     "rule": "AI reviewer: A reduced surplus forecast still represents a supply surplus, pushing prices down.",
+     "action": "relabelled up -> down",
+     "text": "The IEA cut its 2027 oil surplus forecast to 2.5 million barrels a day from 3.8 million, lowering expected supply by 1.3 million barrels a day, mainly in Saudi Arabia and Russia."
+    },
+    {
+     "id": "wti",
+     "rule": "AI reviewer: A projected surplus still increases supply, pushing prices down.",
+     "action": "relabelled up -> down",
+     "text": "The IEA cut its 2027 oil surplus forecast to 2.5 million barrels a day from 3.8 million, lowering expected supply by 1.3 million barrels a day, mainly in Saudi Arabia and Russia."
+    },
+    {
+     "id": "brent",
+     "rule": "wrong direction: less supply pushes the price up",
+     "action": "relabelled down -> up",
+     "text": "The IEA cut its 2027 oil surplus forecast to 2.5 million barrels a day from 3.8 million, lowering expected supply by 1.3 million barrels a day, mainly in Saudi Arabia and Russia."
+    },
+    {
+     "id": "brent",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Middle East producers kept shipping crude even as tankers were hit near Hormuz, and Gulf exports rose in late November; Brent lost just under 19% in November after peaking above $110 in October."
+    },
+    {
+     "id": "wti",
+     "rule": "wrong direction: less supply pushes the price up",
+     "action": "relabelled down -> up",
+     "text": "The IEA cut its 2027 oil surplus forecast to 2.5 million barrels a day from 3.8 million, lowering expected supply by 1.3 million barrels a day, mainly in Saudi Arabia and Russia."
+    },
+    {
+     "id": "wti",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Middle East producers kept shipping crude even as tankers were hit near Hormuz, and Gulf exports rose in late November; WTI lost just shy of 21% in November after peaking above $110 in October."
+    }
+   ]
+  },
+  {
    "at": "2026-12-26T14:32:01.841Z",
    "mode": "rules+ai",
    "findings": [
