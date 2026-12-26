@@ -235,6 +235,10 @@ function ruleAudit(m) {
     const md = o.medium && o.medium.dir;
     if ((md === "up" && /\b(trend(ing)? lower|prices? (falling|softening|easing)|softening|wait for (lower|dips))\b/i.test(r)) || (md === "down" && /\b(trend(ing)? higher|prices? (rising|firming)|before (prices|it) (rise|climb))\b/i.test(r)))
       note(m.id, `${role} advice does not match the 3-month outlook (${md})`, "flagged", r);
+    // advice must not rest on an FX move that is not happening
+    { const e = mk("eurusd"), em = e && e.hist ? e.hist.m1 : null;
+      const bad = em < -1 ? /[^.;,]*\b(eur(?:o)? strength|strong(?:er)? euro|euro gains?|weak(?:er)? dollar|dollar weakness)\b[^.;]*/i : em > 1 ? /[^.;,]*\b(dollar strength|strong(?:er)? dollar|weak(?:er)? euro|euro weakness)\b[^.;]*/i : null;
+      if (bad && bad.test(r)) { note(m.id, `${role} advice relies on an FX move that is not happening (EUR/USD ${em}% in a month)`, "clause removed", r); r = r.replace(bad, "").replace(/;\s*;/g, ";").replace(/\s*[;,]\s*\.?$/, "").replace(/^[;,\s]+/, "").trim(); if (r && !/[.!]$/.test(r)) r += "."; } }
     if (r !== R[role]) { for (const lg of ["fr", "ar"]) { const X = d.i18n && d.i18n[lg]; if (X && X.reco && X.reco[role]) delete X.reco[role]; if (X && X.outlook && X.outlook.reco && X.outlook.reco[role]) delete X.outlook.reco[role]; } if (o.reco_fr && o.reco_fr[role]) delete o.reco_fr[role]; }
     if (r !== R[role]) R[role] = r.replace(/^[,;\s]+/, "").replace(/\s+([.,;])/g, "$1");
   }

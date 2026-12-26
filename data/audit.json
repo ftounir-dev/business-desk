@@ -1,6 +1,54 @@
 {
  "runs": [
   {
+   "at": "2026-12-26T04:00:21.719Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "usdxaf",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Forecasters have pushed back their calls for dollar weakness into 2027 as the U.S. currency proved more resilient than expected."
+    },
+    {
+     "id": "sunoil",
+     "rule": "finance advice relies on an FX move that is not happening (EUR/USD -2.6% in a month)",
+     "action": "clause removed",
+     "text": "Reflect declining sunoil trends in Q1 costings; use EUR strength to optimize import invoice settlements."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (-1.5%): no market-moving news was reported for this period."
+    }
+   ]
+  },
+  {
+   "at": "2026-12-26T04:00:12.809Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "usdxaf",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Forecasters have pushed back their calls for dollar weakness into 2027 as the U.S. currency proved more resilient than expected."
+    },
+    {
+     "id": "sunoil",
+     "rule": "finance advice relies on an FX move that is not happening (EUR/USD -2.6% in a month)",
+     "action": "clause removed",
+     "text": "Reflect declining sunoil trends in Q1 costings; use EUR strength to optimize import invoice settlements."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (-1.5%): no market-moving news was reported for this period."
+    }
+   ]
+  },
+  {
    "at": "2026-12-26T00:24:45.100Z",
    "mode": "rules+ai",
    "findings": [

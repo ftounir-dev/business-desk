@@ -360,20 +360,7 @@
       "date": "2026-12-17T00:00:00Z"
      }
     ],
-    "context": [
-     {
-      "text": "Forecasters have pushed back their calls for dollar weakness into 2027 as the U.S. currency proved more resilient than expected.",
-      "src": [
-       9
-      ],
-      "verify": {
-       "level": "tier1",
-       "by": [
-        "Reuters"
-       ]
-      }
-     }
-    ],
+    "context": [],
     "srcv": 6,
     "outlook": {
      "short": {
@@ -458,9 +445,9 @@
     },
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-26T00:24:45.100Z",
-     "mode": "rules+ai",
-     "issues": 4
+     "at": "2026-12-26T04:00:21.719Z",
+     "mode": "rules",
+     "issues": 1
     }
    }
   },
@@ -1940,9 +1927,9 @@
     "desk": "2026-12-25T22:12:41Z",
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-26T00:24:45.100Z",
-     "mode": "rules+ai",
-     "issues": 1
+     "at": "2026-12-26T04:00:21.719Z",
+     "mode": "rules",
+     "issues": 0
     }
    }
   },
@@ -3380,8 +3367,8 @@
     },
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-26T00:24:45.100Z",
-     "mode": "rules+ai",
+     "at": "2026-12-26T04:00:21.719Z",
+     "mode": "rules",
      "issues": 0
     }
    }
@@ -4802,9 +4789,9 @@
     },
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-26T00:24:45.100Z",
-     "mode": "rules+ai",
-     "issues": 4
+     "at": "2026-12-26T04:00:21.719Z",
+     "mode": "rules",
+     "issues": 0
     }
    }
   },
@@ -5987,16 +5974,52 @@
     "points": [
      {
       "dir": "down",
-      "w": 100,
+      "w": 50,
+      "text": "Energy-driven US inflation fuelled Fed rate-hike bets (95% odds by mid-November); the Fed raised rates to 4.00–4.25% on 9 December and markets price 85% odds of another hike in January.",
+      "how": "Gold pays no interest: when US rates rise, holding gold costs more in lost interest, so investors sell it for bonds and deposits.",
       "src": [
        1,
-       4
+       2,
+       3
       ],
-      "text": "Expectations of further Federal Reserve rate hikes persisted despite soft inflation data.",
-      "how": "Higher interest rates increase the opportunity cost of holding non-yielding assets like gold, prompting investors to sell.",
-      "dir_fr": "baisse",
-      "text_fr": "Les anticipations de nouvelles hausses de taux de la Réserve fédérale ont persisté malgré des données d'inflation modérées.",
-      "how_fr": "Des taux d'intérêt plus élevés augmentent le coût d'opportunité de la détention d'actifs sans rendement comme l'or, incitant les investisseurs à vendre.",
+      "desk": true,
+      "verify": {
+       "level": "tier1",
+       "by": [
+        "Reuters",
+        "Federal Reserve"
+       ]
+      }
+     },
+     {
+      "dir": "down",
+      "w": 30,
+      "text": "Higher yields and a stronger dollar: 10- and 30-year Treasury yields hit their highest since 2002 in October and the 10-year rose back above 5% in December, while the dollar index hit a 21-month high above 106.",
+      "how": "Gold is priced in dollars: a stronger dollar makes it dearer for buyers using other currencies, and higher yields make interest-paying bonds more attractive than gold.",
+      "src": [
+       4,
+       5,
+       6
+      ],
+      "desk": true,
+      "verify": {
+       "level": "tier1",
+       "by": [
+        "Reuters"
+       ]
+      }
+     },
+     {
+      "dir": "up",
+      "w": 20,
+      "text": "In mid-December the dollar index slipped back from its 21-month high and short-covering helped gold recover from a $3,613 low (17 December); analysts also point to steady central-bank buying.",
+      "how": "When the dollar eases, gold becomes cheaper for most of the world's buyers, and traders closing bets against gold must buy it back, which supports the price.",
+      "src": [
+       8,
+       9,
+       7
+      ],
+      "desk": true,
       "verify": {
        "level": "tier1",
        "by": [
@@ -6005,9 +6028,43 @@
       }
      }
     ],
-    "points_fr": [],
-    "en": "Expectations of further Federal Reserve rate hikes persisted despite soft inflation data.",
-    "fr": "L'or a reculé alors que les anticipations persistantes de hausses de taux aux États-Unis ont poussé les rendements du Trésor à la hausse.",
+    "points_fr": [
+     {
+      "dir": "down",
+      "w": 50,
+      "src": [
+       1,
+       2,
+       3
+      ],
+      "text": "L'inflation américaine tirée par l'énergie a nourri les paris de hausse des taux de la Fed (95 % de probabilité mi-novembre) ; la Fed a relevé ses taux à 4,00–4,25 % le 9 décembre et le marché anticipe à 85 % une nouvelle hausse en janvier.",
+      "how": "L'or ne rapporte pas d'intérêts : quand les taux américains montent, le détenir coûte plus cher en intérêts perdus, et les investisseurs le vendent pour des obligations ou des dépôts."
+     },
+     {
+      "dir": "down",
+      "w": 30,
+      "src": [
+       4,
+       5,
+       6
+      ],
+      "text": "Rendements plus élevés et dollar plus fort : les taux à 10 et 30 ans du Trésor ont atteint en octobre leur plus haut depuis 2002, le 10 ans est repassé au-dessus de 5 % en décembre, et l'indice du dollar a touché un sommet de 21 mois au-dessus de 106.",
+      "how": "L'or est coté en dollars : un dollar plus fort le rend plus cher pour les acheteurs d'autres devises, et des rendements plus élevés rendent les obligations plus attractives que l'or."
+     },
+     {
+      "dir": "up",
+      "w": 20,
+      "src": [
+       7,
+       8,
+       9
+      ],
+      "text": "Mi-décembre, l'indice du dollar a reculé de son sommet de 21 mois et des rachats de positions vendeuses ont aidé l'or à remonter d'un plus bas de 3 613 $ (17 décembre) ; les analystes citent aussi des achats réguliers des banques centrales.",
+      "how": "Quand le dollar faiblit, l'or devient moins cher pour la plupart des acheteurs, et les spéculateurs qui ferment leurs paris à la baisse doivent racheter de l'or, ce qui soutient le cours."
+     }
+    ],
+    "en": "Gold fell because energy-driven US inflation led the Federal Reserve to raise rates (on 9 December, with more hikes signalled), pushing Treasury yields above 5% and the dollar to a 21-month high.",
+    "fr": "L'or a baissé car l'inflation américaine, tirée par l'énergie, a conduit la Réserve fédérale à relever ses taux (le 9 décembre, avec d'autres hausses annoncées), portant les rendements du Trésor au-dessus de 5 % et le dollar à un sommet de 21 mois.",
     "tags": [
      "Rate hikes",
      "Bond yields",
@@ -6044,88 +6101,76 @@
     "data_facts": "",
     "heads": [
      {
-      "title": "Gold near one-month low as US rate-hike bets persist despite soft inflation data",
+      "title": "Gold slips to near three-week low as rate-hike bets lift yields",
       "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNRmJDVjB4WW5VUUtfX3ZFTE1mak9NTGg3YnRiTzNZMXBxRHNVM0diRURfQWJXZnYwVE9oU0MxSHNUZlptaHNFcmtKRFRKXzI5RURWMzNxRGtIQnhyemUxV0hkbFA3Ymk5ZlVDb09IRUpDSGFkM19GQS13dWdoSS1ZYmhnbGxiQ1NkODJfSzBBUmVoRmhSWXhiUWdKdUNpZw?oc=5",
-      "date": "2026-12-23T02:24:20.000Z"
+      "url": "https://www.kitco.com/news/off-the-wire/2026-12-21/gold-slips-near-three-week-low-rate-hike-bets-lift-yields",
+      "date": "2026-12-21T00:00:00Z"
      },
      {
-      "title": "Gold to recover in 2027 after savage year-end sell-off, say Wall Street banks",
-      "source": "Financial Times",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPS2V4aGo2SW9JNWNORkhMcElHS09BdlFqZEhIa3NLSWE5SWcwZDlINXV3c2h4YkJvYVBSTXlHbDQyUkF6U3JrU3pYemlldk10OGlGX1k0UVYzbmo4a2t1cXJyaEo2Z3RNOXk0dUlGR1BJY2c2MU1iRzIyYmVtM1Q5U0d5UlU?oc=5",
-      "date": "2026-12-25T14:00:08.000Z"
+      "title": "Federal Reserve issues FOMC statement",
+      "source": "Federal Reserve",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+      "date": "2026-12-09T00:00:00Z"
      },
      {
-      "title": "Gold hits more than three-week low as energy-driven inflation fears lift yields",
+      "title": "Gold prices down as US dollar marches higher",
       "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPaGZqSGY4T3pzcTlKdWZsbHE5S3hvY1ZHaWcxQzdBZUoyZVoyTC04aWVsUXk4cVNkeld1TklNWHdpenJpVTdfN0tmS3J2Unh0UEcwMXhBUTE1ZS04WnlBVTVkWkZSQndlSmc3eW4zOWFwZ3FVZy1mY2NYVkxXam9TRjRwTzJ1V01WZHR0Wk1mU1d1V3lWRXFDU2pGNFZjaXppMEZUX1dpUQ?oc=5",
-      "date": "2026-12-22T15:26:13.000Z"
+      "url": "https://www.brecorder.com/news/40449222/gold-prices-down-as-us-dollar-marches-higher",
+      "date": "2026-11-17T00:00:00Z"
      },
      {
       "title": "Gold slips to near three-week low as rate-hike bets lift yields",
       "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQVzMxdUZabDhHRUlxMG4wWTI1d1Q2UzRyZlRPSnozakFyRjZ0cHI2Zm5Bakc4dFdwU0JnNGFEYjlvVmVUM3c5THlWdUhiTDh3NjFkYWJuU0R5WVR4U0I4SFJlQTN4dFVFQTNRVEEzMDRWcE9USW1FdnEyT09kZ2tmQy1pMlBnZmJXNXo5QmxsWnFtX21td0V4NE4tMkFUTnpqMFE?oc=5",
-      "date": "2026-12-21T17:07:52.000Z"
+      "url": "https://www.kitco.com/news/off-the-wire/2026-12-21/gold-slips-near-three-week-low-rate-hike-bets-lift-yields",
+      "date": "2026-12-21T00:00:00Z"
      },
      {
-      "title": "No precious metals market report on Friday, Dec 25",
+      "title": "Gold's resilience faces another test as U.S. dollar hits 21-month high",
+      "source": "Kitco",
+      "url": "https://www.kitco.com/news/article/2026-12-18/golds-resilience-faces-another-test-us-dollar-hits-21-month-high",
+      "date": "2026-12-18T00:00:00Z"
+     },
+     {
+      "title": "Gold heads for weekly drop as strong dollar, elevated Treasury yields weigh",
       "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNMm9VQ2lwUVVmdXVrd0h5V0F0aHh0LWVPVjN2S1ljN0pTMVNBdy04YTFiNXpZcDVOVERVbDhqME5qSjkzY2FQQjl2MzEtRFE1ZHJrVllWdGxHWXVFOG9jYmJadVlqM28yeUVFcEhycHZWQzhxaWRpdkxLcTRsSzQtOGdsakZaXzNpdVc3S0tsRGxFNEpqZ1pWODRkU1o2bTZKeFhFbk5oaV9IcW1qY25z?oc=5",
-      "date": "2026-12-24T20:36:58.000Z"
+      "url": "https://www.kitco.com/news/off-the-wire/2026-10-02/gold-heads-weekly-drop-strong-dollar-elevated-treasury-yields-weigh",
+      "date": "2026-10-02T00:00:00Z"
      },
      {
-      "title": "Gold Futures Extend Losses to Three Sessions",
-      "source": "WSJ",
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPbndwZDZ0bXozYVpJVkg4OExHQzc5ZXFBMnducGd2cjNhZFdkSm1rU05iUExZWTIwbjh4QmZCN2hKcWVtV2pxT0xBZXh1N19zUG5ZbWFCOHM5dUsyeldKM3ZCMkhGcTZZTGRjcmFtSk5mUGJHanptU2ZtdkVfR0F2ME5faVdzeUdIeEltMGtCVlZLaVFkS2VHSDRiaXhPTFJJY25jOUZpYm5sSjZiaUk5R3h3?oc=5",
-      "date": "2026-12-22T19:26:00.000Z"
-     },
-     {
-      "title": "Gold Price Boom Is Fueling Deadly Disease Outbreaks",
-      "source": "The New York Times",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQX2RnSE9qaTliNWU5ajN6Yk9NTUxZQkxCeWMwNTRaRjkxUkF2RVYtd2wwaktIcEJZdElrVDBlRld4cmk1YkZ5aWo0Sno3ajJDRUhXVFlIaFRudGxSaWNGS2JWM1BLYU1qR1o2MXkxUE1HUXQyOVlBM3h1NElsQm16YzRaLVNubTlhSGNZUHFyY2tMczA3WkoycXF4QXlxMTV6OUdDTEctbw?oc=5",
-      "date": "2026-11-29T08:00:00.000Z"
-     },
-     {
-      "title": "Gold rallies to over 2-week high on softer Fed rate outlook, crypto sell-off",
+      "title": "Gold rises from two-week low as dollar eases, Fed outlook caps gains",
       "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNMDdGWjRzOHBDb3g4U3JFRVpaSUNsZUxTWVNhTTUyMHBmOEQzNjRnZ2I1WGpQZEVoR3hJdVcyd252bTFiYVlmbVNzRTQ4WGpkWlNKei1MWWxiUFZwcHFacW5hN0lOUTMyRG5yZC1jUWE1eEphNmowT1pGRHlIbktmLW5PNWNGUDZ0QkkyOWxoSkVOYVA2WmJiNTNHbE5YRzZxX2owSg?oc=5",
-      "date": "2026-12-03T08:00:00.000Z"
+      "url": "https://www.khaleejtimes.com/business/gold-rises-from-two-week-low-as-dollar-eases-fed-outlook-caps-gains",
+      "date": "2026-12-17T00:00:00Z"
      },
      {
-      "title": "Gold Price Forecast 2027: More Downside Risk Before the Next Rally",
-      "source": "FXEmpire",
-      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPcEdLejBDdl94dXhSX2VYenlTQnk4dVMtdUhrRFREV19ia2FIWFNvVnM3X0RnSWNuR3h6R2hMQ05Ha2RlRnQtYnZacHo1WkFlVlBSVUxZUmxLdVJqaWtnSWdoRTVyb1E3a2s0Vng3WEdfMnU2b1ZwQVV4cmxEeUhhRXY0cDJnVjNsa1VJMFc0Yml5LXpMM1hPakJUa0d4Tm82OHNEM0V5U0R0eWFvUkk2c2hLR0ViT0k?oc=5",
-      "date": "2026-12-25T22:58:46.000Z"
+      "title": "Gold slips to near three-week low as rate-hike bets lift yields",
+      "source": "Reuters",
+      "url": "https://www.kitco.com/news/off-the-wire/2026-12-21/gold-slips-near-three-week-low-rate-hike-bets-lift-yields",
+      "date": "2026-12-21T00:00:00Z"
      },
      {
-      "title": "Current price of gold as of December 24, 2026",
-      "source": "Fortune",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE15Q2xiZU1femJFT0VncUREVUhKQjJGenZRVDdWbktqRllDdzBJa1NmZ2FTa2VPTjNJcWw3ajAzUTUtckxvckEyREtucTM3dkpOZW1CQTJFTzgzVGdiR1dHY1c2Qy1XaTlmcUpGb3NR?oc=5",
-      "date": "2026-12-24T14:28:00.000Z"
+      "title": "Gold's resilience faces another test as U.S. dollar hits 21-month high",
+      "source": "Kitco",
+      "url": "https://www.kitco.com/news/article/2026-12-18/golds-resilience-faces-another-test-us-dollar-hits-21-month-high",
+      "date": "2026-12-18T00:00:00Z"
      },
      {
-      "title": "Newmont (NEM) Could Be 63% Overvalued On Gold Price Rebound And Margin Debate",
-      "source": "Yahoo Finance",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQSWh2T2xlZEU3ckkzbm9nSXVYb0V2TWd6OHdSTFNCeW5ZSTRlM3ZsZWp4NmRSdWdyRXlPeGdFZnBGVTAwTkM3NkNTckd3TkdfZGVFeUlSdjUxS1d5SHBsRGRxZUJKaWxzUklWR1V2YUx1YVJsZFg1S1JCU0J0WjdtUHh5QnZmdUR4TnRjSGlBZGNtOHA4Z0d0M3NIM2Y?oc=5",
-      "date": "2026-12-25T07:09:00.000Z"
-     },
-     {
-      "title": "What to Expect from Gold in 2027",
-      "source": "Morningstar",
-      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1Zb00xZG5fUTNOQjFfRmRQTllJWkI4Y1IyanIwbTBwN05FRmhDLVc2TGJ1UlJtZl9ScFhVT2FadTg4bFlfS0g4QnJvcW4wb3JTNk1SX0FwSXAxV2hiYVFtQnBGaHh6cEM3cVpmQlhTelowZVhL?oc=5",
-      "date": "2026-12-23T08:08:43.000Z"
+      "title": "Gold slips to near three-week low as rate-hike bets lift yields",
+      "source": "Reuters",
+      "url": "https://www.kitco.com/news/off-the-wire/2026-12-21/gold-slips-near-three-week-low-rate-hike-bets-lift-yields",
+      "date": "2026-12-21T00:00:00Z"
      }
     ],
     "context": [
      {
-      "text": "Wall Street banks expect gold to recover in 2027 following the sharp year-end sell-off.",
+      "text": "Gold is heading for its biggest annual fall since 2013 (down over 15% in 2026, about 35% below January's record near $5,595/oz) as central banks raise rates against inflation tied to the Middle East war.",
       "src": [
-       2
+       10
       ],
       "verify": {
        "level": "tier1",
        "by": [
-        "Financial Times"
+        "Reuters"
        ]
       }
      }
@@ -6159,16 +6204,20 @@
     "i18n": {
      "fr": {
       "move": "En baisse de 15,6 % sur 3 mois, glissant de ~4 321 à 3 646,70",
-      "en": "Les anticipations de nouvelles hausses des taux de la Réserve fédérale ont persisté malgré des données d'inflation modérées.",
+      "en": "L'or a baissé car l'inflation américaine, tirée par l'énergie, a conduit la Réserve fédérale à relever ses taux (le 9 décembre, avec d'autres hausses annoncées), portant les rendements du Trésor au-dessus de 5 % et le dollar à un sommet de 21 mois.",
       "points": [
-       "Les anticipations de nouvelles hausses des taux de la Réserve fédérale ont persisté malgré des données d'inflation modérées."
+       "L'inflation américaine tirée par l'énergie a nourri les paris de hausse des taux de la Fed (95 % de probabilité mi-novembre) ; la Fed a relevé ses taux à 4,00–4,25 % le 9 décembre et le marché anticipe à 85 % une nouvelle hausse en janvier.",
+       "Rendements plus élevés et dollar plus fort : les taux à 10 et 30 ans du Trésor ont atteint en octobre leur plus haut depuis 2002, le 10 ans est repassé au-dessus de 5 % en décembre, et l'indice du dollar a touché un sommet de 21 mois au-dessus de 106.",
+       "Mi-décembre, l'indice du dollar a reculé de son sommet de 21 mois et des rachats de positions vendeuses ont aidé l'or à remonter d'un plus bas de 3 613 $ (17 décembre) ; les analystes citent aussi des achats réguliers des banques centrales."
       ],
       "analysis": "",
       "context": [
        "Les banques de Wall Street s'attendent à ce que l'or rebondisse en 2027 à la suite de la forte liquidation de fin d'année."
       ],
       "hows": [
-       "Des taux d'intérêt plus élevés augmentent le coût d'opportunité de la détention d'actifs sans rendement comme l'or, incitant les investisseurs à vendre."
+       "L'or ne rapporte pas d'intérêts : quand les taux américains montent, le détenir coûte plus cher en intérêts perdus, et les investisseurs le vendent pour des obligations ou des dépôts.",
+       "L'or est coté en dollars : un dollar plus fort le rend plus cher pour les acheteurs d'autres devises, et des rendements plus élevés rendent les obligations plus attractives que l'or.",
+       "Quand le dollar faiblit, l'or devient moins cher pour la plupart des acheteurs, et les spéculateurs qui ferment leurs paris à la baisse doivent racheter de l'or, ce qui soutient le cours."
       ],
       "corr": "Évolue étroitement avec l'argent (0,89) sur 90 jours.",
       "tags": [
@@ -6190,16 +6239,20 @@
      },
      "ar": {
       "move": "بانخفاض 15.6% خلال 3 أشهر، متراجعاً من ~4,321 إلى 3,646.70",
-      "en": "استمرت التوقعات بمزيد من رفع أسعار الفائدة من قبل الاحتياطي الفيدرالي على الرغم من بيانات التضخم اللينة.",
+      "en": "انخفض الذهب لأن التضخم الأمريكي المدفوع بأسعار الطاقة دفع الاحتياطي الفيدرالي إلى رفع الفائدة (في 9 ديسمبر مع الإشارة إلى زيادات أخرى)، فتجاوز عائد سندات الخزانة 5% وبلغ الدولار أعلى مستوى في 21 شهراً.",
       "points": [
-       "استمرت التوقعات بمزيد من رفع أسعار الفائدة من قبل الاحتياطي الفيدرالي على الرغم من بيانات التضخم اللينة."
+       "غذّى التضخم الأمريكي المدفوع بالطاقة رهانات رفع الفيدرالي للفائدة (احتمال 95% منتصف نوفمبر)؛ ورفع الفيدرالي الفائدة إلى 4.00–4.25% في 9 ديسمبر، وتسعّر الأسواق احتمال 85% لرفع جديد في يناير.",
+       "عوائد أعلى ودولار أقوى: بلغ عائد سندات الخزانة لأجل 10 و30 عاماً أعلى مستوى منذ 2002 في أكتوبر، وعاد عائد العشر سنوات فوق 5% في ديسمبر، وبلغ مؤشر الدولار أعلى مستوى في 21 شهراً فوق 106.",
+       "في منتصف ديسمبر تراجع مؤشر الدولار عن أعلى مستوى في 21 شهراً، وساعدت عمليات تغطية المراكز المكشوفة الذهب على التعافي من أدنى مستوى عند 3613 دولاراً (17 ديسمبر)؛ ويشير المحللون أيضاً إلى مشتريات منتظمة من البنوك المركزية."
       ],
       "analysis": "",
       "context": [
        "تتوقع بنوك وول ستريت أن يتعافى الذهب في عام 2027 في أعقاب عمليات البيع الحادة في نهاية العام."
       ],
       "hows": [
-       "تزيد أسعار الفائدة المرتفعة من تكلفة الفرصة البديلة للاحتفاظ بأصول لا تدر عائداً مثل الذهب، مما يدفع المستثمرين للبيع."
+       "الذهب لا يدر فائدة: عندما ترتفع الفائدة الأمريكية تزداد كلفة الاحتفاظ به، فيبيعه المستثمرون لصالح السندات والودائع.",
+       "الذهب مسعّر بالدولار: الدولار الأقوى يجعله أغلى على المشترين بعملات أخرى، والعوائد الأعلى تجعل السندات أكثر جاذبية من الذهب.",
+       "عندما يضعف الدولار يصبح الذهب أرخص لمعظم المشترين في العالم، ويضطر المضاربون الذين يغلقون رهاناتهم على الهبوط إلى شراء الذهب، مما يدعم السعر."
       ],
       "corr": "يتحرك ارتباطاً وثيقاً بالفضة (0.89) خلال 90 يوماً.",
       "tags": [
@@ -6223,10 +6276,11 @@
     },
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-26T00:24:45.100Z",
-     "mode": "rules+ai",
-     "issues": 2
-    }
+     "at": "2026-12-26T04:00:21.719Z",
+     "mode": "rules",
+     "issues": 0
+    },
+    "desk": "2026-12-26T02:26:09Z"
    }
   },
   {
@@ -7462,8 +7516,8 @@
       "how": "Quand les actions chutent, les fonds vendent ce qu'ils peuvent pour lever des liquidités, et l'argent, à moitié industriel, souffre aussi des craintes d'une demande industrielle plus faible."
      }
     ],
-    "en": "US prices rose 0.4% in October and core PCE inflation hit 3.3%, so markets priced Fed hikes; 10-year yields briefly topped 5% and the Fed raised rates to 4.00–4.25% on 9 December.",
-    "fr": "Les prix américains ont augmenté de 0,4 % en octobre et l'inflation PCE sous-jacente a atteint 3,3 %, d'où des paris sur des hausses de la Fed ; le rendement à 10 ans a dépassé 5 % et la Fed a relevé ses taux à 4,00–4,25 % le 9 décembre.",
+    "en": "Silver fell because hot US inflation data drove bets on Fed rate hikes (delivered on 9 December), pushing Treasury yields toward 5% and the dollar higher, while a stock-market sell-off triggered metal liquidation.",
+    "fr": "L'argent a chuté car des chiffres d'inflation américains élevés ont alimenté les paris sur des hausses de taux de la Fed (réalisée le 9 décembre), poussant les rendements vers 5 % et le dollar à la hausse, tandis qu'une chute des actions a provoqué des ventes forcées de métaux.",
     "tags": [
      "Interest Rates",
      "US Dollar",
@@ -7552,7 +7606,7 @@
     "i18n": {
      "fr": {
       "move": "En baisse de 34 % sur 3 mois, de ~64 à 42 USD/oz",
-      "en": "Les prix américains ont augmenté de 0,4 % en octobre et l'inflation PCE sous-jacente a atteint 3,3 %, d'où des paris sur des hausses de la Fed ; le rendement à 10 ans a dépassé 5 % et la Fed a relevé ses taux à 4,00–4,25 % le 9 décembre.",
+      "en": "L'argent a chuté car des chiffres d'inflation américains élevés ont alimenté les paris sur des hausses de taux de la Fed (réalisée le 9 décembre), poussant les rendements vers 5 % et le dollar à la hausse, tandis qu'une chute des actions a provoqué des ventes forcées de métaux.",
       "points": [
        "Les prix américains ont augmenté de 0,4 % en octobre et l'inflation PCE sous-jacente a atteint 3,3 %, d'où des paris sur des hausses de la Fed ; le rendement à 10 ans a dépassé 5 % et la Fed a relevé ses taux à 4,00–4,25 % le 9 décembre.",
        "Les actions américaines sont entrées en correction (S&P 500 -8,6 % sur la semaine au 20 novembre, Nasdaq environ -10 %) sur fond de turbulences dans la tech ; les investisseurs ont aussi vendu les métaux, l'argent étant le plus touché par les craintes sur la demande industrielle."
@@ -7584,7 +7638,7 @@
      },
      "ar": {
       "move": "انخفاض بنسبة 34% over 3 months, from ~64 to 42 USD/oz",
-      "en": "ارتفعت الأسعار الأمريكية 0.4% في أكتوبر وبلغ التضخم الأساسي (PCE) ‏3.3%، فسعّرت الأسواق رفع الفيدرالي للفائدة؛ وتجاوز عائد السندات لعشر سنوات 5% مؤقتاً، ورفع الفيدرالي الفائدة إلى 4.00–4.25% في 9 ديسمبر.",
+      "en": "هبطت الفضة لأن بيانات التضخم الأمريكية المرتفعة عززت الرهانات على رفع الفيدرالي للفائدة (نُفّذ في 9 ديسمبر)، فدفعت عوائد السندات نحو 5% والدولار للارتفاع، بينما أدى هبوط الأسهم إلى تسييل المعادن.",
       "points": [
        "ارتفعت الأسعار الأمريكية 0.4% في أكتوبر وبلغ التضخم الأساسي (PCE) ‏3.3%، فسعّرت الأسواق رفع الفيدرالي للفائدة؛ وتجاوز عائد السندات لعشر سنوات 5% مؤقتاً، ورفع الفيدرالي الفائدة إلى 4.00–4.25% في 9 ديسمبر.",
        "دخلت الأسهم الأمريكية مرحلة تصحيح (S&P 500 ‏-8.6% في الأسبوع المنتهي في 20 نوفمبر، وناسداك نحو -10%) وسط اضطرابات قطاع التكنولوجيا؛ فباع المستثمرون المعادن أيضاً، وتضررت الفضة أكثر بسبب المخاوف على الطلب الصناعي."
@@ -7619,9 +7673,9 @@
     "desk": "2026-12-25T22:12:41Z",
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-26T00:24:45.100Z",
-     "mode": "rules+ai",
-     "issues": 3
+     "at": "2026-12-26T04:00:21.719Z",
+     "mode": "rules",
+     "issues": 0
     }
    }
   },
@@ -7833,9 +7887,9 @@
     "desk": "2026-12-25T22:14:19Z",
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-26T00:24:45.100Z",
-     "mode": "rules+ai",
-     "issues": 1
+     "at": "2026-12-26T04:00:21.719Z",
+     "mode": "rules",
+     "issues": 0
     }
    }
   },
@@ -9280,9 +9334,9 @@
     "desk": "2026-12-25T22:12:41Z",
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-26T00:24:45.100Z",
-     "mode": "rules+ai",
-     "issues": 1
+     "at": "2026-12-26T04:00:21.719Z",
+     "mode": "rules",
+     "issues": 0
     }
    }
   },
@@ -10621,8 +10675,8 @@
     "desk": "2026-12-25T22:12:41Z",
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-26T00:24:45.100Z",
-     "mode": "rules+ai",
+     "at": "2026-12-26T04:00:21.719Z",
+     "mode": "rules",
      "issues": 0
     }
    }
@@ -11892,15 +11946,15 @@
      ],
      "reco": {
       "procurement": "Staged buying recommended; secure 4 weeks of cover and wait for further dips below 1,380 USD/t.",
-      "finance": "Reflect declining sunoil trends in Q1 costings; use EUR strength to optimize import invoice settlements."
+      "finance": "Reflect declining sunoil trends in Q1 costings."
      },
      "at": "2026-12-26T00:23:32.334Z"
     },
     "desk": "2026-12-25T21:45:00Z",
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-26T00:24:45.100Z",
-     "mode": "rules+ai",
+     "at": "2026-12-26T04:00:21.719Z",
+     "mode": "rules",
      "issues": 1
     }
    }
@@ -12201,9 +12255,9 @@
     "unexplained": false,
     "analyst": true,
     "audit": {
-     "at": "2026-12-26T00:24:45.100Z",
-     "mode": "rules+ai",
-     "issues": 2
+     "at": "2026-12-26T04:00:21.719Z",
+     "mode": "rules",
+     "issues": 1
     }
    }
   },
@@ -12444,8 +12498,8 @@
     "unconfirmed": [],
     "analyst": true,
     "audit": {
-     "at": "2026-12-26T00:24:45.100Z",
-     "mode": "rules+ai",
+     "at": "2026-12-26T04:00:21.719Z",
+     "mode": "rules",
      "issues": 0
     }
    }
@@ -12676,30 +12730,11 @@
      },
      "at": "2026-12-26T00:24:26.365Z"
     },
-    "unconfirmed": [
-     {
-      "at": "2026-12-26T00:24:45.100Z",
-      "dir": "down",
-      "text": "Resin buyers weighed risks heading into 2027, temporarily flattening overall demand.",
-      "how": "Uncertainty around year-end contracting led processors to delay large orders, dampening immediate spot price momentum.",
-      "src": [
-       10
-      ],
-      "by": [],
-      "fr": {
-       "text": "Les acheteurs de résine ont évalué les risques à l'approche de 2027, aplatissant temporairement la demande globale.",
-       "how": "L'incertitude autour des contrats de fin d'année a conduit les transformateurs à retarder les commandes importantes, freinant la dynamique immédiate des prix au comptant."
-      },
-      "ar": {
-       "text": "قام مشترو الراتنج بوزن المخاطر قبيل عام 2027، مما أدى إلى تسطح الطلب الإجمالي مؤقتاً.",
-       "how": "أدى عدم اليقين بشأن عقود نهاية العام إلى قيام المعالجين بتأخير الطلبات الكبيرة، مما قلل من زخم الأسعار الفورية الفورية."
-      }
-     }
-    ],
+    "unconfirmed": [],
     "audit": {
-     "at": "2026-12-26T00:24:45.100Z",
-     "mode": "rules+ai",
-     "issues": 2
+     "at": "2026-12-26T04:00:21.719Z",
+     "mode": "rules",
+     "issues": 0
     }
    }
   }
@@ -18295,10 +18330,10 @@
   }
  },
  "audit": {
-  "at": "2026-12-26T00:24:45.100Z",
-  "mode": "rules+ai",
-  "checked": 26,
-  "findings": 21
+  "at": "2026-12-26T04:00:21.719Z",
+  "mode": "rules",
+  "checked": 28,
+  "findings": 3
  },
  "prices_at": "2026-12-26T03:58:09.306Z"
 }
