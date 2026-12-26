@@ -174,7 +174,7 @@ async function sinaPrice(m) {
   const usd = v => v / (m.vat || 1) / fx.value;
   return { id: m.id, group: m.group, name: m.name, unit: "USD/t", dp: 0, cost: m.cost,
     value: usd(last), prev: isFinite(prevSettle) ? usd(prevSettle) : null, change_pct: isFinite(prevSettle) ? (last / prevSettle - 1) * 100 : null,
-    date: day, series: [], local: { value: last, unit: "RMB/t" }, source: "Zhengzhou Commodity Exchange via Sina Finance", url: "https://finance.sina.com.cn/futures/quotes/PR0.shtml" };
+    date: day, series: [], local: { value: last, unit: "RMB/t", prev: isFinite(prevSettle) ? prevSettle : null }, source: (m.exch || "Zhengzhou Commodity Exchange") + " via Sina Finance", url: `https://finance.sina.com.cn/futures/quotes/${m.code || "PR0"}.shtml` };
 }
 
 /* Monthly world prices (IMF primary commodity prices, published on FRED) — for markets with no free daily quote */
@@ -636,6 +636,21 @@ for (const m of cfg.markets) {
     } catch {}
   }
 }
+// PET maker's margin in China: bottle-grade futures minus the raw-material cost of one tonne
+// (0.859 t PTA + 0.335 t MEG per tonne of PET, the industry formula used by CCFGroup). A thin margin means producers
+// cut output, which supports prices; a fat margin invites more supply.
+{
+  const pr = markets.find(m => m.id === "pet_cn" && !m.carried), ta = markets.find(m => m.id === "pta_cn" && !m.carried), eg = markets.find(m => m.id === "meg_cn" && !m.carried);
+  if (pr && ta && eg && pr.local && ta.local && eg.local) {
+    const cost = ta.local.value * 0.859 + eg.local.value * 0.335, mg = pr.local.value - cost;
+    const pc = ta.local.prev && eg.local.prev && pr.local.prev ? pr.local.prev - (ta.local.prev * 0.859 + eg.local.prev * 0.335) : null;
+    const k = pr.value / pr.local.value;        // RMB -> USD ex-VAT, the same conversion as the PET futures row
+    markets.push({ id: "pet_margin", group: "pack", name: "PET maker margin, China (futures − feedstock cost)", unit: "USD/t", dp: 0, cost: 0, value: mg * k, prev: pc != null ? pc * k : null,
+      change_pct: null, date: pr.date, series: [], local: { value: mg, unit: "RMB/t", cost_rmb: Math.round(cost) }, computed: true,
+      note: `Bottle-grade PET futures ${Math.round(pr.local.value)} RMB/t minus feedstock cost ${Math.round(cost)} RMB/t (0.859 × PTA ${Math.round(ta.local.value)} + 0.335 × MEG ${Math.round(eg.local.value)}). Below ~300 RMB/t producers usually cut runs, which supports prices.`,
+      source: "Calculated from Zhengzhou and Dalian futures (CCFGroup cost formula)", url: "https://www.ccfgroup.com/" });
+  }
+}
 const eurusd = markets.find(m => m.id === "eurusd");
 if (!eurusd) { console.error("EUR/USD unavailable; keeping previous brief.", log); process.exit(1); }
 const fx = { eurusd: eurusd.value, usdxaf: cfg.eur_xaf_peg / eurusd.value, usdxaf_prev: cfg.eur_xaf_peg / eurusd.prev, date: eurusd.date };
@@ -1085,6 +1100,7 @@ try {
     const d = (m.date || new Date().toISOString()).slice(0, 10), L = (HJ[m.id] = HJ[m.id] || []);
     const i = L.findIndex(p => p[0] === d); if (i >= 0) L[i][1] = m.value; else L.push([d, m.value]);
     L.sort((a, b) => a[0].localeCompare(b[0])); if (L.length > 400) L.splice(0, L.length - 400);
+    if (m.computed) { if (L.length >= 3) m.long = L.slice(-260); continue; }   // a margin can cross zero: no % changes
     const at = (days) => { const t = Date.now() - days * 864e5; let best = null; for (const p of L) if (new Date(p[0]) <= t) best = p; return best; };
     const ch = (days) => { const p = at(days); return p && p[1] ? +((m.value / p[1] - 1) * 100).toFixed(1) : null; };
     const h = m.hist || {};

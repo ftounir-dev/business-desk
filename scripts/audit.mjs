@@ -130,7 +130,7 @@ function ruleAudit(m) {
     if (!p.data && !vs.ok && vAll.ok) {   // well sourced but older than the move: background, not a cause of this move
       d.context = [...(d.context || []), { text: p.text, src: p.src, verify: { level: vAll.level, by: vAll.by } }].slice(-3);
       note(m.id, `sources are older than the move (over ${maxAge} days)`, "moved to background", p.text); drop(d, k); changed++; continue; }
-    const dataOk = p.data === true && /\d/.test(p.text || "") && /premium|gap|spread|cheaper|dearer|expensive|discount|relative|than/i.test(p.text || "");
+    const dataOk = p.data === true && /\d/.test(p.text || "") && (p.feed || /premium|gap|spread|cheaper|dearer|expensive|discount|relative|than/i.test(p.text || ""));
     const v = vs.ok ? vs : dataOk ? { ok: true, level: "data", by: ["price data"] } : vs;
     p.verify = { level: v.level, by: v.by };
     if (!v.ok) {
@@ -142,6 +142,29 @@ function ruleAudit(m) {
   }
   d.unconfirmed = keepUnc;
   if (Array.isArray(d.context)) d.context = d.context.filter(c => { const v = verdict((c.src || []).map(n => ((d.heads || [])[n - 1] || {}).source)); c.verify = { level: v.level, by: v.by }; if (!v.ok) note(m.id, "background not verified", "removed", c.text); return v.ok; });
+  // PET follows its feedstocks: the change in the raw-material cost of a tonne (0.859 PTA + 0.335 MEG, China futures) is a
+  // measured cause, shown as price data. Only when both feedstock markets have a figure for the same period.
+  if (/^pet_(cn|fea)$/.test(m.id)) {
+    const [pct, days] = horizonMove(d, m), key = HKEY[days], ta = mk("pta_cn"), eg = mk("meg_cn");
+    const tp = ta && ta.hist && ta.hist[key], ep = eg && eg.hist && eg.hist[key];
+    if (key && isFinite(pct) && isFinite(tp) && isFinite(ep) && ta.local && eg.local && !d.points.some(p => p.feed)) {
+      const c1 = ta.local.value * 0.859 + eg.local.value * 0.335, c0 = ta.local.value / (1 + tp / 100) * 0.859 + eg.local.value / (1 + ep / 100) * 0.335;
+      const dc = c1 - c0, dcp = (c1 / c0 - 1) * 100, per = { 5: "week", 21: "month", 63: "three months" }[days];
+      if (Math.abs(dcp) >= 0.5) {
+        const dir = dc > 0 ? "up" : "down", sg = v => (v > 0 ? "+" : "") + v.toFixed(1) + "%";
+        const text = `Feedstock costs ${dc > 0 ? "rose" : "fell"} over the ${per}: PTA futures ${sg(tp)} and MEG futures ${sg(ep)} in China, ${dc > 0 ? "adding" : "taking"} about ${Math.abs(Math.round(dc))} RMB to the raw-material cost of a tonne of PET (${sg(dcp)}).`;
+        const how = `PTA and MEG are about 85–90% of the cost of making PET, so producers move their bottle-grade offers with them; ${dc > 0 ? "dearer feedstock pushes PET up" : "cheaper feedstock lets PET makers cut prices"}.`;
+        const fr = { text: `Les coûts des matières premières ont ${dc > 0 ? "augmenté" : "baissé"} sur la période : contrats PTA ${sg(tp)} et MEG ${sg(ep)} en Chine, soit environ ${Math.abs(Math.round(dc))} RMB ${dc > 0 ? "de plus" : "de moins"} par tonne de PET (${sg(dcp)}).`, how: `Le PTA et le MEG représentent 85 à 90 % du coût du PET : les producteurs alignent leurs prix sur eux.` };
+        const ar = { text: `${dc > 0 ? "ارتفعت" : "انخفضت"} كلفة المواد الخام: عقود PTA ${sg(tp)} وMEG ${sg(ep)} في الصين، أي نحو ${Math.abs(Math.round(dc))} يوان للطن من PET (${sg(dcp)}).`, how: `يمثل PTA وMEG نحو 85–90% من كلفة إنتاج PET، فيحرّك المنتجون أسعارهم معهما.` };
+        const k = d.points.length;
+        d.points.push({ dir, w: 40, data: true, feed: true, src: [], text, how, verify: { level: "data", by: ["Zhengzhou & Dalian futures"] } });
+        if (Array.isArray(d.points_fr)) d.points_fr[k] = { dir, w: 40, data: true, src: [], ...fr };
+        for (const [lg, X0] of [["fr", fr], ["ar", ar]]) { const X = d.i18n && d.i18n[lg]; if (X) { (X.points = X.points || [])[k] = X0.text; (X.hows = X.hows || [])[k] = X0.how; } }
+        note(m.id, "feedstock cost change measured from PTA and MEG futures", "added as price data", text); changed++;
+        if (dir === moveDir(d, m)) { d.unexplained = false; delete d.noise; }
+      }
+    }
+  }
   // the news is thin: answer from our own price data, labelled as such
   { const dirM = moveDir(d, m);
     if ((dirM === "up" || dirM === "down") && !d.points.some(p => p.dir === dirM)) {
@@ -209,7 +232,8 @@ function ruleAudit(m) {
   }
   // no verified cause: the analyst view (labelled) or the verified price data answers instead
   if (!d.points.length || !d.points.some(p => p.dir === moveDir(d, m))) {
-    if (d.analysis) { d.en = d.analysis; d.fr = d.analysis_fr || d.fr; d.analyst = true; for (const lg of ["fr", "ar"]) if (d.i18n && d.i18n[lg] && d.i18n[lg].analysis) d.i18n[lg].en = d.i18n[lg].analysis; }
+    if (d.analysis && /lacks? (a )?(direct|clear|specific|sourced)|no (direct|clear|specific|sourced) (news )?(trigger|catalyst|cause)|without a (clear|direct) (trigger|catalyst)/i.test(d.analysis)) { note(m.id, "the analyst view only says there is no trigger", "not used", d.analysis); d.analysis = ""; }
+    if (d.analysis && !d.noise) { d.en = d.analysis; d.fr = d.analysis_fr || d.fr; d.analyst = true; for (const lg of ["fr", "ar"]) if (d.i18n && d.i18n[lg] && d.i18n[lg].analysis) d.i18n[lg].en = d.i18n[lg].analysis; }
   }
   // the one-line summary must agree with the audited causes
   const top = d.points.find(p => p.dir === dir) || (dir !== "up" && dir !== "down" ? d.points[0] : null);

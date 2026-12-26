@@ -1375,6 +1375,7 @@ footer{color:var(--muted);font-size:.76rem;padding:30px 0 0}
   .mk-col .mgroup>h3{display:flex;align-items:center;gap:8px;margin:0 0 8px;padding-bottom:8px;border-bottom:2px solid color-mix(in srgb,#d9a441 45%,transparent)}
   .mk-col .mlist{border-radius:14px;overflow:hidden}
   #mkg-rates .mrow,#mkg-pack .mrow.static{opacity:.96}
+  .un .mon{color:#9fb3c8;font-weight:600}
 }
 [dir="rtl"] .cc svg,[dir="rtl"] .olb,[dir="rtl"] .xm-r,[dir="rtl"] .xm-bar{direction:ltr}
 .vid{margin:14px 0 18px;border-radius:16px;overflow:hidden;background:#111112;border:1px solid color-mix(in srgb,#e2232a 40%,transparent)}
@@ -2722,19 +2723,23 @@ function tile(m,e){
   const stale=!m.historical&&m.date&&(Date.now()-new Date(m.date))/864e5>(m.static?(/^(beac|beac_fpm|beac_fd|pet_\w+)$/.test(m.id)?120:45):/week/i.test((m.period||"")+m.unit)?14:/month|\d{4}/i.test((m.period||"")+m.unit)?45:5);
   const why=d&&((lang==="fr"&&d.fr)||d.en)||"";
   const okWhy=why&&!/no (clear )?(news|market-moving|trigger)/i.test(why);
-  const hz=m.static?"":[[L("1D","1J","يوم"),m.change_pct],[L("1W","1S","أسبوع"),h.w1],[L("1M","1M","شهر"),h.m1],[L("3M","3M","3 أشهر"),h.m3]].filter(([,x])=>x!=null&&isFinite(x)).map(([k,x])=>`<span class="hz ${eff(x)}"><em>${k}</em><b>${pc(x)}</b></span>`).join("");
+  const hz=m.static?(isFinite(m.mchg)&&m.mchg?`<span class="hz ${m.mchg>0?"pressure":"relief"}"><em>${L("vs prev. month","vs mois préc.","مقابل الشهر السابق")}</em><b>${pc(m.mchg)}</b></span>`:""):[[L("1D","1J","يوم"),m.change_pct],[L("1W","1S","أسبوع"),h.w1],[L("1M","1M","شهر"),h.m1],[L("3M","3M","3 أشهر"),h.m3]].filter(([,x])=>x!=null&&isFinite(x)).map(([k,x])=>`<span class="hz ${eff(x)}"><em>${k}</em><b>${pc(x)}</b></span>`).join("");
   const cost=m.cost&&m1!=null&&Math.abs(m1)>=2?`<span class="tc ${eff(m1)}">${m1*m.cost>0?L("Your cost ↑","Votre coût ↑","تكلفتك ↑"):L("Your cost ↓","Votre coût ↓","تكلفتك ↓")}</span>`:"";
   const ver=d&&(d.desk||(d.points||[]).some(p=>p.verify&&p.verify.level&&p.verify.level!=="single"))?`<i class="tv" title="${L("Researched and verified","Recherché et vérifié","مبحوث وموثّق")}">✓</i>`:"";
   return`<button class="mrow mt2${tripped(m)?" tripped":""}${open===m.id?" isopen":""}${m.static?" static":""}" type="button" data-m="${m.id}" aria-expanded="${open===m.id}">
-    <div class="t-hd"><div class="t-id"><div class="nm">${esc(mkName(m))}</div><div class="un">${esc(m.unit)} · ${m.period?esc(m.period):fdate(m.date)}${m.historical?` · <span class="hist">${L("historical","historique","تاريخي")}</span>`:""}${stale?` <span class="stale">⚠ ${L("may be out of date","peut-être pas à jour","قد لا يكون محدّثًا")}</span>`:""}</div></div>
+    <div class="t-hd"><div class="t-id"><div class="nm">${esc(mkName(m))}</div><div class="un">${esc(m.unit)} · ${m.period?esc(m.period):fdate(m.date)}${m.historical?((Date.now()-new Date(m.date))/864e5<75?` · <span class="mon">${L("latest monthly","dernier mensuel","آخر رقم شهري")}</span>`:` · <span class="hist">${L("latest public figure","dernier chiffre public","آخر رقم منشور")}</span>`):""}${stale?` <span class="stale">⚠ ${L("may be out of date","peut-être pas à jour","قد لا يكون محدّثًا")}</span>`:""}</div></div>
       <div class="t-px"><div class="v">${fmt(m.value,m.dp)}</div>${m.static?`<div class="t-ref">${esc(t("ref"))}</div>`:cost}</div></div>
     ${!m.static&&ser.length>1?`<div class="t-sp">${spark(ser,eff(ser[ser.length-1][1]-ser[0][1]),320,46).replace('<svg','<svg preserveAspectRatio="none"').replace(/<circle[^>]*\/>/,'').replace(/stroke-width="1.6"/,'stroke-width="1.8" vector-effect="non-scaling-stroke"')}</div>`:""}
     ${hz?`<div class="t-hz">${hz}</div>`:""}
     ${okWhy?`<div class="t-why">${ver}${esc(why)}</div>`:""}
+    ${m.computed&&m.local?`<div class="t-why">${esc(marginTxt(m))}</div>`:""}
   </button>`;
 }
+function marginTxt(m){const L=(e,f,a)=>lang==="ar"?a:lang==="fr"?f:e;const v=m.local.value,c=m.local.cost_rmb;const f=x=>fmt(x,0);
+  const st=v<400?L("thin: producers tend to cut output, which supports prices","faible : les producteurs réduisent souvent la production, ce qui soutient les prix","ضعيف: يميل المنتجون إلى خفض الإنتاج مما يدعم الأسعار"):v>1000?L("wide (near the 2026 highs): room for PET makers to cut prices","large (proche des plus hauts de 2026) : marge pour baisser les prix","واسع (قرب أعلى مستويات 2026): مجال لخفض الأسعار"):L("normal range","niveau normal","ضمن المعتاد");
+  return L(`${f(v)} RMB/t over a feedstock cost of ${f(c)} RMB/t — ${st}.`,`${f(v)} RMB/t au-dessus d'un coût matières de ${f(c)} RMB/t — ${st}.`,`${f(v)} يوان/طن فوق كلفة مواد خام ${f(c)} يوان/طن — ${st}.`);}
 function renderMarkets(){
-  const st=(B.static_rates||[]).map(r=>({...r,dp:r.dp??2,cost:0,change_pct:0,static:true}));
+  const st=(B.static_rates||[]).map(r=>({...r,dp:r.dp??2,cost:0,mchg:r.change_pct,change_pct:0,static:true}));
   const rows=[...B.markets,...st].map(m=>m.drivers?{...m,drivers:locD(m.drivers)}:m);
   $("#mk").innerHTML=GROUPS.map(g=>{const list=rows.filter(m=>(m.group||"commod")===g);if(!list.length)return"";
     return`<div class="mgroup" id="mkg-${g}" style="--gi:${GROUPS.indexOf(g)}"><h3><span class="gic">${MK_IC[g]||"•"}</span>${t("g_"+g)}</h3><div class="mlist">${list.map(m=>{const e=effect(m);

@@ -97,6 +97,8 @@ if (process.argv.includes("--brief")) {
     mkt("palmoil", "Palm oil", "Up 12% over a month", [["up", 60, "Higher biodiesel demand in Indonesia."], ["up", 40, "Prices rose due to stronger crude oil markets and firm export demand."]], { hist: { m1: 12, m3: 5 } }),
     mkt("wti", "WTI", "Down 5% over a month", [["down", 50, "OPEC+ agreed to raise output from January.", [2]], ["down", 50, "US inventories rose for a third week.", [3, 4]]]),
     mkt("eurusd", "EUR/USD", "Down 2.3% in a month", [["up", 60, "Strong U.S. economic and inflation data backed Fed rate hike bets, pushing the dollar higher against the euro."], ["down", 40, "The ECB kept the door open to further rate hikes."]]),
+    { ...mkt("pet_cn", "PET China", "Down 1.2% over a week, from ~1,033 to 1,021 USD/t", []), hist: { w1: -1.2 }, drivers: { move: "Down 1.2% over a week", en: "The dip lacks a direct, sourced news trigger.", analysis: "The dip lacks a direct, sourced news trigger.", heads: [], points: [], outlook: { reco: {} } } },
+    { id: "pta_cn", name: "PTA", value: 800, local: { value: 6200 }, hist: { w1: -2.5 } }, { id: "meg_cn", name: "MEG", value: 520, local: { value: 4100 }, hist: { w1: -1.5 } },
     mkt("gold", "Gold", "Down 15% over 3 months", [["down", 50, "U.S. durable goods orders dropped by a surprise 1.6%."], ["down", 30, "Higher yields and a stronger dollar weighed on bullion."], ["up", 20, "Weak jobs data was weighing on bullion."]])
   ] };
   const f = path.join(os.tmpdir(), "audit-test.json"); fsx.writeFileSync(f, JSON.stringify(T));
@@ -119,6 +121,8 @@ if (process.argv.includes("--brief")) {
     ok(g("eurusd").points.find(p => /ECB/.test(p.text)).dir === "up", "audit: ECB hike signals push EUR/USD up");
     ok(!g("gold").points.some(p => /jobs/.test(p.text)), "audit: a cause whose wording contradicts its direction is removed");
     ok(!g("cocoa").points.some(p => /mixed/.test(p.text)), "audit: a hedged 'mixed signals' line is not kept as a cause");
+    ok(g("pet_cn").points.some(p => p.feed && p.dir === "down" && /PTA futures -2.5%/.test(p.text)), "audit: cheaper PTA and MEG are measured as a cause of a PET fall");
+    ok(!/lacks a direct/.test(g("pet_cn").en), "audit: a 'no news trigger' hedge never stands as the explanation");
   } catch (e) { ok(false, "audit tests ran: " + e.message.slice(0, 80)); }
 }
 console.log(`checks: ${pass} passed, ${fail} failed`);
