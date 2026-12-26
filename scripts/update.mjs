@@ -223,6 +223,8 @@ function cleanDesc(d, title) {
   return d;
 }
 async function newsQuery(cat, q) {
+  if (typeof q === "string") q = { q, hl: "en", gl: "US" };   // a plain text query: English, US edition
+  q = { hl: "en", gl: "US", ...q };
   const url = `https://news.google.com/rss/search?q=${encodeURIComponent(q.q + " when:" + cfg.news_max_age_days + "d")}&hl=${q.hl}&gl=${q.gl}&ceid=${q.gl}:${q.hl}`;
   const xml = await get(url, "xml");
   return [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(m => m[1]).map(b => {
