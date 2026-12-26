@@ -376,6 +376,10 @@ def spoken_groups(s):
         if out and not re.search(r"[.!?…]['\"]?$", out[-1][2]) and len(out[-1][2]) + len(g[2]) < 160:
             out[-1][1] = g[1]; out[-1][2] += " " + g[2]
         else: out.append(g)
+    # a long sentence shown in two parts: the break is marked with '…' so no card starts or ends mid-air
+    for j in range(len(out)):
+        if j and not re.search(r"[.!?…]['\"]?$", out[j - 1][2].rstrip("…")): out[j][2] = "…" + out[j][2]
+        if j + 1 < len(out) and not re.search(r"[.!?…]['\"]?$", out[j][2]): out[j][2] += "…"
     return [tuple(x) for x in out]
 def fmt(f, v):
     try:
