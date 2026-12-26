@@ -631,7 +631,8 @@ for (const m of cfg.markets) {
     try {
       const pb = JSON.parse(await fs.readFile(path.join(ROOT, "data", "brief.json"), "utf8"));
       const last = (pb.markets || []).find(x => x.id === m.id);
-      if (last && last.date && (Date.now() - new Date(last.date)) / 864e5 <= 10) { markets.push({ ...last, carried: true }); log.push("price " + m.id + ": kept last value from " + last.date); }
+      if (last && last.date && (Date.now() - new Date(last.date)) / 864e5 <= (/week/i.test(String(last.unit || "") + String(last.period || "")) ? 24 : 10)) {   // weekly prices keep their last value up to 24 days
+ markets.push({ ...last, carried: true }); log.push("price " + m.id + ": kept last value from " + last.date); }
     } catch {}
   }
 }
