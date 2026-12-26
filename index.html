@@ -1587,6 +1587,14 @@ footer{color:var(--muted);font-size:.76rem;padding:30px 0 0}
 #v-decide .mm-body h4{margin:16px 0 6px;font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 #v-decide .mm-body ul{margin:0;padding-left:18px}
 #v-decide .mm-body li{margin:6px 0;line-height:1.55;font-size:.92rem}
+#v-decide .mm-body .mm-tk{margin:6px 0 4px;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,#d9a441 12%,var(--sunk));border-left:3px solid #d9a441;font-size:.95rem;line-height:1.55;color:var(--text)}
+#v-decide .mm-body ul.mm-it{list-style:none;padding:0;margin:4px 0 0}
+#v-decide .mm-body ul.mm-it li{display:block;padding:11px 0;margin:0;border-top:1px solid var(--line)}
+#v-decide .mm-body ul.mm-it li:first-child{border-top:0}
+#v-decide .mm-tag{display:inline-block;margin:0 0 5px;font-size:.64rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:6px;background:var(--sunk);color:var(--text)}
+#v-decide .mm-it li>span{display:block}
+#v-decide .mm-bs{display:block;margin-top:3px;font-size:.7rem;color:var(--muted)}
+#v-decide .mm-asof{margin-top:12px;font-size:.72rem;color:var(--muted)}
 #v-decide .mm-n{margin:14px 0 0;font-size:.74rem;color:var(--muted)}
 #v-decide .mm-tools{margin-top:18px}
 #v-decide .mm-tools>summary{cursor:pointer;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);font-weight:700;font-size:.9rem}
@@ -2570,8 +2578,16 @@ function renderDecide(){
   if(ux)T.push("",H2("FX","Change","الصرف"),`• USD/XAF ${nf(ux.value,1)}${u1!=null?` (${pc(u1)} ${L("in a month","sur un mois","خلال شهر")})`:""}. ${L("EUR fixed at 655.957 XAF: no risk on euro payments; dollar payments cost","EUR fixé à 655,957 XAF : aucun risque sur les paiements en euros ; les paiements en dollars coûtent","اليورو مثبت عند 655.957 فرنكاً: لا مخاطر على المدفوعات باليورو؛ المدفوعات بالدولار تكلّف")} ${u1!=null?(u1>0?L("more","plus","أكثر"):L("less","moins","أقل")):""}.`);
   if(ag.length){T.push("",H2("Coming up this week","À venir cette semaine","القادم هذا الأسبوع"));ag.forEach(e=>T.push(`• ${new Date(e.date).toLocaleDateString(lang==="fr"?"fr-FR":"en-GB",{day:"numeric",month:"short"})}: ${(lang==="fr"&&e.fr)||(lang==="ar"&&e.ar)||e.en}`));}
   if(off.length){T.push("",H2("Official notices","Textes officiels","البلاغات الرسمية"));off.forEach(n=>T.push(`• ${n.source}: ${(lang!=="en"&&n.t&&n.t[lang])||n.title}`));}
-  const memo=T.join("\n");
-  const html=memo.split("\n").map(l=>l.startsWith("*")&&l.endsWith("*")?`<h4>${esc(l.slice(1,-1))}</h4>`:l.startsWith("• ")?`<li>${esc(l.slice(2))}</li>`:l?`<p>${esc(l)}</p>`:"").join("").replace(/<\/h4>(<li>)/g,"</h4><ul>$1").replace(/(<\/li>)(<h4>|$)/g,"$1</ul>$2");
+  let memo=T.join("\n");
+  let html=memo.split("\n").map(l=>l.startsWith("*")&&l.endsWith("*")?`<h4>${esc(l.slice(1,-1))}</h4>`:l.startsWith("• ")?`<li>${esc(l.slice(2))}</li>`:l?`<p>${esc(l)}</p>`:"").join("").replace(/<\/h4>(<li>)/g,"</h4><ul>$1").replace(/(<\/li>)(<h4>|$)/g,"$1</ul>$2");
+  // the analyst desk's procurement & finance memo (CPO / CFO view), when it is fresh
+  { const J=window.__MEMO,V0=J&&(J[lang]||J.en);
+    if(V0&&J.at&&(Date.now()-new Date(J.at))/36e5<36){
+      const T2=[`*${V0.title} · ${dt}*`,"",V0.takeaway,""];
+      V0.sections.forEach((sc,k)=>{T2.push(`*${k+1}. ${sc.h}*`);sc.items.forEach(it=>T2.push(`• ${it.tag}: ${it.text}`));T2.push("");});
+      memo=T2.join("\n").trim();
+      html=`<h4>${esc(V0.title)} · ${esc(dt)}</h4><p class="mm-tk">${esc(V0.takeaway)}</p>`+V0.sections.map((sc,k)=>`<h4>${k+1}. ${esc(sc.h)}</h4><ul class="mm-it">${sc.items.map(it=>`<li><b class="mm-tag">${esc(it.tag)}</b><span>${esc(it.text)}</span>${it.basis?`<small class="mm-bs">${esc(it.basis)}</small>`:""}</li>`).join("")}</ul>`).join("")+`<p class="mm-asof">${esc(L("Data: ","Données : ","البيانات: ")+(J.data_as_of||""))}</p>`;
+    } }
   // ---- Risk radar: where cost pressure sits today, one light per exposure ----
   const st=(name,id,val,txt,lv)=>({name,id,val,txt,lv});
   const m1=id=>{const m=M(id);if(!m)return null;const h=m.hist||{};if(isFinite(h.m1))return h.m1;const a=agoVal(m,30);return a?(m.value/a-1)*100:null;};
@@ -3272,7 +3288,7 @@ let lastLoad=0,loading=false;
 async function load(manual){
   if(loading)return;loading=true;const rb=$("#refresh");if(rb)rb.classList.add("spin");
   const before=B&&B.generated_at;
-  try{const r=await fetch("data/brief.json?ts="+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;B=await r.json();store.set("last",B);try{window.__NB={};window.__NT={};(B.news||[]).forEach(n=>{if(n.url)window.__NB[n.url]=n;window.__NT[(n.title||"").slice(0,60).toLowerCase()]=n;});}catch(e){}offline=false;loadVideo();}
+  try{const r=await fetch("data/brief.json?ts="+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;B=await r.json();store.set("last",B);try{window.__NB={};window.__NT={};(B.news||[]).forEach(n=>{if(n.url)window.__NB[n.url]=n;window.__NT[(n.title||"").slice(0,60).toLowerCase()]=n;});}catch(e){}offline=false;loadVideo();try{fetch("data/memo.json?ts="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{window.__MEMO=j;if(j&&typeof renderDecide==="function")try{renderDecide();}catch(e){}}).catch(()=>{});}catch(e){}}
   catch(e){B=B||store.get("last",null);offline=true;if(!B){$("#banner-text").textContent="Couldn't load the brief. Check your connection and reopen the app.";loading=false;if(rb)rb.classList.remove("spin");return;}}
   if(B&&B.categories){const O=["worldwide","africa","congo","lebanon"],r=id=>{const i=O.indexOf(id);return i<0?O.length:i;};B.categories=B.categories.map((c,i)=>[c,i]).sort((a,b)=>r(a[0].id)-r(b[0].id)||a[1]-b[1]).map(x=>x[0]);}
   if(B){const fresh=x=>!x.date||(Date.now()-new Date(x.date))/36e5<=48;   // nothing older than 48 hours on Today or News
