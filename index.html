@@ -1788,6 +1788,16 @@ html.mkv-lock,html.mkv-lock body{overflow:hidden}
 #v-decide .pb-body>h4,#v-decide .pb-body>p,#v-decide .pb-body>ul{margin:8px 0}
 @media (min-width:720px){#v-decide .pb-cards{grid-template-columns:repeat(2,1fr)}}
 @media (min-width:1280px){#v-decide .pb-cards{grid-template-columns:repeat(3,1fr)}}
+
+/* video report: a compact bar until it is played, so the news starts higher */
+.vid-mini{display:none}
+.vid:not(.open) .vid-h,.vid:not(.open) .vid-b,.vid:not(.open) .vid-o{display:none!important}
+.vid:not(.open) .vid-mini{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;width:100%;padding:10px 14px;border:0;background:none;color:var(--text);font:inherit;text-align:start;cursor:pointer}
+.vm-pl{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#e2232a;color:#fff;font-size:1rem;padding-left:3px;box-shadow:0 4px 14px rgba(226,35,42,.35)}
+.vm-t{display:grid;gap:2px;min-width:0}.vm-t b{font-size:.92rem}
+.vm-t small{font-size:.72rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vm-d{font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+.vid:not(.open){margin:10px 0 4px}
 </style>
 </head>
 <body>
@@ -2752,6 +2762,11 @@ async function loadVideo(){
   const ed=/even|soir/i.test(v.edition||"")||d.getHours()>=14?L("Evening edition","Édition du soir","نشرة المساء"):L("Morning edition","Édition du matin","نشرة الصباح");
   el.innerHTML=`<div class="vid-h"><span class="vid-k">▶ ${L("Video report","Reportage vidéo","التقرير المصوّر")}</span><span class="vid-m">${ed} · ${d.toLocaleDateString(loc(),{weekday:"short",day:"numeric",month:"short"})} ${d.toLocaleTimeString(loc(),{hour:"2-digit",minute:"2-digit"})}</span></div>
   <div class="vid-b"><video controls playsinline preload="metadata" src="${esc(v.url)}#t=0.5"></video>${(v.stories||[]).length?`<div class="vid-in"><b>${L("In this video","Dans cette vidéo","في هذا الفيديو")}</b><ol><li><span>01</span>${L("Markets: USD/XAF, oil, gold, edible oils","Marchés : USD/XAF, pétrole, or, huiles","الأسواق: الدولار/الفرنك، النفط، الذهب، الزيوت")}</li>${v.stories.slice(0,6).map((x,i)=>`<li><span>${String(i+2).padStart(2,"0")}</span><em>${esc(x.kicker||"")}</em>${esc(x.title)}</li>`).join("")}</ol></div>`:""}</div><a class="vid-o" href="${esc(v.url)}" target="_blank" rel="noopener">${L("Open the video full screen","Ouvrir la vidéo en plein écran","فتح الفيديو بملء الشاشة")} ↗</a>`;
+  el.insertAdjacentHTML("afterbegin",`<button type="button" class="vid-mini" aria-label="${L("Play the video report","Lire le reportage vidéo","تشغيل التقرير المصوّر")}"><span class="vm-pl">▶</span><span class="vm-t"><b>${L("Video report","Reportage vidéo","التقرير المصوّر")} · ${ed}</b><small>${d.toLocaleDateString(loc(),{weekday:"short",day:"numeric",month:"short"})} ${d.toLocaleTimeString(loc(),{hour:"2-digit",minute:"2-digit"})}${(v.stories||[]).length?` · ${esc([...new Set(v.stories.map(x=>(x.kicker||"").trim()).filter(Boolean))].slice(0,4).map(k=>k.charAt(0)+k.slice(1).toLowerCase()).join(", "))}`:""}</small></span><span class="vm-d" id="vm-d"></span></button>`);
+  el.classList.remove("open");
+  const vd=el.querySelector("video");
+  if(vd)vd.addEventListener("loadedmetadata",()=>{const t=Math.round(vd.duration||0);if(t)el.querySelector("#vm-d").textContent=`${Math.floor(t/60)}:${String(t%60).padStart(2,"0")}`;});
+  el.querySelector(".vid-mini").onclick=()=>{el.classList.add("open");if(vd){vd.play().catch(()=>{});}};
   el.hidden=false;
 }
 
