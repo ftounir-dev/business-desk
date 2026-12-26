@@ -1,6 +1,108 @@
 {
  "runs": [
   {
+   "at": "2026-12-26T04:11:55.905Z",
+   "mode": "rules+ai",
+   "findings": [
+    {
+     "id": "eurusd",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Forecasters have pushed back their euro-recovery calls into 2027, though the ECB keeps the door open to further rate hikes."
+    },
+    {
+     "id": "wti",
+     "rule": "causes pulling against the fall outweighed those behind it",
+     "action": "re-weighted 60/40",
+     "text": "Down 12.4% over 3 months, from ~92 to 80.93 USD/bbl"
+    },
+    {
+     "id": "wti",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "U.S. crude stock inventories increased, signaling an accumulation of unconsumed oil."
+    },
+    {
+     "id": "silver",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Analysts are focusing on 2027 market trends and whether gold will outperform silver as industrial and investment demand shifts."
+    },
+    {
+     "id": "soyoil",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Soybean oil prices increasingly track crude oil market movements rather than traditional grain fundamentals due to biofuel integration."
+    },
+    {
+     "id": "palmoil",
+     "rule": "correlation explanation rested on an unverified source",
+     "action": "replaced by the computed figures",
+     "text": "Over 90 days it moves partly with Soybean oil (0.31), largely independently of Sunflower oil (0.18), partly with Brent (0.33)."
+    },
+    {
+     "id": "palmoil",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Malaysian crude palm oil output fell 12.7% in November to about 1.88 Mt (MPOB) as the seasonal low-production period began; forecasts point to lower Malaysian and Indonesian output."
+    },
+    {
+     "id": "sunoil",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Argentina is increasingly replacing the Black Sea as a top supplier, offering FOB prices around EUR 0.39/kg in Ukraine."
+    },
+    {
+     "id": "sunoil",
+     "rule": "correlation explanation rested on an unverified source",
+     "action": "replaced by the computed figures",
+     "text": "Over 90 days it moves largely independently of Palm oil (0.18), largely independently of Soybean oil (-0.1), largely independently of Brent (0.07)."
+    },
+    {
+     "id": "sunoil",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "More sunflower oil is available: Argentine stocks rose about 25% to ~150,000 t with a bigger 2026/27 crop forecast (7.8 Mt), and Ukrainian exports kept recovering (430,000 t in November)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (-1.2%): no market-moving news was reported for this period."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "European PET spot prices fell amid seasonal demand weakness, while contract values remained stable as buyers adjusted orders heading into year-end."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Industry discussions continue over whether proposed tariffs could backfire on US resin producers by disrupting normal trade flows."
+    },
+    {
+     "id": "pet_eu",
+     "rule": "sources are older than the move (over 14 days)",
+     "action": "moved to background",
+     "text": "The European Union opened a safeguard investigation into PET-chain imports, raising potential trade barrier risks for importers."
+    },
+    {
+     "id": "wti",
+     "rule": "AI reviewer: Easing supply disruption fears reduce risk premiums, pushing prices down.",
+     "action": "relabelled up -> down",
+     "text": "Prices dropped after political leaders ruled out immediate military action against Iran, easing supply disruption fears."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (-1.2%): no market-moving news was reported for this period."
+    }
+   ]
+  },
+  {
    "at": "2026-12-26T04:00:21.719Z",
    "mode": "rules",
    "findings": [
