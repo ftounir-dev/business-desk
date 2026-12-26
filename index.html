@@ -1613,6 +1613,14 @@ footer{color:var(--muted);font-size:.76rem;padding:30px 0 0}
 #v-decide .rr-t b{font-size:.9rem}
 #v-decide .rr-t small{font-size:.74rem;color:var(--muted);font-family:var(--mono)}
 #v-decide .mm-btns .mm-say{background:var(--sunk)}
+
+/* moving market ribbon */
+.ticker{overflow:hidden!important;display:block!important;padding-left:0!important;padding-right:0!important;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+.ticker .tk-run{display:inline-flex;gap:18px;white-space:nowrap;padding-left:18px;animation:tkRun 38s linear infinite;will-change:transform}
+.ticker:hover .tk-run,.ticker:active .tk-run{animation-play-state:paused}
+.ticker .tk-gap{width:10px}
+@keyframes tkRun{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ticker .tk-run{animation-duration:90s}}
 </style>
 </head>
 <body>
@@ -1765,13 +1773,15 @@ function renderTop(){
   const g=new Date(B.prices_at&&B.prices_at>B.generated_at?B.prices_at:B.generated_at);
   $("#dateline").textContent=`${new Date().toLocaleDateString(loc(),{weekday:"short",day:"numeric",month:"short"})} · ${t("updated")} ${g.toLocaleTimeString(loc(),{hour:"2-digit",minute:"2-digit"})}`;
   const tk=["usdxaf","eurusd","brent","wti","gold","silver"].map(M).filter(Boolean);
-  $("#ticker").innerHTML=tk.map(m=>{const e=effect(m);return`<span class="tk"><b>${esc(m.name)}</b><span class="v">${fmt(m.value,m.dp)}</span><span class="${e}">${m.change_pct>0?"▲":m.change_pct<0?"▼":"·"}${fmt(Math.abs(m.change_pct),1)}%</span></span>`;}).join("");
+  const tkHtml=tk.map(m=>{const e=effect(m);return`<span class="tk"><b>${esc(m.name)}</b><span class="v">${fmt(m.value,m.dp)}</span><span class="${e}">${m.change_pct>0?"▲":m.change_pct<0?"▼":"·"}${fmt(Math.abs(m.change_pct),1)}%</span></span>`;}).join("");
+  $("#ticker").innerHTML=`<div class="tk-run">${tkHtml}<span class="tk-gap"></span>${tkHtml}<span class="tk-gap"></span></div>`;
   const bn=$("#banner");bn.className="banner";
   const hits=B.markets.filter(tripped);const old=(Date.now()-g)>26*3600e3;
   if(hits.length){bn.classList.add("hit");$("#banner-text").innerHTML=`<b>${t("alert")}:</b> `+hits.map(m=>`${esc(m.name)} ${fmt(m.value,m.dp)} ${alerts[m.id].dir==="above"?">":"<"} ${fmt(alerts[m.id].v,m.dp)}`).join(" · ");}
   else if(old){bn.classList.add("stale");$("#banner-text").textContent=t("stale");}
   else{bn.classList.add("quiet");const a=B.markets.filter(m=>alerts[m.id]);$("#banner-text").innerHTML=`<b>${a.length} ${t("armed")}.</b> ${esc(a.map(m=>`${m.name} ${alerts[m.id].dir==="above"?">":"<"} ${fmt(alerts[m.id].v,m.dp)}`).join(" · "))}`;}
   if(offline){bn.classList.remove("quiet");$("#banner-text").innerHTML+="<br>"+t("offline");}
+  bn.hidden=!(old||offline);   // price alerts are not shown as a banner: only a stale or offline brief is flagged
 }
 const REEL_CATS={worldwide:["🌐","linear-gradient(165deg,#2a4fb8,#0b1533)"],africa:["🌍","linear-gradient(165deg,#c8661f,#3b1606)"],congo:["🇨🇬","linear-gradient(165deg,#12895a,#05261a)"],markets:["📈","linear-gradient(165deg,#0e8a93,#04272b)"],bev:["🥤","linear-gradient(165deg,#c22a6a,#3b0a20)"],cfo:["💼","linear-gradient(165deg,#6740c4,#190c3a)"],lebanon:["🇱🇧","linear-gradient(165deg,#c42b2b,#360808)"],tech:["💻","linear-gradient(165deg,#0f766e,#052e2b)"]};
 const REEL_DUR=6500;
@@ -2196,7 +2206,7 @@ function renderOTD(){
   const pre=e=>e.kind==="born"?((lang==="ar"?"وُلد: ":fr?"Naissance : ":"Born: ")):e.kind==="died"?((lang==="ar"?"توفي: ":fr?"Décès : ":"Died: ")):"";
   const G=[["world",`<i class="flg w"></i>`,(lang==="ar"?"العالم":fr?"Monde":"Worldwide"),""],["congo",`<i class="flg cg"></i>`,"Congo",(lang==="ar"?"هذا الأسبوع في التاريخ":fr?"cette semaine dans l'histoire":"this week in history")],["lebanon",`<i class="flg lb"></i>`,(lang==="ar"?"لبنان":fr?"Liban":"Lebanon"),(lang==="ar"?"هذا الأسبوع في التاريخ":fr?"cette semaine dans l'histoire":"this week in history")]];
   $("#otd-wrap").hidden=!G.some(x=>(g[x[0]]||[]).length);
-  const yNow=new Date().getFullYear(),ago=y=>{const d=yNow-(+String(y).match(/\d{3,4}/)?.[0]||yNow);return d>0?(lang==="ar"?`قبل ${d} سنة`:fr?`il y a ${d} ans`:`${d} years ago`):"";};
+  const yNow=new Date().getFullYear(),ago=y=>{const d=yNow-(+String(y).match(/\d{3,4}/)?.[0]||yNow);return d>0?(lang==="ar"?`قبل ${d} سنة`:fr?`il y a ${d} an${d>1?"s":""}`:`${d} year${d>1?"s":""} ago`):"";};
   let first=true;
   $("#otd").innerHTML=G.filter(([k])=>(g[k]||[]).length).map(([k,f,name,sub])=>{const l=g[k];
     return `<div class="otl-g"><h4 class="otl-h"><span class="otl-f">${f}</span>${name}${sub?`<small>${sub}</small>`:""}</h4><ol class="otl">${l.map((e,i)=>{const ft=first&&i===0;first=false;

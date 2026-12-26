@@ -64,29 +64,17 @@
       "cost": 0
     },
     {
-      "id": "cocoa",
+      "id": "sunoil",
       "group": "food",
-      "name": "Cocoa",
-      "ticker": "CC=F",
-      "unit": "USD/t",
+      "name": "Sunflower oil (US Gulf export)",
+      "fred": "PSUNOUSDM",
+      "unit": "USD/t · monthly, IMF",
       "dp": 0,
       "cost": 1,
-      "te": "cocoa",
-      "te_name": "Cocoa",
-      "te_dp": 0
-    },
-    {
-      "id": "soyoil",
-      "group": "food",
-      "name": "Soybean oil",
-      "ticker": "ZL=F",
-      "unit": "US¢/lb",
-      "dp": 2,
-      "cost": 1,
-      "te": "soybean-oil",
-      "te_name": "Soybean oil",
-      "te_dp": 2,
-      "per_lb_cents": true
+      "te": "sunflower-oil",
+      "te_name": "Sunflower oil",
+      "te_dp": 0,
+      "te_unit": "USD/t"
     },
     {
       "id": "palmoil",
@@ -103,17 +91,29 @@
       "te_unit": "MYR/t"
     },
     {
-      "id": "sunoil",
+      "id": "soyoil",
       "group": "food",
-      "name": "Sunflower oil (US Gulf export)",
-      "fred": "PSUNOUSDM",
-      "unit": "USD/t · monthly, IMF",
+      "name": "Soybean oil",
+      "ticker": "ZL=F",
+      "unit": "US¢/lb",
+      "dp": 2,
+      "cost": 1,
+      "te": "soybean-oil",
+      "te_name": "Soybean oil",
+      "te_dp": 2,
+      "per_lb_cents": true
+    },
+    {
+      "id": "cocoa",
+      "group": "food",
+      "name": "Cocoa",
+      "ticker": "CC=F",
+      "unit": "USD/t",
       "dp": 0,
       "cost": 1,
-      "te": "sunflower-oil",
-      "te_name": "Sunflower oil",
-      "te_dp": 0,
-      "te_unit": "USD/t"
+      "te": "cocoa",
+      "te_name": "Cocoa",
+      "te_dp": 0
     },
     {
       "id": "pet_cn",
