@@ -1,6 +1,60 @@
 {
  "runs": [
   {
+   "at": "2026-12-26T07:08:35.156Z",
+   "mode": "rules+ai",
+   "findings": [
+    {
+     "id": "silver",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Analysts and forecasters are positioning for 2027 by debating the relative outperformance of gold versus silver, watching industrial demand trends and macroeconomic headwinds closely."
+    },
+    {
+     "id": "silver",
+     "rule": "correlation explanation rested on an unverified source",
+     "action": "replaced by the computed figures",
+     "text": "Over 90 days it moves closely with Gold (0.89)."
+    },
+    {
+     "id": "silver",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "US prices rose 0.4% in October and core PCE inflation hit 3.3%, so markets priced Fed hikes; 10-year yields briefly topped 5% and the Fed raised rates to 4.00–4.25% on 9 December."
+    },
+    {
+     "id": "cocoa",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Chocolate makers like Barry Callebaut report profits below forecasts due to pricey cocoa, leading to consumer-facing shrinkflation and higher retail chocolate prices."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (-1.2%): no market-moving news was reported for this period."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "not verified: only no source (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "European spot prices fell amid seasonal demand weakness, reducing export pull from Asia."
+    },
+    {
+     "id": "pet_eu",
+     "rule": "sources are older than the move (over 14 days)",
+     "action": "moved to background",
+     "text": "The European Union opened a safeguard investigation into PET-chain imports, introducing regulatory supply scrutiny."
+    },
+    {
+     "id": "pet_eu",
+     "rule": "not verified: only no source (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Spot prices fell amid seasonal demand weakness as year-end buying slowed down."
+    }
+   ]
+  },
+  {
    "at": "2026-12-26T04:26:14.005Z",
    "mode": "rules+ai",
    "findings": [
