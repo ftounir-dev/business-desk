@@ -29,6 +29,14 @@ const ECON = /écono|budget|banqu|bank|financ|dette|debt|investi|pétrol|oil|pri
 const NOTNEWS = /reçoit le prix|receives? (an? )?award|distingué|honoré|congratul|receives?\b|portrait|lauréa|award|honou?red|distinction|hommage|primé|récompens|honneur|décor|cérémonie|ceremony|cadeaux|gift|\b(vs\.?|prediction|bowl|football|soccer|basketball|NBA|NFL|match|league|horoscope|recipe|celebrity|odds|betting)\b/i;
 let SHOWN = []; try { SHOWN = JSON.parse(await fs.readFile(path.join(ROOT, "data", "shown.json"), "utf8")); } catch {}
 const seenT = SHOWN.map(x => String(x.title || "").toLowerCase().slice(0, 50));
+const WSIG = t => new Set(String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").match(/[a-z0-9]{4,}/g) || []);
+const SEEN_SIG = SHOWN.map(x => WSIG(x.title)), SEEN_URL = new Set(SHOWN.map(x => x.url).filter(Boolean));
+const KEYS = { movable: ["collateral", "sûretés", "suretes", "garanties"], split: ["nominal", "split", "divise"] };
+function seenBefore(title, url) {
+  if (url && SEEN_URL.has(url)) return true;
+  const w = WSIG(title); if (w.size < 3) return false;
+  return SEEN_SIG.some(S => { let h = 0; for (const x of w) if (S.has(x)) h++; return h >= 3 && h >= Math.min(w.size, S.size) * 0.45; });
+}
 async function getText(url, ms = 9000) { const r = await fetch(url, { signal: AbortSignal.timeout(ms), headers: { "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36", "accept-language": "fr,en;q=0.8" } }); if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); }
 function articleText(html) {
   const body = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<nav[\s\S]*?<\/nav>|<footer[\s\S]*?<\/footer>|<aside[\s\S]*?<\/aside>/gi, " ");
@@ -44,7 +52,7 @@ async function deskStories() {
       let xml = ""; try { xml = await getText(`https://www.bing.com/news/search?q=${encodeURIComponent(q)}&format=rss&mkt=${R.mkt}`, 12000); } catch (e) { console.log(`desk: ${R.cat} search failed (${e.message})`); continue; }
       for (const m of xml.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
         const b = m[1], title = xtag(b, "title"), desc = xtag(b, "description"), when = Date.parse(xtag(b, "pubDate")) || 0, key = title.toLowerCase().slice(0, 50);
-        if (!title || pool.has(key) || seenT.includes(key) || Date.now() - when > (R.days || 2.5) * 864e5) continue;
+        if (!title || pool.has(key) || seenT.includes(key) || seenBefore(title, "") || Date.now() - when > (R.days || 2.5) * 864e5) continue;
         const both = title + " " + desc; if (!R.must.test(both) || (R.not && R.not.test(both)) || NOTNEWS.test(both) || ((R.cat === "congo" || R.cat === "cemac") && !ECON.test(both))) continue;
         let link = ""; try { link = new URL(xtag(b, "link")).searchParams.get("url") || xtag(b, "link"); } catch {}
         pool.set(key, { title, desc, when, link, source: xtag(b, "News:Source"), thumb: unent((b.match(/<News:Image>([\s\S]*?)<\/News:Image>/i) || [])[1] || "") });
@@ -63,7 +71,7 @@ async function deskStories() {
     }
     if (!got.length) {   // nothing new from the search: the app's own verified stories for this region (official notices first)
       const map = { congo: h => h.cat === "congo" && !/\b(cemac|beac|cobac|bvmac|cosumaf)\b/i.test(h.title), cemac: h => /\b(cemac|beac|cobac|bvmac|cosumaf)\b/i.test(h.title), worldwide: h => h.cat === "worldwide", lebanon: h => h.cat === "lebanon" };
-      const nn = (B.news || []).filter(h => map[R.cat] && map[R.cat](h) && !seenT.includes(String(h.title).toLowerCase().slice(0, 50)) && (Date.now() - new Date(h.date)) / 36e5 <= 96)
+      const nn = (B.news || []).filter(h => map[R.cat] && map[R.cat](h) && !seenT.includes(String(h.title).toLowerCase().slice(0, 50)) && !seenBefore(h.title, h.url) && !seenBefore(h.t && h.t.en, h.url) && !NOTNEWS.test(h.title) && (h.score == null || h.score >= 2 || h.official) && (Date.now() - new Date(h.date)) / 36e5 <= 96)
         .sort((a, b) => ((b.verify && /official|tier1|multi/.test(b.verify.level)) ? 1 : 0) - ((a.verify && /official|tier1|multi/.test(a.verify.level)) ? 1 : 0) || (b.score || 0) - (a.score || 0)).slice(0, R.n);
       got.push(...nn.map((h, k) => ({ cat: R.cat, title: (h.t && h.t.en) || h.title, detail: (h.d && h.d.en) || h.desc || "", facts: (h.d && h.d.en) || h.desc || "", impact: "", source: h.source, url: h.url, img: h.img || "", section: k === 0 })));
     }
@@ -108,7 +116,7 @@ const greet = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good 
 const CAT = { congo: "CONGO", cemac: "CEMAC", africa: "AFRICA", worldwide: "WORLD", tech: "TECH", markets: "MARKETS", packaging: "PACKAGING", fmcg: "FMCG" };
 const ORD = ["Number one", "Two", "Three", "Four", "And five"];
 function figOf(s, a) {
-  const f = a && a.ok ? clean(a.fig || "").slice(0, 24) : "", facts = `${s.title} ${s.detail || ""}`.replace(/\s/g, "");
+  const f = a && a.ok ? clean(a.fig || "").slice(0, 24) : "", facts = (String(s.facts || "").length >= 300 ? `${s.title} ${s.detail || ""} ${s.facts}` : `${s.title}`).replace(/\s/g, "");
   const digits = (f.match(/\d[\d.,]*/) || [""])[0];
   return digits && facts.includes(digits) && !/^(19|20)\d\d$/.test(f.trim()) ? { stat: f.toUpperCase() } : stat(s);
 }
@@ -241,6 +249,7 @@ ${DRV.map(([id, name]) => `${name} (${dirw(M[id].change_pct).replace(/^, /, "") 
 COMING UP: ${events.map(e => e.say).join("; ") || "none"}
 ON THIS DAY: ${otd ? otd.year + ": " + otd.text : "none"}
 
+STRICT: for a story without ARTICLE text, say only what its title and description say; never add a figure, a cause or a market direction that is not written there.
 Return ONLY JSON: {"intro": "${WEEK ? "one sentence on the week's big theme, no greeting" : "one short sentence saying we start with the markets, then the news, no greeting"}", "stories": [{"text": "${WEEK ? "40-48" : "42-52"} words for story 1, in 3 parts: WHAT happened; WHY it happened (the cause) and HOW it works (the mechanism, who does what, what changes concretely); and WHAT it means for business, prices or cash in Congo and CEMAC (or the region concerned). Take every fact from its ARTICLE text; if the article does not say why or how, say what is known and never invent", "n": the story's number as given (1 for story 1), "headline": "the story's headline in English, max 10 words, faithful to the facts, numbers in digits (2027, 23, 5%)", "location": "short place tag, e.g. Brazzaville, Congo", "broll": "2-4 word English search term for stock video footage of the THING the story is about, never people or portraits (e.g. oil tanker sea, oil pump field, bottling factory line, container port cranes, Beirut city street); a different scene for every story, no brand or person names", "why": "why it matters for business in Congo/CEMAC (or the region concerned), max 18 words, from the facts only", "fig": "the single most striking number in the story's facts, copied exactly with its unit (e.g. 35%, 50.24 BN FCFA), or empty"}, ... one per story, same order, ${S.length} items], "markets": "12-18 words, brisk, opening the report (start with We start with the markets), only the biggest moves", "why": {"eurusd": "one short clause, 6-11 words, why the euro moved, from the headlines only, or empty", "gold": "same for gold", "brent": "same for Brent crude"}, "events": "15-25 words", "onthisday": "one sentence, 15-25 words, starting \"And on this day in <year>\"", "outro": "short sign-off"}
 Rules: never mention any person's name, never greet, and never mention a weekday or a date (the opening line is added separately).`;
   for (const model of [process.env.GEMINI_MODEL, "gemini-flash-latest", "gemini-flash-lite-latest"].filter(Boolean)) {
@@ -281,6 +290,16 @@ const drivers = WEEK ? [] : DRV.map(([id, name]) => { const why = clean(WHY[id] 
   const dm = when.toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: tz });
   SC.intro = `${greet}. This is Business Desk${WEEK ? ", the week in review" : ""}, ${weekday} ${dm}. ${keep(SC.intro || "")}`.trim();
   SC.outro = keep(SC.outro || "") || (WEEK ? "That was the week. See you Monday." : B.edition === "evening" ? "That's the evening edition. Good night." : "That's the report. Have a good day."); }
+// Fact check of the spoken text: a sentence that gives a market a direction opposite to today's data is removed
+{ const MW = [["gold", /\bgold\b/i], ["brent", /\b(oil|brent|crude)\b/i], ["eurusd", /\beuro\b/i], ["silver", /\bsilver\b/i]];
+  const UP = /\b(rose|rises|rising|gain\w*|climb\w*|jump\w*|higher|up|advanc\w*|rall\w*|firm\w*|held (a |its )?gains?)\b/i, DOWN = /\b(fell|falls|falling|drop\w*|declin\w*|lower|down|slid|slump\w*|loss(es)?|retreat\w*|held (a |its )?declines?)\b/i;
+  const fix = (t, where) => clean(t).split(/(?<=[.!?])\s+/).filter(x => {
+    for (const [id, re] of MW) { const c = M[id] && M[id].change_pct; if (!re.test(x) || !isFinite(c) || Math.abs(c) < 0.1) continue;
+      if ((c > 0 && DOWN.test(x) && !UP.test(x)) || (c < 0 && UP.test(x) && !DOWN.test(x))) { console.log(`video: fact check removed (${where}, ${id} ${c > 0 ? "up" : "down"} today): ${x.slice(0, 90)}`); return false; } }
+    return true; }).join(" ");
+  SC.intro = fix(SC.intro || "", "intro");
+  (SC.stories || []).forEach((st, i) => { if (st && st.text && !(S[i] && String(S[i].facts || "").length >= 300)) st.text = fix(st.text, "story " + (i + 1)) || st.text; });
+}
 console.log("video: script by " + (ai ? "AI" : "template"));
 // Order: opening, markets (with the number of the day and last edition's answer), the news, the week ahead,
 // on this day, then the question for the next edition
