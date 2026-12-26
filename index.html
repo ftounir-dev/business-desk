@@ -1741,7 +1741,7 @@ const store={get(k,d){try{const v=localStorage.getItem("bd:"+k);return v===null?
 let lang=store.get("lang",(navigator.language||"").startsWith("fr")?"fr":"en");
 let theme=store.get("theme",null);
 let saved=store.get("saved",{});
-let alerts=store.get("alerts",{brent:{dir:"above",v:95},usdxaf:{dir:"above",v:600}});
+let alerts=store.get("alerts",{});if(!store.get("alerts_v2",false)){alerts={};store.set("alerts",alerts);store.set("alerts_v2",true);}   // the old default alerts (Brent > 95, USD/XAF > 600) are removed
 let cat="all",open=null,B=null,offline=false;
 const t=k=>(T[lang]||T.en)[k]??T.en[k]??k;
 const ARN={"ng": "نيجيريا", "gh": "غانا", "ci": "ساحل العاج", "sn": "السنغال", "cm": "الكاميرون", "ga": "الغابون", "cg": "الكونغو", "cd": "الكونغو الديمقراطية", "td": "تشاد", "cf": "أفريقيا الوسطى", "gq": "غينيا الاستوائية", "bj": "بنين", "tg": "توغو", "ml": "مالي", "bf": "بوركينا فاسو", "ne": "النيجر", "gn": "غينيا", "ao": "أنغولا", "za": "جنوب أفريقيا", "ke": "كينيا", "et": "إثيوبيا", "eg": "مصر", "ma": "المغرب", "dz": "الجزائر", "rw": "رواندا", "mr": "موريتانيا", "lb": "لبنان", "us": "الولايات المتحدة", "cn": "الصين", "ru": "روسيا", "ua": "أوكرانيا", "fr": "فرنسا", "gb": "المملكة المتحدة", "de": "ألمانيا", "eu": "الاتحاد الأوروبي", "in": "الهند", "jp": "اليابان", "sa": "السعودية", "ae": "الإمارات", "il": "إسرائيل", "ir": "إيران", "hk": "هونغ كونغ", "ug": "أوغندا", "mg": "مدغشقر", "asia": "آسيا", "tr": "تركيا", "br": "البرازيل", "cemac": "CEMAC", "uemoa": "UEMOA", "afr": "أفريقيا (إقليمي)", "fin": "المالية والخزينة", "econ": "الاقتصاد والأسواق", "strat": "الاستراتيجية", "lead": "القيادة", "ops": "العمليات والذكاء الاصطناعي", "idea": "أفكار", "oil": "الطاقة", "fx": "العملات", "rates": "الفوائد", "debt": "الديون", "inputs": "المدخلات", "tax": "الضرائب والقواعد", "bev": "المشروبات"};
@@ -1776,7 +1776,7 @@ function renderTop(){
   const tkHtml=tk.map(m=>{const e=effect(m);return`<span class="tk"><b>${esc(m.name)}</b><span class="v">${fmt(m.value,m.dp)}</span><span class="${e}">${m.change_pct>0?"▲":m.change_pct<0?"▼":"·"}${fmt(Math.abs(m.change_pct),1)}%</span></span>`;}).join("");
   $("#ticker").innerHTML=`<div class="tk-run">${tkHtml}<span class="tk-gap"></span>${tkHtml}<span class="tk-gap"></span></div>`;
   const bn=$("#banner");bn.className="banner";
-  const hits=B.markets.filter(tripped);const old=(Date.now()-g)>26*3600e3;
+  const hits=[];const old=(Date.now()-g)>26*3600e3;
   if(hits.length){bn.classList.add("hit");$("#banner-text").innerHTML=`<b>${t("alert")}:</b> `+hits.map(m=>`${esc(m.name)} ${fmt(m.value,m.dp)} ${alerts[m.id].dir==="above"?">":"<"} ${fmt(alerts[m.id].v,m.dp)}`).join(" · ");}
   else if(old){bn.classList.add("stale");$("#banner-text").textContent=t("stale");}
   else{bn.classList.add("quiet");const a=B.markets.filter(m=>alerts[m.id]);$("#banner-text").innerHTML=`<b>${a.length} ${t("armed")}.</b> ${esc(a.map(m=>`${m.name} ${alerts[m.id].dir==="above"?">":"<"} ${fmt(alerts[m.id].v,m.dp)}`).join(" · "))}`;}
