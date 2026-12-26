@@ -38,7 +38,7 @@ export const SECTION = {
   },
   tech: {
     must: /\b(tech\w*|chips?|semiconductor\w*|ai|artificial intelligence|software|digital\w*|cyber\w*|telecom\w*|mobile|smartphones?|internet|data|cloud|fintech|start-?ups?|apple|google|alphabet|microsoft|nvidia|meta|amazon|openai|anthropic|satellites?|5g|platforms?|robot\w*|electric vehicles?|ev|batter(y|ies)|numérique|technolog\w*|intelligence artificielle|logiciels?|télécoms?)\b/i,
-    exclude: /\b(price target|stock to buy|should you buy|océan|ocean darker)\b/i
+    exclude: /\b(price target|stock to buy|should you buy|océan|ocean darker|drama|series|binge|film|movie|actor|price today|tokenized|perpetual)\b/i
   },
   africa: {
     must: /\b(econom\w*|banks?|banques?|bancaire|finance\w*|budget|debt|dette|imf|fmi|world bank|banque mondiale|afdb|bad|bourse|stock exchange|investment|investissement|trade|commerce|export\w*|import\w*|tax\w*|impôts?|fiscal\w*|oil|pétrole|gas|gaz|mining|mines?|inflation|growth|croissance|gdp|pib|rating|notation|bonds?|obligat\w*|eurobond|sukuk|industr\w*|companies|entreprises?|airlines?|compagnies|currency|monnaie|central bank|banque centrale|cemac|uemoa|ecowas|cedeao|afcfta|zlecaf|privatis\w*|ports?|infrastructure)\b/i,
@@ -50,7 +50,7 @@ export const SECTION = {
   }
 };
 // Never news: stock-quote pages, sports scores, quizzes, job moves, price-prediction spam (any section)
-export const JUNK = /\b(stock price, news, quote|quote and history|interactive stock chart|play-by-play|box score|choose a nudge|nudge word|horoscope|recipe|starts new role|joins as|appointed (as )?(vice president|vp|director)|named (vice president|vp)|price prediction|stock forecast|price target|per share of|working capital per share|\| tag \||\btag\b \||racecards?|horse racing|should you buy|is it a buy|dividend stocks? picked|nba|nfl|knicks|lakers)\b/i;
+export const JUNK = /\b(stock price, news, quote|quote and history|interactive stock chart|play-by-play|box score|choose a nudge|nudge word|horoscope|recipe|starts new role|joins as|appointed (as )?(vice president|vp|director)|named (vice president|vp)|price prediction|stock forecast|price target|price today|live price|marketcap|tokenized|perpetuals?|binge|crime drama|tv series|apple tv|netflix|appoints|appointed|names .* as (chief|ceo|cfo|head)|trends explained|key terms explained|per share of|working capital per share|\| tag \||\btag\b \||racecards?|horse racing|should you buy|is it a buy|dividend stocks? picked|nba|nfl|knicks|lakers)\b/i;
 export function sectionOk(cat, text) {
   const s = SECTION[cat]; if (!s) return true;
   return s.must.test(text) && !s.exclude.test(text);

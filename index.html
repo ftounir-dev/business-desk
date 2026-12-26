@@ -1589,6 +1589,30 @@ footer{color:var(--muted);font-size:.76rem;padding:30px 0 0}
 #v-decide .mm-n{margin:14px 0 0;font-size:.74rem;color:var(--muted)}
 #v-decide .mm-tools{margin-top:18px}
 #v-decide .mm-tools>summary{cursor:pointer;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);font-weight:700;font-size:.9rem}
+
+/* one feed: compact rows after the edition's cards */
+.tc-more{display:flex;flex-direction:column;margin-top:4px;border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden}
+.tc-more .tm{display:block;padding:12px 16px;border-top:1px solid var(--line);color:var(--text);text-decoration:none}
+.tc-more .tm:first-child{border-top:0}
+.tc-more .tm:hover{background:var(--sunk)}
+.tc-more .tm-k{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;font-size:.72rem;color:var(--muted)}
+.tc-more .tm-k i{width:7px;height:7px;border-radius:50%;background:var(--cc)}
+.tc-more .tm b{display:block;margin-top:4px;font-size:.95rem;font-weight:600;line-height:1.4}
+.tc-more .tm-all{padding:12px;border:0;border-top:1px solid var(--line);background:none;color:#d9a441;font:inherit;font-weight:700;cursor:pointer}
+@media (min-width:880px){#sixty .tc-more{grid-column:1/-1}}
+
+#v-decide .rr{margin-bottom:16px}
+#v-decide .rr-h{font-family:var(--serif,Georgia,serif);font-size:1.35rem;font-weight:700;margin:0 0 10px}
+#v-decide .rr-h small{display:block;font-family:inherit;font-size:.78rem;font-weight:500;color:var(--muted);margin-top:2px;font-family:var(--sans,system-ui)}
+#v-decide .rr-g{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media (min-width:880px){#v-decide .rr-g{grid-template-columns:repeat(5,1fr)}}
+#v-decide .rr-t{display:flex;flex-direction:column;gap:4px;padding:12px 13px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);text-decoration:none;border-top:3px solid var(--c,#30a46c)}
+#v-decide .rr-t.r{--c:#e5484d}#v-decide .rr-t.a{--c:#f59e0b}#v-decide .rr-t.g{--c:#30a46c}#v-decide .rr-t.e{--c:#3b82f6}
+#v-decide .rr-l{display:flex;align-items:center;gap:6px;font-size:.66rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+#v-decide .rr-l i{width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 25%,transparent)}
+#v-decide .rr-t b{font-size:.9rem}
+#v-decide .rr-t small{font-size:.74rem;color:var(--muted);font-family:var(--mono)}
+#v-decide .mm-btns .mm-say{background:var(--sunk)}
 </style>
 </head>
 <body>
@@ -1616,7 +1640,7 @@ footer{color:var(--muted);font-size:.76rem;padding:30px 0 0}
     <div class="bf-head"><div><h2 class="sec" id="sixty-h"></h2><p class="sub" id="sixty-sub"></p></div><div class="bf-ring" id="bf-ring"></div></div>
     <div id="sixty"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
   </section>
-  <section id="news-sec" class="news-sec">
+  <section id="news-sec" class="news-sec" hidden>
     <div class="ns-head"><h2 class="sec" data-t="allnews_t"></h2><p class="sub" data-t="allnews_s"></p></div>
     <div id="nx-habit"></div>
     <div class="nx-tabs" hidden><div class="chips" id="chips"></div></div>
@@ -1659,8 +1683,8 @@ footer{color:var(--muted);font-size:.76rem;padding:30px 0 0}
 
 <nav class="tabs" aria-label="Sections"><div class="in">
   <a href="#today" data-v="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h8M8 17h4" stroke-linecap="round"/></svg><span data-t="t_today"></span></a>
-  <a href="#events" data-v="events"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" stroke-linecap="round"/></svg><span data-t="t_events"></span></a>
   <a href="#markets" data-v="markets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 18l5-6 4 3 7-9" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="t_markets"></span></a>
+  <a href="#events" data-v="events"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" stroke-linecap="round"/></svg><span data-t="t_events"></span></a>
   <a href="#decide" data-v="decide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10A.5.5 0 0 1 7 20z" stroke-linejoin="round"/><path d="M14 3.5V8h4M9.5 12h5M9.5 15h5M9.5 18h3" stroke-linecap="round"/></svg><span data-t="t_decide"></span></a>
 </div></nav>
 
@@ -1769,13 +1793,17 @@ let tcFilter="all";
 function renderSixty(){
   const fr=lang==="fr",ar=lang==="ar",L=(e,f,a)=>ar?a:fr?f:e,items=B.summary[lang]||B.summary.en||[],n=items.length;
   const isR=x=>!!NX.read[nxId(x)],read=items.filter(isR).length;
-  $("#sixty-h").innerHTML=`${L("Today's stories","L'édition du jour","أخبار اليوم")}`;
+  $("#sixty-h").innerHTML=`${L("The news","L'actualité","الأخبار")}`;
   $("#sixty-sub").textContent="";$("#bf-ring").innerHTML="";
   if(!n){$("#sixty").innerHTML="";return;}
   const em=c=>(REEL_CATS[c]||REEL_CATS.worldwide)[0];
-  const cats=[...new Set(items.map(catOf))];
+  const tl=t=>String(t||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim().slice(0,48);
+  const inEd=new Set(items.map(x=>tl(x.title)));
+  const more=[...(B.news||[])].filter(h=>(Date.now()-new Date(h.date))/36e5<=48&&(h.score==null||h.score>=1||h.cat==="lebanon"||h.cat==="congo"||h.official)&&!inEd.has(tl(h.title))&&!inEd.has(tl(h.t&&h.t.en))).sort((a,b)=>b.date.localeCompare(a.date));
+  const moreOf=h=>h.cat==="markets"?"worldwide":h.cat;
+  const cats=[...new Set([...items.map(catOf),...more.map(moreOf)])];
   if(tcFilter!=="all"&&!cats.includes(tcFilter))tcFilter="all";
-  const chips=`<div class="tc-chips">${[["all","✨",L("All","Tout","الكل"),n],...cats.map(c=>[c,em(c),catLabel(c),items.filter(x=>catOf(x)===c).length])].map(([id,e,lb,k])=>`<button type="button" class="tc-chip${tcFilter===id?" on":""}" data-tf="${id}" style="--cc:${id==="all"?"#d9a441":catColor(id)}"><span>${e}</span>${esc(lb)}<em>${k}</em></button>`).join("")}</div>`;
+  const chips=`<div class="tc-chips">${[["all","✨",L("All","Tout","الكل"),n+more.length],...cats.map(c=>[c,em(c),catLabel(c),items.filter(x=>catOf(x)===c).length+more.filter(h=>moreOf(h)===c).length])].map(([id,e,lb,k])=>`<button type="button" class="tc-chip${tcFilter===id?" on":""}" data-tf="${id}" style="--cc:${id==="all"?"#d9a441":catColor(id)}"><span>${e}</span>${esc(lb)}<em>${k}</em></button>`).join("")}</div>`;
   const dots=`<div class="tc-dots">${items.map(x=>`<i class="${isR(x)?"on":""}" style="--cc:${catColor(catOf(x))}"></i>`).join("")}</div>`;
   const fresh=x=>x.date&&Date.now()-new Date(x.date)<4*36e5,hot=x=>x.level==="high"||+x.score>=5;
   const mins=x=>Math.max(1,Math.round(String(x.detail||"").split(/\s+/).length/200+0.6));
@@ -1800,9 +1828,14 @@ function renderSixty(){
           <h3>${esc(x.title)}</h3><p class="tc-g">${esc(gist(x))}</p></div>
         <span class="tc-n"><em>${em(c)}</em><small>${String(k+1).padStart(2,"0")}</small>${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy" onerror="this.remove()">`:""}</span>
       </button>${body(x)}</article>`;}).join("");
+  { const ml=more.filter(h=>tcFilter==="all"||moreOf(h)===tcFilter), show=store.get("tc_more",false)?ml.length:Math.min(ml.length,12);
+    const ago=d=>{const h=Math.round((Date.now()-new Date(d))/36e5);return h<1?L("now","maintenant","الآن"):h<24?`${h} h`:`${Math.round(h/24)} ${L("d","j","ي")}`;};
+    if(ml.length)html+=`<div class="tc-more">${ml.slice(0,show).map(h=>`<a class="tm" href="${esc(h.url)}" target="_blank" rel="noopener" style="--cc:${catColor(moreOf(h))}"><span class="tm-k"><i></i>${esc(catLabel(moreOf(h)))} · ${esc(h.source)} · ${ago(h.date)} ${vb(h)}</span><b>${esc((lang!=="en"&&h.t&&h.t[lang])||h.title)}</b></a>`).join("")}
+      ${ml.length>show?`<button type="button" class="tm-all" id="tm-all">${L("Show all","Tout afficher","عرض الكل")} (${ml.length-show})</button>`:""}</div>`; }
   if(read>=n)html+=`<div class="tc-done"><b>🎉 ${L("You're all caught up","Vous êtes à jour","أنت على اطلاع كامل")}</b><span>${L("Next edition around","Prochaine édition vers","العدد التالي حوالي")} ${edNext().toLocaleTimeString(loc(),{hour:"2-digit",minute:"2-digit"})}</span></div>`;
   $("#sixty").innerHTML=html;
   $("#sixty").querySelectorAll("[data-tf]").forEach(b=>b.onclick=()=>{tcFilter=b.dataset.tf;renderSixty();});
+  if($("#tm-all"))$("#tm-all").onclick=()=>{store.set("tc_more",true);renderSixty();};
   $("#sixty").querySelectorAll("[data-sh]").forEach(b=>b.onclick=async e=>{e.stopPropagation();const u=b.dataset.sh,t=b.dataset.st;
     try{if(navigator.share)await navigator.share({title:t,text:t,url:u});else{await navigator.clipboard.writeText(t+"\n"+u);b.textContent="✓";}}catch(err){}});
   $("#sixty").querySelectorAll("[data-tc]").forEach(b=>b.onclick=()=>{
@@ -2396,28 +2429,35 @@ function renderDecide(){
   if(off.length){T.push("",H2("Official notices","Textes officiels","البلاغات الرسمية"));off.forEach(n=>T.push(`• ${n.source}: ${(lang!=="en"&&n.t&&n.t[lang])||n.title}`));}
   const memo=T.join("\n");
   const html=memo.split("\n").map(l=>l.startsWith("*")&&l.endsWith("*")?`<h4>${esc(l.slice(1,-1))}</h4>`:l.startsWith("• ")?`<li>${esc(l.slice(2))}</li>`:l?`<p>${esc(l)}</p>`:"").join("").replace(/<\/h4>(<li>)/g,"</h4><ul>$1").replace(/(<\/li>)(<h4>|$)/g,"$1</ul>$2");
-  el.innerHTML=`
-  <div class="mm-card"><div class="mm-top"><span class="mm-k">${L("Your market memo","Votre note de marché","مذكرتك للأسواق")}</span><div class="mm-btns"><button type="button" id="mm-copy">${L("Copy for WhatsApp","Copier pour WhatsApp","نسخ لواتساب")}</button>${navigator.share?`<button type="button" id="mm-share">${L("Share","Partager","مشاركة")}</button>`:""}</div></div>
+  // ---- Risk radar: where cost pressure sits today, one light per exposure ----
+  const st=(name,id,val,txt,lv)=>({name,id,val,txt,lv});
+  const m1=id=>{const m=M(id);if(!m)return null;const h=m.hist||{};if(isFinite(h.m1))return h.m1;const a=agoVal(m,30);return a?(m.value/a-1)*100:null;};
+  const lvl=(x,a,b)=>x==null?"g":x>=b?"r":x>=a?"a":x<=-a?"e":"g";
+  const oils=["palmoil","soyoil","sunoil"].map(m1).filter(x=>x!=null),oil=oils.length?oils.reduce((a,b)=>a+b,0)/oils.length:null;
+  const pet=["pet_fea","pet_cn","pet_eu"].map(id=>{const m=M(id);return m&&isFinite(m.change_pct)?m.change_pct:null;}).filter(x=>x!=null),petw=pet.length?pet.reduce((a,b)=>a+b,0)/pet.length:null;
+  const tiao=(B.static_rates||[]).find(r=>r.id==="beac"),timp=(B.static_rates||[]).find(r=>r.id==="beac_timp"),spread=tiao&&timp?timp.value-tiao.value:null;
+  const R=[
+    st(L("Dollar payments","Paiements en dollars","المدفوعات بالدولار"),"usdxaf",u1,u1==null?"":`USD/XAF ${pc(u1)} ${L("in a month","sur un mois","خلال شهر")}`,lvl(u1,0.8,1.8)),
+    st(L("Edible oils","Huiles alimentaires","الزيوت الغذائية"),"palmoil",oil,oil==null?"":`${L("average","moyenne","المتوسط")} ${pc(oil)} ${L("in a month","sur un mois","خلال شهر")}`,lvl(oil,2,5)),
+    st(L("PET resin","Résine PET","راتنج PET"),"pet_fea",petw,petw==null?"":`${pc(petw)} ${L("latest week","dernière semaine","آخر أسبوع")}`,lvl(petw,1,3)),
+    st(L("Oil & freight","Pétrole & fret","النفط والشحن"),"brent",m1("brent"),`Brent ${pc(m1("brent"))} ${L("in a month","sur un mois","خلال شهر")}`,lvl(m1("brent"),3,8)),
+    st(L("CFA bank liquidity","Liquidité bancaire CEMAC","السيولة المصرفية"),null,spread,spread==null?"":`${L("interbank","interbancaire","بين البنوك")} ${timp.value}% vs BEAC ${tiao.value}%`,spread==null?"g":spread>1?"a":"g")];
+  const LV={r:L("Rising cost","Coût en hausse","تكلفة مرتفعة"),a:L("Watch","À surveiller","للمتابعة"),g:L("Stable","Stable","مستقر"),e:L("Easing","En baisse","تراجع")};
+  const radar=`<div class="rr"><div class="rr-h">${L("Risk radar","Radar des risques","رادار المخاطر")}<small>${L("where cost pressure sits today","où se situe la pression sur vos coûts","أين يتركز ضغط التكاليف اليوم")}</small></div><div class="rr-g">${R.map(r=>`<${r.id?`a href="#markets" data-dcm="${r.id}"`:"div"} class="rr-t ${r.lv}"><span class="rr-l"><i></i>${LV[r.lv]}</span><b>${esc(r.name)}</b><small>${esc(r.txt)}</small></${r.id?"a":"div"}>`).join("")}</div></div>`;
+  el.innerHTML=radar+`
+  <div class="mm-card"><div class="mm-top"><span class="mm-k">${L("Your market memo","Votre note de marché","مذكرتك للأسواق")}</span><div class="mm-btns"><button type="button" id="mm-say" class="mm-say">${L("▶ Listen","▶ Écouter","▶ استمع")}</button><button type="button" id="mm-copy">${L("Copy for WhatsApp","Copier pour WhatsApp","نسخ لواتساب")}</button>${navigator.share?`<button type="button" id="mm-share">${L("Share","Partager","مشاركة")}</button>`:""}</div></div>
   <div class="mm-body">${html}</div><p class="mm-n">${L("Built from the verified market research, the agenda and official notices. Switch the app to FR for the French version.","Construite à partir de l'analyse vérifiée des marchés, de l'agenda et des textes officiels. Passez l'application en EN pour la version anglaise.","مبنية على تحليل الأسواق الموثّق والأجندة والبلاغات الرسمية.")}</p></div>
-  <details class="mm-tools" ${store.get("mm_tools",false)?"open":""}><summary>${L("Tools: your cost impact and the converter","Outils : impact sur vos coûts et convertisseur","أدوات: أثر التكاليف والمحوّل")}</summary>
-  <h2 class="sec" style="margin-top:18px">${L("What the moves cost you","Ce que les variations vous coûtent","ما تكلّفك تحركات الأسعار")}</h2>
-  <p class="sub">${L("Enter your usual monthly volumes once (kept on this device). Impact = change over the last month × your volume, in XAF at today's rate.","Saisissez une fois vos volumes mensuels habituels (gardés sur cet appareil). Impact = variation sur le dernier mois × votre volume, en XAF au taux du jour.","أدخل كمياتك الشهرية المعتادة مرة واحدة (تُحفظ على هذا الجهاز). الأثر = تغير السعر خلال الشهر الأخير × الكمية، بالفرنك وفق سعر اليوم.")}</p>
-  <div class="dc-tab">
-    <div class="dc-r dc-hd"><span>${L("Input","Intrant","المادة")}</span><span>${L("Price","Prix","السعر")}</span><span>${L("1 month","1 mois","شهر")}</span><span>${L("Tonnes / month","Tonnes / mois","طن / شهر")}</span><span>${L("Monthly impact","Impact mensuel","الأثر الشهري")}</span></div>
-    ${rows.map(m=>{const a=agoVal(m,30),ch=a?(m.value/a-1)*100:null;return`<div class="dc-r"><span><b>${esc(mkName(m))}</b></span><span class="mono">${nf(m.value)} <small>USD/t</small></span><span class="mono ${eff(m,ch)}">${pc(ch)}</span><span><input type="number" min="0" inputmode="decimal" data-vol="${m.id}" value="${V[m.id]||""}" placeholder="${L("tonnes / month","tonnes / mois","طن / شهر")}"></span><span class="mono">${V[m.id]?xaf(imp(m)):"–"}</span></div>`;}).join("")}
-    <div class="dc-r"><span><b>${L("USD payments","Paiements en USD","المدفوعات بالدولار")}</b></span><span class="mono">${nf(usd,1)} <small>XAF/USD</small></span><span class="mono ${fxA?(usd>fxA?"pressure":"relief"):""}">${fxA?pc((usd/fxA-1)*100):"–"}</span><span><input type="number" min="0" inputmode="decimal" data-vol="usdpay" value="${V.usdpay||""}" placeholder="USD"></span><span class="mono">${V.usdpay?xaf(fxImp):"–"}</span></div>
-    <div class="dc-r dc-tot"><span><b>${L("Total per month","Total par mois","المجموع شهرياً")}</b></span><span></span><span></span><span></span><span class="mono">${tot?xaf(tot):"–"}</span></div>
-  </div>
-  <p class="dc-n">${L("EUR payments carry no exchange risk: the CFA franc is fixed at 655.957 per euro.","Les paiements en EUR ne portent aucun risque de change : le franc CFA est fixé à 655,957 pour 1 euro.","المدفوعات باليورو بلا مخاطر صرف: الفرنك مثبت عند 655.957 لليورو.")}</p>
-  <h2 class="sec" style="margin-top:28px">${L("Converter","Convertisseur","المحوّل")}</h2>
+  <details class="mm-tools" ${store.get("mm_tools",false)?"open":""}><summary>${L("Converter: XAF · EUR · USD","Convertisseur : XAF · EUR · USD","المحوّل: فرنك · يورو · دولار")}</summary>
   <div class="dc-cv"><input type="number" id="cv-a" inputmode="decimal" value="${store.get("cv_a",1000000)}"><select id="cv-c">${["XAF","EUR","USD"].map(c=>`<option ${store.get("cv_c","XAF")===c?"selected":""}>${c}</option>`).join("")}</select><div id="cv-o"></div></div></details>`;
+  if($("#mm-say"))$("#mm-say").onclick=()=>{const S=window.speechSynthesis;if(!S)return;if(S.speaking){S.cancel();$("#mm-say").textContent=L("▶ Listen","▶ Écouter","▶ استمع");return;}
+    const u=new SpeechSynthesisUtterance(memo.replace(/\*/g,"").replace(/•/g,"").replace(/USD\/XAF/g,lang==="fr"?"dollar franc CFA":"dollar to CFA franc"));u.lang=lang==="fr"?"fr-FR":lang==="ar"?"ar-SA":"en-GB";u.rate=1.02;
+    const v=S.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith(u.lang.slice(0,2)));if(v)u.voice=v;u.onend=()=>{$("#mm-say").textContent=L("▶ Listen","▶ Écouter","▶ استمع");};S.speak(u);$("#mm-say").textContent=L("■ Stop","■ Arrêter","■ إيقاف");};
   $("#mm-copy").onclick=async()=>{try{await navigator.clipboard.writeText(memo);$("#mm-copy").textContent=L("Copied ✓","Copié ✓","تم النسخ ✓");}catch(e){}};
   if($("#mm-share"))$("#mm-share").onclick=()=>navigator.share({text:memo}).catch(()=>{});
   el.querySelector(".mm-tools").ontoggle=e=>store.set("mm_tools",e.target.open);
   const conv=()=>{const a=+$("#cv-a").value||0,c=$("#cv-c").value,x=c==="XAF"?a:c==="EUR"?a*eur:a*usd;store.set("cv_a",a);store.set("cv_c",c);
     $("#cv-o").innerHTML=["XAF","EUR","USD"].filter(k=>k!==c).map(k=>`<div><small>${k}</small><b class="mono">${nf(k==="XAF"?x:k==="EUR"?x/eur:x/usd,k==="XAF"?0:2)}</b></div>`).join("");};
   $("#cv-a").oninput=conv;$("#cv-c").onchange=conv;conv();
-  el.querySelectorAll("[data-vol]").forEach(i=>i.onchange=()=>{const v=store.get("dc_vol",{});v[i.dataset.vol]=+i.value||0;store.set("dc_vol",v);renderDecide();});
   el.querySelectorAll("[data-dcm]").forEach(a=>a.onclick=()=>{open=a.dataset.dcm;setTimeout(()=>{renderMarkets();const r=document.querySelector(`[data-m="${CSS.escape(open)}"]`);if(r)scrollTo({top:r.getBoundingClientRect().top+scrollY-(document.querySelector("header")?.offsetHeight||0)-60,behavior:"smooth"});},80);});
 }
 function renderRead(){ // v41: one pick, a short list, a weekly goal
@@ -3055,7 +3095,7 @@ function renderAll(){applyText();if(!B)return;renderTop();renderHero();renderWee
 $("#lang").onclick=()=>{lang=lang==="en"?"fr":lang==="fr"?"ar":"en";store.set("lang",lang);renderAll();};
 $("#theme").onclick=()=>{const dark=theme?theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;theme=dark?"light":"dark";store.set("theme",theme);renderAll();};
 
-const V=["today","events","markets","decide"];
+const V=["today","markets","events","decide"];
 function route(){const h=location.hash.slice(1),toNews=h==="news",v=V.includes(h)?h:"today";
   V.forEach(n=>$("#v-"+n).hidden=n!==v);document.querySelectorAll("nav.tabs a").forEach(a=>a.setAttribute("aria-current",a.dataset.v===v?"page":"false"));
   if(toNews){setTimeout(()=>{const e=$("#news-sec");if(e)scrollTo({top:e.getBoundingClientRect().top+scrollY-(document.querySelector("header")?.offsetHeight||0)-8,behavior:"smooth"});},60);}else scrollTo(0,0);}

@@ -304,7 +304,7 @@ async function news(n) {
   if (n.cat === "congo") log.push(`official: ${all.filter(h => h.official).length} found, ${rel.filter(h => h.official).length} recent; e.g. ${all.filter(h => h.official).slice(0, 3).map(h => h.date.slice(0, 10) + " " + h.title.slice(0, 50)).join(" | ")}`);
   rel.forEach(h => h.score = h.official ? Math.min(5, Math.max(4, importance(h) + 2)) : importance(h));   // official and regulatory notices lead
   const keep = rel.filter(h => h.score >= 1.5);                 // drop the filler when there is enough real news
-  const pool = strict ? (keep.length >= 3 ? keep : rel) : keep.length >= 5 ? keep : rel;   // strict sections: fewer stories rather than off-topic ones
+  const pool = strict ? (keep.length >= 3 ? keep : rel) : keep.length >= 3 ? keep : rel.filter(h => h.score >= 1);   // filler (score under 1) never pads a section   // strict sections: fewer stories rather than off-topic ones
   const sorted = pool.sort((a, b) => b.score - a.score || b.date.localeCompare(a.date));
   const off = sorted.filter(h => h.official).slice(0, 3);          // up to 3 official notices always make the section
   return [...off, ...sorted.filter(h => !off.includes(h))].slice(0, cfg.news_per_category);

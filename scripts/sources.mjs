@@ -21,7 +21,7 @@ const T2 = [
 const T3 = [/tradingview|coinpaper|marketbeat|stocktitan|simplywall|investorplace|benzinga|zacks|tipranks|fool\.com|motley fool|gurufocus|insidermonkey|openpr|pr newswire|prnewswire|globe ?newswire|business ?wire|einpresswire|accesswire/i, /startup fortune/i, /biggo/i, /robinhood/i, /newsbreak/i, /coinpaper/i, /tradingnews/i, /24\/7 wall st/i];
 
 // Never used as news: quote pages, stock-tip sites, press-release wires and coin sites
-export function isJunkSource(source) { return /tradingview|coinpaper|marketbeat|stocktitan|simply ?wall|investorplace|benzinga|zacks|tipranks|motley fool|fool\.com|gurufocus|insider ?monkey|openpr|einpresswire|accesswire|globe ?newswire/i.test(String(source || "")); }
+export function isJunkSource(source) { return /tradingview|coinmarketcap|startup fortune|collider|coinpaper|marketbeat|stocktitan|simply ?wall|investorplace|benzinga|zacks|tipranks|motley fool|fool\.com|gurufocus|insider ?monkey|openpr|einpresswire|accesswire|globe ?newswire/i.test(String(source || "")); }
 export function tierOf(source) {
   const s = String(source || "").trim();
   if (!s) return 3;
