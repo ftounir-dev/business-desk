@@ -118,7 +118,8 @@ const ORD = ["Number one", "Two", "Three", "Four", "And five"];
 function figOf(s, a) {
   const f = a && a.ok ? clean(a.fig || "").slice(0, 24) : "", facts = (String(s.facts || "").length >= 300 ? `${s.title} ${s.detail || ""} ${s.facts}` : `${s.title}`).replace(/\s/g, "");
   const digits = (f.match(/\d[\d.,]*/) || [""])[0];
-  return digits && facts.includes(digits) && !/^(19|20)\d\d$/.test(f.trim()) ? { stat: f.toUpperCase() } : stat(s);
+  const quantity = /%|per ?cent|\b(bn|billion|million|trillion|thousand|bp|basis points?|fcfa|cfa|xaf|usd|eur|dollars?|euros?|tonnes?|tons?|barrels?|mt)\b|[$€£]/i.test(f) && !/\b(no\.?|n°|number|quarter|trimestre|q[1-4]|circular|note|decree|décret|law|loi)\b/i.test(f);   // a key figure is a quantity, never a document number or a date
+  return digits && quantity && facts.includes(digits) && !/^(19|20)\d\d$/.test(f.trim()) ? { stat: f.toUpperCase() } : stat(s);
 }
 // The key number of a story, shown huge on its own shot
 function stat(s) {
