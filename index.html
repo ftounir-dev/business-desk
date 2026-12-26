@@ -1826,6 +1826,44 @@ html.mkv-lock,html.mkv-lock body{overflow:hidden}
   .nc-grid{gap:10px}
 }
 @media (min-width:1024px){.tc.nc.hero h3{font-size:1.55rem}}
+
+/* ---- news cards v4: magazine layout ---- */
+.tc.nc{border-radius:16px;background:var(--surface);border:1px solid color-mix(in srgb,var(--cc) 18%,var(--line));transition:transform .15s ease,box-shadow .15s ease,border-color .15s}
+.tc.nc:hover{border-color:color-mix(in srgb,var(--cc) 45%,var(--line))}
+.tc.nc::before{display:none!important}
+.tc.nc .tc-h{border-top:3px solid var(--cc)}
+.nc-cv{display:none}
+/* top story */
+.tc.nc.hero .tc-h{background:linear-gradient(180deg,color-mix(in srgb,var(--cc) 16%,var(--surface)),var(--surface) 75%)}
+.tc.nc.hero.im .nc-ph{position:relative;height:210px}
+.tc.nc.hero.im .nc-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(8,10,14,.55))}
+.tc.nc.hero h3{font-size:1.38rem;line-height:1.22}
+@media (min-width:720px){
+  /* bigger screens: photo on top of each card, the top story's headline laid over its photo */
+  .nc-th{display:none!important}
+  .tc.nc.im .tc-h{display:flex;flex-direction:column;padding:0;gap:0}
+  .tc.nc.im .nc-cv{display:block;aspect-ratio:16/9;max-height:180px;width:100%;overflow:hidden;background:var(--sunk)}
+  .nc-cv img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
+  .tc.nc.im:hover .nc-cv img{transform:scale(1.03)}
+  .tc.nc.im .nc-tx{padding:12px 14px 14px}
+  .tc.nc.hero.im .tc-h{display:grid;padding:0}
+  .tc.nc.hero.im .nc-ph,.tc.nc.hero.im .nc-tx{grid-area:1/1}
+  .tc.nc.hero.im .nc-ph{height:340px}
+  .tc.nc.hero.im .nc-ph::after{background:linear-gradient(180deg,rgba(8,10,14,0) 25%,rgba(8,10,14,.92) 88%)}
+  .tc.nc.hero.im .nc-tx{align-self:end;position:relative;z-index:1;padding:22px 24px}
+  .tc.nc.hero.im h3{color:#fff;font-size:1.8rem;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+  .tc.nc.hero.im .nc-k,.tc.nc.hero.im .nc-k span{color:rgba(255,255,255,.85)}
+  .tc.nc.hero.im .tc-g{color:rgba(255,255,255,.85)}
+  .tc.nc .tc-h{display:flex;flex-direction:column;padding:0;gap:0}
+  .tc.nc .nc-cv{display:block;aspect-ratio:16/9;max-height:180px;width:100%;overflow:hidden;background:var(--sunk)}
+  .tc.nc .nc-tx{padding:12px 14px 14px}
+  .tc.nc.hero:not(.im) .nc-tx{padding:18px 20px}
+  .nc-ty{position:relative;display:flex!important;flex-direction:column;justify-content:flex-end;padding:14px 16px}
+  .nc-ty::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 100% 0%,rgba(255,255,255,.14),transparent 55%)}
+  .nc-ty span{position:relative;z-index:1;font-family:var(--display);font-size:1.5rem;font-weight:700;color:#fff;letter-spacing:-.01em;line-height:1.1}
+  .nc-ty small{position:relative;z-index:1;margin-top:4px;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+}
+@media (min-width:1024px){.tc.nc.hero.im .nc-ph{height:380px}.tc.nc.hero.im h3{font-size:2rem}}
 </style>
 </head>
 <body>
@@ -2038,13 +2076,13 @@ function renderSixty(){
   const ago2=d=>{if(!d)return"";const m=Math.round((Date.now()-new Date(d))/6e4);return m<60?L(`${Math.max(1,m)} min ago`,`il y a ${Math.max(1,m)} min`,`منذ ${Math.max(1,m)} د`):m<1440?L(`${Math.round(m/60)} h ago`,`il y a ${Math.round(m/60)} h`,`منذ ${Math.round(m/60)} س`):L(`${Math.round(m/1440)} d ago`,`il y a ${Math.round(m/1440)} j`,`منذ ${Math.round(m/1440)} ي`);};
   const meta=(x,hi)=>{const c=catOf(x);return `<span class="nc-k"><i></i><b>${esc(catLabel(c))}</b>${x.source?`<span>${esc(x.source)}</span>`:""}${x.date?`<span>${ago2(x.date)}</span>`:""}${hi?`<em class="nc-hi">${L("High impact","Fort impact","تأثير كبير")}</em>`:""}${vb(x)}</span>`;};
   const top=list.find(o=>o.k===0),rest=list.filter(o=>o.k!==0);
-  const card=({x,k},hero)=>{const c=catOf(x),rd=isR(x);
-    return `<article class="tc nc${hero?" hero":""}${x.img?" im":""}${rd?" rd":""}" style="--cc:${catColor(c)}">
+  const card=({x,k},hero)=>{const c=catOf(x),rd=isR(x),img=x.img?esc(x.img):"";
+    return `<article class="tc nc${hero?" hero":""}${img?" im":""}${rd?" rd":""}" style="--cc:${catColor(c)}">
       <button class="tc-h" type="button" aria-expanded="false" data-tc="${k}">
-        ${hero&&x.img?`<div class="nc-ph"><img src="${esc(x.img)}" alt="" loading="lazy" onerror="this.parentElement.remove()"></div>`:""}
+        ${img?`<div class="${hero?"nc-ph":"nc-cv"}"><img src="${img}" alt="" loading="lazy" onerror="const a=this.closest('article');a.classList.remove('im');this.parentElement.remove()"></div>`:(hero?"":`<div class="nc-cv nc-ty" style="background:${(REEL_CATS[c]||REEL_CATS.worldwide)[1]}"><span>${esc(catLabel(c))}</span>${x.source?`<small>${esc(x.source)}</small>`:""}</div>`)}
         <div class="nc-tx">${hero?`<span class="nc-top">${L("Top story","À la une","الأبرز")}</span>`:""}
           ${meta(x,hot(x)&&!hero)}<h3>${esc(x.title)}</h3>${gist(x)&&gist(x)!==x.title?`<p class="tc-g">${esc(gist(x))}</p>`:""}</div>
-        ${!hero&&x.img?`<span class="nc-th"><img src="${esc(x.img)}" alt="" loading="lazy" onerror="this.parentElement.remove()"></span>`:""}
+        ${!hero&&img?`<span class="nc-th"><img src="${img}" alt="" loading="lazy" onerror="this.parentElement.remove()"></span>`:""}
       </button>${body(x)}</article>`;};
   html+=(top?card(top,true):"")+(rest.length?`<div class="nc-grid">${rest.map(o=>card(o,false)).join("")}</div>`:"");
   { const ml=more.filter(h=>tcFilter==="all"||moreOf(h)===tcFilter), show=store.get("tc_more",false)?ml.length:Math.min(ml.length,12);
