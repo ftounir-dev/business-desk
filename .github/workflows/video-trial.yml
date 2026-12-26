@@ -40,7 +40,7 @@ jobs:
           git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" media
           SHA=$(git rev-parse HEAD); cd "$GITHUB_WORKSPACE"
           curl -s -o /dev/null -m 60 "https://cdn.jsdelivr.net/gh/${GITHUB_REPOSITORY}@${SHA}/business-desk.mp4" || true
-          node -e 'const fs=require("fs");const b=JSON.parse(fs.readFileSync("data/brief.json","utf8"));fs.writeFileSync("data/video.json",JSON.stringify({at:new Date().toISOString(),edition:b.edition||"",url:"https://cdn.jsdelivr.net/gh/'"$GITHUB_REPOSITORY"'@'"$SHA"'/business-desk.mp4"},null,1))'
+          node -e 'const fs=require("fs");const b=JSON.parse(fs.readFileSync("data/brief.json","utf8"));let st=[];try{const P=JSON.parse(fs.readFileSync("/tmp/bd-video/plan.json","utf8"));st=P.segments.filter(x=>x.kind==="story").map(x=>({title:x.title||"",kicker:x.kicker||"",location:x.location||""}))}catch(e){};fs.writeFileSync("data/video.json",JSON.stringify({at:new Date().toISOString(),edition:b.edition||"",stories:st,url:"https://cdn.jsdelivr.net/gh/'"$GITHUB_REPOSITORY"'@'"$SHA"'/business-desk.mp4"},null,1))'
           git config user.name "business-desk-bot"; git config user.email "bot@users.noreply.github.com"
           git add data/video.json && git commit -qm "Video in the app" && for i in 1 2 3 4; do git pull -q --rebase --autostash -X theirs && git push -q && break; sleep $((i*5)); done
       - name: Keep the video on the "trial" branch

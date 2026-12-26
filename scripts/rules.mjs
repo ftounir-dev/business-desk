@@ -50,6 +50,10 @@ export const SECTION = {
   }
 };
 // Never news: stock-quote pages, sports scores, quizzes, job moves, price-prediction spam (any section)
+// headlines that are not news for a CFO: stock-picking columns, sports, social posts, old years
+export const FLUFF = /\b(time to (buy|sell)|here'?s what i think|what i think it'?s worth|could (rise|soar|jump|surge|double) \d|beat the s&p|is it a buy|should you buy|stocks? to buy|buy (the|this) dip|millionaire|(\d+|three|two|five) reasons why|motley fool|dividend stock|retire (early|rich)|playoffs?|touchdown|quarterback|head coach|coach(es|ed)?\b|tupelo|varsity|defen[cs]e (led|held)|season opener|game recap|scored \d+ points)\b/i;
+export function staleYear(t) { const y = new Date().getUTCFullYear(), ys = (String(t).match(/\b(19|20)\d{2}\b/g) || []).map(Number); return ys.length > 0 && ys.every(v => v < y - 1); }
+export const BOILER = /\s*(Add Yahoo as a preferred source[^.]*\.?|Follow us on [^.]*\.|Subscribe to [^.]*newsletter[^.]*\.|Read more:?.*$|Click here[^.]*\.)\s*/gi;
 export const JUNK = /\b(stock price, news, quote|quote and history|interactive stock chart|play-by-play|box score|choose a nudge|nudge word|horoscope|recipe|starts new role|joins as|appointed (as )?(vice president|vp|director)|named (vice president|vp)|price prediction|stock forecast|price target|price today|live price|marketcap|tokenized|perpetuals?|binge|crime drama|tv series|apple tv|netflix|appoints|appointed|names .* as (chief|ceo|cfo|head)|trends explained|key terms explained|per share of|working capital per share|\| tag \||\btag\b \||racecards?|horse racing|should you buy|is it a buy|dividend stocks? picked|nba|nfl|knicks|lakers)\b/i;
 export function sectionOk(cat, text) {
   const s = SECTION[cat]; if (!s) return true;
