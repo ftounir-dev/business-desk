@@ -1,6 +1,114 @@
 {
  "runs": [
   {
+   "at": "2026-12-26T14:32:01.841Z",
+   "mode": "rules+ai",
+   "findings": [
+    {
+     "id": "silver",
+     "rule": "wrong direction: weak data, lower rates or a weaker dollar support precious metals",
+     "action": "relabelled down -> up",
+     "text": "Persistent US inflation expectations kept interest rate cut bets low, lifting Treasury yields."
+    },
+    {
+     "id": "silver",
+     "rule": "causes pulling against the fall outweighed those behind it",
+     "action": "re-weighted 60/40",
+     "text": "Down 34% over 3 months, from ~64 to 42.42"
+    },
+    {
+     "id": "silver",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "A slipping US dollar supported gold and silver slightly on the day, but broader rate fears dominated."
+    },
+    {
+     "id": "sunoil",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Global trade flows are shifting as Argentina steps in to capture greater market share in key importing nations like India."
+    },
+    {
+     "id": "palmoil",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Broader energy markets saw surges due to vessel attacks endangering supplies, which indirectly supports vegetable oils used in biofuels."
+    },
+    {
+     "id": "cocoa",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Chocolate makers like Barry Callebaut continue to report profit pressures from pricey cocoa, leading brands to lean on shrinkflation and reduced cocoa content."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (-1.2%): no market-moving news was reported for this period."
+    },
+    {
+     "id": "usdxaf",
+     "rule": "AI reviewer: The text says 'Dollar dips as improving risk appetite lifts stocks', which contradicts a dollar-positive move.",
+     "action": "relabelled up -> down",
+     "text": "Improving risk appetite lifted equity markets while driving broad dollar demand toward its best year since 2015/2022."
+    },
+    {
+     "id": "silver",
+     "rule": "AI reviewer: Higher Treasury yields and persistent rate-hike expectations push silver down.",
+     "action": "relabelled up -> down",
+     "text": "Persistent US inflation expectations kept interest rate cut bets low, lifting Treasury yields."
+    },
+    {
+     "id": "silver",
+     "rule": "AI reviewer: A slipping US dollar supports and pushes silver up.",
+     "action": "relabelled down -> up",
+     "text": "A slipping US dollar supported gold and silver slightly on the day, but broader rate fears dominated."
+    },
+    {
+     "id": "usdxaf",
+     "rule": "the wording contradicts the direction (confusing for a reader)",
+     "action": "removed",
+     "text": "Improving risk appetite lifted equity markets while driving broad dollar demand toward its best year since 2015/2022."
+    },
+    {
+     "id": "usdxaf",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Stronger US inflation and growth data led investors to price in further Federal Reserve interest rate hikes."
+    },
+    {
+     "id": "silver",
+     "rule": "wrong direction: weak data, lower rates or a weaker dollar support precious metals",
+     "action": "relabelled down -> up",
+     "text": "Persistent US inflation expectations kept interest rate cut bets low, lifting Treasury yields."
+    },
+    {
+     "id": "silver",
+     "rule": "no news cause: part of a wider move in a closely linked market",
+     "action": "added",
+     "text": "Part of a wider move: Gold fell 15.6% over 3 months too; the two move together (correlation 0.89). Main verified driver: Energy-driven US inflation fuelled Fed rate-hike bets (95% odds by mid-November); the Fed raised ra"
+    },
+    {
+     "id": "silver",
+     "rule": "causes pulling against the fall outweighed those behind it",
+     "action": "re-weighted 60/40",
+     "text": "Down 34% over 3 months, from ~64 to 42.42"
+    },
+    {
+     "id": "silver",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Part of a wider move: Gold fell 15.6% over 3 months too; the two move together (correlation 0.89). Main verified driver: Energy-driven US inflation fuelled Fed rate-hike bets (95% odds by mid-November); the Fed raised ra"
+    },
+    {
+     "id": "pet_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (-1.2%): no market-moving news was reported for this period."
+    }
+   ]
+  },
+  {
    "at": "2026-12-26T14:11:16.589Z",
    "mode": "rules+ai",
    "findings": [
