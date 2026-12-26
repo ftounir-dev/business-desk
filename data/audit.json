@@ -1,7 +1,79 @@
 {
  "runs": [
   {
-   "at": "2026-12-26T10:56:47.903Z",
+   "at": "2026-12-26T11:16:48.592Z",
+   "mode": "rules+ai",
+   "findings": [
+    {
+     "id": "silver",
+     "rule": "the wording contradicts the direction (confusing for a reader)",
+     "action": "removed",
+     "text": "Persistent US rate-hike bets and energy-driven inflation fears lifted yields, raising the opportunity cost of holding non-yielding silver."
+    },
+    {
+     "id": "silver",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Analysts and investors are positioning themselves for 2027, debating whether gold or silver will outperform based on industrial demand versus safe-haven flows."
+    },
+    {
+     "id": "silver",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "PCE inflation data releases and dollar fluctuations created choppy trading, though overall tightening expectations weighed on the metal."
+    },
+    {
+     "id": "sunoil",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "FCA prices in Ukraine remain steady around EUR 0.39/kg for seeds and EUR 1.104/kg for oil, reflecting balanced local physical markets."
+    },
+    {
+     "id": "soyoil",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Regulatory actions such as Indonesia's forestry enforcement continue to influence global agricultural land use and supply expectations for 2027."
+    },
+    {
+     "id": "cocoa",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Chocolate manufacturers like Barry Callebaut report profits below forecasts due to high raw material costs, leading to consumer shrinkflation and higher retail prices."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Resin buyers globally are weighing risks heading into 2027 amid discussions around the potential backfiring of US tariffs, keeping market sentiment cautious as participants evaluate supply chain costs."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (-1.2%): no market-moving news was reported for this period."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "sources are older than the move (over 14 days)",
+     "action": "moved to background",
+     "text": "Spot prices fell amid seasonal demand weakness as resin buyers weighed risks heading into 2027."
+    },
+    {
+     "id": "pet_eu",
+     "rule": "sources are older than the move (over 14 days)",
+     "action": "moved to background",
+     "text": "The European Union opened a safeguard investigation into PET-chain imports."
+    },
+    {
+     "id": "pet_eu",
+     "rule": "not verified: only no source (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Resin buyers weighed risks heading into 2027, flattening demand across regional markets."
+    }
+   ]
+  },
+  {
+   "at": "2026-12-26T10:41:24.368Z",
    "mode": "rules+ai",
    "findings": [
     {
