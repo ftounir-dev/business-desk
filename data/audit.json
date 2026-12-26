@@ -1,6 +1,60 @@
 {
  "runs": [
   {
+   "at": "2026-12-26T14:11:16.589Z",
+   "mode": "rules+ai",
+   "findings": [
+    {
+     "id": "sunoil",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "The price premium of sunflower oil over palm oil narrowed from +472 USD/t to +258 USD/t over the last month, easing substitution pressures for edible oil buyers."
+    },
+    {
+     "id": "soyoil",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Soybean oil prices increasingly track crude oil energy markets alongside traditional agricultural supply and demand fundamentals."
+    },
+    {
+     "id": "cocoa",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Suppliers and governments balance farmer pricing policies against broader global supply fluctuations, keeping retail chocolate costs elevated for consumers."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "not verified: only no source (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Resin buyers flattened purchasing activity as they evaluated forward risks heading into 2027."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (-1.2%): no market-moving news was reported for this period."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "not verified: only BigMint (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Contract requirements and buyers eyeing summer demand supported market sentiment and kept prices stable."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Global trade discussions around tariffs continue to influence long-term pricing strategies for resin producers and packaging buyers."
+    },
+    {
+     "id": "pet_eu",
+     "rule": "not verified: only no source (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Resin buyers adopted a cautious stance, flattening demand as they assessed ongoing supply chain risks."
+    }
+   ]
+  },
+  {
    "at": "2026-12-26T11:48:20.048Z",
    "mode": "rules+ai",
    "findings": [
