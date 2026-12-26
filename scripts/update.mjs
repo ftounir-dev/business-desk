@@ -3,7 +3,7 @@
 // Env: ANTHROPIC_API_KEY, or free GEMINI_API_KEY / GROQ_API_KEY, or (OPENAI_API_KEY + OPENAI_MODEL). Optional: ANTHROPIC_MODEL. MOCK_DIR for offline tests.
 import fs from "node:fs/promises";
 import path from "node:path";
-import { verdict as srcVerdict, tierOf } from "./sources.mjs";
+import { verdict as srcVerdict, tierOf, isJunkSource } from "./sources.mjs";
 import { JUNK, assetHeadlineOk, sectionOk, isRepCongo, isDRC, readScore, sameStory, actorSwap, SECTION } from "./rules.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
@@ -297,7 +297,7 @@ async function news(n) {
   }
   if (n.cat === "congo") { for (const oc of ["congo", "cemac"]) { try { all.push(...(await officialNews(oc)).map(h => ({ ...h, cat: "congo" }))); } catch (e) { log.push("official: " + e.message); } } }
   const strict = !!SECTION[n.cat];
-  const fresh = all.filter(h => !JUNK.test(h.title || "") && !/\bundefined\b/i.test(h.title || "") && String(h.title || "").trim().split(/\s+/).length >= 5 && (Date.now() - new Date(h.date)) / 36e5 <= (h.official ? 24 * 7 : n.cat === "lebanon" ? 96 : 48) && !isDRC(h.title + " " + (h.desc || "")));   // official notices stay a week   // nothing older than 48 hours; no DRC news
+  const fresh = all.filter(h => !JUNK.test(h.title || "") && !isJunkSource(h.source) && !/\+\w+\+/.test(h.title || "") && !/\bundefined\b/i.test(h.title || "") && String(h.title || "").trim().split(/\s+/).length >= 5 && (Date.now() - new Date(h.date)) / 36e5 <= (h.official ? 24 * 7 : n.cat === "lebanon" ? 96 : 48) && !isDRC(h.title + " " + (h.desc || "")));   // official notices stay a week   // nothing older than 48 hours; no DRC news
   const rel = strict ? fresh.filter(h => sectionOk(n.cat, h.title) || (h.official && /Ministère des Finances|Impôts|BEAC|Dépêches/.test(h.source) && sectionOk(n.cat, "Congo " + h.title))) : fresh;   // v37: on-topic only; an official Congolese source counts as Congo news even when its title omits "Congo" (Beverages & packaging, CFO & treasury)
   if (strict) log.push(`${n.cat}: ${rel.length}/${all.length} on topic`);
   if (strict && !rel.length) log.push(`${n.cat} sample: ${all.slice(0, 3).map(h => Math.round((Date.now() - new Date(h.date)) / 36e5) + "h " + (h.title || "").slice(0, 60)).join(" | ")}`);
@@ -892,6 +892,22 @@ else {
   if (summary && summary.takeaway) takeaway = summary.takeaway;
   if (summary) delete summary.takeaway;
   if (!summary) summary = rulesSummary(markets, fx, fresh);
+  // Congo & CEMAC lead the edition: if the selection has fewer than 3 (or none in the top 2), the best Congo/CEMAC stories are put in front (official notices first)
+  if (summary && summary.en) {
+    const have = summary.en.filter(x => x.cat === "congo").length, top2 = summary.en.slice(0, 2).some(x => x.cat === "congo");
+    if (have < 3 || !top2) {
+      const cand = headlines.filter(h => h.cat === "congo" && (Date.now() - new Date(h.date)) / 36e5 <= 96 && !summary.en.some(x => x.title === ((h.t && h.t.en) || h.title)))
+        .sort((a, b) => (b.official ? 1 : 0) - (a.official ? 1 : 0) || (b.score || 0) - (a.score || 0)).slice(0, Math.max(0, 3 - have));
+      const lab = cfg.news.find(x => x.cat === "congo") || { label_en: "Congo & CEMAC", label_fr: "Congo & CEMAC" };
+      const mk = (h, lg) => ({ level: "high", kind: "news", cat: "congo", owner: lg === "fr" ? lab.label_fr : lg === "ar" ? (lab.label_ar || lab.label_en) : lab.label_en, title: (h.t && h.t[lg]) || h.title, detail: (h.d && h.d[lg]) || h.desc || "", source: h.source, date: h.date, url: h.url, impact: "", score: h.score || 4 });
+      for (const lg of ["en", "fr", "ar"]) if (summary[lg]) {
+        const cur = summary[lg], congo = cur.filter(x => x.cat === "congo"), rest = cur.filter(x => x.cat !== "congo");
+        const all3 = [...congo, ...cand.map(h => mk(h, lg))];
+        summary[lg] = [...all3.slice(0, 2), ...rest.slice(0, 2), ...all3.slice(2), ...rest.slice(2)].slice(0, Math.max(cur.length, 9));
+      }
+      log.push(`edition: Congo & CEMAC put first (${cand.length} added)`);
+    }
+  }
   if (!takeaway) takeaway = rulesTakeaway(markets, summary);
   if (summary && summary.en && !summary.ar && !MOCK) {
     const E = summary.en, tr = await translateBatch(E.flatMap(x => [x.title || ".", x.detail || ".", x.impact || "."]), "en", "ar");

@@ -61,6 +61,12 @@ async function deskStories() {
       if (!img && c.thumb) img = c.thumb.replace(/^http:/, "https:") + "&w=1280&h=720&c=7&rs=1";
       got.push({ cat: R.cat, title: c.title, detail: desc, facts, impact: "", source: c.source, url: c.link, img: /^https:\/\//.test(img) ? img : "", section: got.length === 0 });
     }
+    if (!got.length) {   // nothing new from the search: the app's own verified stories for this region (official notices first)
+      const map = { congo: h => h.cat === "congo" && !/\b(cemac|beac|cobac|bvmac|cosumaf)\b/i.test(h.title), cemac: h => /\b(cemac|beac|cobac|bvmac|cosumaf)\b/i.test(h.title), worldwide: h => h.cat === "worldwide", lebanon: h => h.cat === "lebanon" };
+      const nn = (B.news || []).filter(h => map[R.cat] && map[R.cat](h) && !seenT.includes(String(h.title).toLowerCase().slice(0, 50)) && (Date.now() - new Date(h.date)) / 36e5 <= 96)
+        .sort((a, b) => ((b.verify && /official|tier1|multi/.test(b.verify.level)) ? 1 : 0) - ((a.verify && /official|tier1|multi/.test(a.verify.level)) ? 1 : 0) || (b.score || 0) - (a.score || 0)).slice(0, R.n);
+      got.push(...nn.map((h, k) => ({ cat: R.cat, title: (h.t && h.t.en) || h.title, detail: (h.d && h.d.en) || h.desc || "", facts: (h.d && h.d.en) || h.desc || "", impact: "", source: h.source, url: h.url, img: h.img || "", section: k === 0 })));
+    }
     if (!got.length) { const b = ((B.summary && B.summary.en) || []).filter(x => x.cat === R.cat && !seenT.includes(String(x.title).toLowerCase().slice(0, 50))).slice(0, R.n); got.push(...b.map((x, k) => ({ ...x, facts: "", section: k === 0 }))); }
     console.log(`desk: ${R.cat} ${got.length} stories (${got.map(g => g.facts.length + " chars").join(", ")})`);
     out.push(...got);

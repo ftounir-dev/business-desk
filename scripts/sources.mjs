@@ -18,8 +18,10 @@ const T2 = [
   /agence ecofin/i, /jeune afrique/i, /financial afrik/i, /les d[ée]p[êe]ches de brazzaville|\badiac\b/i, /\brfi\b/i, /le monde/i, /les [ée]chos/i, /la tribune/i, /\bsemafor\b/i, /l'orient[- ]le jour/i, /\bnna\b|national news agency/i,
   /\bthe guardian\b/i, /\bcnn\b/i, /al jazeera/i, /\bseeking alpha\b/i, /shanghai metals market|\bsmm\b/i, /bullionvault/i, /\bcmb news\b/i, /commodity-board/i, /\bbigmint\b/i, /\bworld-grain\b|world grain/i, /\bagricensus\b/i, /\bchemorbis\b/i
 ];
-const T3 = [/openpr|pr newswire|prnewswire|globe ?newswire|business ?wire|einpresswire|accesswire/i, /startup fortune/i, /biggo/i, /robinhood/i, /newsbreak/i, /coinpaper/i, /tradingnews/i, /24\/7 wall st/i];
+const T3 = [/tradingview|coinpaper|marketbeat|stocktitan|simplywall|investorplace|benzinga|zacks|tipranks|fool\.com|motley fool|gurufocus|insidermonkey|openpr|pr newswire|prnewswire|globe ?newswire|business ?wire|einpresswire|accesswire/i, /startup fortune/i, /biggo/i, /robinhood/i, /newsbreak/i, /coinpaper/i, /tradingnews/i, /24\/7 wall st/i];
 
+// Never used as news: quote pages, stock-tip sites, press-release wires and coin sites
+export function isJunkSource(source) { return /tradingview|coinpaper|marketbeat|stocktitan|simply ?wall|investorplace|benzinga|zacks|tipranks|motley fool|fool\.com|gurufocus|insider ?monkey|openpr|einpresswire|accesswire|globe ?newswire/i.test(String(source || "")); }
 export function tierOf(source) {
   const s = String(source || "").trim();
   if (!s) return 3;

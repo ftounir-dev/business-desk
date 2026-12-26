@@ -36,13 +36,21 @@ export const SECTION = {
     must: /\b(econom\w*|market\w*|trade|tariff\w*|banks?|banking|rates?|inflation|oil|gas|gdp|growth|recession|stocks?|shares|bonds?|currenc\w*|dollar|euro|yuan|fed|ecb|imf|world bank|prices?|exports?|imports?|deals?|merger\w*|earnings|profits?|debt|budget|sanctions?|supply|shipping|freight|commodit\w*|investment|investors?|jobs|unemployment|central bank|opec|minister|government|election|war|ceasefire|summit)\b/i,
     exclude: /\b(racecards?|racing|horse|jockey|cup|league|match|goal|tennis|golf|cricket|boxing day sales?|celebrity|recipe)\b/i
   },
+  tech: {
+    must: /\b(tech\w*|chips?|semiconductor\w*|ai|artificial intelligence|software|digital\w*|cyber\w*|telecom\w*|mobile|smartphones?|internet|data|cloud|fintech|start-?ups?|apple|google|alphabet|microsoft|nvidia|meta|amazon|openai|anthropic|satellites?|5g|platforms?|robot\w*|electric vehicles?|ev|batter(y|ies)|numérique|technolog\w*|intelligence artificielle|logiciels?|télécoms?)\b/i,
+    exclude: /\b(price target|stock to buy|should you buy|océan|ocean darker)\b/i
+  },
+  africa: {
+    must: /\b(econom\w*|banks?|banques?|bancaire|finance\w*|budget|debt|dette|imf|fmi|world bank|banque mondiale|afdb|bad|bourse|stock exchange|investment|investissement|trade|commerce|export\w*|import\w*|tax\w*|impôts?|fiscal\w*|oil|pétrole|gas|gaz|mining|mines?|inflation|growth|croissance|gdp|pib|rating|notation|bonds?|obligat\w*|eurobond|sukuk|industr\w*|companies|entreprises?|airlines?|compagnies|currency|monnaie|central bank|banque centrale|cemac|uemoa|ecowas|cedeao|afcfta|zlecaf|privatis\w*|ports?|infrastructure)\b/i,
+    exclude: /\b(universit\w*|football|soccer|music|musique|film|cinéma|fashion|mode|wedding|mariage)\b/i
+  },
   cfo: {
     must: /\b(treasury|trésor(erie)?|cash|liquidit\w*|working capital|fonds de roulement|banks?|banques?|bancaires?|banking|financ\w*|loans?|prêts?|crédits?|credit|bonds?|obligat\w*|eurobonds?|sukuk|debt|dette|tax\w*|fiscal\w*|impôts?|tva|vat|ifrs|ohada|syscohada|audit\w*|accounting|comptab\w*|payments?|paiements?|mobile money|fintech|interest rates?|taux|rates?|beac|bceao|cobac|cemac|uemoa|capital|cfo|daf|factoring|affacturage|leasing|crédit-bail|budget|exchange rate|currency|devises?|fx\b|hedg\w*|couverture|insurance|assurance|controls?|contrôle interne|compliance|conformité|anti-money|blanchiment|trade finance|letters? of credit|lettre de crédit|ipo|bourse|bvmac|brvm|listing|dividend\w*|reserves?|réserves?)\b/i,
     exclude: /\b(CFO (says|said|confirms|sells|sold|to step|steps|departs|exits|resigns)|(names|appoints|installs|hires|taps) [^.]{0,60}\bCFO|découverts? sur un voyageur|discovered on a traveller|found on a traveler|voyageur|traveller|traveler|smuggl\w*|contrebande|saisi[es]?|seized|seizure|arrested|arrêtés?|interpell\w*|police|gendarmerie|trafiquants?|braquage|robbery|stolen|volés?|kidnap\w*|enlèvement|murder|meurtre|faux billets|counterfeit notes|drug|drogue|names? (new )?(cfo|ceo|chief financial officer)|taps .{0,40} as (cfo|ceo|chief financial officer)|appoints?|appointed|joins? .{0,30} as cfo|joined .{0,30} as cfo|nomm[ée]e? (directeur|dg|daf))\b/i
   }
 };
 // Never news: stock-quote pages, sports scores, quizzes, job moves, price-prediction spam (any section)
-export const JUNK = /\b(stock price, news, quote|quote and history|interactive stock chart|play-by-play|box score|choose a nudge|nudge word|horoscope|recipe|starts new role|joins as|appointed (as )?(vice president|vp|director)|named (vice president|vp)|price prediction|stock forecast|racecards?|horse racing|should you buy|is it a buy|dividend stocks? picked|nba|nfl|knicks|lakers)\b/i;
+export const JUNK = /\b(stock price, news, quote|quote and history|interactive stock chart|play-by-play|box score|choose a nudge|nudge word|horoscope|recipe|starts new role|joins as|appointed (as )?(vice president|vp|director)|named (vice president|vp)|price prediction|stock forecast|price target|per share of|working capital per share|\| tag \||\btag\b \||racecards?|horse racing|should you buy|is it a buy|dividend stocks? picked|nba|nfl|knicks|lakers)\b/i;
 export function sectionOk(cat, text) {
   const s = SECTION[cat]; if (!s) return true;
   return s.must.test(text) && !s.exclude.test(text);
