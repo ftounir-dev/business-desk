@@ -182,7 +182,8 @@ const events = A.map(a => {
 
 // On this day (Congo first, else world)
 const O = (B.on_this_day && B.on_this_day.en) || {};
-const OTDS = [...(O.congo || []), ...(O.world || []), ...(O.business || [])];
+const FRENCH = /(^|\s)(à|le|la|les|des|du|est|sont|été|ancien|président|condamné|avec|pour|une?|dans)(\s|$)/gi;
+const OTDS = [...(O.congo || []), ...(O.world || []), ...(O.business || [])].filter(x => x && x.text && (String(x.text).match(FRENCH) || []).length < 2);   // the English edition never speaks or shows a French entry
 const otdRaw = OTDS[B.edition === "evening" && OTDS.length > 1 ? 1 : 0];
 const otd = otdRaw ? { year: otdRaw.year, text: clean(String(otdRaw.text).replace(/\s*\((pictured|illustrated)\)/gi, "")), img: otdRaw.img || "" } : null;
 

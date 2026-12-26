@@ -266,7 +266,7 @@ def rich_lines(text, f, maxw):
         out.append(parts)
     return out
 def source_card(outlet, date, text, tag, detail, w=520):
-    f = F(24, "SemiBold"); lines = rich_lines(text, f, w - 36)[:7]
+    f = F(24, "SemiBold"); lines = rich_lines(text, f, w - 36)[:6]
     h = 50 + len(lines) * 33 + 48
     im, d = rgba(w, h)
     d.rounded_rectangle([0, 0, w - 1, h - 1], radius=6, fill=(13, 13, 14, 238), outline=(62, 62, 66), width=1)
@@ -373,7 +373,7 @@ def spoken_groups(s):
         raw.append([float(ws[a]["t"]), float(ws[b]["t"]) + float(ws[b].get("d", 0.3)), " ".join(w["w"] for w in ws[a:b + 1])])
     out = []
     for g in raw:
-        if out and not re.search(r"[.!?…]['\"]?$", out[-1][2]) and len(out[-1][2]) + len(g[2]) < 240:
+        if out and not re.search(r"[.!?…]['\"]?$", out[-1][2]) and len(out[-1][2]) + len(g[2]) < 160:
             out[-1][1] = g[1]; out[-1][2] += " " + g[2]
         else: out.append(g)
     return [tuple(x) for x in out]
@@ -439,7 +439,7 @@ def build(si):
         return sc
     if k == "story":
         iso = isos[0] if len(isos) == 1 else (isos[3] if "CG" in isos else (isos[0] if isos else ""))
-        sc.map, sc.pin = base_map(isos, "country" if isos else "world")
+        sc.map, sc.pin = base_map(isos, "country" if isos else "world", 0.80)
         lead, mid, hi = lead_hi(s, cname)
         hl = headline(lead, hi, mid=mid); sc.add(hl, 0, 238)
         y = 238 + hl.height + 14
@@ -491,7 +491,7 @@ def build(si):
             sc.add(source_card(x.get("label", ""), DATE_TAG, f"{x.get('name', '')} {x.get('dirw', '')}: {x.get('why', '')}", "SOURCE", "MARKET NEWS"), X0, 340, j * part + 0.2, (j + 1) * part)
     elif k == "events":
         ev = s.get("events") or []
-        sc.add(headline("Coming up:", (ev[0]["text"].split(" ")[0] if False else f"{len(ev)} dates.")), 0, 238)
+        sc.add(headline("Coming up:", (ev[0]["text"].split(" ")[0] if False else (f"{len(ev)} dates." if len(ev) != 1 else "1 date."))), 0, 238)
         rows = [(f"{x.get('d', '')} {x.get('m', '')}".strip(), "", "", False) for x in ev]
         im, d = rgba(W - 2 * X0 + 20, 60 + 74 * len(ev))
         d.rounded_rectangle([0, 0, im.width - 1, im.height - 1], radius=6, fill=(13, 13, 14, 238), outline=(62, 62, 66), width=1)
@@ -505,8 +505,9 @@ def build(si):
     elif k == "otd":
         sc.map, sc.pin = base_map([], "world"); sc.pinlab = None; sc.flag = None
         sc.add(headline("On this day:", f"{s.get('year', '')}."), 0, 238)
-        if s.get("img"): sc.add(photo_card(s["img"], "ARCHIVE · " + str(s.get("year", ""))), X0, 320, 0.2)
-        sc.add(source_card("ON THIS DAY", str(s.get("year", "")), s.get("text", ""), "HISTORY", ""), X0, 600, 0.5)
+        pc = photo_card(s["img"], "ARCHIVE · " + str(s.get("year", ""))) if s.get("img") else None
+        if pc: sc.add(pc, X0, 320, 0.2)
+        sc.add(source_card("ON THIS DAY", str(s.get("year", "")), s.get("text", ""), "HISTORY", ""), X0, 320 + (pc.height + 18 if pc else 0), 0.5)
     else:
         sc.add(headline(str(s.get("kicker") or "Next").title() + ":", str(s.get("title") or s.get("q") or "")), 0, 238)
         for j, (a, b, text) in enumerate(G):
@@ -560,7 +561,7 @@ def draw_pin(frame, sc, p, t):
     if sc.flag is not None or sc.pinlab is not None:
         cv2.line(frame, (x, y - 10), (x, y - 70), (255, 255, 255), 2, cv2.LINE_AA)
         if sc.flag is not None: blend(frame, arr(sc.flag), x, y - 70, a)
-        if sc.pinlab is not None: blend(frame, arr(sc.pinlab), x - 70, y - 70 - 58, a)
+        if sc.pinlab is not None: blend(frame, arr(sc.pinlab), x - 70, y - 70 - 62, a)
 
 def frame_at(sc, t, dur):
     f, p = map_frame(sc, t, dur)
