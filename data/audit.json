@@ -1,6 +1,54 @@
 {
  "runs": [
   {
+   "at": "2026-12-26T10:41:24.368Z",
+   "mode": "rules+ai",
+   "findings": [
+    {
+     "id": "sunoil",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Black Sea sunflower seed prices have stabilized around EUR 0.39/kg FCA, limiting further sharp processing margin declines for European and regional crushers."
+    },
+    {
+     "id": "cocoa",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Chocolate manufacturers are facing profit pressure and passing high cocoa procurement costs onto consumers, testing retail demand ahead of major holiday sales periods."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Tariffs continue to raise questions and risks for resin producers and buyers, prompting cautious procurement strategies heading into the new year."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (-1.2%): no market-moving news was reported for this period."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "European spot prices for PET fell due to seasonal demand weakness, while contract values remained stable as regional buyers adjusted intake ahead of the holidays."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Indian buyers are looking ahead to summer demand while contract requirements support overall market sentiment, keeping regional fundamentals balanced."
+    },
+    {
+     "id": "pet_eu",
+     "rule": "sources are older than the move (over 14 days)",
+     "action": "moved to background",
+     "text": "The European Union opened a safeguard investigation into PET-chain imports, raising regulatory uncertainty for foreign suppliers."
+    }
+   ]
+  },
+  {
    "at": "2026-12-26T09:58:46.021Z",
    "mode": "rules+ai",
    "findings": [
