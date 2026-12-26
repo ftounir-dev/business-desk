@@ -1620,11 +1620,7 @@
     "ma200": 1.14041,
     "vol_ann": 5.7,
     "y2": 2.6,
-    "since": "2024-12-25",
-    "hi3m": 1.13727,
-    "hi3m_date": "2026-09-28",
-    "lo3m": 1.06717,
-    "lo3m_date": "2026-12-17"
+    "since": "2024-12-25"
    },
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/EURUSD%3DX",
@@ -3119,11 +3115,7 @@
     "ma200": 96.3022,
     "vol_ann": 46.4,
     "y2": 23.9,
-    "since": "2024-12-26",
-    "hi3m": 117.64,
-    "hi3m_date": "2026-10-30",
-    "lo3m": 83.17,
-    "lo3m_date": "2026-12-15"
+    "since": "2024-12-26"
    },
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/BZ%3DF",
@@ -4658,11 +4650,7 @@
     "ma200": 89.5458,
     "vol_ann": 44.4,
     "y2": 16.2,
-    "since": "2024-12-26",
-    "hi3m": 104.12,
-    "hi3m_date": "2026-10-30",
-    "lo3m": 76.08,
-    "lo3m_date": "2026-12-15"
+    "since": "2024-12-26"
    },
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/CL%3DF",
@@ -6195,11 +6183,7 @@
     "ma200": 4280.67,
     "vol_ann": 25.8,
     "y2": 37.4,
-    "since": "2024-12-26",
-    "hi3m": 4216.3,
-    "hi3m_date": "2026-10-09",
-    "lo3m": 3515.4,
-    "lo3m_date": "2026-11-20"
+    "since": "2024-12-26"
    },
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/GC%3DF",
@@ -7640,11 +7624,7 @@
     "ma200": 62.9134,
     "vol_ann": 47.6,
     "y2": 41.2,
-    "since": "2024-12-26",
-    "hi3m": 61.22,
-    "hi3m_date": "2026-09-28",
-    "lo3m": 40.052,
-    "lo3m_date": "2026-11-25"
+    "since": "2024-12-26"
    },
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/SI%3DF",
@@ -7969,24 +7949,7 @@
    "series": [],
    "hist": {
     "m1": -7,
-    "y1": -2.4,
-    "w1": -1.5,
-    "m3": -7,
-    "hi3m": 1605.2,
-    "hi3m_date": "2026-10-22",
-    "lo3m": 1396.9,
-    "lo3m_date": "2026-12-24",
-    "m6": -11.6,
-    "hi52": 1694.1,
-    "lo52": 1396.9,
-    "hi52_date": "2026-08-21",
-    "lo52_date": "2026-12-24",
-    "ma20": 1459.43,
-    "ma50": 1508.42,
-    "ma200": 1576.67,
-    "vol_ann": 9,
-    "y2": null,
-    "since": "2025-12-26"
+    "y1": -2.4
    },
    "source": "Trading Economics",
    "url": "https://tradingeconomics.com/commodity/sunflower-oil",
@@ -9228,24 +9191,7 @@
    "series": [],
    "hist": {
     "m1": 11.9,
-    "y1": 17.3,
-    "w1": 4.6,
-    "m3": -0.7,
-    "hi3m": 1179.77,
-    "hi3m_date": "2026-10-20",
-    "lo3m": 998.05,
-    "lo3m_date": "2026-12-08",
-    "m6": 2.9,
-    "hi52": 1242.54,
-    "lo52": 984.21,
-    "hi52_date": "2026-08-21",
-    "lo52_date": "2026-01-02",
-    "ma20": 1054.91,
-    "ma50": 1084.07,
-    "ma200": 1132.59,
-    "vol_ann": 25.8,
-    "y2": null,
-    "since": "2025-12-25"
+    "y1": 17.3
    },
    "source": "Trading Economics",
    "url": "https://tradingeconomics.com/commodity/palm-oil",
@@ -11684,11 +11630,7 @@
     "ma200": 1506.56235092,
     "vol_ann": 23,
     "y2": 46.9,
-    "since": "2024-12-26",
-    "hi3m": 1533.97,
-    "hi3m_date": "2026-10-06",
-    "lo3m": 1198.65,
-    "lo3m_date": "2026-12-15"
+    "since": "2024-12-26"
    },
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/ZL%3DF",
@@ -12008,8 +11950,7 @@
    "series": [],
    "hist": {
     "m1": 5.1,
-    "y1": -4.3,
-    "w1": 2.2
+    "y1": -4.3
    },
    "source": "Trading Economics",
    "url": "https://tradingeconomics.com/commodity/cocoa",
@@ -12178,7 +12119,8 @@
    "series": [],
    "local": {
     "value": 7706,
-    "unit": "RMB/t"
+    "unit": "RMB/t",
+    "prev": 7714
    },
    "source": "Zhengzhou Commodity Exchange via Sina Finance",
    "url": "https://finance.sina.com.cn/futures/quotes/PR0.shtml",
@@ -12911,6 +12853,88 @@
      "issues": 1
     }
    }
+  },
+  {
+   "id": "pta_cn",
+   "group": "pack",
+   "name": "PTA feedstock (China futures, ex-VAT)",
+   "unit": "USD/t",
+   "dp": 0,
+   "cost": 1,
+   "value": 783.7070259316055,
+   "prev": 784.5018606435036,
+   "change_pct": -0.10131712259371373,
+   "date": "2026-12-25",
+   "series": [],
+   "local": {
+    "value": 5916,
+    "unit": "RMB/t",
+    "prev": 5922
+   },
+   "source": "Zhengzhou Commodity Exchange via Sina Finance",
+   "url": "https://finance.sina.com.cn/futures/quotes/TA0.shtml"
+  },
+  {
+   "id": "meg_cn",
+   "group": "pack",
+   "name": "MEG feedstock (China futures, ex-VAT)",
+   "unit": "USD/t",
+   "dp": 0,
+   "cost": 1,
+   "value": 646.9954554851186,
+   "prev": 651.8969362084906,
+   "change_pct": -0.7518796992481258,
+   "date": "2026-12-25",
+   "series": [],
+   "local": {
+    "value": 4884,
+    "unit": "RMB/t",
+    "prev": 4921
+   },
+   "source": "Dalian Commodity Exchange via Sina Finance",
+   "url": "https://finance.sina.com.cn/futures/quotes/EG0.shtml"
+  },
+  {
+   "id": "px_cn",
+   "group": "pack",
+   "name": "Paraxylene (China futures, ex-VAT)",
+   "unit": "USD/t",
+   "dp": 0,
+   "cost": 1,
+   "value": 1084.1545470291176,
+   "prev": 1086.539051164812,
+   "change_pct": -0.2194586686174116,
+   "date": "2026-12-25",
+   "series": [],
+   "local": {
+    "value": 8184,
+    "unit": "RMB/t",
+    "prev": 8202
+   },
+   "source": "Zhengzhou Commodity Exchange via Sina Finance",
+   "url": "https://finance.sina.com.cn/futures/quotes/PX0.shtml"
+  },
+  {
+   "id": "pet_margin",
+   "group": "pack",
+   "name": "PET maker margin, China (futures − feedstock cost)",
+   "unit": "USD/t",
+   "dp": 0,
+   "cost": 0,
+   "value": 130.88490211846533,
+   "prev": 129.6199226744795,
+   "change_pct": null,
+   "date": "2026-12-25",
+   "series": [],
+   "local": {
+    "value": 988.0159999999996,
+    "unit": "RMB/t",
+    "cost_rmb": 6718
+   },
+   "computed": true,
+   "note": "Bottle-grade PET futures 7706 RMB/t minus feedstock cost 6718 RMB/t (0.859 × PTA 5916 + 0.335 × MEG 4884). Below ~300 RMB/t producers usually cut runs, which supports prices.",
+   "source": "Calculated from Zhengzhou and Dalian futures (CCFGroup cost formula)",
+   "url": "https://www.ccfgroup.com/"
   }
  ],
  "static_rates": [
@@ -18530,5 +18554,6 @@
   "mode": "rules+ai",
   "checked": 36,
   "findings": 7
- }
+ },
+ "prices_at": "2026-12-26T10:42:11.016Z"
 }
