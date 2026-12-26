@@ -1610,18 +1610,23 @@ footer{color:var(--muted);font-size:.76rem;padding:30px 0 0}
 .tc-more .tm-all{padding:12px;border:0;border-top:1px solid var(--line);background:none;color:#d9a441;font:inherit;font-weight:700;cursor:pointer}
 @media (min-width:880px){#sixty .tc-more{grid-column:1/-1}}
 
-#v-decide .rr{margin-bottom:16px}
+#v-decide .rr{margin-bottom:18px}
 #v-decide .rr-h{font-family:var(--serif,Georgia,serif);font-size:1.35rem;font-weight:700;margin:0 0 10px}
-#v-decide .rr-h small{display:block;font-family:inherit;font-size:.78rem;font-weight:500;color:var(--muted);margin-top:2px;font-family:var(--sans,system-ui)}
-#v-decide .rr-g{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-@media (min-width:880px){#v-decide .rr-g{grid-template-columns:repeat(5,1fr)}}
-#v-decide .rr-t{display:flex;flex-direction:column;gap:4px;padding:12px 13px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);text-decoration:none;border-top:3px solid var(--c,#30a46c)}
-#v-decide .rr-t.r{--c:#e5484d}#v-decide .rr-t.a{--c:#f59e0b}#v-decide .rr-t.g{--c:#30a46c}#v-decide .rr-t.e{--c:#3b82f6}
-#v-decide .rr-l{display:flex;align-items:center;gap:6px;font-size:.66rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
-#v-decide .rr-l i{width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 25%,transparent)}
-#v-decide .rr-t b{font-size:.9rem}
-#v-decide .rr-t small{font-size:.74rem;color:var(--muted);font-family:var(--mono)}
-#v-decide .mm-btns .mm-say{background:var(--sunk)}
+#v-decide .rr-h small{display:block;font-size:.78rem;font-weight:500;color:var(--muted);margin-top:2px;font-family:var(--sans,system-ui)}
+#v-decide .rr-g{display:grid;gap:8px}
+#v-decide .rr-t{--c:#30a46c;display:grid;grid-template-columns:38px 1fr auto;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;border:1px solid color-mix(in srgb,var(--c) 30%,var(--line));background:linear-gradient(90deg,color-mix(in srgb,var(--c) 13%,var(--surface)),var(--surface) 60%);color:var(--text);text-decoration:none}
+#v-decide .rr-t.r{--c:#e5484d}#v-decide .rr-t.a{--c:#f5a524}#v-decide .rr-t.g{--c:#30a46c}#v-decide .rr-t.e{--c:#3b9eff}
+#v-decide .rr-ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:1rem;color:#fff;background:var(--c);box-shadow:0 4px 14px color-mix(in srgb,var(--c) 35%,transparent)}
+#v-decide .rr-t.g .rr-ic{background:color-mix(in srgb,var(--c) 75%,#000)}
+#v-decide .rr-m{display:grid;gap:2px;min-width:0}
+#v-decide .rr-m b{font-size:.95rem;font-weight:700}
+#v-decide .rr-m small{font-size:.72rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#v-decide .rr-v{display:grid;justify-items:end;gap:3px}
+#v-decide .rr-v strong{font-family:var(--mono);font-size:1.12rem;font-weight:700;font-variant-numeric:tabular-nums;color:var(--text)}
+#v-decide .rr-v em{font-style:normal;font-size:.6rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:999px;color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent)}
+@media (min-width:1024px){#v-decide .rr-g{grid-template-columns:repeat(5,1fr)}#v-decide .rr-t{grid-template-columns:1fr;justify-items:start;gap:10px}#v-decide .rr-v{justify-items:start}}
+@media (min-width:720px) and (max-width:1023px){#v-decide .rr-g{grid-template-columns:1fr 1fr}}
+
 
 /* moving market ribbon */
 .ticker{overflow:hidden!important;display:block!important;padding-left:0!important;padding-right:0!important;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
@@ -2616,15 +2621,17 @@ function renderDecide(){
     st(L("Oil & freight","Pétrole & fret","النفط والشحن"),"brent",m1("brent"),`Brent ${pc(m1("brent"))} ${L("in a month","sur un mois","خلال شهر")}`,lvl(m1("brent"),3,8)),
     st(L("CFA bank liquidity","Liquidité bancaire CEMAC","السيولة المصرفية"),null,spread,spread==null?"":`${L("interbank","interbancaire","بين البنوك")} ${timp.value}% vs BEAC ${tiao.value}%`,spread==null?"g":spread>1?"a":"g")];
   const LV={r:L("Rising cost","Coût en hausse","تكلفة مرتفعة"),a:L("Watch","À surveiller","للمتابعة"),g:L("Stable","Stable","مستقر"),e:L("Easing","En baisse","تراجع")};
-  const radar=`<div class="rr"><div class="rr-h">${L("Risk radar","Radar des risques","رادار المخاطر")}<small>${L("where cost pressure sits today","où se situe la pression sur vos coûts","أين يتركز ضغط التكاليف اليوم")}</small></div><div class="rr-g">${R.map(r=>`<${r.id?`a href="#markets" data-dcm="${r.id}"`:"div"} class="rr-t ${r.lv}"><span class="rr-l"><i></i>${LV[r.lv]}</span><b>${esc(r.name)}</b><small>${esc(r.txt)}</small></${r.id?"a":"div"}>`).join("")}</div></div>`;
+  const RV=[pc(u1),pc(oil),pc(petw),pc(m1("brent")),spread==null?"–":`+${spread.toFixed(1)} pt`];
+  const RC=[`USD/XAF · ${L("1 month","1 mois","شهر")}`,`${L("palm, soy, sunflower · 1 month","palme, soja, tournesol · 1 mois","النخيل والصويا ودوار الشمس · شهر")}`,`PET · ${L("latest week","dernière semaine","آخر أسبوع")}`,`Brent · ${L("1 month","1 mois","شهر")}`,tiao&&timp?`TIMP ${timp.value}% · TIAO ${tiao.value}%`:""];
+  const IC={r:"▲",a:"!",g:"–",e:"▼"},ORD={r:0,a:1,e:2,g:3};
+  const RR=R.map((r,k)=>({...r,v:RV[k],c:RC[k]})).sort((a,b)=>ORD[a.lv]-ORD[b.lv]);
+  const radar=`<div class="rr"><div class="rr-h">${L("Risk radar","Radar des risques","رادار المخاطر")}<small>${L("where cost pressure sits today","où se situe la pression sur vos coûts","أين يتركز ضغط التكاليف اليوم")}</small></div><div class="rr-g">${RR.map(r=>`<${r.id?`a href="#markets" data-dcm="${r.id}"`:"div"} class="rr-t ${r.lv}"><span class="rr-ic" aria-hidden="true">${IC[r.lv]}</span><span class="rr-m"><b>${esc(r.name)}</b><small>${esc(r.c)}</small></span><span class="rr-v"><strong>${esc(r.v)}</strong><em>${LV[r.lv]}</em></span></${r.id?"a":"div"}>`).join("")}</div></div>`;
   el.innerHTML=radar+`
-  <div class="mm-card"><div class="mm-top"><span class="mm-k">${L("Your market memo","Votre note de marché","مذكرتك للأسواق")}</span><div class="mm-btns"><button type="button" id="mm-say" class="mm-say">${L("▶ Listen","▶ Écouter","▶ استمع")}</button><button type="button" id="mm-copy">${L("Copy for WhatsApp","Copier pour WhatsApp","نسخ لواتساب")}</button>${navigator.share?`<button type="button" id="mm-share">${L("Share","Partager","مشاركة")}</button>`:""}</div></div>
+  <div class="mm-card"><div class="mm-top"><span class="mm-k">${L("Your market memo","Votre note de marché","مذكرتك للأسواق")}</span><div class="mm-btns"><button type="button" id="mm-copy">${L("Copy for WhatsApp","Copier pour WhatsApp","نسخ لواتساب")}</button>${navigator.share?`<button type="button" id="mm-share">${L("Share","Partager","مشاركة")}</button>`:""}</div></div>
   <div class="mm-body">${html}</div><p class="mm-n">${L("Built from the verified market research, the agenda and official notices. Switch the app to FR for the French version.","Construite à partir de l'analyse vérifiée des marchés, de l'agenda et des textes officiels. Passez l'application en EN pour la version anglaise.","مبنية على تحليل الأسواق الموثّق والأجندة والبلاغات الرسمية.")}</p></div>
   <details class="mm-tools" ${store.get("mm_tools",false)?"open":""}><summary>${L("Converter: XAF · EUR · USD","Convertisseur : XAF · EUR · USD","المحوّل: فرنك · يورو · دولار")}</summary>
   <div class="dc-cv"><input type="number" id="cv-a" inputmode="decimal" value="${store.get("cv_a",1000000)}"><select id="cv-c">${["XAF","EUR","USD"].map(c=>`<option ${store.get("cv_c","XAF")===c?"selected":""}>${c}</option>`).join("")}</select><div id="cv-o"></div></div></details>`;
-  if($("#mm-say"))$("#mm-say").onclick=()=>{const S=window.speechSynthesis;if(!S)return;if(S.speaking){S.cancel();$("#mm-say").textContent=L("▶ Listen","▶ Écouter","▶ استمع");return;}
-    const u=new SpeechSynthesisUtterance(memo.replace(/\*/g,"").replace(/•/g,"").replace(/USD\/XAF/g,lang==="fr"?"dollar franc CFA":"dollar to CFA franc"));u.lang=lang==="fr"?"fr-FR":lang==="ar"?"ar-SA":"en-GB";u.rate=1.02;
-    const v=S.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith(u.lang.slice(0,2)));if(v)u.voice=v;u.onend=()=>{$("#mm-say").textContent=L("▶ Listen","▶ Écouter","▶ استمع");};S.speak(u);$("#mm-say").textContent=L("■ Stop","■ Arrêter","■ إيقاف");};
+
   $("#mm-copy").onclick=async()=>{try{await navigator.clipboard.writeText(memo);$("#mm-copy").textContent=L("Copied ✓","Copié ✓","تم النسخ ✓");}catch(e){}};
   if($("#mm-share"))$("#mm-share").onclick=()=>navigator.share({text:memo}).catch(()=>{});
   el.querySelector(".mm-tools").ontoggle=e=>store.set("mm_tools",e.target.open);
