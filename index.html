@@ -1798,6 +1798,12 @@ html.mkv-lock,html.mkv-lock body{overflow:hidden}
 .vm-t small{font-size:.72rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vm-d{font-family:var(--mono);font-size:.78rem;color:var(--muted)}
 .vid:not(.open){margin:10px 0 4px}
+
+/* opened video: sized to the screen it is on (phone, Fold, laptop, landscape) */
+.vid.open video{display:block;margin:0 auto;aspect-ratio:9/16;width:auto;max-width:100%;height:calc(100dvh - 230px);max-height:760px;min-height:240px}
+@media (max-width:719px){.vid.open video{width:100%;height:auto;max-height:calc(100dvh - 210px)}}
+@media (min-width:720px){.vid.open .vid-b video{height:calc(100dvh - 240px);max-height:760px}}
+@media (orientation:landscape) and (max-height:560px){.vid.open video,.vid.open .vid-b video{height:calc(100dvh - 90px);max-height:none;width:auto}}
 </style>
 </head>
 <body>
@@ -2766,7 +2772,7 @@ async function loadVideo(){
   el.classList.remove("open");
   const vd=el.querySelector("video");
   if(vd)vd.addEventListener("loadedmetadata",()=>{const t=Math.round(vd.duration||0);if(t)el.querySelector("#vm-d").textContent=`${Math.floor(t/60)}:${String(t%60).padStart(2,"0")}`;});
-  el.querySelector(".vid-mini").onclick=()=>{el.classList.add("open");if(vd){vd.play().catch(()=>{});}};
+  el.querySelector(".vid-mini").onclick=()=>{el.classList.add("open");const top=el.getBoundingClientRect().top+scrollY-(document.querySelector(".mast")?.offsetHeight||0)-(document.querySelector(".ticker")?.offsetHeight||0)-8;scrollTo({top,behavior:"smooth"});if(vd){vd.play().catch(()=>{});if(innerHeight<560){try{(vd.requestFullscreen||vd.webkitRequestFullscreen||vd.webkitEnterFullscreen).call(vd);}catch(e){}}}};
   el.hidden=false;
 }
 
