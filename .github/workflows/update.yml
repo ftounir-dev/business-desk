@@ -101,7 +101,7 @@ jobs:
           npm install --no-save --no-audit --no-fund msedge-tts@2.1.1 >/dev/null 2>&1 || exit 0
           if node scripts/video.mjs --check >/dev/null 2>&1; then
             command -v ffprobe >/dev/null || { sudo apt-get update -qq >/dev/null; sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-dejavu-core >/dev/null; }
-            python3 -c "import PIL, numpy" 2>/dev/null || pip install -q --break-system-packages pillow numpy >/dev/null 2>&1 || pip install -q pillow numpy >/dev/null 2>&1
+            python3 -c "import PIL, numpy, cv2, cairocffi" 2>/dev/null || pip install -q --break-system-packages pillow numpy opencv-python-headless cairocffi >/dev/null 2>&1 || pip install -q pillow numpy opencv-python-headless cairocffi >/dev/null 2>&1
             node scripts/video.mjs 2>&1 | tail -20 | tee /tmp/bd-run.log || true
             # Friday evening: also the week-in-review video
             if BD_WEEKLY=1 node scripts/video.mjs --check >/dev/null 2>&1; then BD_WEEKLY=1 node scripts/video.mjs 2>&1 | tail -5 | tee -a /tmp/bd-run.log || true; fi

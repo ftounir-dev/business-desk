@@ -25,7 +25,7 @@ jobs:
         run: |
           npm install --no-save --no-audit --no-fund msedge-tts@2.1.1 >/dev/null 2>&1
           sudo apt-get update -qq >/dev/null; sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-dejavu-core >/dev/null
-          pip install -q --break-system-packages pillow numpy >/dev/null 2>&1 || pip install -q pillow numpy >/dev/null 2>&1
+          pip install -q --break-system-packages pillow numpy opencv-python-headless cairocffi >/dev/null 2>&1 || pip install -q pillow numpy opencv-python-headless cairocffi >/dev/null 2>&1
           node scripts/video.mjs 2>&1 | tail -25
           git checkout -- data 2>/dev/null || true
       - name: Put the video in the app (only when asked)
