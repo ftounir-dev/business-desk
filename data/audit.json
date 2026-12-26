@@ -1,26 +1,38 @@
 {
  "runs": [
   {
-   "at": "2026-12-26T10:41:24.368Z",
+   "at": "2026-12-26T10:56:47.903Z",
    "mode": "rules+ai",
    "findings": [
+    {
+     "id": "silver",
+     "rule": "the wording contradicts the direction (confusing for a reader)",
+     "action": "removed",
+     "text": "Energy-driven inflation fears lifted yields and caused a dollar-related dip."
+    },
+    {
+     "id": "silver",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "US rate-hike bets persist despite soft inflation, lifting yields and pressuring precious metals."
+    },
     {
      "id": "sunoil",
      "rule": "background not verified",
      "action": "removed",
-     "text": "Black Sea sunflower seed prices have stabilized around EUR 0.39/kg FCA, limiting further sharp processing margin declines for European and regional crushers."
+     "text": "Argentina has replaced the Black Sea as India's top supplier, while Ukrainian FOB prices hold steady at EUR 0.39/kg FCA for seeds."
+    },
+    {
+     "id": "soyoil",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Soybean oil prices increasingly follow crude oil dynamics rather than traditional grain trends, linking energy shocks to edible oil values."
     },
     {
      "id": "cocoa",
      "rule": "background not verified",
      "action": "removed",
-     "text": "Chocolate manufacturers are facing profit pressure and passing high cocoa procurement costs onto consumers, testing retail demand ahead of major holiday sales periods."
-    },
-    {
-     "id": "pet_cn",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Tariffs continue to raise questions and risks for resin producers and buyers, prompting cautious procurement strategies heading into the new year."
+     "text": "Processors like Barry Callebaut report profits below forecasts due to pricey cocoa, while shoppers face soaring chocolate prices."
     },
     {
      "id": "pet_cn",
@@ -29,22 +41,40 @@
      "text": "A small move (-1.2%): no market-moving news was reported for this period."
     },
     {
+     "id": "pet_cn",
+     "rule": "the analyst view only says there is no trigger",
+     "action": "not used",
+     "text": "Chinese PET futures slipped marginally over the week with no direct catalyst reported in available headlines. In this market, domestic margins track paraxylene feedstocks and downstream bottle packaging run rates, so pro"
+    },
+    {
      "id": "pet_fea",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "European spot prices for PET fell due to seasonal demand weakness, while contract values remained stable as regional buyers adjusted intake ahead of the holidays."
+     "rule": "not verified: only no source (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Converters reduced spot resin purchases as downstream beverage packaging consumption entered its typical winter lull."
     },
     {
      "id": "pet_fea",
      "rule": "background not verified",
      "action": "removed",
-     "text": "Indian buyers are looking ahead to summer demand while contract requirements support overall market sentiment, keeping regional fundamentals balanced."
+     "text": "Indian buyers are already preparing advance contracts for anticipated summer demand, providing a floor for regional Asian trade."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "no cause confirmed by reliable sources",
+     "action": "flagged",
+     "text": "Down 2.56% on the day to $1,140 per tonne"
+    },
+    {
+     "id": "pet_fea",
+     "rule": "summary replaced: no reliable cause for the move",
+     "action": "updated",
+     "text": "Down 2.56% on the day to $1,140 per tonne"
     },
     {
      "id": "pet_eu",
      "rule": "sources are older than the move (over 14 days)",
      "action": "moved to background",
-     "text": "The European Union opened a safeguard investigation into PET-chain imports, raising regulatory uncertainty for foreign suppliers."
+     "text": "The European Commission opened a safeguard investigation into PET-chain imports, raising the prospect of future trade restrictions."
     }
    ]
   },
