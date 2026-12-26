@@ -1,6 +1,96 @@
 {
  "runs": [
   {
+   "at": "2026-12-25T23:56:27.347Z",
+   "mode": "rules+ai",
+   "findings": [
+    {
+     "id": "usdxaf",
+     "rule": "the wording contradicts the direction (confusing for a reader)",
+     "action": "removed",
+     "text": "Improving risk appetite lifted global equities, prompting investors to sell safe-haven U.S. dollars in favor of riskier assets."
+    },
+    {
+     "id": "usdxaf",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (-0.3%): no market-moving news was reported for this period."
+    },
+    {
+     "id": "eurusd",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Forecasters have pushed their euro weakness expectations further into 2027, though the ECB keeps the door open to further rate hikes next year."
+    },
+    {
+     "id": "brent",
+     "rule": "causes pulling against the fall outweighed those behind it",
+     "action": "re-weighted 60/40",
+     "text": "Down 0.7% over a month, from ~91 to 90.80 USD/bbl"
+    },
+    {
+     "id": "brent",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Analysts and markets anticipated a potential oil glut, weighing on longer-term price sentiment despite near-term geopolitical risks."
+    },
+    {
+     "id": "wti",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Despite recent drops, WTI posts strong annual gains compared to a year ago, though monthly volatility remains high for manufacturers."
+    },
+    {
+     "id": "gold",
+     "rule": "the wording contradicts the direction (confusing for a reader)",
+     "action": "removed",
+     "text": "Persistent U.S. rate-hike bets and energy-driven inflation fears lifted bond yields, increasing the opportunity cost of holding non-yielding gold."
+    },
+    {
+     "id": "gold",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Earlier in the period, a softer Fed rate outlook and a cryptocurrency sell-off drove safe-haven capital inflows into gold."
+    },
+    {
+     "id": "silver",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Analysts project structural factors like government debt and eventual Fed easing could drive precious metals higher by late 2027, altering long-term investment flows."
+    },
+    {
+     "id": "soyoil",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Soybean oil prices increasingly track broader crude oil and energy market trends rather than traditional grain cycles due to biofuel integration."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Developed countries launched record safeguard investigations, impacting South Korean exports and altering global trade flows."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (-1.0%): no market-moving news was reported for this period."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Tariffs risk backfiring on US resin producers, creating ongoing uncertainty in international trade patterns."
+    },
+    {
+     "id": "pet_eu",
+     "rule": "sources are older than the move (over 14 days)",
+     "action": "moved to background",
+     "text": "EU opens safeguard investigation into PET-chain imports."
+    }
+   ]
+  },
+  {
    "at": "2026-12-25T23:43:44.464Z",
    "mode": "rules+ai",
    "findings": [
