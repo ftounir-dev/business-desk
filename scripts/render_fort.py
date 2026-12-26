@@ -103,56 +103,83 @@ def bbox(isos):
     return (min(xs), min(ys), max(xs), max(ys)) if xs else None
 
 MAPS = {}
-def base_map(isos, view="country", center_y=0.70):
-    """dark map at 1.1x (for the slow push-in), lit countries in red; returns (rgb array, pin xy in base pixels)"""
-    key = (tuple(isos), view)
-    if key in MAPS: return MAPS[key]
+# Mercator coordinates of every ring, computed once (fast redraws while the camera flies between countries)
+RINGS = []
+for _c in WORLD:
+    for _r in _c["p"]:
+        _a = np.array([merc(x, y) for x, y in _r], np.float64)
+        RINGS.append((_c.get("iso"), _a, _a[:, 0].min(), _a[:, 0].max(), _a[:, 1].min(), _a[:, 1].max()))
+FLY = 1.1                                   # seconds the camera takes to travel to the next story's country
+
+def shade_rows(n, off=0):
+    """darkening by screen height: the top (text) and the very bottom"""
+    yy = (np.arange(n)[:, None] - off) / H
+    return np.clip(0.42 + 0.58 * np.clip((yy - 0.16) / 0.34, 0, 1), 0, 1) * np.clip(1 - np.clip((yy - 0.93) / 0.07, 0, 1) * 0.5, 0, 1)
+
+def draw_map(DW, DH, ox, oy, cx, cy, k, lit, off=0):
+    """dark map; Mercator point (mx, my) lands at (ox + (mx-cx)*k, oy - (my-cy)*k); lit countries in red"""
+    surf = cairo.ImageSurface(cairo.FORMAT_RGB24, DW, DH); g = cairo.Context(surf)
+    g.set_source_rgb(*(v / 255 for v in BG)); g.paint()
+    lit = set(lit); halfw = DW / (2 * k) + 2
+    groups = {}
+    for iso, a, x0, x1, y0, y1 in RINGS:
+        for sh in (0.0, -360.0, 360.0):                       # copies either side of the date line
+            if x1 + sh < cx - halfw or x0 + sh > cx + halfw: continue
+            if oy - (y1 - cy) * k > DH + 2 or oy - (y0 - cy) * k < -2: continue
+            groups.setdefault(iso in lit, []).append((iso, a, sh))
+    for on in (False, True):
+        for iso, a, sh in groups.get(on, []):
+            xs = ox + (a[:, 0] + sh - cx) * k; ys = oy - (a[:, 1] - cy) * k
+            g.move_to(xs[0], ys[0])
+            for x, y in zip(xs[1:], ys[1:]): g.line_to(x, y)
+            g.close_path()
+            if on:
+                gr = cairo.LinearGradient(0, ys.min(), 0, ys.max()); gr.add_color_stop_rgb(0, 0.84, 0.13, 0.16); gr.add_color_stop_rgb(1, 0.52, 0.06, 0.08)
+                g.set_source(gr); g.fill_preserve(); g.set_source_rgba(1, 0.36, 0.38, 0.9); g.set_line_width(1.6)
+            else:
+                g.set_source_rgb(*(v / 255 for v in LAND)); g.fill_preserve(); g.set_source_rgb(*(v / 255 for v in BORDER)); g.set_line_width(0.9)
+            g.stroke()
+    surf.flush()
+    arr = np.frombuffer(surf.get_data(), np.uint8).reshape(DH, surf.get_stride() // 4, 4)[:, :DW, :3][:, :, ::-1]
+    sh_ = shade_rows(DH, off)
+    return (arr * sh_[:, :, None] + np.array(BG) * (1 - sh_[:, :, None])).astype(np.uint8)
+
+def camera(isos, view="country", center_y=0.70):
+    """(cx, cy, k, oy on screen, pin in Mercator or None) for a country or the world"""
     S = 1.1; BW, BH = int(W * S), int(H * S)
     b = bbox(isos) if isos else None
     if view == "world" or not b:
-        cx, cy, span = 15.0, merc(0, 8)[1], 260.0        # world, Africa in the middle
-        px = None
+        cx, cy, span, px = 15.0, merc(0, 8)[1], 260.0, None
     else:
         x0, y0, x1, y1 = b; cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
-        span = max((x1 - x0) / 0.42, (y1 - y0) / 0.30 * (W / H), 22.0)
-        span = min(span, 150.0)
-        if len(isos) == 1 and BY_ISO[isos[0]].get("c"): px = merc(*BY_ISO[isos[0]]["c"])
-        else: px = (cx, cy)
+        span = min(max((x1 - x0) / 0.42, (y1 - y0) / 0.30 * (W / H), 22.0), 150.0)
+        px = merc(*BY_ISO[isos[0]]["c"]) if len(isos) == 1 and BY_ISO[isos[0]].get("c") else (cx, cy)
     k = BW / span
-    def P(lon, lat):
-        mx, my = merc(lon, lat)
-        dx = mx - cx
-        if dx > 180: dx -= 360
-        if dx < -180: dx += 360
-        return BW / 2 + dx * k, BH * center_y - (my - cy) * k
-    surf = cairo.ImageSurface(cairo.FORMAT_RGB24, BW, BH); g = cairo.Context(surf)
-    g.set_source_rgb(*(v / 255 for v in BG)); g.paint()
-    lit = set(isos)
-    for c in WORLD:
-        on = c.get("iso") in lit
-        for r in c["p"]:
-            pts = [P(x, y) for x, y in r]
-            if max(abs(pts[i][0] - pts[i - 1][0]) for i in range(1, len(pts))) > BW * 0.5: continue   # ring crossing the date line
-            g.move_to(*pts[0])
-            for p in pts[1:]: g.line_to(*p)
-            g.close_path()
-        if on:
-            ys = [P(x, y)[1] for r in c["p"] for x, y in r] or [0, 1]
-            gr = cairo.LinearGradient(0, min(ys), 0, max(ys)); gr.add_color_stop_rgb(0, 0.84, 0.13, 0.16); gr.add_color_stop_rgb(1, 0.52, 0.06, 0.08)
-            g.set_source(gr); g.fill_preserve(); g.set_source_rgba(1, 0.36, 0.38, 0.9); g.set_line_width(1.6)
-        else:
-            g.set_source_rgb(*(v / 255 for v in LAND)); g.fill_preserve(); g.set_source_rgb(*(v / 255 for v in BORDER)); g.set_line_width(0.9)
-        g.stroke()
-    surf.flush()
-    arr = np.frombuffer(surf.get_data(), np.uint8).reshape(BH, surf.get_stride() // 4, 4)[:, :BW, :3][:, :, ::-1].copy()   # BGRA -> RGB
-    # darken the top (where the text sits) and the very bottom, as in a broadcast map
-    yy = np.linspace(0, 1, BH)[:, None]
-    shade = np.clip(0.42 + 0.58 * np.clip((yy - 0.16) / 0.34, 0, 1), 0, 1) * np.clip(1 - np.clip((yy - 0.93) / 0.07, 0, 1) * 0.5, 0, 1)
-    arr = (arr * shade[:, :, None] + np.array(BG) * (1 - shade[:, :, None])).astype(np.uint8)
+    return {"cx": cx, "cy": cy, "k": k, "oy": BH * center_y - (BH - H) / 2, "pin": px, "lit": list(isos)}
+
+def base_map(isos, view="country", center_y=0.70):
+    """map at 1.1x (for the slow push-in); returns (rgb array, pin xy in base pixels, camera)"""
+    key = (tuple(isos), view, center_y)
+    if key in MAPS: return MAPS[key]
+    S = 1.1; BW, BH = int(W * S), int(H * S)
+    cam = camera(isos, view, center_y)
+    off = (BH - H) / 2
+    arr = draw_map(BW, BH, BW / 2, cam["oy"] + off, cam["cx"], cam["cy"], cam["k"], isos, off)
     pin = None
-    if px: pin = (BW / 2 + ((px[0] - cx + 540) % 360 - 180) * k, BH * center_y - (px[1] - cy) * k)
-    MAPS[key] = (arr, pin)
+    if cam["pin"]:
+        px = cam["pin"]; pin = (BW / 2 + ((px[0] - cam["cx"] + 540) % 360 - 180) * cam["k"], cam["oy"] + off - (px[1] - cam["cy"]) * cam["k"])
+    MAPS[key] = (arr, pin, cam)
     return MAPS[key]
+
+def fly_frame(c0, c1, e):
+    """the camera between two countries: pans, pulling back in the middle of a long trip"""
+    dx = (c1["cx"] - c0["cx"] + 540) % 360 - 180
+    cx = c0["cx"] + dx * e; cy = c0["cy"] + (c1["cy"] - c0["cy"]) * e
+    dist = math.hypot(dx, c1["cy"] - c0["cy"])
+    k = math.exp(math.log(c0["k"]) + (math.log(c1["k"]) - math.log(c0["k"])) * e)
+    k /= 1 + min(2.5, dist / 40) * math.sin(math.pi * e)
+    oy = c0["oy"] + (c1["oy"] - c0["oy"]) * e
+    return draw_map(W, H, W / 2, oy, cx, cy, k, c1["lit"] if e > 0.5 else c0["lit"])
 
 def globe(isos, lon0=15.0, lat0=5.0, R=230):
     """small dark globe (orthographic), for the opening and the sign-off; RGBA image"""
@@ -412,11 +439,47 @@ def lead_hi(s, iso_name):
     k = min(3, max(1, len(ws) // 2))
     return lead + ":", " ".join(ws[:-k]), " ".join(ws[-k:]) + "."
 
+def desk_place(s):
+    """(countries to light, label, city) for the markets / oils / agenda pages"""
+    k = s["kind"]
+    if k == "markets":
+        tl = s.get("tiles") or []
+        big = max(tl, key=lambda x: abs(x.get("chg") or 0)) if tl else None
+        lab = (big or {}).get("label", "").lower()
+        if "brent" in lab: return ["SA"], "SAUDI ARABIA", "OIL"
+        if "wti" in lab or "crude" in lab: return ["US"], "UNITED STATES", "OIL"
+        if "gold" in lab or "silver" in lab: return [], "WORLD", ""
+        return ["US"], "UNITED STATES", "DOLLAR"
+    if k == "oils":
+        ol = s.get("oils") or []
+        big = max(ol, key=lambda x: abs(x.get("chg") or 0)) if ol else {}
+        i = big.get("id", "")
+        if i == "palmoil": return ["MY", "ID"], "MALAYSIA · INDONESIA", "PALM OIL"
+        if i == "sunoil": return ["UA"], "UKRAINE", "SUNFLOWER OIL"
+        if i == "soyoil": return ["AR"], "ARGENTINA", "SOYBEAN OIL"
+        return [], "WORLD", ""
+    if k == "events":
+        t0 = " ".join(x.get("text", "") for x in (s.get("events") or [])[:1]).lower()
+        if re.search(r"beac|cemac|cobac", t0): return GROUPS["cemac"], "CEMAC", "YAOUNDÉ"
+        if re.search(r"\bfed\b|federal reserve|united states|\bus\b", t0): return ["US"], "UNITED STATES", ""
+        if re.search(r"\becb\b|euro", t0): return GROUPS["eu"], "EUROZONE", "FRANKFURT"
+        if re.search(r"opec", t0): return ["SA"], "SAUDI ARABIA", "OPEC+"
+        if re.search(r"lebanon|beirut", t0): return ["LB"], "LEBANON", "BEIRUT"
+        return ["CG"], "CONGO", "BRAZZAVILLE"
+    return ["CG"], "CONGO", "BRAZZAVILLE"
+def otd_place(s):
+    t0 = " " + str(s.get("text", "")).lower() + " "
+    for nm, iso in sorted(NAMES.items(), key=lambda kv: -len(kv[0])):
+        if len(nm) > 3 and iso in BY_ISO and re.search(r"\b" + re.escape(nm) + r"\b", t0): return [iso]
+    for nm, iso in ALIAS.items():
+        if len(nm) > 3 and re.search(r"\b" + re.escape(nm) + r"\b", t0) and iso in BY_ISO: return [iso]
+    return []
+
 # ---- scenes ---------------------------------------------------------------------------------------------------
 class Scene:
     def __init__(self, s, idx):
         self.s, self.items, self.idx = s, [], idx       # items: (image, x, y, t_in, t_out)
-        self.map, self.pin, self.globe, self.pinlab, self.flag = None, None, None, None, None
+        self.map, self.pin, self.globe, self.pinlab, self.flag, self.cam = None, None, None, None, None, None
     def add(self, im, x, y, t_in=0.0, t_out=1e9):
         if im is not None: self.items.append((im, int(x), int(y), t_in, t_out))
 
@@ -443,7 +506,7 @@ def build(si):
         return sc
     if k == "story":
         iso = isos[0] if len(isos) == 1 else (isos[3] if "CG" in isos else (isos[0] if isos else ""))
-        sc.map, sc.pin = base_map(isos, "country" if isos else "world", 0.80)
+        sc.map, sc.pin, sc.cam = base_map(isos, "country" if isos else "world", 0.80)
         lead, mid, hi = lead_hi(s, cname)
         hl = headline(lead, hi, mid=mid); sc.add(hl, 0, 238)
         y = 238 + hl.height + 14
@@ -467,8 +530,10 @@ def build(si):
         sc.flag = flag(iso, 58) if sc.pin and len(isos) == 1 else None
         return sc
     # desk pages on the Congo map
-    sc.map, sc.pin = base_map(["CG"], "country", 0.80); sc.iso = "CG"
-    sc.pinlab = pin_label("CONGO", "BRAZZAVILLE · " + DATE_TAG, "CG"); sc.flag = flag("CG", 58)
+    # desk pages go to the country behind the day's main move, not always to Congo
+    dk, dn, dc = desk_place(s)
+    sc.map, sc.pin, sc.cam = base_map(dk, "country" if dk else "world", 0.80); sc.iso = dk[0] if len(dk) == 1 else ""
+    sc.pinlab = pin_label(dn, (dc + " · " if dc else "") + DATE_TAG, sc.iso) if sc.pin else None; sc.flag = flag(sc.iso, 58) if sc.iso else None
     if k == "markets":
         tl = s.get("tiles") or []
         big = max(tl, key=lambda x: abs(x.get("chg") or 0)) if tl else None
@@ -507,7 +572,7 @@ def build(si):
             for q, ln in enumerate(wrap(x.get("text", ""), F(19, "SemiBold"), im.width - 130)[:2]): d.text((104, y + 4 + q * 25), ln, font=F(19, "SemiBold"), fill=WHITE)
         sc.add(im, X0 - 10, 340, 0.3)
     elif k == "otd":
-        sc.map, sc.pin = base_map([], "world"); sc.pinlab = None; sc.flag = None
+        sc.map, sc.pin, sc.cam = base_map(*((otd_place(s), "country") if otd_place(s) else ([], "world")), 0.80); sc.pinlab = None; sc.flag = None
         sc.add(headline("On this day:", f"{s.get('year', '')}."), 0, 238)
         pc = photo_card(s["img"], "ARCHIVE · " + str(s.get("year", ""))) if s.get("img") else None
         if pc: sc.add(pc, X0, 320, 0.2)
@@ -552,7 +617,7 @@ def map_frame(sc, t, dur):
 def draw_pin(frame, sc, p, t):
     if p is None: return
     x, y = int(p[0]), int(p[1])
-    a = ease((t - 0.35) / 0.4)
+    a = ease((t - (FLY if getattr(sc, "flew", False) else 0.35)) / 0.4)
     if a <= 0: return
     ov = frame.copy()
     for k in range(2):
@@ -567,8 +632,20 @@ def draw_pin(frame, sc, p, t):
         if sc.flag is not None: blend(frame, arr(sc.flag), x, y - 70, a)
         if sc.pinlab is not None: blend(frame, arr(sc.pinlab), x - 70, y - 70 - 62, a)
 
-def frame_at(sc, t, dur):
-    f, p = map_frame(sc, t, dur)
+WORLD_CAM = None
+def frame_at(sc, t, dur, prev=None):
+    global WORLD_CAM
+    c0 = prev.cam if prev is not None and getattr(prev, "cam", None) else None
+    if sc.cam is not None and c0 is None and prev is not None and prev.globe is not None:
+        if WORLD_CAM is None: WORLD_CAM = camera([], "world", 0.80)
+        c0 = WORLD_CAM
+    flying = sc.cam is not None and c0 is not None and t < FLY and (abs((c0["cx"] - sc.cam["cx"] + 540) % 360 - 180) > 0.5 or abs(c0["cy"] - sc.cam["cy"]) > 0.5 or abs(c0["k"] / sc.cam["k"] - 1) > 0.02 or c0["lit"] != sc.cam["lit"])
+    sc.flew = sc.flew if hasattr(sc, "flew") else flying
+    if flying:
+        e = t / FLY; e = e * e * (3 - 2 * e)
+        f, p = fly_frame(c0, sc.cam, e), None
+    else:
+        f, p = map_frame(sc, t, dur)
     if sc.globe is not None:
         g = arr(sc.globe); a = ease(t / 0.6)
         blend(f, g, (W - g.shape[1]) // 2, 520 + int(20 * (1 - a)), a)
@@ -594,13 +671,13 @@ if ONLY:
     ff.stdin.close(); ff.wait()
     for tt in [float(x) for x in ONLY.split(",")]:
         j = max(i for i in range(len(segs)) if starts[i] <= tt + 1e-6)
-        Image.fromarray(frame_at(scenes[j], tt - starts[j], float(segs[j]["dur"]))).save(f"{OUT}.{tt:.1f}.jpg", quality=90)
+        Image.fromarray(frame_at(scenes[j], tt - starts[j], float(segs[j]["dur"]), scenes[j - 1] if j else None)).save(f"{OUT}.{tt:.1f}.jpg", quality=90)
     sys.exit(0)
 for fi in range(frames):
     tt = fi / FPS
     while si < len(segs) - 1 and tt >= starts[si + 1] - 1e-6: si += 1
     t = tt - starts[si]; dur = float(segs[si]["dur"])
-    fr = frame_at(scenes[si], t, dur)
+    fr = frame_at(scenes[si], t, dur, scenes[si - 1] if si else None)
     if dur - t <= 1.0 / FPS + 1e-6 or (si < len(segs) - 1 and tt + 1.0 / FPS >= starts[si + 1] - 1e-6): prev_last = fr.copy()
     ff.stdin.write(fr.tobytes())
 ff.stdin.close(); ff.wait()
