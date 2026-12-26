@@ -1,6 +1,108 @@
 {
  "runs": [
   {
+   "at": "2026-12-26T09:58:46.021Z",
+   "mode": "rules+ai",
+   "findings": [
+    {
+     "id": "usdxaf",
+     "rule": "the wording contradicts the direction (confusing for a reader)",
+     "action": "removed",
+     "text": "Improving investor risk appetite recently lifted stock markets, temporarily dampening safe-haven demand for the US currency."
+    },
+    {
+     "id": "usdxaf",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "US inflation and economic growth data backed market expectations of Federal Reserve interest rate hikes, strengthening the US dollar."
+    },
+    {
+     "id": "brent",
+     "rule": "causes pulling against the fall outweighed those behind it",
+     "action": "re-weighted 60/40",
+     "text": "Down 13% over 3 months, but up 0.17% on the day to $90.80"
+    },
+    {
+     "id": "brent",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Widespread analyst forecasts of an impending global crude oil supply glut in 2027 capped upside momentum."
+    },
+    {
+     "id": "wti",
+     "rule": "causes pulling against the fall outweighed those behind it",
+     "action": "re-weighted 60/40",
+     "text": "Down 12.4% over 3 months and down 0.44% on the day to $80.93"
+    },
+    {
+     "id": "wti",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "A build in domestic US crude oil stockpiles pointed to ample prompt physical availability in North America."
+    },
+    {
+     "id": "silver",
+     "rule": "the wording contradicts the direction (confusing for a reader)",
+     "action": "removed",
+     "text": "Energy-driven inflation fears pushed bond yields higher and kept bets on US interest rate hikes alive."
+    },
+    {
+     "id": "silver",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "The US dollar slipped alongside oil prices, making precious metals cheaper for international buyers to purchase."
+    },
+    {
+     "id": "sunoil",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Rising prices for palm and soybean oil have failed to spill over into sunflower oil, as Indian demand structural shifts toward South American origins."
+    },
+    {
+     "id": "cocoa",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Elevated cocoa input costs are eroding profits for major processors like Barry Callebaut and pushing up retail chocolate prices ahead of peak holiday seasons."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (-1.2%): no market-moving news was reported for this period."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "not verified: only no source (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Spot prices fell as buyers reduced purchases due to seasonal demand weakness."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Resin buyers are carefully weighing risks and potential trade tariffs heading into 2027, keeping procurement cautious."
+    },
+    {
+     "id": "pet_eu",
+     "rule": "sources are older than the move (over 14 days)",
+     "action": "moved to background",
+     "text": "The European Union opened a safeguard investigation into PET-chain imports, creating market caution."
+    },
+    {
+     "id": "wti",
+     "rule": "AI reviewer: Eased geopolitical fears lower oil prices.",
+     "action": "relabelled up -> down",
+     "text": "President Trump ruled out immediate military strikes against Iran, significantly easing geopolitical supply disruption fears."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (-1.2%): no market-moving news was reported for this period."
+    }
+   ]
+  },
+  {
    "at": "2026-12-26T07:08:35.156Z",
    "mode": "rules+ai",
    "findings": [
