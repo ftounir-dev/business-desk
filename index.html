@@ -1804,6 +1804,28 @@ html.mkv-lock,html.mkv-lock body{overflow:hidden}
 @media (max-width:719px){.vid.open video{width:100%;height:auto;max-height:calc(100dvh - 210px)}}
 @media (min-width:720px){.vid.open .vid-b video{height:calc(100dvh - 240px);max-height:760px}}
 @media (orientation:landscape) and (max-height:560px){.vid.open video,.vid.open .vid-b video{height:calc(100dvh - 90px);max-height:none;width:auto}}
+
+/* ---- news cards v3: steadier grid, calmer type ---- */
+.nc-k .nc-hi{font-style:normal;font-size:.62rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#f97316;padding:1px 7px;border-radius:999px;background:rgba(249,115,22,.12)}
+.nc-k .vb{font-size:.62rem!important;padding:1px 7px!important}
+.tc.nc h3{font-size:1.02rem;line-height:1.3;letter-spacing:-.005em}
+.tc.nc .tc-h{padding:13px 14px 13px 16px;gap:12px}
+.tc.nc .tc-g{font-size:.84rem}
+.nc-th{width:72px;height:72px;border-radius:10px}
+.tc.nc.hero .nc-tx{padding:16px 18px 16px 20px}
+.tc.nc.hero h3{font-size:1.32rem}
+.nc-top{margin:0 0 6px}
+.nc-grid{align-items:stretch!important}
+.nc-grid .tc.nc{height:100%}
+.nc-grid .tc.nc h3{display:-webkit-box!important;-webkit-line-clamp:3!important;-webkit-box-orient:vertical;overflow:hidden!important}
+.nc-grid .tc.nc.open h3{-webkit-line-clamp:unset!important;display:block!important}
+@media (min-width:720px) and (max-width:1023px){
+  .tc.nc h3{font-size:.98rem}
+  .tc.nc.hero h3{font-size:1.4rem}
+  .nc-th{width:64px;height:64px}
+  .nc-grid{gap:10px}
+}
+@media (min-width:1024px){.tc.nc.hero h3{font-size:1.55rem}}
 </style>
 </head>
 <body>
@@ -1984,7 +2006,7 @@ function figOf(t){const re=/(?:US\$|\$|€|USD\s?|EUR\s?)?\d[\d.,]*(?:\s?%|\s?(?
   for(const m of String(t||"").matchAll(re)){const f=m[0].trim().replace(/[.,]$/,"");if(/[%$€]|bn|billion|milliard|trillion|million|FCFA|XAF|USD|EUR|dollar|euro|Md/i.test(f)&&/\d/.test(f))return f;}return null;}
 let tcFilter="all";
 function renderSixty(){
-  const FLUFF=/\b(time to (buy|sell)|here'?s what i think|what i think it'?s worth|could (rise|soar|jump|surge|double) \d|beat the s&p|is it a buy|should you buy|stocks? to buy|millionaire|(\d+|three|two|five) reasons why|playoffs?|touchdown|quarterback|head coach|tupelo|varsity|defen[cs]e (led|held)|season opener)\b/i;
+  const FLUFF=/\b(time to (buy|sell)|prediction:|investment in [\w .&-]+ (made )?today|worth this much|if you invested|could make you|here'?s what i think|what i think it'?s worth|could (rise|soar|jump|surge|double) \d|beat the s&p|is it a buy|should you buy|stocks? to buy|millionaire|(\d+|three|two|five) reasons why|playoffs?|touchdown|quarterback|head coach|tupelo|varsity|defen[cs]e (led|held)|season opener)\b/i;
   const yy=new Date().getFullYear(),old=t=>{const ys=(String(t).match(/\b(19|20)\d{2}\b/g)||[]).map(Number);return ys.length>0&&ys.every(v=>v<yy-1);};
   const junk=h=>FLUFF.test(h.title||"")||old(h.title||"")||/https?:\/\//.test(h.title||"")||/^(facebook|instagram|tiktok|x\.com)$/i.test(String(h.source||"").trim());
   const fr=lang==="fr",ar=lang==="ar",L=(e,f,a)=>ar?a:fr?f:e,items=(B.summary[lang]||B.summary.en||[]).filter(x=>!junk(x)),n=items.length;
@@ -2014,14 +2036,14 @@ function renderSixty(){
   const list=items.map((x,k)=>({x,k})).filter(o=>tcFilter==="all"||catOf(o.x)===tcFilter);
   let html=chips;
   const ago2=d=>{if(!d)return"";const m=Math.round((Date.now()-new Date(d))/6e4);return m<60?L(`${Math.max(1,m)} min ago`,`il y a ${Math.max(1,m)} min`,`منذ ${Math.max(1,m)} د`):m<1440?L(`${Math.round(m/60)} h ago`,`il y a ${Math.round(m/60)} h`,`منذ ${Math.round(m/60)} س`):L(`${Math.round(m/1440)} d ago`,`il y a ${Math.round(m/1440)} j`,`منذ ${Math.round(m/1440)} ي`);};
-  const meta=x=>{const c=catOf(x);return `<span class="nc-k"><i></i><b>${esc(catLabel(c))}</b>${x.source?`<span>${esc(x.source)}</span>`:""}${x.date?`<span>${ago2(x.date)}</span>`:""}${vb(x)}</span>`;};
+  const meta=(x,hi)=>{const c=catOf(x);return `<span class="nc-k"><i></i><b>${esc(catLabel(c))}</b>${x.source?`<span>${esc(x.source)}</span>`:""}${x.date?`<span>${ago2(x.date)}</span>`:""}${hi?`<em class="nc-hi">${L("High impact","Fort impact","تأثير كبير")}</em>`:""}${vb(x)}</span>`;};
   const top=list.find(o=>o.k===0),rest=list.filter(o=>o.k!==0);
   const card=({x,k},hero)=>{const c=catOf(x),rd=isR(x);
     return `<article class="tc nc${hero?" hero":""}${x.img?" im":""}${rd?" rd":""}" style="--cc:${catColor(c)}">
       <button class="tc-h" type="button" aria-expanded="false" data-tc="${k}">
         ${hero&&x.img?`<div class="nc-ph"><img src="${esc(x.img)}" alt="" loading="lazy" onerror="this.parentElement.remove()"></div>`:""}
-        <div class="nc-tx">${hero?`<span class="nc-top">${L("Top story","À la une","الأبرز")}</span>`:""}${hot(x)&&!hero?`<span class="nc-hot">${L("High impact","Fort impact","تأثير كبير")}</span>`:""}
-          ${meta(x)}<h3>${esc(x.title)}</h3>${gist(x)&&gist(x)!==x.title?`<p class="tc-g">${esc(gist(x))}</p>`:""}</div>
+        <div class="nc-tx">${hero?`<span class="nc-top">${L("Top story","À la une","الأبرز")}</span>`:""}
+          ${meta(x,hot(x)&&!hero)}<h3>${esc(x.title)}</h3>${gist(x)&&gist(x)!==x.title?`<p class="tc-g">${esc(gist(x))}</p>`:""}</div>
         ${!hero&&x.img?`<span class="nc-th"><img src="${esc(x.img)}" alt="" loading="lazy" onerror="this.parentElement.remove()"></span>`:""}
       </button>${body(x)}</article>`;};
   html+=(top?card(top,true):"")+(rest.length?`<div class="nc-grid">${rest.map(o=>card(o,false)).join("")}</div>`:"");
