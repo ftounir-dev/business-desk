@@ -1,6 +1,96 @@
 {
  "runs": [
   {
+   "at": "2026-12-26T11:48:20.048Z",
+   "mode": "rules+ai",
+   "findings": [
+    {
+     "id": "brent",
+     "rule": "correlation explanation rested on an unverified source",
+     "action": "replaced by the computed figures",
+     "text": "Over 90 days it moves closely with Crude Oil WTI (0.85), largely independently of EUR/USD (0.16)."
+    },
+    {
+     "id": "brent",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Middle East producers kept shipping crude even as tankers were hit near Hormuz, and Gulf exports rose in late November; Brent lost just under 19% in November after peaking above $110 in October."
+    },
+    {
+     "id": "wti",
+     "rule": "correlation explanation rested on an unverified source",
+     "action": "replaced by the computed figures",
+     "text": "Over 90 days it moves closely with Brent (0.85)."
+    },
+    {
+     "id": "wti",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Middle East producers kept shipping crude even as tankers were hit near Hormuz, and Gulf exports rose in late November; WTI lost just shy of 21% in November after peaking above $110 in October."
+    },
+    {
+     "id": "silver",
+     "rule": "the wording contradicts the direction (confusing for a reader)",
+     "action": "removed",
+     "text": "Energy-driven inflation fears lifted yields and strengthened the dollar, pressuring dollar-priced metals."
+    },
+    {
+     "id": "silver",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Market analysts are actively debating whether gold or silver will outperform in 2027, as macroeconomic rate paths remain the primary driver for both metals."
+    },
+    {
+     "id": "silver",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Sticky inflation fears drove persistent US rate-hike bets, pushing up yields and weighing heavily on precious metals."
+    },
+    {
+     "id": "cocoa",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Historical adjustments in West African farmgate pricing mechanisms continue to influence farmer incentives and upcoming mid-crop arrivals."
+    },
+    {
+     "id": "cocoa",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Retail consumers face soaring chocolate prices for upcoming shopping seasons as high raw bean costs pass down the supply chain."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (-1.2%): no market-moving news was reported for this period."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Indian buyers eye summer demand as contract requirements support regional sentiment, keeping Far East Asia markers stable."
+    },
+    {
+     "id": "pet_eu",
+     "rule": "not verified: only no source (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Resin buyers weighed risks heading into 2027, flattening overall demand."
+    },
+    {
+     "id": "pet_eu",
+     "rule": "sources are older than the move (over 14 days)",
+     "action": "moved to background",
+     "text": "The European Union opened a safeguard investigation into PET-chain imports."
+    },
+    {
+     "id": "pet_eu",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "EU member states pressed for swift PFAS restriction, which could impact chemical formulations and packaging components for converters."
+    }
+   ]
+  },
+  {
    "at": "2026-12-26T11:23:26.753Z",
    "mode": "rules+ai",
    "findings": [
