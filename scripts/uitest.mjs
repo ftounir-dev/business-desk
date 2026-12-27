@@ -34,12 +34,12 @@ for (const [dev, w, h] of DEV) for (const lang of ["en", "fr", "ar"]) {
       await p.evaluate(t => document.querySelector(`[data-v="${t}"]`)?.click(), tab); await p.waitForTimeout(500);
       const over = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       if (over > 2) bad("medium", where, `${tab}: page is ${over}px wider than the screen`);
-      if (lang === "ar") { const en = await p.evaluate(() => { let n = 0; const W = document.createTreeWalker(document.querySelector("main") || document.body, NodeFilter.SHOW_TEXT); let x; while ((x = W.nextNode())) { const el = x.parentElement; if (!el || !el.offsetParent || el.closest("script,style,a[href^=http] small,.src,.t10-src")) continue; const t = x.textContent.trim(); if (t.split(/\s+/).length >= 5 && /[A-Za-z]{4,}/.test(t) && !/[\u0600-\u06FF]/.test(t)) n++; } return n; });
+      if (lang === "ar") { const en = await p.evaluate(() => { let n = 0; const W = document.createTreeWalker(document.querySelector("main") || document.body, NodeFilter.SHOW_TEXT); let x; while ((x = W.nextNode())) { const el = x.parentElement; if (!el || !el.offsetParent || el.closest("script,style,a[href^=http] small,.src,.t10-src,.nh-k,.nc-k,.tm-k,.ag-src,a[href^=http]")) continue; const t = x.textContent.trim(); if (t.split(/\s+/).length >= 5 && /[A-Za-z]{4,}/.test(t) && !/[\u0600-\u06FF]/.test(t)) n++; } return n; });
         if (en > 2) bad("medium", where, `${tab}: ${en} English sentences in Arabic mode`); }
     }
     // every news card on Today
     await p.evaluate(() => document.querySelector('[data-v="today"]')?.click()); await p.waitForTimeout(400);
-    const nc = await p.$$("[data-tc]"); for (const b of nc.slice(0, 12)) { try { await b.click({ timeout: 1500 }); await p.waitForTimeout(120); } catch {} }
+    const nc = await p.$$("[data-tc]"); for (const b of nc.slice(0, 12)) { try { await b.scrollIntoViewIfNeeded(); await b.click({ timeout: 1500 }); await p.waitForTimeout(250); if (!(await p.$("#nrd.on"))) bad("medium", where, "a story did not open"); await p.keyboard.press("Escape"); await p.waitForTimeout(250); } catch {} }
     // every market: open the viewer, next, close
     await p.evaluate(() => document.querySelector('[data-v="markets"]')?.click()); await p.waitForTimeout(400);
     const tiles = await p.$$("#mk [data-k], #mk .mrow, #mk [data-id]");

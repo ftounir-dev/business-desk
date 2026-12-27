@@ -9,7 +9,88 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Business Desk">
-<style>html{background:#f4f6f6}@media (prefers-color-scheme:dark){html{background:#0c1418}}#splash{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:inherit;transition:opacity .35s ease,visibility .35s}#splash img{width:84px;height:84px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.35)}#splash b{font:700 1.5rem/1 Georgia,serif;color:#d9a441;letter-spacing:.01em}html.ready #splash,html.splash-off #splash{opacity:0;visibility:hidden;pointer-events:none}</style>
+<style>html{background:#f4f6f6}@media (prefers-color-scheme:dark){html{background:#0c1418}}#splash{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:inherit;transition:opacity .35s ease,visibility .35s}#splash img{width:84px;height:84px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.35)}#splash b{font:700 1.5rem/1 Georgia,serif;color:#d9a441;letter-spacing:.01em}html.ready #splash,html.splash-off #splash{opacity:0;visibility:hidden;pointer-events:none}
+/* Risk radar: a group whose parts move in different directions is "Mixed", each part shows its own move */
+#v-decide .rr-t.m{--c:#8b5cf6}
+#v-decide .rr-cps{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0 1px}
+#v-decide .rr-cp{font-family:var(--mono);font-size:.68rem;font-weight:700;padding:2px 7px;border-radius:999px;white-space:nowrap;background:var(--sunk)}
+#v-decide .rr-cp.up{color:var(--pressure);background:color-mix(in srgb,var(--pressure) 14%,transparent)}
+#v-decide .rr-cp.dn{color:var(--relief);background:color-mix(in srgb,var(--relief) 14%,transparent)}
+#v-decide .rr-cp.fl{color:var(--muted)}
+#v-decide .rr-t.m .rr-v strong{font-size:.92rem}
+
+/* ===== Today, redesigned: hero, a swipe deck for the briefing, swipe rows per section, a reading sheet ===== */
+.nd-sec{margin:14px 0 2px;padding:0!important;min-width:0;max-width:100%;border:0!important;background:none!important}
+#sixty,#stories,#v-today>*{min-width:0;max-width:100%}
+.nd-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}
+.nd-hd h4{display:flex;align-items:center;gap:8px;margin:0;font-family:var(--display);font-size:1.25rem;font-weight:700;letter-spacing:-.01em;color:var(--text)}
+.nd-hd h4 span{font-size:1.05rem}
+.nd-hd h4 em{font-style:normal;font-family:var(--body);font-size:.7rem;font-weight:800;color:var(--muted);background:var(--sunk);padding:2px 8px;border-radius:999px}
+.nd-sec:not(.nd-brief) .nd-hd h4{font-size:1.05rem;padding-inline-start:10px;border-inline-start:4px solid var(--cc)}
+.nd-row{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:2px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 2px 12px;margin:0 -2px;outline:none;mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+[dir=rtl] .nd-row{mask-image:linear-gradient(270deg,#000 calc(100% - 28px),transparent);-webkit-mask-image:linear-gradient(270deg,#000 calc(100% - 28px),transparent)}
+.nd-sec.dk-end .nd-row,.nd-sec.dk-fit .nd-row{mask-image:none;-webkit-mask-image:none}
+.nd-sec.dk-fit .dk-nav{display:none}
+.nd-row::-webkit-scrollbar{display:none}
+.nd-row.drag{scroll-snap-type:none;cursor:grabbing;user-select:none}
+@media (pointer:fine){.nd-row{cursor:grab}}
+/* briefing cards: big photo or map on top */
+.nb{flex:0 0 min(80%,320px);scroll-snap-align:start;border-radius:var(--r-card);overflow:hidden;background:var(--surface);border:1px solid var(--line);box-shadow:var(--sh-card);position:relative;transition:transform .2s var(--ease),box-shadow .2s}
+.nb::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--cc);z-index:2}
+.nb:active{transform:scale(.985)}
+.nb-b{all:unset;display:flex;flex-direction:column;width:100%;height:100%;cursor:pointer}
+.nb-im{position:relative;display:block;aspect-ratio:16/10;background:#0b0f17;overflow:hidden}
+.nb-im img{width:100%;height:100%;object-fit:cover;display:block}
+.nb-im.map img{object-position:center top}
+.nb-im.map::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,transparent 45%,color-mix(in srgb,var(--cc) 30%,rgba(6,8,12,.8)))}
+.nb-im em{position:absolute;inset-inline-start:12px;bottom:10px;z-index:1;font-style:normal;font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.nb-hot{position:absolute;top:12px;inset-inline-start:10px;z-index:1;font-size:.62rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:#f97316;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.nb-tx{display:flex;flex-direction:column;gap:7px;padding:12px 14px 16px;flex:1}
+.nb-tx strong{font-family:var(--display);font-size:1.12rem;line-height:1.28;font-weight:700;color:var(--text);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.nb-tx small{font-size:.86rem;line-height:1.45;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nb.rd .nb-tx strong{color:var(--muted)}
+.nb .nc-k{font-size:.66rem}
+/* headline cards in the section rows */
+.nh{flex:0 0 min(62%,240px);scroll-snap-align:start;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:var(--surface);border:1px solid var(--line);box-shadow:var(--sh-card);text-decoration:none;color:inherit;transition:transform .2s var(--ease)}
+.nh:active{transform:scale(.98)}
+.nh-im{display:block;aspect-ratio:16/9;background:#0b0f17;overflow:hidden;position:relative}
+.nh-im img{width:100%;height:100%;object-fit:cover;display:block}
+.nh-im.map img{object-position:center top}
+.nh-tx{display:flex;flex-direction:column;gap:5px;padding:10px 12px 12px}
+.nh-k{font-size:.68rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nh-tx b{font-size:.9rem;line-height:1.35;font-weight:700;color:var(--text);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+@media (min-width:720px){.nb{flex-basis:calc(50% - 20px)}.nh{flex-basis:calc(33.3% - 16px)}}
+@media (min-width:1100px){.nb{flex-basis:calc(33.3% - 16px)}.nh{flex-basis:calc(25% - 14px)}}
+/* the hero on phones: the photo or map at full width, text below */
+.tc.nc.hero{margin-bottom:6px}
+/* reading sheet */
+#nrd{position:fixed;inset:0;z-index:950;pointer-events:none}
+#nrd.on{pointer-events:auto}
+.nrd-bg{position:absolute;inset:0;background:rgba(0,0,0,.5);opacity:0;transition:opacity .2s}
+#nrd.on .nrd-bg{opacity:1}
+.nrd-p{position:absolute;left:50%;bottom:0;width:min(720px,100%);max-height:94vh;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);border-radius:22px 22px 0 0;transform:translate(-50%,100%);transition:transform .28s var(--ease);box-shadow:0 -10px 40px rgba(0,0,0,.3)}
+#nrd.on .nrd-p{transform:translate(-50%,0)}
+@media (min-width:900px){.nrd-p{bottom:auto;top:50%;border-radius:22px;max-height:88vh;transform:translate(-50%,-40%);opacity:0;transition:transform .25s var(--ease),opacity .2s}#nrd.on .nrd-p{transform:translate(-50%,-50%);opacity:1}}
+.nrd-x{position:absolute;top:12px;inset-inline-start:12px;z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:1.1rem;cursor:pointer;backdrop-filter:blur(6px)}
+.nrd-im{aspect-ratio:16/9;background:#0b0f17;overflow:hidden;position:relative}
+.nrd-im::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--cc);z-index:2}
+.nrd-im img{width:100%;height:100%;object-fit:cover;display:block}
+.nrd-im.map img{object-position:center top}
+.nrd-tx{padding:16px 20px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+.nrd-tx h2{margin:0;font-family:var(--display);font-size:1.55rem;line-height:1.22;letter-spacing:-.01em}
+.nrd-g{margin:0;font-size:1rem;font-weight:600;color:var(--text);line-height:1.45}
+.nrd-d{margin:0;font-size:.97rem;line-height:1.65;color:var(--text);opacity:.88}
+.nrd-w{padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--gold) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--gold) 35%,var(--line))}
+.nrd-w b{font-size:.82rem}.nrd-w p{margin:6px 0 0;font-size:.92rem;line-height:1.55}
+.nrd-a{display:flex;gap:10px;flex-wrap:wrap}
+.nrd-src,.nrd-sh{font:inherit;font-size:.9rem;font-weight:800;padding:12px 18px;border-radius:999px;min-height:46px;display:inline-flex;align-items:center;cursor:pointer;text-decoration:none}
+.nrd-src{background:var(--gold);color:#111;border:0}
+.nrd-sh{background:var(--surface);color:var(--text);border:1px solid var(--line)}
+.nrd-nav{display:flex;justify-content:space-between;gap:10px;margin-top:6px;padding-top:12px;border-top:1px solid var(--line)}
+.nrd-nav button{font:inherit;font-size:.85rem;font-weight:700;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;min-height:44px}
+html.nrd-open{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.nrd-p,.nrd-bg{transition:none}}
+</style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png?v=2">
 <link rel="icon" href="icons/icon-192.png">
@@ -2026,8 +2107,7 @@ html:not(.ready) main.wrap{display:block!important}
 .otl li.has-im{display:grid;grid-template-columns:minmax(0,1fr) 84px;column-gap:14px;align-items:start}
 .otl li.has-im>*:not(.otl-im){grid-column:1}
 .otl li.has-im .otl-im{grid-column:2;grid-row:1/span 4;width:84px;height:84px;object-fit:cover;border-radius:12px;background:var(--sunk)}
-.otl li.ft.has-im{grid-template-columns:minmax(0,1fr)}
-.otl li.ft.has-im .otl-im{grid-column:1;grid-row:auto;order:-1;width:100%;height:180px;margin:0 0 12px;border-radius:12px}
+
 .otl li.lnk{cursor:pointer}
 .otl li.lnk:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .otl li.lnk p::after{content:" ↗";color:var(--muted);font-size:.8em}
@@ -2294,8 +2374,22 @@ function renderSixty(){
           ${meta(x,hot(x)&&!hero)}<h3>${esc(x.title)}</h3>${gist(x)&&gist(x)!==x.title?`<p class="tc-g">${esc(gist(x))}</p>`:""}</div>
         ${!hero?`<span class="nc-th${img?"":" nc-thm"}"><img src="${img||mp}" alt="" loading="lazy" data-map="${img?mp:""}" onerror="if(this.dataset.map){this.src=this.dataset.map;this.dataset.map='';}else this.parentElement.remove()"></span>`:""}
       </button>${body(x)}</article>`;};
-  html+=(top?card(top,true):"")+(rest.length?`<div class="nc-grid">${rest.map(o=>card(o,false)).join("")}</div>`:"");
-  { const ml=more.filter(h=>tcFilter==="all"||moreOf(h)===tcFilter), show=store.get("tc_more",false)?ml.length:Math.min(ml.length,12);
+  const seenT=new Set(),moreU=more.filter(h=>{const k=tl((h.t&&h.t.en)||h.title);if(seenT.has(k))return false;seenT.add(k);return true;});   // the same headline once
+  const agoS=d=>{const h=Math.round((Date.now()-new Date(d))/36e5);return h<1?L("now","maintenant","الآن"):h<24?`${h} h`:`${Math.round(h/24)} ${L("d","j","ي")}`;};
+  const bcard=({x,k})=>{const c=catOf(x),g=geoOf(x,c),mp=coverOf(g),img=x.img?esc(x.img):"",gs=gist(x);
+    return `<article class="nb${isR(x)?" rd":""}" style="--cc:${catColor(c)}"><button type="button" class="nb-b" data-tc="${k}">
+      <span class="nb-im${img?"":" map"}"><img src="${img||mp}" alt="" loading="${k<4?"eager":"lazy"}" data-map="${img?mp:""}" onerror="if(this.dataset.map){this.src=this.dataset.map;this.dataset.map='';this.parentElement.classList.add('map')}">${img?"":`<em>${esc(geoName(g))}</em>`}${hot(x)?`<b class="nb-hot">${L("High impact","Fort impact","تأثير كبير")}</b>`:""}</span>
+      <span class="nb-tx">${meta(x,false)}<strong>${esc(x.title)}</strong>${gs&&gs!==x.title?`<small>${esc(gs)}</small>`:""}</span></button></article>`;};
+  const hcard=h=>{const c=moreOf(h),g=geoOf(h,c),mp=coverOf(g),img=h.img?esc(h.img):"",ttl=(lang!=="en"&&h.t&&h.t[lang])||h.title;
+    return `<a class="nh" href="${esc(h.url)}" target="_blank" rel="noopener" style="--cc:${catColor(c)}"><span class="nh-im${img?"":" map"}"><img src="${img||mp}" alt="" loading="lazy" data-map="${img?mp:""}" onerror="if(this.dataset.map){this.src=this.dataset.map;this.dataset.map=''}"></span>
+      <span class="nh-tx"><span class="nh-k">${esc(h.source||"")} · ${agoS(h.date)} ${vb(h)}</span><b>${esc(ttl)}</b></span></a>`;};
+  if(tcFilter==="all"){
+    html+=(top?card(top,true):"");
+    if(rest.length)html+=`<section class="nd-sec nd-brief"><div class="nd-hd"><h4>${L("Today's briefing","Le briefing du jour","موجز اليوم")}</h4>${rest.length>1?dkNav():""}</div><div class="nd-row" tabindex="0">${rest.map(bcard).join("")}</div></section>`;
+    const secs=cats.map(c=>[c,moreU.filter(h=>moreOf(h)===c).slice(0,15)]).filter(([,l])=>l.length);
+    html+=secs.map(([c,l])=>`<section class="nd-sec" style="--cc:${catColor(c)}"><div class="nd-hd"><h4><span>${em(c)}</span>${esc(catLabel(c))}<em>${l.length}</em></h4>${l.length>1?dkNav():""}</div><div class="nd-row" tabindex="0">${l.map(hcard).join("")}</div></section>`).join("");
+  } else html+=(top?card(top,true):"")+(rest.length?`<div class="nc-grid">${rest.map(o=>card(o,false)).join("")}</div>`:"");
+  if(tcFilter!=="all"){ const ml=moreU.filter(h=>moreOf(h)===tcFilter), show=store.get("tc_more",false)?ml.length:Math.min(ml.length,12);
     const ago=d=>{const h=Math.round((Date.now()-new Date(d))/36e5);return h<1?L("now","maintenant","الآن"):h<24?`${h} h`:`${Math.round(h/24)} ${L("d","j","ي")}`;};
     if(ml.length)html+=`<h4 class="nc-mh">${L("More headlines","Autres titres","عناوين أخرى")}</h4><div class="tc-more">${ml.slice(0,show).map(h=>`<a class="tm" href="${esc(h.url)}" target="_blank" rel="noopener" style="--cc:${catColor(moreOf(h))}"><span class="tm-k"><i></i>${esc(catLabel(moreOf(h)))} · ${esc(h.source)} · ${ago(h.date)} ${vb(h)}</span><b>${esc((lang!=="en"&&h.t&&h.t[lang])||h.title)}</b></a>`).join("")}
       ${ml.length>show?`<button type="button" class="tm-all" id="tm-all">${L("Show all","Tout afficher","عرض الكل")} (${ml.length-show})</button>`:""}</div>`; }
@@ -2305,7 +2399,31 @@ function renderSixty(){
   if($("#tm-all"))$("#tm-all").onclick=()=>{store.set("tc_more",true);renderSixty();};
   $("#sixty").querySelectorAll("[data-sh]").forEach(b=>b.onclick=async e=>{e.stopPropagation();const u=b.dataset.sh,t=b.dataset.st;
     try{if(navigator.share)await navigator.share({title:t,text:t,url:u});else{await navigator.clipboard.writeText(t+"\n"+u);b.textContent="✓";}}catch(err){}});
-  $("#sixty").querySelectorAll("[data-tc]").forEach(b=>b.onclick=()=>{
+  $("#sixty").querySelectorAll(".nd-sec").forEach(sec=>deck(sec,sec.querySelector(".nd-row"),".nb,.nh"));
+  dkNudge($("#sixty .nd-row"),"nd_nudge");
+  const readOne=k=>{const x=items[k];if(!x)return;NX.read[nxId(x)]=Date.now();store.set("nx_read",NX.read);const ed=edState();ed.seen[k]=1;if(Object.keys(ed.seen).length>=n){ed.done=true;const D=store.get("ed_days",{});D[dayKey(new Date())]=1;store.set("ed_days",D);}edSave(ed);};
+  const sheet=k=>{const x=items[k];if(!x)return;readOne(k);
+    const c=catOf(x),g=geoOf(x,c),mp=coverOf(g),img=x.img?esc(x.img):"";let v=document.getElementById("nrd");if(!v){v=document.createElement("div");v.id="nrd";document.body.appendChild(v);}
+    const close=()=>{v.classList.remove("on");H0.classList.remove("nrd-open");document.removeEventListener("keydown",kd);setTimeout(()=>{v.innerHTML="";},220);$("#sixty").querySelectorAll(`[data-tc="${k}"]`).forEach(b=>b.closest(".nb,.tc")?.classList.add("rd"));};
+    const kd=e=>{if(e.key==="Escape")close();else if(e.key==="ArrowRight"||e.key==="ArrowLeft"){const d=(e.key==="ArrowRight")!==(document.documentElement.dir==="rtl")?1:-1,j=k+d;if(items[j]){v.innerHTML="";document.removeEventListener("keydown",kd);sheet(j);}}};
+    const H0=document.documentElement;
+    v.innerHTML=`<div class="nrd-bg" data-x></div><article class="nrd-p" role="dialog" aria-modal="true" aria-label="${esc(x.title)}" style="--cc:${catColor(c)}">
+      <button type="button" class="nrd-x" data-x aria-label="${L("Close","Fermer","إغلاق")}">✕</button>
+      <div class="nrd-im${img?"":" map"}"><img src="${img||mp}" alt="" data-map="${img?mp:""}" onerror="if(this.dataset.map){this.src=this.dataset.map;this.dataset.map=''}"></div>
+      <div class="nrd-tx">${meta(x,hot(x))}<h2>${esc(x.title)}</h2>${gist(x)&&gist(x)!==x.title?`<p class="nrd-g">${esc(gist(x))}</p>`:""}
+        <p class="nrd-d">${esc(x.detail||"")}</p>
+        ${x.impact?`<div class="nrd-w"><b>💡 ${L("Why it matters to you","Pourquoi c'est important pour vous","لماذا يهمك")}</b><p>${esc(String(x.impact).replace(/^\s*(?:impact[^:]{0,30}|الأثر|التأثير)\s*[:：]\s*/i,""))}</p></div>`:""}
+        <div class="nrd-a">${x.url?`<a class="nrd-src" href="${esc(x.url)}" target="_blank" rel="noopener">${L("Read the full article","Lire l'article complet","اقرأ المقال كاملاً")} ↗</a>`:""}<button type="button" class="nrd-sh">${L("Share","Partager","مشاركة")} ⤴</button></div>
+        <div class="nrd-nav">${items[k-1]?`<button type="button" data-j="${k-1}">‹ ${L("Previous","Précédent","السابق")}</button>`:"<span></span>"}${items[k+1]?`<button type="button" data-j="${k+1}">${L("Next","Suivant","التالي")} ›</button>`:""}</div></div></article>`;
+    v.querySelectorAll("[data-x]").forEach(b=>b.onclick=close);
+    v.querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>{document.removeEventListener("keydown",kd);$("#sixty").querySelectorAll(`[data-tc="${k}"]`).forEach(b=>b.closest(".nb,.tc")?.classList.add("rd"));sheet(+b.dataset.j);});
+    v.querySelector(".nrd-sh").onclick=async()=>{try{if(navigator.share)await navigator.share({title:x.title,text:x.title,url:x.url});else{await navigator.clipboard.writeText(x.title+"\n"+(x.url||""));v.querySelector(".nrd-sh").textContent="✓";}}catch(e){}};
+    // swipe down on the photo closes it
+    let y0=null;const p=v.querySelector(".nrd-p");p.addEventListener("touchstart",e=>{y0=p.scrollTop<=0?e.touches[0].clientY:null;},{passive:true});p.addEventListener("touchend",e=>{if(y0!=null&&e.changedTouches[0].clientY-y0>110)close();y0=null;},{passive:true});
+    document.addEventListener("keydown",kd);requestAnimationFrame(()=>{v.classList.add("on");H0.classList.add("nrd-open");p.scrollTop=0;});
+    renderHeroLite();};
+  $("#sixty").querySelectorAll("[data-tc]").forEach(b=>b.onclick=e=>{const dk=b.closest(".nd-row");if(dk&&dk._moved)return;sheet(+b.dataset.tc);});
+  if(false)$("#sixty").querySelectorAll("[data-tc]").forEach(b=>b.onclick=()=>{
     const art=b.parentElement,open=!art.classList.contains("open");
     $("#sixty").querySelectorAll(".tc.open").forEach(o=>{if(o!==art){o.classList.remove("open");o.querySelector(".tc-h").setAttribute("aria-expanded","false");}});
     art.classList.toggle("open",open);b.setAttribute("aria-expanded",String(open));
@@ -2939,21 +3057,27 @@ function renderDecide(){
   const st=(name,id,val,txt,lv)=>({name,id,val,txt,lv});
   const m1=id=>{const m=M(id);if(!m)return null;const h=m.hist||{};if(isFinite(h.m1))return h.m1;const a=agoVal(m,30);return a?(m.value/a-1)*100:null;};
   const lvl=(x,a,b)=>x==null?"g":x>=b?"r":x>=a?"a":x<=-a?"e":"g";
-  const oils=["palmoil","soyoil","sunoil"].map(m1).filter(x=>x!=null),oil=oils.length?oils.reduce((a,b)=>a+b,0)/oils.length:null;
-  const pet=["pet_fea","pet_cn","pet_eu"].map(id=>{const m=M(id);return m&&isFinite(m.change_pct)?m.change_pct:null;}).filter(x=>x!=null),petw=pet.length?pet.reduce((a,b)=>a+b,0)/pet.length:null;
+  // a group is only summed up when its parts move the same way; otherwise it is "Mixed" and each part shows its own move
+  const grp=parts=>{const P=parts.filter(p=>p.v!=null&&isFinite(p.v));if(!P.length)return{v:null,P,mixed:false};
+    const up=P.filter(p=>p.v>0.3).length,dn=P.filter(p=>p.v<-0.3).length,mixed=up>0&&dn>0;
+    const worst=P.reduce((a,b)=>Math.abs(b.v)>Math.abs(a.v)?b:a);return{v:mixed?null:(up?Math.max(...P.map(p=>p.v)):dn?Math.min(...P.map(p=>p.v)):worst.v),P,mixed,lo:Math.min(...P.map(p=>p.v)),hi:Math.max(...P.map(p=>p.v))};};
+  const OG=grp([[L("Palm","Palme","النخيل"),"palmoil"],[L("Soy","Soja","الصويا"),"soyoil"],[L("Sunflower","Tournesol","دوار الشمس"),"sunoil"]].map(([n,id])=>({n,id,v:m1(id)})));
+  const PG=grp([[L("Far East","Extrême-Orient","الشرق الأقصى"),"pet_fea"],[L("China","Chine","الصين"),"pet_cn"],[L("Europe","Europe","أوروبا"),"pet_eu"]].map(([n,id])=>{const m=M(id);return{n,id,v:m&&isFinite(m.change_pct)?m.change_pct:null};}));
+  const oil=OG.v,petw=PG.v;
   const tiao=(B.static_rates||[]).find(r=>r.id==="beac"),timp=(B.static_rates||[]).find(r=>r.id==="beac_timp"),spread=tiao&&timp?timp.value-tiao.value:null;
   const R=[
     st(L("Dollar payments","Paiements en dollars","المدفوعات بالدولار"),"usdxaf",u1,u1==null?"":`USD/XAF ${pc(u1)} ${L("in a month","sur un mois","خلال شهر")}`,lvl(u1,0.8,1.8)),
-    st(L("Edible oils","Huiles alimentaires","الزيوت الغذائية"),"palmoil",oil,oil==null?"":`${L("average","moyenne","المتوسط")} ${pc(oil)} ${L("in a month","sur un mois","خلال شهر")}`,lvl(oil,2,5)),
-    st(L("PET resin","Résine PET","راتنج PET"),"pet_fea",petw,petw==null?"":`${pc(petw)} ${L("latest week","dernière semaine","آخر أسبوع")}`,lvl(petw,1,3)),
+    {...st(L("Edible oils","Huiles alimentaires","الزيوت الغذائية"),"palmoil",oil,"",OG.mixed?"m":lvl(oil,2,5)),G:OG},
+    {...st(L("PET resin","Résine PET","راتنج PET"),"pet_fea",petw,"",PG.mixed?"m":lvl(petw,1,3)),G:PG},
     st(L("Oil & freight","Pétrole & fret","النفط والشحن"),"brent",m1("brent"),`Brent ${pc(m1("brent"))} ${L("in a month","sur un mois","خلال شهر")}`,lvl(m1("brent"),3,8)),
     st(L("CFA bank liquidity","Liquidité bancaire CEMAC","السيولة المصرفية"),null,spread,spread==null?"":`${L("interbank","interbancaire","بين البنوك")} ${timp.value}% vs BEAC ${tiao.value}%`,spread==null?"g":spread>1?"a":"g")];
-  const LV={r:L("Rising cost","Coût en hausse","تكلفة مرتفعة"),a:L("Watch","À surveiller","للمتابعة"),g:L("Stable","Stable","مستقر"),e:L("Easing","En baisse","تراجع")};
-  const RV=[pc(u1),pc(oil),pc(petw),pc(m1("brent")),spread==null?"–":`+${spread.toFixed(1)} pt`];
-  const RC=[`USD/XAF · ${L("1 month","1 mois","شهر")}`,`${L("palm, soy, sunflower · 1 month","palme, soja, tournesol · 1 mois","النخيل والصويا ودوار الشمس · شهر")}`,`PET · ${L("latest week","dernière semaine","آخر أسبوع")}`,`Brent · ${L("1 month","1 mois","شهر")}`,tiao&&timp?`TIMP ${timp.value}% · TIAO ${tiao.value}%`:""];
-  const IC={r:"▲",a:"!",g:"–",e:"▼"},ORD={r:0,a:1,e:2,g:3};
+  const LV={r:L("Rising cost","Coût en hausse","تكلفة مرتفعة"),a:L("Watch","À surveiller","للمتابعة"),g:L("Stable","Stable","مستقر"),e:L("Easing","En baisse","تراجع"),m:L("Mixed","Contrasté","متباين")};
+  const gv=G=>G.mixed?`${pc(G.lo)} / ${pc(G.hi)}`:pc(G.v);
+  const RV=[pc(u1),gv(OG),gv(PG),pc(m1("brent")),spread==null?"–":`+${spread.toFixed(1)} pt`];
+  const RC=[`USD/XAF · ${L("1 month","1 mois","شهر")}`,`${L("1 month","1 mois","شهر")}`,`PET · ${L("latest week","dernière semaine","آخر أسبوع")}`,`Brent · ${L("1 month","1 mois","شهر")}`,tiao&&timp?`TIMP ${timp.value}% · TIAO ${tiao.value}%`:""];
+  const IC={r:"▲",a:"!",g:"–",e:"▼",m:"⇅"},ORD={r:0,m:1,a:2,e:3,g:4};
   const RR=R.map((r,k)=>({...r,v:RV[k],c:RC[k]})).sort((a,b)=>ORD[a.lv]-ORD[b.lv]);
-  const radar=`<div class="rr"><div class="rr-h">${L("Risk radar","Radar des risques","رادار المخاطر")}<small>${L("where cost pressure sits today","où se situe la pression sur vos coûts","أين يتركز ضغط التكاليف اليوم")}</small></div><div class="rr-g">${RR.map(r=>`<${r.id?`a href="#markets" data-dcm="${r.id}"`:"div"} class="rr-t ${r.lv}"><span class="rr-ic" aria-hidden="true">${IC[r.lv]}</span><span class="rr-m"><b>${esc(r.name)}</b><small>${esc(r.c)}</small></span><span class="rr-v"><strong>${esc(r.v)}</strong><em>${LV[r.lv]}</em></span></${r.id?"a":"div"}>`).join("")}</div></div>`;
+  const radar=`<div class="rr"><div class="rr-h">${L("Risk radar","Radar des risques","رادار المخاطر")}<small>${L("where cost pressure sits today","où se situe la pression sur vos coûts","أين يتركز ضغط التكاليف اليوم")}</small></div><div class="rr-g">${RR.map(r=>`<${r.id?`a href="#markets" data-dcm="${r.id}"`:"div"} class="rr-t ${r.lv}"><span class="rr-ic" aria-hidden="true">${IC[r.lv]}</span><span class="rr-m"><b>${esc(r.name)}</b>${r.G&&r.G.P.length>1?`<span class="rr-cps">${r.G.P.map(p=>`<span class="rr-cp ${p.v>0.3?"up":p.v<-0.3?"dn":"fl"}">${esc(p.n)} ${p.v>0.3?"▲":p.v<-0.3?"▼":"■"}${Math.abs(p.v).toFixed(1)}%</span>`).join("")}</span><small>${esc(r.c)}</small>`:`<small>${esc(r.c)}</small>`}</span><span class="rr-v"><strong>${esc(r.v)}</strong><em>${LV[r.lv]}</em></span></${r.id?"a":"div"}>`).join("")}</div></div>`;
   const PB=window.__PB||null,upd=PB&&PB.at?new Date(PB.at).toLocaleString(lang==="fr"?"fr-FR":"en-GB",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"";
   el.innerHTML=`<header class="pb-hd"><h2>${L("Playbook","Plan d'action","خطة العمل")}</h2><p>${L("What to buy, hold, negotiate and watch: procurement and finance calls from today's markets.","Quoi acheter, attendre, négocier et surveiller : les décisions achats et finance à partir des marchés du jour.","ماذا نشتري وننتظر ونفاوض ونراقب: قرارات المشتريات والمالية من أسواق اليوم.")}</p>${upd?`<span class="pb-up">${L("Updated","Mis à jour","تحديث")} ${esc(upd)}${PB.asof?` · ${L("data","données","البيانات")}: ${esc(PB.asof)}`:""}</span>`:""}</header>
   ${PB&&PB.take?`<div class="pb-call"><small>${L("The call this week","La décision de la semaine","قرار هذا الأسبوع")}</small><p>${esc(PB.take)}</p><button type="button" id="mm-copy" class="pb-copy">${L("Copy for WhatsApp","Copier pour WhatsApp","نسخ لواتساب")}</button></div>`:""}
