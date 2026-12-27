@@ -1126,6 +1126,10 @@ try {
     if (L.length >= 3 && (!m.long || L.length > m.long.length)) m.long = L.slice(-260);   // the daily log (incl. Trading Economics backfill) when it is longer
     if (L.length >= 60 && m.hist && m.hist.vol_ann == null) { const hs = histStats(L); for (const k of Object.keys(hs)) if (m.hist[k] == null) m.hist[k] = hs[k]; }
   }
+  // USD/XAF is EUR/USD mirrored (the franc is fixed to the euro): fill its missing 1W/1M/3M from EUR/USD so the tile,
+  // the arrow and the explanation all describe the same move
+  { const ux = brief.markets.find(m => m.id === "usdxaf"), eu = brief.markets.find(m => m.id === "eurusd");
+    if (ux && eu && eu.hist) { ux.hist = ux.hist || {}; for (const k of ["w1", "m1", "m3"]) if (eu.hist[k] != null && (ux.hist[k] == null || k !== "w1")) ux.hist[k] = +((1 / (1 + eu.hist[k] / 100) - 1) * 100).toFixed(1); } }
   await fs.writeFile(HF, JSON.stringify(HJ));
 } catch (e) { log.push("history: " + e.message); }
 /* Market drivers and outlooks are written by scripts/drivers.mjs (own step); keep the last ones meanwhile */

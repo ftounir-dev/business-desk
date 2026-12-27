@@ -2731,7 +2731,7 @@ function renderDecide(){
   const conv=()=>{const a=+$("#cv-a").value||0,c=$("#cv-c").value,x=c==="XAF"?a:c==="EUR"?a*eur:a*usd;store.set("cv_a",a);store.set("cv_c",c);
     $("#cv-o").innerHTML=["XAF","EUR","USD"].filter(k=>k!==c).map(k=>`<div><small>${k}</small><b class="mono">${nf(k==="XAF"?x:k==="EUR"?x/eur:x/usd,k==="XAF"?0:2)}</b></div>`).join("");};
   $("#cv-a").oninput=conv;$("#cv-c").onchange=conv;conv();
-  el.querySelectorAll("[data-dcm]").forEach(a=>a.onclick=()=>{open=a.dataset.dcm;setTimeout(()=>{renderMarkets();const r=document.querySelector(`[data-m="${CSS.escape(open)}"]`);if(r)scrollTo({top:r.getBoundingClientRect().top+scrollY-(document.querySelector("header")?.offsetHeight||0)-60,behavior:"smooth"});},80);});
+  el.querySelectorAll("[data-dcm]").forEach(a=>a.onclick=e=>{e.preventDefault();open=a.dataset.dcm;window.__mkDir=0;renderMarkets();});
 }
 function renderRead(){ // v41: one pick, a short list, a weekly goal
   const R=B.read,fr=lang==="fr",ar=lang==="ar",L=(e,f,a)=>ar?a:fr?f:e;$("#aotd").innerHTML="";$("#more").innerHTML="";
@@ -2903,8 +2903,8 @@ function mkExplain(m){
     const cf=String(x.conf||"").toLowerCase();
     return`<div class="ol-b ${cls}"><div class="ol-top"><small>${lab}</small><span class="ol-cf ${cf}">${L("Confidence","Confiance","الثقة")}: ${esc(({high:L("high","élevée","عالية"),medium:L("medium","moyenne","متوسطة"),low:L("low","faible","منخفضة")})[String(x.conf||"").toLowerCase()]||x.conf||"–")}</span></div><div class="ol-d"><i>${arrow(x.dir)}</i><b>${dl(x.dir)}</b></div>${base!=null?`<div class="ol-base"><span>${L("Most likely price","Prix le plus probable","السعر الأرجح")}</span><b>${F(base)} <small>${esc(m.unit||"")}</small>${isFinite(m.value)&&m.value?` <em class="${base>=m.value?"up":"dn"}">${base>=m.value?"+":""}${((base/m.value-1)*100).toFixed(1)}% ${L("vs today","vs aujourd'hui","مقارنة باليوم")}</em>`:""}</b></div>`:""}${bar}<p>${esc(x.why||"")}</p></div>`;};
   return`<div class="xpl">
-    <div class="xm ${big>0.05?"up":big<-0.05?"dn":"fl"}">
-      ${mv?`<div class="xm-h">${big>0.05?"▲":big<-0.05?"▼":"●"} ${esc(mv)}</div>`:""}
+    <div class="xm ${/^\s*(up|rose|higher|en hausse|hausse)/i.test(mv||"")?"up":/^\s*(down|fell|lower|en baisse|baisse)/i.test(mv||"")?"dn":big>0.05?"up":big<-0.05?"dn":"fl"}">
+      ${mv?`<div class="xm-h">${/^\s*(up|rose|higher|en hausse|hausse)/i.test(mv)?"▲":/^\s*(down|fell|lower|en baisse|baisse)/i.test(mv)?"▼":big>0.05?"▲":big<-0.05?"▼":"●"} ${esc(mv)}</div>`:""}
       ${hz.length?`<div class="xm-z">${hz.map(([k,x])=>`<div><small>${k}</small>${pc(x)}</div>`).join("")}</div>`:""}
       ${pos!=null?`<div class="xm-r"><small>${rl}</small><div class="xm-bar"><i style="left:${pos}%"></i></div><div class="xm-lh"><span>${F(lo)}</span><span>${F(hi)}</span></div></div>`:""}
     </div>
