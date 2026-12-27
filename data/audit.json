@@ -1,6 +1,42 @@
 {
  "runs": [
   {
+   "at": "2026-12-27T07:14:10.874Z",
+   "mode": "rules+ai",
+   "findings": [
+    {
+     "id": "silver",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Silver is experiencing its worst year since 1981, highlighting significant broader structural pressures despite recent monthly gains."
+    },
+    {
+     "id": "sunoil",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Argentina increasingly replaces the Black Sea as a top supplier for key import markets like India, altering global trade flows."
+    },
+    {
+     "id": "soyoil",
+     "rule": "not verified: only www.stonex.com (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Soybean oil futures increasingly follow crude oil market dynamics due to biofuel demand links."
+    },
+    {
+     "id": "soyoil",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Pre-holiday positioning and slight session gains in the broader soy complex supported prices."
+    },
+    {
+     "id": "cocoa",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "High cocoa costs continue to squeeze chocolate manufacturers' profit margins and drive up retail prices for shoppers."
+    }
+   ]
+  },
+  {
    "at": "2026-12-26T22:31:47.442Z",
    "mode": "rules+ai",
    "findings": []
