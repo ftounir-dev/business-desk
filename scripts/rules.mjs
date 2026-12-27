@@ -24,6 +24,10 @@ export function assetHeadlineOk(id, title, cat) {
 
 /* ---------- News sections: what each section must be about, and what never belongs ---------- */
 export const SECTION = {
+  freight: {
+    must: /\b(freight|fret|shipping|shipper\w*|container\w*|conteneur\w*|teu|feu|port|ports|terminal\w*|harbou?r|maritime|vessel\w*|navires?|carriers?|maersk|msc|cma ?cgm|hapag|cosco|evergreen|one line|bunker\w*|vlsfo|suez|red sea|mer rouge|cape of good hope|surcharges?|drewry|freightos|scfi|wci|baltic|pointe-noire|douala|lomé|abidjan|tema|lagos|apapa|logisti\w*|transit|dock\w*|congestion)\b/i,
+    exclude: /\b(football|soccer|cruise|croisière|yacht|airport|aéroport|port wine|porto|passport|passeport|report\w*|support|import tax holiday)\b/i
+  },
   bev: {
     must: /\b(beverages?|drinks?|soft[- ]drinks?|carbonated|bottl\w*|brewer\w*|brewery|breweries|beer|bière|brasserie\w*|juices?|jus|mineral water|eau minérale|bottled water|energy drinks?|malt|soda|boissons?|PET|rPET|preforms?|packag\w*|emballage\w*|plastics?|plastiques?|resin|résine|polymers?|aluminium cans?|aluminum cans?|canettes?|cans\b|closures?|bouchons?|labels?|coca-cola|pepsi\w*|heineken|diageo|castel|ab inbev|carlsberg|nestl[ée]|danone|red bull|monster beverage|bralima|brasco|sabc|guinness|concentrates?|flavou?rs?|sweeteners?|sugar (futures|exports?|production|output|market|mills?|industry)|raw sugar|white sugar|sucre (brut|blanc)|ice futures|deposit return|extended producer responsibility|EPR\b|single-use plastic)\b/i,
     exclude: /\b(chip brewer|callaway|golf\w*|skin ?care|cosmetics?|beauty|perfumes?|fragrances?|make-?up|personal care|pharma\w*|medical packaging|tomato\w*|onions?|vegetables?|kabul|weekly inflation|per kg|\/kg|rupees?|\brs\.?\s?\d|retail prices?|kirana|daily market price|farmers?[- ]mill|sugarcane price|cane price|crushing season row|price hike: no relief|stock|shares?|price today|live price|market cap|price target|lifts target|top pick|outperform|underperform|downgrade[sd]?|upgrade[sd]?|analyst rating|buy rating|dividend stock)\b/i

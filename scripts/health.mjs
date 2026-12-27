@@ -34,12 +34,12 @@ for (const m of B.markets || []) {
 }
 // references
 for (const r of B.static_rates || []) {
-  const a = ageD(r.date), lim = /^beac/.test(r.id) ? 60 : /^rpet/.test(r.id) ? 200 : 45;
+  const a = ageD(r.date), lim = /^beac/.test(r.id) ? 60 : /^rpet/.test(r.id) ? 200 : r.group === "freight" ? 10 : 45;
   if (a > lim) add("medium", "ref:" + r.id, `reference is ${Math.round(a)} days old (${r.date})`, "analyst desk: look for a newer public figure");
 }
 // news
 const cats = (B.categories || []).map(c => c.id), N = B.news || [];
-for (const c of cats) { const win = ["lebanon", "bev", "cfo"].includes(c) ? 96 : 48, n = N.filter(x => x.cat === c && ageH(x.date) <= win).length; if (n < 3) add(n === 0 ? "high" : "medium", "news:" + c, `only ${n} stories in the last ${win} h`, "widen the section's queries in config.json"); }
+for (const c of cats) { const win = ["lebanon", "bev", "cfo", "freight"].includes(c) ? 96 : 48, n = N.filter(x => x.cat === c && ageH(x.date) <= win).length; if (n < 3) add(n === 0 ? "high" : "medium", "news:" + c, `only ${n} stories in the last ${win} h`, "widen the section's queries in config.json"); }
 const S = B.summary || {};
 if ((S.en || []).length < 5) add("high", "edition", `edition has ${(S.en || []).length} stories`, "update.mjs summary");
 for (const lg of ["fr", "ar"]) if ((S[lg] || []).length !== (S.en || []).length) add("medium", "edition", `${lg} edition has ${(S[lg] || []).length} stories vs ${(S.en || []).length} in English`, "translation pass");

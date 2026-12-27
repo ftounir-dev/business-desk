@@ -439,6 +439,54 @@
       "note": "Latest public rPET flake figure: OPIS assessment at end-June 2026, as reported by post-consumer.eu.",
       "source": "OPIS via post-consumer.eu",
       "url": "https://post-consumer.eu/what-is-rpet/"
+    },
+    {
+      "id": "fr_wci",
+      "group": "freight",
+      "name": "Container freight · World Container Index",
+      "value": 4609,
+      "unit": "USD/FEU",
+      "dp": 0,
+      "date": "2026-12-17",
+      "historical": true,
+      "note": "Drewry World Container Index composite: average spot rate for a 40-ft container on 8 main East–West routes. Up 6% on the week to its highest since July 2026 (assessment of 17 Dec 2026).",
+      "source": "Drewry WCI via Container News",
+      "url": "https://container-news.com/asia-europe-freight-rates-surge-as-global-benchmarks-extend-gains/",
+      "period": "17 Dec 2026",
+      "change_pct": 6.0,
+      "freq": "weekly"
+    },
+    {
+      "id": "fr_cn_eu",
+      "group": "freight",
+      "name": "Container · Shanghai → Rotterdam",
+      "value": 4869,
+      "unit": "USD/FEU",
+      "dp": 0,
+      "date": "2026-12-17",
+      "historical": true,
+      "note": "Drewry WCI Shanghai–Rotterdam spot rate for a 40-ft container, the Asia–Europe benchmark that also sets the tone for Asia–West Africa services. Up 15% on the week after carrier surcharges (17 Dec 2026).",
+      "source": "Drewry WCI via Container News",
+      "url": "https://container-news.com/asia-europe-freight-rates-surge-as-global-benchmarks-extend-gains/",
+      "period": "17 Dec 2026",
+      "change_pct": 15.0,
+      "freq": "weekly"
+    },
+    {
+      "id": "fr_bunker",
+      "group": "freight",
+      "name": "Bunker fuel · VLSFO Singapore",
+      "value": 788,
+      "unit": "USD/t",
+      "dp": 0,
+      "date": "2026-12-22",
+      "historical": true,
+      "note": "Very-low-sulphur fuel oil at Singapore, the main ship fuel; carriers pass it on through bunker surcharges. December average to 22 Dec: 788 USD/t, against 848 in November and 926 in October.",
+      "source": "ENGINE bunker market update",
+      "url": "https://engine.online/news/east-of-suez-market-update-22-dec-85e6",
+      "period": "Dec 2026 average to 22 Dec",
+      "change_pct": -7.1,
+      "freq": "avg"
     }
   ],
   "news": [
@@ -708,6 +756,49 @@
           "q": "technologie OR \"intelligence artificielle\" OR numérique OR fintech Afrique",
           "hl": "fr",
           "gl": "CI"
+        }
+      ]
+    },
+    {
+      "cat": "freight",
+      "label_en": "Freight & ports",
+      "label_fr": "Fret & ports",
+      "label_ar": "الشحن والموانئ",
+      "queries": [
+        {
+          "q": "\"Pointe-Noire\" port OR \"Port Autonome de Pointe-Noire\" OR \"Congo Terminal\"",
+          "hl": "fr",
+          "gl": "CG"
+        },
+        {
+          "q": "\"Pointe-Noire\" port OR shipping OR container OR terminal",
+          "hl": "en",
+          "gl": "GB"
+        },
+        {
+          "q": "container freight rates OR \"World Container Index\" OR Drewry OR Freightos OR SCFI",
+          "hl": "en",
+          "gl": "GB"
+        },
+        {
+          "q": "shipping surcharge OR \"bunker surcharge\" OR \"peak season surcharge\" West Africa OR Maersk OR MSC OR \"CMA CGM\"",
+          "hl": "en",
+          "gl": "GB"
+        },
+        {
+          "q": "\"Red Sea\" shipping OR \"Suez Canal\" OR \"Cape of Good Hope\" container lines",
+          "hl": "en",
+          "gl": "GB"
+        },
+        {
+          "q": "fret maritime OR conteneurs OR surcharge OR port Afrique centrale OR Douala OR \"Pointe-Noire\"",
+          "hl": "fr",
+          "gl": "CM"
+        },
+        {
+          "q": "bunker fuel prices VLSFO OR \"marine fuel\"",
+          "hl": "en",
+          "gl": "SG"
         }
       ]
     }
