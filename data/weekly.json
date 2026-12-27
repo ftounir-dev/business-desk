@@ -1,0 +1,101 @@
+{
+ "at": "2026-12-27T23:33:13.655Z",
+ "counts": {
+  "high": 0,
+  "medium": 8,
+  "low": 0
+ },
+ "checks": "66 passed, 0 failed",
+ "reliability": {
+  "pages build and deployment": {
+   "runs": 819,
+   "failed": 0,
+   "fail_pct": 0,
+   "median_min": 0.8,
+   "max_min": 5.9,
+   "longest_gap_h": 6.5
+  },
+  "Update Business Desk": {
+   "runs": 117,
+   "failed": 2,
+   "fail_pct": 1.7,
+   "median_min": 9.4,
+   "max_min": 38,
+   "longest_gap_h": 8.6
+  },
+  "Market prices (continuous)": {
+   "runs": 31,
+   "failed": 0,
+   "fail_pct": 0,
+   "median_min": 315,
+   "max_min": 468.4,
+   "longest_gap_h": 5.9
+  },
+  "Video trial": {
+   "runs": 32,
+   "failed": 1,
+   "fail_pct": 3.1,
+   "median_min": 3.1,
+   "max_min": 6,
+   "longest_gap_h": 18.1
+  },
+  "Market prices (every 15 minutes)": {
+   "runs": 1,
+   "failed": 0,
+   "fail_pct": 0,
+   "median_min": 0.3,
+   "max_min": 0.3,
+   "longest_gap_h": 0
+  }
+ },
+ "findings": [
+  {
+   "sev": "medium",
+   "area": "settings",
+   "what": "reference rpet_eu_fgp dated 2026-06-30 (over 4 months)",
+   "fix": "analyst desk refresh"
+  },
+  {
+   "sev": "medium",
+   "area": "settings",
+   "what": "reference rpet_eu_flake dated 2026-06-30 (over 4 months)",
+   "fix": "analyst desk refresh"
+  },
+  {
+   "sev": "medium",
+   "area": "health",
+   "what": "pet_fea: price is 12 days old (2026-12-16)",
+   "fix": "check the source"
+  },
+  {
+   "sev": "medium",
+   "area": "health",
+   "what": "ref:fr_wci: reference is 11 days old (2026-12-17)",
+   "fix": "analyst desk: look for a newer public figure"
+  },
+  {
+   "sev": "medium",
+   "area": "health",
+   "what": "ref:fr_cn_eu: reference is 11 days old (2026-12-17)",
+   "fix": "analyst desk: look for a newer public figure"
+  },
+  {
+   "sev": "medium",
+   "area": "reliability",
+   "what": "Update Business Desk: 2 failed run(s) this week",
+   "fix": "read the failed runs' logs"
+  },
+  {
+   "sev": "medium",
+   "area": "reliability",
+   "what": "Update Business Desk: a 8.6 h gap without runs",
+   "fix": "check the schedule and the on-time kick task"
+  },
+  {
+   "sev": "medium",
+   "area": "reliability",
+   "what": "Video trial: 1 failed run(s) this week",
+   "fix": "read the failed runs' logs"
+  }
+ ]
+}
