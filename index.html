@@ -2379,6 +2379,26 @@ html.nrd-open{overflow:hidden}
 #v-decide .tm-bar{height:6px;margin:6px 0 2px}
 #v-decide .tm-dot{width:12px;height:12px}
 #v-decide .tm-ax span:nth-child(2){color:var(--text);font-weight:600}
+
+/* Timing scale: three plain zones and one pin */
+#v-decide .tm-scale{grid-column:1/-1;position:relative;display:grid;grid-template-columns:25fr 50fr 25fr;height:22px;margin:8px 0 2px;border-radius:8px;overflow:visible}
+#v-decide .tm-scale .z{display:grid;place-items:center;font-size:.6rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+#v-decide .tm-scale .z.c{background:rgba(29,122,76,.16);color:#1d7a4c;border-start-start-radius:8px;border-end-start-radius:8px}
+#v-decide .tm-scale .z.f{background:var(--sunk);color:var(--muted)}
+#v-decide .tm-scale .z.d{background:rgba(194,65,12,.15);color:#c2410c;border-start-end-radius:8px;border-end-end-radius:8px}
+#v-decide .tm-pin{position:absolute;top:-5px;bottom:-5px;width:4px;border-radius:2px;background:var(--text);transform:translateX(-50%);box-shadow:0 0 0 2px var(--surface)}
+[dir=rtl] #v-decide .tm-pin{transform:translateX(50%)}
+#v-decide .tm-pin::before{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;border-radius:50%;background:var(--text);transform:translateX(-50%);box-shadow:0 0 0 2px var(--surface)}
+#v-decide .tm-pin.c,#v-decide .tm-pin.c::before{background:#1d7a4c}
+#v-decide .tm-pin.d,#v-decide .tm-pin.d::before{background:#c2410c}
+#v-decide .tm-ax{font-family:inherit!important;font-size:.7rem!important;margin-top:4px}
+#v-decide .tm-ax b{font-family:var(--mono);color:var(--text);font-weight:600}
+#v-decide .tm-ax span:nth-child(2){color:var(--muted)!important;font-weight:400!important}
+#v-decide .tm-f{font-size:.74rem;line-height:1.4}
+:root[data-theme="dark"] #v-decide .tm-scale .z.c{color:#4ade80;background:rgba(74,222,128,.14)}
+:root[data-theme="dark"] #v-decide .tm-scale .z.d{color:#fb923c;background:rgba(251,146,60,.14)}
+:root[data-theme="dark"] #v-decide .tm-pin.c,:root[data-theme="dark"] #v-decide .tm-pin.c::before{background:#4ade80}
+:root[data-theme="dark"] #v-decide .tm-pin.d,:root[data-theme="dark"] #v-decide .tm-pin.d::before{background:#fb923c}
 </style>
 </head>
 <body>
@@ -3317,9 +3337,10 @@ function renderTiming(el){
   const row=r=>{const [k,t]=lab(r);return`<a class="tm-r" href="#markets" data-dcm="${r.id}">
     <div class="tm-t"><b>${esc(r.name)}</b><span class="tm-l ${k}">${t}</span></div>
     <div class="tm-p"><strong>${nf(r.now)}</strong> <small>${esc(r.unit)}</small></div>
-    <div class="tm-bar" aria-hidden="true"><i class="tm-avg" style="inset-inline-start:${Math.max(0,Math.min(100,(r.avg-r.lo)/((r.hi-r.lo)||1)*100))}%"></i><i class="tm-dot ${k}" style="inset-inline-start:${Math.max(0,Math.min(100,r.pos))}%"></i></div>
-    <div class="tm-ax"><span>${nf(r.lo)}</span><span>${r.rank<1?L("12-month low","plus bas 12 mois","أدنى 12 شهراً"):r.rank>=99?L("12-month high","plus haut 12 mois","أعلى 12 شهراً"):r.rank>=50?L(`dearer than ${Math.round(r.rank)}% of days`,`plus cher que ${Math.round(r.rank)} % des jours`,`أغلى من ${Math.round(r.rank)}% من الأيام`):L(`cheaper than ${Math.round(100-r.rank)}% of days`,`moins cher que ${Math.round(100-r.rank)} % des jours`,`أرخص من ${Math.round(100-r.rank)}% من الأيام`)}</span><span>${nf(r.hi)}</span></div>
-    <div class="tm-f">${L("vs 1-year average","vs moyenne 1 an","مقابل متوسط سنة")} <b>${pc(r.vsAvg)}</b> · ${L("1 month","1 mois","شهر")} <b>${pc(r.m1)}</b></div></a>`;};
+    <div class="tm-scale" role="img" aria-label="${esc(t)}"><span class="z c">${L("Cheap","Bas","منخفض")}</span><span class="z f">${L("Normal","Normal","عادي")}</span><span class="z d">${L("Expensive","Cher","مرتفع")}</span><i class="tm-pin ${k}" style="inset-inline-start:${Math.max(1.5,Math.min(98.5,r.rank))}%"></i></div>
+    <div class="tm-ax"><span>${L("Low","Bas","أدنى")} <b>${nf(r.lo)}</b></span><span>${L("Avg","Moy.","متوسط")} <b>${nf(r.avg)}</b></span><span>${L("High","Haut","أعلى")} <b>${nf(r.hi)}</b></span></div>
+    <div class="tm-f">${r.rank<1?L("Lowest in 12 months","Plus bas sur 12 mois","الأدنى في 12 شهراً"):r.rank>=99?L("Highest in 12 months","Plus haut sur 12 mois","الأعلى في 12 شهراً"):r.rank>=50?L(`Dearer than ${Math.round(r.rank)}% of days`,`Plus cher que ${Math.round(r.rank)} % des jours`,`أغلى من ${Math.round(r.rank)}% من الأيام`):L(`Cheaper than ${Math.round(100-r.rank)}% of days`,`Moins cher que ${Math.round(100-r.rank)} % des jours`,`أرخص من ${Math.round(100-r.rank)}% من الأيام`)} · ${L("vs average","vs moyenne","مقابل المتوسط")} <b>${pc(r.vsAvg)}</b> · ${L("1 month","1 mois","شهر")} <b>${pc(r.m1)}</b></div>
+</a>`;};
   el.innerHTML=`<header class="px-hd"><h2>${L("Timing","Timing","التوقيت")}</h2><div class="tm-cur" role="group">${["USD","XAF"].map(c=>`<button type="button" data-cur="${c}" class="${c===cur?"on":""}">${c}</button>`).join("")}</div></header>
   <p class="tm-intro">${L("Where each cost stands against its own last 12 months, priced in ","Où se situe chaque coût par rapport à ses 12 derniers mois, en ","أين يقف كل بند تكلفة مقارنة بآخر 12 شهراً، بـ")}${cur==="XAF"?L("francs (the dollar move included)","francs (variation du dollar comprise)","الفرنك (مع تغيّر الدولار)"):L("dollars","dollars","الدولار")}.</p>
   ${sum}
