@@ -105,3 +105,10 @@ export function actorSwap(source, impact) {
   const funds = /\b(funds?|fonds|ucits|opcvm|asset managers?|investment fund)\b/, banks = /\b(banks?|banques?|bancaires?|banking)\b/;
   return funds.test(s) && !banks.test(s) && banks.test(i);
 }
+
+// The Official section repeats official notices that the Congo section also shows: de-duplicate within each group, never across them
+export const dedupeGroup = h => (h && h.cat === "official" ? "official" : "news");
+export function dedupeTitles(list) {
+  const seen = new Set();
+  return list.filter(h => { const k = dedupeGroup(h) + ":" + String((h && h.title) || "").toLowerCase().slice(0, 60); if (seen.has(k)) return false; seen.add(k); return true; });
+}

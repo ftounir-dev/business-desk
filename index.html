@@ -2652,7 +2652,7 @@ function renderSixty(){
           ${meta(x,hot(x)&&!hero)}<h3>${esc(x.title)}</h3>${gist(x)&&gist(x)!==x.title?`<p class="tc-g">${esc(gist(x))}</p>`:""}</div>
         ${!hero?`<span class="nc-th${img?"":" nc-thm"}"><img src="${img||mp}" alt="" loading="lazy" data-map="${img?mp:""}" onerror="if(this.dataset.map){this.src=this.dataset.map;this.dataset.map='';}else this.parentElement.remove()"></span>`:""}
       </button>${body(x)}</article>`;};
-  const seenT=new Set(),moreU=more.filter(h=>{const k=tl((h.t&&h.t.en)||h.title);if(seenT.has(k))return false;seenT.add(k);return true;});   // the same headline once
+  const seenT=new Set(),moreU=more.filter(h=>{const k=(h.cat==="official"?"o:":"")+tl((h.t&&h.t.en)||h.title);if(seenT.has(k))return false;seenT.add(k);return true;});   // the same headline once
   const agoS=d=>{const h=Math.round((Date.now()-new Date(d))/36e5);return h<1?L("now","maintenant","الآن"):h<24?`${h} h`:`${Math.round(h/24)} ${L("d","j","ي")}`;};
   const bcard=({x,k})=>{const c=catOf(x),g=geoOf(x,c),mp=coverOf(g),img=x.img?esc(x.img):"",gs=gist(x);
     return `<article class="nb${isR(x)?" rd":""}" style="--cc:${catColor(c)}"><button type="button" class="nb-b" data-tc="${k}">

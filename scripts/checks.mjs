@@ -4,7 +4,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { assetHeadlineOk, sectionOk, isRepCongo, isDRC, readScore, sameStory, actorSwap } from "./rules.mjs";
+import { assetHeadlineOk, sectionOk, isRepCongo, isDRC, readScore, sameStory, actorSwap, dedupeTitles, dedupeGroup } from "./rules.mjs";
 
 let fail = 0, pass = 0;
 const ok = (cond, msg) => { if (cond) pass++; else { fail++; console.log("FAIL  " + msg); } };
@@ -34,6 +34,13 @@ ok(!sectionOk("bev", "Coca-Cola Company Price Today | KO Live Price, Chart & Mar
 ok(sectionOk("bev", "Ball increases investment by 37% as aluminum beverage can capacity tightens"), "Beverages: can capacity kept");
 ok(sectionOk("cfo", "UEMOA : Le risque souverain pèse sur 37,6% des actifs bancaires"), "CFO: banking risk kept");
 ok(sectionOk("cfo", "Cameroun : les SVT boudent les émissions obligataires du Trésor"), "CFO: Treasury bond market kept");
+
+/* 2b. Official section (27 Dec 2026: every notice was dropped as a duplicate of the Congo copy) */
+{ const n = "Note circulaire n° 1700/MFBPP-CAB relative à l'usage du NIU";
+  const out = dedupeTitles([{ cat: "congo", title: n, official: true }, { cat: "official", title: n, official: true }, { cat: "official", title: n }, { cat: "africa", title: n }]);
+  ok(out.some(h => h.cat === "official"), "an official notice shown in Congo & CEMAC also stays in the Official section");
+  ok(out.filter(h => h.cat === "official").length === 1 && out.filter(h => h.cat !== "official").length === 1, "duplicates are still removed within each group");
+  ok(dedupeGroup({ cat: "official" }) === "official" && dedupeGroup({ cat: "congo" }) === "news", "de-duplication groups: Official on its own, every other section together"); }
 
 /* 3. Events: Republic of Congo vs DRC */
 ok(!isRepCongo("Joseph-Désiré Mobutu seizes power in the Democratic Republic of the Congo and becomes President"), "Mobutu (DRC) is not Republic of Congo");

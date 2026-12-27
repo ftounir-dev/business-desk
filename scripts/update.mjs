@@ -4,7 +4,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { verdict as srcVerdict, tierOf, isJunkSource } from "./sources.mjs";
-import { JUNK, FLUFF, staleYear, BOILER, assetHeadlineOk, sectionOk, isRepCongo, isDRC, readScore, sameStory, actorSwap, SECTION } from "./rules.mjs";
+import { JUNK, FLUFF, staleYear, BOILER, assetHeadlineOk, sectionOk, isRepCongo, isDRC, readScore, sameStory, actorSwap, SECTION, dedupeTitles, dedupeGroup } from "./rules.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const cfg = JSON.parse(await fs.readFile(path.join(ROOT, "config.json"), "utf8"));
@@ -716,8 +716,7 @@ for (const n of cfg.news) {
   headlines.push(...got);
   if (!MOCK) await new Promise(res => setTimeout(res, 800));   // space out Google News requests
 }
-const seen = new Set();
-headlines = headlines.filter(h => { const k = h.title.toLowerCase().slice(0, 60); if (seen.has(k)) return false; seen.add(k); return true; });
+headlines = dedupeTitles(headlines);   // an official notice may also appear in Congo & CEMAC
 GN = prevBrief.gn_cache || {}; photoDeadline = Date.now() + 150e3;
 if (!MOCK) await addPhotos(headlines.filter(h => !h.img));
 
@@ -818,7 +817,8 @@ const kept = [], tk = [];
 let dups = 0;
 for (const h of [...headlines].sort((a, b) => (b.score || 0) - (a.score || 0) || b.date.localeCompare(a.date))) {
   const a = toks(h);
-  const dupOf = tk.findIndex(b => {
+  const dupOf = tk.findIndex((b, i) => {
+    if (dedupeGroup(kept[i]) !== dedupeGroup(h)) return false;   // the Official section keeps its own copy
     const common = [...a.set].filter(x => b.set.has(x)).length, small = Math.min(a.set.size, b.set.size);
     const sharedNum = [...a.nums].some(x => b.nums.has(x) && x.length > 1);
     return small >= 3 && (common / small >= 0.6 || (sharedNum && common >= 3));
