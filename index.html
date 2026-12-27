@@ -2374,6 +2374,11 @@ html.nrd-open{overflow:hidden}
 :root[data-theme="dark"] #v-decide .tm-l.c{color:#4ade80}:root[data-theme="dark"] #v-decide .tm-l.d{color:#fb923c}
 #v-decide .tm-e{padding:16px;color:var(--muted)}
 @media (min-width:720px){#v-decide .tm-list{display:grid;grid-template-columns:1fr 1fr}#v-decide .tm-r+.tm-r{border-top:0}#v-decide .tm-r{border-bottom:1px solid var(--line)}#v-decide .tm-r:nth-child(odd){border-inline-end:1px solid var(--line)}}
+
+#v-decide .tm-r{gap:4px 12px;padding:10px 14px}
+#v-decide .tm-bar{height:6px;margin:6px 0 2px}
+#v-decide .tm-dot{width:12px;height:12px}
+#v-decide .tm-ax span:nth-child(2){color:var(--text);font-weight:600}
 </style>
 </head>
 <body>
@@ -3287,7 +3292,7 @@ function pbDecks(root){
 /* ---- Timing: where each cost sits in its own 12-month range, in francs or dollars. Derived only from the daily closes in the brief ---- */
 function renderTiming(el){
   const L=(a,b,c)=>lang==="ar"?c:lang==="fr"?b:a,M=id=>(B.markets||[]).find(m=>m.id===id),loc=lang==="fr"?"fr-FR":lang==="ar"?"ar":"en-GB";
-  const cur=store.get("tm_cur","XAF"),PEG=655.957,yr=new Date(Date.now()-365*864e5).toISOString().slice(0,10);
+  const cur=store.get("tm_ccy","USD"),PEG=655.957,yr=new Date(Date.now()-365*864e5).toISOString().slice(0,10);
   const EU=((M("eurusd")||{}).long||[]).filter(x=>Array.isArray(x)&&+x[1]>0).map(x=>[String(x[0]).slice(0,10),+x[1]]).sort((a,b)=>a[0]<b[0]?-1:1);
   const xafAt=d=>{let v=null;for(const [k,e] of EU){if(k<=d)v=e;else break;}return v?PEG/v:(EU[0]?PEG/EU[0][1]:null);};
   const nowX=M("eurusd")?PEG/M("eurusd").value:null;
@@ -3313,14 +3318,14 @@ function renderTiming(el){
     <div class="tm-t"><b>${esc(r.name)}</b><span class="tm-l ${k}">${t}</span></div>
     <div class="tm-p"><strong>${nf(r.now)}</strong> <small>${esc(r.unit)}</small></div>
     <div class="tm-bar" aria-hidden="true"><i class="tm-avg" style="inset-inline-start:${Math.max(0,Math.min(100,(r.avg-r.lo)/((r.hi-r.lo)||1)*100))}%"></i><i class="tm-dot ${k}" style="inset-inline-start:${Math.max(0,Math.min(100,r.pos))}%"></i></div>
-    <div class="tm-ax"><span>${nf(r.lo)}</span><span>${L("12-month range","Fourchette 12 mois","نطاق 12 شهراً")}</span><span>${nf(r.hi)}</span></div>
+    <div class="tm-ax"><span>${nf(r.lo)}</span><span>${r.rank<1?L("12-month low","plus bas 12 mois","أدنى 12 شهراً"):r.rank>=99?L("12-month high","plus haut 12 mois","أعلى 12 شهراً"):r.rank>=50?L(`dearer than ${Math.round(r.rank)}% of days`,`plus cher que ${Math.round(r.rank)} % des jours`,`أغلى من ${Math.round(r.rank)}% من الأيام`):L(`cheaper than ${Math.round(100-r.rank)}% of days`,`moins cher que ${Math.round(100-r.rank)} % des jours`,`أرخص من ${Math.round(100-r.rank)}% من الأيام`)}</span><span>${nf(r.hi)}</span></div>
     <div class="tm-f">${L("vs 1-year average","vs moyenne 1 an","مقابل متوسط سنة")} <b>${pc(r.vsAvg)}</b> · ${L("1 month","1 mois","شهر")} <b>${pc(r.m1)}</b></div></a>`;};
-  el.innerHTML=`<header class="px-hd"><h2>${L("Timing","Timing","التوقيت")}</h2><div class="tm-cur" role="group">${["XAF","USD"].map(c=>`<button type="button" data-cur="${c}" class="${c===cur?"on":""}">${c}</button>`).join("")}</div></header>
+  el.innerHTML=`<header class="px-hd"><h2>${L("Timing","Timing","التوقيت")}</h2><div class="tm-cur" role="group">${["USD","XAF"].map(c=>`<button type="button" data-cur="${c}" class="${c===cur?"on":""}">${c}</button>`).join("")}</div></header>
   <p class="tm-intro">${L("Where each cost stands against its own last 12 months, priced in ","Où se situe chaque coût par rapport à ses 12 derniers mois, en ","أين يقف كل بند تكلفة مقارنة بآخر 12 شهراً، بـ")}${cur==="XAF"?L("francs (the dollar move included)","francs (variation du dollar comprise)","الفرنك (مع تغيّر الدولار)"):L("dollars","dollars","الدولار")}.</p>
   ${sum}
   <div class="tm-list">${rows.map(row).join("")||`<p class="tm-e">${L("Not enough price history yet.","Pas encore assez d'historique de prix.","لا يتوفر تاريخ أسعار كافٍ بعد.")}</p>`}</div>
   <p class="px-asof">${L("Computed from daily closes of the last 12 months","Calculé sur les clôtures quotidiennes des 12 derniers mois","محسوب من أسعار الإغلاق اليومية لآخر 12 شهراً")}${cur==="XAF"?L("; francs at the euro peg (655.957) and each day's EUR/USD","; francs au taux fixe de l'euro (655,957) et à l'EUR/USD du jour","؛ الفرنك بسعر ربط اليورو (655.957) وسعر اليورو/الدولار لكل يوم"):""}. ${L("Not trading advice.","Pas un conseil d'investissement.","ليست نصيحة استثمارية.")}</p>`;
-  el.querySelectorAll("[data-cur]").forEach(b=>b.onclick=()=>{store.set("tm_cur",b.dataset.cur);renderTiming(el);});
+  el.querySelectorAll("[data-cur]").forEach(b=>b.onclick=()=>{store.set("tm_ccy",b.dataset.cur);renderTiming(el);});
   el.querySelectorAll("[data-dcm]").forEach(a=>a.onclick=e=>{e.preventDefault();open=a.dataset.dcm;window.__mkDir=0;renderMarkets();});
 }
 function renderDecide(){
