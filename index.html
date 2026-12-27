@@ -2252,6 +2252,18 @@ html.nrd-open{overflow:hidden}
 #v-decide .pb-hd h2{font-size:1.5rem!important}
 #v-decide .pb-call p{font-size:.92rem!important;line-height:1.45!important}
 #v-decide .pb-sec{padding:0!important;margin:10px 0 0!important}#v-decide .pb-cards{padding-bottom:6px!important}#v-decide .pb-body{margin-top:8px!important}#v-decide .rr{margin-bottom:6px!important}
+
+/* Markets: every card the same size */
+.mgroup .mlist>.mrow.mt2{flex:0 0 var(--mk-w)!important;width:var(--mk-w)!important;max-width:var(--mk-w)!important;min-width:0!important;height:var(--mk-h)!important;min-height:0!important;display:flex!important;flex-direction:column!important;gap:8px!important;overflow:hidden!important;box-sizing:border-box}
+:root{--mk-w:min(290px,78vw);--mk-h:184px}
+.mrow.mt2 .t-hd{flex:0 0 auto;min-height:40px}
+.mrow.mt2 .t-id{min-width:0}
+.mrow.mt2 .nm{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.mrow.mt2 .un{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.mrow.mt2 .t-sp{flex:1 1 auto;min-height:0;overflow:hidden}
+.mrow.mt2 .t-sp svg{height:100%!important}
+.mrow.mt2 .t-note{flex:0 1 auto;min-height:0;max-height:calc(1.35em*4);font-size:.74rem;line-height:1.35;color:var(--muted);text-align:start;display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+.mrow.mt2 .t-hz{flex:0 0 auto;margin-top:auto}
 </style>
 </head>
 <body>
@@ -3491,6 +3503,7 @@ function tile(m,e){
     <div class="t-hd"><div class="t-id"><div class="nm">${esc(mkName(m))}</div><div class="un">${esc(m.unit)} · ${m.period?esc(m.period):fdate(m.date)}${m.historical?((Date.now()-new Date(m.date))/864e5<75?` · <span class="mon">${m.freq==="weekly"?L("latest weekly","dernier hebdo","آخر رقم أسبوعي"):m.freq==="avg"?L("monthly average","moyenne mensuelle","متوسط شهري"):L("latest monthly","dernier mensuel","آخر رقم شهري")}</span>`:` · <span class="hist">${L("latest public figure","dernier chiffre public","آخر رقم منشور")}</span>`):""}${stale?` <span class="stale">⚠ ${L("may be out of date","peut-être pas à jour","قد لا يكون محدّثًا")}</span>`:""}</div></div>
       <div class="t-px"><div class="v">${fmt(m.value,m.dp)}</div>${m.static?`<div class="t-ref">${esc(t("ref"))}</div>`:cost}</div></div>
     ${!m.static&&ser.length>1?`<div class="t-sp">${spark(ser,eff(ser[ser.length-1][1]-ser[0][1]),320,46).replace('<svg','<svg preserveAspectRatio="none"').replace(/<circle[^>]*\/>/,'').replace(/stroke-width="1.6"/,'stroke-width="1.8" vector-effect="non-scaling-stroke"')}</div>`:""}
+    ${m.static?`<div class="t-note">${esc((m.i18n&&m.i18n[lang]&&m.i18n[lang].note)||m.note||"")}</div>`:!(ser.length>1)&&okWhy?`<div class="t-note">${esc(why)}</div>`:""}
     ${hz?`<div class="t-hz">${hz}</div>`:""}
   </button>`;
 }
