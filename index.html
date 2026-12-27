@@ -1902,6 +1902,21 @@ html.mkv-lock,html.mkv-lock body{overflow:hidden}
 #mk .mgroup.dk-fit .dk-nav{display:none}
 @media (pointer:fine){#mk .mgroup .mlist{cursor:grab}}
 @media (prefers-reduced-motion:reduce){#mk .mgroup .mlist>.mrow{transition:none}}
+
+/* map covers for stories without a photo */
+.nc-map{position:relative;background:#0b0f17}
+.nc-map img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+.nc-map::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,transparent 35%,color-mix(in srgb,var(--cc) 35%,rgba(6,8,12,.85)) 100%);pointer-events:none}
+.nc-mk{position:absolute;inset-inline-start:16px;bottom:12px;z-index:1;display:flex;flex-direction:column;gap:2px;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.nc-mk b{font-family:var(--display);font-size:1.35rem;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+.nc-mk small{font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.82)}
+.tc.nc.hero .nc-ph.nc-map{position:relative;height:200px}
+.tc.nc.hero .nc-ph.nc-map .nc-mk b{font-size:1.6rem}
+.tc.nc.hero.im .tc-h{grid-template-columns:minmax(0,1fr)}.tc.nc.hero .nc-ph{width:100%;overflow:hidden}
+@media (min-width:720px){.tc.nc.hero .nc-ph.nc-map{height:340px}.tc.nc.hero .nc-map .nc-mk{display:none}.tc.nc.hero .nc-map::after{display:none}}
+@media (min-width:1024px){.tc.nc.hero .nc-ph.nc-map{height:380px}}
+.nc-thm{background:#0b0f17}
+@media (max-width:719px){.tc.nc.hero .tc-h{display:flex;flex-direction:column;padding:0}.tc.nc.hero .nc-tx{padding:14px 16px 16px}.tc.nc.hero .nc-ph{height:190px;width:100%;overflow:hidden;position:relative}.tc.nc.hero .nc-ph img{width:100%;height:100%;object-fit:cover;display:block}}
 </style>
 </head>
 <body>
@@ -2081,6 +2096,28 @@ function minTxt(m){return m+(lang==="ar"?" د":" min");}
 function figOf(t){const re=/(?:US\$|\$|€|USD\s?|EUR\s?)?\d[\d.,]*(?:\s?%|\s?(?:bn|billion|milliards?|trillion|millions?|Md)\b)?(?:\s?(?:FCFA|XAF|USD|dollars?|euros?))?/gi;
   for(const m of String(t||"").matchAll(re)){const f=m[0].trim().replace(/[.,]$/,"");if(/[%$€]|bn|billion|milliard|trillion|million|FCFA|XAF|USD|EUR|dollar|euro|Md/i.test(f)&&/\d/.test(f))return f;}return null;}
 let tcFilter="all";
+/* Map covers (assets/covers/*.webp, made by scripts/covers.py) for stories without a photo: the story's country, found in its title */
+const COVER_ISO=new Set("AD,AE,AF,AG,AI,AL,AM,AO,AQ,AR,AS,AT,AU,AW,AX,AZ,BA,BB,BD,BE,BF,BG,BH,BI,BJ,BL,BM,BN,BO,BR,BS,BT,BW,BY,BZ,CA,CD,CF,CG,CH,CI,CK,CL,CM,CN,CO,CR,CU,CV,CW,CY,CZ,DE,DJ,DK,DM,DO,DZ,EC,EE,EG,EH,ER,ES,ET,FI,FJ,FK,FM,FO,FR,GA,GB,GD,GE,GG,GH,GL,GM,GN,GQ,GR,GS,GT,GU,GW,GY,HK,HM,HN,HR,HT,HU,ID,IE,IL,IM,IN,IO,IQ,IR,IS,IT,JE,JM,JO,JP,KE,KG,KH,KI,KM,KN,KP,KR,KW,KY,KZ,LA,LB,LC,LI,LK,LR,LS,LT,LU,LV,LY,MA,MC,MD,ME,MF,MG,MH,MK,ML,MM,MN,MO,MP,MR,MS,MT,MU,MV,MW,MX,MY,MZ,NA,NC,NE,NF,NG,NI,NL,NO,NP,NR,NU,NZ,OM,PA,PE,PF,PG,PH,PK,PL,PM,PN,PR,PS,PT,PW,PY,QA,RO,RS,RU,RW,SA,SB,SC,SD,SE,SG,SH,SI,SK,SL,SM,SN,SO,SR,SS,ST,SV,SX,SY,SZ,TC,TD,TF,TG,TH,TJ,TL,TM,TN,TO,TR,TT,TV,TW,TZ,UA,UG,US,UY,UZ,VA,VC,VE,VG,VI,VN,VU,WF,WS,XK,YE,ZA,ZM,ZW,eu".split(","));
+const GEO_ALIAS={"congo":"CG","congo-brazzaville":"CG","brazzaville":"CG","pointe-noire":"CG","congolese":"CG","congolais":"CG","drc":"CD","rdc":"CD","dr congo":"CD","kinshasa":"CD","usa":"US","united states":"US","america":"US","american":"US","américain":"US","washington":"US","wall street":"US","federal reserve":"US","trump":"US","britain":"GB","british":"GB","london":"GB","england":"GB","beirut":"LB","beyrouth":"LB","lebanese":"LB","libanais":"LB","hezbollah":"LB","paris":"FR","french":"FR","macron":"FR","beijing":"CN","pékin":"CN","shanghai":"CN","chinese":"CN","chinois":"CN","hong kong":"HK","tokyo":"JP","japanese":"JP","moscow":"RU","moscou":"RU","kremlin":"RU","putin":"RU","poutine":"RU","russian":"RU","russe":"RU","kyiv":"UA","kiev":"UA","ukrainian":"UA","ukrainien":"UA","yaounde":"CM","yaoundé":"CM","douala":"CM","cameroonian":"CM","camerounais":"CM","libreville":"GA","gabonese":"GA","gabonais":"GA","malabo":"GQ","bangui":"CF","n'djamena":"TD","ndjamena":"TD","chadian":"TD","tchadien":"TD","lagos":"NG","abuja":"NG","nigerian":"NG","frankfurt":"DE","berlin":"DE","german":"DE","allemand":"DE","brussels":"BE","bruxelles":"BE","dubai":"AE","abu dhabi":"AE","emirati":"AE","riyadh":"SA","saudi":"SA","aramco":"SA","south korea":"KR","korean":"KR","seoul":"KR","kuala lumpur":"MY","malaysian":"MY","jakarta":"ID","indonesian":"ID","ivory coast":"CI","côte d'ivoire":"CI","cote d'ivoire":"CI","abidjan":"CI","ivorian":"CI","ivoirien":"CI","johannesburg":"ZA","south african":"ZA","nairobi":"KE","kenyan":"KE","cairo":"EG","egyptian":"EG","égyptien":"EG","mumbai":"IN","new delhi":"IN","indian":"IN","algerian":"DZ","algérien":"DZ","algiers":"DZ","alger":"DZ","moroccan":"MA","marocain":"MA","rabat":"MA","tunisian":"TN","tunisien":"TN","israeli":"IL","israélien":"IL","tel aviv":"IL","jerusalem":"IL","gaza":"PS","palestinian":"PS","iranian":"IR","iranien":"IR","tehran":"IR","téhéran":"IR","iraqi":"IQ","baghdad":"IQ","syrian":"SY","damascus":"SY","turkish":"TR","ankara":"TR","istanbul":"TR","qatari":"QA","doha":"QA","dakar":"SN","senegalese":"SN","sénégalais":"SN","accra":"GH","ghanaian":"GH","addis ababa":"ET","ethiopian":"ET","brazilian":"BR","argentine":"AR","buenos aires":"AR","mexican":"MX","canadian":"CA","ottawa":"CA","italian":"IT","madrid":"ES","spanish":"ES","lisbon":"PT","athens":"GR","greek":"GR","swiss":"CH","geneva":"CH","zurich":"CH","dutch":"NL","amsterdam":"NL","norwegian":"NO","oslo":"NO","polish":"PL","warsaw":"PL","singapore":"SG","vietnamese":"VN","hanoi":"VN","bangkok":"TH","pakistani":"PK","islamabad":"PK","australian":"AU","sydney":"AU","kazakh":"KZ","azerbaijani":"AZ","baku":"AZ","angolan":"AO","luanda":"AO","venezuelan":"VE","caracas":"VE","libyan":"LY","sudanese":"SD","khartoum":"SD","yemeni":"YE","houthi":"YE","houthis":"YE","omani":"OM","muscat":"OM","kuwaiti":"KW"};
+const GEO_REG=[[/hormuz|ormuz|هرمز|red sea|mer rouge|البحر الأحمر/i,"mideast"],[/\bopec\b|\bopep\b|أوبك/i,"gulf"],[/\b(cemac|beac|cobac)\b|سيماك/i,"cemac"],[/\b(eurozone|euro area|zone euro|european union|union européenne|european central bank|banque centrale européenne)\b|البنك المركزي الأوروبي|الاتحاد الأوروبي/i,"eu"],[/\b(ECB|BCE|EU)\b/,"eu"]];
+const GEO_REGN={mideast:["Middle East","Moyen-Orient","الشرق الأوسط"],gulf:["Gulf","Golfe","الخليج"],cemac:["CEMAC","CEMAC","سيماك"],eu:["Europe","Europe","أوروبا"],world:["World","Monde","العالم"]};
+let GEO_RX=null;const GEO_MAP={};
+function geoInit(){if(GEO_RX)return;
+  const add=(k,iso)=>{k=String(k||"").toLowerCase().trim();if(k.length>=4&&!GEO_MAP[k])GEO_MAP[k]=iso;};
+  const dn=["en","fr","ar"].map(l=>{try{return new Intl.DisplayNames([l],{type:"region"});}catch(e){return null;}});
+  COVER_ISO.forEach(iso=>{if(iso.length!==2)return;dn.forEach(d=>{if(d)try{const n=d.of(iso);if(n&&n!==iso){add(n,iso);add(n.replace(/^(the|la|le|les|l’|l')\s*/i,""),iso);}}catch(e){}});});
+  Object.entries(GEO_ALIAS).forEach(([k,v])=>{GEO_MAP[k.toLowerCase()]=v;});
+  const keys=Object.keys(GEO_MAP).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"));
+  GEO_RX=new RegExp("(?:^|[^\\p{L}])("+keys.join("|")+")(?=$|[^\\p{L}])","giu");}
+function geoFind(t){t=String(t||"");if(!t)return null;geoInit();
+  let best=null;for(const [re,r] of GEO_REG){const m=t.match(re);if(m&&(best===null||m.index<best.i))best={i:m.index,g:r};}
+  const us=t.search(/\bU\.S\.|\bUS\b(?![-$])/);if(us>=0&&(best===null||us<best.i))best={i:us,g:"US"};
+  const uk=t.search(/\bUK\b/);if(uk>=0&&(best===null||uk<best.i))best={i:uk,g:"GB"};
+  GEO_RX.lastIndex=0;const m=GEO_RX.exec(t);if(m){const g=GEO_MAP[m[1].toLowerCase()];if(g&&COVER_ISO.has(g)&&(best===null||m.index<best.i))best={i:m.index,g};}
+  return best&&best.g;}
+function geoOf(x,c){return geoFind((x.t&&x.t.en)||x.title)||geoFind(x.title)||geoFind(x.gist||String(x.detail||"").slice(0,300))||({lebanon:"LB",congo:"CG",cemac:"cemac"}[c])||"world";}
+const geoName=g=>{const i=lang==="fr"?1:lang==="ar"?2:0;if(GEO_REGN[g])return GEO_REGN[g][i];try{return new Intl.DisplayNames([lang],{type:"region"}).of(g);}catch(e){return g;}};
+const coverOf=g=>"assets/covers/"+g+".webp";
 function renderSixty(){
   const FLUFF=/\b(time to (buy|sell)|prediction:|investment in [\w .&-]+ (made )?today|worth this much|if you invested|could make you|here'?s what i think|what i think it'?s worth|could (rise|soar|jump|surge|double) \d|beat the s&p|is it a buy|should you buy|stocks? to buy|millionaire|(\d+|three|two|five) reasons why|playoffs?|touchdown|quarterback|head coach|tupelo|varsity|defen[cs]e (led|held)|season opener)\b/i;
   const yy=new Date().getFullYear(),old=t=>{const ys=(String(t).match(/\b(19|20)\d{2}\b/g)||[]).map(Number);return ys.length>0&&ys.every(v=>v<yy-1);};
@@ -2114,13 +2151,14 @@ function renderSixty(){
   const ago2=d=>{if(!d)return"";const m=Math.round((Date.now()-new Date(d))/6e4);return m<60?L(`${Math.max(1,m)} min ago`,`il y a ${Math.max(1,m)} min`,`منذ ${Math.max(1,m)} د`):m<1440?L(`${Math.round(m/60)} h ago`,`il y a ${Math.round(m/60)} h`,`منذ ${Math.round(m/60)} س`):L(`${Math.round(m/1440)} d ago`,`il y a ${Math.round(m/1440)} j`,`منذ ${Math.round(m/1440)} ي`);};
   const meta=(x,hi)=>{const c=catOf(x);return `<span class="nc-k"><i></i><b>${esc(catLabel(c))}</b>${x.source?`<span>${esc(x.source)}</span>`:""}${x.date?`<span>${ago2(x.date)}</span>`:""}${hi?`<em class="nc-hi">${L("High impact","Fort impact","تأثير كبير")}</em>`:""}${vb(x)}</span>`;};
   const top=list.find(o=>o.k===0),rest=list.filter(o=>o.k!==0);
-  const card=({x,k},hero)=>{const c=catOf(x),rd=isR(x),img=x.img?esc(x.img):"";
-    return `<article class="tc nc${hero?" hero":""}${img?" im":""}${rd?" rd":""}" style="--cc:${catColor(c)}">
+  const card=({x,k},hero)=>{const c=catOf(x),rd=isR(x),g=geoOf(x,c),mp=coverOf(g),img=x.img?esc(x.img):"";
+    const mapCv=cls=>`<div class="${cls} nc-map"><img src="${mp}" alt="" loading="lazy"><span class="nc-mk"><b>${esc(catLabel(c))}</b><small>${esc(geoName(g))}</small></span></div>`;
+    return `<article class="tc nc${hero?" hero":""} im${rd?" rd":""}" style="--cc:${catColor(c)}">
       <button class="tc-h" type="button" aria-expanded="false" data-tc="${k}">
-        ${img?`<div class="${hero?"nc-ph":"nc-cv"}"><img src="${img}" alt="" loading="lazy" onerror="const a=this.closest('article');a.classList.remove('im');this.parentElement.remove()"></div>`:(hero?"":`<div class="nc-cv nc-ty" style="background:${(REEL_CATS[c]||REEL_CATS.worldwide)[1]}"><span>${esc(catLabel(c))}</span>${x.source?`<small>${esc(x.source)}</small>`:""}</div>`)}
+        ${img?`<div class="${hero?"nc-ph":"nc-cv"}"><img src="${img}" alt="" loading="lazy" data-map="${mp}" onerror="if(this.dataset.map){this.src=this.dataset.map;this.removeAttribute('data-map');}"></div>`:mapCv(hero?"nc-ph":"nc-cv")}
         <div class="nc-tx">${hero?`<span class="nc-top">${L("Top story","À la une","الأبرز")}</span>`:""}
           ${meta(x,hot(x)&&!hero)}<h3>${esc(x.title)}</h3>${gist(x)&&gist(x)!==x.title?`<p class="tc-g">${esc(gist(x))}</p>`:""}</div>
-        ${!hero&&img?`<span class="nc-th"><img src="${img}" alt="" loading="lazy" onerror="this.parentElement.remove()"></span>`:""}
+        ${!hero?`<span class="nc-th${img?"":" nc-thm"}"><img src="${img||mp}" alt="" loading="lazy" data-map="${img?mp:""}" onerror="if(this.dataset.map){this.src=this.dataset.map;this.dataset.map='';}else this.parentElement.remove()"></span>`:""}
       </button>${body(x)}</article>`;};
   html+=(top?card(top,true):"")+(rest.length?`<div class="nc-grid">${rest.map(o=>card(o,false)).join("")}</div>`:"");
   { const ml=more.filter(h=>tcFilter==="all"||moreOf(h)===tcFilter), show=store.get("tc_more",false)?ml.length:Math.min(ml.length,12);

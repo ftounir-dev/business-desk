@@ -1002,6 +1002,16 @@ AGENDA: ${JSON.stringify(ag)}`;
 }
 
 /* ---------- The Morning Brief: a short spoken rundown, independent from the edition ---------- */
+// photos for edition stories that still have none: the same story's photo from today's headlines, else one more search (every run, so a kept edition fills in)
+if (summary && summary.en) {
+  const byUrl = new Map(headlines.filter(h => h.img && h.url).map(h => [h.url, h.img]));
+  const need = summary.en.filter(x => !x.img);
+  for (const x of need) if (x.url && byUrl.has(x.url)) x.img = byUrl.get(x.url);
+  const left = summary.en.filter(x => !x.img && x.url).slice(0, 6);
+  if (left.length && !MOCK) { const tmp = left.map(x => ({ title: x.title, url: x.url, source: x.source, lang: "en" })); try { await addPhotos(tmp); } catch {} tmp.forEach((t, k) => { if (t.img) left[k].img = t.img; }); }
+  for (const lg of ["fr", "ar"]) (summary[lg] || []).forEach((y, k) => { const e = summary.en.find(x => x.url && x.url === y.url) || summary.en[k]; if (!y.img && e && e.img && (!y.url || y.url === e.url)) y.img = e.img; });
+  log.push(`edition photos: ${summary.en.filter(x => x.img).length}/${summary.en.length}`);
+}
 let podcast = keepBrief && old.podcast ? old.podcast : null;
 if (!podcast && !MOCK) {
   try { podcast = await aiPodcast(edition); if (podcast) log.push(`podcast: AI, ${podcast.en.length} parts, ~${podcast.mins_en} min`); }
