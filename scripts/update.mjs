@@ -637,7 +637,7 @@ async function tagOtdCountries(otd) {
 /* ---------- Main ---------- */
 const markets = [];
 for (const m of cfg.markets) {
-  try { const q = await price(m); if (m.optional) q.optional = true; markets.push(q); } catch (e) {
+  try { const q = await price(m); if (m.optional) q.optional = true; if (m.default_on) q.default_on = true; markets.push(q); } catch (e) {
     log.push("price " + m.id + ": " + e.message);
     // A source that fails now and then (Trading Economics often does) must not make the row vanish:
     // keep the last good value for up to 10 days, marked with its own date

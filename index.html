@@ -1959,6 +1959,10 @@ html.mked-open{overflow:hidden}
 #mk .mrow.mt2 .t-hz{flex-wrap:nowrap!important;gap:4px!important}
 #mk .mrow.mt2 .hz{flex:1 1 0;min-width:0;justify-content:center;gap:3px!important;padding:4px 3px!important;font-size:.7rem!important;white-space:nowrap;overflow:hidden}
 #mk .mrow.mt2 .hz em{font-size:.6rem!important}
+
+.me-sync{display:block;width:100%;margin:22px 0 0;font:inherit;font-size:.9rem;font-weight:800;padding:12px 16px;border-radius:14px;border:1px solid #d9a441;background:color-mix(in srgb,#d9a441 14%,var(--surface));color:var(--text);cursor:pointer;min-height:46px}
+.me-note{margin:6px 2px 0;font-size:.74rem;color:var(--muted);line-height:1.4;text-align:center}
+.mk-ok{margin:8px 0;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,#16a34a 14%,var(--surface));border:1px solid #16a34a;font-size:.85rem;font-weight:700}
 </style>
 </head>
 <body>
@@ -3151,9 +3155,13 @@ function tile(m,e){
 function marginTxt(m){const L=(e,f,a)=>lang==="ar"?a:lang==="fr"?f:e;const r=m.local.value,k=m.value/(r||1),v=m.value,c=m.local.cost_rmb*k;const f=x=>fmt(x,0);
   const st=r<400?L("thin: producers tend to cut output, which supports prices","faible : les producteurs réduisent souvent la production, ce qui soutient les prix","ضعيف: يميل المنتجون إلى خفض الإنتاج مما يدعم الأسعار"):r>1000?L("wide (near the 2026 highs): room for PET makers to cut prices","large (proche des plus hauts de 2026) : marge pour baisser les prix","واسع (قرب أعلى مستويات 2026): مجال لخفض الأسعار"):L("normal range","niveau normal","ضمن المعتاد");
   return L(`${f(v)} USD/t over a feedstock cost of ${f(c)} USD/t — ${st}.`,`${f(v)} USD/t au-dessus d'un coût matières de ${f(c)} USD/t — ${st}.`,`${f(v)} دولار/طن فوق كلفة مواد خام ${f(c)} دولار/طن — ${st}.`);}
+/* a markets list sent from another device (#mkcfg=...) */
+(function(){try{const m=location.hash.match(/^#mkcfg=([A-Za-z0-9+/=]+)/);if(!m)return;const c=JSON.parse(decodeURIComponent(escape(atob(m[1]))));
+  if(Array.isArray(c.h))store.set("mk_hide",c.h.map(String).slice(0,200));if(Array.isArray(c.o))store.set("mk_on",c.o.map(String).slice(0,200));if(Array.isArray(c.r))store.set("mk_order",c.r.map(String).slice(0,400));
+  history.replaceState(null,"",location.pathname+"#markets");window.__mkApplied=1;}catch(e){}})();
 /* Your markets: hide/show, order, and extra markets from the catalogue (kept on this device) */
 const mkKey=m=>m.key||m.id;
-function mkShown(m){if(store.get("mk_hide",[]).includes(mkKey(m)))return false;if(m.optional&&!store.get("mk_on",[]).includes(m.id))return false;return true;}
+function mkShown(m){if(store.get("mk_hide",[]).includes(mkKey(m)))return false;if(m.optional&&!m.default_on&&!store.get("mk_on",[]).includes(m.id))return false;return true;}
 function mkSort(list){const O=store.get("mk_order",[]),ix=k=>{const i=O.indexOf(k);return i<0?1e6:i;};return list.map((m,i)=>[m,i]).sort((a,b)=>(ix(mkKey(a[0]))-ix(mkKey(b[0])))||a[1]-b[1]).map(x=>x[0]);}
 function mkEditor(){
   const L3=(e,f,a)=>lang==="fr"?f:lang==="ar"?a:e;
@@ -3161,17 +3169,18 @@ function mkEditor(){
   const all=window.__mkAll||[];
   const draw=()=>{
     const H=store.get("mk_hide",[]),ON=store.get("mk_on",[]);
-    const inList=m=>!m.optional||ON.includes(m.id);
+    const inList=m=>!m.optional||m.default_on||ON.includes(m.id);
     const grp=GROUPS.map(g=>{const l=mkSort(all.filter(m=>(m.group||"commod")===g&&inList(m)));if(!l.length)return"";
       return `<section class="me-g"><h4><span>${MK_IC[g]||"•"}</span>${t("g_"+g)}</h4>${l.map((m,i)=>{const k=mkKey(m),on=!H.includes(k);
         return `<div class="me-r${on?"":" off"}"><div class="me-n"><b>${esc(mkName(m))}</b><small>${esc(m.unit||"")}</small></div>
         <button type="button" class="me-mv" data-mv="-1" data-k="${esc(k)}" data-g="${g}" ${i===0?"disabled":""} aria-label="${L3("Move up","Monter","تحريك لأعلى")}">↑</button><button type="button" class="me-mv" data-mv="1" data-k="${esc(k)}" data-g="${g}" ${i===l.length-1?"disabled":""} aria-label="${L3("Move down","Descendre","تحريك لأسفل")}">↓</button>
-        <label class="me-sw" title="${on?L3("Shown","Affiché","ظاهر"):L3("Hidden","Masqué","مخفي")}"><input type="checkbox" data-sw="${esc(k)}" data-opt="${m.optional?m.id:""}" ${on?"checked":""}><i></i><span class="sr">${esc(mkName(m))}</span></label></div>`;}).join("")}</section>`;}).join("");
-    const extra=all.filter(m=>m.optional&&!ON.includes(m.id));
+        <label class="me-sw" title="${on?L3("Shown","Affiché","ظاهر"):L3("Hidden","Masqué","مخفي")}"><input type="checkbox" data-sw="${esc(k)}" data-opt="${m.optional&&!m.default_on?m.id:""}" ${on?"checked":""}><i></i><span class="sr">${esc(mkName(m))}</span></label></div>`;}).join("")}</section>`;}).join("");
+    const extra=all.filter(m=>m.optional&&!m.default_on&&!ON.includes(m.id));
     v.innerHTML=`<div class="me-bg" data-x></div><section class="me-p" role="dialog" aria-modal="true" aria-label="${L3("Your markets","Vos marchés","أسواقك")}">
       <header><div><h3>${L3("Your markets","Vos marchés","أسواقك")}</h3><p>${L3("Switch a market off to hide it, use the arrows to order, and add more below. Saved on this device.","Désactivez un marché pour le masquer, utilisez les flèches pour l'ordre, et ajoutez-en d'autres plus bas. Enregistré sur cet appareil.","أوقف سوقاً لإخفائه، واستخدم الأسهم للترتيب، وأضف المزيد في الأسفل. يُحفظ على هذا الجهاز.")}</p></div><button type="button" class="me-done" data-x>${L3("Done","Terminé","تم")}</button></header>
       <div class="me-b">${grp}
       ${extra.length?`<section class="me-g me-add"><h4><span>＋</span>${L3("More markets you can add","Autres marchés à ajouter","أسواق أخرى يمكنك إضافتها")}</h4>${extra.map(m=>`<div class="me-r"><div class="me-n"><b>${esc(mkName(m))}</b><small>${esc(t("g_"+(m.group||"commod")))} · ${esc(m.unit||"")}${isFinite(m.value)?` · ${fmt(m.value,m.dp)}`:""}</small></div><button type="button" class="me-plus" data-add="${esc(m.id)}">＋ ${L3("Add","Ajouter","إضافة")}</button></div>`).join("")}</section>`:""}
+      <button type="button" class="me-sync" id="me-sync">⇄ ${L3("Send this list to my other devices","Envoyer cette liste à mes autres appareils","إرسال هذه القائمة إلى أجهزتي الأخرى")}</button><p class="me-note">${L3("Opens a link: send it to yourself (WhatsApp, email) and open it on the other phone or laptop.","Crée un lien : envoyez-le-vous (WhatsApp, e-mail) et ouvrez-le sur l'autre téléphone ou ordinateur.","ينشئ رابطاً: أرسله لنفسك (واتساب أو بريد) وافتحه على الهاتف أو الحاسوب الآخر.")}</p>
       <button type="button" class="me-reset" id="me-reset">${L3("Restore the default list","Rétablir la liste par défaut","استعادة القائمة الافتراضية")}</button></div></section>`;
     v.querySelectorAll("[data-sw]").forEach(c=>c.onchange=()=>{const k=c.dataset.sw,o=c.dataset.opt;
       if(o&&!c.checked){store.set("mk_on",store.get("mk_on",[]).filter(x=>x!==o));}
@@ -3179,9 +3188,13 @@ function mkEditor(){
       draw();});
     v.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{const id=b.dataset.add;store.set("mk_on",[...new Set([...store.get("mk_on",[]),id])]);store.set("mk_hide",store.get("mk_hide",[]).filter(x=>x!==id));draw();});
     v.querySelectorAll("[data-mv]").forEach(b=>b.onclick=()=>{const g=b.dataset.g,k=b.dataset.k,d=+b.dataset.mv;
-      const ON=store.get("mk_on",[]),l=mkSort(all.filter(m=>(m.group||"commod")===g&&(!m.optional||ON.includes(m.id)))).map(mkKey),i=l.indexOf(k),j=i+d;if(i<0||j<0||j>=l.length)return;
+      const ON=store.get("mk_on",[]),l=mkSort(all.filter(m=>(m.group||"commod")===g&&(!m.optional||m.default_on||ON.includes(m.id)))).map(mkKey),i=l.indexOf(k),j=i+d;if(i<0||j<0||j>=l.length)return;
       [l[i],l[j]]=[l[j],l[i]];const O=store.get("mk_order",[]).filter(x=>!l.includes(x));store.set("mk_order",[...O,...l]);draw();
       const nb=v.querySelector(`[data-mv="${d}"][data-k="${CSS.escape(k)}"]`);if(nb&&!nb.disabled)nb.focus();});
+    v.querySelector("#me-sync").onclick=async()=>{const cfg={h:store.get("mk_hide",[]),o:store.get("mk_on",[]),r:store.get("mk_order",[])};
+      const url=location.origin+location.pathname+"#mkcfg="+btoa(unescape(encodeURIComponent(JSON.stringify(cfg))));const b=v.querySelector("#me-sync");
+      try{if(navigator.share){await navigator.share({title:"Business Desk",text:L3("My Business Desk markets","Mes marchés Business Desk","أسواقي في Business Desk"),url});return;}}catch(e){if(e&&e.name==="AbortError")return;}
+      try{await navigator.clipboard.writeText(url);b.textContent="✓ "+L3("Link copied: paste it on the other device","Lien copié : collez-le sur l'autre appareil","تم نسخ الرابط: الصقه على الجهاز الآخر");}catch(e){prompt("",url);}};
     v.querySelector("#me-reset").onclick=()=>{["mk_hide","mk_on","mk_order"].forEach(k=>{try{localStorage.removeItem("bd:"+k);}catch(e){}});draw();};
     v.querySelectorAll("[data-x]").forEach(x=>x.onclick=close);
   };
@@ -3215,6 +3228,7 @@ function renderMarkets(){
   document.querySelectorAll("[data-alert]").forEach(b=>b.onclick=e=>{e.stopPropagation();openSheet(b.dataset.alert);});
   bindQuotes();
   if($("#mk-edit"))$("#mk-edit").onclick=mkEditor;
+  if(window.__mkApplied){window.__mkApplied=0;$("#mk").insertAdjacentHTML("afterbegin",`<div class="mk-ok">✓ ${lang==="fr"?"Votre liste de marchés a été appliquée sur cet appareil.":lang==="ar"?"تم تطبيق قائمة أسواقك على هذا الجهاز.":"Your markets list is now on this device."}</div>`);}
   mkViewer();
   document.querySelectorAll("#mk .mgroup").forEach(g=>deck(g,g.querySelector(".mlist"),".mrow"));
   dkNudge(document.querySelector("#mk .mlist"),"mk_nudge");
