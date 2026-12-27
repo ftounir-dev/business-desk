@@ -180,6 +180,132 @@
       "unit": "USD/t",
       "dp": 0,
       "cost": 1
+    },
+    {
+      "id": "sugar",
+      "group": "food",
+      "name": "Raw sugar (ICE No.11)",
+      "ticker": "SB=F",
+      "unit": "US¢/lb",
+      "per_lb_cents": true,
+      "dp": 0,
+      "cost": 1,
+      "optional": true
+    },
+    {
+      "id": "wheat",
+      "group": "food",
+      "name": "Wheat (CBOT)",
+      "ticker": "ZW=F",
+      "unit": "US¢/bu",
+      "mult": 0.367437,
+      "dp": 0,
+      "cost": 1,
+      "optional": true
+    },
+    {
+      "id": "maize",
+      "group": "food",
+      "name": "Maize / corn (CBOT)",
+      "ticker": "ZC=F",
+      "unit": "US¢/bu",
+      "mult": 0.393683,
+      "dp": 0,
+      "cost": 1,
+      "optional": true
+    },
+    {
+      "id": "coffee",
+      "group": "food",
+      "name": "Coffee arabica (ICE)",
+      "ticker": "KC=F",
+      "unit": "US¢/lb",
+      "per_lb_cents": true,
+      "dp": 0,
+      "cost": 1,
+      "optional": true
+    },
+    {
+      "id": "ojuice",
+      "group": "food",
+      "name": "Orange juice concentrate (ICE)",
+      "ticker": "OJ=F",
+      "unit": "US¢/lb",
+      "per_lb_cents": true,
+      "dp": 0,
+      "cost": 1,
+      "optional": true
+    },
+    {
+      "id": "natgas",
+      "group": "commod",
+      "name": "Natural gas (Henry Hub)",
+      "ticker": "NG=F",
+      "unit": "USD/MMBtu",
+      "dp": 2,
+      "cost": 1,
+      "optional": true
+    },
+    {
+      "id": "diesel",
+      "group": "commod",
+      "name": "Diesel / gasoil (NY Harbor ULSD)",
+      "ticker": "HO=F",
+      "unit": "USD/gal",
+      "dp": 3,
+      "cost": 1,
+      "optional": true
+    },
+    {
+      "id": "alu",
+      "group": "commod",
+      "name": "Aluminium (COMEX), for cans",
+      "ticker": "ALI=F",
+      "unit": "USD/t",
+      "dp": 0,
+      "cost": 1,
+      "optional": true
+    },
+    {
+      "id": "copper",
+      "group": "commod",
+      "name": "Copper (COMEX)",
+      "ticker": "HG=F",
+      "unit": "USD/lb",
+      "mult": 2204.62,
+      "dp": 0,
+      "cost": 0,
+      "optional": true
+    },
+    {
+      "id": "usdcny",
+      "group": "fx",
+      "name": "USD/CNY",
+      "ticker": "CNY=X",
+      "unit": "CNY per USD",
+      "dp": 4,
+      "cost": 0,
+      "optional": true
+    },
+    {
+      "id": "gbpusd",
+      "group": "fx",
+      "name": "GBP/USD",
+      "ticker": "GBPUSD=X",
+      "unit": "USD per GBP",
+      "dp": 4,
+      "cost": 0,
+      "optional": true
+    },
+    {
+      "id": "usdngn",
+      "group": "fx",
+      "name": "USD/NGN",
+      "ticker": "NGN=X",
+      "unit": "NGN per USD",
+      "dp": 1,
+      "cost": 0,
+      "optional": true
     }
   ],
   "static_rates": [

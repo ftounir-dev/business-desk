@@ -1917,6 +1917,43 @@ html.mkv-lock,html.mkv-lock body{overflow:hidden}
 @media (min-width:1024px){.tc.nc.hero .nc-ph.nc-map{height:380px}}
 .nc-thm{background:#0b0f17}
 @media (max-width:719px){.tc.nc.hero .tc-h{display:flex;flex-direction:column;padding:0}.tc.nc.hero .nc-tx{padding:14px 16px 16px}.tc.nc.hero .nc-ph{height:190px;width:100%;overflow:hidden;position:relative}.tc.nc.hero .nc-ph img{width:100%;height:100%;object-fit:cover;display:block}}
+
+/* Markets editor */
+.mk-key{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.mk-edit{font:inherit;font-size:.78rem;font-weight:700;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;min-height:34px}
+.mk-edit:hover{border-color:#d9a441}
+#mked{position:fixed;inset:0;z-index:400;pointer-events:none}
+#mked.on{pointer-events:auto}
+#mked .me-bg{position:absolute;inset:0;background:rgba(0,0,0,.45);opacity:0;transition:opacity .2s}
+#mked.on .me-bg{opacity:1}
+#mked .me-p{position:absolute;inset-inline-end:0;top:0;bottom:0;width:min(520px,100%);background:var(--bg);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .22s ease;box-shadow:-10px 0 30px rgba(0,0,0,.2)}
+[dir=rtl] #mked .me-p{transform:translateX(-100%)}
+#mked.on .me-p{transform:none}
+#mked header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px 18px 12px;border-bottom:1px solid var(--line);padding-top:max(18px,env(safe-area-inset-top))}
+#mked header h3{margin:0;font-family:var(--display);font-size:1.5rem}
+#mked header p{margin:4px 0 0;font-size:.82rem;color:var(--muted);line-height:1.45}
+.me-done{font:inherit;font-weight:800;font-size:.9rem;padding:10px 18px;border-radius:999px;border:0;background:#d9a441;color:#111;cursor:pointer;flex:none;min-height:44px}
+.me-b{overflow-y:auto;padding:6px 18px calc(24px + env(safe-area-inset-bottom));flex:1}
+.me-g h4{display:flex;align-items:center;gap:8px;margin:18px 0 6px;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.me-r{display:flex;align-items:center;gap:8px;padding:10px 12px;margin:0 0 6px;border:1px solid var(--line);border-radius:14px;background:var(--surface);transition:opacity .2s}
+.me-r.off{opacity:.55}
+.me-n{flex:1;min-width:0;display:flex;flex-direction:column}
+.me-n b{font-size:.95rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.me-n small{font-size:.72rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.me-mv{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:1rem;cursor:pointer;flex:none}
+.me-mv:disabled{opacity:.25;cursor:default}
+.me-sw{position:relative;width:50px;height:30px;flex:none;cursor:pointer;margin-inline-start:4px}
+.me-sw input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.me-sw i{position:absolute;inset:0;border-radius:999px;background:var(--line);transition:background .2s;pointer-events:none}
+.me-sw i::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
+.me-sw input:checked+i{background:#16a34a}
+.me-sw input:checked+i::after{transform:translateX(20px)}
+[dir=rtl] .me-sw input:checked+i::after{transform:translateX(-20px)}
+.me-sw input:focus-visible+i{outline:2px solid #d9a441;outline-offset:2px}
+.me-sw .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.me-plus{font:inherit;font-size:.82rem;font-weight:800;padding:8px 14px;border-radius:999px;border:1px solid #16a34a;background:color-mix(in srgb,#16a34a 12%,var(--surface));color:#15803d;cursor:pointer;flex:none;min-height:36px}
+.me-reset{display:block;margin:22px auto 0;font:inherit;font-size:.8rem;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--muted);cursor:pointer}
+html.mked-open{overflow:hidden}
 </style>
 </head>
 <body>
@@ -2068,7 +2105,7 @@ function spark(series,cls,W=88,H=30){
 function renderTop(){
   const g=new Date(B.prices_at&&B.prices_at>B.generated_at?B.prices_at:B.generated_at);
   $("#dateline").textContent=`${new Date().toLocaleDateString(loc(),{weekday:"short",day:"numeric",month:"short"})} · ${t("updated")} ${g.toLocaleTimeString(loc(),{hour:"2-digit",minute:"2-digit"})}`;
-  const tk=["usdxaf","eurusd","brent","wti","gold","silver"].map(M).filter(Boolean);
+  const tk=["usdxaf","eurusd","brent","wti","gold","silver"].map(M).filter(m=>m&&mkShown(m));
   const tkHtml=tk.map(m=>{const e=effect(m);return`<span class="tk"><b>${esc(mkName(m))}</b><span class="v">${fmt(m.value,m.dp)}</span><span class="${e}">${m.change_pct>0?"▲":m.change_pct<0?"▼":"·"}${fmt(Math.abs(m.change_pct),1)}%</span></span>`;}).join("");
   $("#ticker").innerHTML=`<div class="tk-run">${tkHtml}<span class="tk-gap"></span>${tkHtml}<span class="tk-gap"></span></div>`;
   const bn=$("#banner");bn.className="banner";
@@ -2671,7 +2708,7 @@ function renderGlance(){if(!document.getElementById("glance"))return;
 function renderTX(){
   const fr=lang==="fr",ar=lang==="ar",L=(e,f,a)=>ar?a:fr?f:e,out=[];
   // Number of the day: biggest market move
-  const live=(B.markets||[]).filter(m=>typeof m.change_pct==="number"&&m.change_pct!==0),big=live.sort((a,b)=>Math.abs(b.change_pct)-Math.abs(a.change_pct))[0];
+  const live=(B.markets||[]).filter(m=>typeof m.change_pct==="number"&&m.change_pct!==0&&mkShown(m)),big=live.sort((a,b)=>Math.abs(b.change_pct)-Math.abs(a.change_pct))[0];
   if(big)out.push(`<a class="tx-c tx-num" href="#markets"><span class="tx-k">🔢 ${L("Number of the day","Le chiffre du jour","رقم اليوم")}</span>
     <div class="tx-big ${big.change_pct>0?"up":"dn"}">${big.change_pct>0?"+":"−"}${fmt(Math.abs(big.change_pct),2)}%</div>
     <p>${esc(big.id==="usdxaf"?"USD/XAF":(typeof mkName==="function"?mkName(big):big.name))} ${L("moved the most today, now at","a le plus bougé aujourd'hui, à","الأكثر تحركًا اليوم، عند")} <b>${fmt(big.value,big.dp)}</b> ${esc(big.unit||"")}</p></a>`);
@@ -3109,20 +3146,60 @@ function tile(m,e){
 function marginTxt(m){const L=(e,f,a)=>lang==="ar"?a:lang==="fr"?f:e;const r=m.local.value,k=m.value/(r||1),v=m.value,c=m.local.cost_rmb*k;const f=x=>fmt(x,0);
   const st=r<400?L("thin: producers tend to cut output, which supports prices","faible : les producteurs réduisent souvent la production, ce qui soutient les prix","ضعيف: يميل المنتجون إلى خفض الإنتاج مما يدعم الأسعار"):r>1000?L("wide (near the 2026 highs): room for PET makers to cut prices","large (proche des plus hauts de 2026) : marge pour baisser les prix","واسع (قرب أعلى مستويات 2026): مجال لخفض الأسعار"):L("normal range","niveau normal","ضمن المعتاد");
   return L(`${f(v)} USD/t over a feedstock cost of ${f(c)} USD/t — ${st}.`,`${f(v)} USD/t au-dessus d'un coût matières de ${f(c)} USD/t — ${st}.`,`${f(v)} دولار/طن فوق كلفة مواد خام ${f(c)} دولار/طن — ${st}.`);}
+/* Your markets: hide/show, order, and extra markets from the catalogue (kept on this device) */
+const mkKey=m=>m.key||m.id;
+function mkShown(m){if(store.get("mk_hide",[]).includes(mkKey(m)))return false;if(m.optional&&!store.get("mk_on",[]).includes(m.id))return false;return true;}
+function mkSort(list){const O=store.get("mk_order",[]),ix=k=>{const i=O.indexOf(k);return i<0?1e6:i;};return list.map((m,i)=>[m,i]).sort((a,b)=>(ix(mkKey(a[0]))-ix(mkKey(b[0])))||a[1]-b[1]).map(x=>x[0]);}
+function mkEditor(){
+  const L3=(e,f,a)=>lang==="fr"?f:lang==="ar"?a:e;
+  let v=document.getElementById("mked");if(!v){v=document.createElement("div");v.id="mked";document.body.appendChild(v);}
+  const all=window.__mkAll||[];
+  const draw=()=>{
+    const H=store.get("mk_hide",[]),ON=store.get("mk_on",[]);
+    const inList=m=>!m.optional||ON.includes(m.id);
+    const grp=GROUPS.map(g=>{const l=mkSort(all.filter(m=>(m.group||"commod")===g&&inList(m)));if(!l.length)return"";
+      return `<section class="me-g"><h4><span>${MK_IC[g]||"•"}</span>${t("g_"+g)}</h4>${l.map((m,i)=>{const k=mkKey(m),on=!H.includes(k);
+        return `<div class="me-r${on?"":" off"}"><div class="me-n"><b>${esc(mkName(m))}</b><small>${esc(m.unit||"")}</small></div>
+        <button type="button" class="me-mv" data-mv="-1" data-k="${esc(k)}" data-g="${g}" ${i===0?"disabled":""} aria-label="${L3("Move up","Monter","تحريك لأعلى")}">↑</button><button type="button" class="me-mv" data-mv="1" data-k="${esc(k)}" data-g="${g}" ${i===l.length-1?"disabled":""} aria-label="${L3("Move down","Descendre","تحريك لأسفل")}">↓</button>
+        <label class="me-sw" title="${on?L3("Shown","Affiché","ظاهر"):L3("Hidden","Masqué","مخفي")}"><input type="checkbox" data-sw="${esc(k)}" data-opt="${m.optional?m.id:""}" ${on?"checked":""}><i></i><span class="sr">${esc(mkName(m))}</span></label></div>`;}).join("")}</section>`;}).join("");
+    const extra=all.filter(m=>m.optional&&!ON.includes(m.id));
+    v.innerHTML=`<div class="me-bg" data-x></div><section class="me-p" role="dialog" aria-modal="true" aria-label="${L3("Your markets","Vos marchés","أسواقك")}">
+      <header><div><h3>${L3("Your markets","Vos marchés","أسواقك")}</h3><p>${L3("Switch a market off to hide it, use the arrows to order, and add more below. Saved on this device.","Désactivez un marché pour le masquer, utilisez les flèches pour l'ordre, et ajoutez-en d'autres plus bas. Enregistré sur cet appareil.","أوقف سوقاً لإخفائه، واستخدم الأسهم للترتيب، وأضف المزيد في الأسفل. يُحفظ على هذا الجهاز.")}</p></div><button type="button" class="me-done" data-x>${L3("Done","Terminé","تم")}</button></header>
+      <div class="me-b">${grp}
+      ${extra.length?`<section class="me-g me-add"><h4><span>＋</span>${L3("More markets you can add","Autres marchés à ajouter","أسواق أخرى يمكنك إضافتها")}</h4>${extra.map(m=>`<div class="me-r"><div class="me-n"><b>${esc(mkName(m))}</b><small>${esc(t("g_"+(m.group||"commod")))} · ${esc(m.unit||"")}${isFinite(m.value)?` · ${fmt(m.value,m.dp)}`:""}</small></div><button type="button" class="me-plus" data-add="${esc(m.id)}">＋ ${L3("Add","Ajouter","إضافة")}</button></div>`).join("")}</section>`:""}
+      <button type="button" class="me-reset" id="me-reset">${L3("Restore the default list","Rétablir la liste par défaut","استعادة القائمة الافتراضية")}</button></div></section>`;
+    v.querySelectorAll("[data-sw]").forEach(c=>c.onchange=()=>{const k=c.dataset.sw,o=c.dataset.opt;
+      if(o&&!c.checked){store.set("mk_on",store.get("mk_on",[]).filter(x=>x!==o));}
+      else{let h=store.get("mk_hide",[]).filter(x=>x!==k);if(!c.checked)h.push(k);store.set("mk_hide",h);}
+      draw();});
+    v.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{const id=b.dataset.add;store.set("mk_on",[...new Set([...store.get("mk_on",[]),id])]);store.set("mk_hide",store.get("mk_hide",[]).filter(x=>x!==id));draw();});
+    v.querySelectorAll("[data-mv]").forEach(b=>b.onclick=()=>{const g=b.dataset.g,k=b.dataset.k,d=+b.dataset.mv;
+      const ON=store.get("mk_on",[]),l=mkSort(all.filter(m=>(m.group||"commod")===g&&(!m.optional||ON.includes(m.id)))).map(mkKey),i=l.indexOf(k),j=i+d;if(i<0||j<0||j>=l.length)return;
+      [l[i],l[j]]=[l[j],l[i]];const O=store.get("mk_order",[]).filter(x=>!l.includes(x));store.set("mk_order",[...O,...l]);draw();
+      const nb=v.querySelector(`[data-mv="${d}"][data-k="${CSS.escape(k)}"]`);if(nb&&!nb.disabled)nb.focus();});
+    v.querySelector("#me-reset").onclick=()=>{["mk_hide","mk_on","mk_order"].forEach(k=>{try{localStorage.removeItem("bd:"+k);}catch(e){}});draw();};
+    v.querySelectorAll("[data-x]").forEach(x=>x.onclick=close);
+  };
+  const close=()=>{v.classList.remove("on");document.documentElement.classList.remove("mked-open");setTimeout(()=>{v.innerHTML="";},200);document.removeEventListener("keydown",esc1);renderMarkets();renderTop&&renderTop();};
+  const esc1=e=>{if(e.key==="Escape")close();};
+  draw();document.addEventListener("keydown",esc1);
+  requestAnimationFrame(()=>{v.classList.add("on");document.documentElement.classList.add("mked-open");});
+}
 function renderMarkets(){
   const st=(B.static_rates||[]).map(r=>({...r,...((lang!=="en"&&r.i18n&&r.i18n[lang])||{}),key:"ref:"+r.id,dp:r.dp??2,cost:0,mchg:r.change_pct,change_pct:0,static:true}));
   const rows=[...B.markets,...st].map(m=>m.drivers?{...m,drivers:locD(m.drivers)}:m);
   window.__mkDet="";
-  $("#mk").innerHTML=GROUPS.map(g=>{const list=rows.filter(m=>(m.group||"commod")===g);if(!list.length)return"";
+  window.__mkAll=rows;
+  $("#mk").innerHTML=GROUPS.map(g=>{const list=mkSort(rows.filter(m=>(m.group||"commod")===g&&mkShown(m)));if(!list.length)return"";
     return`<div class="mgroup" id="mkg-${g}" style="--gi:${GROUPS.indexOf(g)}"><div class="mg-hd"><h3><span class="gic">${MK_IC[g]||"•"}</span>${t("g_"+g)}</h3>${list.length>1?dkNav():""}</div><div class="mlist" tabindex="0">${list.map(m=>{const e=effect(m);
       const nosp=m.static||!(m.series&&m.series.length>1);const row=tile(m,e);
       const det=open===(m.key||m.id)?`<div class="detail">${m.computed&&m.local?`<p class="mkv-mg">${esc(marginTxt(m))}</p>`:""}${mkExplain(m)}${m.static?(m.grade?`<dl class="mdl"><dt>${lang==="fr"?"Produit":lang==="ar"?"المنتج":"Product"}</dt><dd>${esc(m.grade)}</dd><dt>${lang==="fr"?"Région":lang==="ar"?"المنطقة":"Region"}</dt><dd>${esc(m.region||"")}</dd><dt>${lang==="fr"?"Prix":lang==="ar"?"السعر":"Price"}</dt><dd>${m.low?fmt(m.low,0)+"–"+fmt(m.high,0)+" ":""}${esc(m.unit)}${m.currency?" ("+esc(m.currency)+")":""}</dd><dt>${lang==="fr"?"Base":lang==="ar"?"الأساس":"Basis"}</dt><dd>${esc(m.basis||"")}</dd><dt>${lang==="fr"?"Période":lang==="ar"?"الفترة":"Period"}</dt><dd>${esc(m.period||"")}</dd></dl>`:"")+esc(m.note||"")+(m.url?` · <a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.source)} ↗</a>`:""):(!m.drivers&&m.why&&m.why.url?`<div class="mnews">${lang==="fr"?"Dans l'actualité":lang==="ar"?"في الأخبار":"In the news"}: <a href="${esc(m.why.url)}" target="_blank" rel="noopener">${esc(m.why[lang]||m.why.en)} ↗</a></div>`:"")+(!m.drivers&&m.series&&m.series.length>1?`<div>${t("chart")}</div>${spark(m.series,e,600,90).replace("<svg",'<svg style="width:100%;height:90px"')}`:"")+`
         <div class="share" style="padding:0"><button class="btn" type="button" data-alert="${m.id}">${alerts[m.id]?`${t("alert")} ${alerts[m.id].dir==="above"?">":"<"} ${fmt(alerts[m.id].v,m.dp)}`:t("setalert")}</button>${m.url?`<a class="btn" href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.source)} ↗</a>`:""}</div>`}</div>`:"";
       if(det){window.__mkDet=det;}return row;}).join("")}</div></div>`;}).join("");
-  window.__mkRows=rows;
+  window.__mkRows=GROUPS.flatMap(g=>mkSort(rows.filter(m=>(m.group||"commod")===g&&mkShown(m))));
 
   { const G2=GROUPS.filter(g=>rows.some(m=>(m.group||"commod")===g));
-    $("#mk").insertAdjacentHTML("afterbegin",`<div class="mk-key"><span>${lang==="fr"?"Couleurs = effet sur vos coûts :":lang==="ar"?"الألوان = الأثر على تكاليفك:":"Colours = effect on your costs:"} <b class="r">${lang==="fr"?"vert, moins cher":lang==="ar"?"أخضر، أرخص":"green, cheaper"}</b> · <b class="p">${lang==="fr"?"orange, plus cher":lang==="ar"?"برتقالي، أغلى":"orange, dearer"}</b></span></div>`);
+    $("#mk").insertAdjacentHTML("afterbegin",`<div class="mk-key"><span>${lang==="fr"?"Couleurs = effet sur vos coûts :":lang==="ar"?"الألوان = الأثر على تكاليفك:":"Colours = effect on your costs:"} <b class="r">${lang==="fr"?"vert, moins cher":lang==="ar"?"أخضر، أرخص":"green, cheaper"}</b> · <b class="p">${lang==="fr"?"orange, plus cher":lang==="ar"?"برتقالي، أغلى":"orange, dearer"}</b></span><button type="button" class="mk-edit" id="mk-edit">✎ ${lang==="fr"?"Modifier":lang==="ar"?"تعديل":"Edit"}</button></div>`);
     $("#mk").insertAdjacentHTML("afterbegin",`<div class="mk-jump" id="mk-jump">${G2.map(g=>{const l=rows.filter(m=>(m.group||"commod")===g&&!m.static&&isFinite(m.change_pct));const av=l.length?l.reduce((a,m)=>a+m.change_pct,0)/l.length:0;return`<button type="button" data-jump="${g}" class="${av>0.05?"up":av<-0.05?"dn":"fl"}"><span>${MK_IC[g]||"•"}</span>${t("g_"+g)}</button>`;}).join("")}</div>`); }
   $("#mk").insertAdjacentHTML("beforeend",quotesHTML());
   document.querySelectorAll("#mk [data-m]").forEach(b=>b.onclick=()=>{open=b.dataset.m;window.__mkDir=0;renderMarkets();});
@@ -3132,6 +3209,7 @@ function renderMarkets(){
   document.querySelectorAll("#mk-jump [data-jump]").forEach(b=>b.onclick=()=>{const g=document.getElementById("mkg-"+b.dataset.jump);if(g){const y=g.getBoundingClientRect().top+window.scrollY-(document.querySelector("header")?.offsetHeight||0)-60;window.scrollTo({top:y,behavior:"smooth"});}});
   document.querySelectorAll("[data-alert]").forEach(b=>b.onclick=e=>{e.stopPropagation();openSheet(b.dataset.alert);});
   bindQuotes();
+  if($("#mk-edit"))$("#mk-edit").onclick=mkEditor;
   mkViewer();
   document.querySelectorAll("#mk .mgroup").forEach(g=>deck(g,g.querySelector(".mlist"),".mrow"));
   dkNudge(document.querySelector("#mk .mlist"),"mk_nudge");
@@ -3165,7 +3243,7 @@ function mkViewer(){
   let v=document.getElementById("mkv");
   if(!v){v=document.createElement("div");v.id="mkv";v.className="mkv";document.body.appendChild(v);
     document.addEventListener("keydown",e=>{if(!v.classList.contains("on"))return;if(e.key==="Escape")mkClose();else if(e.key==="ArrowRight")mkGo(lang==="ar"?-1:1);else if(e.key==="ArrowLeft")mkGo(lang==="ar"?1:-1);});}
-  const rows=window.__mkRows||[],m=open&&rows.find(x=>(x.key||x.id)===open);
+  const rows=window.__mkRows||[],m=open&&(rows.find(x=>(x.key||x.id)===open)||(window.__mkAll||[]).find(x=>(x.key||x.id)===open));
   if(!m||!window.__mkDet){v.classList.remove("on");document.documentElement.classList.remove("mkv-lock");return;}
   const i=rows.indexOf(m),pv=rows[i-1],nx=rows[i+1],e=effect(m);
   const eff=x=>!m.cost||!x?"neutral":Math.sign(x)*m.cost>0?"pressure":"relief";

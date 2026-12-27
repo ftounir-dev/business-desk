@@ -13,7 +13,7 @@ const add = (sev, where, what, fix) => issues.push({ sev, where, what, fix, leve
 
 // prices and history
 const WEEKLY = /pet_fea|pet_eu/, NO_EXPL = new Set(["pet_margin"]);
-for (const m of B.markets || []) {
+for (const m of (B.markets || []).filter(x => !x.optional)) {
   const id = m.id, h = m.hist || {}, d = m.drivers || {};
   if (!isFinite(m.value)) { add("high", id, "no price", "check the source in scripts/update.mjs"); continue; }
   const a = ageD(m.date), lim = WEEKLY.test(id) ? 10 : 4;
