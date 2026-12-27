@@ -2316,6 +2316,26 @@ html.nrd-open{overflow:hidden}
 #v-decide .px-sec{padding:0!important;border:0!important;background:none!important}
 #v-decide .pb-body{margin-top:0!important}
 #v-decide .px-b footer{padding:0!important;margin:0!important;border:0!important;background:none!important}
+
+/* story list sheet */
+.nl-p{display:flex;flex-direction:column;overflow:hidden!important}
+.nl-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 16px 10px 20px;border-bottom:1px solid var(--line)}
+.nl-hd h2{margin:0;font-family:var(--serif,Georgia,serif);font-size:1.2rem}
+.nl-x{width:36px;height:36px;border-radius:50%;border:0;background:var(--sunk);color:var(--text);font-size:1rem;cursor:pointer;flex:0 0 auto}
+.nl-list{overflow-y:auto;overscroll-behavior:contain;padding:4px 0 calc(16px + env(safe-area-inset-bottom))}
+.nl-r{display:flex;flex-direction:column;gap:4px;padding:11px 20px;color:var(--text);text-decoration:none;border-bottom:1px solid var(--line)}
+.nl-r:last-child{border-bottom:0}
+.nl-r:active{background:var(--sunk)}
+.nl-m{display:flex;align-items:center;gap:6px;font-size:.7rem;color:var(--muted)}
+.nl-m i{width:7px;height:7px;border-radius:50%;flex:0 0 auto}
+.nl-r b{font-size:.92rem;font-weight:600;line-height:1.35}
+.nl-e{padding:20px;color:var(--muted)}
+
+/* ticker: scrolls by itself and by hand */
+.ticker{overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x;cursor:grab}
+.ticker::-webkit-scrollbar{display:none}
+.ticker.drag{cursor:grabbing;user-select:none}
+.ticker .tk-run{animation:none!important;transform:none!important}
 </style>
 </head>
 <body>
@@ -2474,6 +2494,7 @@ function renderTop(){
   const tk=["usdxaf","eurusd","brent","wti","gold","silver"].map(M).filter(m=>m&&mkShown(m));
   const tkHtml=tk.map(m=>{const e=effect(m);return`<span class="tk" data-id="${m.id}"><b>${esc(mkName(m))}</b><span class="v">${fmt(m.value,m.dp)}</span><span class="${e}">${m.change_pct>0?"▲":m.change_pct<0?"▼":"·"}${fmt(Math.abs(m.change_pct),1)}%</span></span>`;}).join("");
   $("#ticker").innerHTML=`<div class="tk-run">${tkHtml}<span class="tk-gap"></span>${tkHtml}<span class="tk-gap"></span></div>`;
+  tkDrive();
   const bn=$("#banner");bn.className="banner";
   const hits=[];const old=(Date.now()-g)>26*3600e3;
   if(hits.length){bn.classList.add("hit");$("#banner-text").innerHTML=`<b>${t("alert")}:</b> `+hits.map(m=>`${esc(m.name)} ${fmt(m.value,m.dp)} ${alerts[m.id].dir==="above"?">":"<"} ${fmt(alerts[m.id].v,m.dp)}`).join(" · ");}
@@ -3124,6 +3145,36 @@ function renderTX(){
   const R=B.read&&B.read.pick;
   $("#tx").innerHTML=out.length?`<div class="tx-h">${L("Also today","Aussi aujourd'hui","أيضًا اليوم")}</div><div class="tx">${out.join("")}</div>`:"";
 }
+/* the ticker moves by itself, and a finger (or mouse drag / wheel) takes over: scroll it left or right, it carries on 3 s after you let go */
+function tkDrive(){const t=$("#ticker");if(!t||t._drv)return;t._drv=1;
+  let hold=0,last=0,x=0,drag=null;const half=()=>{const r=t.querySelector(".tk-run");return r?r.scrollWidth/2:0;};
+  const wrap=()=>{const h=half();if(h>0){if(t.scrollLeft>=h)t.scrollLeft-=h;else if(t.scrollLeft<=0)t.scrollLeft+=h;}};
+  const pause=()=>{hold=Date.now()+3000;};
+  const step=ts=>{const dt=last?Math.min(64,ts-last):16;last=ts;
+    if(!document.hidden&&Date.now()>hold&&!drag){x+=dt*0.035;const n=Math.floor(x);if(n>=1){t.scrollLeft+=n;x-=n;wrap();}}
+    requestAnimationFrame(step);};
+  t.addEventListener("touchstart",pause,{passive:true});t.addEventListener("touchmove",pause,{passive:true});t.addEventListener("touchend",()=>{pause();setTimeout(wrap,400);},{passive:true});
+  t.addEventListener("scroll",()=>{if(Date.now()<hold)wrap();},{passive:true});
+  t.addEventListener("wheel",e=>{const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;if(!d)return;e.preventDefault();pause();t.scrollLeft+=d;wrap();},{passive:false});
+  t.addEventListener("mousedown",e=>{drag={x:e.clientX,s:t.scrollLeft};pause();t.classList.add("drag");});
+  addEventListener("mousemove",e=>{if(!drag)return;t.scrollLeft=drag.s-(e.clientX-drag.x);wrap();pause();});
+  addEventListener("mouseup",()=>{if(drag){drag=null;t.classList.remove("drag");pause();}});
+  requestAnimationFrame(step);}
+/* a list of stories in a sheet: "new since your last visit" and every link to the news */
+function openNewsList(list,head){
+  const L=(a,b,c)=>lang==="ar"?c:lang==="fr"?b:a;
+  let v=document.getElementById("nrd");if(!v){v=document.createElement("div");v.id="nrd";document.body.appendChild(v);}
+  const H0=document.documentElement,ago=d=>{const h=Math.max(0,Math.round((Date.now()-new Date(d))/36e5));return h<1?L("now","à l'instant","الآن"):h<24?h+" h":Math.round(h/24)+" "+L("d","j","ي");};
+  const rows=list.slice(0,60).map(n=>{const tt=(lang!=="en"&&n.t&&n.t[lang])||n.title,u=/^https?:\/\//.test(n.url||"")?n.url:"";
+    return`<a class="nl-r"${u?` href="${esc(u)}" target="_blank" rel="noopener"`:""}><span class="nl-m"><i style="background:${catColor(n.cat)}"></i>${esc(catLabel(n.cat))} · ${esc(n.source||"")} · ${ago(n.date)}</span><b>${esc(tt)}</b></a>`;}).join("");
+  const close=()=>{v.classList.remove("on");H0.classList.remove("nrd-open");document.removeEventListener("keydown",kd);setTimeout(()=>{v.innerHTML="";},220);};
+  const kd=e=>{if(e.key==="Escape")close();};
+  v.innerHTML=`<div class="nrd-bg" data-x></div><article class="nrd-p nl-p" role="dialog" aria-modal="true" aria-label="${esc(head)}">
+    <div class="nl-hd"><h2>${esc(head)}</h2><button type="button" class="nl-x" data-x aria-label="${L("Close","Fermer","إغلاق")}">✕</button></div>
+    <div class="nl-list">${rows||`<p class="nl-e">${L("Nothing new yet.","Rien de nouveau pour l'instant.","لا جديد بعد.")}</p>`}</div></article>`;
+  v.querySelectorAll("[data-x]").forEach(b=>b.onclick=close);document.addEventListener("keydown",kd);
+  requestAnimationFrame(()=>{v.classList.add("on");H0.classList.add("nrd-open");});
+}
 function renderSince(){
   const el=$("#since");if(!el)return;const fr=lang==="fr",ar=lang==="ar";
   if(!VISIT.prev){el.hidden=true;visitSave();return;}
@@ -3137,13 +3188,14 @@ function renderSince(){
   const t0=new Date().toISOString().slice(0,10),ev=(B.agenda||[]).find(a=>a.date>=t0),evD=ev?Math.round((new Date(ev.date+"T00:00:00")-new Date(t0+"T00:00:00"))/864e5):9;
   const ch=[];
   if(newEd)ch.push(`<button type="button" class="sc hot" id="sc-ed">✨ ${ar?"عدد جديد":fr?"Nouvelle édition":"New edition"}</button>`);
-  if(newN)ch.push(`<a class="sc" href="#news">📰 <b>${newN}</b> ${ar?"أخبار جديدة":fr?(newN>1?"nouveaux sujets":"nouveau sujet"):(newN>1?"new stories":"new story")}</a>`);
+  if(newN)ch.push(`<a class="sc" href="#news" id="sc-new">📰 <b>${newN}</b> ${ar?"أخبار جديدة":fr?(newN>1?"nouveaux sujets":"nouveau sujet"):(newN>1?"new stories":"new story")}</a>`);
   // market moves since the last visit are left to the tiles below (they showed a different period and confused)
   if(ev&&evD<=1)ch.push(`<a class="sc" href="#events">📅 ${esc((ev[lang]||ev.en).replace(/\s*\(.*\)$/,""))} · ${evD===0?(ar?"اليوم":fr?"aujourd'hui":"today"):(ar?"غدًا":fr?"demain":"tomorrow")}</a>`);
   el.innerHTML=`<div class="si-k">${ar?"منذ زيارتك الأخيرة":fr?"Depuis votre dernière visite":"Since your last visit"} · <span>${esc(when)}</span></div>
     <div class="si-c">${ch.length?ch.join(""):`<span class="sc quiet">${ar?"لا جديد. كل شيء هادئ.":fr?"Rien de neuf, tout est calme.":"Nothing new. All quiet."}</span>`}</div>`;
   el.hidden=false;
   const se=$("#sc-ed");if(se)se.onclick=()=>{const t=$("#sixty");if(t)t.scrollIntoView({behavior:"smooth",block:"start"});};
+  const sn=$("#sc-new");if(sn)sn.onclick=e=>{e.preventDefault();openNewsList((B.news||[]).filter(n=>new Date(n.date).getTime()>VISIT.prev).sort((a,b)=>String(b.date).localeCompare(String(a.date))),ar?"منذ زيارتك الأخيرة":fr?"Depuis votre dernière visite":"New since your last visit");};
   visitSave();
 }
 const RD={read:store.get("rd_read",{}),topic:"all"};
@@ -4037,6 +4089,7 @@ $("#theme").onclick=()=>{const dark=theme?theme==="dark":matchMedia("(prefers-co
 const V=["today","markets","events","decide"];
 function route(){const h=location.hash.slice(1),toNews=h==="news",v=V.includes(h)?h:"today";
   V.forEach(n=>$("#v-"+n).hidden=n!==v);document.querySelectorAll("nav.tabs a").forEach(a=>a.setAttribute("aria-current",a.dataset.v===v?"page":"false"));
+  if(toNews&&$("#news-sec")&&$("#news-sec").hidden&&typeof B!=="undefined"&&B){history.replaceState(null,"","#today");setTimeout(()=>openNewsList((B.news||[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))),lang==="ar"?"كل الأخبار":lang==="fr"?"Toutes les actualités":"All the news"),60);return;}
   if(toNews){setTimeout(()=>{const e=$("#news-sec");if(e)scrollTo({top:e.getBoundingClientRect().top+scrollY-(document.querySelector("header")?.offsetHeight||0)-8,behavior:"smooth"});},60);}else scrollTo(0,0);}
 addEventListener("hashchange",route);
 
