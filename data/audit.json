@@ -1,6 +1,66 @@
 {
  "runs": [
   {
+   "at": "2026-12-27T22:49:05.201Z",
+   "mode": "rules+ai",
+   "findings": [
+    {
+     "id": "sunoil",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "FAO Vegetable Oil Price Indexes rose for consecutive months, reflecting broader year-on-year inflationary trends across global edible oils."
+    },
+    {
+     "id": "sugar",
+     "rule": "sources are older than the move (over 14 days)",
+     "action": "moved to background",
+     "text": "Bunge planned to exit sugar trading after a prolonged market slump, reducing dedicated liquidity."
+    },
+    {
+     "id": "sugar",
+     "rule": "sources are older than the move (over 14 days)",
+     "action": "moved to background",
+     "text": "Sugar prices settled lower in thin holiday trade, giving back some of their November gains."
+    },
+    {
+     "id": "sugar",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: -1.6% is inside this market's usual range of about ±4.8% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "usdngn",
+     "rule": "sources are older than the move (over 100 days)",
+     "action": "moved to background",
+     "text": "The Central Bank of Nigeria intervened by selling forex to support the currency."
+    },
+    {
+     "id": "usdngn",
+     "rule": "not verified: only LEADERSHIP Newspapers, Nairametrics (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Year-end and election-related demand for foreign exchange raised pressure on the currency."
+    },
+    {
+     "id": "usdngn",
+     "rule": "no cause confirmed by reliable sources",
+     "action": "flagged",
+     "text": "Up 5.3% over 3 months, rising from ~1,323 to 1,393 NGN per USD"
+    },
+    {
+     "id": "usdngn",
+     "rule": "correlation explanation rested on an unverified source",
+     "action": "replaced by the computed figures",
+     "text": "Over 90 days it moves largely independently of Brent (0.01)."
+    },
+    {
+     "id": "usdngn",
+     "rule": "summary replaced: no reliable cause for the move",
+     "action": "updated",
+     "text": "Up 5.3% over 3 months, rising from ~1,323 to 1,393 NGN per USD"
+    }
+   ]
+  },
+  {
    "at": "2026-12-27T22:28:33.051Z",
    "mode": "rules+ai",
    "findings": [
@@ -4897,96 +4957,6 @@
      "rule": "procurement advice claimed a high that the price history does not show (or cannot verify)",
      "action": "claim removed",
      "text": "Buy 4-6 weeks cover for upcoming production; avoid over-committing at multi-year highs."
-    },
-    {
-     "id": "palmoil",
-     "rule": "contradicts our data on Brent (1 month -0.7%, 3 months -13%)",
-     "action": "removed",
-     "text": "Prices rose due to stronger crude oil markets and firm export demand."
-    },
-    {
-     "id": "palmoil",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Anticipated higher biodiesel demand in Indonesia tightened supplies and supported prices looking toward 2027."
-    },
-    {
-     "id": "sunoil",
-     "rule": "not a cause (describes the price or its consequence)",
-     "action": "removed",
-     "text": "Rising palm and soybean oil prices failed to support sunflower oil prices, leaving them lagging."
-    },
-    {
-     "id": "sunoil",
-     "rule": "causes pulling against the fall outweighed those behind it",
-     "action": "re-weighted 60/40",
-     "text": "Down 7% over a month, from about 1,502 to 1,396.9 USD/t"
-    },
-    {
-     "id": "sunoil",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Trade flows shifted as Argentina replaced the Black Sea region as India's top sunflower oil supplier."
-    }
-   ]
-  },
-  {
-   "at": "2026-12-25T19:49:48.711Z",
-   "mode": "rules",
-   "findings": [
-    {
-     "id": "gold",
-     "rule": "wrong direction: weak data, lower rates or a weaker dollar support precious metals",
-     "action": "relabelled down -> up",
-     "text": "U.S. durable goods orders dropped by a surprise 1.6% in November, shifting macroeconomic sentiment and weighing on bullion."
-    },
-    {
-     "id": "gold",
-     "rule": "no sourced cause explains the fall",
-     "action": "flagged",
-     "text": "Down 15.6% over 3 months, from ~4,321 to 3,646.70 USD/oz"
-    },
-    {
-     "id": "gold",
-     "rule": "summary replaced: no reliable cause for the move",
-     "action": "updated",
-     "text": "Down 15.6% over 3 months, from ~4,321 to 3,646.70 USD/oz"
-    },
-    {
-     "id": "silver",
-     "rule": "not a cause (describes the price or its consequence)",
-     "action": "removed",
-     "text": "Declining silver prices led miners to lower high-silver lead concentrate pricing coefficients."
-    },
-    {
-     "id": "silver",
-     "rule": "not a cause (describes the price or its consequence)",
-     "action": "removed",
-     "text": "Prices fell significantly over the 3-month and 1-year horizons despite a persistent sixth straight annual supply deficit."
-    },
-    {
-     "id": "silver",
-     "rule": "no sourced cause explains the fall",
-     "action": "flagged",
-     "text": "Down 34% over 3 months, from about 64 to 42.42"
-    },
-    {
-     "id": "silver",
-     "rule": "summary replaced: no reliable cause for the move",
-     "action": "updated",
-     "text": "Down 34% over 3 months, from about 64 to 42.42"
-    },
-    {
-     "id": "cocoa",
-     "rule": "wrong direction: more supply pushes the price down",
-     "action": "relabelled up -> down",
-     "text": "Higher Nigerian cocoa exports provided mixed supply signals, though overall market tightness kept prices elevated."
-    },
-    {
-     "id": "cocoa",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "West African weather concerns and risks pushed prices higher, impacting chocolate manufacturing costs."
     },
     {
      "id": "palmoil",

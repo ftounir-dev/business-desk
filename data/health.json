@@ -1,10 +1,10 @@
 {
- "at": "2026-12-27T22:29:14.675Z",
+ "at": "2026-12-27T22:49:25.292Z",
  "ok": false,
  "counts": {
   "high": 1,
   "medium": 3,
-  "low": 4
+  "low": 2
  },
  "issues": [
   {
@@ -20,7 +20,7 @@
    "sev": "medium",
    "where": "pet_fea",
    "what": "price is 12 days old (2026-12-16)",
-   "fix": "source failed; last value carried",
+   "fix": "check the source",
    "level": "medium",
    "key": "pet_fea",
    "text": "price is 12 days old (2026-12-16)"
@@ -50,24 +50,6 @@
    "fix": "fills as daily prices accumulate",
    "level": "low",
    "key": "pet_cn",
-   "text": "no 1-month history yet"
-  },
-  {
-   "sev": "low",
-   "where": "pta_cn",
-   "what": "no 1-month history yet",
-   "fix": "fills as daily prices accumulate",
-   "level": "low",
-   "key": "pta_cn",
-   "text": "no 1-month history yet"
-  },
-  {
-   "sev": "low",
-   "where": "meg_cn",
-   "what": "no 1-month history yet",
-   "fix": "fills as daily prices accumulate",
-   "level": "low",
-   "key": "meg_cn",
    "text": "no 1-month history yet"
   },
   {
