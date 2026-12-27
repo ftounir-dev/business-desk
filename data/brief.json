@@ -8030,7 +8030,6 @@
     "ma50": 1508.42,
     "ma200": 1576.67,
     "vol_ann": 9,
-    "y2": null,
     "since": "2025-12-26"
    },
    "source": "Trading Economics",
@@ -9336,7 +9335,6 @@
     "ma50": 1084.05,
     "ma200": 1132.58,
     "vol_ann": 25.8,
-    "y2": null,
     "since": "2025-12-25"
    },
    "source": "Trading Economics",
@@ -12854,7 +12852,8 @@
      "issues": 1
     },
     "analyst": true
-   }
+   },
+   "carried": true
   },
   {
    "id": "pet_eu",
@@ -13108,7 +13107,8 @@
      "mode": "rules+ai",
      "issues": 0
     }
-   }
+   },
+   "carried": true
   },
   {
    "id": "pta_cn",
@@ -16158,7 +16158,8 @@
      "mode": "rules+ai",
      "issues": 0
     }
-   }
+   },
+   "hist": {}
   },
   {
    "id": "pet_margin",
@@ -16180,7 +16181,8 @@
    "computed": true,
    "note": "Bottle-grade PET futures 7706 RMB/t minus feedstock cost 6718 RMB/t (0.859 × PTA 5916 + 0.335 × MEG 4884). Below ~300 RMB/t producers usually cut runs, which supports prices.",
    "source": "Calculated from Zhengzhou and Dalian futures (CCFGroup cost formula)",
-   "url": "https://www.ccfgroup.com/"
+   "url": "https://www.ccfgroup.com/",
+   "hist": {}
   }
  ],
  "static_rates": [
@@ -22253,5 +22255,6 @@
     }
    ]
   }
- }
+ },
+ "prices_at": "2026-12-27T11:58:10.926Z"
 }
