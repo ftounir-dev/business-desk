@@ -25,7 +25,7 @@ for (const m of B.markets || []) {
   }
   if (NO_EXPL.has(id)) continue;
   if (!d.en || !d.move) { add("medium", id, "no explanation of the move", "analyst desk / drivers.mjs"); continue; }
-  if (!d.i18n || !d.i18n.fr || !d.i18n.ar || !isAr(d.i18n.ar.en || (d.i18n.ar.points || [])[0])) add("medium", id, "explanation not translated (FR/AR)", "i18n.mjs translation pass");
+  if (!d.fr || !d.i18n || !d.i18n.ar || !isAr(d.i18n.ar.en || (d.i18n.ar.points || [])[0])) add("medium", id, "explanation not translated (FR/AR)", "i18n.mjs translation pass");
   if (!d.outlook) add("low", id, "no outlook", "drivers.mjs");
   // the stated move against today's figures
   const t = String(d.move), hz = /\bday\b|today/i.test(t) ? m.change_pct : /week/i.test(t) ? h.w1 : /3 months|three months/i.test(t) ? h.m3 : /month/i.test(t) ? h.m1 : null;

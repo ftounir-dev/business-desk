@@ -18,12 +18,17 @@ const key = (lg, s) => lg + "|" + crypto.createHash("sha1").update(s).digest("he
 const good = (lg, src, v) => typeof v === "string" && v.trim().length > 0 && (lg === "ar" ? isAr(v) || !(src.match(LAT) || []).length : v.trim() !== src.trim() || src.length < 25);
 
 /* ---------- what needs translating ---------- */
-const jobs = [];
+const jobs = []; let upg = 0;
 // cur: the text already there; set: writes the translation. For Arabic a non-Arabic text counts as missing.
 function need(lg, src, cur, set) {
   src = String(src ?? "").replace(/\s+/g, " ").trim();
   if (src.length < 2 || !/[A-Za-z]/.test(src)) return;
-  if (lg === "ar" ? isAr(cur) : (cur && String(cur).trim())) return;
+  if (lg === "ar" ? isAr(cur) : (cur && String(cur).trim())) {
+    // a machine (Google/MyMemory) translation stays on screen but is asked again from the AI, up to 40 a run, every 6 hours
+    const c = C[key(lg, src)];
+    if (c && c.via !== "ai" && c.v === cur && upg < 40 && now - (c.r || 0) > 6 * 36e5) { c.r = now; upg++; jobs.push({ lg, src, set, up: true }); }
+    return;
+  }
   jobs.push({ lg, src, set });
 }
 const arr = x => Array.isArray(x) ? x : [];
@@ -134,21 +139,21 @@ async function mymemory(text, tl) {
 /* ---------- run ---------- */
 const stats = { jobs: jobs.length, cache: 0, google: 0, ai: 0, mm: 0, failed: 0 };
 const todo = { ar: [], fr: [] };
-for (const j of jobs) { const c = C[key(j.lg, j.src)]; if (c && good(j.lg, j.src, c.v)) { j.set(c.v); c.t = now; stats.cache++; } else todo[j.lg].push(j); }
-const put = (j, v, via) => { j.set(v); C[key(j.lg, j.src)] = { v, t: now }; stats[via]++; };
+for (const j of jobs) { const c = C[key(j.lg, j.src)]; if (!j.up && c && good(j.lg, j.src, c.v)) { j.set(c.v); c.t = now; stats.cache++; } else todo[j.lg].push(j); }
+const put = (j, v, via) => { j.set(v); C[key(j.lg, j.src)] = { v, t: now, via }; stats[via]++; };
 if (!MOCK) for (const lg of ["ar", "fr"]) {
   const uniq = [...new Set(todo[lg].map(j => j.src))], got = {};
-  // Google, in chunks under ~1,500 characters
-  for (let i = 0; i < uniq.length;) { const ch = []; let len = 0;
-    while (i < uniq.length && (len + uniq[i].length < 1500 || !ch.length)) { ch.push(uniq[i]); len += uniq[i].length + 1; i++; }
+  // AI first: it keeps the finance meaning ("fix prices" = lock them, not "repair"), 25 strings at a time
+  for (let i = 0; i < uniq.length && Date.now() - now < 240e3; i += 25) { const ch = uniq.slice(i, i + 25), out = await ai(ch, lg); if (out) ch.forEach((s, k) => { if (good(lg, s, out[k])) got[s] = [out[k], "ai"]; }); }
+  // Google for what the AI missed, in chunks under ~1,500 characters
+  const upOnly = new Set(todo[lg].filter(j => j.up).map(j => j.src)), miss = uniq.filter(s => !got[s] && !upOnly.has(s));
+  for (let i = 0; i < miss.length;) { const ch = []; let len = 0;
+    while (i < miss.length && (len + miss[i].length < 1500 || !ch.length)) { ch.push(miss[i]); len += miss[i].length + 1; i++; }
     const out = await google(ch, lg); if (out) ch.forEach((s, k) => { if (good(lg, s, out[k])) got[s] = [out[k], "google"]; });
     await new Promise(res => setTimeout(res, 500)); }
-  // AI for what Google missed, 25 strings at a time
-  const miss = uniq.filter(s => !got[s]);
-  for (let i = 0; i < miss.length; i += 25) { const ch = miss.slice(i, i + 25), out = await ai(ch, lg); if (out) ch.forEach((s, k) => { if (good(lg, s, out[k])) got[s] = [out[k], "ai"]; }); }
   // MyMemory for the last short ones
-  for (const s of uniq.filter(s => !got[s])) { const v = await mymemory(s, lg); if (good(lg, s, v)) got[s] = [v, "mm"]; }
-  for (const j of todo[lg]) { const g = got[j.src]; if (g) put(j, g[0], g[1]); else stats.failed++; }
+  for (const s of miss.filter(s => !got[s])) { const v = await mymemory(s, lg); if (good(lg, s, v)) got[s] = [v, "mm"]; }
+  for (const j of todo[lg]) { const g = got[j.src]; if (g) put(j, g[0], g[1]); else if (!j.up) stats.failed++; }
 }
 // keep the cache small: drop what was not used for 21 days
 for (const k of Object.keys(C)) if (now - (C[k].t || 0) > 21 * 864e5) delete C[k];
