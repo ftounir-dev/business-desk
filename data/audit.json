@@ -1,6 +1,66 @@
 {
  "runs": [
   {
+   "at": "2026-12-27T10:48:40.226Z",
+   "mode": "rules+ai",
+   "findings": [
+    {
+     "id": "sunoil",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Prices in the Black Sea and Moldova remain steady at local origins, but international export demand adjusts to wider global vegetable oil trends."
+    },
+    {
+     "id": "soyoil",
+     "rule": "sources are older than the move (over 7 days)",
+     "action": "moved to background",
+     "text": "Pre-holiday profit-taking and weaker grain markets pulled soybean futures lower ahead of the Christmas break."
+    },
+    {
+     "id": "soyoil",
+     "rule": "sources are older than the move (over 7 days)",
+     "action": "moved to background",
+     "text": "Strong structural demand for US soybean oil as a biofuel feedstock supported baseline prices."
+    },
+    {
+     "id": "soyoil",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Soybean oil futures increasingly track crude energy markets rather than traditional grain fundamentals due to its heavy integration into the biofuel sector."
+    },
+    {
+     "id": "soyoil",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: +1.2% is inside this market's usual range of about ±1.5% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "cocoa",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "High cocoa costs continue to squeeze chocolate makers' profit margins, leading to higher retail prices for consumers ahead of Valentine's Day."
+    },
+    {
+     "id": "pta_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: -2.4% is inside this market's usual range of about ±5.2% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "meg_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: -0.8% is inside this market's usual range of about ±1.0% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "px_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (-0.2%): no market-moving news was reported for this period."
+    }
+   ]
+  },
+  {
    "at": "2026-12-27T10:08:14.025Z",
    "mode": "rules+ai",
    "findings": [
