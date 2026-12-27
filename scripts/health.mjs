@@ -8,7 +8,7 @@ const rd = async (f, d = null) => { try { return JSON.parse(await fs.readFile(pa
 const B = await rd("data/brief.json", {}), V = await rd("data/video.json", {}), MM = await rd("data/memo.json", {}), AN = await rd("data/analyst.json", {});
 const now = Date.now(), ageD = d => d ? (now - new Date(d)) / 864e5 : Infinity, ageH = d => d ? (now - new Date(d)) / 36e5 : Infinity;
 const issues = [];
-const add = (sev, where, what, fix) => issues.push({ sev, where, what, fix });
+const add = (sev, where, what, fix) => issues.push({ sev, where, what, fix, level: sev, key: where, text: what });   // level/key/text: the names the analyst desk reads
 
 // prices and history
 const WEEKLY = /pet_fea|pet_eu/, NO_EXPL = new Set(["pet_margin"]);
