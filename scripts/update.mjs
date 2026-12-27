@@ -692,7 +692,8 @@ try { prevBrief = JSON.parse(await fs.readFile(path.join(ROOT, "data", "brief.js
 if (process.env.BD_PRICES_ONLY) {
   const B0 = prevBrief; if (!B0.markets) { console.log("prices-only: no brief yet"); process.exit(0); }
   const old = Object.fromEntries((B0.markets || []).map(m => [m.id, m]));
-  B0.markets = markets.map(m => { const o = old[m.id] || {}; return { ...o, ...m, drivers: o.drivers, hist: m.hist || o.hist, long: m.long || o.long, why: o.why }; });
+  B0.markets = markets.map(m => { const o = old[m.id] || {}; const nn = x => Object.fromEntries(Object.entries(x || {}).filter(([, v]) => v != null));
+    return { ...o, ...m, drivers: o.drivers, hist: { ...nn(o.hist), ...nn(m.hist) }, long: (o.long && (!m.long || o.long.length > m.long.length)) ? o.long : (m.long || o.long), why: o.why }; });   // keep the hourly run's filled history (1W, 3M, volatility) when the quick source has less
   B0.prices_at = new Date().toISOString();
   await fs.writeFile(path.join(ROOT, "data", "brief.json"), JSON.stringify(B0, null, 1));
   await writeWidgetFeed(B0);

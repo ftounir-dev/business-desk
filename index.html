@@ -2017,7 +2017,7 @@ function renderTop(){
   const g=new Date(B.prices_at&&B.prices_at>B.generated_at?B.prices_at:B.generated_at);
   $("#dateline").textContent=`${new Date().toLocaleDateString(loc(),{weekday:"short",day:"numeric",month:"short"})} · ${t("updated")} ${g.toLocaleTimeString(loc(),{hour:"2-digit",minute:"2-digit"})}`;
   const tk=["usdxaf","eurusd","brent","wti","gold","silver"].map(M).filter(Boolean);
-  const tkHtml=tk.map(m=>{const e=effect(m);return`<span class="tk"><b>${esc(m.name)}</b><span class="v">${fmt(m.value,m.dp)}</span><span class="${e}">${m.change_pct>0?"▲":m.change_pct<0?"▼":"·"}${fmt(Math.abs(m.change_pct),1)}%</span></span>`;}).join("");
+  const tkHtml=tk.map(m=>{const e=effect(m);return`<span class="tk"><b>${esc(mkName(m))}</b><span class="v">${fmt(m.value,m.dp)}</span><span class="${e}">${m.change_pct>0?"▲":m.change_pct<0?"▼":"·"}${fmt(Math.abs(m.change_pct),1)}%</span></span>`;}).join("");
   $("#ticker").innerHTML=`<div class="tk-run">${tkHtml}<span class="tk-gap"></span>${tkHtml}<span class="tk-gap"></span></div>`;
   const bn=$("#banner");bn.className="banner";
   const hits=[];const old=(Date.now()-g)>26*3600e3;
@@ -2452,7 +2452,7 @@ function renderOTD(){
   const n=new Date(),md=String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0");
   const lab=e=>(e.md&&e.md!==md?new Date("2000-"+e.md+"T12:00:00").toLocaleDateString((lang==="ar"?"ar-u-nu-latn":fr?"fr-FR":"en-GB"),{day:"numeric",month:"short"})+" ":"")+e.year;
   const pre=e=>e.kind==="born"?((lang==="ar"?"وُلد: ":fr?"Naissance : ":"Born: ")):e.kind==="died"?((lang==="ar"?"توفي: ":fr?"Décès : ":"Died: ")):"";
-  const G=[["world",`<i class="flg w"></i>`,(lang==="ar"?"العالم":fr?"Monde":"Worldwide"),""],["congo",`<i class="flg cg"></i>`,"Congo",(lang==="ar"?"هذا الأسبوع في التاريخ":fr?"cette semaine dans l'histoire":"this week in history")],["lebanon",`<i class="flg lb"></i>`,(lang==="ar"?"لبنان":fr?"Liban":"Lebanon"),(lang==="ar"?"هذا الأسبوع في التاريخ":fr?"cette semaine dans l'histoire":"this week in history")]];
+  const G=[["world",`<i class="flg w"></i>`,(lang==="ar"?"العالم":fr?"Monde":"Worldwide"),""],["congo",`<i class="flg cg"></i>`,(lang==="ar"?"الكونغو":"Congo"),(lang==="ar"?"هذا الأسبوع في التاريخ":fr?"cette semaine dans l'histoire":"this week in history")],["lebanon",`<i class="flg lb"></i>`,(lang==="ar"?"لبنان":fr?"Liban":"Lebanon"),(lang==="ar"?"هذا الأسبوع في التاريخ":fr?"cette semaine dans l'histoire":"this week in history")]];
   $("#otd-wrap").hidden=!G.some(x=>(g[x[0]]||[]).length);
   const yNow=new Date().getFullYear(),ago=y=>{const d=yNow-(+String(y).match(/\d{3,4}/)?.[0]||yNow);return d>0?(lang==="ar"?`قبل ${d} سنة`:fr?`il y a ${d} an${d>1?"s":""}`:`${d} year${d>1?"s":""} ago`):"";};
   let first=true;
@@ -2549,7 +2549,7 @@ function renderHero(){
   const ids=["usdxaf","brent","gold","sunoil"],ms=ids.map(id=>B.markets.find(m=>m.id===id)).filter(Boolean);
   const big=ms.reduce((a,m)=>Math.abs(m.change_pct||0)>Math.abs(a.change_pct||0)?m:a,ms[0]||{});
   $("#movers").innerHTML=ms.map(m=>{const ch=m.change_pct||0,e=effect(m);
-    return `<a class="mv${m===big&&Math.abs(ch)>=0.5?" big":""}" href="#markets"><span class="n">${esc({usdxaf:"USD/XAF",sunoil:lang==="fr"?"Tournesol":lang==="ar"?"دوار الشمس":"Sunflower"}[m.id]||m.name)}</span><span class="v">${fmt(m.value,m.dp)}</span><span class="c ${e==="relief"?"up":e==="pressure"?"down":""}">${ch>0?"▲":ch<0?"▼":"•"} ${fmt(Math.abs(ch),2)}%</span>${spark(((m.series||[]).length>1?m.series:(m.long||[])).slice(-20),e)}</a>`;}).join("");
+    return `<a class="mv${m===big&&Math.abs(ch)>=0.5?" big":""}" href="#markets"><span class="n">${esc({usdxaf:"USD/XAF",sunoil:lang==="fr"?"Tournesol":lang==="ar"?"دوار الشمس":"Sunflower"}[m.id]||mkName(m))}</span><span class="v">${fmt(m.value,m.dp)}</span><span class="c ${e==="relief"?"up":e==="pressure"?"down":""}">${ch>0?"▲":ch<0?"▼":"•"} ${fmt(Math.abs(ch),2)}%</span>${spark(((m.series||[]).length>1?m.series:(m.long||[])).slice(-20),e)}</a>`;}).join("");
   $("#movers").querySelectorAll(".v").forEach((v,i)=>{const m=ms[i];if(!m||matchMedia("(prefers-reduced-motion: reduce)").matches)return;const end=m.value,t0=performance.now(),f=now=>{const k=Math.min(1,(now-t0)/900),e=1-Math.pow(1-k,3);v.textContent=fmt(end*(0.985+0.015*e),m.dp);if(k<1)requestAnimationFrame(f);};requestAnimationFrame(f);});
   try{renderGlance();}catch(e){console.log(e)}
   const unseen=(typeof NX!=="undefined")?B.news.filter(n=>!NX.read[nxId(n)]&&new Date(n.date).getTime()>NX.prev).length:0;
@@ -2791,7 +2791,7 @@ function renderAgenda(){
   const nx=list[0],nd=dd(nx);
   const hero=`<li class="ag-hero"><i class="h-orb a"></i><i class="h-orb b"></i><div class="agh-k">${L("Next up","Prochain rendez-vous","التالي")}</div>
     <div class="agh-row"><div class="agh-cd">${nx.date?`<b>${nd}</b><span>${nd===1?L("day","jour","يوم"):L("days","jours","أيام")}</span>`:`<b>${ic(nx)}</b>`}</div>
-    <div class="agh-t"><div>${esc((nx[lang]||nx.en).replace(/\s*\(.*\)\s*$/,""))}</div><small>${nx.date?fdate(nx.date):""}${nx.time?` · 🕑 ${esc(nx.time)}${nx.tz?" "+esc(nx.tz):""}`:""}${nx.institution?` · ${esc(nx.institution)}`:""}</small></div></div></li>`;
+    <div class="agh-t"><div>${esc((nx[lang]||nx.en).replace(/\s*\(.*\)\s*$/,""))}</div><small>${nx.date?fdate(nx.date):""}${nx.time?` · 🕑 ${esc(nx.time)}${nx.tz?" "+esc(nx.tz):""}`:""}${nx.institution?` · ${esc((lang!=="en"&&nx.i18n&&nx.i18n[lang]&&nx.i18n[lang].institution)||nx.institution)}`:""}</small></div></div></li>`;
   const bucket=a=>{const d=dd(a);return !a.date?L("Later","Plus tard","لاحقًا"):d<=6-((new Date().getDay()+6)%7)?L("This week","Cette semaine","هذا الأسبوع"):d<=13-((new Date().getDay()+6)%7)?L("Next week","Semaine prochaine","الأسبوع القادم"):L("Later","Plus tard","لاحقًا");};
   let last="";
   $("#agenda").innerHTML=hero+list.slice(1).map((a,i)=>{
@@ -2802,10 +2802,11 @@ function renderAgenda(){
     return hd+`<li class="ag-c${days<=1?" soon":""}" style="--i:${Math.min(i,10)}"><div class="ag-tile"><small>${dt.toLocaleDateString(loc(),{month:"short"})}</small><b class="${a.date?"":"tbc"}">${a.date?dt.getDate():(lang==="ar"?"لاحقاً":lang==="fr"?"À fixer":"TBC")}</b><small>${a.date?dt.toLocaleDateString(loc(),{weekday:"short"}):dt.getFullYear()}</small></div><div class="ag-b">
       <div class="ag-t"><span class="ag-ic">${ic(a)}</span>${esc(a[lang]||a.en)}</div>
       <div class="ag-m"><span class="ag-st ${conf?"ok":"tb"}">${conf?L("Confirmed","Confirmé","مؤكد"):L("Tentative","Provisoire","مبدئي")}</span>${a.time?`<span>🕑 ${esc(a.time)}${a.tz?" "+esc(a.tz):""}</span>`:a.date?"":`<span>${L("Date not announced","Date non annoncée","لم يُعلن الموعد")}</span>`}${inD?`<span class="ag-in">${inD}</span>`:""}</div>
-      <div class="ag-s">${esc(a.institution||"")}${a.country?" · "+esc(a.country):""}${a.url?` · <a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.source||L("Source","Source","المصدر"))} ↗</a>`:""}</div></div></li>`;}).join("");
+      <div class="ag-s">${esc((lang!=="en"&&a.i18n&&a.i18n[lang]&&a.i18n[lang].institution)||a.institution||"")}${a.country?" · "+esc((lang!=="en"&&a.i18n&&a.i18n[lang]&&a.i18n[lang].country)||a.country):""}${a.url?` · <a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.source||L("Source","Source","المصدر"))} ↗</a>`:""}</div></div></li>`;}).join("");
 }
 const MK_IC={fx:"💱",commod:"🛢️",food:"🌾",pack:"🧴",africa:"🌍",rates:"🏦"};
-function mkName(m){return m.group==="pack"?(m.name.replace(/^PET bottle grade\s*(?:—\s*)?/i,"").replace(/^\((.*)\)$/,"$1")||m.name):m.name;}
+const MKN={pet_cn:["Contrats Chine, hors TVA","عقود الصين، دون ضريبة"],usdxaf:["USD/XAF","USD/XAF"],eurusd:["EUR/USD","EUR/USD"],brent:["Brent","برنت"],wti:["Pétrole WTI","خام غرب تكساس WTI"],gold:["Or","الذهب"],silver:["Argent","الفضة"],sunoil:["Huile de tournesol (export golfe des États-Unis)","زيت دوار الشمس (تصدير خليج أمريكا)"],palmoil:["Huile de palme (Malaisie)","زيت النخيل (ماليزيا)"],soyoil:["Huile de soja","زيت الصويا"],cocoa:["Cacao","الكاكاو"],sugar:["Sucre","السكر"],pet_fea:["FOB Extrême-Orient","تسليم فوب، الشرق الأقصى"],pet_eu:["Europe du Nord-Ouest, livré","شمال غرب أوروبا، شامل التسليم"],pta_cn:["Matière PTA (contrats Chine, hors TVA)","PTA، مادة أولية (عقود الصين، دون ضريبة)"],meg_cn:["Matière MEG (contrats Chine, hors TVA)","MEG، مادة أولية (عقود الصين، دون ضريبة)"],px_cn:["Paraxylène (contrats Chine, hors TVA)","البارازيلين (عقود الصين، دون ضريبة)"],pet_margin:["Marge des producteurs de PET, Chine (contrats − coût des matières)","هامش منتجي PET في الصين (العقود − كلفة المواد الأولية)"]};
+function mkName(m){if(lang!=="en"&&!m.static&&MKN[m.id])return MKN[m.id][lang==="ar"?1:0];return m.group==="pack"?(m.name.replace(/^PET bottle grade\s*(?:—\s*)?/i,"").replace(/^\((.*)\)$/,"$1")||m.name):m.name;}
 function mkPulse(rows){const L=(e,f,a)=>lang==="fr"?f:lang==="ar"?a:e;
   const live=rows.filter(m=>!m.static&&typeof m.change_pct==="number"),up=live.filter(m=>m.change_pct>0.005).length,dn=live.filter(m=>m.change_pct<-0.005).length;
   const big=live.slice().sort((a,b)=>Math.abs(b.change_pct)-Math.abs(a.change_pct))[0];
@@ -3005,7 +3006,7 @@ function marginTxt(m){const L=(e,f,a)=>lang==="ar"?a:lang==="fr"?f:e;const r=m.l
   const st=r<400?L("thin: producers tend to cut output, which supports prices","faible : les producteurs réduisent souvent la production, ce qui soutient les prix","ضعيف: يميل المنتجون إلى خفض الإنتاج مما يدعم الأسعار"):r>1000?L("wide (near the 2026 highs): room for PET makers to cut prices","large (proche des plus hauts de 2026) : marge pour baisser les prix","واسع (قرب أعلى مستويات 2026): مجال لخفض الأسعار"):L("normal range","niveau normal","ضمن المعتاد");
   return L(`${f(v)} USD/t over a feedstock cost of ${f(c)} USD/t — ${st}.`,`${f(v)} USD/t au-dessus d'un coût matières de ${f(c)} USD/t — ${st}.`,`${f(v)} دولار/طن فوق كلفة مواد خام ${f(c)} دولار/طن — ${st}.`);}
 function renderMarkets(){
-  const st=(B.static_rates||[]).map(r=>({...r,key:"ref:"+r.id,dp:r.dp??2,cost:0,mchg:r.change_pct,change_pct:0,static:true}));
+  const st=(B.static_rates||[]).map(r=>({...r,...((lang!=="en"&&r.i18n&&r.i18n[lang])||{}),key:"ref:"+r.id,dp:r.dp??2,cost:0,mchg:r.change_pct,change_pct:0,static:true}));
   const rows=[...B.markets,...st].map(m=>m.drivers?{...m,drivers:locD(m.drivers)}:m);
   window.__mkDet="";
   $("#mk").innerHTML=GROUPS.map(g=>{const list=rows.filter(m=>(m.group||"commod")===g);if(!list.length)return"";
@@ -3429,7 +3430,7 @@ let lastLoad=0,loading=false;
 async function load(manual){
   if(loading)return;loading=true;const rb=$("#refresh");if(rb)rb.classList.add("spin");
   const before=B&&B.generated_at;
-  try{const r=await fetch("data/brief.json?ts="+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;B=await r.json();store.set("last",B);try{window.__NB={};window.__NT={};(B.news||[]).forEach(n=>{if(n.url)window.__NB[n.url]=n;window.__NT[(n.title||"").slice(0,60).toLowerCase()]=n;});}catch(e){}offline=false;loadVideo();try{fetch("data/memo.json?ts="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{window.__MEMO=j;if(j&&typeof renderDecide==="function")try{renderDecide();}catch(e){}}).catch(()=>{});}catch(e){}}
+  try{const r=await fetch("data/brief.json?ts="+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;B=await r.json();store.set("last",B);try{window.__NB={};window.__NT={};(B.news||[]).forEach(n=>{if(n.url)window.__NB[n.url]=n;window.__NT[(n.title||"").slice(0,60).toLowerCase()]=n;});}catch(e){}offline=false;loadVideo();try{fetch("data/memo.json?ts="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{try{if(j&&B&&B.memo_i18n&&B.memo_i18n.at===j.at&&!j.ar)j.ar=B.memo_i18n.ar;}catch(e){}window.__MEMO=j;if(j&&typeof renderDecide==="function")try{renderDecide();}catch(e){}}).catch(()=>{});}catch(e){}}
   catch(e){B=B||store.get("last",null);offline=true;if(!B){$("#banner-text").textContent="Couldn't load the brief. Check your connection and reopen the app.";loading=false;if(rb)rb.classList.remove("spin");return;}}
   try{if(B)normMoves(B);}catch(e){console.log(e)}
   if(B&&B.categories){const O=["worldwide","africa","congo","lebanon"],r=id=>{const i=O.indexOf(id);return i<0?O.length:i;};B.categories=B.categories.map((c,i)=>[c,i]).sort((a,b)=>r(a[0].id)-r(b[0].id)||a[1]-b[1]).map(x=>x[0]);}

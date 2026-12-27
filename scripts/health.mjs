@@ -8,6 +8,7 @@ const rd = async (f, d = null) => { try { return JSON.parse(await fs.readFile(pa
 const B = await rd("data/brief.json", {}), V = await rd("data/video.json", {}), MM = await rd("data/memo.json", {}), AN = await rd("data/analyst.json", {});
 const now = Date.now(), ageD = d => d ? (now - new Date(d)) / 864e5 : Infinity, ageH = d => d ? (now - new Date(d)) / 36e5 : Infinity;
 const issues = [];
+const isAr = s => { const t = String(s || ""), a = (t.match(/[\u0600-\u06FF]/g) || []).length, l = (t.match(/[A-Za-z]/g) || []).length; return a > 0 && a >= l * 0.5; };
 const add = (sev, where, what, fix) => issues.push({ sev, where, what, fix, level: sev, key: where, text: what });   // level/key/text: the names the analyst desk reads
 
 // prices and history
@@ -24,7 +25,7 @@ for (const m of B.markets || []) {
   }
   if (NO_EXPL.has(id)) continue;
   if (!d.en || !d.move) { add("medium", id, "no explanation of the move", "analyst desk / drivers.mjs"); continue; }
-  if (!d.i18n || !d.i18n.fr || !d.i18n.ar) add("low", id, "explanation not translated (FR/AR)", "drivers.mjs translation pass");
+  if (!d.i18n || !d.i18n.fr || !d.i18n.ar || !isAr(d.i18n.ar.en || (d.i18n.ar.points || [])[0])) add("medium", id, "explanation not translated (FR/AR)", "i18n.mjs translation pass");
   if (!d.outlook) add("low", id, "no outlook", "drivers.mjs");
   // the stated move against today's figures
   const t = String(d.move), hz = /\bday\b|today/i.test(t) ? m.change_pct : /week/i.test(t) ? h.w1 : /3 months|three months/i.test(t) ? h.m3 : /month/i.test(t) ? h.m1 : null;
@@ -53,6 +54,13 @@ const desk = Object.values(AN || {}).map(x => x.at).sort().pop();
 if (ageH(desk) > 10) add("medium", "analyst", `analyst desk last wrote ${Math.round(ageH(desk))} h ago`, "check the scheduled task");
 const today = new Date().toISOString().slice(0, 10), fut = (B.agenda || []).filter(a => a.date && a.date >= today);
 if (!fut.length) add("medium", "agenda", "no upcoming event in the agenda", "analyst desk: add the next BEAC / Fed / ECB / OPEC+ dates");
+// Arabic: everything shown in English must also exist in Arabic (i18n.mjs fills it every hour)
+{ const en = (B.summary && B.summary.en) || [], ar = (B.summary && B.summary.ar) || [];
+  const miss = en.filter((x, k) => !isAr(ar[k] && ar[k].title)).length; if (miss) add(miss > 2 ? "high" : "medium", "arabic:edition", `${miss} of ${en.length} edition stories have no Arabic text`, "i18n.mjs translation pass");
+  if (B.takeaway && B.takeaway.en && !isAr(B.takeaway.ar)) add("medium", "arabic:takeaway", "the day's takeaway has no Arabic text", "i18n.mjs");
+  const nm = (B.news || []).filter(h => !isAr(h.t && h.t.ar)).length; if (nm > 3) add("medium", "arabic:news", `${nm} headlines have no Arabic title`, "i18n.mjs");
+  if (MM.en && !(B.memo_i18n && B.memo_i18n.at === MM.at && isAr(B.memo_i18n.ar && B.memo_i18n.ar.takeaway))) add("medium", "arabic:playbook", "the Playbook memo has no Arabic version yet", "i18n.mjs");
+  const O = B.on_this_day || {}, om = Object.values(O.ar || {}).flat().filter(x => x && !isAr(x.text)).length; if (om) add("low", "arabic:otd", `${om} 'On this day' entries have no Arabic text`, "i18n.mjs"); }
 const rank = { high: 0, medium: 1, low: 2 };
 issues.sort((a, b) => rank[a.sev] - rank[b.sev]);
 const out = { at: new Date().toISOString(), ok: !issues.some(i => i.sev === "high"), counts: { high: issues.filter(i => i.sev === "high").length, medium: issues.filter(i => i.sev === "medium").length, low: issues.filter(i => i.sev === "low").length }, issues };
