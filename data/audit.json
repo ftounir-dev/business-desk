@@ -1,6 +1,66 @@
 {
  "runs": [
   {
+   "at": "2026-12-27T10:08:14.025Z",
+   "mode": "rules+ai",
+   "findings": [
+    {
+     "id": "sunoil",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Black Sea and Ukrainian prices remain stable at EUR 0.39/kg FCA, while Moldovan sunflower seed trades at EUR 0.586/kg FCA."
+    },
+    {
+     "id": "soyoil",
+     "rule": "sources are older than the move (over 14 days)",
+     "action": "moved to background",
+     "text": "Crude oil pressure and pre-holiday profit-taking in the soy complex caused slight pullbacks."
+    },
+    {
+     "id": "soyoil",
+     "rule": "sources are older than the move (over 14 days)",
+     "action": "moved to background",
+     "text": "Strong structural demand for US soybean oil as a biofuel feedstock supported baseline prices."
+    },
+    {
+     "id": "soyoil",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Soybean oil pricing increasingly follows crude energy markets rather than traditional grain fundamentals due to biofuel integration."
+    },
+    {
+     "id": "soyoil",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: +1.2% is inside this market's usual range of about ±3.3% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "cocoa",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Chocolate makers like Barry Callebaut report profits below forecasts due to pricey cocoa, while shoppers face soaring prices ahead of Valentine's Day."
+    },
+    {
+     "id": "pta_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: -0.4% is inside this market's usual range of about ±3.0% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "meg_cn",
+     "rule": "no cause confirmed by reliable sources",
+     "action": "flagged",
+     "text": "Up 9.2% in a month from ~592 to 646.9 USD/t"
+    },
+    {
+     "id": "px_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (-0.2%): no market-moving news was reported for this period."
+    }
+   ]
+  },
+  {
    "at": "2026-12-27T09:46:58.342Z",
    "mode": "rules+ai",
    "findings": [
