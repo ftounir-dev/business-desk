@@ -1,6 +1,168 @@
 {
  "runs": [
   {
+   "at": "2026-12-27T09:46:58.342Z",
+   "mode": "rules+ai",
+   "findings": [
+    {
+     "id": "eurusd",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "The European Central Bank keeps the door open to further hikes in 2027, which may offer future support to the euro against the surging dollar."
+    },
+    {
+     "id": "gold",
+     "rule": "the wording contradicts the direction (confusing for a reader)",
+     "action": "removed",
+     "text": "Persistent U.S. rate-hike bets and energy-driven inflation fears pushed bond yields higher, curbing gold's monthly gains."
+    },
+    {
+     "id": "gold",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Bullion recovered from earlier savage sell-offs as bargain hunters and broader macroeconomic repositioning lifted prices."
+    },
+    {
+     "id": "silver",
+     "rule": "the wording contradicts the direction (confusing for a reader)",
+     "action": "removed",
+     "text": "Persistent US rate-hike bets and energy-driven inflation fears lifted yields, creating headwinds for bullion."
+    },
+    {
+     "id": "silver",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "A weaker dollar and lower oil prices lifted bullion demand as currency and energy costs eased."
+    },
+    {
+     "id": "sunoil",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Prices in the Black Sea and Ukraine remain stable around recent ranges, reflecting ample local availability relative to slow export demand."
+    },
+    {
+     "id": "soyoil",
+     "rule": "sources are older than the move (over 40 days)",
+     "action": "moved to background",
+     "text": "Uncertainty surrounding US Environmental Protection Agency biofuel blending mandates has periodically weighed on futures."
+    },
+    {
+     "id": "soyoil",
+     "rule": "correlation explanation rested on an unverified source",
+     "action": "replaced by the computed figures",
+     "text": "Over 90 days it moves partly with Palm oil (0.31), largely independently of Sunflower oil (-0.1), partly with Brent (0.38)."
+    },
+    {
+     "id": "soyoil",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Growing demand for soybean oil as a biofuel feedstock is shifting long-term supply outlooks for 2027."
+    },
+    {
+     "id": "cocoa",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "High cocoa costs continue to squeeze chocolate manufacturers' margins and push retail prices up for shoppers."
+    },
+    {
+     "id": "pta_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: -0.4% is inside this market's usual range of about ±3.0% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "pta_cn",
+     "rule": "the analyst view only says there is no trigger",
+     "action": "not used",
+     "text": "Prices drifted lower over the past month with minor daily losses. The sources lack a specific fresh news trigger for this recent dip, though broader structural issues include Chinese petrochemical overcapacity and margin"
+    },
+    {
+     "id": "meg_cn",
+     "rule": "no cause confirmed by reliable sources",
+     "action": "flagged",
+     "text": "Up 9.2% in a month, from ~592 to 647 USD/t"
+    },
+    {
+     "id": "meg_cn",
+     "rule": "the analyst view only says there is no trigger",
+     "action": "not used",
+     "text": "MEG prices experienced a strong upward move over the past month, gaining 9.2%. The provided headlines lack a specific news catalyst to explain this sharp monthly appreciation."
+    },
+    {
+     "id": "meg_cn",
+     "rule": "summary replaced: no reliable cause for the move",
+     "action": "updated",
+     "text": "Up 9.2% in a month, from ~592 to 647 USD/t"
+    },
+    {
+     "id": "px_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (-0.2%): no market-moving news was reported for this period."
+    },
+    {
+     "id": "brent",
+     "rule": "AI reviewer: A smaller projected oil surplus still represents a surplus, pushing prices down.",
+     "action": "relabelled up -> down",
+     "text": "The IEA cut its 2027 oil surplus forecast to 2.5 million barrels a day from 3.8 million, lowering expected supply by 1.3 million barrels a day, mainly in Saudi Arabia and Russia."
+    },
+    {
+     "id": "wti",
+     "rule": "AI reviewer: A lower surplus forecast still indicates oversupply, pushing prices down.",
+     "action": "relabelled up -> down",
+     "text": "The IEA cut its 2027 oil surplus forecast to 2.5 million barrels a day from 3.8 million, lowering expected supply by 1.3 million barrels a day, mainly in Saudi Arabia and Russia."
+    },
+    {
+     "id": "brent",
+     "rule": "wrong direction: less supply pushes the price up",
+     "action": "relabelled down -> up",
+     "text": "The IEA cut its 2027 oil surplus forecast to 2.5 million barrels a day from 3.8 million, lowering expected supply by 1.3 million barrels a day, mainly in Saudi Arabia and Russia."
+    },
+    {
+     "id": "brent",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Middle East producers kept shipping crude even as tankers were hit near Hormuz, and Gulf exports rose in late November; Brent lost just under 19% in November after peaking above $110 in October."
+    },
+    {
+     "id": "wti",
+     "rule": "wrong direction: less supply pushes the price up",
+     "action": "relabelled down -> up",
+     "text": "The IEA cut its 2027 oil surplus forecast to 2.5 million barrels a day from 3.8 million, lowering expected supply by 1.3 million barrels a day, mainly in Saudi Arabia and Russia."
+    },
+    {
+     "id": "wti",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Middle East producers kept shipping crude even as tankers were hit near Hormuz, and Gulf exports rose in late November; WTI lost just shy of 21% in November after peaking above $110 in October."
+    },
+    {
+     "id": "pta_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: -0.4% is inside this market's usual range of about ±3.0% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "meg_cn",
+     "rule": "no cause confirmed by reliable sources",
+     "action": "flagged",
+     "text": "Up 9.2% in a month, from ~592 to 647 USD/t"
+    },
+    {
+     "id": "meg_cn",
+     "rule": "summary replaced: no reliable cause for the move",
+     "action": "updated",
+     "text": "Up 9.2% in a month, from ~592 to 647 USD/t"
+    },
+    {
+     "id": "px_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (-0.2%): no market-moving news was reported for this period."
+    }
+   ]
+  },
+  {
    "at": "2026-12-27T08:36:04.749Z",
    "mode": "rules+ai",
    "findings": [
