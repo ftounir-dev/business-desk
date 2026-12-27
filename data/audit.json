@@ -1,6 +1,66 @@
 {
  "runs": [
   {
+   "at": "2026-12-27T11:14:10.612Z",
+   "mode": "rules+ai",
+   "findings": [
+    {
+     "id": "silver",
+     "rule": "the wording contradicts the direction (confusing for a reader)",
+     "action": "removed",
+     "text": "Persistent US rate-hike bets and energy-driven inflation fears lifted yields, curbing precious metals gains."
+    },
+    {
+     "id": "silver",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Gold and silver rose as the US dollar slipped, making dollar-priced metals cheaper for international buyers."
+    },
+    {
+     "id": "sunoil",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Black Sea and Ukrainian export pricing remains steady at regional origins, while the narrowing price premium over palm oil (down to 259 USD/t) makes sunoil more attractive to food processors."
+    },
+    {
+     "id": "soyoil",
+     "rule": "not verified: only Nasdaq (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Pre-holiday profit-taking and quieter trading ahead of the Christmas Eve close caused minor pullbacks."
+    },
+    {
+     "id": "soyoil",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Soybean oil pricing increasingly tracks crude energy markets rather than traditional grains, linking edible oil costs directly to energy policy and fossil fuel trends."
+    },
+    {
+     "id": "soyoil",
+     "rule": "summary says steady while the price moved",
+     "action": "replaced",
+     "text": "Soybean oil prices held steady over the month, supported by robust biofuel demand and crude oil linkages despite pre-holiday positioning."
+    },
+    {
+     "id": "soyoil",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Strong structural demand for soybean oil as a biofuel feedstock provided a solid price floor."
+    },
+    {
+     "id": "cocoa",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Producers and exporters like Ivory Coast face policy and price adjustments for mid-crops, while retail chocolate prices soar for shoppers, signaling high input pass-through."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "procurement advice does not match the 3-month outlook (up)",
+     "action": "flagged",
+     "text": "Delay large FOB bulk bookings until export premiums show clear signs of softening."
+    }
+   ]
+  },
+  {
    "at": "2026-12-27T10:48:40.226Z",
    "mode": "rules+ai",
    "findings": [
