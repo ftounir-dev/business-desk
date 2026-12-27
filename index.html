@@ -141,6 +141,28 @@ html.nrd-open{overflow:hidden}
 }
 @media (min-width:1024px){.tc.nc.hero.im h3{font-size:1.35rem!important}.tc.nc.hero.im{max-height:250px}}
 @media (min-width:720px){.nb-im{aspect-ratio:2/1}.nb-tx{padding:10px 14px 14px}.nb-tx strong{font-size:1.05rem}}
+
+/* ===== Today, one card size everywhere: briefing and section rows share the same compact card ===== */
+.nd-sec .nd-hd h4{font-size:1.05rem!important;padding-inline-start:10px;border-inline-start:4px solid var(--cc)}
+.nb,.nh{flex:0 0 min(70%,250px)!important;border-radius:14px!important}
+@media (min-width:720px){.nb,.nh{flex-basis:calc(33.3% - 8px)!important}}
+@media (min-width:1100px){.nb,.nh{flex-basis:calc(25% - 9px)!important}}
+.nb::before{display:none}
+.nb-im,.nh-im{aspect-ratio:16/9!important}
+.nb-tx,.nh-tx{padding:10px 12px 12px!important;gap:5px!important}
+.nb-tx strong{font-family:var(--body)!important;font-size:.92rem!important;line-height:1.35!important;font-weight:700!important}
+.nb-tx small{display:none!important}
+.nb .nc-k{font-size:.66rem}
+.nb .nc-k em,.nb .nc-k .vb{display:none}
+.nb-im em{font-size:.58rem;bottom:8px;inset-inline-start:10px}
+.nb-hot,.nb-top{top:8px!important;inset-inline-start:8px!important;font-size:.58rem!important;padding:3px 8px!important}
+.nb-top{position:absolute;z-index:1;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;background:#d9a441;color:#111;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.nb.rd .nb-tx strong,.nh:visited b{color:var(--muted)}
+.nd-sec{margin:12px 0 0!important}
+.nd-row{gap:10px!important}
+.nh{justify-content:flex-start!important}.nh-tx,.nb-tx{margin-top:0!important;flex:1;justify-content:flex-start!important}
+.nb .nc-k{display:flex;flex-wrap:nowrap!important;white-space:nowrap;overflow:hidden;min-width:0}.nb .nc-k span:last-of-type{overflow:hidden;text-overflow:ellipsis}
+.nb .nc-k>*{flex:none}.nb .nc-k>span:nth-of-type(1){flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png?v=2">
@@ -2429,16 +2451,15 @@ function renderSixty(){
   const agoS=d=>{const h=Math.round((Date.now()-new Date(d))/36e5);return h<1?L("now","maintenant","الآن"):h<24?`${h} h`:`${Math.round(h/24)} ${L("d","j","ي")}`;};
   const bcard=({x,k})=>{const c=catOf(x),g=geoOf(x,c),mp=coverOf(g),img=x.img?esc(x.img):"",gs=gist(x);
     return `<article class="nb${isR(x)?" rd":""}" style="--cc:${catColor(c)}"><button type="button" class="nb-b" data-tc="${k}">
-      <span class="nb-im${img?"":" map"}"><img src="${img||mp}" alt="" decoding="async" loading="${k<4?"eager":"lazy"}" data-map="${img?mp:""}" onerror="if(this.dataset.map){this.src=this.dataset.map;this.dataset.map='';this.parentElement.classList.add('map')}">${img?"":`<em>${esc(geoName(g))}</em>`}${hot(x)?`<b class="nb-hot">${L("High impact","Fort impact","تأثير كبير")}</b>`:""}</span>
+      <span class="nb-im${img?"":" map"}"><img src="${img||mp}" alt="" decoding="async" loading="${k<4?"eager":"lazy"}" data-map="${img?mp:""}" onerror="if(this.dataset.map){this.src=this.dataset.map;this.dataset.map='';this.parentElement.classList.add('map')}">${img?"":`<em>${esc(geoName(g))}</em>`}${k===0?`<b class="nb-top">${L("Top story","À la une","الأبرز")}</b>`:hot(x)?`<b class="nb-hot">${L("High impact","Fort impact","تأثير كبير")}</b>`:""}</span>
       <span class="nb-tx">${meta(x,false)}<strong>${esc(x.title)}</strong>${gs&&gs!==x.title?`<small>${esc(gs)}</small>`:""}</span></button></article>`;};
-  const hcard=h=>{const c=moreOf(h),g=geoOf(h,c),mp=coverOf(g),img=h.img?esc(h.img):"",ttl=(lang!=="en"&&h.t&&h.t[lang])||h.title;
-    return `<a class="nh" href="${esc(h.url)}" target="_blank" rel="noopener" style="--cc:${catColor(c)}"><span class="nh-im${img?"":" map"}"><img src="${img||mp}" alt="" loading="lazy" data-map="${img?mp:""}" onerror="if(this.dataset.map){this.src=this.dataset.map;this.dataset.map=''}"></span>
+  const hcard=(h,ix)=>{const c=moreOf(h),g=geoOf(h,c),mp=coverOf(g),img=h.img?esc(h.img):"",ttl=(lang!=="en"&&h.t&&h.t[lang])||h.title;
+    return `<a class="nh" href="${esc(h.url)}" target="_blank" rel="noopener" style="--cc:${catColor(c)}"><span class="nh-im${img?"":" map"}"><img src="${img||mp}" alt="" decoding="async" loading="${ix<4?"eager":"lazy"}" data-map="${img?mp:""}" onerror="if(this.dataset.map){this.src=this.dataset.map;this.dataset.map=''}"></span>
       <span class="nh-tx"><span class="nh-k">${esc(h.source||"")} · ${agoS(h.date)} ${vb(h)}</span><b>${esc(ttl)}</b></span></a>`;};
   if(tcFilter==="all"){
-    html+=(top?card(top,true):"");
-    if(rest.length)html+=`<section class="nd-sec nd-brief"><div class="nd-hd"><h4>${L("Today's briefing","Le briefing du jour","موجز اليوم")}</h4>${rest.length>1?dkNav():""}</div><div class="nd-row" tabindex="0">${rest.map(bcard).join("")}</div></section>`;
+    if(list.length)html+=`<section class="nd-sec nd-brief" style="--cc:#d9a441"><div class="nd-hd"><h4><span>⭐</span>${L("Today's briefing","Le briefing du jour","موجز اليوم")}<em>${list.length}</em></h4>${list.length>1?dkNav():""}</div><div class="nd-row" tabindex="0">${list.map(bcard).join("")}</div></section>`;
     const secs=cats.map(c=>[c,moreU.filter(h=>moreOf(h)===c).slice(0,15)]).filter(([,l])=>l.length);
-    html+=secs.map(([c,l])=>`<section class="nd-sec" style="--cc:${catColor(c)}"><div class="nd-hd"><h4><span>${em(c)}</span>${esc(catLabel(c))}<em>${l.length}</em></h4>${l.length>1?dkNav():""}</div><div class="nd-row" tabindex="0">${l.map(hcard).join("")}</div></section>`).join("");
+    html+=secs.map(([c,l])=>`<section class="nd-sec" style="--cc:${catColor(c)}"><div class="nd-hd"><h4><span>${em(c)}</span>${esc(catLabel(c))}<em>${l.length}</em></h4>${l.length>1?dkNav():""}</div><div class="nd-row" tabindex="0">${l.map((h,ix)=>hcard(h,ix)).join("")}</div></section>`).join("");
   } else html+=(top?card(top,true):"")+(rest.length?`<div class="nc-grid">${rest.map(o=>card(o,false)).join("")}</div>`:"");
   if(tcFilter!=="all"){ const ml=moreU.filter(h=>moreOf(h)===tcFilter), show=store.get("tc_more",false)?ml.length:Math.min(ml.length,12);
     const ago=d=>{const h=Math.round((Date.now()-new Date(d))/36e5);return h<1?L("now","maintenant","الآن"):h<24?`${h} h`:`${Math.round(h/24)} ${L("d","j","ي")}`;};
