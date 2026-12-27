@@ -1,6 +1,240 @@
 {
  "runs": [
   {
+   "at": "2026-12-27T17:41:51.459Z",
+   "mode": "rules+ai",
+   "findings": [
+    {
+     "id": "gold",
+     "rule": "the wording contradicts the direction (confusing for a reader)",
+     "action": "removed",
+     "text": "Persistent U.S. rate-hike bets and energy-driven inflation fears lifted yields, capping further gains."
+    },
+    {
+     "id": "gold",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Gold settled higher as oil prices and the dollar slipped, relieving downward pressure on bullion."
+    },
+    {
+     "id": "silver",
+     "rule": "not verified: only www.stonex.com (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Silver lost ground due to an ongoing eight-week dollar run making dollar-priced bullion dearer for holders of other currencies."
+    },
+    {
+     "id": "silver",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Persistent US rate-hike bets despite soft inflation data kept pressure on precious metals by raising the opportunity cost of holding non-yielding bullion."
+    },
+    {
+     "id": "sunoil",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Black Sea prices remain steady around EUR 1.104/kg CPT in Ukraine, reflecting stable regional crushing activity despite broader downward price pressure."
+    },
+    {
+     "id": "palmoil",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "The palm oil market enters 2027 balancing overflowing production tanks in origin countries with tight near-term supply logistics."
+    },
+    {
+     "id": "soyoil",
+     "rule": "correlation explanation rested on an unverified source",
+     "action": "replaced by the computed figures",
+     "text": "Over 90 days it moves partly with Palm oil (0.31), largely independently of Sunflower oil (-0.1), partly with Brent (0.38)."
+    },
+    {
+     "id": "soyoil",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Forecasts of a heatwave over Christmas and New Year in Brazil, with dry weather in Mato Grosso, lifted CBOT soybeans 24 cents to $12.95¼ a bushel on 22 December, the highest since 9 December."
+    },
+    {
+     "id": "sugar",
+     "rule": "sources are older than the move (over 14 days)",
+     "action": "moved to background",
+     "text": "Bunge planned to exit sugar trading following a prolonged market slump."
+    },
+    {
+     "id": "sugar",
+     "rule": "not verified: only Nasdaq (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Sugar prices settled lower due to thin holiday trading volumes."
+    },
+    {
+     "id": "sugar",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: -1.6% is inside this market's usual range of about ±4.8% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "maize",
+     "rule": "not verified: only CMB News (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "The US Farm Bill legalized year-round E15 fuel, cementing long-term ethanol demand."
+    },
+    {
+     "id": "maize",
+     "rule": "not verified: only CMB News (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Corn prices found support from ethanol demand bolstering industrial buying."
+    },
+    {
+     "id": "maize",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: +2.8% is inside this market's usual range of about ±5.7% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "coffee",
+     "rule": "not verified: only www.stonex.com (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Arabica prices rose sharply as speculators increased net long positions."
+    },
+    {
+     "id": "coffee",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Heavy rains hurt arabica crop prospects in Brazil's coffee heartland."
+    },
+    {
+     "id": "ojuice",
+     "rule": "not verified: only Valor International (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Agricultural commodities led general declines in November."
+    },
+    {
+     "id": "ojuice",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: -3.7% is inside this market's usual range of about ±19.3% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "natgas",
+     "rule": "not verified: only Startup Fortune (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "US natural gas slid on Christmas Eve as warm weather forecasts beat record LNG demand."
+    },
+    {
+     "id": "natgas",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Persistent storage surpluses and domestic gluts kept sellers in control."
+    },
+    {
+     "id": "copper",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Analysts highlight a persistent $332 billion mining investment gap that threatens to constrain future copper supply expansion."
+    },
+    {
+     "id": "gbpusd",
+     "rule": "not a cause (describes the price or its consequence)",
+     "action": "removed",
+     "text": "Sterling fell as the Bank of England unexpectedly held interest rates steady."
+    },
+    {
+     "id": "gbpusd",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Markets are closely watching Bank of England forecasts for 2027 to see where terminal interest rates will settle."
+    },
+    {
+     "id": "gbpusd",
+     "rule": "no news cause: part of a wider move in a closely linked market",
+     "action": "added",
+     "text": "Part of a wider move: EUR/USD fell 2.6% over a month too; the two move together (correlation 0.85). Main verified driver: The Fed raised its rate by 0.25 point to 4.00–4.25% on 9 December (vote 12-0) and signalled more h"
+    },
+    {
+     "id": "gbpusd",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Part of a wider move: EUR/USD fell 2.6% over a month too; the two move together (correlation 0.85). Main verified driver: The Fed raised its rate by 0.25 point to 4.00–4.25% on 9 December (vote 12-0) and signalled more h"
+    },
+    {
+     "id": "usdngn",
+     "rule": "not a cause (describes the price or its consequence)",
+     "action": "removed",
+     "text": "Multi-billion dollar central bank forex sales failed to lift the naira as year-end and election demand raised pressure."
+    },
+    {
+     "id": "usdngn",
+     "rule": "not verified: only Nairametrics (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "The naira continued to depreciate despite ongoing central bank interventions in the foreign exchange market."
+    },
+    {
+     "id": "usdngn",
+     "rule": "no cause confirmed by reliable sources",
+     "action": "flagged",
+     "text": "Up 5.4% over 3 months, rising from 1,323 to 1,395 NGN per USD"
+    },
+    {
+     "id": "usdngn",
+     "rule": "summary replaced: no reliable cause for the move",
+     "action": "updated",
+     "text": "Up 5.4% over 3 months, rising from 1,323 to 1,395 NGN per USD"
+    },
+    {
+     "id": "gbpusd",
+     "rule": "AI reviewer: Strong dollar pushes GBP/USD down.",
+     "action": "relabelled up -> down",
+     "text": "The dollar headed for its best year since 2022 on the back of the Fed rate outlook."
+    },
+    {
+     "id": "gbpusd",
+     "rule": "AI reviewer: Missing sources field.",
+     "action": "removed",
+     "text": "Part of a wider move: EUR/USD fell 2.6% over a month too; the two move together (correlation 0.85). Main verified driver: The Fed raised its rate by 0.25 point to 4.00–4.25% on 9 December (vote 12-0) and signalled more h"
+    },
+    {
+     "id": "silver",
+     "rule": "summary says steady while the price moved",
+     "action": "replaced",
+     "text": "Persistent US rate-hike bets despite soft inflation data kept pressure on precious metals by raising the opportunity cost of holding non-yielding bullion."
+    },
+    {
+     "id": "silver",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Persistent US rate-hike bets despite soft inflation data kept pressure on precious metals by raising the opportunity cost of holding non-yielding bullion."
+    },
+    {
+     "id": "sugar",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: -1.6% is inside this market's usual range of about ±4.8% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "maize",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: +2.8% is inside this market's usual range of about ±5.7% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "ojuice",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: -3.7% is inside this market's usual range of about ±19.3% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "usdngn",
+     "rule": "no cause confirmed by reliable sources",
+     "action": "flagged",
+     "text": "Up 5.4% over 3 months, rising from 1,323 to 1,395 NGN per USD"
+    },
+    {
+     "id": "usdngn",
+     "rule": "summary replaced: no reliable cause for the move",
+     "action": "updated",
+     "text": "Up 5.4% over 3 months, rising from 1,323 to 1,395 NGN per USD"
+    }
+   ]
+  },
+  {
    "at": "2026-12-27T14:51:29.997Z",
    "mode": "rules+ai",
    "findings": [
@@ -4477,126 +4711,6 @@
      "rule": "contradicts our data on Brent (1 month -0.7%, 3 months -13%)",
      "action": "removed",
      "text": "Prices rose due to stronger crude oil markets and firm export demand."
-    },
-    {
-     "id": "palmoil",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Anticipated higher biodiesel demand in Indonesia tightened supplies and supported prices looking toward 2027."
-    },
-    {
-     "id": "sunoil",
-     "rule": "not a cause (describes the price or its consequence)",
-     "action": "removed",
-     "text": "Rising palm and soybean oil prices failed to support sunflower oil prices, leaving them lagging."
-    },
-    {
-     "id": "sunoil",
-     "rule": "causes pulling against the fall outweighed those behind it",
-     "action": "re-weighted 60/40",
-     "text": "Down 7% over a month, from about 1,502 to 1,396.9 USD/t"
-    },
-    {
-     "id": "sunoil",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Trade flows shifted as Argentina replaced the Black Sea region as India's top sunflower oil supplier."
-    }
-   ]
-  },
-  {
-   "at": "2026-12-25T19:48:59.282Z",
-   "mode": "rules",
-   "findings": [
-    {
-     "id": "brent",
-     "rule": "wrong direction: less supply pushes the price up",
-     "action": "relabelled down -> up",
-     "text": "Prices slid nearly 3% after political leaders ruled out immediate military action against Iran, stripping away supply disruption fears."
-    },
-    {
-     "id": "brent",
-     "rule": "no sourced cause explains the fall",
-     "action": "flagged",
-     "text": "Down 13% over 3 months, from ~104 to 90.80 USD/bbl"
-    },
-    {
-     "id": "brent",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Prices slid nearly 3% after political leaders ruled out immediate military action against Iran, stripping away supply disruption fears."
-    },
-    {
-     "id": "wti",
-     "rule": "contradicts our data on Brent (1 month -0.7%, 3 months -13%)",
-     "action": "removed",
-     "text": "Rising U.S. crude inventories and job losses fueled underlying oversupply concerns, keeping pressure on values."
-    },
-    {
-     "id": "wti",
-     "rule": "wrong direction: less supply pushes the price up",
-     "action": "relabelled down -> up",
-     "text": "Prices settled lower after political decisions ruled out immediate military action against Iran, lowering perceived supply risks."
-    },
-    {
-     "id": "wti",
-     "rule": "no sourced cause explains the fall",
-     "action": "flagged",
-     "text": "Down 12.4% over 3 months, from ~92 to 80.93 USD/bbl"
-    },
-    {
-     "id": "wti",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Prices settled lower after political decisions ruled out immediate military action against Iran, lowering perceived supply risks."
-    },
-    {
-     "id": "silver",
-     "rule": "not a cause (describes the price or its consequence)",
-     "action": "removed",
-     "text": "Declining silver prices led miners to lower high-silver lead concentrate pricing coefficients."
-    },
-    {
-     "id": "silver",
-     "rule": "not a cause (describes the price or its consequence)",
-     "action": "removed",
-     "text": "Prices fell significantly over the 3-month and 1-year horizons despite a persistent sixth straight annual supply deficit."
-    },
-    {
-     "id": "silver",
-     "rule": "no sourced cause explains the fall",
-     "action": "flagged",
-     "text": "Down 34% over 3 months, from about 64 to 42.42"
-    },
-    {
-     "id": "silver",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Prices rose slightly on the day as markets priced in future US Federal Reserve interest rate easing."
-    },
-    {
-     "id": "soyoil",
-     "rule": "contradicts our data on Brent (1 month -0.7%, 3 months -13%)",
-     "action": "removed",
-     "text": "Soybean oil prices followed downward pressure from crude oil markets, as biofuel feedstock links tied vegetable oil values to energy."
-    },
-    {
-     "id": "soyoil",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "General grain and agricultural commodity price drops dragged soybean oil futures lower during pre-holiday trade."
-    },
-    {
-     "id": "palmoil",
-     "rule": "contradicts our data on Brent (1 month -0.7%, 3 months -13%)",
-     "action": "removed",
-     "text": "Prices rose due to stronger crude oil markets and firm export demand."
-    },
-    {
-     "id": "palmoil",
-     "rule": "wrong direction: more supply pushes the price down",
-     "action": "relabelled up -> down",
-     "text": "Malaysian futures rose following the announcement of an upcoming Indonesian export verification fee."
     },
     {
      "id": "palmoil",
