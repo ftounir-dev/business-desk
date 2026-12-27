@@ -125,6 +125,22 @@ html.nrd-open{overflow:hidden}
 
 /* the old animated "hero" background was repainting the top story every frame and slowing every scroll: off */
 .tc.nc.hero{animation:none!important;background:var(--surface)!important;color:var(--text)}
+
+/* top story, compact on every screen: 3-line headline, 2-line summary, picture never taller than the text needs */
+.tc.nc.hero h3{display:-webkit-box!important;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tc.nc.hero .tc-g{display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-width:719px){.tc.nc.hero .nc-ph{height:170px!important}.tc.nc.hero h3{font-size:1.25rem!important}}
+@media (min-width:720px){
+  .tc.nc.hero.im .tc-h{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)!important}
+  .tc.nc.hero.im .nc-ph{min-height:0!important;max-height:none!important;height:100%!important}
+  .tc.nc.hero.im .nc-tx{padding:16px 20px!important;gap:6px}
+  .tc.nc.hero.im h3{font-size:1.22rem!important;line-height:1.28}
+  .tc.nc.hero.im .tc-g{font-size:.88rem!important}
+  .tc.nc.hero.im .nc-top{margin-bottom:2px}
+  .tc.nc.hero.im{max-height:240px;overflow:hidden}
+}
+@media (min-width:1024px){.tc.nc.hero.im h3{font-size:1.35rem!important}.tc.nc.hero.im{max-height:250px}}
+@media (min-width:720px){.nb-im{aspect-ratio:2/1}.nb-tx{padding:10px 14px 14px}.nb-tx strong{font-size:1.05rem}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png?v=2">
