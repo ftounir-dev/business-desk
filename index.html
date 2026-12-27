@@ -195,7 +195,7 @@ section{padding-top:26px}
 .h-play:active{transform:scale(.99)}.h-play[disabled]{opacity:.55;cursor:default}
 .h-btn{flex:none;width:34px;height:34px;border-radius:50%;background:#14110a;color:#d9a441;display:grid;place-items:center;font-size:.8rem;padding-left:3px}
 .h-play b{display:block;font-size:.98rem}.h-play span.s{display:block;font-size:.76rem;opacity:.75;margin-top:1px}
-.movers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.movers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
 .mv{border:1px solid var(--line);border-radius:16px;padding:11px 11px 8px;background:var(--surface);text-decoration:none;color:inherit;display:grid;gap:3px;min-width:0;position:relative;overflow:hidden}
 .mv .n{font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mv .v{font-family:var(--mono);font-size:1.12rem;font-weight:700}
@@ -917,7 +917,8 @@ footer{color:var(--muted);font-size:.76rem;padding:30px 0 0}
 .h-go::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);animation:shine 3.5s ease-in-out 1s infinite}
 @keyframes shine{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
 .movers{margin-top:14px}
-.mv{animation:tcIn .5s cubic-bezier(.2,.8,.2,1) both}.mv:nth-child(2){animation-delay:.08s}.mv:nth-child(3){animation-delay:.16s}
+.mv{animation:tcIn .5s cubic-bezier(.2,.8,.2,1) both}.mv:nth-child(2){animation-delay:.08s}.mv:nth-child(3){animation-delay:.16s}.mv:nth-child(4){animation-delay:.24s}
+@media (max-width:520px){.mv{padding:10px 9px 7px;border-radius:14px}.mv .n{font-size:.6rem;letter-spacing:.04em}.mv .v{font-size:1rem}.mv .c{font-size:.64rem;padding:2px 6px}}
 .mv.big::after{content:"";right:10px;top:12px;width:7px;height:7px;border-radius:50%;background:var(--accent);animation:live 2s ease-out infinite}
 .tc-n{width:46px;height:46px;border-radius:14px;flex-direction:column;gap:0;line-height:1}
 .tc-n em{font-style:normal;font-size:1.25rem}.tc-n small{font-size:.62rem;opacity:.75;margin-top:2px}
@@ -2545,10 +2546,10 @@ function renderHero(){
     </div>`;
   const hg=$("#hero .h-go");if(hg)hg.onclick=e=>{e.preventDefault();const t=$("#sixty");if(t)t.scrollIntoView({behavior:"smooth",block:"start"});};
   renderSince();
-  const ids=["usdxaf","brent","gold"],ms=ids.map(id=>B.markets.find(m=>m.id===id)).filter(Boolean);
+  const ids=["usdxaf","brent","gold","sunoil"],ms=ids.map(id=>B.markets.find(m=>m.id===id)).filter(Boolean);
   const big=ms.reduce((a,m)=>Math.abs(m.change_pct||0)>Math.abs(a.change_pct||0)?m:a,ms[0]||{});
   $("#movers").innerHTML=ms.map(m=>{const ch=m.change_pct||0,e=effect(m);
-    return `<a class="mv${m===big&&Math.abs(ch)>=0.5?" big":""}" href="#markets"><span class="n">${esc(m.id==="usdxaf"?"USD/XAF":m.name)}</span><span class="v">${fmt(m.value,m.dp)}</span><span class="c ${e==="relief"?"up":e==="pressure"?"down":""}">${ch>0?"▲":ch<0?"▼":"•"} ${fmt(Math.abs(ch),2)}%</span>${spark((m.series||[]).slice(-20),e)}</a>`;}).join("");
+    return `<a class="mv${m===big&&Math.abs(ch)>=0.5?" big":""}" href="#markets"><span class="n">${esc({usdxaf:"USD/XAF",sunoil:lang==="fr"?"Tournesol":lang==="ar"?"دوار الشمس":"Sunflower"}[m.id]||m.name)}</span><span class="v">${fmt(m.value,m.dp)}</span><span class="c ${e==="relief"?"up":e==="pressure"?"down":""}">${ch>0?"▲":ch<0?"▼":"•"} ${fmt(Math.abs(ch),2)}%</span>${spark(((m.series||[]).length>1?m.series:(m.long||[])).slice(-20),e)}</a>`;}).join("");
   $("#movers").querySelectorAll(".v").forEach((v,i)=>{const m=ms[i];if(!m||matchMedia("(prefers-reduced-motion: reduce)").matches)return;const end=m.value,t0=performance.now(),f=now=>{const k=Math.min(1,(now-t0)/900),e=1-Math.pow(1-k,3);v.textContent=fmt(end*(0.985+0.015*e),m.dp);if(k<1)requestAnimationFrame(f);};requestAnimationFrame(f);});
   try{renderGlance();}catch(e){console.log(e)}
   const unseen=(typeof NX!=="undefined")?B.news.filter(n=>!NX.read[nxId(n)]&&new Date(n.date).getTime()>NX.prev).length:0;
