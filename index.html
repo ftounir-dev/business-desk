@@ -2336,6 +2336,44 @@ html.nrd-open{overflow:hidden}
 .ticker::-webkit-scrollbar{display:none}
 .ticker.drag{cursor:grabbing;user-select:none}
 .ticker .tk-run{animation:none!important;transform:none!important}
+
+/* Timing */
+#v-decide .tm-cur{display:inline-flex;background:var(--sunk);border-radius:999px;padding:3px}
+#v-decide .tm-cur button{font:inherit;font-size:.74rem;font-weight:700;border:0;background:none;color:var(--muted);padding:5px 12px;border-radius:999px;cursor:pointer}
+#v-decide .tm-cur button.on{background:var(--surface);color:var(--text);box-shadow:var(--sh-card)}
+#v-decide .tm-intro{margin:-6px 0 14px;font-size:.82rem;color:var(--muted);line-height:1.45}
+#v-decide .tm-sum{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#0d1e3a;border-radius:16px;overflow:hidden;margin:0 0 16px;box-shadow:var(--sh-card)}
+#v-decide .tm-sum>div{background:#13284a;color:#fff;padding:12px 14px;display:flex;flex-direction:column;gap:3px}
+#v-decide .tm-sum small{font-size:.6rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#f2c86b}
+#v-decide .tm-sum b{font-size:1rem;line-height:1.25}
+#v-decide .tm-sum span{font-size:.72rem;color:#c6cfdd;line-height:1.35}
+#v-decide .tm-list{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--sh-card);margin-bottom:16px}
+#v-decide .tm-r{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:12px 14px;color:var(--text);text-decoration:none}
+#v-decide .tm-r+.tm-r{border-top:1px solid var(--line)}
+#v-decide .tm-r:active{background:var(--sunk)}
+#v-decide .tm-t{display:flex;align-items:center;gap:8px;min-width:0}
+#v-decide .tm-t b{font-size:.9rem;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#v-decide .tm-l{flex:0 0 auto;font-size:.6rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:999px}
+#v-decide .tm-l.c{background:rgba(29,122,76,.14);color:#1d7a4c}
+#v-decide .tm-l.f{background:var(--sunk);color:var(--muted)}
+#v-decide .tm-l.d{background:rgba(194,65,12,.13);color:#c2410c}
+#v-decide .tm-p{text-align:end;white-space:nowrap}
+#v-decide .tm-p strong{font-family:var(--mono);font-size:.88rem;font-variant-numeric:tabular-nums}
+#v-decide .tm-p small{font-size:.66rem;color:var(--muted)}
+#v-decide .tm-bar{grid-column:1/-1;position:relative;height:8px;border-radius:999px;background:linear-gradient(90deg,rgba(29,122,76,.35),var(--sunk) 35%,var(--sunk) 65%,rgba(194,65,12,.35));margin:4px 0 0}
+[dir=rtl] #v-decide .tm-bar{background:linear-gradient(270deg,rgba(29,122,76,.35),var(--sunk) 35%,var(--sunk) 65%,rgba(194,65,12,.35))}
+#v-decide .tm-avg{position:absolute;top:-3px;width:2px;height:14px;background:var(--muted);border-radius:1px;transform:translateX(-50%)}
+#v-decide .tm-dot{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;border:2px solid var(--surface);transform:translate(-50%,-50%);box-shadow:0 1px 3px rgba(0,0,0,.3);background:var(--muted)}
+[dir=rtl] #v-decide .tm-dot,[dir=rtl] #v-decide .tm-avg{transform:translate(50%,-50%)}
+[dir=rtl] #v-decide .tm-avg{transform:translateX(50%)}
+#v-decide .tm-dot.c{background:#1d7a4c}#v-decide .tm-dot.d{background:#c2410c}#v-decide .tm-dot.f{background:#d9a441}
+#v-decide .tm-ax{grid-column:1/-1;display:flex;justify-content:space-between;font-size:.62rem;color:var(--muted);font-family:var(--mono)}
+#v-decide .tm-ax span:nth-child(2){font-family:inherit}
+#v-decide .tm-f{grid-column:1/-1;font-size:.72rem;color:var(--muted)}
+#v-decide .tm-f b{color:var(--text);font-weight:650;font-family:var(--mono)}
+:root[data-theme="dark"] #v-decide .tm-l.c{color:#4ade80}:root[data-theme="dark"] #v-decide .tm-l.d{color:#fb923c}
+#v-decide .tm-e{padding:16px;color:var(--muted)}
+@media (min-width:720px){#v-decide .tm-list{display:grid;grid-template-columns:1fr 1fr}#v-decide .tm-r+.tm-r{border-top:0}#v-decide .tm-r{border-bottom:1px solid var(--line)}#v-decide .tm-r:nth-child(odd){border-inline-end:1px solid var(--line)}}
 </style>
 </head>
 <body>
@@ -2432,13 +2470,13 @@ const T={
   f_usd:"USD purchases per month",f_budget:"Budget rate (XAF per USD)",o_label:"Monthly cost vs budget at today's rate",
   sugar_e:"Sugar landed-cost starter",f_t:"Tonnes per month",f_p:"Premium + freight ($/t)",s_label:"Raw sugar No.11 + your premium, in XAF",s_note:"Converts ¢/lb to $/t (× 22.046). Refining, duties and port charges not included.",
   saved_t:"Saved",saved_s:"Stories you keep, on this phone only.",nosaved:"Nothing saved yet. Tap the bookmark on any story.",
-  t_today:"Today",t_markets:"Markets",t_decide:"Strategy",t_news:"News",allnews_t:"All the news",allnews_s:"Every story of the last 48 hours, by region and sector.",t_tools:"Tools",saved:"Saved",
+  t_today:"Today",t_markets:"Markets",t_decide:"Timing",t_news:"News",allnews_t:"All the news",allnews_s:"Every story of the last 48 hours, by region and sector.",t_tools:"Tools",saved:"Saved",
   above:"Alert above",below:"Alert below",threshold:"Threshold",save_alert:"Save alert",remove:"Remove",cancel:"Cancel",setalert:"Set alert",alert:"Alert",
   foot:"News updates every hour from public market data and news. Prices are last closes and can lag by a day. Not trading advice.",
   impact:"Impact",source:"Source",see:"See all",updated:"Updated",ai:"Written by AI from today's data",rules:"Automatic summary",
   stale:"This brief is more than a day old. The automatic update may have failed; check GitHub Actions.",armed:"alerts armed, none triggered",
   offline:"Offline: showing the last brief saved on this phone.",ago_m:"min ago",ago_h:"h ago",ago_d:"d ago",now:"now",chart:"Last month",nostories:"No stories in this section yet. It fills on the next update."},
- ar:{"t_decide": "الاستراتيجية", "allnews_t": "كل الأخبار", "allnews_s": "كل أخبار آخر 48 ساعة، حسب المنطقة والقطاع.", "ite": "برازافيل", "sixty": "آخر 24 ساعة", "t_events": "في مثل هذا اليوم", "wa": "إرسال عبر واتساب", "copy": "نسخ النص", "agenda_t": "قادم", "t_read": "قراءة", "read_t": "مقال اليوم", "read_s": "مختار كل صباح لمديري المالية من Harvard Business Review وThe Economist وMcKinsey وMIT Sloan وWharton وCFO.com. بعضها يتطلب اشتراكًا.", "more_t": "قراءات جيدة أخرى", "hist_t": "اختيارات سابقة", "readit": "اقرأ المقال", "why": "لماذا تقرؤه", "otd_t": "في مثل هذا اليوم", "mk_t": "الأسواق", "mk_s": "آخر إغلاق لكل سوق. اضغط على سطر لرؤية الرسم والمصدر والتنبيه.", "lg_p": "ضغط على التكاليف", "lg_r": "انفراج في التكاليف", "lg_n": "سياق", "g_fx": "العملات · XAF", "g_commod": "السلع", "g_food": "السلع الغذائية", "g_africa": "عملات أفريقيا", "g_pack": "التغليف · PET للعبوات", "ref": "مرجع", "g_rates": "أسعار BEAC · سوق ما بين البنوك CEMAC", "g_freight": "الشحن والنقل البحري", "news_t": "الأخبار", "all": "الكل", "tools_t": "أدوات", "pulse_t": "كلفة الدولار هذا الشهر", "pulse_s": "الفرنك الأفريقي مرتبط باليورو، لذا تحمل فواتير الدولار وحدها مخاطر الصرف. أرقامك تبقى على هذا الهاتف.", "f_usd": "المشتريات بالدولار شهريًا", "f_budget": "سعر الموازنة (XAF لكل USD)", "o_label": "الكلفة الشهرية مقابل الموازنة بسعر اليوم", "sugar_e": "تقدير كلفة السكر", "f_t": "طن شهريًا", "f_p": "العلاوة + الشحن ($/طن)", "s_label": "السكر الخام رقم 11 + علاوتك، بالفرنك", "s_note": "يحوّل سنت/رطل إلى $/طن (× 22.046). لا يشمل التكرير والرسوم وتكاليف الميناء.", "saved_t": "المحفوظات", "saved_s": "الأخبار التي تحتفظ بها، على هذا الهاتف فقط.", "nosaved": "لا شيء محفوظ بعد.", "t_today": "اليوم", "t_markets": "الأسواق", "t_news": "الأخبار", "t_tools": "أدوات", "saved": "محفوظ", "above": "تنبيه فوق", "below": "تنبيه تحت", "threshold": "الحد", "save_alert": "حفظ التنبيه", "remove": "إزالة", "cancel": "إلغاء", "setalert": "ضبط تنبيه", "alert": "تنبيه", "foot": "تُحدَّث الأخبار كل ساعة من بيانات الأسواق والأخبار العامة. الأسعار هي آخر إغلاق وقد تتأخر يومًا. ليست نصيحة استثمارية.", "impact": "الأثر", "source": "المصدر", "see": "عرض الكل", "updated": "تحديث", "ai": "مكتوب بالذكاء الاصطناعي من بيانات اليوم", "rules": "ملخص تلقائي", "stale": "هذا الموجز أقدم من يوم. ربما فشل التحديث التلقائي.", "armed": "تنبيهات مفعّلة، لم يُطلق أي منها", "offline": "غير متصل: عرض آخر موجز محفوظ على هذا الهاتف.", "ago_m": "د", "ago_h": "س", "ago_d": "ي", "now": "الآن", "chart": "الشهر الماضي", "nostories": "لا أخبار في هذا القسم بعد. تمتلئ في التحديث القادم."},
+ ar:{"t_decide": "التوقيت", "allnews_t": "كل الأخبار", "allnews_s": "كل أخبار آخر 48 ساعة، حسب المنطقة والقطاع.", "ite": "برازافيل", "sixty": "آخر 24 ساعة", "t_events": "في مثل هذا اليوم", "wa": "إرسال عبر واتساب", "copy": "نسخ النص", "agenda_t": "قادم", "t_read": "قراءة", "read_t": "مقال اليوم", "read_s": "مختار كل صباح لمديري المالية من Harvard Business Review وThe Economist وMcKinsey وMIT Sloan وWharton وCFO.com. بعضها يتطلب اشتراكًا.", "more_t": "قراءات جيدة أخرى", "hist_t": "اختيارات سابقة", "readit": "اقرأ المقال", "why": "لماذا تقرؤه", "otd_t": "في مثل هذا اليوم", "mk_t": "الأسواق", "mk_s": "آخر إغلاق لكل سوق. اضغط على سطر لرؤية الرسم والمصدر والتنبيه.", "lg_p": "ضغط على التكاليف", "lg_r": "انفراج في التكاليف", "lg_n": "سياق", "g_fx": "العملات · XAF", "g_commod": "السلع", "g_food": "السلع الغذائية", "g_africa": "عملات أفريقيا", "g_pack": "التغليف · PET للعبوات", "ref": "مرجع", "g_rates": "أسعار BEAC · سوق ما بين البنوك CEMAC", "g_freight": "الشحن والنقل البحري", "news_t": "الأخبار", "all": "الكل", "tools_t": "أدوات", "pulse_t": "كلفة الدولار هذا الشهر", "pulse_s": "الفرنك الأفريقي مرتبط باليورو، لذا تحمل فواتير الدولار وحدها مخاطر الصرف. أرقامك تبقى على هذا الهاتف.", "f_usd": "المشتريات بالدولار شهريًا", "f_budget": "سعر الموازنة (XAF لكل USD)", "o_label": "الكلفة الشهرية مقابل الموازنة بسعر اليوم", "sugar_e": "تقدير كلفة السكر", "f_t": "طن شهريًا", "f_p": "العلاوة + الشحن ($/طن)", "s_label": "السكر الخام رقم 11 + علاوتك، بالفرنك", "s_note": "يحوّل سنت/رطل إلى $/طن (× 22.046). لا يشمل التكرير والرسوم وتكاليف الميناء.", "saved_t": "المحفوظات", "saved_s": "الأخبار التي تحتفظ بها، على هذا الهاتف فقط.", "nosaved": "لا شيء محفوظ بعد.", "t_today": "اليوم", "t_markets": "الأسواق", "t_news": "الأخبار", "t_tools": "أدوات", "saved": "محفوظ", "above": "تنبيه فوق", "below": "تنبيه تحت", "threshold": "الحد", "save_alert": "حفظ التنبيه", "remove": "إزالة", "cancel": "إلغاء", "setalert": "ضبط تنبيه", "alert": "تنبيه", "foot": "تُحدَّث الأخبار كل ساعة من بيانات الأسواق والأخبار العامة. الأسعار هي آخر إغلاق وقد تتأخر يومًا. ليست نصيحة استثمارية.", "impact": "الأثر", "source": "المصدر", "see": "عرض الكل", "updated": "تحديث", "ai": "مكتوب بالذكاء الاصطناعي من بيانات اليوم", "rules": "ملخص تلقائي", "stale": "هذا الموجز أقدم من يوم. ربما فشل التحديث التلقائي.", "armed": "تنبيهات مفعّلة، لم يُطلق أي منها", "offline": "غير متصل: عرض آخر موجز محفوظ على هذا الهاتف.", "ago_m": "د", "ago_h": "س", "ago_d": "ي", "now": "الآن", "chart": "الشهر الماضي", "nostories": "لا أخبار في هذا القسم بعد. تمتلئ في التحديث القادم."},
  fr:{ite:"Brazzaville",sixty:"Les dernières 24 heures",t_events:"Ce jour-là",wa:"Envoyer sur WhatsApp",copy:"Copier le texte",
   agenda_t:"À venir",t_read:"Lecture",read_t:"L'article du jour",read_s:"Choisi chaque matin pour un DAF parmi Harvard Business Review, The Economist, McKinsey, MIT Sloan, Wharton et CFO.com. Certains nécessitent un abonnement.",more_t:"Autres lectures",hist_t:"Choix précédents",readit:"Lire l'article",why:"Pourquoi le lire",otd_t:"Ce jour dans l'histoire",mk_t:"Marchés",mk_s:"Dernière clôture. Touchez une ligne pour le graphique, la source et une alerte.",lg_p:"Pression sur les coûts",lg_r:"Allègement",lg_n:"Contexte",
   g_fx:"Devises · XAF",g_commod:"Matières premières",g_food:"Matières premières alimentaires",g_africa:"Devises africaines",g_pack:"Emballage · PET qualité bouteille",ref:"Référence",g_rates:"Taux BEAC · interbancaire CEMAC",g_freight:"Fret & transport maritime",
@@ -2446,7 +2484,7 @@ const T={
   f_usd:"Achats en USD par mois",f_budget:"Taux budgétaire (XAF pour 1 USD)",o_label:"Coût mensuel vs budget au taux du jour",
   sugar_e:"Coût du sucre, première estimation",f_t:"Tonnes par mois",f_p:"Prime + fret ($/t)",s_label:"Sucre brut No.11 + votre prime, en XAF",s_note:"Conversion ¢/lb en $/t (× 22,046). Raffinage, droits et frais portuaires non inclus.",
   saved_t:"Enregistrés",saved_s:"Articles gardés, sur ce téléphone uniquement.",nosaved:"Rien d'enregistré. Touchez le signet d'un article.",
-  t_today:"Aujourd'hui",t_markets:"Marchés",t_decide:"Stratégie",t_news:"Actus",allnews_t:"Toutes les actualités",allnews_s:"Toutes les informations des dernières 48 heures, par région et par secteur.",t_tools:"Outils",saved:"Enregistrés",
+  t_today:"Aujourd'hui",t_markets:"Marchés",t_decide:"Timing",t_news:"Actus",allnews_t:"Toutes les actualités",allnews_s:"Toutes les informations des dernières 48 heures, par région et par secteur.",t_tools:"Outils",saved:"Enregistrés",
   above:"Alerte au-dessus",below:"Alerte en dessous",threshold:"Seuil",save_alert:"Enregistrer",remove:"Supprimer",cancel:"Annuler",setalert:"Créer une alerte",alert:"Alerte",
   foot:"Actualités mises à jour toutes les heures à partir de données de marché et d'actualités publiques. Prix de clôture, parfois avec un jour de décalage. Pas un conseil d'investissement.",
   impact:"Impact",source:"Source",see:"Tout voir",updated:"Mis à jour",ai:"Rédigé par IA à partir des données du jour",rules:"Résumé automatique",
@@ -3246,8 +3284,48 @@ function pbDecks(root){
     deck(sec,dk,".pb-c");});
   dkNudge(root.querySelector(".pb-cards"),"pb_nudge");
 }
+/* ---- Timing: where each cost sits in its own 12-month range, in francs or dollars. Derived only from the daily closes in the brief ---- */
+function renderTiming(el){
+  const L=(a,b,c)=>lang==="ar"?c:lang==="fr"?b:a,M=id=>(B.markets||[]).find(m=>m.id===id),loc=lang==="fr"?"fr-FR":lang==="ar"?"ar":"en-GB";
+  const cur=store.get("tm_cur","XAF"),PEG=655.957,yr=new Date(Date.now()-365*864e5).toISOString().slice(0,10);
+  const EU=((M("eurusd")||{}).long||[]).filter(x=>Array.isArray(x)&&+x[1]>0).map(x=>[String(x[0]).slice(0,10),+x[1]]).sort((a,b)=>a[0]<b[0]?-1:1);
+  const xafAt=d=>{let v=null;for(const [k,e] of EU){if(k<=d)v=e;else break;}return v?PEG/v:(EU[0]?PEG/EU[0][1]:null);};
+  const nowX=M("eurusd")?PEG/M("eurusd").value:null;
+  const rows=[];
+  const add=(id,name,pts,now,unit)=>{const P=pts.filter(x=>x[0]>=yr&&isFinite(x[1])&&x[1]>0);if(P.length<40||!isFinite(now)||(Date.now()-new Date(P[0][0]))/864e5<270)return;
+    const v=P.map(x=>x[1]),lo=Math.min(...v,now),hi=Math.max(...v,now),avg=v.reduce((a,b)=>a+b,0)/v.length,rank=v.filter(x=>x<now).length/v.length*100;
+    const ago=P.filter(x=>x[0]<=new Date(Date.now()-30*864e5).toISOString().slice(0,10)).pop();
+    rows.push({id,name,now,lo,hi,avg,rank,pos:hi>lo?(now-lo)/(hi-lo)*100:50,vsAvg:(now/avg-1)*100,m1:ago?(now/ago[1]-1)*100:null,unit,n:P.length});};
+  // the dollar itself
+  if(EU.length)add("usdxaf",L("US dollar","Dollar US","الدولار الأمريكي"),EU.map(([d,e])=>[d,PEG/e]),nowX,"XAF");
+  (B.markets||[]).filter(m=>m.cost===1&&m.id!=="usdxaf"&&/^USD/.test(m.unit||"")&&mkShown(m)).forEach(m=>{
+    const pts=(m.long||[]).filter(x=>Array.isArray(x)).map(x=>[String(x[0]).slice(0,10),+x[1]]);
+    const u=String(m.unit).replace(/\s*·.*$/,""),per=u.split("/")[1]||"";
+    if(cur==="XAF")add(m.id,mkName(m),pts.map(([d,v])=>[d,v*(xafAt(d)||0)]),m.value*(nowX||0),"XAF"+(per?"/"+per:""));
+    else add(m.id,mkName(m),pts,m.value,u);});
+  rows.sort((a,b)=>a.rank-b.rank);
+  const nf=x=>{const a=Math.abs(x),d=a>=1000?0:a>=100?1:a>=10?2:3;return x.toLocaleString(loc,{maximumFractionDigits:d,minimumFractionDigits:a>=1000?0:Math.min(d,2)});};
+  const pc=x=>x==null||!isFinite(x)?"–":`${x>0?"+":x<0?"−":""}${Math.abs(x).toFixed(1)}%`;
+  const lab=r=>r.rank<25?["c",L("Good time","Bon moment","وقت مناسب")]:r.rank>75?["d",L("Expensive","Cher","مرتفع")]:["f",L("Normal","Normal","عادي")];
+  const best=rows[0],worst=rows[rows.length-1];
+  const sum=rows.length>1?`<div class="tm-sum"><div><small>${L("Best value now","Meilleur prix du moment","أفضل سعر الآن")}</small><b>${esc(best.name)}</b><span>${best.rank<1?L("at its lowest in 12 months","au plus bas sur 12 mois","عند أدنى مستوى في 12 شهراً"):L(`cheaper than ${Math.round(100-best.rank)}% of the last 12 months`,`moins cher que ${Math.round(100-best.rank)} % des 12 derniers mois`,`أرخص من ${Math.round(100-best.rank)}% من آخر 12 شهراً`)}</span></div><div><small>${L("Most expensive now","Le plus cher du moment","الأغلى الآن")}</small><b>${esc(worst.name)}</b><span>${worst.rank>=99?L("at its highest in 12 months","au plus haut sur 12 mois","عند أعلى مستوى في 12 شهراً"):L(`dearer than ${Math.round(worst.rank)}% of the last 12 months`,`plus cher que ${Math.round(worst.rank)} % des 12 derniers mois`,`أغلى من ${Math.round(worst.rank)}% من آخر 12 شهراً`)}</span></div></div>`:"";
+  const row=r=>{const [k,t]=lab(r);return`<a class="tm-r" href="#markets" data-dcm="${r.id}">
+    <div class="tm-t"><b>${esc(r.name)}</b><span class="tm-l ${k}">${t}</span></div>
+    <div class="tm-p"><strong>${nf(r.now)}</strong> <small>${esc(r.unit)}</small></div>
+    <div class="tm-bar" aria-hidden="true"><i class="tm-avg" style="inset-inline-start:${Math.max(0,Math.min(100,(r.avg-r.lo)/((r.hi-r.lo)||1)*100))}%"></i><i class="tm-dot ${k}" style="inset-inline-start:${Math.max(0,Math.min(100,r.pos))}%"></i></div>
+    <div class="tm-ax"><span>${nf(r.lo)}</span><span>${L("12-month range","Fourchette 12 mois","نطاق 12 شهراً")}</span><span>${nf(r.hi)}</span></div>
+    <div class="tm-f">${L("vs 1-year average","vs moyenne 1 an","مقابل متوسط سنة")} <b>${pc(r.vsAvg)}</b> · ${L("1 month","1 mois","شهر")} <b>${pc(r.m1)}</b></div></a>`;};
+  el.innerHTML=`<header class="px-hd"><h2>${L("Timing","Timing","التوقيت")}</h2><div class="tm-cur" role="group">${["XAF","USD"].map(c=>`<button type="button" data-cur="${c}" class="${c===cur?"on":""}">${c}</button>`).join("")}</div></header>
+  <p class="tm-intro">${L("Where each cost stands against its own last 12 months, priced in ","Où se situe chaque coût par rapport à ses 12 derniers mois, en ","أين يقف كل بند تكلفة مقارنة بآخر 12 شهراً، بـ")}${cur==="XAF"?L("francs (the dollar move included)","francs (variation du dollar comprise)","الفرنك (مع تغيّر الدولار)"):L("dollars","dollars","الدولار")}.</p>
+  ${sum}
+  <div class="tm-list">${rows.map(row).join("")||`<p class="tm-e">${L("Not enough price history yet.","Pas encore assez d'historique de prix.","لا يتوفر تاريخ أسعار كافٍ بعد.")}</p>`}</div>
+  <p class="px-asof">${L("Computed from daily closes of the last 12 months","Calculé sur les clôtures quotidiennes des 12 derniers mois","محسوب من أسعار الإغلاق اليومية لآخر 12 شهراً")}${cur==="XAF"?L("; francs at the euro peg (655.957) and each day's EUR/USD","; francs au taux fixe de l'euro (655,957) et à l'EUR/USD du jour","؛ الفرنك بسعر ربط اليورو (655.957) وسعر اليورو/الدولار لكل يوم"):""}. ${L("Not trading advice.","Pas un conseil d'investissement.","ليست نصيحة استثمارية.")}</p>`;
+  el.querySelectorAll("[data-cur]").forEach(b=>b.onclick=()=>{store.set("tm_cur",b.dataset.cur);renderTiming(el);});
+  el.querySelectorAll("[data-dcm]").forEach(a=>a.onclick=e=>{e.preventDefault();open=a.dataset.dcm;window.__mkDir=0;renderMarkets();});
+}
 function renderDecide(){
   const el=$("#dc");if(!el||!B)return;
+  return renderTiming(el);
   const L=(a,b,c)=>lang==="ar"?c:lang==="fr"?b:a;
   const M=id=>(B.markets||[]).find(m=>m.id===id);
   const usd=(M("usdxaf")||{}).value||612,eur=655.957;
