@@ -6,7 +6,7 @@
 import fs from "fs";
 import crypto from "crypto";
 
-const MOCK = process.argv.includes("--mock");
+const MOCK = process.argv.includes("--mock"), MEMO_ONLY = process.argv.includes("--memo-only");
 const B = JSON.parse(fs.readFileSync("data/brief.json", "utf8"));
 const CF = "data/i18n-cache.json";
 let C = {}; try { C = JSON.parse(fs.readFileSync(CF, "utf8")); } catch {}
@@ -34,7 +34,7 @@ function need(lg, src, cur, set) {
 const arr = x => Array.isArray(x) ? x : [];
 
 // 1. The edition ("Overnight"): Arabic items follow the English ones
-if (B.summary && Array.isArray(B.summary.en)) {
+if (!MEMO_ONLY && B.summary && Array.isArray(B.summary.en)) {
   const labAr = Object.fromEntries((B.categories || []).map(c => [c.id, c.ar]));
   const A = B.summary.ar = arr(B.summary.ar);
   B.summary.en.forEach((e, k) => {
@@ -44,9 +44,9 @@ if (B.summary && Array.isArray(B.summary.en)) {
   A.length = B.summary.en.length;
 }
 // 2. The day's takeaway
-if (B.takeaway && B.takeaway.en) { need("ar", B.takeaway.en, B.takeaway.ar, v => B.takeaway.ar = v); need("fr", B.takeaway.en, B.takeaway.fr, v => B.takeaway.fr = v); }
+if (!MEMO_ONLY && B.takeaway && B.takeaway.en) { need("ar", B.takeaway.en, B.takeaway.ar, v => B.takeaway.ar = v); need("fr", B.takeaway.en, B.takeaway.fr, v => B.takeaway.fr = v); }
 // 3. Market explanations (the viewer reads drivers.i18n.ar)
-for (const m of B.markets || []) {
+for (const m of MEMO_ONLY ? [] : B.markets || []) {
   if (m.why && m.why.en) need("ar", m.why.en, m.why.ar, v => m.why.ar = v);
   const d = m.drivers; if (!d || !Object.keys(d).length) continue;
   d.i18n = d.i18n || {}; const T = d.i18n.ar = d.i18n.ar || {};
@@ -68,28 +68,29 @@ for (const m of B.markets || []) {
   }
 }
 // 4. Headlines
-for (const h of B.news || []) {
+for (const h of MEMO_ONLY ? [] : B.news || []) {
   h.t = h.t || {}; const te = h.t.en || h.title; need("ar", te, h.t.ar, v => h.t.ar = v);
   const de = (h.d && h.d.en) || h.desc; if (de) { h.d = h.d || { en: de }; need("ar", de, h.d.ar, v => h.d.ar = v); }
 }
 // 5. Reference prices (names, grades, notes)
-for (const r of B.static_rates || []) {
+for (const r of MEMO_ONLY ? [] : B.static_rates || []) {
   r.i18n = r.i18n || {};
   for (const lg of ["ar", "fr"]) { const X = r.i18n[lg] = r.i18n[lg] || {};
     for (const f of ["name", "grade", "region", "basis", "note", "period"]) if (r[f]) need(lg, r[f], X[f], v => X[f] = v); }
 }
 // 6. On this day
 const O = B.on_this_day;
-if (O && O.en) { O.ar = O.ar || {};
+if (!MEMO_ONLY && O && O.en) { O.ar = O.ar || {};
   for (const g of Object.keys(O.en)) { const E = arr(O.en[g]); O.ar[g] = arr(O.ar[g]);
     E.forEach((e, k) => { if (!O.ar[g][k] || O.ar[g][k].year !== e.year) O.ar[g][k] = { ...e }; need("ar", e.text, O.ar[g][k].text, v => O.ar[g][k].text = v); });
     O.ar[g].length = E.length; } }
 // 7. Agenda
-for (const a of B.agenda || []) { if (a.en) need("ar", a.en, a.ar, v => a.ar = v);
+for (const a of MEMO_ONLY ? [] : B.agenda || []) { if (a.en) need("ar", a.en, a.ar, v => a.ar = v);
   a.i18n = a.i18n || {}; for (const lg of ["ar", "fr"]) { const X = a.i18n[lg] = a.i18n[lg] || {}; for (const f of ["institution", "country"]) if (a[f]) need(lg, a[f], X[f], v => X[f] = v); } }
 // 8. The Playbook memo (data/memo.json is written by the analyst desk in EN/FR; its Arabic lives in the brief)
 let memo = null; try { memo = JSON.parse(fs.readFileSync("data/memo.json", "utf8")); } catch {}
-if (memo && memo.en) {
+if (memo && memo.en && memo.ar && memo.ar.sections) { B.memo_i18n = { at: memo.at, ar: memo.ar }; }
+else if (memo && memo.en) {
   const prev = B.memo_i18n && B.memo_i18n.at === memo.at ? B.memo_i18n.ar : null;
   const E = memo.en, A = prev || { title: "", takeaway: "", sections: E.sections.map(s => ({ h: "", items: s.items.map(() => ({})) })) };
   need("ar", E.title, A.title, v => A.title = v);
@@ -137,6 +138,7 @@ async function mymemory(text, tl) {
 }
 
 /* ---------- run ---------- */
+if (MEMO_ONLY && !jobs.length) { console.log("i18n: memo already translated"); process.exit(0); }
 const stats = { jobs: jobs.length, cache: 0, google: 0, ai: 0, mm: 0, failed: 0 };
 const todo = { ar: [], fr: [] };
 for (const j of jobs) { const c = C[key(j.lg, j.src)]; if (!j.up && c && good(j.lg, j.src, c.v)) { j.set(c.v); c.t = now; stats.cache++; } else todo[j.lg].push(j); }

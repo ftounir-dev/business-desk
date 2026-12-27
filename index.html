@@ -1785,17 +1785,32 @@ html.mkv-lock,html.mkv-lock body{overflow:hidden}
 #v-decide .pb-sec{margin:0 0 16px}
 #v-decide .pb-sh{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:1.05rem;font-weight:800;color:var(--text);font-family:var(--sans,inherit)}
 #v-decide .pb-sh span{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:.8rem;font-weight:800;color:#111;background:var(--fc)}
-#v-decide .pb-cards{display:grid;gap:8px;align-items:start}
-#v-decide .pb-c{padding:11px 13px;border-radius:12px;border:1px solid var(--line);border-left:4px solid var(--fc);background:var(--surface);display:flex;flex-direction:column;gap:4px;min-height:0}
+#v-decide .pb-shr{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}
+#v-decide .pb-shr .pb-sh{margin:0}
+#v-decide .pb-nav{display:flex;gap:6px;flex:none}
+#v-decide .pb-ar{width:38px;height:38px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:1.4rem;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 3px;transition:opacity .2s,background .2s}
+#v-decide .pb-ar:hover:not(:disabled){background:color-mix(in srgb,var(--fc) 20%,var(--surface))}
+#v-decide .pb-ar:disabled{opacity:.3;cursor:default}
+#v-decide .pb-cards{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:2px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 2px 8px;margin:0 -2px;outline:none;cursor:grab;mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
+#v-decide .pb-end .pb-cards{mask-image:none;-webkit-mask-image:none}
+[dir=rtl] #v-decide .pb-cards{mask-image:linear-gradient(270deg,#000 calc(100% - 36px),transparent);-webkit-mask-image:linear-gradient(270deg,#000 calc(100% - 36px),transparent)}
+[dir=rtl] #v-decide .pb-end .pb-cards{mask-image:none;-webkit-mask-image:none}
+#v-decide .pb-cards::-webkit-scrollbar{display:none}
+#v-decide .pb-cards.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
+#v-decide .pb-cards>.pb-c{flex:0 0 84%;scroll-snap-align:start;scroll-snap-stop:always;transition:transform .25s,box-shadow .25s,opacity .25s;opacity:.72;transform:scale(.97)}
+#v-decide .pb-cards>.pb-c.on{opacity:1;transform:none;box-shadow:0 8px 24px color-mix(in srgb,var(--fc) 22%,transparent)}
+#v-decide .pb-cards>.pb-c:only-child{flex-basis:100%;opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){#v-decide .pb-cards>.pb-c{transition:none}}
+#v-decide .pb-c{padding:16px 18px 14px;border-radius:18px;border:1px solid var(--line);border-top:4px solid var(--fc);background:linear-gradient(160deg,color-mix(in srgb,var(--fc) 9%,var(--surface)),var(--surface) 55%);display:flex;flex-direction:column;gap:8px;min-height:0}
 #v-decide .pb-c header{padding:0;margin:0;border:0;background:none;position:static;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 #v-decide .pb-c header small{font-size:.64rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--fc)}
-#v-decide .pb-c header em{font-style:normal;font-family:var(--mono);font-weight:700;font-size:.9rem;color:var(--text);padding:3px 9px;border-radius:8px;background:color-mix(in srgb,var(--fc) 18%,transparent);font-variant-numeric:tabular-nums}
-#v-decide .pb-c b{font-size:1.02rem;line-height:1.3;color:var(--text);font-weight:700}
-#v-decide .pb-c p{margin:0;font-size:.87rem;line-height:1.48;color:color-mix(in srgb,var(--text) 82%,var(--muted))}
+#v-decide .pb-c header em{font-style:normal;font-family:var(--mono);font-weight:700;font-size:1.05rem;color:var(--text);padding:5px 11px;border-radius:8px;background:color-mix(in srgb,var(--fc) 18%,transparent);font-variant-numeric:tabular-nums}
+#v-decide .pb-c b{font-size:1.18rem;line-height:1.3;color:var(--text);font-weight:800}
+#v-decide .pb-c p{margin:0;flex:1;font-size:.92rem;line-height:1.5;color:color-mix(in srgb,var(--text) 82%,var(--muted))}
 #v-decide .pb-c footer{margin:2px 0 0;padding:0;border:0;background:none;text-align:start;font-size:.68rem;line-height:1.35;color:var(--muted)}
 #v-decide .pb-body>h4,#v-decide .pb-body>p,#v-decide .pb-body>ul{margin:8px 0}
-@media (min-width:720px){#v-decide .pb-cards{grid-template-columns:repeat(2,1fr)}}
-@media (min-width:1280px){#v-decide .pb-cards{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:720px){#v-decide .pb-cards>.pb-c{flex-basis:calc(50% - 22px)}}
+@media (min-width:1280px){#v-decide .pb-cards>.pb-c{flex-basis:calc(33.3% - 20px)}}
 
 /* video report: a compact bar until it is played, so the news starts higher */
 .vid-mini{display:none}
@@ -2652,6 +2667,30 @@ function rdBurst(){const el=document.createElement("div");el.className="rx-burst
   document.body.appendChild(el);setTimeout(()=>el.remove(),1400);try{navigator.vibrate&&navigator.vibrate(20);}catch(e){}}
 
 // ---------- Decide: the actions from every market in one place, what the moves cost ITE, and a converter ----------
+/* Playbook: each section is a deck of cards you swipe left and right (finger, trackpad, mouse drag, arrows, keyboard) */
+function pbDecks(root){
+  const rtl=document.documentElement.dir==="rtl";
+  root.querySelectorAll(".pb-sec").forEach(sec=>{
+    const dk=sec.querySelector(".pb-cards");if(!dk)return;
+    const step=()=>{const c=dk.querySelector(".pb-c");return c?c.getBoundingClientRect().width+12:dk.clientWidth*.85;};
+    const edges=()=>{const max=dk.scrollWidth-dk.clientWidth-2,x=Math.abs(dk.scrollLeft);const [p,n]=sec.querySelectorAll(".pb-ar");
+      if(p)p.disabled=x<=2;if(n)n.disabled=x>=max;sec.classList.toggle("pb-end",x>=max);sec.classList.toggle("pb-start",x<=2);
+      const mid=dk.getBoundingClientRect().left+dk.clientWidth/2;dk.querySelectorAll(".pb-c").forEach(c=>{const r=c.getBoundingClientRect();c.classList.toggle("on",Math.abs(r.left+r.width/2-mid)<r.width*.6);});};
+    const go=d=>dk.scrollBy({left:(rtl?-d:d)*step(),behavior:"smooth"});
+    sec.querySelectorAll(".pb-ar").forEach(b=>b.onclick=()=>go(+b.dataset.d));
+    dk.addEventListener("scroll",()=>{cancelAnimationFrame(dk._r);dk._r=requestAnimationFrame(edges);},{passive:true});
+    dk.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();go(rtl?-1:1);}else if(e.key==="ArrowLeft"){e.preventDefault();go(rtl?1:-1);}});
+    dk.querySelectorAll(".pb-c").forEach(c=>c.addEventListener("click",()=>{if(dk._moved)return;c.scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"});}));
+    // mouse drag on the laptop
+    let sx=0,sl=0,down=false;
+    dk.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse")return;down=true;dk._moved=false;sx=e.clientX;sl=dk.scrollLeft;dk.classList.add("drag");});
+    window.addEventListener("pointermove",e=>{if(!down)return;const dx=e.clientX-sx;if(Math.abs(dx)>4)dk._moved=true;dk.scrollLeft=sl-dx;});
+    window.addEventListener("pointerup",()=>{if(!down)return;down=false;dk.classList.remove("drag");const s0=step();dk.scrollTo({left:Math.round(dk.scrollLeft/s0)*s0,behavior:"smooth"});setTimeout(()=>dk._moved=false,50);});
+    edges();
+  });
+  // once per session, the first deck slides a little to show that the cards move
+  try{if(!sessionStorage.getItem("pb_nudge")){const d=root.querySelector(".pb-cards");if(d&&d.scrollWidth>d.clientWidth+20){sessionStorage.setItem("pb_nudge","1");setTimeout(()=>{d.scrollBy({left:(rtl?-1:1)*70,behavior:"smooth"});setTimeout(()=>d.scrollTo({left:0,behavior:"smooth"}),650);},700);}}}catch(e){}
+}
 function renderDecide(){
   const el=$("#dc");if(!el||!B)return;
   const L=(a,b,c)=>lang==="ar"?c:lang==="fr"?b:a;
@@ -2703,7 +2742,7 @@ function renderDecide(){
       memo=T2.join("\n").trim();
       const COL=["#d9a441","#5aa9e6","#3fbf8f","#f0743e","#a78bfa"];
       window.__PB={take:V0.takeaway,asof:J.data_as_of||"",at:J.at};
-      html=V0.sections.map((sc,k)=>`<section class="pb-sec" style="--fc:${COL[k%COL.length]}"><h3 class="pb-sh"><span>${k+1}</span>${esc(sc.h)}</h3><div class="pb-cards">${sc.items.map(it=>`<article class="pb-c"><header><small>${esc(it.tag)}</small>${it.fig?`<em>${esc(it.fig)}</em>`:""}</header><b>${esc(it.head||it.tag)}</b><p>${esc(it.text)}</p>${it.basis?`<footer>${esc(it.basis)}</footer>`:""}</article>`).join("")}</div></section>`).join("");
+      html=V0.sections.map((sc,k)=>`<section class="pb-sec" style="--fc:${COL[k%COL.length]}"><div class="pb-shr"><h3 class="pb-sh"><span>${k+1}</span>${esc(sc.h)}</h3>${sc.items.length>1?`<div class="pb-nav"><button type="button" class="pb-ar" data-d="-1" aria-label="${L("Previous","Précédent","السابق")}">‹</button><button type="button" class="pb-ar" data-d="1" aria-label="${L("Next","Suivant","التالي")}">›</button></div>`:""}</div><div class="pb-cards" tabindex="0">${sc.items.map(it=>`<article class="pb-c"><header><small>${esc(it.tag)}</small>${it.fig?`<em>${esc(it.fig)}</em>`:""}</header><b>${esc(it.head||it.tag)}</b><p>${esc(it.text)}</p>${it.basis?`<footer>${esc(it.basis)}</footer>`:""}</article>`).join("")}</div></section>`).join("");
     } }
   // ---- Risk radar: where cost pressure sits today, one light per exposure ----
   const st=(name,id,val,txt,lv)=>({name,id,val,txt,lv});
@@ -2738,6 +2777,7 @@ function renderDecide(){
   const conv=()=>{const a=+$("#cv-a").value||0,c=$("#cv-c").value,x=c==="XAF"?a:c==="EUR"?a*eur:a*usd;store.set("cv_a",a);store.set("cv_c",c);
     $("#cv-o").innerHTML=["XAF","EUR","USD"].filter(k=>k!==c).map(k=>`<div><small>${k}</small><b class="mono">${nf(k==="XAF"?x:k==="EUR"?x/eur:x/usd,k==="XAF"?0:2)}</b></div>`).join("");};
   $("#cv-a").oninput=conv;$("#cv-c").onchange=conv;conv();
+  pbDecks(el);
   el.querySelectorAll("[data-dcm]").forEach(a=>a.onclick=e=>{e.preventDefault();open=a.dataset.dcm;window.__mkDir=0;renderMarkets();});
 }
 function renderRead(){ // v41: one pick, a short list, a weekly goal
