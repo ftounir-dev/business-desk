@@ -48,6 +48,7 @@ for (const [dev, w, h] of DEV) for (const lang of ["en", "fr", "ar"]) {
     await p.evaluate(() => document.querySelector('[data-v="decide"]')?.click()); await p.waitForTimeout(400);
     const rr = await p.$$("[data-dcm]"); for (const b of rr.slice(0, 4)) { try { await b.click({ timeout: 1500 }); await p.waitForTimeout(200); await p.keyboard.press("Escape"); } catch {} }
     // the language menu
+    await p.evaluate(() => { scrollTo(0, 0); document.documentElement.classList.remove("hd-min"); }); await p.waitForTimeout(400);
     try { await p.click("#lang", { timeout: 5000 }); await p.waitForTimeout(150); const vis = await p.evaluate(() => !document.querySelector("#lang-m")?.hidden); if (!vis) bad("medium", where, "language menu does not open"); await p.keyboard.press("Escape"); } catch (e) { bad("medium", where, "language button not clickable: " + (e.message.match(/<[^>]+> (?:from|subtree)[^\n]*intercepts[^\n]*/) || [e.message.split("\n")[0]])[0].slice(0, 160)); }
   } catch (e) { bad("high", where, "test could not run: " + e.message.split("\n")[0]); }
   for (const e of errs) bad("high", where, "script error: " + e.slice(0, 160));

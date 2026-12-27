@@ -9,8 +9,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Business Desk">
+<style>html{background:#f4f6f6}@media (prefers-color-scheme:dark){html{background:#0c1418}}#splash{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:inherit;transition:opacity .35s ease,visibility .35s}#splash img{width:84px;height:84px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.35)}#splash b{font:700 1.5rem/1 Georgia,serif;color:#d9a441;letter-spacing:.01em}html.ready #splash,html.splash-off #splash{opacity:0;visibility:hidden;pointer-events:none}</style>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png?v=2">
 <link rel="icon" href="icons/icon-192.png">
 <style>
 /* Layout idea: an editorial front page. Ticker on top, numbered "60 seconds", then sections in reading order: Worldwide, Africa, Congo.
@@ -1963,9 +1964,95 @@ html.mked-open{overflow:hidden}
 .me-sync{display:block;width:100%;margin:22px 0 0;font:inherit;font-size:.9rem;font-weight:800;padding:12px 16px;border-radius:14px;border:1px solid #d9a441;background:color-mix(in srgb,#d9a441 14%,var(--surface));color:var(--text);cursor:pointer;min-height:46px}
 .me-note{margin:6px 2px 0;font-size:.74rem;color:var(--muted);line-height:1.4;text-align:center}
 .mk-ok{margin:8px 0;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,#16a34a 14%,var(--surface));border:1px solid #16a34a;font-size:.85rem;font-weight:700}
+
+/* ===== Visual polish (Dec 2026) ===== */
+/* 5. one design language: same corners, borders, shadows and gold accent everywhere */
+:root{--r-card:16px;--sh-card:0 1px 2px rgba(16,24,28,.05),0 4px 14px rgba(16,24,28,.06);--gold:#d9a441;--ease:cubic-bezier(.2,.8,.2,1)}
+:root[data-theme="dark"]{--sh-card:0 1px 2px rgba(0,0,0,.35),0 6px 18px rgba(0,0,0,.28)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sh-card:0 1px 2px rgba(0,0,0,.35),0 6px 18px rgba(0,0,0,.28)}}
+.tc.nc,#mk .mrow.mt2,#v-decide .pb-c,.rr-t,.otl li,#v-decide .pb-call,.tm{border-radius:var(--r-card)!important;box-shadow:var(--sh-card)}
+.tc.nc,#mk .mrow.mt2,.rr-t,.otl li{border:1px solid var(--line)}
+#mk .mrow.mt2:hover,.tc.nc:hover{box-shadow:0 2px 4px rgba(0,0,0,.06),0 10px 24px rgba(0,0,0,.10)}
+h2.sec,.pb-hd h2{letter-spacing:-.01em}
+.tc-chip.on,.mk-jump button:active{border-color:var(--gold)}
+/* 6. dark mode: livelier gains/costs, readable gold, crisper surfaces */
+:root[data-theme="dark"]{--relief:#4ade80;--pressure:#fb923c;--accent:#f2c86b;--line:#26394a;--surface:#152430}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--relief:#4ade80;--pressure:#fb923c;--accent:#f2c86b;--line:#26394a;--surface:#152430}}
+:root[data-theme="dark"] .me-done,:root[data-theme="dark"] .tc-chip.on{color:#111}
+:root[data-theme="dark"] .otl-y b{color:#f2c86b}
+:root[data-theme="dark"] .otl-y span{color:#cbd5e1}
+/* 2. header folds away while scrolling down */
+header.top .mast{transition:max-height .28s var(--ease),opacity .2s,padding .28s var(--ease);max-height:120px;overflow:hidden}
+html.hd-min header.top .mast{max-height:0;opacity:0;padding-top:0!important;padding-bottom:0!important}
+html.hd-min header.top{box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.mk-jump{transition:top .28s var(--ease)}
+/* 3. placeholders, tab fade, price flash */
+.skel{padding:14px 0}
+.skel>*{background:linear-gradient(90deg,var(--sunk) 25%,color-mix(in srgb,var(--sunk) 55%,var(--surface)) 50%,var(--sunk) 75%);background-size:200% 100%;animation:skel 1.2s linear infinite;border-radius:var(--r-card)}
+.sk-hero{height:220px;margin:0 0 14px}
+.sk-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 12px;background:none!important;animation:none!important}
+.sk-row i{display:block;height:150px;border-radius:var(--r-card);background:linear-gradient(90deg,var(--sunk) 25%,color-mix(in srgb,var(--sunk) 55%,var(--surface)) 50%,var(--sunk) 75%);background-size:200% 100%;animation:skel 1.2s linear infinite}
+.sk-line{height:16px;margin:10px 0;width:80%}.sk-line.s{width:55%}
+@keyframes skel{to{background-position:-200% 0}}
+html.ready .skel{display:none}
+html:not(.ready) main.wrap>:not(.skel),html:not(.ready) footer{visibility:hidden}
+html:not(.ready) main.wrap{display:block!important}
+.view.v-in{animation:vIn .28s var(--ease)}
+@keyframes vIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.fl-up,.fl-dn{animation:pxf 1.6s ease-out}
+.fl-up{--fc:#16a34a}.fl-dn{--fc:#dc2626}
+@keyframes pxf{0%{background:color-mix(in srgb,var(--fc) 45%,transparent);border-radius:6px}100%{background:transparent}}
+@media (prefers-reduced-motion:reduce){.view.v-in,.fl-up,.fl-dn,.skel>*,.sk-row i{animation:none}header.top .mast{transition:none}}
+/* 1. interactive chart in the market viewer */
+.ic{margin:0 0 16px;padding:12px 12px 8px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--surface);box-shadow:var(--sh-card)}
+.ic-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.ic-r{display:inline-flex;background:var(--sunk);border-radius:999px;padding:3px;gap:2px}
+.ic-r button{font:inherit;font-size:.78rem;font-weight:800;padding:7px 12px;border-radius:999px;border:0;background:none;color:var(--muted);cursor:pointer;min-width:44px}
+.ic-r button[aria-selected=true]{background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.ic-ch{font-family:var(--mono);font-weight:800;font-size:.95rem}
+.ic-ch small{font-family:var(--body);font-weight:600;font-size:.72rem;color:var(--muted)}
+.ic-ch.pressure,.ic-w.pressure{color:var(--pressure)}.ic-ch.relief,.ic-w.relief{color:var(--relief)}.ic-ch.neutral,.ic-w.neutral{color:var(--accent)}
+.ic-w{position:relative;touch-action:pan-y;cursor:crosshair;user-select:none;-webkit-user-select:none}
+.ic-w svg{display:block;width:100%;height:190px;overflow:visible}
+.ic-g line{stroke:var(--line);stroke-width:1;vector-effect:non-scaling-stroke;stroke-dasharray:3 4}
+.ic-x{stroke:var(--text);stroke-opacity:.45;stroke-width:1;opacity:0}
+.ic-dot{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:currentColor;box-shadow:0 0 0 4px color-mix(in srgb,currentColor 25%,transparent);opacity:0;pointer-events:none}
+.ic-tip{position:absolute;top:-4px;padding:6px 10px;border-radius:10px;background:var(--text);color:var(--bg);font-size:.75rem;line-height:1.25;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s;display:flex;flex-direction:column;align-items:center}
+.ic-tip b{font-family:var(--mono);font-size:.9rem}
+.ic-w.on .ic-x,.ic-w.on .ic-dot,.ic-w.on .ic-tip{opacity:1}
+.ic-ax{display:flex;justify-content:space-between;gap:8px;margin-top:2px;font-size:.68rem;color:var(--muted);font-family:var(--mono)}
+.ic-ax span:nth-child(2){text-align:center}
+/* 4. On this day: photos, tap to read */
+.otl li.has-im{display:grid;grid-template-columns:minmax(0,1fr) 84px;column-gap:14px;align-items:start}
+.otl li.has-im>*:not(.otl-im){grid-column:1}
+.otl li.has-im .otl-im{grid-column:2;grid-row:1/span 4;width:84px;height:84px;object-fit:cover;border-radius:12px;background:var(--sunk)}
+.otl li.ft.has-im{grid-template-columns:minmax(0,1fr)}
+.otl li.ft.has-im .otl-im{grid-column:1;grid-row:auto;order:-1;width:100%;height:180px;margin:0 0 12px;border-radius:12px}
+.otl li.lnk{cursor:pointer}
+.otl li.lnk:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.otl li.lnk p::after{content:" ↗";color:var(--muted);font-size:.8em}
+/* 8. Zenbook Duo spread over both screens */
+@media (min-width:1100px) and (min-height:1400px){
+  html.duo main.wrap{display:grid;grid-template-rows:auto auto;row-gap:0}
+  html.duo #v-today{max-height:calc(50vh - 120px);overflow-y:auto;overscroll-behavior:contain;padding-bottom:16px;scrollbar-width:thin}
+  html.duo #v-markets.duo-b{display:block!important;max-height:calc(50vh - 40px);overflow-y:auto;overscroll-behavior:contain;margin-top:38px;padding-top:14px;border-top:3px solid var(--gold);scrollbar-width:thin}
+  html.duo #v-markets.duo-b .mk-jump{position:static}
+  html.duo body{overflow:hidden}
+}
+
+.ptr{border-color:var(--gold)!important;color:var(--gold)}
+#mkv.out{pointer-events:none}
+/* laptop: when the video is folded, the four price tiles sit in one row instead of leaving an empty column */
+@media (min-width:1024px){
+  #v-today:not([hidden]):has(#vid:not(.open)){display:block!important}
+  #v-today:has(#vid:not(.open))>#vid{margin:0 0 14px}
+  #v-today:has(#vid:not(.open))>#movers{grid-column:1/-1!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 6px}
+}
+@media (min-width:1100px) and (min-height:1400px){html.duo main.wrap{grid-template-columns:minmax(0,1fr)}html.duo main.wrap>*{min-width:0}}
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true"><img src="icons/icon-192.png?v=2" alt=""><b>Business Desk</b></div><script>setTimeout(function(){document.documentElement.classList.add("splash-off")},2500)</script>
 <header class="top">
   <div class="mast">
     <div class="grow"><div class="dateline" id="dateline">&nbsp;</div><h1>Business Desk</h1></div>
@@ -2115,7 +2202,7 @@ function renderTop(){
   const g=new Date(B.prices_at&&B.prices_at>B.generated_at?B.prices_at:B.generated_at);
   $("#dateline").textContent=`${new Date().toLocaleDateString(loc(),{weekday:"short",day:"numeric",month:"short"})} · ${t("updated")} ${g.toLocaleTimeString(loc(),{hour:"2-digit",minute:"2-digit"})}`;
   const tk=["usdxaf","eurusd","brent","wti","gold","silver"].map(M).filter(m=>m&&mkShown(m));
-  const tkHtml=tk.map(m=>{const e=effect(m);return`<span class="tk"><b>${esc(mkName(m))}</b><span class="v">${fmt(m.value,m.dp)}</span><span class="${e}">${m.change_pct>0?"▲":m.change_pct<0?"▼":"·"}${fmt(Math.abs(m.change_pct),1)}%</span></span>`;}).join("");
+  const tkHtml=tk.map(m=>{const e=effect(m);return`<span class="tk" data-id="${m.id}"><b>${esc(mkName(m))}</b><span class="v">${fmt(m.value,m.dp)}</span><span class="${e}">${m.change_pct>0?"▲":m.change_pct<0?"▼":"·"}${fmt(Math.abs(m.change_pct),1)}%</span></span>`;}).join("");
   $("#ticker").innerHTML=`<div class="tk-run">${tkHtml}<span class="tk-gap"></span>${tkHtml}<span class="tk-gap"></span></div>`;
   const bn=$("#banner");bn.className="banner";
   const hits=[];const old=(Date.now()-g)>26*3600e3;
@@ -2145,7 +2232,7 @@ let tcFilter="all";
 /* Map covers (assets/covers/*.webp, made by scripts/covers.py) for stories without a photo: the story's country, found in its title */
 const COVER_ISO=new Set("AD,AE,AF,AG,AI,AL,AM,AO,AQ,AR,AS,AT,AU,AW,AX,AZ,BA,BB,BD,BE,BF,BG,BH,BI,BJ,BL,BM,BN,BO,BR,BS,BT,BW,BY,BZ,CA,CD,CF,CG,CH,CI,CK,CL,CM,CN,CO,CR,CU,CV,CW,CY,CZ,DE,DJ,DK,DM,DO,DZ,EC,EE,EG,EH,ER,ES,ET,FI,FJ,FK,FM,FO,FR,GA,GB,GD,GE,GG,GH,GL,GM,GN,GQ,GR,GS,GT,GU,GW,GY,HK,HM,HN,HR,HT,HU,ID,IE,IL,IM,IN,IO,IQ,IR,IS,IT,JE,JM,JO,JP,KE,KG,KH,KI,KM,KN,KP,KR,KW,KY,KZ,LA,LB,LC,LI,LK,LR,LS,LT,LU,LV,LY,MA,MC,MD,ME,MF,MG,MH,MK,ML,MM,MN,MO,MP,MR,MS,MT,MU,MV,MW,MX,MY,MZ,NA,NC,NE,NF,NG,NI,NL,NO,NP,NR,NU,NZ,OM,PA,PE,PF,PG,PH,PK,PL,PM,PN,PR,PS,PT,PW,PY,QA,RO,RS,RU,RW,SA,SB,SC,SD,SE,SG,SH,SI,SK,SL,SM,SN,SO,SR,SS,ST,SV,SX,SY,SZ,TC,TD,TF,TG,TH,TJ,TL,TM,TN,TO,TR,TT,TV,TW,TZ,UA,UG,US,UY,UZ,VA,VC,VE,VG,VI,VN,VU,WF,WS,XK,YE,ZA,ZM,ZW,eu".split(","));
 const GEO_ALIAS={"congo":"CG","congo-brazzaville":"CG","brazzaville":"CG","pointe-noire":"CG","congolese":"CG","congolais":"CG","drc":"CD","rdc":"CD","dr congo":"CD","kinshasa":"CD","usa":"US","united states":"US","america":"US","american":"US","américain":"US","washington":"US","wall street":"US","federal reserve":"US","trump":"US","britain":"GB","british":"GB","london":"GB","england":"GB","beirut":"LB","beyrouth":"LB","lebanese":"LB","libanais":"LB","hezbollah":"LB","paris":"FR","french":"FR","macron":"FR","beijing":"CN","pékin":"CN","shanghai":"CN","chinese":"CN","chinois":"CN","hong kong":"HK","tokyo":"JP","japanese":"JP","moscow":"RU","moscou":"RU","kremlin":"RU","putin":"RU","poutine":"RU","russian":"RU","russe":"RU","kyiv":"UA","kiev":"UA","ukrainian":"UA","ukrainien":"UA","yaounde":"CM","yaoundé":"CM","douala":"CM","cameroonian":"CM","camerounais":"CM","libreville":"GA","gabonese":"GA","gabonais":"GA","malabo":"GQ","bangui":"CF","n'djamena":"TD","ndjamena":"TD","chadian":"TD","tchadien":"TD","lagos":"NG","abuja":"NG","nigerian":"NG","frankfurt":"DE","berlin":"DE","german":"DE","allemand":"DE","brussels":"BE","bruxelles":"BE","dubai":"AE","abu dhabi":"AE","emirati":"AE","riyadh":"SA","saudi":"SA","aramco":"SA","south korea":"KR","korean":"KR","seoul":"KR","kuala lumpur":"MY","malaysian":"MY","jakarta":"ID","indonesian":"ID","ivory coast":"CI","côte d'ivoire":"CI","cote d'ivoire":"CI","abidjan":"CI","ivorian":"CI","ivoirien":"CI","johannesburg":"ZA","south african":"ZA","nairobi":"KE","kenyan":"KE","cairo":"EG","egyptian":"EG","égyptien":"EG","mumbai":"IN","new delhi":"IN","indian":"IN","algerian":"DZ","algérien":"DZ","algiers":"DZ","alger":"DZ","moroccan":"MA","marocain":"MA","rabat":"MA","tunisian":"TN","tunisien":"TN","israeli":"IL","israélien":"IL","tel aviv":"IL","jerusalem":"IL","gaza":"PS","palestinian":"PS","iranian":"IR","iranien":"IR","tehran":"IR","téhéran":"IR","iraqi":"IQ","baghdad":"IQ","syrian":"SY","damascus":"SY","turkish":"TR","ankara":"TR","istanbul":"TR","qatari":"QA","doha":"QA","dakar":"SN","senegalese":"SN","sénégalais":"SN","accra":"GH","ghanaian":"GH","addis ababa":"ET","ethiopian":"ET","brazilian":"BR","argentine":"AR","buenos aires":"AR","mexican":"MX","canadian":"CA","ottawa":"CA","italian":"IT","madrid":"ES","spanish":"ES","lisbon":"PT","athens":"GR","greek":"GR","swiss":"CH","geneva":"CH","zurich":"CH","dutch":"NL","amsterdam":"NL","norwegian":"NO","oslo":"NO","polish":"PL","warsaw":"PL","singapore":"SG","vietnamese":"VN","hanoi":"VN","bangkok":"TH","pakistani":"PK","islamabad":"PK","australian":"AU","sydney":"AU","kazakh":"KZ","azerbaijani":"AZ","baku":"AZ","angolan":"AO","luanda":"AO","venezuelan":"VE","caracas":"VE","libyan":"LY","sudanese":"SD","khartoum":"SD","yemeni":"YE","houthi":"YE","houthis":"YE","omani":"OM","muscat":"OM","kuwaiti":"KW"};
-const GEO_REG=[[/hormuz|ormuz|هرمز|red sea|mer rouge|البحر الأحمر/i,"mideast"],[/\bopec\b|\bopep\b|أوبك/i,"gulf"],[/\b(cemac|beac|cobac)\b|سيماك/i,"cemac"],[/\b(eurozone|euro area|zone euro|european union|union européenne|european central bank|banque centrale européenne)\b|البنك المركزي الأوروبي|الاتحاد الأوروبي/i,"eu"],[/\b(ECB|BCE|EU)\b/,"eu"]];
+const GEO_REG=[[/\bFed\b|\bFOMC\b|Wall Street/,"US"],[/hormuz|ormuz|هرمز|red sea|mer rouge|البحر الأحمر/i,"mideast"],[/\bopec\b|\bopep\b|أوبك/i,"gulf"],[/\b(cemac|beac|cobac)\b|سيماك/i,"cemac"],[/\b(eurozone|euro area|zone euro|european union|union européenne|european central bank|banque centrale européenne)\b|البنك المركزي الأوروبي|الاتحاد الأوروبي/i,"eu"],[/\b(ECB|BCE|EU)\b/,"eu"]];
 const GEO_REGN={mideast:["Middle East","Moyen-Orient","الشرق الأوسط"],gulf:["Gulf","Golfe","الخليج"],cemac:["CEMAC","CEMAC","سيماك"],eu:["Europe","Europe","أوروبا"],world:["World","Monde","العالم"]};
 let GEO_RX=null;const GEO_MAP={};
 function geoInit(){if(GEO_RX)return;
@@ -2161,7 +2248,8 @@ function geoFind(t){t=String(t||"");if(!t)return null;geoInit();
   const uk=t.search(/\bUK\b/);if(uk>=0&&(best===null||uk<best.i))best={i:uk,g:"GB"};
   GEO_RX.lastIndex=0;const m=GEO_RX.exec(t);if(m){const g=GEO_MAP[m[1].toLowerCase()];if(g&&COVER_ISO.has(g)&&(best===null||m.index<best.i))best={i:m.index,g};}
   return best&&best.g;}
-function geoOf(x,c){return geoFind((x.t&&x.t.en)||x.title)||geoFind(x.title)||geoFind(x.gist||String(x.detail||"").slice(0,300))||({lebanon:"LB",congo:"CG",cemac:"cemac"}[c])||"world";}
+function geoHas(t,iso){geoInit();t=String(t||"").toLowerCase();return Object.entries(GEO_MAP).some(([k,v])=>v===iso&&new RegExp("(?:^|[^\\p{L}])"+k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?=$|[^\\p{L}])","iu").test(t));}
+function geoOf(x,c){const def={lebanon:"LB",congo:"CG"}[c],tt=(x.t&&x.t.en)||x.title;if(def&&geoHas(tt,def))return def;return geoFind((x.t&&x.t.en)||x.title)||geoFind(x.title)||geoFind(x.gist||String(x.detail||"").slice(0,300))||({lebanon:"LB",congo:"CG",cemac:"cemac"}[c])||"world";}
 const geoName=g=>{const i=lang==="fr"?1:lang==="ar"?2:0;if(GEO_REGN[g])return GEO_REGN[g][i];try{return new Intl.DisplayNames([lang],{type:"region"}).of(g);}catch(e){return g;}};
 const coverOf=g=>"assets/covers/"+g+".webp";
 function renderSixty(){
@@ -2951,7 +3039,7 @@ function renderAgenda(){
     const conf=a.status==="confirmed",bk=bucket(a),hd=bk!==last?`<li class="ag-bk">${bk}</li>`:"";last=bk;
     return hd+`<li class="ag-c${days<=1?" soon":""}" style="--i:${Math.min(i,10)}"><div class="ag-tile"><small>${dt.toLocaleDateString(loc(),{month:"short"})}</small><b class="${a.date?"":"tbc"}">${a.date?dt.getDate():(lang==="ar"?"لاحقاً":lang==="fr"?"À fixer":"TBC")}</b><small>${a.date?dt.toLocaleDateString(loc(),{weekday:"short"}):dt.getFullYear()}</small></div><div class="ag-b">
       <div class="ag-t"><span class="ag-ic">${ic(a)}</span>${esc(a[lang]||a.en)}</div>
-      <div class="ag-m"><span class="ag-st ${conf?"ok":"tb"}">${conf?L("Confirmed","Confirmé","مؤكد"):L("Tentative","Provisoire","مبدئي")}</span>${a.time?`<span>🕑 ${esc(a.time)}${a.tz?" "+esc(a.tz):""}</span>`:a.date?"":`<span>${L("Date not announced","Date non annoncée","لم يُعلن الموعد")}</span>`}${inD?`<span class="ag-in">${inD}</span>`:""}</div>
+      <div class="ag-m"><span class="ag-st ${conf?"ok":"tb"}">${conf?L("Confirmed","Confirmé","مؤكد"):L("Tentative","Provisoire","مبدئي")}</span>${a.time?`<span>🕑 ${esc(a.time)}${a.tz?" "+esc(lang==="ar"?a.tz.replace(/Brazzaville/g,"برازافيل").replace(/\bET\b/,"بتوقيت نيويورك").replace(/\bCET\b/,"بتوقيت وسط أوروبا"):a.tz):""}</span>`:a.date?"":`<span>${L("Date not announced","Date non annoncée","لم يُعلن الموعد")}</span>`}${inD?`<span class="ag-in">${inD}</span>`:""}</div>
       <div class="ag-s">${esc((lang!=="en"&&a.i18n&&a.i18n[lang]&&a.i18n[lang].institution)||a.institution||"")}${a.country?" · "+esc((lang!=="en"&&a.i18n&&a.i18n[lang]&&a.i18n[lang].country)||a.country):""}${a.url?` · <a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.source||L("Source","Source","المصدر"))} ↗</a>`:""}</div></div></li>`;}).join("");
 }
 const MK_IC={fx:"💱",commod:"🛢️",food:"🌾",pack:"🧴",africa:"🌍",rates:"🏦"};
@@ -3654,11 +3742,106 @@ setInterval(()=>{if(document.visibilityState==="visible"&&Date.now()-lastLoad>4.
 /* Pull down to refresh (the home-screen app has no browser refresh) */
 (()=>{const p=document.createElement("div");p.className="ptr";p.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>';document.body.appendChild(p);
   let y0=null,dy=0;
-  addEventListener("touchstart",e=>{if(scrollY>2||$("#watch")||$(".ed")||$(".wks")||e.target.closest(".reel,.sheet,.ed,.wks"))return;y0=e.touches[0].clientY;dy=0;},{passive:true});
+  addEventListener("touchstart",e=>{if(scrollY>2||document.querySelector("#mkv.on,#mked.on,.ic-w")&&e.target.closest("#mkv,#mked,.ic-w")||document.querySelector("#mkv.on,#mked.on")||$("#watch")||$(".ed")||$(".wks")||e.target.closest(".reel,.sheet,.ed,.wks"))return;y0=e.touches[0].clientY;dy=0;},{passive:true});
   addEventListener("touchmove",e=>{if(y0===null)return;dy=Math.max(0,e.touches[0].clientY-y0);if(scrollY>2){y0=null;dy=0;}p.style.transform=`translate(-50%,${Math.min(dy*.6,70)-70}px) rotate(${dy*2}deg)`;},{passive:true});
   addEventListener("touchend",async()=>{if(y0===null)return;y0=null;if(dy>90){p.classList.add("go");p.style.transform="translate(-50%,0)";await load(true);}p.classList.remove("go");p.style.transform="";dy=0;});
 })();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+<script>
+/* ===== Visual polish (Dec 2026): interactive charts, shrinking header, loading placeholders, price flash,
+   tab transitions, Zenbook Duo dual-screen layout. Hooks into the existing render functions without changing data. ===== */
+(function(){
+const H=document.documentElement,LL=(e,f,a)=>lang==="fr"?f:lang==="ar"?a:e;
+
+/* --- 2. header folds away while reading, comes back when scrolling up; the price strip stays --- */
+{ const hd=document.querySelector("header.top");let last=scrollY,acc=0;
+  const setTop=()=>{if(hd)H.style.setProperty("--mk-top",hd.getBoundingClientRect().height+"px");};
+  addEventListener("scroll",()=>{const y=scrollY,d=y-last;last=y;
+    if(document.querySelector("#mkv.on,#mked.on"))return;
+    acc=(Math.sign(d)===Math.sign(acc)?acc:0)+d;
+    if(y<60)H.classList.remove("hd-min");else if(acc>24)H.classList.add("hd-min");else if(acc<-36)H.classList.remove("hd-min");},{passive:true});
+  if(hd&&"ResizeObserver" in window)new ResizeObserver(setTop).observe(hd);setTop();
+  addEventListener("hashchange",()=>H.classList.remove("hd-min")); }
+
+/* --- 3a. placeholders until the first data arrives --- */
+{ const sk=document.createElement("div");sk.className="skel";sk.setAttribute("aria-hidden","true");
+  sk.innerHTML='<div class="sk-hero"></div><div class="sk-row"><i></i><i></i></div><div class="sk-row"><i></i><i></i></div><div class="sk-line"></div><div class="sk-line s"></div>';
+  const w=document.querySelector("main.wrap");if(w&&!(typeof B!=="undefined"&&B))w.prepend(sk); }
+
+/* --- 3b. a price that changed since the last refresh flashes once --- */
+let lastPx=null;
+const flash=()=>{if(!(typeof B!=="undefined"&&B)||!B.markets)return;const now={};B.markets.forEach(m=>{if(isFinite(m.value))now[m.id]=m.value;});
+  if(lastPx)Object.keys(now).forEach(id=>{const a=lastPx[id],b=now[id];if(a==null||a===b)return;const cls=b>a?"fl-up":"fl-dn";
+    document.querySelectorAll(`.tk[data-id="${id}"],#mk .mrow[data-m="${id}"] .t-px .v`).forEach(el=>{el.classList.remove("fl-up","fl-dn");void el.offsetWidth;el.classList.add(cls);});});
+  lastPx=now;};
+
+/* --- wrap renderAll: ready state, flash, Duo layout, OTD photos --- */
+const _ra=renderAll;
+renderAll=function(){try{_ra.apply(this,arguments);}finally{if((typeof B!=="undefined"&&B)){H.classList.add("ready");const s=document.querySelector(".skel");if(s)s.remove();}try{flash();otdPhotos();duo();}catch(e){console.log(e);}}};
+setTimeout(()=>H.classList.add("ready"),8000);   // never leave the page hidden
+
+/* --- 3c. tab change: gentle fade --- */
+const _route=route;route=function(){_route.apply(this,arguments);const v=document.querySelector(".view:not([hidden])");if(v){v.classList.remove("v-in");void v.offsetWidth;v.classList.add("v-in");}duo();};
+removeEventListener("hashchange",_route);addEventListener("hashchange",route);
+
+/* --- 4. On this day: photos from the story's Wikipedia page, tap opens it --- */
+function otdPhotos(){
+  const O=B.on_this_day&&(B.on_this_day[lang]||B.on_this_day.en);if(!O)return;const g=Array.isArray(O)?{world:O}:O;
+  document.querySelectorAll("#otd .otl-g").forEach((grp,gi)=>{const key=["world","congo","lebanon"].filter(k=>(g[k]||[]).length)[gi];const L=g[key]||[];
+    grp.querySelectorAll(".otl li").forEach((li,i)=>{const e=L[i];if(!e||li.dataset.ph)return;li.dataset.ph=1;
+      if(e.img){const im=document.createElement("img");im.className="otl-im";im.loading="lazy";im.alt="";im.src=e.img;im.onerror=()=>{im.remove();li.classList.remove("has-im");};li.classList.add("has-im");li.prepend(im);}
+      if(e.url){li.classList.add("lnk");li.tabIndex=0;li.setAttribute("role","link");const go=()=>window.open(e.url,"_blank","noopener");li.onclick=go;li.onkeydown=k=>{if(k.key==="Enter")go();};}});});
+}
+
+/* --- 1. interactive chart in the market viewer --- */
+const _mv=mkViewer;mkViewer=function(){_mv.apply(this,arguments);try{icMount();}catch(e){console.log(e);}};
+function icMount(){
+  const v=document.getElementById("mkv");if(!v||!v.classList.contains("on"))return;const host=v.querySelector(".mkv-in .detail")||v.querySelector(".mkv-in");if(!host||host.querySelector(".ic"))return;
+  const all=window.__mkAll||[],m=all.find(x=>(x.key||x.id)===open);if(!m||m.static)return;
+  const S=(m.long&&m.long.length>10?m.long:(m.series||[])).filter(p=>isFinite(p[1]));if(S.length<5)return;
+  const R=[["1M",22],["3M",64],["6M",127],["1Y",262]].filter(([,n],i)=>i===0||S.length>n*0.8);
+  let sel=Math.min(1,R.length-1);try{const k=store.get("ic_range",null);const j=R.findIndex(r=>r[0]===k);if(j>=0)sel=j;}catch(e){}
+  const box=document.createElement("div");box.className="ic";host.prepend(box);
+  const W=640,Hh=210,P={l:6,r:6,t:14,b:22};
+  const fmtD=d=>new Date(d+"T12:00:00").toLocaleDateString(lang==="ar"?"ar-u-nu-latn":lang==="fr"?"fr-FR":"en-GB",{day:"numeric",month:"short",year:"2-digit"});
+  const draw=()=>{
+    const [lab,n]=R[sel],D=S.slice(-n),vals=D.map(p=>+p[1]),lo=Math.min(...vals),hi=Math.max(...vals),pad=(hi-lo)*.08||hi*.01,y0=lo-pad,y1=hi+pad;
+    const X=i=>P.l+i*(W-P.l-P.r)/Math.max(1,D.length-1),Y=v=>P.t+(1-(v-y0)/(y1-y0))*(Hh-P.t-P.b);
+    const ch=(vals[vals.length-1]/vals[0]-1)*100,eff=!m.cost||Math.abs(ch)<.05?"neutral":Math.sign(ch)*m.cost>0?"pressure":"relief";
+    const pts=D.map((p,i)=>`${X(i).toFixed(1)},${Y(+p[1]).toFixed(1)}`).join(" ");
+    const grid=[0.25,0.5,0.75].map(f=>`<line x1="0" x2="${W}" y1="${(P.t+f*(Hh-P.t-P.b)).toFixed(1)}" y2="${(P.t+f*(Hh-P.t-P.b)).toFixed(1)}"/>`).join("");
+    box.innerHTML=`<div class="ic-h"><div class="ic-r" role="tablist">${R.map(([l],i)=>`<button type="button" role="tab" aria-selected="${i===sel}" data-r="${i}">${l==="1M"?LL("1M","1M","شهر"):l==="3M"?LL("3M","3M","3 أشهر"):l==="6M"?LL("6M","6M","6 أشهر"):LL("1Y","1A","سنة")}</button>`).join("")}</div>
+      <div class="ic-ch ${eff}">${ch>0?"▲":ch<0?"▼":"■"} ${Math.abs(ch).toFixed(1)}% <small>${LL("over","sur","خلال")} ${lab==="1M"?LL("1 month","1 mois","شهر"):lab==="3M"?LL("3 months","3 mois","3 أشهر"):lab==="6M"?LL("6 months","6 mois","6 أشهر"):LL("1 year","1 an","سنة")}</small></div></div>
+      <div class="ic-w ${eff}"><svg viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none" aria-label="${esc(mkName(m))} chart"><g class="ic-g">${grid}</g>
+        <defs><linearGradient id="icf" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".28"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
+        <polygon fill="url(#icf)" points="${X(0).toFixed(1)},${Hh-P.b} ${pts} ${X(D.length-1).toFixed(1)},${Hh-P.b}"/><polyline fill="none" stroke="currentColor" stroke-width="2.2" vector-effect="non-scaling-stroke" stroke-linejoin="round" points="${pts}"/>
+        <line class="ic-x" x1="0" x2="0" y1="${P.t}" y2="${Hh-P.b}" vector-effect="non-scaling-stroke"/></svg>
+        <span class="ic-dot"></span><div class="ic-tip"><b></b><small></small></div>
+        <div class="ic-ax"><span>${fmtD(D[0][0])}</span><span>${LL("High","Haut","أعلى")} ${fmt(hi,m.dp)} · ${LL("Low","Bas","أدنى")} ${fmt(lo,m.dp)}</span><span>${fmtD(D[D.length-1][0])}</span></div></div>`;
+    box.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{sel=+b.dataset.r;store.set("ic_range",R[sel][0]);draw();});
+    const wr=box.querySelector(".ic-w"),svg=wr.querySelector("svg"),xl=wr.querySelector(".ic-x"),dot=wr.querySelector(".ic-dot"),tip=wr.querySelector(".ic-tip");
+    const at=cx=>{const r=svg.getBoundingClientRect();let f=(cx-r.left)/r.width;if(document.documentElement.dir==="rtl"&&false)f=1-f;f=Math.max(0,Math.min(1,f));
+      const i=Math.round(f*(D.length-1)),x=X(i)/W*r.width,y=Y(+D[i][1])/Hh*r.height;xl.setAttribute("x1",X(i));xl.setAttribute("x2",X(i));
+      dot.style.transform=`translate(${x}px,${y}px)`;const d0=(+D[i][1]/vals[0]-1)*100;
+      tip.querySelector("b").textContent=fmt(+D[i][1],m.dp);tip.querySelector("small").textContent=`${fmtD(D[i][0])} · ${d0>=0?"+":""}${d0.toFixed(1)}%`;
+      tip.style.left=Math.max(4,Math.min(r.width-tip.offsetWidth-4,x-tip.offsetWidth/2))+"px";wr.classList.add("on");};
+    const end=()=>wr.classList.remove("on");
+    wr.addEventListener("pointerdown",e=>{wr.setPointerCapture(e.pointerId);at(e.clientX);});
+    wr.addEventListener("pointermove",e=>{if(e.pointerType==="mouse"||wr.hasPointerCapture(e.pointerId))at(e.clientX);});
+    wr.addEventListener("pointerup",e=>{if(e.pointerType!=="mouse")setTimeout(end,1600);});wr.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse")end();});
+    ["touchstart","touchmove","touchend"].forEach(t=>wr.addEventListener(t,ev=>ev.stopPropagation(),{passive:true}));   // scrubbing is not a swipe to the next market
+  };
+  draw();
+}
+
+/* --- 8. Zenbook Duo spread over both screens: Today on the top screen, Markets on the bottom one --- */
+const duoMQ=matchMedia("(min-width:1100px) and (min-height:1400px)");
+function duo(){const on=duoMQ.matches&&(!location.hash||location.hash==="#today"||location.hash==="#brief");H.classList.toggle("duo",on);
+  const mk=document.getElementById("v-markets");if(mk){if(on){mk.hidden=false;mk.classList.add("duo-b");}else{mk.classList.remove("duo-b");if((location.hash||"#today").slice(1)!=="markets")mk.hidden=true;}}}
+duoMQ.addEventListener?duoMQ.addEventListener("change",duo):duoMQ.addListener(duo);
+duo();
+})();
 </script>
 </body>
 </html>

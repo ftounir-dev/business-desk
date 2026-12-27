@@ -34,8 +34,13 @@ def bbox(isos):
     for iso in isos:
         c = BY.get(iso)
         if not c: continue
-        rings = sorted(c["p"], key=len, reverse=True)
-        main = [r for r in rings[:3] if len(r) >= len(rings[0]) * 0.6]   # far-off islands / Alaska don't widen the view
+        def area(r):
+            a = 0.0
+            for (x1, y1), (x2, y2) in zip(r, r[1:] + r[:1]): a += x1 * y2 - x2 * y1
+            return abs(a) / 2 * math.cos(math.radians(sum(p[1] for p in r) / len(r)))
+        rings = sorted(c["p"], key=area, reverse=True)
+        big = area(rings[0])
+        main = [r for r in rings[:4] if area(r) >= big * 0.3]   # far-off islands / Alaska don't widen the view
         for r in main:
             for x, y in r: mx, my = merc(x, y); xs.append(mx); ys.append(my)
     return (min(xs), min(ys), max(xs), max(ys)) if xs else None
@@ -44,9 +49,9 @@ def render(isos, name):
     b = bbox(isos) if isos else None
     if b:
         x0, y0, x1, y1 = b; cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
-        span = min(max((x1 - x0) / 0.34, (y1 - y0) / 0.50 * (W / H), 7.0), 170.0)
+        span = min(max((x1 - x0) / 0.40, (y1 - y0) / 0.58 * (W / H), 7.0), 170.0)
         cx -= span * 0.14                                    # the country sits right of centre and high: the title goes bottom-left
-        cy -= span * (H / W) * 0.06
+        cy -= span * (H / W) * 0.03
     else:
         cx, cy, span = 12.0, merc(0, 14)[1], 330.0
     k = W / span
