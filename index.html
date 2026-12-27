@@ -3029,6 +3029,28 @@ function renderMarkets(){
   bindQuotes();
   mkViewer();
 }
+
+/* The move line ("Up 2.6% over a month, from ~A to B") is rebuilt from today's figures every time the data loads,
+   so it can never lag the price (prices refresh every 10 minutes, explanations every few hours). */
+function normMoves(B){
+  const HZ=[["d",/\b(on the day|today|daily|1 day|in a day|sur la journée|aujourd'hui)\b/i],["w",/\b(week|weekly|semaine)\b/i],["m3",/\b(3 months|three months|3-month|quarter|3 mois|trimestre)\b/i],["m1",/\b(month|monthly|mois)\b/i]];
+  for(const m of (B.markets||[])){const d=m.drivers;if(!d||!d.move||!isFinite(m.value))continue;
+    const h=m.hist||{},t=String(d.move);let best=null;
+    for(const [k,re] of HZ){const x=t.search(re);if(x>=0&&(best==null||x<best[1]))best=[k,x];}
+    const age=m.date?(Date.now()-new Date(m.date))/864e5:0;
+    const f=v=>fmt(v,m.dp),u=m.unit||"",dt=m.date?new Date(m.date).toLocaleDateString(lang==="fr"?"fr-FR":"en-GB",{day:"numeric",month:"short"}):"";
+    if(m.carried&&age>7){d.move=`No new price since ${dt}: last published ${f(m.value)} ${u}`;d.move_fr=`Pas de nouveau prix depuis le ${dt} : dernier publié ${f(m.value)} ${u}`;if(d.i18n&&d.i18n.ar)d.i18n.ar.move=`لا سعر جديد منذ ${dt}: آخر سعر ${f(m.value)} ${u}`;d.stale_price=true;continue;}
+    if(!best)continue;const k=best[0],pc=k==="d"?m.change_pct:h[k==="w"?"w1":k];if(pc==null||!isFinite(pc))continue;
+    const was=/^\s*(up|rose|en hausse|hausse)/i.test(t)?1:/^\s*(down|fell|en baisse|baisse)/i.test(t)?-1:0,now=Math.abs(pc)<0.05?0:Math.sign(pc);
+    if(was&&now&&was!==now)d.flipped=true;
+    const a=Math.abs(pc),ps=a.toFixed(a<10?1:0),v0=m.value/(1+pc/100);
+    const hz={d:["on the day","sur la journée","خلال اليوم"],w:["over a week","sur une semaine","خلال أسبوع"],m1:["over a month","sur un mois","خلال شهر"],m3:["over 3 months","sur 3 mois","خلال 3 أشهر"]}[k];
+    const mir=m.id==="usdxaf"?[" (mirror of EUR/USD)"," (miroir de l'EUR/USD)"," (عكس اليورو/الدولار)"]:["","",""];
+    d.move=now===0?`Flat ${hz[0]} at ${f(m.value)} ${u}${mir[0]}`:`${now>0?"Up":"Down"} ${ps}% ${hz[0]}, from ~${f(v0)} to ${f(m.value)} ${u}${mir[0]}`;
+    d.move_fr=now===0?`Stable ${hz[1]} à ${f(m.value)} ${u}${mir[1]}`:`${now>0?"En hausse":"En baisse"} de ${ps.replace(".",",")} % ${hz[1]}, de ~${f(v0)} à ${f(m.value)} ${u}${mir[1]}`;
+    if(d.i18n&&d.i18n.ar)d.i18n.ar.move=now===0?`استقرار ${hz[2]} عند ${f(m.value)} ${u}`:`${now>0?"ارتفاع":"انخفاض"} ${ps}% ${hz[2]}، من ~${f(v0)} إلى ${f(m.value)} ${u}${mir[2]}`;
+  }
+}
 /* market viewer: one market at a time in a panel (full screen on phones, a side drawer on laptops),
    with previous / next, swipe, arrow keys, and shortcuts to each section of the explanation */
 function mkViewer(){
@@ -3409,8 +3431,9 @@ async function load(manual){
   const before=B&&B.generated_at;
   try{const r=await fetch("data/brief.json?ts="+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;B=await r.json();store.set("last",B);try{window.__NB={};window.__NT={};(B.news||[]).forEach(n=>{if(n.url)window.__NB[n.url]=n;window.__NT[(n.title||"").slice(0,60).toLowerCase()]=n;});}catch(e){}offline=false;loadVideo();try{fetch("data/memo.json?ts="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{window.__MEMO=j;if(j&&typeof renderDecide==="function")try{renderDecide();}catch(e){}}).catch(()=>{});}catch(e){}}
   catch(e){B=B||store.get("last",null);offline=true;if(!B){$("#banner-text").textContent="Couldn't load the brief. Check your connection and reopen the app.";loading=false;if(rb)rb.classList.remove("spin");return;}}
+  try{if(B)normMoves(B);}catch(e){console.log(e)}
   if(B&&B.categories){const O=["worldwide","africa","congo","lebanon"],r=id=>{const i=O.indexOf(id);return i<0?O.length:i;};B.categories=B.categories.map((c,i)=>[c,i]).sort((a,b)=>r(a[0].id)-r(b[0].id)||a[1]-b[1]).map(x=>x[0]);}
-  if(B){const fresh=x=>!x.date||(Date.now()-new Date(x.date))/36e5<=48;   // nothing older than 48 hours on Today or News
+  if(B){const fresh=x=>!x.date||(Date.now()-new Date(x.date))/36e5<=(["lebanon","bev","cfo"].includes(x.cat)?96:48);   // nothing older than 48 hours on Today or News
     if(B.news)B.news=B.news.filter(fresh);if(B.summary)for(const k of Object.keys(B.summary))if(Array.isArray(B.summary[k]))B.summary[k]=B.summary[k].filter(fresh);}
   lastLoad=Date.now();renderAll();loading=false;if(rb)rb.classList.remove("spin");
   if(location.hash==="#listen"&&B&&B.podcast){history.replaceState(null,"","#today");route();try{openPod();}catch(e){}}   // link from WhatsApp opens the audio brief

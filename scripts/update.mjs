@@ -309,7 +309,7 @@ async function news(n) {
   }
   if (n.cat === "congo") { for (const oc of ["congo", "cemac"]) { try { all.push(...(await officialNews(oc)).map(h => ({ ...h, cat: "congo" }))); } catch (e) { log.push("official: " + e.message); } } }
   const strict = !!SECTION[n.cat];
-  const fresh = all.filter(h => !JUNK.test(h.title || "") && !FLUFF.test(h.title || "") && !staleYear(h.title || "") && !/https?:\/\//i.test(h.title || "") && !/^facebook$|^instagram$|^x\.com$|^tiktok$/i.test(String(h.source || "").trim()) && !isJunkSource(h.source) && !/\+\w+\+/.test(h.title || "") && !/\bundefined\b/i.test(h.title || "") && String(h.title || "").trim().split(/\s+/).length >= 5 && (Date.now() - new Date(h.date)) / 36e5 <= (h.official ? 24 * 7 : n.cat === "lebanon" ? 96 : 48) && !isDRC(h.title + " " + (h.desc || "")));   // official notices stay a week   // nothing older than 48 hours; no DRC news
+  const fresh = all.filter(h => !JUNK.test(h.title || "") && !FLUFF.test(h.title || "") && !staleYear(h.title || "") && !/https?:\/\//i.test(h.title || "") && !/^facebook$|^instagram$|^x\.com$|^tiktok$/i.test(String(h.source || "").trim()) && !isJunkSource(h.source) && !/\+\w+\+/.test(h.title || "") && !/\bundefined\b/i.test(h.title || "") && String(h.title || "").trim().split(/\s+/).length >= 5 && (Date.now() - new Date(h.date)) / 36e5 <= (h.official ? 24 * 7 : ["lebanon", "bev", "cfo"].includes(n.cat) ? 96 : 48) && !isDRC(h.title + " " + (h.desc || "")));   // official notices stay a week   // nothing older than 48 hours; no DRC news
   const rel = strict ? fresh.filter(h => sectionOk(n.cat, h.title) || (h.official && /Ministère des Finances|Impôts|BEAC|Dépêches/.test(h.source) && sectionOk(n.cat, "Congo " + h.title))) : fresh;   // v37: on-topic only; an official Congolese source counts as Congo news even when its title omits "Congo" (Beverages & packaging, CFO & treasury)
   if (strict) log.push(`${n.cat}: ${rel.length}/${all.length} on topic`);
   if (strict && !rel.length) log.push(`${n.cat} sample: ${all.slice(0, 3).map(h => Math.round((Date.now() - new Date(h.date)) / 36e5) + "h " + (h.title || "").slice(0, 60)).join(" | ")}`);
@@ -1113,7 +1113,8 @@ try {
     const i = L.findIndex(p => p[0] === d); if (i >= 0) L[i][1] = m.value; else L.push([d, m.value]);
     L.sort((a, b) => a[0].localeCompare(b[0])); if (L.length > 400) L.splice(0, L.length - 400);
     if (m.computed) { if (L.length >= 3) m.long = L.slice(-260); continue; }   // a margin can cross zero: no % changes
-    const at = (days) => { const t = Date.now() - days * 864e5; let best = null; for (const p of L) if (new Date(p[0]) <= t) best = p; return best; };
+    const LL = m.long && m.long.length > L.length ? m.long : L;    // the longer history: our daily log or the source's own series
+    const at = (days) => { const t = Date.now() - days * 864e5; let best = null; for (const p of LL) if (new Date(p[0]) <= t) best = p; return best; };
     const ch = (days) => { const p = at(days); return p && p[1] ? +((m.value / p[1] - 1) * 100).toFixed(1) : null; };
     const h = m.hist || {};
     for (const [k, days] of [["w1", 7], ["m1", 30], ["m3", 91]]) if (h[k] == null) { const v = ch(days); if (v != null) h[k] = v; }
@@ -1124,7 +1125,7 @@ try {
     else if (false) { const S = m.series.slice(-63), hi = S.reduce((a, b) => b[1] > a[1] ? b : a), lo = S.reduce((a, b) => b[1] < a[1] ? b : a); h.hi3m = hi[1]; h.hi3m_date = hi[0]; h.lo3m = lo[1]; h.lo3m_date = lo[0]; }
     if (Object.keys(h).length) m.hist = h;
     if (L.length >= 3 && (!m.long || L.length > m.long.length)) m.long = L.slice(-260);   // the daily log (incl. Trading Economics backfill) when it is longer
-    if (L.length >= 60 && m.hist && m.hist.vol_ann == null) { const hs = histStats(L); for (const k of Object.keys(hs)) if (m.hist[k] == null) m.hist[k] = hs[k]; }
+    if (LL.length >= 60 && m.hist && m.hist.vol_ann == null) { const hs = histStats(LL); for (const k of Object.keys(hs)) if (m.hist[k] == null) m.hist[k] = hs[k]; }
   }
   // USD/XAF is EUR/USD mirrored (the franc is fixed to the euro): fill its missing 1W/1M/3M from EUR/USD so the tile,
   // the arrow and the explanation all describe the same move

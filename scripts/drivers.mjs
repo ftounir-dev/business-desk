@@ -22,11 +22,12 @@ const DQ = {
   eurusd: ["EUR/USD euro dollar"], brent: ["oil prices Brent OPEC"], wti: ["oil prices WTI crude"],
   gold: ["gold price"], silver: ["silver price"], cocoa: ["cocoa prices"],
   palmoil: ["palm oil prices"], sunoil: ["sunflower oil prices"], soyoil: ["soybean oil prices"],
+  pta_cn: ["PTA futures China purified terephthalic acid prices", "PTA is the main raw material of PET (0.859 t per t of PET)"], meg_cn: ["MEG ethylene glycol prices China futures", "MEG is the second raw material of PET (0.335 t per t of PET)"], px_cn: ["paraxylene PX prices Asia", "Paraxylene is the feedstock of PTA, made from crude oil"],
   pet_cn: ["PET resin prices China OR paraxylene OR \"polyester chips\""], pet_fea: ["PET resin prices Asia OR \"bottle grade PET\""], pet_eu: ["PET resin prices Europe"],
   "s:beac": ["BEAC taux directeur OR \"politique monétaire\" BEAC", "BEAC policy rate (TIAO), set by the BEAC Monetary Policy Committee", "fr", "CM"],
   "s:beac_timp": ["BEAC marché monétaire OR liquidité banques CEMAC", "CEMAC interbank rate, follows BEAC liquidity operations", "fr", "CM"],
   "s:beac_fpm": ["BEAC facilité de prêt marginal OR taux BEAC", "BEAC marginal lending facility rate", "fr", "CM"],
-  "s:pet_cn": ["PET resin prices China"], "s:pet_eu": ["PET resin prices Europe"],
+  "s:pet_cn": ["PET resin prices China"], "s:pet_eu": ["PET resin prices Europe"], "s:pet_af": ["PET resin prices Africa"],
   "s:rpet_eu_fgp": ["recycled PET rPET prices Europe"], "s:rpet_eu_flake": ["rPET flake prices Europe recycling"]
 };
 const item = (b, id) => id.startsWith("s:") ? (b.static_rates || []).find(r => r.id === id.slice(2)) : (b.markets || []).find(m => m.id === id);
