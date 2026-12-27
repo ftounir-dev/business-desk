@@ -24,6 +24,10 @@ export function assetHeadlineOk(id, title, cat) {
 
 /* ---------- News sections: what each section must be about, and what never belongs ---------- */
 export const SECTION = {
+  official: {
+    must: /\b(décrets?|arrêtés?|lois?|loi de finances|ordonnances?|circulaires?|journal officiel|conseil des ministres|ministère|ministre|gouvernement|assemblée nationale|sénat|beac|cobac|cemac|cémac|ohada|douanes?|tarif extérieur|tva|impôts?|fiscal\w*|accises?|dgid|trésor|budget|réglementation|règlements?|communiqués?|décisions?|taux directeur|politique monétaire|change|devises|rapatriement|decree|law|regulation|central bank|customs|tax\w*)\b/i,
+    exclude: /\b(football|soccer|concert|festival|miss|musique|music|église|church|nécrologie|obituary)\b/i
+  },
   freight: {
     must: /\b(freight|fret|shipping|shipper\w*|container\w*|conteneur\w*|teu|feu|port|ports|terminal\w*|harbou?r|maritime|vessel\w*|navires?|carriers?|maersk|msc|cma ?cgm|hapag|cosco|evergreen|one line|bunker\w*|vlsfo|suez|red sea|mer rouge|cape of good hope|surcharges?|drewry|freightos|scfi|wci|baltic|pointe-noire|douala|lomé|abidjan|tema|lagos|apapa|logisti\w*|transit|dock\w*|congestion)\b/i,
     exclude: /\b(football|soccer|cruise|croisière|yacht|airport|aéroport|port wine|porto|passport|passeport|report\w*|support|import tax holiday)\b/i

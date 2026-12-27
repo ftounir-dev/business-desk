@@ -2430,7 +2430,7 @@ function renderTop(){
   if(offline){bn.classList.remove("quiet");$("#banner-text").innerHTML+="<br>"+t("offline");}
   bn.hidden=!(old||offline);   // price alerts are not shown as a banner: only a stale or offline brief is flagged
 }
-const REEL_CATS={worldwide:["🌐","linear-gradient(165deg,#2a4fb8,#0b1533)"],africa:["🌍","linear-gradient(165deg,#c8661f,#3b1606)"],congo:["🇨🇬","linear-gradient(165deg,#12895a,#05261a)"],markets:["📈","linear-gradient(165deg,#0e8a93,#04272b)"],bev:["🥤","linear-gradient(165deg,#c22a6a,#3b0a20)"],cfo:["💼","linear-gradient(165deg,#6740c4,#190c3a)"],lebanon:["🇱🇧","linear-gradient(165deg,#c42b2b,#360808)"],tech:["💻","linear-gradient(165deg,#0f766e,#052e2b)"],freight:["🚢","linear-gradient(165deg,#0369a1,#062437)"]};
+const REEL_CATS={worldwide:["🌐","linear-gradient(165deg,#2a4fb8,#0b1533)"],africa:["🌍","linear-gradient(165deg,#c8661f,#3b1606)"],congo:["🇨🇬","linear-gradient(165deg,#12895a,#05261a)"],markets:["📈","linear-gradient(165deg,#0e8a93,#04272b)"],bev:["🥤","linear-gradient(165deg,#c22a6a,#3b0a20)"],cfo:["💼","linear-gradient(165deg,#6740c4,#190c3a)"],lebanon:["🇱🇧","linear-gradient(165deg,#c42b2b,#360808)"],tech:["💻","linear-gradient(165deg,#0f766e,#052e2b)"],freight:["🚢","linear-gradient(165deg,#0369a1,#062437)"],official:["🏛️","linear-gradient(165deg,#9a6b16,#2b1d05)"]};
 const REEL_DUR=6500;
 const reel={i:0,el:0,last:0,paused:false,hold:false,vis:false,n:0,raf:0,io:null};
 const BF={open:null,all:false};
@@ -3996,7 +3996,7 @@ async function load(manual){
   catch(e){B=B||store.get("last",null);offline=true;if(!B){$("#banner-text").textContent="Couldn't load the brief. Check your connection and reopen the app.";loading=false;if(rb)rb.classList.remove("spin");return;}}
   try{if(B)normMoves(B);}catch(e){console.log(e)}
   if(B&&B.categories){const O=["worldwide","africa","congo","lebanon"],r=id=>{const i=O.indexOf(id);return i<0?O.length:i;};B.categories=B.categories.map((c,i)=>[c,i]).sort((a,b)=>r(a[0].id)-r(b[0].id)||a[1]-b[1]).map(x=>x[0]);}
-  if(B){const fresh=x=>!x.date||(Date.now()-new Date(x.date))/36e5<=(["lebanon","bev","cfo","freight"].includes(x.cat)?96:48);   // nothing older than 48 hours on Today or News
+  if(B){const fresh=x=>!x.date||(Date.now()-new Date(x.date))/36e5<=(["lebanon","bev","cfo","freight"].includes(x.cat)?96:x.cat==="official"?168:48);   // nothing older than 48 hours on Today or News
     if(B.news)B.news=B.news.filter(fresh);if(B.summary)for(const k of Object.keys(B.summary))if(Array.isArray(B.summary[k]))B.summary[k]=B.summary[k].filter(fresh);}
   lastLoad=Date.now();renderAll();loading=false;if(rb)rb.classList.remove("spin");
   if(location.hash==="#listen"&&B&&B.podcast){history.replaceState(null,"","#today");route();try{openPod();}catch(e){}}   // link from WhatsApp opens the audio brief

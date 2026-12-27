@@ -557,6 +557,44 @@
       ]
     },
     {
+      "cat": "official",
+      "label_en": "Official · Congo & CEMAC",
+      "label_fr": "Officiel · Congo & CEMAC",
+      "label_ar": "رسمي · الكونغو وسيماك",
+      "queries": [
+        {
+          "q": "\"Journal officiel\" Congo Brazzaville décret OR arrêté OR loi",
+          "hl": "fr",
+          "gl": "CG"
+        },
+        {
+          "q": "\"loi de finances\" 2027 Congo Brazzaville",
+          "hl": "fr",
+          "gl": "CG"
+        },
+        {
+          "q": "Congo Brazzaville \"conseil des ministres\" compte rendu économie OR finances",
+          "hl": "fr",
+          "gl": "CG"
+        },
+        {
+          "q": "BEAC OR COBAC OR \"Commission de la CEMAC\" décision OR règlement OR communiqué",
+          "hl": "fr",
+          "gl": "CM"
+        },
+        {
+          "q": "CEMAC douane OR \"tarif extérieur commun\" OR change réglementation",
+          "hl": "fr",
+          "gl": "CM"
+        },
+        {
+          "q": "Congo Brazzaville TVA OR \"impôt sur les sociétés\" OR \"droits d'accises\" OR DGID",
+          "hl": "fr",
+          "gl": "CG"
+        }
+      ]
+    },
+    {
       "cat": "markets",
       "label_en": "Markets",
       "label_fr": "Marchés",
