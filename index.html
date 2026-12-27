@@ -90,6 +90,41 @@
 .nrd-nav button{font:inherit;font-size:.85rem;font-weight:700;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;min-height:44px}
 html.nrd-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.nrd-p,.nrd-bg{transition:none}}
+
+/* faster swiping: no live mask while scrolling (a fixed fade sits on top instead), cards isolated from each other */
+.nd-row,#mk .mgroup .mlist,#v-decide .pb-cards{mask-image:none!important;-webkit-mask-image:none!important}
+.nd-sec,#mk .mgroup,#v-decide .pb-sec{position:relative}
+.nd-sec::after,#mk .mgroup::after,#v-decide .pb-sec::after{content:"";position:absolute;top:56px;bottom:12px;inset-inline-end:-1px;width:26px;pointer-events:none;background:linear-gradient(to left,var(--bg),transparent);transition:opacity .2s}
+[dir=rtl] .nd-sec::after,[dir=rtl] #mk .mgroup::after,[dir=rtl] #v-decide .pb-sec::after{background:linear-gradient(to right,var(--bg),transparent)}
+.nd-sec.dk-end::after,.nd-sec.dk-fit::after,#mk .mgroup.dk-end::after,#mk .mgroup.dk-fit::after,#v-decide .pb-sec.dk-end::after,#v-decide .pb-sec.dk-fit::after{opacity:0}
+.nb,.nh,#mk .mgroup .mlist>.mrow,#v-decide .pb-cards>.pb-c{contain:layout paint;transform:translateZ(0)}
+.nd-row,#mk .mgroup .mlist,#v-decide .pb-cards{will-change:scroll-position}
+#v-decide .pb-cards>.pb-c{scroll-snap-stop:normal!important}
+
+/* top story, wide screens: picture on one side, text on the other, a sensible height (no giant card) */
+@media (min-width:720px){
+  .tc.nc.hero.im .tc-h{display:grid!important;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)!important;align-items:stretch;padding:0!important}
+  .tc.nc.hero.im .nc-ph{grid-area:auto!important;grid-column:1;grid-row:1;height:auto!important;min-height:230px;max-height:300px;position:relative;width:100%}
+  .tc.nc.hero.im .nc-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .tc.nc.hero.im .nc-ph::after{display:none!important}
+  .tc.nc.hero.im .nc-tx{grid-area:auto!important;grid-column:2;grid-row:1;align-self:center;position:static!important;padding:22px 24px!important;background:none!important}
+  .tc.nc.hero.im h3{color:var(--text)!important;font-size:1.5rem!important;text-shadow:none!important;line-height:1.25}
+  .tc.nc.hero.im .nc-k span{color:var(--muted)!important}
+  .tc.nc.hero.im .nc-k b{color:var(--cc)!important}
+  .tc.nc.hero.im .tc-g{color:var(--muted)!important}
+  .tc.nc.hero.im::before{display:none}
+}
+@media (min-width:1024px){.tc.nc.hero.im h3{font-size:1.7rem!important}.tc.nc.hero.im .nc-ph{max-height:320px}}
+@media (min-width:720px){.tc.nc.hero .nc-ph.nc-map{height:auto!important}}
+
+/* swipe rows: free, fast momentum like a normal list; cards only settle when you stop near one */
+.nd-row,#mk .mgroup .mlist,#v-decide .pb-cards{scroll-snap-type:x proximity!important;scroll-behavior:auto}
+.nb,.nh,#mk .mgroup .mlist>.mrow,#v-decide .pb-cards>.pb-c{scroll-snap-stop:normal!important}
+#mk .mgroup .mlist>.mrow,#v-decide .pb-cards>.pb-c{transition:opacity .25s!important;transform:none!important}
+#v-decide .pb-cards>.pb-c:not(.dk-on){opacity:.85}
+
+/* the old animated "hero" background was repainting the top story every frame and slowing every scroll: off */
+.tc.nc.hero{animation:none!important;background:var(--surface)!important;color:var(--text)}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png?v=2">
@@ -2378,7 +2413,7 @@ function renderSixty(){
   const agoS=d=>{const h=Math.round((Date.now()-new Date(d))/36e5);return h<1?L("now","maintenant","الآن"):h<24?`${h} h`:`${Math.round(h/24)} ${L("d","j","ي")}`;};
   const bcard=({x,k})=>{const c=catOf(x),g=geoOf(x,c),mp=coverOf(g),img=x.img?esc(x.img):"",gs=gist(x);
     return `<article class="nb${isR(x)?" rd":""}" style="--cc:${catColor(c)}"><button type="button" class="nb-b" data-tc="${k}">
-      <span class="nb-im${img?"":" map"}"><img src="${img||mp}" alt="" loading="${k<4?"eager":"lazy"}" data-map="${img?mp:""}" onerror="if(this.dataset.map){this.src=this.dataset.map;this.dataset.map='';this.parentElement.classList.add('map')}">${img?"":`<em>${esc(geoName(g))}</em>`}${hot(x)?`<b class="nb-hot">${L("High impact","Fort impact","تأثير كبير")}</b>`:""}</span>
+      <span class="nb-im${img?"":" map"}"><img src="${img||mp}" alt="" decoding="async" loading="${k<4?"eager":"lazy"}" data-map="${img?mp:""}" onerror="if(this.dataset.map){this.src=this.dataset.map;this.dataset.map='';this.parentElement.classList.add('map')}">${img?"":`<em>${esc(geoName(g))}</em>`}${hot(x)?`<b class="nb-hot">${L("High impact","Fort impact","تأثير كبير")}</b>`:""}</span>
       <span class="nb-tx">${meta(x,false)}<strong>${esc(x.title)}</strong>${gs&&gs!==x.title?`<small>${esc(gs)}</small>`:""}</span></button></article>`;};
   const hcard=h=>{const c=moreOf(h),g=geoOf(h,c),mp=coverOf(g),img=h.img?esc(h.img):"",ttl=(lang!=="en"&&h.t&&h.t[lang])||h.title;
     return `<a class="nh" href="${esc(h.url)}" target="_blank" rel="noopener" style="--cc:${catColor(c)}"><span class="nh-im${img?"":" map"}"><img src="${img||mp}" alt="" loading="lazy" data-map="${img?mp:""}" onerror="if(this.dataset.map){this.src=this.dataset.map;this.dataset.map=''}"></span>
@@ -2980,9 +3015,9 @@ function deck(sec,dk,sel){
   const edges=()=>{const max=dk.scrollWidth-dk.clientWidth-2,x=Math.abs(dk.scrollLeft);const [p,n]=sec.querySelectorAll(".dk-ar");
     if(p)p.disabled=x<=2;if(n)n.disabled=x>=max;sec.classList.toggle("dk-end",x>=max);sec.classList.toggle("dk-fit",max<=2);
     const r0=dk.getBoundingClientRect();dk.querySelectorAll(sel).forEach(c=>{const r=c.getBoundingClientRect();c.classList.toggle("dk-on",r.left>=r0.left-r.width*.35&&r.right<=r0.right+r.width*.35);});};
-  const go=d=>dk.scrollBy({left:(rtl?-d:d)*step(),behavior:"smooth"});
+  const go=d=>{const st=step(),n=Math.max(1,Math.floor((dk.clientWidth+12)/st));dk.scrollBy({left:(rtl?-d:d)*st*n,behavior:"smooth"});};   // a whole screen of cards per tap
   sec.querySelectorAll(".dk-ar").forEach(b=>b.onclick=e=>{e.stopPropagation();go(+b.dataset.d);});
-  dk.addEventListener("scroll",()=>{cancelAnimationFrame(dk._r);dk._r=requestAnimationFrame(edges);},{passive:true});
+  dk.addEventListener("scroll",()=>{clearTimeout(dk._r);dk._r=setTimeout(edges,90);},{passive:true});   // work only when the scroll settles: smooth swiping
   dk.addEventListener("keydown",e=>{if(e.target!==dk)return;if(e.key==="ArrowRight"){e.preventDefault();go(rtl?-1:1);}else if(e.key==="ArrowLeft"){e.preventDefault();go(rtl?1:-1);}});
   let sx=0,sl=0,down=false;
   dk.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"||e.button)return;down=true;dk._moved=false;sx=e.clientX;sl=dk.scrollLeft;});
