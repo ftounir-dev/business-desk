@@ -1,98 +1,74 @@
 {
  "runs": [
   {
-   "at": "2026-12-27T22:20:01.763Z",
-   "mode": "rules",
+   "at": "2026-12-27T22:28:33.051Z",
+   "mode": "rules+ai",
    "findings": [
+    {
+     "id": "silver",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Silver faced headwinds over an eight-week period due to broad dollar strength, limiting the upside of the precious metal."
+    },
     {
      "id": "sunoil",
      "rule": "background not verified",
      "action": "removed",
-     "text": "Global FAO vegetable oil price indices remained elevated year-on-year, though individual oil markets diverged based on regional supply availability."
+     "text": "Global vegetable oil price indices remain elevated year-on-year, reflecting broader macroeconomic inflation across agricultural commodities."
     },
     {
-     "id": "meg_cn",
+     "id": "sunoil",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Black Sea origin prices (such as Ukrainian CPT and Moldovan FCA quotes) serve as key indicators for European and Mediterranean buyers."
+    },
+    {
+     "id": "cocoa",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Policymakers in West Africa monitor crop developments closely, adjusting farmgate prices and mid-crop timelines to manage export revenues."
+    },
+    {
+     "id": "sugar",
+     "rule": "not verified: only Nasdaq (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "India extended duty-free raw sugar imports, altering global trade flows and dampening export demand."
+    },
+    {
+     "id": "sugar",
+     "rule": "not verified: only Nasdaq (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Sugar prices settled lower in thin holiday trade as market liquidity dried up ahead of year-end."
+    },
+    {
+     "id": "sugar",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Sugar gave back some November gains but maintains a second-half recovery, supported by underlying crop balances."
+    },
+    {
+     "id": "sugar",
      "rule": "move inside the usual range",
      "action": "explained as a normal fluctuation",
-     "text": "A small move (-0.8%): no market-moving news was reported for this period."
-    },
-    {
-     "id": "sugar",
-     "rule": "sources are older than the move (over 14 days)",
-     "action": "moved to background",
-     "text": "Major trader Bunge announced plans to exit sugar trading following a prolonged global market slump."
-    },
-    {
-     "id": "sugar",
-     "rule": "not verified: only Nasdaq (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Trading activity dried up ahead of the Christmas holidays, encouraging market participants to liquidate long positions."
-    },
-    {
-     "id": "sugar",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "India extended duty-free raw sugar imports earlier in December to bolster its domestic processing supply, altering regional trade flows."
-    },
-    {
-     "id": "sugar",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A normal fluctuation: -1.6% is inside this market's usual range of about ±4.8% over this period, so no specific event is needed to explain it."
-    },
-    {
-     "id": "maize",
-     "rule": "not verified: only CMB News (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Strong ethanol plant demand maintained steady industrial buying, mitigating deeper pre-holiday losses."
-    },
-    {
-     "id": "maize",
-     "rule": "not verified: only Farm Progress (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "The USDA slashed its export outlook for US corn, driving prices down toward multi-month lows."
-    },
-    {
-     "id": "maize",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Trading volumes tapered off significantly during Christmas Eve sessions, preventing sharp directional swings across grains."
-    },
-    {
-     "id": "maize",
-     "rule": "no news cause: part of a wider move in a closely linked market",
-     "action": "added",
-     "text": "Part of a wider move: Wheat (CBOT) fell 21.8% over 3 months too; the two move together (correlation 0.67). Main verified driver: Plentiful global supply and a strong dollar pushed Chicago wheat back toward a 10-month low"
-    },
-    {
-     "id": "maize",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Part of a wider move: Wheat (CBOT) fell 21.8% over 3 months too; the two move together (correlation 0.67). Main verified driver: Plentiful global supply and a strong dollar pushed Chicago wheat back toward a 10-month low"
-    },
-    {
-     "id": "coffee",
-     "rule": "wrong direction: more supply pushes the price down",
-     "action": "relabelled up -> down",
-     "text": "Persistent dry weather across key Brazilian growing areas threatened crop yields, fueling the monthly rally."
+     "text": "A normal fluctuation: -1.0% is inside this market's usual range of about ±9.8% over this period, so no specific event is needed to explain it."
     },
     {
      "id": "coffee",
      "rule": "not verified: only Nasdaq (needs a tier-1 source or two different outlets)",
      "action": "set aside as unconfirmed",
-     "text": "Persistent dry weather across key Brazilian growing areas threatened crop yields, fueling the monthly rally."
+     "text": "Dry weather in Brazil continued to threaten crop development, supporting underlying prices."
     },
     {
      "id": "coffee",
      "rule": "not verified: only Nasdaq (needs a tier-1 source or two different outlets)",
      "action": "set aside as unconfirmed",
-     "text": "Reports of ample warehouse inventories encouraged traders to unwind long speculative bets."
+     "text": "Arabica coffee turned lower as ample inventories provided sufficient immediate supply to processors."
     },
     {
      "id": "coffee",
      "rule": "background not verified",
      "action": "removed",
-     "text": "Commodity index rebalancing in early December provided institutional buying support across benchmark arabica futures."
+     "text": "Robusta coffee reached a 3-week high as Vietnamese farmers hoarded stocks awaiting higher prices."
     },
     {
      "id": "coffee",
@@ -101,34 +77,40 @@
      "text": "A normal fluctuation: +6.1% is inside this market's usual range of about ±9.3% over this period, so no specific event is needed to explain it."
     },
     {
+     "id": "gbpusd",
+     "rule": "correlation explanation rested on an unverified source",
+     "action": "replaced by the computed figures",
+     "text": "Over 90 days it moves closely with EUR/USD (0.86)."
+    },
+    {
+     "id": "gbpusd",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "The Bank of England surprised markets by holding Bank Rate at 4.0% on 18 December by a 5-4 vote; sterling fell 0.6% to a fresh 20-month low against the dollar right after."
+    },
+    {
      "id": "usdngn",
-     "rule": "not verified: only LEADERSHIP Newspapers (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Central bank forex sales failed to absorb the overwhelming market demand."
+     "rule": "sources are older than the move (over 40 days)",
+     "action": "moved to background",
+     "text": "Central Bank of Nigeria intervenes by selling forex into the official window."
     },
     {
      "id": "usdngn",
      "rule": "not verified: only LEADERSHIP Newspapers, Nairametrics (needs a tier-1 source or two different outlets)",
      "action": "set aside as unconfirmed",
-     "text": "Year-end and election-related demand raised severe pressure on foreign exchange markets."
+     "text": "Year-end commercial demand for US dollars raises pressure despite central bank sales."
     },
     {
      "id": "usdngn",
      "rule": "no cause confirmed by reliable sources",
      "action": "flagged",
-     "text": "Up 2.8% over the month to 1,394.95 NGN per USD, up 1.3% over the week"
-    },
-    {
-     "id": "usdngn",
-     "rule": "correlation explanation rested on an unverified source",
-     "action": "replaced by the computed figures",
-     "text": "Over 90 days it moves largely independently of Brent (0.01)."
+     "text": "Up 2.8% over the past month, rising from ~1,357 to 1,395 NGN per USD"
     },
     {
      "id": "usdngn",
      "rule": "summary replaced: no reliable cause for the move",
      "action": "updated",
-     "text": "Up 2.8% over the month to 1,394.95 NGN per USD, up 1.3% over the week"
+     "text": "Up 2.8% over the past month, rising from ~1,357 to 1,395 NGN per USD"
     }
    ]
   },
