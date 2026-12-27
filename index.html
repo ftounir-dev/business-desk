@@ -2272,6 +2272,50 @@ html.nrd-open{overflow:hidden}
 .mrow.mt2 .t-hd{flex:0 0 58px!important;height:58px!important;min-height:0!important;overflow:hidden;align-items:flex-start!important}
 .mrow.mt2 .un{-webkit-line-clamp:1!important}
 .mrow.mt2 .t-hz{flex:0 0 24px!important;height:24px;overflow:hidden}
+
+/* Playbook, plain executive layout */
+#v-decide .px-hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:2px 0 14px}
+#v-decide .px-hd h2{margin:0;font-family:var(--serif,Georgia,serif);font-size:1.5rem}
+#v-decide .px-hd span{font-size:.74rem;color:var(--muted);white-space:nowrap}
+#v-decide .px-call{background:#13284a;color:#fff;border-radius:16px;padding:14px 16px 16px;margin:0 0 18px;box-shadow:var(--sh-card)}
+#v-decide .px-ct{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+#v-decide .px-call small{font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#f2c86b}
+#v-decide .px-call p{margin:0;font-size:.95rem;line-height:1.5;color:#fff}
+#v-decide .px-copy{font:inherit;font-size:.72rem;font-weight:700;color:#13284a;background:#f2c86b;border:0;border-radius:999px;padding:5px 12px;cursor:pointer}
+#v-decide .px-sec{margin:0 0 18px}
+#v-decide .px-h{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+#v-decide .px-h span{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;background:var(--sunk);color:var(--text);font-size:.7rem;letter-spacing:0}
+#v-decide .px-list,#v-decide .px-rr{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--sh-card)}
+#v-decide .px-i+.px-i,#v-decide .px-r+.px-r{border-top:1px solid var(--line)}
+#v-decide .px-i summary{list-style:none;display:grid;grid-template-columns:1fr auto;grid-template-areas:"tag fig" "head fig";gap:3px 10px;align-items:center;padding:11px 14px;cursor:pointer}
+#v-decide .px-i summary::-webkit-details-marker{display:none}
+#v-decide .px-tag{grid-area:tag;font-size:.62rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+#v-decide .px-i summary b{grid-area:head;font-size:.9rem;font-weight:650;line-height:1.3;color:var(--text)}
+#v-decide .px-i summary em{grid-area:fig;font-style:normal;font-family:var(--mono);font-size:.72rem;font-weight:700;color:var(--text);background:var(--sunk);border-radius:8px;padding:4px 7px;max-width:42vw;text-align:end;white-space:normal}
+#v-decide .px-i[open] summary{padding-bottom:4px}
+#v-decide .px-b{padding:0 14px 12px}
+#v-decide .px-b p{margin:0 0 6px;font-size:.84rem;line-height:1.5;color:var(--text)}
+#v-decide .px-b footer{font-size:.68rem;color:var(--muted);line-height:1.4}
+#v-decide .px-r{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;color:var(--text);text-decoration:none}
+#v-decide .px-rn{display:flex;flex-direction:column;gap:2px;min-width:0}
+#v-decide .px-rn b{font-size:.88rem;font-weight:650}
+#v-decide .px-rn small{font-size:.7rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis}
+#v-decide .px-rv{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:0 0 auto}
+#v-decide .px-rv strong{font-family:var(--mono);font-size:.84rem;font-variant-numeric:tabular-nums}
+#v-decide .px-rv em{font-style:normal;font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+#v-decide .px-r.r .px-rv em{color:#c2410c}
+#v-decide .px-r.a .px-rv em{color:#b7791f}
+#v-decide .px-r.e .px-rv em{color:#1d7a4c}
+#v-decide .px-r.m .px-rv em{color:#6d5bd0}
+:root[data-theme="dark"] #v-decide .px-r.r .px-rv em{color:#fb923c}
+:root[data-theme="dark"] #v-decide .px-r.e .px-rv em{color:#4ade80}
+:root[data-theme="dark"] #v-decide .px-r.m .px-rv em{color:#a78bfa}
+#v-decide .px-asof{font-size:.7rem;color:var(--muted);margin:-6px 0 14px}
+@media (min-width:720px){#v-decide .pb-body{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}#v-decide .pb-body .px-sec:first-child{grid-column:1/-1}}
+
+#v-decide .px-sec{padding:0!important;border:0!important;background:none!important}
+#v-decide .pb-body{margin-top:0!important}
+#v-decide .px-b footer{padding:0!important;margin:0!important;border:0!important;background:none!important}
 </style>
 </head>
 <body>
@@ -3201,7 +3245,7 @@ function renderDecide(){
       memo=T2.join("\n").trim();
       const COL=["#d9a441","#5aa9e6","#3fbf8f","#f0743e","#a78bfa"];
       window.__PB={take:V0.takeaway,asof:J.data_as_of||"",at:J.at};
-      html=V0.sections.map((sc,k)=>`<section class="pb-sec" style="--fc:${COL[k%COL.length]}"><div class="pb-shr"><h3 class="pb-sh"><span>${k+1}</span>${esc(sc.h)}</h3>${sc.items.length>1?dkNav():""}</div><div class="pb-cards" tabindex="0">${sc.items.map(it=>`<article class="pb-c"><header><small>${esc(it.tag)}</small>${it.fig?`<em>${esc(it.fig)}</em>`:""}</header><b>${esc(it.head||it.tag)}</b><p>${esc(it.text)}</p>${it.basis?`<footer>${esc(it.basis)}</footer>`:""}</article>`).join("")}</div></section>`).join("");
+      html=V0.sections.map((sc,k)=>`<section class="px-sec"><h3 class="px-h"><span>${k+1}</span>${esc(sc.h)}</h3><div class="px-list">${sc.items.map((it,i)=>`<details class="px-i"${k===0&&i===0?" open":""}><summary><span class="px-tag">${esc(it.tag)}</span><b>${esc(it.head||it.tag)}</b>${it.fig?`<em>${esc(it.fig)}</em>`:""}</summary><div class="px-b"><p>${esc(it.text)}</p>${it.basis?`<footer>${esc(it.basis)}</footer>`:""}</div></details>`).join("")}</div></section>`).join("");
     } }
   // ---- Risk radar: where cost pressure sits today, one light per exposure ----
   const st=(name,id,val,txt,lv)=>({name,id,val,txt,lv});
@@ -3227,12 +3271,13 @@ function renderDecide(){
   const RC=[`USD/XAF · ${L("1 month","1 mois","شهر")}`,`${L("1 month","1 mois","شهر")}`,`PET · ${L("latest week","dernière semaine","آخر أسبوع")}`,`Brent · ${L("1 month","1 mois","شهر")}`,tiao&&timp?`TIMP ${timp.value}% · TIAO ${tiao.value}%`:""];
   const IC={r:"▲",a:"!",g:"–",e:"▼",m:"⇅"},ORD={r:0,m:1,a:2,e:3,g:4};
   const RR=R.map((r,k)=>({...r,v:RV[k],c:RC[k]})).sort((a,b)=>ORD[a.lv]-ORD[b.lv]);
-  const radar=`<div class="rr"><div class="rr-h">${L("Risk radar","Radar des risques","رادار المخاطر")}<small>${L("where cost pressure sits today","où se situe la pression sur vos coûts","أين يتركز ضغط التكاليف اليوم")}</small></div><div class="rr-g">${RR.map(r=>`<${r.id?`a href="#markets" data-dcm="${r.id}"`:"div"} class="rr-t ${r.lv}"><span class="rr-ic" aria-hidden="true">${IC[r.lv]}</span><span class="rr-m"><b>${esc(r.name)}</b>${r.G&&r.G.P.length>1?`<span class="rr-cps">${r.G.P.map(p=>`<span class="rr-cp ${p.v>0.3?"up":p.v<-0.3?"dn":"fl"}">${esc(p.n)} ${p.v>0.3?"▲":p.v<-0.3?"▼":"■"}${Math.abs(p.v).toFixed(1)}%</span>`).join("")}</span><small>${esc(r.c)}</small>`:`<small>${esc(r.c)}</small>`}</span><span class="rr-v"><strong>${esc(r.v)}</strong><em>${LV[r.lv]}</em></span></${r.id?"a":"div"}>`).join("")}</div></div>`;
+  const radar=`<section class="px-sec"><h3 class="px-h px-h0">${L("Cost pressure","Pression sur les coûts","ضغط التكاليف")}</h3><div class="px-rr">${RR.map(r=>`<${r.id?`a href="#markets" data-dcm="${r.id}"`:"div"} class="px-r ${r.lv}"><span class="px-rn"><b>${esc(r.name)}</b><small>${r.G&&r.G.P.length>1?r.G.P.map(p=>`${esc(p.n)} ${pc(p.v)}`).join(" · "):esc(r.c)}</small></span><span class="px-rv"><strong>${esc(r.v)}</strong><em>${LV[r.lv]}</em></span></${r.id?"a":"div"}>`).join("")}</div></section>`;
   const PB=window.__PB||null,upd=PB&&PB.at?new Date(PB.at).toLocaleString(lang==="fr"?"fr-FR":"en-GB",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"";
-  el.innerHTML=`<header class="pb-hd"><h2>${L("Playbook","Plan d'action","خطة العمل")}</h2><p>${L("What to buy, hold, negotiate and watch: procurement and finance calls from today's markets.","Quoi acheter, attendre, négocier et surveiller : les décisions achats et finance à partir des marchés du jour.","ماذا نشتري وننتظر ونفاوض ونراقب: قرارات المشتريات والمالية من أسواق اليوم.")}</p>${upd?`<span class="pb-up">${L("Updated","Mis à jour","تحديث")} ${esc(upd)}${PB.asof?` · ${L("data","données","البيانات")}: ${esc(PB.asof)}`:""}</span>`:""}</header>
-  ${PB&&PB.take?`<div class="pb-call"><small>${L("The call this week","La décision de la semaine","قرار هذا الأسبوع")}</small><p>${esc(PB.take)}</p><button type="button" id="mm-copy" class="pb-copy">${L("Copy for WhatsApp","Copier pour WhatsApp","نسخ لواتساب")}</button></div>`:""}
-  ${radar}
+  el.innerHTML=`<header class="px-hd"><h2>${L("Playbook","Plan d'action","خطة العمل")}</h2>${upd?`<span>${esc(upd)}</span>`:""}</header>
+  ${PB&&PB.take?`<div class="px-call"><div class="px-ct"><small>${L("The call this week","La décision de la semaine","قرار هذا الأسبوع")}</small><button type="button" id="mm-copy" class="px-copy">${L("Copy","Copier","نسخ")}</button></div><p>${esc(PB.take)}</p></div>`:""}
   <div class="pb-body">${html}</div>
+  ${radar}
+  ${PB&&PB.asof?`<p class="px-asof">${L("Data","Données","البيانات")}: ${esc(PB.asof)}</p>`:""}
   <details class="mm-tools" ${store.get("mm_tools",false)?"open":""}><summary>${L("Converter: XAF · EUR · USD","Convertisseur : XAF · EUR · USD","المحوّل: فرنك · يورو · دولار")}</summary>
   <div class="dc-cv"><input type="number" id="cv-a" inputmode="decimal" value="${store.get("cv_a",1000000)}"><select id="cv-c">${["XAF","EUR","USD"].map(c=>`<option ${store.get("cv_c","XAF")===c?"selected":""}>${c}</option>`).join("")}</select><div id="cv-o"></div></div></details>`;
 
