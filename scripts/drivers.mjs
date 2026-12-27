@@ -24,6 +24,13 @@ const DQ = {
   palmoil: ["palm oil prices"], sunoil: ["sunflower oil prices"], soyoil: ["soybean oil prices"],
   pta_cn: ["PTA futures China purified terephthalic acid prices", "PTA is the main raw material of PET (0.859 t per t of PET)"], meg_cn: ["MEG ethylene glycol prices China futures", "MEG is the second raw material of PET (0.335 t per t of PET)"], px_cn: ["paraxylene PX prices Asia", "Paraxylene is the feedstock of PTA, made from crude oil"],
   pet_cn: ["PET resin prices China OR paraxylene OR \"polyester chips\""], pet_fea: ["PET resin prices Asia OR \"bottle grade PET\""], pet_eu: ["PET resin prices Europe"],
+  sugar: ["sugar prices raw sugar futures", "ICE No.11 raw sugar, converted to USD per tonne; the main sweetener cost for soft drinks and juices"],
+  wheat: ["wheat prices futures"], maize: ["corn prices futures maize", "maize also drives glucose syrup and HFCS costs"],
+  coffee: ["coffee prices arabica futures"], ojuice: ["orange juice futures prices FCOJ", "frozen concentrated orange juice, a benchmark for juice concentrate costs"],
+  natgas: ["natural gas prices Henry Hub"], diesel: ["diesel prices heating oil futures ULSD", "NY Harbor ULSD, the benchmark for diesel and gasoil; drives trucking and generator costs"],
+  alu: ["aluminium prices LME OR aluminum price", "aluminium is the raw material of beverage cans"], copper: ["copper prices"],
+  usdcny: ["yuan dollar exchange rate PBOC", "a weaker yuan (higher USD/CNY) makes Chinese goods cheaper in dollars"],
+  gbpusd: ["pound sterling dollar exchange rate Bank of England"], usdngn: ["naira dollar exchange rate CBN Nigeria", "Nigeria is CEMAC's large neighbour; naira swings move cross-border trade and smuggling flows"],
   "s:beac": ["BEAC taux directeur OR \"politique monétaire\" BEAC", "BEAC policy rate (TIAO), set by the BEAC Monetary Policy Committee", "fr", "CM"],
   "s:beac_timp": ["BEAC marché monétaire OR liquidité banques CEMAC", "CEMAC interbank rate, follows BEAC liquidity operations", "fr", "CM"],
   "s:beac_fpm": ["BEAC facilité de prêt marginal OR taux BEAC", "BEAC marginal lending facility rate", "fr", "CM"],
@@ -68,7 +75,7 @@ function corr(a, b, days = 90) {
   const chg = (S, k0, k1) => (S.get(k1) / S.get(k0) - 1) * 100, k30 = d[Math.max(0, d.length - 22)], kl = d[d.length - 1];
   return { r: +r.toFixed(2), n: ra.length, m1a: +chg(A, k30, kl).toFixed(1), m1b: +chg(Bm, k30, kl).toFixed(1) };
 }
-const PEERS = { sunoil: ["palmoil", "soyoil", "brent"], palmoil: ["soyoil", "sunoil", "brent"], soyoil: ["palmoil", "sunoil", "brent"], brent: ["wti", "eurusd"], wti: ["brent"],
+const PEERS = { sugar: ["maize", "brent"], wheat: ["maize"], maize: ["wheat", "soyoil"], coffee: ["cocoa"], ojuice: ["sugar"], natgas: ["brent"], diesel: ["brent", "wti"], alu: ["copper", "brent"], copper: ["alu"], usdcny: ["eurusd"], gbpusd: ["eurusd"], usdngn: ["brent"], sunoil: ["palmoil", "soyoil", "brent"], palmoil: ["soyoil", "sunoil", "brent"], soyoil: ["palmoil", "sunoil", "brent"], brent: ["wti", "eurusd"], wti: ["brent"],
   gold: ["eurusd", "silver"], silver: ["gold"], eurusd: ["gold", "brent"], usdxaf: ["eurusd"], cocoa: ["eurusd"], pet_cn: ["brent"], pet_fea: ["brent", "pet_cn"], pet_eu: ["brent", "eurusd"] };
 const CORR = {}; for (const id of ids) { const L = (PEERS[id] || []).filter(x => item(B, x)).map(x => { const c = corr(id, x); return c && { peer: x, name: item(B, x).name, ...c }; }).filter(Boolean); if (L.length) CORR[id] = L; }
 const corrText = id => (CORR[id] || []).map(c => `${c.name}: correlation of daily moves ${c.r} over ${c.n} days; last month this item ${c.m1a > 0 ? "+" : ""}${c.m1a}% vs ${c.m1b > 0 ? "+" : ""}${c.m1b}%`).join("\n");
