@@ -1,17 +1,26 @@
 {
- "at": "2026-12-27T20:36:50.065Z",
- "ok": true,
+ "at": "2026-12-27T22:20:11.230Z",
+ "ok": false,
  "counts": {
-  "high": 0,
+  "high": 1,
   "medium": 3,
-  "low": 2
+  "low": 4
  },
  "issues": [
+  {
+   "sev": "high",
+   "where": "news:official",
+   "what": "only 0 stories in the last 168 h",
+   "fix": "widen the section's queries in config.json",
+   "level": "high",
+   "key": "news:official",
+   "text": "only 0 stories in the last 168 h"
+  },
   {
    "sev": "medium",
    "where": "pet_fea",
    "what": "price is 12 days old (2026-12-16)",
-   "fix": "check the source",
+   "fix": "source failed; last value carried",
    "level": "medium",
    "key": "pet_fea",
    "text": "price is 12 days old (2026-12-16)"
@@ -41,6 +50,24 @@
    "fix": "fills as daily prices accumulate",
    "level": "low",
    "key": "pet_cn",
+   "text": "no 1-month history yet"
+  },
+  {
+   "sev": "low",
+   "where": "pta_cn",
+   "what": "no 1-month history yet",
+   "fix": "fills as daily prices accumulate",
+   "level": "low",
+   "key": "pta_cn",
+   "text": "no 1-month history yet"
+  },
+  {
+   "sev": "low",
+   "where": "meg_cn",
+   "what": "no 1-month history yet",
+   "fix": "fills as daily prices accumulate",
+   "level": "low",
+   "key": "meg_cn",
    "text": "no 1-month history yet"
   },
   {

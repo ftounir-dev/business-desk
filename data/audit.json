@@ -1,6 +1,138 @@
 {
  "runs": [
   {
+   "at": "2026-12-27T22:20:01.763Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "sunoil",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Global FAO vegetable oil price indices remained elevated year-on-year, though individual oil markets diverged based on regional supply availability."
+    },
+    {
+     "id": "meg_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (-0.8%): no market-moving news was reported for this period."
+    },
+    {
+     "id": "sugar",
+     "rule": "sources are older than the move (over 14 days)",
+     "action": "moved to background",
+     "text": "Major trader Bunge announced plans to exit sugar trading following a prolonged global market slump."
+    },
+    {
+     "id": "sugar",
+     "rule": "not verified: only Nasdaq (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Trading activity dried up ahead of the Christmas holidays, encouraging market participants to liquidate long positions."
+    },
+    {
+     "id": "sugar",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "India extended duty-free raw sugar imports earlier in December to bolster its domestic processing supply, altering regional trade flows."
+    },
+    {
+     "id": "sugar",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: -1.6% is inside this market's usual range of about ±4.8% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "maize",
+     "rule": "not verified: only CMB News (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Strong ethanol plant demand maintained steady industrial buying, mitigating deeper pre-holiday losses."
+    },
+    {
+     "id": "maize",
+     "rule": "not verified: only Farm Progress (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "The USDA slashed its export outlook for US corn, driving prices down toward multi-month lows."
+    },
+    {
+     "id": "maize",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Trading volumes tapered off significantly during Christmas Eve sessions, preventing sharp directional swings across grains."
+    },
+    {
+     "id": "maize",
+     "rule": "no news cause: part of a wider move in a closely linked market",
+     "action": "added",
+     "text": "Part of a wider move: Wheat (CBOT) fell 21.8% over 3 months too; the two move together (correlation 0.67). Main verified driver: Plentiful global supply and a strong dollar pushed Chicago wheat back toward a 10-month low"
+    },
+    {
+     "id": "maize",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Part of a wider move: Wheat (CBOT) fell 21.8% over 3 months too; the two move together (correlation 0.67). Main verified driver: Plentiful global supply and a strong dollar pushed Chicago wheat back toward a 10-month low"
+    },
+    {
+     "id": "coffee",
+     "rule": "wrong direction: more supply pushes the price down",
+     "action": "relabelled up -> down",
+     "text": "Persistent dry weather across key Brazilian growing areas threatened crop yields, fueling the monthly rally."
+    },
+    {
+     "id": "coffee",
+     "rule": "not verified: only Nasdaq (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Persistent dry weather across key Brazilian growing areas threatened crop yields, fueling the monthly rally."
+    },
+    {
+     "id": "coffee",
+     "rule": "not verified: only Nasdaq (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Reports of ample warehouse inventories encouraged traders to unwind long speculative bets."
+    },
+    {
+     "id": "coffee",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Commodity index rebalancing in early December provided institutional buying support across benchmark arabica futures."
+    },
+    {
+     "id": "coffee",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: +6.1% is inside this market's usual range of about ±9.3% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "usdngn",
+     "rule": "not verified: only LEADERSHIP Newspapers (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Central bank forex sales failed to absorb the overwhelming market demand."
+    },
+    {
+     "id": "usdngn",
+     "rule": "not verified: only LEADERSHIP Newspapers, Nairametrics (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Year-end and election-related demand raised severe pressure on foreign exchange markets."
+    },
+    {
+     "id": "usdngn",
+     "rule": "no cause confirmed by reliable sources",
+     "action": "flagged",
+     "text": "Up 2.8% over the month to 1,394.95 NGN per USD, up 1.3% over the week"
+    },
+    {
+     "id": "usdngn",
+     "rule": "correlation explanation rested on an unverified source",
+     "action": "replaced by the computed figures",
+     "text": "Over 90 days it moves largely independently of Brent (0.01)."
+    },
+    {
+     "id": "usdngn",
+     "rule": "summary replaced: no reliable cause for the move",
+     "action": "updated",
+     "text": "Up 2.8% over the month to 1,394.95 NGN per USD, up 1.3% over the week"
+    }
+   ]
+  },
+  {
    "at": "2026-12-27T20:36:17.937Z",
    "mode": "rules+ai",
    "findings": [
@@ -4838,78 +4970,6 @@
      "action": "updated",
      "text": "Down 15.6% over 3 months, from ~4,321 to 3,646.70 USD/oz"
     },
-    {
-     "id": "silver",
-     "rule": "not a cause (describes the price or its consequence)",
-     "action": "removed",
-     "text": "Declining silver prices led miners to lower high-silver lead concentrate pricing coefficients."
-    },
-    {
-     "id": "silver",
-     "rule": "not a cause (describes the price or its consequence)",
-     "action": "removed",
-     "text": "Prices fell significantly over the 3-month and 1-year horizons despite a persistent sixth straight annual supply deficit."
-    },
-    {
-     "id": "silver",
-     "rule": "no sourced cause explains the fall",
-     "action": "flagged",
-     "text": "Down 34% over 3 months, from about 64 to 42.42"
-    },
-    {
-     "id": "silver",
-     "rule": "summary replaced: no reliable cause for the move",
-     "action": "updated",
-     "text": "Down 34% over 3 months, from about 64 to 42.42"
-    },
-    {
-     "id": "cocoa",
-     "rule": "wrong direction: more supply pushes the price down",
-     "action": "relabelled up -> down",
-     "text": "Higher Nigerian cocoa exports provided mixed supply signals, though overall market tightness kept prices elevated."
-    },
-    {
-     "id": "cocoa",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "West African weather concerns and risks pushed prices higher, impacting chocolate manufacturing costs."
-    },
-    {
-     "id": "palmoil",
-     "rule": "contradicts our data on Brent (1 month -0.7%, 3 months -13%)",
-     "action": "removed",
-     "text": "Prices rose due to stronger crude oil markets and firm export demand."
-    },
-    {
-     "id": "palmoil",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Anticipated higher biodiesel demand in Indonesia tightened supplies and supported prices looking toward 2027."
-    },
-    {
-     "id": "sunoil",
-     "rule": "not a cause (describes the price or its consequence)",
-     "action": "removed",
-     "text": "Rising palm and soybean oil prices failed to support sunflower oil prices, leaving them lagging."
-    },
-    {
-     "id": "sunoil",
-     "rule": "causes pulling against the fall outweighed those behind it",
-     "action": "re-weighted 60/40",
-     "text": "Down 7% over a month, from about 1,502 to 1,396.9 USD/t"
-    },
-    {
-     "id": "sunoil",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Trade flows shifted as Argentina replaced the Black Sea region as India's top sunflower oil supplier."
-    }
-   ]
-  },
-  {
-   "at": "2026-12-25T19:49:36.348Z",
-   "mode": "rules",
-   "findings": [
     {
      "id": "silver",
      "rule": "not a cause (describes the price or its consequence)",
