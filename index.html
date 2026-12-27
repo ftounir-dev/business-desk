@@ -1787,18 +1787,18 @@ html.mkv-lock,html.mkv-lock body{overflow:hidden}
 #v-decide .pb-sh span{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:.8rem;font-weight:800;color:#111;background:var(--fc)}
 #v-decide .pb-shr{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}
 #v-decide .pb-shr .pb-sh{margin:0}
-#v-decide .pb-nav{display:flex;gap:6px;flex:none}
-#v-decide .pb-ar{width:38px;height:38px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:1.4rem;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 3px;transition:opacity .2s,background .2s}
-#v-decide .pb-ar:hover:not(:disabled){background:color-mix(in srgb,var(--fc) 20%,var(--surface))}
-#v-decide .pb-ar:disabled{opacity:.3;cursor:default}
+.dk-nav{display:flex;gap:6px;flex:none}
+.dk-ar{width:38px;height:38px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:1.4rem;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 3px;transition:opacity .2s,background .2s}
+.dk-ar:hover:not(:disabled){background:color-mix(in srgb,var(--fc,#d9a441) 20%,var(--surface))}
+.dk-ar:disabled{opacity:.3;cursor:default}
 #v-decide .pb-cards{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:2px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 2px 8px;margin:0 -2px;outline:none;cursor:grab;mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
-#v-decide .pb-end .pb-cards{mask-image:none;-webkit-mask-image:none}
+#v-decide .dk-end .pb-cards,#v-decide .dk-fit .pb-cards{mask-image:none;-webkit-mask-image:none}
 [dir=rtl] #v-decide .pb-cards{mask-image:linear-gradient(270deg,#000 calc(100% - 36px),transparent);-webkit-mask-image:linear-gradient(270deg,#000 calc(100% - 36px),transparent)}
-[dir=rtl] #v-decide .pb-end .pb-cards{mask-image:none;-webkit-mask-image:none}
+[dir=rtl] #v-decide .dk-end .pb-cards,#v-decide .dk-fit .pb-cards{mask-image:none;-webkit-mask-image:none}
 #v-decide .pb-cards::-webkit-scrollbar{display:none}
 #v-decide .pb-cards.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
 #v-decide .pb-cards>.pb-c{flex:0 0 84%;scroll-snap-align:start;scroll-snap-stop:always;transition:transform .25s,box-shadow .25s,opacity .25s;opacity:.72;transform:scale(.97)}
-#v-decide .pb-cards>.pb-c.on{opacity:1;transform:none;box-shadow:0 8px 24px color-mix(in srgb,var(--fc) 22%,transparent)}
+#v-decide .pb-cards>.pb-c.dk-on{opacity:1;transform:none;box-shadow:0 8px 24px color-mix(in srgb,var(--fc) 22%,transparent)}
 #v-decide .pb-cards>.pb-c:only-child{flex-basis:100%;opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){#v-decide .pb-cards>.pb-c{transition:none}}
 #v-decide .pb-c{padding:16px 18px 14px;border-radius:18px;border:1px solid var(--line);border-top:4px solid var(--fc);background:linear-gradient(160deg,color-mix(in srgb,var(--fc) 9%,var(--surface)),var(--surface) 55%);display:flex;flex-direction:column;gap:8px;min-height:0}
@@ -1887,6 +1887,21 @@ html.mkv-lock,html.mkv-lock body{overflow:hidden}
   .nc-ty small{position:relative;z-index:1;margin-top:4px;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.75)}
 }
 @media (min-width:1024px){.tc.nc.hero.im .nc-ph{height:380px}.tc.nc.hero.im h3{font-size:2rem}}
+
+/* Markets: each group is a swipe row of tiles */
+#mk .mgroup .mg-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+#mk .mgroup .mg-hd>h3{margin:0!important;padding:0!important;border:0!important}
+#mk .mgroup .mlist{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:2px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 2px 10px!important;margin:0 -2px;outline:none;grid-template-columns:none!important;mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent);-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent)}
+[dir=rtl] #mk .mgroup .mlist{mask-image:linear-gradient(270deg,#000 calc(100% - 32px),transparent);-webkit-mask-image:linear-gradient(270deg,#000 calc(100% - 32px),transparent)}
+#mk .mgroup.dk-end .mlist,#mk .mgroup.dk-fit .mlist{mask-image:none;-webkit-mask-image:none}
+#mk .mgroup .mlist::-webkit-scrollbar{display:none}
+#mk .mgroup .mlist.drag{scroll-snap-type:none;cursor:grabbing;user-select:none}
+#mk .mgroup .mlist>.mrow{flex:0 0 min(80%,330px)!important;width:auto!important;max-width:none!important;scroll-snap-align:start;margin:0!important;transition:border-color .2s,transform .25s,box-shadow .25s,opacity .25s}
+#mk .mgroup .mlist>.mrow:not(.dk-on){opacity:.7}
+#mk .mgroup .mlist>.mrow:only-child{flex-basis:100%}
+#mk .mgroup.dk-fit .dk-nav{display:none}
+@media (pointer:fine){#mk .mgroup .mlist{cursor:grab}}
+@media (prefers-reduced-motion:reduce){#mk .mgroup .mlist>.mrow{transition:none}}
 </style>
 </head>
 <body>
@@ -2667,29 +2682,33 @@ function rdBurst(){const el=document.createElement("div");el.className="rx-burst
   document.body.appendChild(el);setTimeout(()=>el.remove(),1400);try{navigator.vibrate&&navigator.vibrate(20);}catch(e){}}
 
 // ---------- Decide: the actions from every market in one place, what the moves cost ITE, and a converter ----------
-/* Playbook: each section is a deck of cards you swipe left and right (finger, trackpad, mouse drag, arrows, keyboard) */
-function pbDecks(root){
+/* Swipe decks: a row of cards you move left and right (finger, trackpad, mouse drag, ‹ › buttons, keyboard), right-to-left in Arabic */
+function deck(sec,dk,sel){
+  if(!dk||dk._deck)return;dk._deck=1;
   const rtl=document.documentElement.dir==="rtl";
-  root.querySelectorAll(".pb-sec").forEach(sec=>{
-    const dk=sec.querySelector(".pb-cards");if(!dk)return;
-    const step=()=>{const c=dk.querySelector(".pb-c");return c?c.getBoundingClientRect().width+12:dk.clientWidth*.85;};
-    const edges=()=>{const max=dk.scrollWidth-dk.clientWidth-2,x=Math.abs(dk.scrollLeft);const [p,n]=sec.querySelectorAll(".pb-ar");
-      if(p)p.disabled=x<=2;if(n)n.disabled=x>=max;sec.classList.toggle("pb-end",x>=max);sec.classList.toggle("pb-start",x<=2);
-      const mid=dk.getBoundingClientRect().left+dk.clientWidth/2;dk.querySelectorAll(".pb-c").forEach(c=>{const r=c.getBoundingClientRect();c.classList.toggle("on",Math.abs(r.left+r.width/2-mid)<r.width*.6);});};
-    const go=d=>dk.scrollBy({left:(rtl?-d:d)*step(),behavior:"smooth"});
-    sec.querySelectorAll(".pb-ar").forEach(b=>b.onclick=()=>go(+b.dataset.d));
-    dk.addEventListener("scroll",()=>{cancelAnimationFrame(dk._r);dk._r=requestAnimationFrame(edges);},{passive:true});
-    dk.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();go(rtl?-1:1);}else if(e.key==="ArrowLeft"){e.preventDefault();go(rtl?1:-1);}});
-    dk.querySelectorAll(".pb-c").forEach(c=>c.addEventListener("click",()=>{if(dk._moved)return;c.scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"});}));
-    // mouse drag on the laptop
-    let sx=0,sl=0,down=false;
-    dk.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse")return;down=true;dk._moved=false;sx=e.clientX;sl=dk.scrollLeft;dk.classList.add("drag");});
-    window.addEventListener("pointermove",e=>{if(!down)return;const dx=e.clientX-sx;if(Math.abs(dx)>4)dk._moved=true;dk.scrollLeft=sl-dx;});
-    window.addEventListener("pointerup",()=>{if(!down)return;down=false;dk.classList.remove("drag");const s0=step();dk.scrollTo({left:Math.round(dk.scrollLeft/s0)*s0,behavior:"smooth"});setTimeout(()=>dk._moved=false,50);});
-    edges();
-  });
-  // once per session, the first deck slides a little to show that the cards move
-  try{if(!sessionStorage.getItem("pb_nudge")){const d=root.querySelector(".pb-cards");if(d&&d.scrollWidth>d.clientWidth+20){sessionStorage.setItem("pb_nudge","1");setTimeout(()=>{d.scrollBy({left:(rtl?-1:1)*70,behavior:"smooth"});setTimeout(()=>d.scrollTo({left:0,behavior:"smooth"}),650);},700);}}}catch(e){}
+  const step=()=>{const c=dk.querySelector(sel);return c?c.getBoundingClientRect().width+12:dk.clientWidth*.85;};
+  const edges=()=>{const max=dk.scrollWidth-dk.clientWidth-2,x=Math.abs(dk.scrollLeft);const [p,n]=sec.querySelectorAll(".dk-ar");
+    if(p)p.disabled=x<=2;if(n)n.disabled=x>=max;sec.classList.toggle("dk-end",x>=max);sec.classList.toggle("dk-fit",max<=2);
+    const r0=dk.getBoundingClientRect();dk.querySelectorAll(sel).forEach(c=>{const r=c.getBoundingClientRect();c.classList.toggle("dk-on",r.left>=r0.left-r.width*.35&&r.right<=r0.right+r.width*.35);});};
+  const go=d=>dk.scrollBy({left:(rtl?-d:d)*step(),behavior:"smooth"});
+  sec.querySelectorAll(".dk-ar").forEach(b=>b.onclick=e=>{e.stopPropagation();go(+b.dataset.d);});
+  dk.addEventListener("scroll",()=>{cancelAnimationFrame(dk._r);dk._r=requestAnimationFrame(edges);},{passive:true});
+  dk.addEventListener("keydown",e=>{if(e.target!==dk)return;if(e.key==="ArrowRight"){e.preventDefault();go(rtl?-1:1);}else if(e.key==="ArrowLeft"){e.preventDefault();go(rtl?1:-1);}});
+  let sx=0,sl=0,down=false;
+  dk.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"||e.button)return;down=true;dk._moved=false;sx=e.clientX;sl=dk.scrollLeft;});
+  window.addEventListener("pointermove",e=>{if(!down)return;const dx=e.clientX-sx;if(Math.abs(dx)>5){dk._moved=true;dk.classList.add("drag");}if(dk._moved)dk.scrollLeft=sl-dx;});
+  window.addEventListener("pointerup",()=>{if(!down)return;down=false;if(dk._moved){dk.classList.remove("drag");const s0=step();dk.scrollTo({left:Math.round(dk.scrollLeft/s0)*s0,behavior:"smooth"});}setTimeout(()=>dk._moved=false,60);});
+  dk.addEventListener("click",e=>{if(dk._moved){e.stopPropagation();e.preventDefault();}},true);   // a drag is not a tap
+  addEventListener("resize",edges,{passive:true});
+  edges();
+}
+const dkNav=()=>`<div class="dk-nav"><button type="button" class="dk-ar" data-d="-1" aria-label="${lang==="fr"?"Précédent":lang==="ar"?"السابق":"Previous"}">${lang==="ar"?"›":"‹"}</button><button type="button" class="dk-ar" data-d="1" aria-label="${lang==="fr"?"Suivant":lang==="ar"?"التالي":"Next"}">${lang==="ar"?"‹":"›"}</button></div>`;
+const dkNudge=(d,key)=>{try{if(!sessionStorage.getItem(key)&&d&&d.scrollWidth>d.clientWidth+20){sessionStorage.setItem(key,"1");const rtl=document.documentElement.dir==="rtl";setTimeout(()=>{d.scrollBy({left:(rtl?-1:1)*70,behavior:"smooth"});setTimeout(()=>d.scrollTo({left:0,behavior:"smooth"}),650);},700);}}catch(e){}};
+function pbDecks(root){
+  root.querySelectorAll(".pb-sec").forEach(sec=>{const dk=sec.querySelector(".pb-cards");if(!dk)return;
+    dk.querySelectorAll(".pb-c").forEach(c=>c.addEventListener("click",()=>{if(!dk._moved)c.scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"});}));
+    deck(sec,dk,".pb-c");});
+  dkNudge(root.querySelector(".pb-cards"),"pb_nudge");
 }
 function renderDecide(){
   const el=$("#dc");if(!el||!B)return;
@@ -2742,7 +2761,7 @@ function renderDecide(){
       memo=T2.join("\n").trim();
       const COL=["#d9a441","#5aa9e6","#3fbf8f","#f0743e","#a78bfa"];
       window.__PB={take:V0.takeaway,asof:J.data_as_of||"",at:J.at};
-      html=V0.sections.map((sc,k)=>`<section class="pb-sec" style="--fc:${COL[k%COL.length]}"><div class="pb-shr"><h3 class="pb-sh"><span>${k+1}</span>${esc(sc.h)}</h3>${sc.items.length>1?`<div class="pb-nav"><button type="button" class="pb-ar" data-d="-1" aria-label="${L("Previous","Précédent","السابق")}">‹</button><button type="button" class="pb-ar" data-d="1" aria-label="${L("Next","Suivant","التالي")}">›</button></div>`:""}</div><div class="pb-cards" tabindex="0">${sc.items.map(it=>`<article class="pb-c"><header><small>${esc(it.tag)}</small>${it.fig?`<em>${esc(it.fig)}</em>`:""}</header><b>${esc(it.head||it.tag)}</b><p>${esc(it.text)}</p>${it.basis?`<footer>${esc(it.basis)}</footer>`:""}</article>`).join("")}</div></section>`).join("");
+      html=V0.sections.map((sc,k)=>`<section class="pb-sec" style="--fc:${COL[k%COL.length]}"><div class="pb-shr"><h3 class="pb-sh"><span>${k+1}</span>${esc(sc.h)}</h3>${sc.items.length>1?dkNav():""}</div><div class="pb-cards" tabindex="0">${sc.items.map(it=>`<article class="pb-c"><header><small>${esc(it.tag)}</small>${it.fig?`<em>${esc(it.fig)}</em>`:""}</header><b>${esc(it.head||it.tag)}</b><p>${esc(it.text)}</p>${it.basis?`<footer>${esc(it.basis)}</footer>`:""}</article>`).join("")}</div></section>`).join("");
     } }
   // ---- Risk radar: where cost pressure sits today, one light per exposure ----
   const st=(name,id,val,txt,lv)=>({name,id,val,txt,lv});
@@ -3057,7 +3076,7 @@ function renderMarkets(){
   const rows=[...B.markets,...st].map(m=>m.drivers?{...m,drivers:locD(m.drivers)}:m);
   window.__mkDet="";
   $("#mk").innerHTML=GROUPS.map(g=>{const list=rows.filter(m=>(m.group||"commod")===g);if(!list.length)return"";
-    return`<div class="mgroup" id="mkg-${g}" style="--gi:${GROUPS.indexOf(g)}"><h3><span class="gic">${MK_IC[g]||"•"}</span>${t("g_"+g)}</h3><div class="mlist">${list.map(m=>{const e=effect(m);
+    return`<div class="mgroup" id="mkg-${g}" style="--gi:${GROUPS.indexOf(g)}"><div class="mg-hd"><h3><span class="gic">${MK_IC[g]||"•"}</span>${t("g_"+g)}</h3>${list.length>1?dkNav():""}</div><div class="mlist" tabindex="0">${list.map(m=>{const e=effect(m);
       const nosp=m.static||!(m.series&&m.series.length>1);const row=tile(m,e);
       const det=open===(m.key||m.id)?`<div class="detail">${m.computed&&m.local?`<p class="mkv-mg">${esc(marginTxt(m))}</p>`:""}${mkExplain(m)}${m.static?(m.grade?`<dl class="mdl"><dt>${lang==="fr"?"Produit":lang==="ar"?"المنتج":"Product"}</dt><dd>${esc(m.grade)}</dd><dt>${lang==="fr"?"Région":lang==="ar"?"المنطقة":"Region"}</dt><dd>${esc(m.region||"")}</dd><dt>${lang==="fr"?"Prix":lang==="ar"?"السعر":"Price"}</dt><dd>${m.low?fmt(m.low,0)+"–"+fmt(m.high,0)+" ":""}${esc(m.unit)}${m.currency?" ("+esc(m.currency)+")":""}</dd><dt>${lang==="fr"?"Base":lang==="ar"?"الأساس":"Basis"}</dt><dd>${esc(m.basis||"")}</dd><dt>${lang==="fr"?"Période":lang==="ar"?"الفترة":"Period"}</dt><dd>${esc(m.period||"")}</dd></dl>`:"")+esc(m.note||"")+(m.url?` · <a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.source)} ↗</a>`:""):(!m.drivers&&m.why&&m.why.url?`<div class="mnews">${lang==="fr"?"Dans l'actualité":lang==="ar"?"في الأخبار":"In the news"}: <a href="${esc(m.why.url)}" target="_blank" rel="noopener">${esc(m.why[lang]||m.why.en)} ↗</a></div>`:"")+(!m.drivers&&m.series&&m.series.length>1?`<div>${t("chart")}</div>${spark(m.series,e,600,90).replace("<svg",'<svg style="width:100%;height:90px"')}`:"")+`
         <div class="share" style="padding:0"><button class="btn" type="button" data-alert="${m.id}">${alerts[m.id]?`${t("alert")} ${alerts[m.id].dir==="above"?">":"<"} ${fmt(alerts[m.id].v,m.dp)}`:t("setalert")}</button>${m.url?`<a class="btn" href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.source)} ↗</a>`:""}</div>`}</div>`:"";
@@ -3076,6 +3095,8 @@ function renderMarkets(){
   document.querySelectorAll("[data-alert]").forEach(b=>b.onclick=e=>{e.stopPropagation();openSheet(b.dataset.alert);});
   bindQuotes();
   mkViewer();
+  document.querySelectorAll("#mk .mgroup").forEach(g=>deck(g,g.querySelector(".mlist"),".mrow"));
+  dkNudge(document.querySelector("#mk .mlist"),"mk_nudge");
 }
 
 /* The move line ("Up 2.6% over a month, from ~A to B") is rebuilt from today's figures every time the data loads,
