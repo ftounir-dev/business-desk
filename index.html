@@ -9,161 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Business Desk">
-<style>html{background:#f4f6f6}@media (prefers-color-scheme:dark){html{background:#0c1418}}#splash{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:inherit;transition:opacity .35s ease,visibility .35s}#splash img{width:84px;height:84px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.35)}#splash b{font:700 1.5rem/1 Georgia,serif;color:#d9a441;letter-spacing:.01em}html.ready #splash,html.splash-off #splash{opacity:0;visibility:hidden;pointer-events:none}
-/* Risk radar: a group whose parts move in different directions is "Mixed", each part shows its own move */
-#v-decide .rr-t.m{--c:#8b5cf6}
-#v-decide .rr-cps{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0 1px}
-#v-decide .rr-cp{font-family:var(--mono);font-size:.68rem;font-weight:700;padding:2px 7px;border-radius:999px;white-space:nowrap;background:var(--sunk)}
-#v-decide .rr-cp.up{color:var(--pressure);background:color-mix(in srgb,var(--pressure) 14%,transparent)}
-#v-decide .rr-cp.dn{color:var(--relief);background:color-mix(in srgb,var(--relief) 14%,transparent)}
-#v-decide .rr-cp.fl{color:var(--muted)}
-#v-decide .rr-t.m .rr-v strong{font-size:.92rem}
-
-/* ===== Today, redesigned: hero, a swipe deck for the briefing, swipe rows per section, a reading sheet ===== */
-.nd-sec{margin:14px 0 2px;padding:0!important;min-width:0;max-width:100%;border:0!important;background:none!important}
-#sixty,#stories,#v-today>*{min-width:0;max-width:100%}
-.nd-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}
-.nd-hd h4{display:flex;align-items:center;gap:8px;margin:0;font-family:var(--display);font-size:1.25rem;font-weight:700;letter-spacing:-.01em;color:var(--text)}
-.nd-hd h4 span{font-size:1.05rem}
-.nd-hd h4 em{font-style:normal;font-family:var(--body);font-size:.7rem;font-weight:800;color:var(--muted);background:var(--sunk);padding:2px 8px;border-radius:999px}
-.nd-sec:not(.nd-brief) .nd-hd h4{font-size:1.05rem;padding-inline-start:10px;border-inline-start:4px solid var(--cc)}
-.nd-row{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:2px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 2px 12px;margin:0 -2px;outline:none;mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
-[dir=rtl] .nd-row{mask-image:linear-gradient(270deg,#000 calc(100% - 28px),transparent);-webkit-mask-image:linear-gradient(270deg,#000 calc(100% - 28px),transparent)}
-.nd-sec.dk-end .nd-row,.nd-sec.dk-fit .nd-row{mask-image:none;-webkit-mask-image:none}
-.nd-sec.dk-fit .dk-nav{display:none}
-.nd-row::-webkit-scrollbar{display:none}
-.nd-row.drag{scroll-snap-type:none;cursor:grabbing;user-select:none}
-@media (pointer:fine){.nd-row{cursor:grab}}
-/* briefing cards: big photo or map on top */
-.nb{flex:0 0 min(80%,320px);scroll-snap-align:start;border-radius:var(--r-card);overflow:hidden;background:var(--surface);border:1px solid var(--line);box-shadow:var(--sh-card);position:relative;transition:transform .2s var(--ease),box-shadow .2s}
-.nb::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--cc);z-index:2}
-.nb:active{transform:scale(.985)}
-.nb-b{all:unset;display:flex;flex-direction:column;width:100%;height:100%;cursor:pointer}
-.nb-im{position:relative;display:block;aspect-ratio:16/10;background:#0b0f17;overflow:hidden}
-.nb-im img{width:100%;height:100%;object-fit:cover;display:block}
-.nb-im.map img{object-position:center top}
-.nb-im.map::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,transparent 45%,color-mix(in srgb,var(--cc) 30%,rgba(6,8,12,.8)))}
-.nb-im em{position:absolute;inset-inline-start:12px;bottom:10px;z-index:1;font-style:normal;font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6)}
-.nb-hot{position:absolute;top:12px;inset-inline-start:10px;z-index:1;font-size:.62rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:#f97316;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25)}
-.nb-tx{display:flex;flex-direction:column;gap:7px;padding:12px 14px 16px;flex:1}
-.nb-tx strong{font-family:var(--display);font-size:1.12rem;line-height:1.28;font-weight:700;color:var(--text);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.nb-tx small{font-size:.86rem;line-height:1.45;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.nb.rd .nb-tx strong{color:var(--muted)}
-.nb .nc-k{font-size:.66rem}
-/* headline cards in the section rows */
-.nh{flex:0 0 min(62%,240px);scroll-snap-align:start;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:var(--surface);border:1px solid var(--line);box-shadow:var(--sh-card);text-decoration:none;color:inherit;transition:transform .2s var(--ease)}
-.nh:active{transform:scale(.98)}
-.nh-im{display:block;aspect-ratio:16/9;background:#0b0f17;overflow:hidden;position:relative}
-.nh-im img{width:100%;height:100%;object-fit:cover;display:block}
-.nh-im.map img{object-position:center top}
-.nh-tx{display:flex;flex-direction:column;gap:5px;padding:10px 12px 12px}
-.nh-k{font-size:.68rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.nh-tx b{font-size:.9rem;line-height:1.35;font-weight:700;color:var(--text);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-@media (min-width:720px){.nb{flex-basis:calc(50% - 20px)}.nh{flex-basis:calc(33.3% - 16px)}}
-@media (min-width:1100px){.nb{flex-basis:calc(33.3% - 16px)}.nh{flex-basis:calc(25% - 14px)}}
-/* the hero on phones: the photo or map at full width, text below */
-.tc.nc.hero{margin-bottom:6px}
-/* reading sheet */
-#nrd{position:fixed;inset:0;z-index:950;pointer-events:none}
-#nrd.on{pointer-events:auto}
-.nrd-bg{position:absolute;inset:0;background:rgba(0,0,0,.5);opacity:0;transition:opacity .2s}
-#nrd.on .nrd-bg{opacity:1}
-.nrd-p{position:absolute;left:50%;bottom:0;width:min(720px,100%);max-height:94vh;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);border-radius:22px 22px 0 0;transform:translate(-50%,100%);transition:transform .28s var(--ease);box-shadow:0 -10px 40px rgba(0,0,0,.3)}
-#nrd.on .nrd-p{transform:translate(-50%,0)}
-@media (min-width:900px){.nrd-p{bottom:auto;top:50%;border-radius:22px;max-height:88vh;transform:translate(-50%,-40%);opacity:0;transition:transform .25s var(--ease),opacity .2s}#nrd.on .nrd-p{transform:translate(-50%,-50%);opacity:1}}
-.nrd-x{position:absolute;top:12px;inset-inline-start:12px;z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:1.1rem;cursor:pointer;backdrop-filter:blur(6px)}
-.nrd-im{aspect-ratio:16/9;background:#0b0f17;overflow:hidden;position:relative}
-.nrd-im::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--cc);z-index:2}
-.nrd-im img{width:100%;height:100%;object-fit:cover;display:block}
-.nrd-im.map img{object-position:center top}
-.nrd-tx{padding:16px 20px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
-.nrd-tx h2{margin:0;font-family:var(--display);font-size:1.55rem;line-height:1.22;letter-spacing:-.01em}
-.nrd-g{margin:0;font-size:1rem;font-weight:600;color:var(--text);line-height:1.45}
-.nrd-d{margin:0;font-size:.97rem;line-height:1.65;color:var(--text);opacity:.88}
-.nrd-w{padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--gold) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--gold) 35%,var(--line))}
-.nrd-w b{font-size:.82rem}.nrd-w p{margin:6px 0 0;font-size:.92rem;line-height:1.55}
-.nrd-a{display:flex;gap:10px;flex-wrap:wrap}
-.nrd-src,.nrd-sh{font:inherit;font-size:.9rem;font-weight:800;padding:12px 18px;border-radius:999px;min-height:46px;display:inline-flex;align-items:center;cursor:pointer;text-decoration:none}
-.nrd-src{background:var(--gold);color:#111;border:0}
-.nrd-sh{background:var(--surface);color:var(--text);border:1px solid var(--line)}
-.nrd-nav{display:flex;justify-content:space-between;gap:10px;margin-top:6px;padding-top:12px;border-top:1px solid var(--line)}
-.nrd-nav button{font:inherit;font-size:.85rem;font-weight:700;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;min-height:44px}
-html.nrd-open{overflow:hidden}
-@media (prefers-reduced-motion:reduce){.nrd-p,.nrd-bg{transition:none}}
-
-/* faster swiping: no live mask while scrolling (a fixed fade sits on top instead), cards isolated from each other */
-.nd-row,#mk .mgroup .mlist,#v-decide .pb-cards{mask-image:none!important;-webkit-mask-image:none!important}
-.nd-sec,#mk .mgroup,#v-decide .pb-sec{position:relative}
-.nd-sec::after,#mk .mgroup::after,#v-decide .pb-sec::after{content:"";position:absolute;top:56px;bottom:12px;inset-inline-end:-1px;width:26px;pointer-events:none;background:linear-gradient(to left,var(--bg),transparent);transition:opacity .2s}
-[dir=rtl] .nd-sec::after,[dir=rtl] #mk .mgroup::after,[dir=rtl] #v-decide .pb-sec::after{background:linear-gradient(to right,var(--bg),transparent)}
-.nd-sec.dk-end::after,.nd-sec.dk-fit::after,#mk .mgroup.dk-end::after,#mk .mgroup.dk-fit::after,#v-decide .pb-sec.dk-end::after,#v-decide .pb-sec.dk-fit::after{opacity:0}
-.nb,.nh,#mk .mgroup .mlist>.mrow,#v-decide .pb-cards>.pb-c{contain:layout paint;transform:translateZ(0)}
-.nd-row,#mk .mgroup .mlist,#v-decide .pb-cards{will-change:scroll-position}
-#v-decide .pb-cards>.pb-c{scroll-snap-stop:normal!important}
-
-/* top story, wide screens: picture on one side, text on the other, a sensible height (no giant card) */
-@media (min-width:720px){
-  .tc.nc.hero.im .tc-h{display:grid!important;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)!important;align-items:stretch;padding:0!important}
-  .tc.nc.hero.im .nc-ph{grid-area:auto!important;grid-column:1;grid-row:1;height:auto!important;min-height:230px;max-height:300px;position:relative;width:100%}
-  .tc.nc.hero.im .nc-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .tc.nc.hero.im .nc-ph::after{display:none!important}
-  .tc.nc.hero.im .nc-tx{grid-area:auto!important;grid-column:2;grid-row:1;align-self:center;position:static!important;padding:22px 24px!important;background:none!important}
-  .tc.nc.hero.im h3{color:var(--text)!important;font-size:1.5rem!important;text-shadow:none!important;line-height:1.25}
-  .tc.nc.hero.im .nc-k span{color:var(--muted)!important}
-  .tc.nc.hero.im .nc-k b{color:var(--cc)!important}
-  .tc.nc.hero.im .tc-g{color:var(--muted)!important}
-  .tc.nc.hero.im::before{display:none}
-}
-@media (min-width:1024px){.tc.nc.hero.im h3{font-size:1.7rem!important}.tc.nc.hero.im .nc-ph{max-height:320px}}
-@media (min-width:720px){.tc.nc.hero .nc-ph.nc-map{height:auto!important}}
-
-/* swipe rows: free, fast momentum like a normal list; cards only settle when you stop near one */
-.nd-row,#mk .mgroup .mlist,#v-decide .pb-cards{scroll-snap-type:x proximity!important;scroll-behavior:auto}
-.nb,.nh,#mk .mgroup .mlist>.mrow,#v-decide .pb-cards>.pb-c{scroll-snap-stop:normal!important}
-#mk .mgroup .mlist>.mrow,#v-decide .pb-cards>.pb-c{transition:opacity .25s!important;transform:none!important}
-#v-decide .pb-cards>.pb-c:not(.dk-on){opacity:.85}
-
-/* the old animated "hero" background was repainting the top story every frame and slowing every scroll: off */
-.tc.nc.hero{animation:none!important;background:var(--surface)!important;color:var(--text)}
-
-/* top story, compact on every screen: 3-line headline, 2-line summary, picture never taller than the text needs */
-.tc.nc.hero h3{display:-webkit-box!important;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.tc.nc.hero .tc-g{display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical;overflow:hidden}
-@media (max-width:719px){.tc.nc.hero .nc-ph{height:170px!important}.tc.nc.hero h3{font-size:1.25rem!important}}
-@media (min-width:720px){
-  .tc.nc.hero.im .tc-h{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)!important}
-  .tc.nc.hero.im .nc-ph{min-height:0!important;max-height:none!important;height:100%!important}
-  .tc.nc.hero.im .nc-tx{padding:16px 20px!important;gap:6px}
-  .tc.nc.hero.im h3{font-size:1.22rem!important;line-height:1.28}
-  .tc.nc.hero.im .tc-g{font-size:.88rem!important}
-  .tc.nc.hero.im .nc-top{margin-bottom:2px}
-  .tc.nc.hero.im{max-height:240px;overflow:hidden}
-}
-@media (min-width:1024px){.tc.nc.hero.im h3{font-size:1.35rem!important}.tc.nc.hero.im{max-height:250px}}
-@media (min-width:720px){.nb-im{aspect-ratio:2/1}.nb-tx{padding:10px 14px 14px}.nb-tx strong{font-size:1.05rem}}
-
-/* ===== Today, one card size everywhere: briefing and section rows share the same compact card ===== */
-.nd-sec .nd-hd h4{font-size:1.05rem!important;padding-inline-start:10px;border-inline-start:4px solid var(--cc)}
-.nb,.nh{flex:0 0 min(70%,250px)!important;border-radius:14px!important}
-@media (min-width:720px){.nb,.nh{flex-basis:calc(33.3% - 8px)!important}}
-@media (min-width:1100px){.nb,.nh{flex-basis:calc(25% - 9px)!important}}
-.nb::before{display:none}
-.nb-im,.nh-im{aspect-ratio:16/9!important}
-.nb-tx,.nh-tx{padding:10px 12px 12px!important;gap:5px!important}
-.nb-tx strong{font-family:var(--body)!important;font-size:.92rem!important;line-height:1.35!important;font-weight:700!important}
-.nb-tx small{display:none!important}
-.nb .nc-k{font-size:.66rem}
-.nb .nc-k em,.nb .nc-k .vb{display:none}
-.nb-im em{font-size:.58rem;bottom:8px;inset-inline-start:10px}
-.nb-hot,.nb-top{top:8px!important;inset-inline-start:8px!important;font-size:.58rem!important;padding:3px 8px!important}
-.nb-top{position:absolute;z-index:1;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;background:#d9a441;color:#111;box-shadow:0 2px 8px rgba(0,0,0,.25)}
-.nb.rd .nb-tx strong,.nh:visited b{color:var(--muted)}
-.nd-sec{margin:12px 0 0!important}
-.nd-row{gap:10px!important}
-.nh{justify-content:flex-start!important}.nh-tx,.nb-tx{margin-top:0!important;flex:1;justify-content:flex-start!important}
-.nb .nc-k{display:flex;flex-wrap:nowrap!important;white-space:nowrap;overflow:hidden;min-width:0}.nb .nc-k span:last-of-type{overflow:hidden;text-overflow:ellipsis}
-.nb .nc-k>*{flex:none}.nb .nc-k>span:nth-of-type(1){flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}
-</style>
+<style>html{background:#f4f6f6}@media (prefers-color-scheme:dark){html{background:#0c1418}}#splash{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:inherit;transition:opacity .35s ease,visibility .35s}#splash img{width:84px;height:84px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.35)}#splash b{font:700 1.5rem/1 Georgia,serif;color:#d9a441;letter-spacing:.01em}html.ready #splash,html.splash-off #splash{opacity:0;visibility:hidden;pointer-events:none}</style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png?v=2">
 <link rel="icon" href="icons/icon-192.png">
@@ -2136,9 +1982,11 @@ h2.sec,.pb-hd h2{letter-spacing:-.01em}
 :root[data-theme="dark"] .otl-y b{color:#f2c86b}
 :root[data-theme="dark"] .otl-y span{color:#cbd5e1}
 /* 2. header folds away while scrolling down */
-header.top .mast{transition:max-height .28s var(--ease),opacity .2s,padding .28s var(--ease);max-height:120px;overflow:hidden}
-html.hd-min header.top .mast{max-height:0;opacity:0;padding-top:0!important;padding-bottom:0!important}
-html.hd-min header.top{box-shadow:0 6px 18px rgba(0,0,0,.12)}
+/* the title slides up out of view (no change in page height, so no jumping); the price strip stays */
+header.top{transition:transform .25s var(--ease),box-shadow .25s;will-change:transform}
+header.top .mast{transition:opacity .2s}
+html.hd-min header.top{transform:translateY(calc(-1 * var(--mast-h,0px)));box-shadow:0 6px 18px rgba(0,0,0,.12)}
+html.hd-min header.top .mast{opacity:0}
 .mk-jump{transition:top .28s var(--ease)}
 /* 3. placeholders, tab fade, price flash */
 .skel{padding:14px 0}
@@ -2202,9 +2050,214 @@ html:not(.ready) main.wrap{display:block!important}
   #v-today:has(#vid:not(.open))>#movers{grid-column:1/-1!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 6px}
 }
 @media (min-width:1100px) and (min-height:1400px){html.duo main.wrap{grid-template-columns:minmax(0,1fr)}html.duo main.wrap>*{min-width:0}}
+
+/* Risk radar: a group whose parts move in different directions is "Mixed", each part shows its own move */
+#v-decide .rr-t.m{--c:#8b5cf6}
+#v-decide .rr-cps{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0 1px}
+#v-decide .rr-cp{font-family:var(--mono);font-size:.68rem;font-weight:700;padding:2px 7px;border-radius:999px;white-space:nowrap;background:var(--sunk)}
+#v-decide .rr-cp.up{color:var(--pressure);background:color-mix(in srgb,var(--pressure) 14%,transparent)}
+#v-decide .rr-cp.dn{color:var(--relief);background:color-mix(in srgb,var(--relief) 14%,transparent)}
+#v-decide .rr-cp.fl{color:var(--muted)}
+#v-decide .rr-t.m .rr-v strong{font-size:.92rem}
+
+/* ===== Today, redesigned: hero, a swipe deck for the briefing, swipe rows per section, a reading sheet ===== */
+.nd-sec{margin:14px 0 2px;padding:0!important;min-width:0;max-width:100%;border:0!important;background:none!important}
+#sixty,#stories,#v-today>*{min-width:0;max-width:100%}
+.nd-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}
+.nd-hd h4{display:flex;align-items:center;gap:8px;margin:0;font-family:var(--display);font-size:1.25rem;font-weight:700;letter-spacing:-.01em;color:var(--text)}
+.nd-hd h4 span{font-size:1.05rem}
+.nd-hd h4 em{font-style:normal;font-family:var(--body);font-size:.7rem;font-weight:800;color:var(--muted);background:var(--sunk);padding:2px 8px;border-radius:999px}
+.nd-sec:not(.nd-brief) .nd-hd h4{font-size:1.05rem;padding-inline-start:10px;border-inline-start:4px solid var(--cc)}
+.nd-row{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:2px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 2px 12px;margin:0 -2px;outline:none;mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+[dir=rtl] .nd-row{mask-image:linear-gradient(270deg,#000 calc(100% - 28px),transparent);-webkit-mask-image:linear-gradient(270deg,#000 calc(100% - 28px),transparent)}
+.nd-sec.dk-end .nd-row,.nd-sec.dk-fit .nd-row{mask-image:none;-webkit-mask-image:none}
+.nd-sec.dk-fit .dk-nav{display:none}
+.nd-row::-webkit-scrollbar{display:none}
+.nd-row.drag{scroll-snap-type:none;cursor:grabbing;user-select:none}
+@media (pointer:fine){.nd-row{cursor:grab}}
+/* briefing cards: big photo or map on top */
+.nb{flex:0 0 min(80%,320px);scroll-snap-align:start;border-radius:var(--r-card);overflow:hidden;background:var(--surface);border:1px solid var(--line);box-shadow:var(--sh-card);position:relative;transition:transform .2s var(--ease),box-shadow .2s}
+.nb::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--cc);z-index:2}
+.nb:active{transform:scale(.985)}
+.nb-b{all:unset;display:flex;flex-direction:column;width:100%;height:100%;cursor:pointer}
+.nb-im{position:relative;display:block;aspect-ratio:16/10;background:#0b0f17;overflow:hidden}
+.nb-im img{width:100%;height:100%;object-fit:cover;display:block}
+.nb-im.map img{object-position:center top}
+.nb-im.map::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,transparent 45%,color-mix(in srgb,var(--cc) 30%,rgba(6,8,12,.8)))}
+.nb-im em{position:absolute;inset-inline-start:12px;bottom:10px;z-index:1;font-style:normal;font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.nb-hot{position:absolute;top:12px;inset-inline-start:10px;z-index:1;font-size:.62rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:#f97316;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.nb-tx{display:flex;flex-direction:column;gap:7px;padding:12px 14px 16px;flex:1}
+.nb-tx strong{font-family:var(--display);font-size:1.12rem;line-height:1.28;font-weight:700;color:var(--text);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.nb-tx small{font-size:.86rem;line-height:1.45;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nb.rd .nb-tx strong{color:var(--muted)}
+.nb .nc-k{font-size:.66rem}
+/* headline cards in the section rows */
+.nh{flex:0 0 min(62%,240px);scroll-snap-align:start;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:var(--surface);border:1px solid var(--line);box-shadow:var(--sh-card);text-decoration:none;color:inherit;transition:transform .2s var(--ease)}
+.nh:active{transform:scale(.98)}
+.nh-im{display:block;aspect-ratio:16/9;background:#0b0f17;overflow:hidden;position:relative}
+.nh-im img{width:100%;height:100%;object-fit:cover;display:block}
+.nh-im.map img{object-position:center top}
+.nh-tx{display:flex;flex-direction:column;gap:5px;padding:10px 12px 12px}
+.nh-k{font-size:.68rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nh-tx b{font-size:.9rem;line-height:1.35;font-weight:700;color:var(--text);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+@media (min-width:720px){.nb{flex-basis:calc(50% - 20px)}.nh{flex-basis:calc(33.3% - 16px)}}
+@media (min-width:1100px){.nb{flex-basis:calc(33.3% - 16px)}.nh{flex-basis:calc(25% - 14px)}}
+/* the hero on phones: the photo or map at full width, text below */
+.tc.nc.hero{margin-bottom:6px}
+/* reading sheet */
+#nrd{position:fixed;inset:0;z-index:950;pointer-events:none}
+#nrd.on{pointer-events:auto}
+.nrd-bg{position:absolute;inset:0;background:rgba(0,0,0,.5);opacity:0;transition:opacity .2s}
+#nrd.on .nrd-bg{opacity:1}
+.nrd-p{position:absolute;left:50%;bottom:0;width:min(720px,100%);max-height:94vh;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);border-radius:22px 22px 0 0;transform:translate(-50%,100%);transition:transform .28s var(--ease);box-shadow:0 -10px 40px rgba(0,0,0,.3)}
+#nrd.on .nrd-p{transform:translate(-50%,0)}
+@media (min-width:900px){.nrd-p{bottom:auto;top:50%;border-radius:22px;max-height:88vh;transform:translate(-50%,-40%);opacity:0;transition:transform .25s var(--ease),opacity .2s}#nrd.on .nrd-p{transform:translate(-50%,-50%);opacity:1}}
+.nrd-x{position:absolute;top:12px;inset-inline-start:12px;z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:1.1rem;cursor:pointer;backdrop-filter:blur(6px)}
+.nrd-im{aspect-ratio:16/9;background:#0b0f17;overflow:hidden;position:relative}
+.nrd-im::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--cc);z-index:2}
+.nrd-im img{width:100%;height:100%;object-fit:cover;display:block}
+.nrd-im.map img{object-position:center top}
+.nrd-tx{padding:16px 20px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+.nrd-tx h2{margin:0;font-family:var(--display);font-size:1.55rem;line-height:1.22;letter-spacing:-.01em}
+.nrd-g{margin:0;font-size:1rem;font-weight:600;color:var(--text);line-height:1.45}
+.nrd-d{margin:0;font-size:.97rem;line-height:1.65;color:var(--text);opacity:.88}
+.nrd-w{padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--gold) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--gold) 35%,var(--line))}
+.nrd-w b{font-size:.82rem}.nrd-w p{margin:6px 0 0;font-size:.92rem;line-height:1.55}
+.nrd-a{display:flex;gap:10px;flex-wrap:wrap}
+.nrd-src,.nrd-sh{font:inherit;font-size:.9rem;font-weight:800;padding:12px 18px;border-radius:999px;min-height:46px;display:inline-flex;align-items:center;cursor:pointer;text-decoration:none}
+.nrd-src{background:var(--gold);color:#111;border:0}
+.nrd-sh{background:var(--surface);color:var(--text);border:1px solid var(--line)}
+.nrd-nav{display:flex;justify-content:space-between;gap:10px;margin-top:6px;padding-top:12px;border-top:1px solid var(--line)}
+.nrd-nav button{font:inherit;font-size:.85rem;font-weight:700;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;min-height:44px}
+html.nrd-open{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.nrd-p,.nrd-bg{transition:none}}
+
+/* faster swiping: no live mask while scrolling (a fixed fade sits on top instead), cards isolated from each other */
+.nd-row,#mk .mgroup .mlist,#v-decide .pb-cards{mask-image:none!important;-webkit-mask-image:none!important}
+.nd-sec,#mk .mgroup,#v-decide .pb-sec{position:relative}
+.nd-sec::after,#mk .mgroup::after,#v-decide .pb-sec::after{content:"";position:absolute;top:56px;bottom:12px;inset-inline-end:-1px;width:26px;pointer-events:none;background:linear-gradient(to left,var(--bg),transparent);transition:opacity .2s}
+[dir=rtl] .nd-sec::after,[dir=rtl] #mk .mgroup::after,[dir=rtl] #v-decide .pb-sec::after{background:linear-gradient(to right,var(--bg),transparent)}
+.nd-sec.dk-end::after,.nd-sec.dk-fit::after,#mk .mgroup.dk-end::after,#mk .mgroup.dk-fit::after,#v-decide .pb-sec.dk-end::after,#v-decide .pb-sec.dk-fit::after{opacity:0}
+.nb,.nh,#mk .mgroup .mlist>.mrow,#v-decide .pb-cards>.pb-c{contain:layout paint;transform:translateZ(0)}
+.nd-row,#mk .mgroup .mlist,#v-decide .pb-cards{will-change:scroll-position}
+#v-decide .pb-cards>.pb-c{scroll-snap-stop:normal!important}
+
+/* top story, wide screens: picture on one side, text on the other, a sensible height (no giant card) */
+@media (min-width:720px){
+  .tc.nc.hero.im .tc-h{display:grid!important;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)!important;align-items:stretch;padding:0!important}
+  .tc.nc.hero.im .nc-ph{grid-area:auto!important;grid-column:1;grid-row:1;height:auto!important;min-height:230px;max-height:300px;position:relative;width:100%}
+  .tc.nc.hero.im .nc-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .tc.nc.hero.im .nc-ph::after{display:none!important}
+  .tc.nc.hero.im .nc-tx{grid-area:auto!important;grid-column:2;grid-row:1;align-self:center;position:static!important;padding:22px 24px!important;background:none!important}
+  .tc.nc.hero.im h3{color:var(--text)!important;font-size:1.5rem!important;text-shadow:none!important;line-height:1.25}
+  .tc.nc.hero.im .nc-k span{color:var(--muted)!important}
+  .tc.nc.hero.im .nc-k b{color:var(--cc)!important}
+  .tc.nc.hero.im .tc-g{color:var(--muted)!important}
+  .tc.nc.hero.im::before{display:none}
+}
+@media (min-width:1024px){.tc.nc.hero.im h3{font-size:1.7rem!important}.tc.nc.hero.im .nc-ph{max-height:320px}}
+@media (min-width:720px){.tc.nc.hero .nc-ph.nc-map{height:auto!important}}
+
+/* swipe rows: free, fast momentum like a normal list; cards only settle when you stop near one */
+.nd-row,#mk .mgroup .mlist,#v-decide .pb-cards{scroll-snap-type:x proximity!important;scroll-behavior:auto}
+.nb,.nh,#mk .mgroup .mlist>.mrow,#v-decide .pb-cards>.pb-c{scroll-snap-stop:normal!important}
+#mk .mgroup .mlist>.mrow,#v-decide .pb-cards>.pb-c{transition:opacity .25s!important;transform:none!important}
+#v-decide .pb-cards>.pb-c:not(.dk-on){opacity:.85}
+
+/* the old animated "hero" background was repainting the top story every frame and slowing every scroll: off */
+.tc.nc.hero{animation:none!important;background:var(--surface)!important;color:var(--text)}
+
+/* top story, compact on every screen: 3-line headline, 2-line summary, picture never taller than the text needs */
+.tc.nc.hero h3{display:-webkit-box!important;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tc.nc.hero .tc-g{display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-width:719px){.tc.nc.hero .nc-ph{height:170px!important}.tc.nc.hero h3{font-size:1.25rem!important}}
+@media (min-width:720px){
+  .tc.nc.hero.im .tc-h{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)!important}
+  .tc.nc.hero.im .nc-ph{min-height:0!important;max-height:none!important;height:100%!important}
+  .tc.nc.hero.im .nc-tx{padding:16px 20px!important;gap:6px}
+  .tc.nc.hero.im h3{font-size:1.22rem!important;line-height:1.28}
+  .tc.nc.hero.im .tc-g{font-size:.88rem!important}
+  .tc.nc.hero.im .nc-top{margin-bottom:2px}
+  .tc.nc.hero.im{max-height:240px;overflow:hidden}
+}
+@media (min-width:1024px){.tc.nc.hero.im h3{font-size:1.35rem!important}.tc.nc.hero.im{max-height:250px}}
+@media (min-width:720px){.nb-im{aspect-ratio:2/1}.nb-tx{padding:10px 14px 14px}.nb-tx strong{font-size:1.05rem}}
+
+/* ===== Today, one card size everywhere: briefing and section rows share the same compact card ===== */
+.nd-sec .nd-hd h4{font-size:1.05rem!important;padding-inline-start:10px;border-inline-start:4px solid var(--cc)}
+.nb,.nh{flex:0 0 min(70%,250px)!important;border-radius:14px!important}
+@media (min-width:720px){.nb,.nh{flex-basis:calc(33.3% - 8px)!important}}
+@media (min-width:1100px){.nb,.nh{flex-basis:calc(25% - 9px)!important}}
+.nb::before{display:none}
+.nb-im,.nh-im{aspect-ratio:16/9!important}
+.nb-tx,.nh-tx{padding:10px 12px 12px!important;gap:5px!important}
+.nb-tx strong{font-family:var(--body)!important;font-size:.92rem!important;line-height:1.35!important;font-weight:700!important}
+.nb-tx small{display:none!important}
+.nb .nc-k{font-size:.66rem}
+.nb .nc-k em,.nb .nc-k .vb{display:none}
+.nb-im em{font-size:.58rem;bottom:8px;inset-inline-start:10px}
+.nb-hot,.nb-top{top:8px!important;inset-inline-start:8px!important;font-size:.58rem!important;padding:3px 8px!important}
+.nb-top{position:absolute;z-index:1;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;background:#d9a441;color:#111;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.nb.rd .nb-tx strong,.nh:visited b{color:var(--muted)}
+.nd-sec{margin:12px 0 0!important}
+.nd-row{gap:10px!important}
+.nh{justify-content:flex-start!important}.nh-tx,.nb-tx{margin-top:0!important;flex:1;justify-content:flex-start!important}
+.nb .nc-k{display:flex;flex-wrap:nowrap!important;white-space:nowrap;overflow:hidden;min-width:0}.nb .nc-k span:last-of-type{overflow:hidden;text-overflow:ellipsis}
+.nb .nc-k>*{flex:none}.nb .nc-k>span:nth-of-type(1){flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}
+
+/* ===== compact pass: thinner side margins, smaller Playbook and On this day cards ===== */
+@media (max-width:719px){main.wrap{padding-left:12px!important;padding-right:12px!important}}
+@media (min-width:720px) and (max-width:1099px){main.wrap{padding-left:16px!important;padding-right:16px!important}}
+/* Playbook cards: full text kept, smaller type, more cards per screen */
+#v-decide .pb-cards>.pb-c{flex-basis:min(74%,300px)!important}
+@media (min-width:720px){#v-decide .pb-cards>.pb-c{flex-basis:calc(33.3% - 8px)!important}}
+@media (min-width:1100px){#v-decide .pb-cards>.pb-c{flex-basis:calc(25% - 9px)!important}}
+#v-decide .pb-c{padding:12px 14px 11px!important;gap:6px!important;border-top-width:3px!important}
+#v-decide .pb-c header small{font-size:.62rem!important}
+#v-decide .pb-c header em{font-size:.82rem!important;padding:3px 8px!important}
+#v-decide .pb-c b{font-size:.98rem!important;line-height:1.28!important}
+#v-decide .pb-c p{font-size:.82rem!important;line-height:1.45!important}
+#v-decide .pb-c footer{font-size:.66rem!important;padding-top:6px!important}
+#v-decide .pb-cards>.pb-c,#v-decide .pb-cards>.pb-c.dk-on{box-shadow:var(--sh-card)!important}
+#v-decide .pb-sec{margin:14px 0 0!important}
+#v-decide .pb-sh{font-size:1rem!important}
+#v-decide .rr-t{padding:8px 10px!important}
+/* On this day: tighter entries */
+.otl li{padding:10px 12px!important;margin-bottom:8px!important}
+.otl li p{font-size:.86rem!important;line-height:1.45!important;margin:4px 0 0!important}
+.otl li.ft{background:var(--surface)!important}
+.otl li.ft p{font-size:.86rem!important}
+.otl-y b,.otl li .otl-y b{font-size:1rem!important}
+.otl li.has-im{grid-template-columns:minmax(0,1fr) 64px!important;column-gap:10px!important}
+.otl li.has-im .otl-im{width:64px!important;height:64px!important;border-radius:10px!important}
+
+/* Markets: more tiles per screen, tighter groups */
+#mk .mgroup .mlist>.mrow{flex-basis:min(72%,290px)!important}
+@media (min-width:720px){#mk .mgroup .mlist>.mrow{flex-basis:calc(33.3% - 8px)!important}}
+@media (min-width:1100px){#mk .mgroup .mlist>.mrow{flex-basis:calc(25% - 9px)!important}}
+#mk .mgroup{margin:6px 0 0!important;padding:0!important}
+#mk .mgroup .mg-hd{margin-bottom:8px!important;padding-bottom:6px!important}
+#mk .mrow.mt2{padding:12px 13px!important}
+#mk .mrow.mt2 .t-sp,#mk .mrow.mt2 .t-sp svg{height:54px!important;max-height:54px!important}
+#mk .mgroup .mlist{padding-bottom:8px!important}
+#mk .mgroup .mlist{align-items:flex-start!important}
+
+/* phones: one notch smaller type overall (all sizes follow) */
+@media (max-width:719px){html,body{font-size:15px}}
+#v-decide .pb-sh{font-size:.95rem!important;line-height:1.3!important}
+#v-decide .pb-sh span{width:24px!important;height:24px!important;font-size:.8rem!important}
+#v-decide .rr-h{font-size:1.15rem!important}
+#v-decide .rr-m b{font-size:.88rem!important}
+#v-decide .rr-v strong{font-size:.98rem!important}
+#v-decide .pb-hd h2{font-size:1.5rem!important}
+#v-decide .pb-call p{font-size:.92rem!important;line-height:1.45!important}
+#v-decide .pb-sec{padding:0!important;margin:10px 0 0!important}#v-decide .pb-cards{padding-bottom:6px!important}#v-decide .pb-body{margin-top:8px!important}#v-decide .rr{margin-bottom:6px!important}
 </style>
 </head>
 <body>
+<script>/* Android "large font" setting inflates every text on top of our sizes: bring it back to the designed size */
+(function(){try{var d=document.createElement("span");d.style.cssText="position:absolute;visibility:hidden;font-size:100px;line-height:1";d.textContent="x";document.documentElement.appendChild(d);var f=parseFloat(getComputedStyle(d).fontSize)/100;d.remove();
+if(f>1.04){f=Math.min(f,1.6);var px=((innerWidth<720?15:16)/f).toFixed(2)+"px",st=document.createElement("style");st.textContent="html,body{font-size:"+px+"!important}";document.head.appendChild(st);document.documentElement.classList.add("tz");}}catch(e){}})();</script>
 <div id="splash" aria-hidden="true"><img src="icons/icon-192.png?v=2" alt=""><b>Business Desk</b></div><script>setTimeout(function(){document.documentElement.classList.add("splash-off")},2500)</script>
 <header class="top">
   <div class="mast">
@@ -3957,11 +4010,11 @@ const H=document.documentElement,LL=(e,f,a)=>lang==="fr"?f:lang==="ar"?a:e;
 
 /* --- 2. header folds away while reading, comes back when scrolling up; the price strip stays --- */
 { const hd=document.querySelector("header.top");let last=scrollY,acc=0;
-  const setTop=()=>{if(hd)H.style.setProperty("--mk-top",hd.getBoundingClientRect().height+"px");};
+  const setTop=()=>{if(!hd)return;const mh=(hd.querySelector(".mast")||{}).offsetHeight||0;H.style.setProperty("--mast-h",mh+"px");H.style.setProperty("--mk-top",(hd.offsetHeight-(H.classList.contains("hd-min")?mh:0))+"px");};
   addEventListener("scroll",()=>{const y=scrollY,d=y-last;last=y;
     if(document.querySelector("#mkv.on,#mked.on"))return;
     acc=(Math.sign(d)===Math.sign(acc)?acc:0)+d;
-    if(y<60)H.classList.remove("hd-min");else if(acc>24)H.classList.add("hd-min");else if(acc<-36)H.classList.remove("hd-min");},{passive:true});
+    const was=H.classList.contains("hd-min");if(y<60)H.classList.remove("hd-min");else if(acc>24)H.classList.add("hd-min");else if(acc<-36)H.classList.remove("hd-min");if(was!==H.classList.contains("hd-min"))setTop();},{passive:true});
   if(hd&&"ResizeObserver" in window)new ResizeObserver(setTop).observe(hd);setTop();
   addEventListener("hashchange",()=>H.classList.remove("hd-min")); }
 
