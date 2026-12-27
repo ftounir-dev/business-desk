@@ -1,6 +1,156 @@
 {
  "runs": [
   {
+   "at": "2026-12-27T20:36:17.937Z",
+   "mode": "rules+ai",
+   "findings": [
+    {
+     "id": "gold",
+     "rule": "the wording contradicts the direction (confusing for a reader)",
+     "action": "removed",
+     "text": "Gold hit multi-week lows as persistent US rate-hike bets and energy-driven inflation fears lifted yields."
+    },
+    {
+     "id": "gold",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Gold recovered as the US dollar and oil prices softened, offering relief to bullion buyers."
+    },
+    {
+     "id": "silver",
+     "rule": "the wording contradicts the direction (confusing for a reader)",
+     "action": "removed",
+     "text": "Energy-driven inflation fears pushed up bond yields, weighing further on precious metals."
+    },
+    {
+     "id": "silver",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Persistent US rate-hike bets and an ongoing dollar run reduced investment demand for non-yielding bullion."
+    },
+    {
+     "id": "sunoil",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Black Sea and Eastern European export pricing (such as Moldova and Ukraine FCA/CPT markers) remains a critical benchmark for regional edible oil costs heading into early 2027."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "the analyst view only says there is no trigger",
+     "action": "not used",
+     "text": "The daily drop of 2.56% lacks specific backing in the provided headlines, as sources only discuss broader regional trends, tariffs, and sentiment rather than a specific daily supply or demand shock in Far East Asia."
+    },
+    {
+     "id": "sugar",
+     "rule": "not verified: only Nasdaq (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "India extended duty-free raw sugar imports, boosting demand expectations."
+    },
+    {
+     "id": "sugar",
+     "rule": "not verified: only Nasdaq (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Thin holiday trade reduced market liquidity, leading prices to settle lower."
+    },
+    {
+     "id": "sugar",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: -1.0% is inside this market's usual range of about ±9.8% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "wheat",
+     "rule": "not verified: only Nasdaq (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Pre-Christmas pressure caused buyers to step back, leading to easing prices."
+    },
+    {
+     "id": "wheat",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "The signing of the new US farm bill highlighted ongoing efforts by growers dealing with high input costs."
+    },
+    {
+     "id": "maize",
+     "rule": "not verified: only Farm Progress (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "An extended US-China trade truce spurred a surge in corn sales."
+    },
+    {
+     "id": "maize",
+     "rule": "not verified: only CMB News (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Ethanol demand supported steady industrial buying of maize."
+    },
+    {
+     "id": "maize",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: +2.8% is inside this market's usual range of about ±5.7% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "ojuice",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: -3.7% is inside this market's usual range of about ±19.3% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "copper",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Long-term investment deficits and demand linked to technology trends continue to shape the copper outlook."
+    },
+    {
+     "id": "usdcny",
+     "rule": "causes pulling against the fall outweighed those behind it",
+     "action": "re-weighted 60/40",
+     "text": "Down 0.4% over 1 week, stabilizing after recent highs around 6.71"
+    },
+    {
+     "id": "usdcny",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "The extension of the US-China trade truce boosted emerging market currencies, including the yuan."
+    },
+    {
+     "id": "gbpusd",
+     "rule": "not a cause (describes the price or its consequence)",
+     "action": "removed",
+     "text": "The Bank of England unexpectedly held rates steady, bringing future rate paths into focus."
+    },
+    {
+     "id": "gbpusd",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "The US dollar headed for its strongest year since 2022 on the Federal Reserve rate outlook."
+    },
+    {
+     "id": "usdngn",
+     "rule": "sources are older than the move (over 40 days)",
+     "action": "moved to background",
+     "text": "The Central Bank of Nigeria conducted forex sales to support the local currency."
+    },
+    {
+     "id": "usdngn",
+     "rule": "not verified: only LEADERSHIP Newspapers, Nairametrics (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Year-end and election-related foreign exchange demand raised pressure on the currency."
+    },
+    {
+     "id": "usdngn",
+     "rule": "no cause confirmed by reliable sources",
+     "action": "flagged",
+     "text": "Up 2.8% over 1 month, from about 1,357 to 1,395 NGN per USD"
+    },
+    {
+     "id": "usdngn",
+     "rule": "summary replaced: no reliable cause for the move",
+     "action": "updated",
+     "text": "Up 2.8% over 1 month, from about 1,357 to 1,395 NGN per USD"
+    }
+   ]
+  },
+  {
    "at": "2026-12-27T18:39:15.747Z",
    "mode": "rules+ai",
    "findings": [
@@ -4825,24 +4975,6 @@
      "rule": "summary rewritten from the audited main cause",
      "action": "updated",
      "text": "Trade flows shifted as Argentina replaced the Black Sea region as India's top sunflower oil supplier."
-    }
-   ]
-  },
-  {
-   "at": "2026-12-25T19:49:36.312Z",
-   "mode": "rules",
-   "findings": [
-    {
-     "id": "silver",
-     "rule": "no sourced cause explains the fall",
-     "action": "flagged",
-     "text": "Down 34% over 3 months, from about 64 to 42.42"
-    },
-    {
-     "id": "silver",
-     "rule": "summary replaced: no reliable cause for the move",
-     "action": "updated",
-     "text": "Down 34% over 3 months, from about 64 to 42.42"
     }
    ]
   }
