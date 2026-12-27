@@ -3040,6 +3040,11 @@ function deck(sec,dk,sel){
   window.addEventListener("pointermove",e=>{if(!down)return;const dx=e.clientX-sx;if(Math.abs(dx)>5){dk._moved=true;dk.classList.add("drag");}if(dk._moved)dk.scrollLeft=sl-dx;});
   window.addEventListener("pointerup",()=>{if(!down)return;down=false;if(dk._moved){dk.classList.remove("drag");const s0=step();dk.scrollTo({left:Math.round(dk.scrollLeft/s0)*s0,behavior:"smooth"});}setTimeout(()=>dk._moved=false,60);});
   dk.addEventListener("click",e=>{if(dk._moved){e.stopPropagation();e.preventDefault();}},true);   // a drag is not a tap
+  // mouse wheel: rolling the wheel over a row moves the row sideways (at either end the page scrolls on as usual)
+  dk.addEventListener("wheel",e=>{if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;const max=dk.scrollWidth-dk.clientWidth;if(max<=2)return;
+    const d=(e.deltaMode===1?e.deltaY*32:e.deltaY)*(rtl?-1:1),x=Math.abs(dk.scrollLeft);
+    if((d>0&&x>=max-1)||(d<0&&x<=1))return;e.preventDefault();
+    dk._wt=(dk._wt||0)+d*1.4;dk.style.setProperty("scroll-snap-type","none","important");clearTimeout(dk._ws);if(!dk._wr){const step=()=>{const mv=dk._wt*.28;dk.scrollLeft+=rtl?-mv:mv;dk._wt-=mv;if(Math.abs(dk._wt)>.5)dk._wr=requestAnimationFrame(step);else{dk._wt=0;dk._wr=0;dk._ws=setTimeout(()=>{dk.style.removeProperty("scroll-snap-type");},250);}};dk._wr=requestAnimationFrame(step);}},{passive:false});
   addEventListener("resize",edges,{passive:true});
   edges();
 }
