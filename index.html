@@ -2399,6 +2399,10 @@ html.nrd-open{overflow:hidden}
 :root[data-theme="dark"] #v-decide .tm-scale .z.d{color:#fb923c;background:rgba(251,146,60,.14)}
 :root[data-theme="dark"] #v-decide .tm-pin.c,:root[data-theme="dark"] #v-decide .tm-pin.c::before{background:#4ade80}
 :root[data-theme="dark"] #v-decide .tm-pin.d,:root[data-theme="dark"] #v-decide .tm-pin.d::before{background:#fb923c}
+
+#v-decide .tm-hr{display:flex;align-items:center;gap:8px}
+
+#mk .mk-key-only{display:flex;justify-content:flex-end;margin:0 0 6px}
 </style>
 </head>
 <body>
@@ -3310,6 +3314,23 @@ function pbDecks(root){
   dkNudge(root.querySelector(".pb-cards"),"pb_nudge");
 }
 /* ---- Timing: where each cost sits in its own 12-month range, in francs or dollars. Derived only from the daily closes in the brief ---- */
+function tmEditor(done){
+  const L3=(e,f,a)=>lang==="fr"?f:lang==="ar"?a:e,all=window.__tmAll||[];
+  let v=document.getElementById("mked");if(!v){v=document.createElement("div");v.id="mked";document.body.appendChild(v);}
+  const cur=()=>store.get("tm_on",null)||all.filter(x=>x.def).map(x=>x.id);
+  const draw=()=>{const on=cur();
+    v.innerHTML=`<div class="me-bg" data-x></div><section class="me-p" role="dialog" aria-modal="true" aria-label="${L3("Items in Timing","Éléments du Timing","بنود التوقيت")}">
+      <header><div><h3>${L3("Items in Timing","Éléments du Timing","بنود التوقيت")}</h3><p>${L3("Switch an item on or off. The list stays sorted from cheapest to most expensive. Saved on this device.","Activez ou désactivez un élément. La liste reste triée du moins cher au plus cher. Enregistré sur cet appareil.","فعّل أو أوقف أي بند. تبقى القائمة مرتبة من الأرخص إلى الأغلى. يُحفظ على هذا الجهاز.")}</p></div><button type="button" class="me-done" data-x>${L3("Done","Terminé","تم")}</button></header>
+      <div class="me-b"><section class="me-g">${all.map(x=>{const o=on.includes(x.id);return`<div class="me-r${o?"":" off"}"><div class="me-n"><b>${esc(x.name)}</b><small>${esc(x.unit)}</small></div><label class="me-sw"><input type="checkbox" data-tw="${esc(x.id)}" ${o?"checked":""}><i></i><span class="sr">${esc(x.name)}</span></label></div>`;}).join("")}</section>
+      <p class="me-note">${L3("Only items with a full year of daily prices can be shown here.","Seuls les éléments avec une année complète de prix quotidiens peuvent apparaître ici.","تظهر هنا فقط البنود التي لديها سنة كاملة من الأسعار اليومية.")}</p>
+      <button type="button" class="me-reset" id="tm-reset">${L3("Restore the default list","Rétablir la liste par défaut","استعادة القائمة الافتراضية")}</button></div></section>`;
+    v.querySelectorAll("[data-tw]").forEach(c=>c.onchange=()=>{let l=cur().filter(x=>x!==c.dataset.tw);if(c.checked)l.push(c.dataset.tw);store.set("tm_on",l);draw();});
+    v.querySelector("#tm-reset").onclick=()=>{store.set("tm_on",null);draw();};
+    v.querySelectorAll("[data-x]").forEach(b=>b.onclick=close);};
+  const esc1=e=>{if(e.key==="Escape")close();};
+  const close=()=>{v.classList.remove("on");document.documentElement.classList.remove("mked-open");setTimeout(()=>{v.innerHTML="";},200);document.removeEventListener("keydown",esc1);done&&done();};
+  draw();document.addEventListener("keydown",esc1);requestAnimationFrame(()=>{v.classList.add("on");document.documentElement.classList.add("mked-open");});
+}
 function renderTiming(el){
   const L=(a,b,c)=>lang==="ar"?c:lang==="fr"?b:a,M=id=>(B.markets||[]).find(m=>m.id===id),loc=lang==="fr"?"fr-FR":lang==="ar"?"ar":"en-GB";
   const cur=store.get("tm_ccy","USD"),PEG=655.957,yr=new Date(Date.now()-365*864e5).toISOString().slice(0,10);
@@ -3323,11 +3344,13 @@ function renderTiming(el){
     rows.push({id,name,now,lo,hi,avg,rank,pos:hi>lo?(now-lo)/(hi-lo)*100:50,vsAvg:(now/avg-1)*100,m1:ago?(now/ago[1]-1)*100:null,unit,n:P.length});};
   // the dollar itself
   if(EU.length)add("usdxaf",L("US dollar","Dollar US","الدولار الأمريكي"),EU.map(([d,e])=>[d,PEG/e]),nowX,"XAF");
-  (B.markets||[]).filter(m=>m.cost===1&&m.id!=="usdxaf"&&/^USD/.test(m.unit||"")&&mkShown(m)).forEach(m=>{
+  (B.markets||[]).filter(m=>m.cost===1&&m.id!=="usdxaf"&&/^USD/.test(m.unit||"")).forEach(m=>{
     const pts=(m.long||[]).filter(x=>Array.isArray(x)).map(x=>[String(x[0]).slice(0,10),+x[1]]);
     const u=String(m.unit).replace(/\s*·.*$/,""),per=u.split("/")[1]||"";
     if(cur==="XAF")add(m.id,mkName(m),pts.map(([d,v])=>[d,v*(xafAt(d)||0)]),m.value*(nowX||0),"XAF"+(per?"/"+per:""));
     else add(m.id,mkName(m),pts,m.value,u);});
+  window.__tmAll=rows.map(r=>({id:r.id,name:r.name,unit:r.unit,def:r.id==="usdxaf"||mkShown(M(r.id)||{})}));
+  const TLs=store.get("tm_on",null);rows.splice(0,rows.length,...rows.filter(r=>TLs?TLs.includes(r.id):(r.id==="usdxaf"||mkShown(M(r.id)||{}))));
   rows.sort((a,b)=>a.rank-b.rank);
   const nf=x=>{const a=Math.abs(x),d=a>=1000?0:a>=100?1:a>=10?2:3;return x.toLocaleString(loc,{maximumFractionDigits:d,minimumFractionDigits:a>=1000?0:Math.min(d,2)});};
   const pc=x=>x==null||!isFinite(x)?"–":`${x>0?"+":x<0?"−":""}${Math.abs(x).toFixed(1)}%`;
@@ -3341,12 +3364,13 @@ function renderTiming(el){
     <div class="tm-ax"><span>${L("Low","Bas","أدنى")} <b>${nf(r.lo)}</b></span><span>${L("Avg","Moy.","متوسط")} <b>${nf(r.avg)}</b></span><span>${L("High","Haut","أعلى")} <b>${nf(r.hi)}</b></span></div>
     <div class="tm-f">${r.rank<1?L("Lowest in 12 months","Plus bas sur 12 mois","الأدنى في 12 شهراً"):r.rank>=99?L("Highest in 12 months","Plus haut sur 12 mois","الأعلى في 12 شهراً"):r.rank>=50?L(`Dearer than ${Math.round(r.rank)}% of days`,`Plus cher que ${Math.round(r.rank)} % des jours`,`أغلى من ${Math.round(r.rank)}% من الأيام`):L(`Cheaper than ${Math.round(100-r.rank)}% of days`,`Moins cher que ${Math.round(100-r.rank)} % des jours`,`أرخص من ${Math.round(100-r.rank)}% من الأيام`)} · ${L("vs average","vs moyenne","مقابل المتوسط")} <b>${pc(r.vsAvg)}</b> · ${L("1 month","1 mois","شهر")} <b>${pc(r.m1)}</b></div>
 </a>`;};
-  el.innerHTML=`<header class="px-hd"><h2>${L("Timing","Timing","التوقيت")}</h2><div class="tm-cur" role="group">${["USD","XAF"].map(c=>`<button type="button" data-cur="${c}" class="${c===cur?"on":""}">${c}</button>`).join("")}</div></header>
+  el.innerHTML=`<header class="px-hd"><h2>${L("Timing","Timing","التوقيت")}</h2><div class="tm-hr"><div class="tm-cur" role="group">${["USD","XAF"].map(c=>`<button type="button" data-cur="${c}" class="${c===cur?"on":""}">${c}</button>`).join("")}</div><button type="button" class="mk-edit" id="tm-edit">✎ ${L("Edit","Modifier","تعديل")}</button></div></header>
   <p class="tm-intro">${L("Where each cost stands against its own last 12 months, priced in ","Où se situe chaque coût par rapport à ses 12 derniers mois, en ","أين يقف كل بند تكلفة مقارنة بآخر 12 شهراً، بـ")}${cur==="XAF"?L("francs (the dollar move included)","francs (variation du dollar comprise)","الفرنك (مع تغيّر الدولار)"):L("dollars","dollars","الدولار")}.</p>
   ${sum}
   <div class="tm-list">${rows.map(row).join("")||`<p class="tm-e">${L("Not enough price history yet.","Pas encore assez d'historique de prix.","لا يتوفر تاريخ أسعار كافٍ بعد.")}</p>`}</div>
   <p class="px-asof">${L("Computed from daily closes of the last 12 months","Calculé sur les clôtures quotidiennes des 12 derniers mois","محسوب من أسعار الإغلاق اليومية لآخر 12 شهراً")}${cur==="XAF"?L("; francs at the euro peg (655.957) and each day's EUR/USD","; francs au taux fixe de l'euro (655,957) et à l'EUR/USD du jour","؛ الفرنك بسعر ربط اليورو (655.957) وسعر اليورو/الدولار لكل يوم"):""}. ${L("Not trading advice.","Pas un conseil d'investissement.","ليست نصيحة استثمارية.")}</p>`;
   el.querySelectorAll("[data-cur]").forEach(b=>b.onclick=()=>{store.set("tm_ccy",b.dataset.cur);renderTiming(el);});
+  const te=el.querySelector("#tm-edit");if(te)te.onclick=()=>tmEditor(()=>renderTiming(el));
   el.querySelectorAll("[data-dcm]").forEach(a=>a.onclick=e=>{e.preventDefault();open=a.dataset.dcm;window.__mkDir=0;renderMarkets();});
 }
 function renderDecide(){
@@ -3781,8 +3805,8 @@ function renderMarkets(){
   window.__mkRows=GROUPS.flatMap(g=>mkSort(rows.filter(m=>(m.group||"commod")===g&&mkShown(m))));
 
   { const G2=GROUPS.filter(g=>rows.some(m=>(m.group||"commod")===g));
-    $("#mk").insertAdjacentHTML("afterbegin",`<div class="mk-key"><span>${lang==="fr"?"Couleurs = effet sur vos coûts :":lang==="ar"?"الألوان = الأثر على تكاليفك:":"Colours = effect on your costs:"} <b class="r">${lang==="fr"?"vert, moins cher":lang==="ar"?"أخضر، أرخص":"green, cheaper"}</b> · <b class="p">${lang==="fr"?"orange, plus cher":lang==="ar"?"برتقالي، أغلى":"orange, dearer"}</b></span><button type="button" class="mk-edit" id="mk-edit">✎ ${lang==="fr"?"Modifier":lang==="ar"?"تعديل":"Edit"}</button></div>`);
-    $("#mk").insertAdjacentHTML("afterbegin",`<div class="mk-jump" id="mk-jump">${G2.map(g=>{const l=rows.filter(m=>(m.group||"commod")===g&&!m.static&&isFinite(m.change_pct));const av=l.length?l.reduce((a,m)=>a+m.change_pct,0)/l.length:0;return`<button type="button" data-jump="${g}" class="${av>0.05?"up":av<-0.05?"dn":"fl"}"><span>${MK_IC[g]||"•"}</span>${t("g_"+g)}</button>`;}).join("")}</div>`); }
+    $("#mk").insertAdjacentHTML("afterbegin",`<div class="mk-key mk-key-only"><button type="button" class="mk-edit" id="mk-edit">✎ ${lang==="fr"?"Modifier":lang==="ar"?"تعديل":"Edit"}</button></div>`);
+    if(false)$("#mk").insertAdjacentHTML("afterbegin",`<div class="mk-jump" id="mk-jump">${G2.map(g=>{const l=rows.filter(m=>(m.group||"commod")===g&&!m.static&&isFinite(m.change_pct));const av=l.length?l.reduce((a,m)=>a+m.change_pct,0)/l.length:0;return`<button type="button" data-jump="${g}" class="${av>0.05?"up":av<-0.05?"dn":"fl"}"><span>${MK_IC[g]||"•"}</span>${t("g_"+g)}</button>`;}).join("")}</div>`); }
   $("#mk").insertAdjacentHTML("beforeend",quotesHTML());
   document.querySelectorAll("#mk [data-m]").forEach(b=>b.onclick=()=>{open=b.dataset.m;window.__mkDir=0;renderMarkets();});
   mkCols();
