@@ -43,6 +43,13 @@ header.top{position:sticky;top:0;z-index:5;background:var(--bg);padding-top:env(
 .mast .grow{flex:1;min-width:0}
 .dateline{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
 .mast h1{font-family:var(--display);font-size:1.7rem;line-height:1.05;margin:2px 0 0;font-weight:700;letter-spacing:-.01em}
+.lng{position:relative;display:inline-flex}
+.lng-m{position:absolute;top:calc(100% + 6px);inset-inline-end:0;z-index:300;min-width:150px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:6px;display:flex;flex-direction:column}
+.lng-m[hidden]{display:none}
+.lng-m button{all:unset;cursor:pointer;padding:12px 14px;border-radius:10px;font-size:.95rem;color:var(--ink,inherit);display:flex;justify-content:space-between;align-items:center;min-height:24px}
+.lng-m button:hover,.lng-m button:focus-visible{background:var(--line)}
+.lng-m button[aria-checked=true]{font-weight:700}
+.lng-m button[aria-checked=true]::after{content:"✓";margin-inline-start:12px;opacity:.8}
 .iconbtn{border:1px solid var(--line);background:var(--surface);border-radius:999px;height:32px;min-width:32px;padding:0 10px;font-size:.78rem;font-weight:600;cursor:pointer;color:var(--muted);display:inline-flex;align-items:center;justify-content:center}
 .ticker{max-width:640px;margin:0 auto;display:flex;gap:18px;overflow-x:auto;padding:6px 18px 9px;scrollbar-width:none;font-size:.8rem;white-space:nowrap}
 .ticker::-webkit-scrollbar{display:none}
@@ -1872,7 +1879,7 @@ html.mkv-lock,html.mkv-lock body{overflow:hidden}
   <div class="mast">
     <div class="grow"><div class="dateline" id="dateline">&nbsp;</div><h1>Business Desk</h1></div>
     <button class="iconbtn" type="button" id="refresh" aria-label="Refresh"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
-    <button class="iconbtn" type="button" id="lang" aria-label="Switch language">FR</button>
+    <span class="lng"><button class="iconbtn" type="button" id="lang" aria-label="Language" aria-haspopup="menu" aria-expanded="false">EN ▾</button><div class="lng-m" id="lang-m" role="menu" hidden><button type="button" role="menuitemradio" data-l="en">English</button><button type="button" role="menuitemradio" data-l="fr">Français</button><button type="button" role="menuitemradio" data-l="ar" dir="rtl">العربية</button></div></span>
     <button class="iconbtn" type="button" id="theme" aria-label="Switch light or dark">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
     </button>
@@ -2102,8 +2109,8 @@ function renderSixty(){
     art.classList.toggle("open",open);b.setAttribute("aria-expanded",String(open));
     if(open){const x=items[+b.dataset.tc],was=isR(x);NX.read[nxId(x)]=Date.now();store.set("nx_read",NX.read);const ed=edState();ed.seen[+b.dataset.tc]=1;if(Object.keys(ed.seen).length>=n){ed.done=true;const D=store.get("ed_days",{});D[dayKey(new Date())]=1;store.set("ed_days",D);}edSave(ed);
       art.classList.add("rd");setTimeout(()=>art.scrollIntoView({behavior:"smooth",block:"nearest"}),260);
-      const r2=items.filter(isR).length;$("#sixty-h .tc-cnt").textContent=r2+"/"+n;
-      const di=$("#sixty .tc-dots").children[+b.dataset.tc];if(di)di.classList.add("on");
+      const r2=items.filter(isR).length,cn=$("#sixty-h .tc-cnt");if(cn)cn.textContent=r2+"/"+n;
+      const dts=$("#sixty .tc-dots"),di=dts&&dts.children[+b.dataset.tc];if(di)di.classList.add("on");
       renderHeroLite();
       if(!was&&r2>=n){try{rdBurst();}catch(e){}setTimeout(renderSixty,1300);}}
   });
@@ -3411,12 +3418,16 @@ $("#sheet-save").onclick=()=>{alerts[sid]={dir:sdir,v:num($("#sheet-val").value)
 $("#sheet-clear").onclick=()=>{delete alerts[sid];store.set("alerts",alerts);$("#sheet").hidden=true;renderAll();};
 
 function applyText(){
-  document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";$("#lang").textContent=lang==="en"?"FR":lang==="fr"?"ع":"EN";
+  document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";$("#lang").textContent=(lang==="en"?"EN":lang==="fr"?"FR":"ع")+" ▾";document.querySelectorAll("#lang-m [data-l]").forEach(b=>b.setAttribute("aria-checked",b.dataset.l===lang?"true":"false"));
   if(theme)document.documentElement.dataset.theme=theme;else delete document.documentElement.dataset.theme;
   document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
 }
 function renderAll(){applyText();if(!B)return;renderTop();renderHero();renderWeek();renderPush();renderSixty();renderFront();renderOTD();renderAgenda();renderMarkets();renderNews();renderDecide();}
-$("#lang").onclick=()=>{lang=lang==="en"?"fr":lang==="fr"?"ar":"en";store.set("lang",lang);renderAll();};
+{const lb=$("#lang"),lm=$("#lang-m"),show=o=>{lm.hidden=!o;lb.setAttribute("aria-expanded",o?"true":"false");};
+lb.onclick=e=>{e.stopPropagation();show(lm.hidden);};
+lm.onclick=e=>{const b=e.target.closest("[data-l]");if(!b)return;e.stopPropagation();show(false);if(b.dataset.l!==lang){lang=b.dataset.l;store.set("lang",lang);renderAll();}};
+document.addEventListener("click",e=>{if(!lm.hidden&&!e.target.closest(".lng"))show(false);});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!lm.hidden){show(false);lb.focus();}});}
 $("#theme").onclick=()=>{const dark=theme?theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;theme=dark?"light":"dark";store.set("theme",theme);renderAll();};
 
 const V=["today","markets","events","decide"];
