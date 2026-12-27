@@ -1,6 +1,90 @@
 {
  "runs": [
   {
+   "at": "2026-12-27T08:36:04.749Z",
+   "mode": "rules+ai",
+   "findings": [
+    {
+     "id": "eurusd",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "The European Central Bank is set to keep the door open to further rate hikes in 2027, which could eventually offer some support to the single currency."
+    },
+    {
+     "id": "gold",
+     "rule": "the wording contradicts the direction (confusing for a reader)",
+     "action": "removed",
+     "text": "Persistent U.S. rate-hike bets and energy-driven inflation fears pushed bond yields higher, pressuring non-yielding bullion."
+    },
+    {
+     "id": "gold",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Recent dips in the dollar and oil prices alongside year-end buying helped gold recover some ground."
+    },
+    {
+     "id": "silver",
+     "rule": "correlation explanation rested on an unverified source",
+     "action": "replaced by the computed figures",
+     "text": "Over 90 days it moves closely with Gold (0.89)."
+    },
+    {
+     "id": "silver",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Hotter US inflation in November raised bets on bigger Fed hikes; the Fed raised rates to 4.00–4.25% on 9 December and markets price about an 85% chance of another hike in January."
+    },
+    {
+     "id": "sunoil",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Black Sea and Ukrainian regional prices remain steady to firm locally, even as global export pressures weigh on international values."
+    },
+    {
+     "id": "palmoil",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "The market enters 2027 balancing overflowing storage tanks with regulatory export hurdles, creating volatility for edible oil processors."
+    },
+    {
+     "id": "soyoil",
+     "rule": "causes pulling against the rise outweighed those behind it",
+     "action": "re-weighted 60/40",
+     "text": "Up 0.8% over 1 month, from ~1,282 to ~1,292 USD/t"
+    },
+    {
+     "id": "soyoil",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Robust structural demand for US soybean oil used as biofuel feedstock."
+    },
+    {
+     "id": "cocoa",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Chocolate manufacturers report squeezed profit margins due to costly cocoa, passing high costs onto retail shoppers ahead of Valentine's Day."
+    },
+    {
+     "id": "pta_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: -0.4% is inside this market's usual range of about ±3.0% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "meg_cn",
+     "rule": "no cause confirmed by reliable sources",
+     "action": "flagged",
+     "text": "Up 9.2% in a month, from about 592 to 647 USD/t"
+    },
+    {
+     "id": "px_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (-0.2%): no market-moving news was reported for this period."
+    }
+   ]
+  },
+  {
    "at": "2026-12-27T07:14:10.874Z",
    "mode": "rules+ai",
    "findings": [
