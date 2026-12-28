@@ -1,6 +1,78 @@
 {
  "runs": [
   {
+   "at": "2026-12-28T14:28:18.368Z",
+   "mode": "rules+ai",
+   "findings": [
+    {
+     "id": "sunoil",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "FAO reports indicate global vegetable oil price indices remain elevated year-on-year, keeping overall input costs high for food manufacturers."
+    },
+    {
+     "id": "soyoil",
+     "rule": "not verified: only УкрАгроКонсалт (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Spillover support from rising palm oil prices in regional markets lifted overall edible oil sentiment."
+    },
+    {
+     "id": "soyoil",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Concerns over Chinese import demand and weather risks in South America remain key variables watched by soybean processors heading into 2027."
+    },
+    {
+     "id": "soyoil",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Expanding domestic US demand for biofuel feedstocks continues to provide a strong baseline floor for soybean oil."
+    },
+    {
+     "id": "cocoa",
+     "rule": "wrong direction: more supply pushes the price down",
+     "action": "relabelled up -> down",
+     "text": "West African weather concerns and higher Nigerian exports created mixed supply signals."
+    },
+    {
+     "id": "cocoa",
+     "rule": "not a confirmed cause (hedged or mixed wording)",
+     "action": "removed",
+     "text": "West African weather concerns and higher Nigerian exports created mixed supply signals."
+    },
+    {
+     "id": "cocoa",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Abundant global supplies and US dollar strength weighed on international cocoa prices."
+    },
+    {
+     "id": "px_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (+0.4%): no market-moving news was reported for this period."
+    },
+    {
+     "id": "sugar",
+     "rule": "not verified: only Nasdaq (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Sugar prices settled lower in thin holiday trade."
+    },
+    {
+     "id": "sugar",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "India extended duty-free raw sugar imports, providing ongoing support to demand and capping sharper declines."
+    },
+    {
+     "id": "sugar",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Bunge plans to exit sugar trading after a prolonged market slump."
+    }
+   ]
+  },
+  {
    "at": "2026-12-28T13:53:01.623Z",
    "mode": "rules",
    "findings": [
@@ -4777,72 +4849,6 @@
      "rule": "summary replaced: no reliable cause for the move",
      "action": "updated",
      "text": "Down 7% over a month, from ~1,502 to 1,396.9 USD/t."
-    }
-   ]
-  },
-  {
-   "at": "2026-12-25T20:21:48.195Z",
-   "mode": "rules+ai",
-   "findings": [
-    {
-     "id": "usdxaf",
-     "rule": "the wording contradicts the direction (confusing for a reader)",
-     "action": "removed",
-     "text": "Improving risk appetite lifted global stocks, causing investors to sell safe-haven dollars."
-    },
-    {
-     "id": "usdxaf",
-     "rule": "no cause confirmed by reliable sources",
-     "action": "flagged",
-     "text": "Down 0.38% on the day to 612.14 XAF per USD"
-    },
-    {
-     "id": "usdxaf",
-     "rule": "summary replaced: no reliable cause for the move",
-     "action": "updated",
-     "text": "Down 0.38% on the day to 612.14 XAF per USD"
-    },
-    {
-     "id": "cocoa",
-     "rule": "not verified: only Barchart.com (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Higher Nigerian cocoa exports increased available regional supplies."
-    },
-    {
-     "id": "cocoa",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Adverse West African weather concerns threatened upcoming crop yields."
-    },
-    {
-     "id": "soyoil",
-     "rule": "causes pulling against the fall outweighed those behind it",
-     "action": "re-weighted 60/40",
-     "text": "Down 0.2% in a month, from ~1,281 to 1,278 USD/t"
-    },
-    {
-     "id": "soyoil",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "General weakness across agricultural commodities and grain markets pressured prices."
-    },
-    {
-     "id": "sunoil",
-     "rule": "not verified: only ChemAnalyst (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Argentina replaced the Black Sea as a competitive top supplier for buyers like India."
-    },
-    {
-     "id": "sunoil",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Prices remained steady in producing regions despite gains in other vegoils."
-    },
-    {
-     "id": "sunoil",
-     "rule": "AI reviewer: Steady prices in producing regions do not explain a price drop.",
-     "action": "removed",
-     "text": "Prices remained steady in producing regions despite gains in other vegoils."
     }
    ]
   }
