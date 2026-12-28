@@ -2403,6 +2403,12 @@ html.nrd-open{overflow:hidden}
 #v-decide .tm-hr{display:flex;align-items:center;gap:8px}
 
 #mk .mk-key-only{display:flex;justify-content:flex-end;margin:0 0 6px}
+
+.mrow.lane .t-hz .hz{background:var(--sunk);color:var(--text)}
+.ln-f{display:flex;flex-direction:column;gap:12px;padding:4px 2px}
+.ln-f label{display:flex;flex-direction:column;gap:6px;font-size:.78rem;font-weight:600;color:var(--muted)}
+.ln-f input,.ln-f select{font:inherit;font-size:1rem;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text)}
+.ln-f .ln-save{align-self:stretch;min-height:44px}
 </style>
 </head>
 <body>
@@ -3213,6 +3219,47 @@ function renderTX(){
   const R=B.read&&B.read.pick;
   $("#tx").innerHTML=out.length?`<div class="tx-h">${L("Also today","Aussi aujourd'hui","أيضًا اليوم")}</div><div class="tx">${out.join("")}</div>`:"";
 }
+/* Freight lanes to Pointe-Noire: a public figure where one is published, otherwise your own latest quote (kept on this device) */
+const LANES=[
+ {id:"cn",flag:"🇨🇳",n:["China","Chine","الصين"],port:"Shanghai / Qingdao / Nansha",pub:{lo:3300,hi:6050,ctr:"40' HC",when:["Q3 2026","T3 2026","الربع 3 2026"],src:"SPEED INT'L China–Africa rate index",url:"https://www.chinafricashipping.com/news-show-1058745.html"}},
+ {id:"tr",flag:"🇹🇷",n:["Turkey","Turquie","تركيا"],port:"Mersin / Istanbul (Ambarlı)"},
+ {id:"lb",flag:"🇱🇧",n:["Lebanon","Liban","لبنان"],port:"Beirut"},
+ {id:"fr",flag:"🇫🇷",n:["France","France","فرنسا"],port:"Le Havre / Marseille-Fos"},
+ {id:"de",flag:"🇩🇪",n:["Germany","Allemagne","ألمانيا"],port:"Hamburg / Bremerhaven"}];
+function laneTiles(){
+  const L=(a,b,c)=>lang==="ar"?c:lang==="fr"?b:a,Q=store.get("fr_q",{}),loc=lang==="fr"?"fr-FR":"en-GB",n0=x=>Math.round(x).toLocaleString(loc);
+  return LANES.map(l=>{const q=Q[l.id],nm=l.n[lang==="ar"?2:lang==="fr"?1:0];
+    const age=q&&q.date?Math.round((Date.now()-new Date(q.date))/864e5):null;
+    const val=q?n0(q.v):l.pub?`${n0(l.pub.lo)}–${n0(l.pub.hi)}`:"—";
+    const tag=q?L("Your quote","Votre cotation","عرضك"):l.pub?L("Indicative","Indicatif","استرشادي"):L("No public rate","Pas de tarif public","لا سعر منشور");
+    const un=q?`USD / ${esc(q.ctr||"40'")} · ${new Date(q.date).toLocaleDateString(loc,{day:"numeric",month:"short"})}`:l.pub?`USD / ${l.pub.ctr} · ${l.pub.when[lang==="ar"?2:lang==="fr"?1:0]}`:esc(l.port);
+    const note=q?(q.note?esc(q.note)+" · ":"")+(age>30?L(`Quote is ${age} days old: ask for a fresh one.`,`Cotation vieille de ${age} jours : demandez-en une nouvelle.`,`العرض عمره ${age} يوماً: اطلب عرضاً جديداً.`):L("From "+esc(l.port)+".","Depuis "+esc(l.port)+".","من "+esc(l.port)+"."))
+      :l.pub?L(`Range published by a forwarder for China main ports (${l.pub.src}). Not a quote: ask your forwarder before booking.`,`Fourchette publiée par un transitaire pour les principaux ports chinois (${l.pub.src}). Pas une cotation : demandez à votre transitaire.`,`نطاق نشره وكيل شحن للموانئ الصينية الرئيسية (${l.pub.src}). ليس عرضاً: اسأل وكيلك قبل الحجز.`)
+      :L("No reliable public price is published for this lane. Add your forwarder's latest quote to track it.","Aucun prix public fiable n'est publié pour cette ligne. Ajoutez la dernière cotation de votre transitaire pour la suivre.","لا يوجد سعر منشور موثوق لهذا الخط. أضف آخر عرض من وكيل الشحن لمتابعته.");
+    return`<button class="mrow mt2 static lane" type="button" data-lane="${l.id}"><div class="t-hd"><div class="t-id"><div class="nm">${l.flag} ${esc(nm)} → Pointe-Noire</div><div class="un">${un}</div></div><div class="t-px"><div class="v">${val}</div><div class="t-ref">${tag}</div></div></div>
+      <div class="t-note">${note}</div><div class="t-hz"><span class="hz"><em>${q?L("Update your quote","Mettre à jour","تحديث العرض"):L("Add your quote","Ajouter votre cotation","أضف عرضك")}</em><b>✎</b></span></div></button>`;}).join("");
+}
+function laneEdit(id){
+  const L3=(e,f,a)=>lang==="fr"?f:lang==="ar"?a:e,l=LANES.find(x=>x.id===id);if(!l)return;
+  let v=document.getElementById("mked");if(!v){v=document.createElement("div");v.id="mked";document.body.appendChild(v);}
+  const Q=store.get("fr_q",{}),q=Q[id]||{},nm=l.n[lang==="ar"?2:lang==="fr"?1:0],today=new Date().toISOString().slice(0,10);
+  v.innerHTML=`<div class="me-bg" data-x></div><section class="me-p" role="dialog" aria-modal="true" aria-label="${esc(nm)} → Pointe-Noire">
+    <header><div><h3>${l.flag} ${esc(nm)} → Pointe-Noire</h3><p>${L3("Your forwarder's latest all-in ocean freight quote. Saved on this device only.","Dernière cotation fret maritime tout compris de votre transitaire. Enregistrée sur cet appareil uniquement.","آخر عرض شحن بحري شامل من وكيلك. يُحفظ على هذا الجهاز فقط.")}</p></div><button type="button" class="me-done" data-x>${L3("Close","Fermer","إغلاق")}</button></header>
+    <div class="me-b"><form class="ln-f" id="ln-f">
+      <label>${L3("Price (USD)","Prix (USD)","السعر (دولار)")}<input name="v" type="number" inputmode="decimal" min="0" step="1" value="${q.v||""}" required></label>
+      <label>${L3("Container","Conteneur","الحاوية")}<select name="ctr">${["20'","40'","40' HC"].map(c=>`<option${(q.ctr||"40'")===c?" selected":""}>${c}</option>`).join("")}</select></label>
+      <label>${L3("Quote date","Date de la cotation","تاريخ العرض")}<input name="date" type="date" max="${today}" value="${q.date||today}" required></label>
+      <label>${L3("Note (port, carrier, validity)","Note (port, armateur, validité)","ملاحظة (الميناء، الناقل، الصلاحية)")}<input name="note" type="text" maxlength="80" value="${esc(q.note||"")}"></label>
+      <button type="submit" class="me-done ln-save">${L3("Save","Enregistrer","حفظ")}</button>
+      ${Q[id]?`<button type="button" class="me-reset" id="ln-del">${L3("Remove this quote","Supprimer cette cotation","حذف هذا العرض")}</button>`:""}
+    </form></div></section>`;
+  const esc1=e=>{if(e.key==="Escape")close();};
+  const close=fb=>{if(fb!==true)BK.done();v.classList.remove("on");document.documentElement.classList.remove("mked-open");setTimeout(()=>{v.innerHTML="";},200);document.removeEventListener("keydown",esc1);renderMarkets();};
+  v.querySelectorAll("[data-x]").forEach(b=>b.onclick=close);
+  v.querySelector("#ln-f").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),val=+f.get("v");if(!(val>0))return;const Q2=store.get("fr_q",{});Q2[id]={v:val,ctr:f.get("ctr"),date:f.get("date"),note:String(f.get("note")||"").trim()};store.set("fr_q",Q2);close();};
+  const d=v.querySelector("#ln-del");if(d)d.onclick=()=>{const Q2=store.get("fr_q",{});delete Q2[id];store.set("fr_q",Q2);close();};
+  BK.push(close);document.addEventListener("keydown",esc1);requestAnimationFrame(()=>{v.classList.add("on");document.documentElement.classList.add("mked-open");});
+}
 /* phone back button / back swipe closes the open pop-up (market card, story, lists, editors) instead of leaving the app */
 const BK={stack:[],skip:0,
   push(close){history.pushState({bk:BK.stack.length+1},"");BK.stack.push(close);},
@@ -3824,6 +3871,7 @@ function renderMarkets(){
   if($("#mk-edit"))$("#mk-edit").onclick=mkEditor;
   if(window.__mkApplied){window.__mkApplied=0;$("#mk").insertAdjacentHTML("afterbegin",`<div class="mk-ok">✓ ${lang==="fr"?"Votre liste de marchés a été appliquée sur cet appareil.":lang==="ar"?"تم تطبيق قائمة أسواقك على هذا الجهاز.":"Your markets list is now on this device."}</div>`);}
   mkViewer();
+  { const fg=document.querySelector("#mkg-freight .mlist"); if(fg){fg.insertAdjacentHTML("beforeend",laneTiles());fg.querySelectorAll("[data-lane]").forEach(b=>b.onclick=()=>laneEdit(b.dataset.lane));} }
   document.querySelectorAll("#mk .mgroup").forEach(g=>deck(g,g.querySelector(".mlist"),".mrow"));
   dkNudge(document.querySelector("#mk .mlist"),"mk_nudge");
 }
