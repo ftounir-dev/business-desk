@@ -235,11 +235,15 @@ function cleanDesc(d, title) {
   if (d.length > 230) d = d.slice(0, 230).replace(/\s+\S*$/, "") + "…";
   return d;
 }
+let GN_FAILS = 0;   // Google News refusals (503) in this run
 async function newsQuery(cat, q) {
+  // Google News sometimes refuses for a while; after 4 refusals, or past 10 minutes, skip it so the run always finishes (earlier stories are reused)
+  if (GN_FAILS >= 4 || Date.now() - T0 > 10 * 60e3) throw new Error("skipped: Google News busy or time budget reached");
   if (typeof q === "string") q = { q, hl: "en", gl: "US" };   // a plain text query: English, US edition
   q = { hl: "en", gl: "US", ...q };
   const url = `https://news.google.com/rss/search?q=${encodeURIComponent(q.q + " when:" + cfg.news_max_age_days + "d")}&hl=${q.hl}&gl=${q.gl}&ceid=${q.gl}:${q.hl}`;
-  const xml = await get(url, "xml");
+  let xml;
+  try { xml = await get(url, "xml"); GN_FAILS = 0; } catch (e) { if (/\b(429|503)\b/.test(e.message)) GN_FAILS++; throw e; }
   return [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(m => m[1]).map(b => {
     let title = tag(b, "title");
     const source = tag(b, "source");
@@ -264,7 +268,9 @@ const OFFICIAL_Q = [
   { cat: "cemac", q: "COBAC règlement OR banques CEMAC", hl: "fr", gl: "CM" },
 ];
 const ECON_OFF = /financ|budget|impôt|impot|fiscal|NIU|douane|taxe|tva|loi de finances|banque|bancaire|monétaire|crédit|dette|trésor|BEAC|COBAC|CEMAC|économ|entreprise|investiss|marché public|circulaire|décret|arrêté|règlement|réforme/i;
-async function officialNews(cat) {
+const OFFICIAL_MEMO = {};   // the official feeds are read once per run, then shared by the Congo and Official sections
+function officialNews(cat) { return OFFICIAL_MEMO[cat] ||= officialNews0(cat); }
+async function officialNews0(cat) {
   const out = [];
   for (const f of OFFICIAL_FEEDS.filter(f => f.cat === cat)) {
     let ok = false;
