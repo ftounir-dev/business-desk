@@ -3219,47 +3219,6 @@ function renderTX(){
   const R=B.read&&B.read.pick;
   $("#tx").innerHTML=out.length?`<div class="tx-h">${L("Also today","Aussi aujourd'hui","أيضًا اليوم")}</div><div class="tx">${out.join("")}</div>`:"";
 }
-/* Freight lanes to Pointe-Noire: a public figure where one is published, otherwise your own latest quote (kept on this device) */
-const LANES=[
- {id:"cn",flag:"🇨🇳",n:["China","Chine","الصين"],port:"Shanghai / Ningbo / Qingdao",pub:{v:4600,cur:"USD",ctr:"40'",est:1,when:["avg Q3–Q4 2026","moy. T3–T4 2026","متوسط الربع 3–4 2026"],src:["Average of MSC's all-in rate to West Africa base ports (USD 5,150, 15–31 Oct), forwarder all-in quotes to Tema/Abidjan (USD 3,500–4,300, Aug) and the SPEED INT'L Pointe-Noire range (USD 3,300–6,050, Q3).","Moyenne du tarif all-in MSC vers les ports de base d'Afrique de l'Ouest (5 150 USD, 15–31 oct.), des cotations transitaires vers Tema/Abidjan (3 500–4 300 USD, août) et de la fourchette SPEED INT'L Pointe-Noire (3 300–6 050 USD, T3).","متوسط سعر MSC الشامل إلى موانئ غرب أفريقيا الأساسية (5,150 دولار) وعروض وكلاء الشحن إلى تيما/أبيدجان (3,500–4,300) ونطاق SPEED لبوانت نوار (3,300–6,050)."]}},
- {id:"tr",flag:"🇹🇷",n:["Turkey","Turquie","تركيا"],port:"Mersin / Istanbul / Gebze",pub:{v:4900,cur:"USD",ctr:"40'",est:1,when:["avg 2026","moy. 2026","متوسط 2026"],src:["Average of Turkish freight indicators to Tema (USD 4,100–5,200 per 40' HC) and a Gebze → Lobito quote (from USD 5,223 per 40'), the nearest published lanes to Pointe-Noire.","Moyenne des indicateurs de fret turcs vers Tema (4 100–5 200 USD/40' HC) et d'une cotation Gebze → Lobito (à partir de 5 223 USD/40'), lignes publiées les plus proches de Pointe-Noire.","متوسط مؤشرات الشحن التركية إلى تيما (4,100–5,200 دولار/40 قدم) وعرض جبزة → لوبيتو (من 5,223 دولار)، وهي أقرب الخطوط المنشورة إلى بوانت نوار."]}},
- {id:"lb",flag:"🇱🇧",n:["Lebanon","Liban","لبنان"],port:"Beirut",pub:{v:4900,cur:"USD",ctr:"40'",est:1,when:["East Med avg","moy. Méd. Est","متوسط شرق المتوسط"],src:["Same East Mediterranean level as Turkey: Beirut cargo to West Africa transships through the same Med hubs (Hapag-Lloyd quoted Beirut → Apapa at USD 2,700 per 20').","Même niveau Méditerranée Est que la Turquie : le fret de Beyrouth vers l'Afrique de l'Ouest transborde par les mêmes hubs (Hapag-Lloyd : Beyrouth → Apapa 2 700 USD/20').","نفس مستوى شرق المتوسط مثل تركيا: شحنات بيروت إلى غرب أفريقيا تمر عبر نفس المحاور (هاباغ لويد: بيروت → أبابا 2,700 دولار/20 قدم)."]}},
- {id:"fr",flag:"🇫🇷",n:["France","France","فرنسا"],port:"Le Havre",pub:{v:2400,cur:"USD",ctr:"40'",est:1,when:["Hapag-Lloyd tariff","tarif Hapag-Lloyd","تعرفة هاباغ لويد"],src:["Hapag-Lloyd Le Havre → Pointe-Noire base rate EUR 2,150 per 40' dry (from 1 Jul 2026) plus its EUR 90 peak-season surcharge (from 1 Dec), converted at today's EUR/USD. Other surcharges extra.","Tarif de base Hapag-Lloyd Le Havre → Pointe-Noire 2 150 EUR/40' (depuis le 1er juil. 2026) plus la surcharge haute saison de 90 EUR (depuis le 1er déc.), converti à l'EUR/USD du jour. Autres surcharges en sus.","سعر هاباغ لويد الأساسي لوهافر → بوانت نوار 2,150 يورو/40 قدم زائد رسم الموسم 90 يورو، محوّل بسعر اليوم."]}},
- {id:"de",flag:"🇩🇪",n:["Germany","Allemagne","ألمانيا"],port:"Hamburg / Bremerhaven",pub:{v:2400,cur:"USD",ctr:"40'",est:1,when:["North Europe tariff","tarif Europe du Nord","تعرفة شمال أوروبا"],src:["Hamburg sits in the same North Europe tariff range as Le Havre for West Africa, so this uses the Hapag-Lloyd Le Havre → Pointe-Noire level (EUR 2,150 + EUR 90 surcharge).","Hambourg est dans la même zone tarifaire Europe du Nord que Le Havre pour l'Afrique de l'Ouest : niveau Hapag-Lloyd Le Havre → Pointe-Noire (2 150 EUR + 90 EUR de surcharge).","هامبورغ ضمن نفس نطاق تعرفة شمال أوروبا مثل لوهافر، لذا يُستخدم مستوى هاباغ لويد (2,150 يورو + 90)."]}}];
-function laneTiles(){
-  const L=(a,b,c)=>lang==="ar"?c:lang==="fr"?b:a,Q=store.get("fr_q",{}),loc=lang==="fr"?"fr-FR":"en-GB",n0=x=>Math.round(x).toLocaleString(loc);
-  return LANES.map(l=>{const q=Q[l.id],nm=l.n[lang==="ar"?2:lang==="fr"?1:0];
-    const age=q&&q.date?Math.round((Date.now()-new Date(q.date))/864e5):null;
-    const val=q?n0(q.v):l.pub?(l.pub.v?(l.pub.est?"≈ ":"")+n0(l.pub.v):`${n0(l.pub.lo)}–${n0(l.pub.hi)}`):"—";
-    const tag=q?L("Your quote","Votre cotation","عرضك"):l.pub?(l.pub.est?L("Estimate","Estimation","تقدير"):L("Carrier rate","Tarif armateur","سعر الناقل")):L("Quote needed","Cotation à obtenir","يلزم عرض سعر");
-    const un=q?`USD / ${esc(q.ctr||"40'")} · ${new Date(q.date).toLocaleDateString(loc,{day:"numeric",month:"short"})}`:l.pub?`${l.pub.cur||"USD"} / ${l.pub.ctr} · ${l.pub.when[lang==="ar"?2:lang==="fr"?1:0]}`:esc(l.port);
-    const note=q?(q.note?esc(q.note)+" · ":"")+(age>30?L(`Quote is ${age} days old: ask for a fresh one.`,`Cotation vieille de ${age} jours : demandez-en une nouvelle.`,`العرض عمره ${age} يوماً: اطلب عرضاً جديداً.`):L("From "+esc(l.port)+".","Depuis "+esc(l.port)+".","من "+esc(l.port)+"."))
-      :l.pub?esc(Array.isArray(l.pub.src)?l.pub.src[lang==="ar"?2:lang==="fr"?1:0]:l.pub.src)
-      :L("Carriers quote this lane only on request (Maersk, CMA CGM, MSC, Hapag-Lloyd booking tools). Tap to add the latest quote.","Les armateurs ne publient ce tarif que sur demande (outils de réservation Maersk, CMA CGM, MSC, Hapag-Lloyd). Touchez pour ajouter la dernière cotation.","الناقلون لا ينشرون سعر هذا الخط إلا عند الطلب. المس لإضافة آخر عرض.");
-    return`<button class="mrow mt2 static lane" type="button" data-lane="${l.id}"><div class="t-hd"><div class="t-id"><div class="nm">${l.flag} ${esc(nm)} → Pointe-Noire</div><div class="un">${un}</div></div><div class="t-px"><div class="v">${val}</div><div class="t-ref">${tag}</div></div></div>
-      <div class="t-note">${note}</div><div class="t-hz"><span class="hz"><em>${q?L("Update your quote","Mettre à jour","تحديث العرض"):L("Add your quote","Ajouter votre cotation","أضف عرضك")}</em><b>✎</b></span></div></button>`;}).join("");
-}
-function laneEdit(id){
-  const L3=(e,f,a)=>lang==="fr"?f:lang==="ar"?a:e,l=LANES.find(x=>x.id===id);if(!l)return;
-  let v=document.getElementById("mked");if(!v){v=document.createElement("div");v.id="mked";document.body.appendChild(v);}
-  const Q=store.get("fr_q",{}),q=Q[id]||{},nm=l.n[lang==="ar"?2:lang==="fr"?1:0],today=new Date().toISOString().slice(0,10);
-  v.innerHTML=`<div class="me-bg" data-x></div><section class="me-p" role="dialog" aria-modal="true" aria-label="${esc(nm)} → Pointe-Noire">
-    <header><div><h3>${l.flag} ${esc(nm)} → Pointe-Noire</h3><p>${L3("Your forwarder's latest all-in ocean freight quote. Saved on this device only.","Dernière cotation fret maritime tout compris de votre transitaire. Enregistrée sur cet appareil uniquement.","آخر عرض شحن بحري شامل من وكيلك. يُحفظ على هذا الجهاز فقط.")}</p></div><button type="button" class="me-done" data-x>${L3("Close","Fermer","إغلاق")}</button></header>
-    <div class="me-b"><form class="ln-f" id="ln-f">
-      <label>${L3("Price (USD)","Prix (USD)","السعر (دولار)")}<input name="v" type="number" inputmode="decimal" min="0" step="1" value="${q.v||""}" required></label>
-      <label>${L3("Container","Conteneur","الحاوية")}<select name="ctr">${["20'","40'","40' HC"].map(c=>`<option${(q.ctr||"40'")===c?" selected":""}>${c}</option>`).join("")}</select></label>
-      <label>${L3("Quote date","Date de la cotation","تاريخ العرض")}<input name="date" type="date" max="${today}" value="${q.date||today}" required></label>
-      <label>${L3("Note (port, carrier, validity)","Note (port, armateur, validité)","ملاحظة (الميناء، الناقل، الصلاحية)")}<input name="note" type="text" maxlength="80" value="${esc(q.note||"")}"></label>
-      <button type="submit" class="me-done ln-save">${L3("Save","Enregistrer","حفظ")}</button>
-      ${Q[id]?`<button type="button" class="me-reset" id="ln-del">${L3("Remove this quote","Supprimer cette cotation","حذف هذا العرض")}</button>`:""}
-    </form></div></section>`;
-  const esc1=e=>{if(e.key==="Escape")close();};
-  const close=fb=>{if(fb!==true)BK.done();v.classList.remove("on");document.documentElement.classList.remove("mked-open");setTimeout(()=>{v.innerHTML="";},200);document.removeEventListener("keydown",esc1);renderMarkets();};
-  v.querySelectorAll("[data-x]").forEach(b=>b.onclick=close);
-  v.querySelector("#ln-f").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),val=+f.get("v");if(!(val>0))return;const Q2=store.get("fr_q",{});Q2[id]={v:val,ctr:f.get("ctr"),date:f.get("date"),note:String(f.get("note")||"").trim()};store.set("fr_q",Q2);close();};
-  const d=v.querySelector("#ln-del");if(d)d.onclick=()=>{const Q2=store.get("fr_q",{});delete Q2[id];store.set("fr_q",Q2);close();};
-  BK.push(close);document.addEventListener("keydown",esc1);requestAnimationFrame(()=>{v.classList.add("on");document.documentElement.classList.add("mked-open");});
-}
 /* phone back button / back swipe closes the open pop-up (market card, story, lists, editors) instead of leaving the app */
 const BK={stack:[],skip:0,
   push(close){history.pushState({bk:BK.stack.length+1},"");BK.stack.push(close);},
@@ -3871,7 +3830,6 @@ function renderMarkets(){
   if($("#mk-edit"))$("#mk-edit").onclick=mkEditor;
   if(window.__mkApplied){window.__mkApplied=0;$("#mk").insertAdjacentHTML("afterbegin",`<div class="mk-ok">✓ ${lang==="fr"?"Votre liste de marchés a été appliquée sur cet appareil.":lang==="ar"?"تم تطبيق قائمة أسواقك على هذا الجهاز.":"Your markets list is now on this device."}</div>`);}
   mkViewer();
-  { const fg=document.querySelector("#mkg-freight .mlist"); if(fg){fg.insertAdjacentHTML("beforeend",laneTiles());fg.querySelectorAll("[data-lane]").forEach(b=>b.onclick=()=>laneEdit(b.dataset.lane));} }
   document.querySelectorAll("#mk .mgroup").forEach(g=>deck(g,g.querySelector(".mlist"),".mrow"));
   dkNudge(document.querySelector("#mk .mlist"),"mk_nudge");
 }
