@@ -1,6 +1,84 @@
 {
  "runs": [
   {
+   "at": "2026-12-28T11:26:30.916Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "eurusd",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "The European Central Bank keeps the door open to further rate hikes in 2027, which may offer future support to the euro against sustained dollar pressure."
+    },
+    {
+     "id": "sunoil",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "The broader FAO Vegetable Oil Price Index remains 20% higher year-on-year, driven by global vegetable oil inflation."
+    },
+    {
+     "id": "cocoa",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "High cocoa input costs continue to squeeze chocolate makers' margins, forcing companies like Barry Callebaut to report profits below forecasts."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures -0.2% and MEG futures +3.0% in China, adding about 38 RMB to the raw-material cost of a tonne of PET (+0.6%)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "causes pulling against the fall outweighed those behind it",
+     "action": "re-weighted 60/40",
+     "text": "Down 1.2% in a week, from about 1,033 to 1,021 USD/t"
+    },
+    {
+     "id": "pet_cn",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned, and US crude stocks unexpectedly rose 828,000 barrels; Zhengzhou PET futures then fell 1.77% on 24 December."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures -0.2% and MEG futures +3.0% in China, adding about 38 RMB to the raw-material cost of a tonne of PET (+0.6%)."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Oil dropped about 7% in the week to 11 December and hit a four-month low on 15 December as forecasts of a 2027 supply surplus and weaker demand outweighed shipping threats."
+    },
+    {
+     "id": "sugar",
+     "rule": "sources are older than the move (over 14 days)",
+     "action": "moved to background",
+     "text": "Bunge plans to exit sugar trading after a prolonged market slump."
+    },
+    {
+     "id": "sugar",
+     "rule": "not verified: only Nasdaq (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Sugar prices consolidate in thin holiday trade."
+    },
+    {
+     "id": "sugar",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "India extended duty-free raw sugar imports, providing support to global demand."
+    },
+    {
+     "id": "sugar",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: -1.5% is inside this market's usual range of about ±4.8% over this period, so no specific event is needed to explain it."
+    }
+   ]
+  },
+  {
    "at": "2026-12-28T07:20:03.307Z",
    "mode": "rules",
    "findings": [
@@ -4945,108 +5023,6 @@
      "rule": "summary rewritten from the audited main cause",
      "action": "updated",
      "text": "Resin buyers kept purchasing flat as they weighed risks heading into 2027, preventing upward price momentum."
-    }
-   ]
-  },
-  {
-   "at": "2026-12-25T19:55:00.926Z",
-   "mode": "rules+ai",
-   "findings": [
-    {
-     "id": "gold",
-     "rule": "no sourced cause explains the fall",
-     "action": "flagged",
-     "text": "Down 15.6% over 3 months, from ~4,321 to 3,646.70 USD/oz"
-    },
-    {
-     "id": "gold",
-     "rule": "summary replaced: no reliable cause for the move",
-     "action": "updated",
-     "text": "Down 15.6% over 3 months, from ~4,321 to 3,646.70 USD/oz"
-    },
-    {
-     "id": "silver",
-     "rule": "no sourced cause explains the fall",
-     "action": "flagged",
-     "text": "Down 34% over 3 months, from about 64 to 42.42"
-    },
-    {
-     "id": "silver",
-     "rule": "summary replaced: no reliable cause for the move",
-     "action": "updated",
-     "text": "Down 34% over 3 months, from about 64 to 42.42"
-    },
-    {
-     "id": "gold",
-     "rule": "AI reviewer: Weak durable goods data and negative sentiment should push gold up, not weigh on it.",
-     "action": "relabelled up -> down",
-     "text": "U.S. durable goods orders dropped by a surprise 1.6% in November, shifting macroeconomic sentiment and weighing on bullion."
-    },
-    {
-     "id": "cocoa",
-     "rule": "AI reviewer: Higher exports increase supply, which should push prices down, not keep them elevated.",
-     "action": "relabelled down -> up",
-     "text": "Higher Nigerian cocoa exports provided mixed supply signals, though overall market tightness kept prices elevated."
-    },
-    {
-     "id": "sunoil",
-     "rule": "AI reviewer: Lower Ukrainian exports mean less supply, which pushes prices up, not down.",
-     "action": "relabelled up -> down",
-     "text": "Ukrainian sunflowerseed product exports fell due to reduced crushing activity caused by Russian attacks."
-    },
-    {
-     "id": "gold",
-     "rule": "wrong direction: weak data, lower rates or a weaker dollar support precious metals",
-     "action": "relabelled down -> up",
-     "text": "U.S. durable goods orders dropped by a surprise 1.6% in November, shifting macroeconomic sentiment and weighing on bullion."
-    },
-    {
-     "id": "gold",
-     "rule": "no sourced cause explains the fall",
-     "action": "flagged",
-     "text": "Down 15.6% over 3 months, from ~4,321 to 3,646.70 USD/oz"
-    },
-    {
-     "id": "gold",
-     "rule": "summary replaced: no reliable cause for the move",
-     "action": "updated",
-     "text": "Down 15.6% over 3 months, from ~4,321 to 3,646.70 USD/oz"
-    },
-    {
-     "id": "silver",
-     "rule": "no sourced cause explains the fall",
-     "action": "flagged",
-     "text": "Down 34% over 3 months, from about 64 to 42.42"
-    },
-    {
-     "id": "silver",
-     "rule": "summary replaced: no reliable cause for the move",
-     "action": "updated",
-     "text": "Down 34% over 3 months, from about 64 to 42.42"
-    },
-    {
-     "id": "cocoa",
-     "rule": "wrong direction: more supply pushes the price down",
-     "action": "relabelled up -> down",
-     "text": "Higher Nigerian cocoa exports provided mixed supply signals, though overall market tightness kept prices elevated."
-    },
-    {
-     "id": "cocoa",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "West African weather concerns and risks pushed prices higher, impacting chocolate manufacturing costs."
-    },
-    {
-     "id": "sunoil",
-     "rule": "wrong direction: less supply pushes the price up",
-     "action": "relabelled down -> up",
-     "text": "Ukrainian sunflowerseed product exports fell due to reduced crushing activity caused by Russian attacks."
-    },
-    {
-     "id": "sunoil",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Trade flows shifted as Argentina replaced the Black Sea region as India's top sunflower oil supplier."
     }
    ]
   }
