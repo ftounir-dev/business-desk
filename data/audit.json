@@ -1,6 +1,120 @@
 {
  "runs": [
   {
+   "at": "2026-12-28T18:19:31.122Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "sunoil",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "The FAO Vegetable Oil Price Index remained 20% higher year-on-year, showing broader baseline inflation in edible oils."
+    },
+    {
+     "id": "palmoil",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Indonesia seized 7 million hectares in a forestry grab, tightening long-term land availability for cultivation."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs fell over the week: PTA futures -1.1% and MEG futures +0.6% in China, taking about 46 RMB to the raw-material cost of a tonne of PET (-0.7%)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned, and US crude stocks unexpectedly rose 828,000 barrels; Zhengzhou PET futures then fell 1.77% on 24 December."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs fell over the week: PTA futures -1.1% and MEG futures +0.6% in China, taking about 46 RMB to the raw-material cost of a tonne of PET (-0.7%)."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Oil dropped about 7% in the week to 11 December and hit a four-month low on 15 December as forecasts of a 2027 supply surplus and weaker demand outweighed shipping threats."
+    },
+    {
+     "id": "px_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (-0.3%): no market-moving news was reported for this period."
+    },
+    {
+     "id": "px_cn",
+     "rule": "the analyst view only says there is no trigger",
+     "action": "not used",
+     "text": "No clear news trigger in the sources for today's slight move; keep an eye on upstream crude oil costs and regional aromatics operating rates."
+    },
+    {
+     "id": "maize",
+     "rule": "not verified: only Farm Progress (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "The U.S.-China trade truce was extended, leading to a surge in corn sales as traders secured orders."
+    },
+    {
+     "id": "maize",
+     "rule": "sources are older than the move (over 14 days)",
+     "action": "moved to background",
+     "text": "The market rally took a pre-holiday breather as overall demand slipped and trading activity slowed."
+    },
+    {
+     "id": "maize",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Corn prices diverge between Ukraine and the EU, reflecting regional freight differentials and local supply-demand balances."
+    },
+    {
+     "id": "maize",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: -0.7% is inside this market's usual range of about ±2.8% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "diesel",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Distillate markets faced pressure as record US flows headed to Europe, easing regional tightness and narrowing refining margins."
+    },
+    {
+     "id": "diesel",
+     "rule": "no news cause: part of a wider move in a closely linked market",
+     "action": "added",
+     "text": "Part of a wider move: Brent fell 7.4% over a month too; the two move together (correlation 0.7). Main verified driver: Iran's military said four tankers caught fire after hitting mines near the Strait of Hormuz on 26 Dec"
+    },
+    {
+     "id": "diesel",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Part of a wider move: Brent fell 7.4% over a month too; the two move together (correlation 0.7). Main verified driver: Iran's military said four tankers caught fire after hitting mines near the Strait of Hormuz on 26 Dec"
+    },
+    {
+     "id": "copper",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Soaring metal values have triggered localized theft targeting critical infrastructure and cultural sites as scrap value rises."
+    },
+    {
+     "id": "copper",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: +2.2% is inside this market's usual range of about ±7.8% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "copper",
+     "rule": "no sourced cause explains the fall",
+     "action": "flagged",
+     "text": "Steadied near $12,018/t, up 2.2% over the past month"
+    }
+   ]
+  },
+  {
    "at": "2026-12-28T14:28:18.368Z",
    "mode": "rules+ai",
    "findings": [
@@ -4723,132 +4837,6 @@
      "rule": "summary rewritten from the audited main cause",
      "action": "updated",
      "text": "Sunflower oil had become 472 USD/t dearer than Palm oil a month ago; the gap has since narrowed to 259 (Sunflower oil -7.0%, Palm oil +10.5%)."
-    }
-   ]
-  },
-  {
-   "at": "2026-12-25T20:51:32.935Z",
-   "mode": "rules+ai",
-   "findings": [
-    {
-     "id": "eurusd",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "The European Central Bank keeps the door open to further hikes in 2027, but the euro remains constrained by the broad strength of the US economy."
-    },
-    {
-     "id": "eurusd",
-     "rule": "causes pulling against the rise outweighed those behind it",
-     "action": "re-weighted 60/40",
-     "text": "Up 0.39% on the day to 1.0716; down 2.3% over the past month"
-    },
-    {
-     "id": "eurusd",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "The dollar slipped slightly ahead of PCE inflation data, offering temporary relief to the euro."
-    },
-    {
-     "id": "gold",
-     "rule": "the wording contradicts the direction (confusing for a reader)",
-     "action": "removed",
-     "text": "Persistent US rate-hike bets and energy-driven inflation fears lifted Treasury yields, pressuring non-yielding gold."
-    },
-    {
-     "id": "gold",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Wall Street banks projected gold to recover in 2027 following a savage year-end sell-off."
-    },
-    {
-     "id": "silver",
-     "rule": "the wording contradicts the direction (confusing for a reader)",
-     "action": "removed",
-     "text": "Persisting US rate-hike bets and energy-driven inflation fears lifted yields, pushing precious metals down."
-    },
-    {
-     "id": "silver",
-     "rule": "no sourced cause explains the fall",
-     "action": "flagged",
-     "text": "Down 34% over 3 months, from ~64 to 42.42"
-    },
-    {
-     "id": "silver",
-     "rule": "summary replaced: no reliable cause for the move",
-     "action": "updated",
-     "text": "Down 34% over 3 months, from ~64 to 42.42"
-    },
-    {
-     "id": "soyoil",
-     "rule": "not verified: only www.stonex.com (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Soybean oil prices have come to closely follow crude oil markets due to biofuel demand."
-    },
-    {
-     "id": "soyoil",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Grain prices fell as soybean oil slumped alongside pre-holiday trade pullbacks."
-    },
-    {
-     "id": "sunoil",
-     "rule": "no sourced cause explains the fall",
-     "action": "flagged",
-     "text": "Down 7% over a month, from ~1,502 to 1,396.9 USD/t."
-    },
-    {
-     "id": "sunoil",
-     "rule": "summary replaced: no reliable cause for the move",
-     "action": "updated",
-     "text": "Down 7% over a month, from ~1,502 to 1,396.9 USD/t."
-    },
-    {
-     "id": "pet_fea",
-     "rule": "not verified: only Polymerupdate (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Spot prices in Europe fell amid seasonal demand weakness while contract values remained stable."
-    },
-    {
-     "id": "pet_fea",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Global PET resin supply trends remain closely tied to regional trade policies and feedstock capacity shifts."
-    },
-    {
-     "id": "gold",
-     "rule": "AI reviewer: Future price projections are not causal drivers of current price.",
-     "action": "removed",
-     "text": "Wall Street banks projected gold to recover in 2027 following a savage year-end sell-off."
-    },
-    {
-     "id": "silver",
-     "rule": "AI reviewer: Gold price movements are not a valid supply/demand cause for silver.",
-     "action": "removed",
-     "text": "On the day, gold settled higher as oil prices and the dollar slipped."
-    },
-    {
-     "id": "sunoil",
-     "rule": "AI reviewer: Reduced exports and crushing output should push prices down, not up.",
-     "action": "relabelled up -> down",
-     "text": "Black Sea sunflowerseed product exports and Ukrainian crushing dropped due to regional attacks and reduced export capacity."
-    },
-    {
-     "id": "sunoil",
-     "rule": "wrong direction: less supply pushes the price up",
-     "action": "relabelled down -> up",
-     "text": "Black Sea sunflowerseed product exports and Ukrainian crushing dropped due to regional attacks and reduced export capacity."
-    },
-    {
-     "id": "sunoil",
-     "rule": "no sourced cause explains the fall",
-     "action": "flagged",
-     "text": "Down 7% over a month, from ~1,502 to 1,396.9 USD/t."
-    },
-    {
-     "id": "sunoil",
-     "rule": "summary replaced: no reliable cause for the move",
-     "action": "updated",
-     "text": "Down 7% over a month, from ~1,502 to 1,396.9 USD/t."
     }
    ]
   }
