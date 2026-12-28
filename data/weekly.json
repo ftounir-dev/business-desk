@@ -1,54 +1,58 @@
 {
- "at": "2026-12-27T23:33:13.655Z",
+ "at": "2026-12-28T23:16:24.225Z",
  "counts": {
-  "high": 0,
-  "medium": 8,
+  "high": 2,
+  "medium": 11,
   "low": 0
  },
  "checks": "66 passed, 0 failed",
  "reliability": {
   "pages build and deployment": {
-   "runs": 819,
+   "runs": 862,
    "failed": 0,
    "fail_pct": 0,
    "median_min": 0.8,
    "max_min": 5.9,
-   "longest_gap_h": 6.5
-  },
-  "Update Business Desk": {
-   "runs": 117,
-   "failed": 2,
-   "fail_pct": 1.7,
-   "median_min": 9.4,
-   "max_min": 38,
-   "longest_gap_h": 8.6
+   "longest_gap_h": 0.2
   },
   "Market prices (continuous)": {
-   "runs": 31,
+   "runs": 36,
    "failed": 0,
    "fail_pct": 0,
    "median_min": 315,
    "max_min": 468.4,
    "longest_gap_h": 5.9
   },
+  "Update Business Desk": {
+   "runs": 81,
+   "failed": 3,
+   "fail_pct": 3.7,
+   "median_min": 12.7,
+   "max_min": 44.3,
+   "longest_gap_h": 8.6
+  },
   "Video trial": {
-   "runs": 32,
+   "runs": 21,
    "failed": 1,
-   "fail_pct": 3.1,
-   "median_min": 3.1,
+   "fail_pct": 4.8,
+   "median_min": 3.2,
    "max_min": 6,
    "longest_gap_h": 18.1
-  },
-  "Market prices (every 15 minutes)": {
-   "runs": 1,
-   "failed": 0,
-   "fail_pct": 0,
-   "median_min": 0.3,
-   "max_min": 0.3,
-   "longest_gap_h": 0
   }
  },
  "findings": [
+  {
+   "sev": "high",
+   "area": "data",
+   "what": "data/brief.json last written 5 h ago (limit 3 h)",
+   "fix": "check the workflow / desk"
+  },
+  {
+   "sev": "high",
+   "area": "data",
+   "what": "data/health.json last written 4 h ago (limit 3 h)",
+   "fix": "check the workflow / desk"
+  },
   {
    "sev": "medium",
    "area": "settings",
@@ -64,25 +68,43 @@
   {
    "sev": "medium",
    "area": "health",
-   "what": "pet_fea: price is 12 days old (2026-12-16)",
+   "what": "sunoil: price is 5 days old (2026-12-24)",
    "fix": "check the source"
   },
   {
    "sev": "medium",
    "area": "health",
-   "what": "ref:fr_wci: reference is 11 days old (2026-12-17)",
+   "what": "pet_fea: price is 13 days old (2026-12-16)",
+   "fix": "check the source"
+  },
+  {
+   "sev": "medium",
+   "area": "health",
+   "what": "pet_eu: price is 11 days old (2026-12-18)",
+   "fix": "check the source"
+  },
+  {
+   "sev": "medium",
+   "area": "health",
+   "what": "ref:fr_wci: reference is 12 days old (2026-12-17)",
    "fix": "analyst desk: look for a newer public figure"
   },
   {
    "sev": "medium",
    "area": "health",
-   "what": "ref:fr_cn_eu: reference is 11 days old (2026-12-17)",
+   "what": "ref:fr_cn_eu: reference is 12 days old (2026-12-17)",
    "fix": "analyst desk: look for a newer public figure"
   },
   {
    "sev": "medium",
+   "area": "health",
+   "what": "news:bev: only 2 stories in the last 96 h",
+   "fix": "widen the section's queries in config.json"
+  },
+  {
+   "sev": "medium",
    "area": "reliability",
-   "what": "Update Business Desk: 2 failed run(s) this week",
+   "what": "Update Business Desk: 3 failed run(s) this week",
    "fix": "read the failed runs' logs"
   },
   {
