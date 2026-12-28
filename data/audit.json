@@ -1,20 +1,44 @@
 {
  "runs": [
   {
-   "at": "2026-12-28T18:19:31.122Z",
+   "at": "2026-12-28T18:49:06.872Z",
    "mode": "rules",
    "findings": [
     {
      "id": "sunoil",
      "rule": "background not verified",
      "action": "removed",
-     "text": "The FAO Vegetable Oil Price Index remained 20% higher year-on-year, showing broader baseline inflation in edible oils."
+     "text": "Global vegetable oil indices remain elevated year-on-year, though regional price divergences persist between Black Sea origins and Asian markets."
     },
     {
-     "id": "palmoil",
-     "rule": "background not verified",
+     "id": "cocoa",
+     "rule": "wrong direction: more supply pushes the price down",
+     "action": "relabelled up -> down",
+     "text": "West African weather concerns pushed cocoa prices higher by threatening crop yields."
+    },
+    {
+     "id": "cocoa",
+     "rule": "the wording contradicts the direction (confusing for a reader)",
      "action": "removed",
-     "text": "Indonesia seized 7 million hectares in a forestry grab, tightening long-term land availability for cultivation."
+     "text": "West African weather concerns pushed cocoa prices higher by threatening crop yields."
+    },
+    {
+     "id": "cocoa",
+     "rule": "not verified: only Barchart.com (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "A stronger US dollar pressured NY cocoa prices."
+    },
+    {
+     "id": "cocoa",
+     "rule": "no cause confirmed by reliable sources",
+     "action": "flagged",
+     "text": "Up 8.4% in a month, from ~5,192 to 5,628 USD/t"
+    },
+    {
+     "id": "cocoa",
+     "rule": "summary replaced: no reliable cause for the move",
+     "action": "updated",
+     "text": "Up 8.4% in a month, from ~5,192 to 5,628 USD/t"
     },
     {
      "id": "pet_cn",
@@ -36,9 +60,21 @@
     },
     {
      "id": "pet_fea",
+     "rule": "the analyst view only says there is no trigger",
+     "action": "not used",
+     "text": "The daily decline of 2.56% to 1,140 USD/t lacks specific fundamental drivers in the current headlines, while the weekly performance remained flat. For a CFO managing packaging costs, this suggests short-term spot market "
+    },
+    {
+     "id": "pet_fea",
      "rule": "summary rewritten from the audited main cause",
      "action": "updated",
      "text": "Oil dropped about 7% in the week to 11 December and hit a four-month low on 15 December as forecasts of a 2027 supply surplus and weaker demand outweighed shipping threats."
+    },
+    {
+     "id": "px_cn",
+     "rule": "sources are older than the move (over 7 days)",
+     "action": "moved to background",
+     "text": "Europe expects huge impact from Asia PX tightness along domestic chain."
     },
     {
      "id": "px_cn",
@@ -47,28 +83,22 @@
      "text": "A small move (-0.3%): no market-moving news was reported for this period."
     },
     {
-     "id": "px_cn",
-     "rule": "the analyst view only says there is no trigger",
-     "action": "not used",
-     "text": "No clear news trigger in the sources for today's slight move; keep an eye on upstream crude oil costs and regional aromatics operating rates."
+     "id": "maize",
+     "rule": "not verified: only Farm Progress (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Trading activity took a preholiday breather as participants squared positions before the break."
     },
     {
      "id": "maize",
      "rule": "not verified: only Farm Progress (needs a tier-1 source or two different outlets)",
      "action": "set aside as unconfirmed",
-     "text": "The U.S.-China trade truce was extended, leading to a surge in corn sales as traders secured orders."
-    },
-    {
-     "id": "maize",
-     "rule": "sources are older than the move (over 14 days)",
-     "action": "moved to background",
-     "text": "The market rally took a pre-holiday breather as overall demand slipped and trading activity slowed."
+     "text": "The extension of the U.S.-China trade truce caused corn sales to surge as buyers secured supplies."
     },
     {
      "id": "maize",
      "rule": "background not verified",
      "action": "removed",
-     "text": "Corn prices diverge between Ukraine and the EU, reflecting regional freight differentials and local supply-demand balances."
+     "text": "Trade policy stability between the US and China helps sustain steady export sales for American corn."
     },
     {
      "id": "maize",
@@ -77,40 +107,16 @@
      "text": "A normal fluctuation: -0.7% is inside this market's usual range of about ±2.8% over this period, so no specific event is needed to explain it."
     },
     {
-     "id": "diesel",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Distillate markets faced pressure as record US flows headed to Europe, easing regional tightness and narrowing refining margins."
+     "id": "gbpusd",
+     "rule": "correlation explanation rested on an unverified source",
+     "action": "replaced by the computed figures",
+     "text": "Over 90 days it moves closely with EUR/USD (0.86)."
     },
     {
-     "id": "diesel",
-     "rule": "no news cause: part of a wider move in a closely linked market",
-     "action": "added",
-     "text": "Part of a wider move: Brent fell 7.4% over a month too; the two move together (correlation 0.7). Main verified driver: Iran's military said four tankers caught fire after hitting mines near the Strait of Hormuz on 26 Dec"
-    },
-    {
-     "id": "diesel",
+     "id": "gbpusd",
      "rule": "summary rewritten from the audited main cause",
      "action": "updated",
-     "text": "Part of a wider move: Brent fell 7.4% over a month too; the two move together (correlation 0.7). Main verified driver: Iran's military said four tankers caught fire after hitting mines near the Strait of Hormuz on 26 Dec"
-    },
-    {
-     "id": "copper",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Soaring metal values have triggered localized theft targeting critical infrastructure and cultural sites as scrap value rises."
-    },
-    {
-     "id": "copper",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A normal fluctuation: +2.2% is inside this market's usual range of about ±7.8% over this period, so no specific event is needed to explain it."
-    },
-    {
-     "id": "copper",
-     "rule": "no sourced cause explains the fall",
-     "action": "flagged",
-     "text": "Steadied near $12,018/t, up 2.2% over the past month"
+     "text": "The Bank of England surprised markets by holding Bank Rate at 4.0% on 18 December by a 5-4 vote; sterling fell 0.6% to a fresh 20-month low against the dollar right after."
     }
    ]
   },
