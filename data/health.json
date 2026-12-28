@@ -1,12 +1,30 @@
 {
- "at": "2026-12-27T23:22:14.745Z",
+ "at": "2026-12-28T07:20:17.802Z",
  "ok": true,
  "counts": {
   "high": 0,
-  "medium": 3,
+  "medium": 10,
   "low": 2
  },
  "issues": [
+  {
+   "sev": "medium",
+   "where": "sunoil",
+   "what": "price is 4 days old (2026-12-24)",
+   "fix": "check the source",
+   "level": "medium",
+   "key": "sunoil",
+   "text": "price is 4 days old (2026-12-24)"
+  },
+  {
+   "sev": "medium",
+   "where": "palmoil",
+   "what": "price is 4 days old (2026-12-24)",
+   "fix": "check the source",
+   "level": "medium",
+   "key": "palmoil",
+   "text": "price is 4 days old (2026-12-24)"
+  },
   {
    "sev": "medium",
    "where": "pet_fea",
@@ -15,6 +33,51 @@
    "level": "medium",
    "key": "pet_fea",
    "text": "price is 12 days old (2026-12-16)"
+  },
+  {
+   "sev": "medium",
+   "where": "pet_eu",
+   "what": "price is 10 days old (2026-12-18)",
+   "fix": "check the source",
+   "level": "medium",
+   "key": "pet_eu",
+   "text": "price is 10 days old (2026-12-18)"
+  },
+  {
+   "sev": "medium",
+   "where": "sugar",
+   "what": "price is 4 days old (2026-12-24)",
+   "fix": "check the source",
+   "level": "medium",
+   "key": "sugar",
+   "text": "price is 4 days old (2026-12-24)"
+  },
+  {
+   "sev": "medium",
+   "where": "coffee",
+   "what": "price is 4 days old (2026-12-24)",
+   "fix": "check the source",
+   "level": "medium",
+   "key": "coffee",
+   "text": "price is 4 days old (2026-12-24)"
+  },
+  {
+   "sev": "medium",
+   "where": "ojuice",
+   "what": "price is 4 days old (2026-12-24)",
+   "fix": "check the source",
+   "level": "medium",
+   "key": "ojuice",
+   "text": "price is 4 days old (2026-12-24)"
+  },
+  {
+   "sev": "medium",
+   "where": "alu",
+   "what": "price is 4 days old (2026-12-24)",
+   "fix": "check the source",
+   "level": "medium",
+   "key": "alu",
+   "text": "price is 4 days old (2026-12-24)"
   },
   {
    "sev": "medium",

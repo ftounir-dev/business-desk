@@ -1,6 +1,114 @@
 {
  "runs": [
   {
+   "at": "2026-12-28T07:20:03.307Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "eurusd",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "The European Central Bank is keeping the door open to further hikes in 2027, which may limit deeper euro losses against a surging dollar."
+    },
+    {
+     "id": "silver",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Market analysts forecast silver could reach $54/oz by Q4 2027 as long-term Fed easing is eventually priced in by markets, meaning potential recovery ahead for buyers."
+    },
+    {
+     "id": "sunoil",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Black Sea sunflower prices remain steadier locally, but buyers monitor refinery security risks in Ukraine closely for potential export disruptions."
+    },
+    {
+     "id": "palmoil",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "The 2027 palm oil market enters the year balancing overflowing production tanks with ongoing supply tightness and regulatory shifts in producing nations."
+    },
+    {
+     "id": "soyoil",
+     "rule": "not verified: only AgroLatam (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Grain and oilseed prices fall as soybean oil slumps."
+    },
+    {
+     "id": "soyoil",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Crude oil faces downward pressure, pulling soybean oil prices down with it."
+    },
+    {
+     "id": "cocoa",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Major chocolatiers like Barry Callebaut report lower profits due to expensive cocoa, leading to industry-wide 'shrinkflation' and higher consumer prices."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures -0.2% and MEG futures +3.0% in China, adding about 38 RMB to the raw-material cost of a tonne of PET (+0.6%)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "causes pulling against the fall outweighed those behind it",
+     "action": "re-weighted 60/40",
+     "text": "Down 1.2% in a week, from about 1,033 to 1,021 USD/t"
+    },
+    {
+     "id": "pet_cn",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned, and US crude stocks unexpectedly rose 828,000 barrels; Zhengzhou PET futures then fell 1.77% on 24 December."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures -0.2% and MEG futures +3.0% in China, adding about 38 RMB to the raw-material cost of a tonne of PET (+0.6%)."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Oil dropped about 7% in the week to 11 December and hit a four-month low on 15 December as forecasts of a 2027 supply surplus and weaker demand outweighed shipping threats."
+    },
+    {
+     "id": "sugar",
+     "rule": "not verified: only Nasdaq (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Sugar prices settled lower in thin holiday trade as market participation dried up."
+    },
+    {
+     "id": "sugar",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "India extended duty-free raw sugar imports, providing ongoing support to international demand flows."
+    },
+    {
+     "id": "sugar",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: -1.5% is inside this market's usual range of about ±4.8% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "maize",
+     "rule": "correlation explanation rested on an unverified source",
+     "action": "replaced by the computed figures",
+     "text": "Over 90 days it moves closely with Wheat (CBOT) (0.67), largely independently of Soybean oil (0.17)."
+    },
+    {
+     "id": "maize",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Strong buying: foreign buyers took 2.04 million tonnes of US corn in the week to 17 December (USDA), almost double the prior week and 56% above the four-week average; Mexico led with 857,000 tonnes."
+    }
+   ]
+  },
+  {
    "at": "2026-12-27T23:22:01.299Z",
    "mode": "rules+ai",
    "findings": [
@@ -4939,36 +5047,6 @@
      "rule": "summary rewritten from the audited main cause",
      "action": "updated",
      "text": "Trade flows shifted as Argentina replaced the Black Sea region as India's top sunflower oil supplier."
-    }
-   ]
-  },
-  {
-   "at": "2026-12-25T19:51:03.540Z",
-   "mode": "rules",
-   "findings": [
-    {
-     "id": "gold",
-     "rule": "no sourced cause explains the fall",
-     "action": "flagged",
-     "text": "Down 15.6% over 3 months, from ~4,321 to 3,646.70 USD/oz"
-    },
-    {
-     "id": "gold",
-     "rule": "summary replaced: no reliable cause for the move",
-     "action": "updated",
-     "text": "Down 15.6% over 3 months, from ~4,321 to 3,646.70 USD/oz"
-    },
-    {
-     "id": "silver",
-     "rule": "no sourced cause explains the fall",
-     "action": "flagged",
-     "text": "Down 34% over 3 months, from about 64 to 42.42"
-    },
-    {
-     "id": "silver",
-     "rule": "summary replaced: no reliable cause for the move",
-     "action": "updated",
-     "text": "Down 34% over 3 months, from about 64 to 42.42"
     }
    ]
   }
