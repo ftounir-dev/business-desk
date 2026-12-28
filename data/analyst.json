@@ -1,7 +1,7 @@
 {
  "usdxaf": {
   "at": "2026-12-28T06:45:03Z",
-  "move": "Up 2.5% over a month, to 612.9 XAF per USD (mirror of EUR/USD)",
+  "move": "Up 2.6% over a month, to 613.5 XAF per USD (mirror of EUR/USD)",
   "en": "The dollar rose against the CFA franc because the US Federal Reserve raised rates on 9 December and signalled more hikes in 2027; the franc is fixed to the euro, so it fell with the euro.",
   "fr": "Le dollar a progressé face au franc CFA car la Réserve fédérale a relevé ses taux le 9 décembre et annoncé d'autres hausses en 2027 ; le franc étant fixé à l'euro, il a reculé avec l'euro.",
   "ar": "ارتفع الدولار أمام الفرنك الأفريقي لأن الاحتياطي الفيدرالي الأمريكي رفع الفائدة في 9 ديسمبر وأشار إلى زيادات أخرى في 2027؛ والفرنك مربوط باليورو فتراجع معه.",
@@ -953,15 +953,99 @@
   ]
  },
  "soyoil": {
-  "at": "2026-12-27T14:39:45Z",
-  "move": "Up 1.2% on the day, flat (+0.8%) over a month around 1,292 USD/t",
-  "en": "Soybean oil edged up because forecasts of a Christmas heatwave in Brazil, the top soybean exporter, and strong demand for US cargoes lifted the whole soy complex, though cheaper crude oil capped the gain.",
-  "fr": "L'huile de soja a légèrement progressé car les prévisions de canicule au Brésil, premier exportateur de soja, pendant les fêtes et la forte demande pour les cargaisons américaines ont soutenu tout le complexe soja, même si la baisse du pétrole a limité la hausse.",
-  "ar": "ارتفع زيت الصويا قليلاً لأن توقعات موجة حر في البرازيل، أكبر مصدر لفول الصويا، خلال الأعياد والطلب القوي على الشحنات الأمريكية دعمت مجمع الصويا كله، رغم أن تراجع النفط حد من المكاسب.",
+  "at": "2026-12-28T10:38:30Z",
+  "move": "Down 13.7% over 3 months, from 1,480 to 1,277 USD/t",
+  "en": "Soybean oil fell over three months mainly because crude oil slumped, which cut demand for it as a biodiesel feedstock, while record US crushing added more oil to the market.",
+  "fr": "L'huile de soja a baissé sur trois mois surtout parce que le pétrole brut a chuté, réduisant la demande pour le biodiesel, tandis qu'une trituration record aux États-Unis a ajouté de l'huile sur le marché.",
+  "ar": "تراجع زيت الصويا خلال ثلاثة أشهر أساسًا لأن النفط الخام انهار، ما قلّص الطلب عليه كمادة أولية للديزل الحيوي، بينما أضاف سحق قياسي لفول الصويا في الولايات المتحدة مزيدًا من الزيت إلى السوق.",
   "points": [
    {
-    "dir": "up",
+    "dir": "down",
     "w": 40,
+    "text": "Crude oil slumped: on 4 November WTI fell 8.3% to $88.12 and Brent 8.7% to $94.62, and CBOT soybean oil dropped 2.7% to 63.53 cents/lb the same day.",
+    "how": "Soybean oil is a major biodiesel and renewable-diesel feedstock; cheaper diesel makes blending less profitable, so biofuel demand and the soyoil price fall.",
+    "fr": {
+     "text": "Le brut a plongé : le 4 novembre, le WTI a perdu 8,3 % à 88,12 $ et le Brent 8,7 % à 94,62 $ ; l'huile de soja du CBOT a reculé de 2,7 % à 63,53 cents/lb le même jour.",
+     "how": "L'huile de soja est une grande matière première du biodiesel ; un gazole moins cher rend le mélange moins rentable, la demande biocarburant et le prix baissent."
+    },
+    "ar": {
+     "text": "انهار النفط الخام: في 4 نوفمبر هبط خام غرب تكساس 8.3% إلى 88.12 دولارًا وبرنت 8.7% إلى 94.62 دولارًا، وتراجع زيت الصويا في بورصة شيكاغو 2.7% إلى 63.53 سنتًا للرطل في اليوم نفسه.",
+     "how": "زيت الصويا مادة أولية رئيسية للديزل الحيوي؛ رخص الديزل يقلل ربحية الخلط، فينخفض طلب الوقود الحيوي وسعر الزيت."
+    },
+    "sources": [
+     {
+      "title": "Crude oil rout pressures South American soybean oil prices",
+      "source": "S&P Global",
+      "url": "https://www.spglobal.com/energy/en/news-research/latest-news/agriculture/110526-crude-oil-rout-pressures-south-american-soybean-oil-prices",
+      "date": "2026-11-05T00:00:00Z"
+     },
+     {
+      "title": "Soybean oil prices fall to lowest since February amid strong meal demand",
+      "source": "UkrAgroConsult",
+      "url": "https://ukragroconsult.com/en/news/soybean-oil-prices-fall-to-lowest-since-february-amid-strong-meal-demand/",
+      "date": "2026-11-26T00:00:00Z"
+     }
+    ]
+   },
+   {
+    "dir": "down",
+    "w": 25,
+    "text": "US crushers processed a record 234.19 million bushels in October (NOPA), driven by strong meal demand from EU importers, and US soybean oil stocks rose 11.2% to about 531,000 t.",
+    "how": "Each bushel crushed for meal also yields oil; more crushing puts extra soybean oil on the market, which pushes its price down.",
+    "fr": {
+     "text": "Les triturateurs américains ont traité un record de 234,19 millions de boisseaux en octobre (NOPA), portés par la forte demande de tourteau des importateurs européens ; les stocks d'huile ont augmenté de 11,2 % à environ 531 000 t.",
+     "how": "Chaque boisseau trituré pour le tourteau donne aussi de l'huile ; plus de trituration met davantage d'huile sur le marché, ce qui fait baisser son prix."
+    },
+    "ar": {
+     "text": "عالجت معاصر الولايات المتحدة رقمًا قياسيًا بلغ 234.19 مليون بوشل في أكتوبر (NOPA) بدفع من طلب قوي على الكسب من المستوردين الأوروبيين، وارتفعت مخزونات زيت الصويا 11.2% إلى نحو 531 ألف طن.",
+     "how": "كل بوشل يُعصر من أجل الكسب ينتج زيتًا أيضًا؛ زيادة العصر تضع مزيدًا من الزيت في السوق فينخفض سعره."
+    },
+    "sources": [
+     {
+      "title": "Record US soy crush pressures soybean oil while global beans stay split",
+      "source": "CMB News",
+      "url": "https://commodity-board.com/record-us-soy-crush-pressures-soybean-oil-while-global-beans-stay-split",
+      "date": "2026-12-02T00:00:00Z"
+     },
+     {
+      "title": "Soybean oil prices fall to lowest since February amid strong meal demand",
+      "source": "UkrAgroConsult",
+      "url": "https://ukragroconsult.com/en/news/soybean-oil-prices-fall-to-lowest-since-february-amid-strong-meal-demand/",
+      "date": "2026-11-26T00:00:00Z"
+     }
+    ]
+   },
+   {
+    "dir": "down",
+    "w": 15,
+    "text": "The EPA's 13 October proposal to reallocate about 770 million exempted biofuel credits, possibly all in 2027, fell short of hopes; December soyoil fell 4.24% from its 13 October high to 67.11 cents/lb.",
+    "how": "Traders had bet on more biofuel blending sooner; a smaller or later boost to biodiesel demand led them to sell soybean oil.",
+    "fr": {
+     "text": "La proposition de l'EPA du 13 octobre de réallouer environ 770 millions de crédits biocarburants exemptés, peut-être tous en 2027, a déçu ; l'huile de soja décembre a perdu 4,24 % depuis son pic du 13 octobre, à 67,11 cents/lb.",
+     "how": "Le marché misait sur plus de mélange de biocarburants plus tôt ; un soutien plus faible ou plus tardif à la demande de biodiesel a entraîné des ventes."
+    },
+    "ar": {
+     "text": "جاء اقتراح وكالة حماية البيئة الأمريكية في 13 أكتوبر بإعادة توزيع نحو 770 مليون رصيد وقود حيوي معفى، ربما كلها في 2027، دون التوقعات؛ وهبط عقد ديسمبر 4.24% من ذروة 13 أكتوبر إلى 67.11 سنتًا للرطل.",
+     "how": "راهن المتعاملون على خلط أكبر للوقود الحيوي في وقت أقرب؛ دعم أصغر أو متأخر لطلب الديزل الحيوي دفعهم إلى بيع زيت الصويا."
+    },
+    "sources": [
+     {
+      "title": "CBOT soybean oil futures plunge as EPA biofuel proposal weighs on the market",
+      "source": "S&P Global",
+      "url": "https://www.spglobal.com/energy/en/news-research/latest-news/agriculture/101426-cbot-soybean-oil-futures-plunge-as-epa-biofuel-proposal-weighs-on-the-market",
+      "date": "2026-10-14T00:00:00Z"
+     },
+     {
+      "title": "Soybean oil prices fall amid new US biofuel proposals",
+      "source": "UkrAgroConsult",
+      "url": "https://ukragroconsult.com/en/news/soybean-oil-prices-fall-amid-new-us-biofuel-proposals/",
+      "date": "2026-10-15T00:00:00Z"
+     }
+    ]
+   },
+   {
+    "dir": "up",
+    "w": 20,
     "text": "Forecasts of a heatwave over Christmas and New Year in Brazil, with dry weather in Mato Grosso, lifted CBOT soybeans 24 cents to $12.95¼ a bushel on 22 December, the highest since 9 December.",
     "how": "Heat and drought threaten Brazil's crop, meaning fewer beans to crush for oil worldwide; buyers bid up beans and soybean oil together.",
     "fr": {
@@ -986,65 +1070,21 @@
       "date": "2026-12-24T00:00:00Z"
      }
     ]
-   },
+   }
+  ],
+  "context": [
    {
-    "dir": "up",
-    "w": 30,
-    "text": "Strong demand for US soybean cargoes, with China booking about 204,000 t, and the 23 December extension of the US–China trade truce to 10 July 2027 supported US soy prices.",
-    "how": "More export sales keep US crushers and traders bidding for beans, which keeps soy-product prices, including oil, firm.",
-    "fr": {
-     "text": "La forte demande pour les cargaisons de soja américain, avec environ 204 000 t réservées par la Chine, et la prolongation le 23 décembre de la trêve commerciale sino-américaine jusqu'au 10 juillet 2027 ont soutenu les prix du soja américain.",
-     "how": "Davantage de ventes à l'export maintient la demande des triturateurs et négociants américains, ce qui garde fermes les prix des produits du soja, huile comprise."
-    },
-    "ar": {
-     "text": "دعم الطلب القوي على شحنات الصويا الأمريكية، مع حجز الصين نحو 204 آلاف طن، وتمديد الهدنة التجارية الأمريكية الصينية في 23 ديسمبر حتى 10 يوليو 2027، أسعار الصويا الأمريكية.",
-     "how": "زيادة مبيعات التصدير تبقي طلب المعاصر والتجار الأمريكيين على الحبوب قوياً، فتبقى أسعار منتجات الصويا، ومنها الزيت، متماسكة."
-    },
+    "text": "The EPA's final decision on reallocating 2025 small-refinery exemptions (comments closed 4 December) is still pending: placing the volumes in 2026 rather than 2027 would lift near-term US demand for soybean oil.",
     "sources": [
      {
-      "title": "Soybean Prices Edge Higher in China FOB, 24 Dec 2026",
-      "source": "CMB News",
-      "url": "https://commodity-board.com/soybean-prices-edge-higher-as-soybean-oil-strengthens-on-global-futures",
-      "date": "2026-12-24T00:00:00Z"
-     },
-     {
-      "title": "Soybeans Fade into the Christmas Eve Close",
-      "source": "Barchart",
-      "url": "https://finance.yahoo.com/markets/commodities/articles/soybeans-fade-christmas-eve-close-210401031.html",
-      "date": "2026-12-24T00:00:00Z"
-     },
-     {
-      "title": "Trump administration says US and China agreed to extend trade truce",
-      "source": "Associated Press",
-      "url": "https://abcnews.com/US/wireStory/trump-administration-us-china-agreed-extend-trade-truce-139154848",
-      "date": "2026-12-23T00:00:00Z"
-     }
-    ]
-   },
-   {
-    "dir": "down",
-    "w": 30,
-    "text": "Brent fell 3.5% to $90.65 on 23 December after President Trump said no immediate action against Iran was planned and US crude stocks unexpectedly rose 828,000 barrels.",
-    "how": "Cheaper diesel makes biodiesel from soybean oil less profitable, so fuel makers buy less of it, holding its price back.",
-    "fr": {
-     "text": "Le Brent a reculé de 3,5 % à 90,65 $ le 23 décembre après que le président Trump a dit qu'aucune action immédiate contre l'Iran n'était prévue et que les stocks américains de brut ont augmenté de 828 000 barils, contre toute attente.",
-     "how": "Un gazole moins cher rend le biodiesel à base d'huile de soja moins rentable ; les producteurs de carburant en achètent moins, ce qui freine son prix."
-    },
-    "ar": {
-     "text": "تراجع برنت 3.5% إلى 90.65 دولار في 23 ديسمبر بعد أن قال الرئيس ترامب إنه لا توجد خطة لعمل فوري ضد إيران، وارتفعت مخزونات الخام الأمريكية على غير المتوقع 828 ألف برميل.",
-     "how": "الديزل الأرخص يجعل الديزل الحيوي من زيت الصويا أقل ربحاً، فيشتري منتجو الوقود كميات أقل ويُكبح سعره."
-    },
-    "sources": [
-     {
-      "title": "Oil prices fall slightly after Trump says no Iran attack plan",
-      "source": "Reuters",
-      "url": "https://www.reuters.com/business/energy/oil-prices-fall-slightly-after-trump-says-no-iran-attack-plan-2026-12-23/",
-      "date": "2026-12-23T00:00:00Z"
+      "title": "CBOT soybean oil futures plunge as EPA biofuel proposal weighs on the market",
+      "source": "S&P Global",
+      "url": "https://www.spglobal.com/energy/en/news-research/latest-news/agriculture/101426-cbot-soybean-oil-futures-plunge-as-epa-biofuel-proposal-weighs-on-the-market",
+      "date": "2026-10-14T00:00:00Z"
      }
     ]
    }
-  ],
-  "context": []
+  ]
  },
  "cocoa": {
   "at": "2026-12-27T06:31:21Z",
@@ -1084,7 +1124,7 @@
   ]
  },
  "pet_cn": {
-  "at": "2026-12-28T06:45:03Z",
+  "at": "2026-12-28T10:38:30Z",
   "move": "Down 1.2% in a week, from about 1,033 to 1,021 USD/t",
   "en": "China's PET bottle-chip price slipped because crude oil fell over 3% on 23 December after President Trump ruled out immediate action against Iran, dragging PET feedstock and futures lower.",
   "fr": "Le prix chinois du PET bouteille a reculé car le pétrole a chuté de plus de 3 % le 23 décembre après que le président Trump a exclu une action immédiate contre l'Iran, entraînant à la baisse les matières premières et les contrats à terme du PET.",
@@ -1174,7 +1214,7 @@
   ]
  },
  "pet_fea": {
-  "at": "2026-12-28T06:45:03Z",
+  "at": "2026-12-28T10:38:30Z",
   "move": "Flat over the past week at 1,140 USD/t",
   "en": "Far East Asian PET export prices were held in a tug-of-war: crude oil fell to a four-month low on oversupply worries, then jumped on 16 December when tankers were set on fire in the Strait of Hormuz.",
   "fr": "Les prix à l'export du PET en Extrême-Orient ont été tiraillés : le pétrole est tombé à un plus bas de quatre mois sur des craintes de surabondance, puis a bondi le 16 décembre après l'incendie de pétroliers dans le détroit d'Ormuz.",
@@ -1262,7 +1302,7 @@
   }
  },
  "pet_eu": {
-  "at": "2026-12-28T06:45:03Z",
+  "at": "2026-12-28T10:38:30Z",
   "move": "Flat over the past week at 1,473 USD/t",
   "en": "North-west European PET prices barely moved because cheaper crude early in the week (a four-month low on 15 December) was offset by the oil rebound after tanker attacks in the Gulf.",
   "fr": "Les prix du PET en Europe du Nord-Ouest ont peu bougé car un pétrole moins cher en début de semaine (plus bas de quatre mois le 15 décembre) a été compensé par son rebond après les attaques de pétroliers dans le Golfe.",
@@ -1734,99 +1774,37 @@
   ]
  },
  "silver": {
-  "at": "2026-12-28T06:45:03Z",
-  "move": "Up 7.1% in a month, from ~40 to 42.9",
-  "en": "Silver recovered from its 25 November low because the dollar fell back from a 21-month high and the US-China trade truce extension lifted industrial metals, although the Fed's 9 December rate hike capped the rebound.",
-  "fr": "L'argent s'est redressé depuis son plus bas du 25 novembre car le dollar a reculé de son plus haut de 21 mois et la prolongation de la trêve commerciale sino-américaine a soutenu les métaux industriels, même si la hausse de taux de la Fed du 9 décembre a freiné le rebond.",
-  "ar": "تعافت الفضة من أدنى مستوى لها في 25 نوفمبر لأن الدولار تراجع عن أعلى مستوى في 21 شهرًا ولأن تمديد الهدنة التجارية بين الولايات المتحدة والصين دعم المعادن الصناعية، رغم أن رفع الاحتياطي الفيدرالي للفائدة في 9 ديسمبر حدّ من الارتداد.",
+  "at": "2026-12-28T10:38:30Z",
+  "move": "Down 31.1% over 3 months, from 61 to 42.20 USD/oz",
+  "en": "Silver fell over three months because the US Federal Reserve kept raising rates, with another hike on 9 December and more signalled for 2027, and the dollar climbed to its highest since early 2025.",
+  "fr": "L'argent a chuté sur trois mois car la Réserve fédérale américaine a continué de relever ses taux, avec une nouvelle hausse le 9 décembre et d'autres annoncées pour 2027, et le dollar est monté à son plus haut depuis début 2025.",
+  "ar": "تراجعت الفضة خلال ثلاثة أشهر لأن الاحتياطي الفيدرالي الأمريكي واصل رفع أسعار الفائدة، مع رفع جديد في 9 ديسمبر وإشارات إلى مزيد منه في 2027، ولأن الدولار صعد إلى أعلى مستوى له منذ مطلع 2025.",
   "points": [
    {
-    "dir": "up",
-    "w": 35,
-    "text": "The dollar pulled back from its 21-month high: silver jumped 2.58% to $43.37 on 17 December as bargain hunters returned, and the dollar index slipped to about 106.30 on 24 December.",
-    "how": "Silver is priced in dollars; a weaker dollar makes it cheaper for other buyers, so demand and the dollar price rise.",
+    "dir": "down",
+    "w": 40,
+    "text": "The Fed raised rates to 4.00–4.25% on 9 December and signalled more hikes in 2027; in November St. Louis Fed's Musalem said 100–150 basis points of hikes might be needed by spring 2027.",
+    "how": "Silver pays no interest; higher US rates make bonds and deposits more rewarding, so investors sell silver and its price falls.",
     "fr": {
-     "text": "Le dollar a reculé de son plus haut de 21 mois : l'argent a bondi de 2,58 % à 43,37 $ le 17 décembre avec le retour des acheteurs, et l'indice du dollar a glissé vers 106,30 le 24 décembre.",
-     "how": "L'argent est coté en dollars ; un dollar plus faible le rend moins cher pour les autres acheteurs, la demande et le prix montent."
+     "text": "La Fed a relevé ses taux à 4,00–4,25 % le 9 décembre et annoncé d'autres hausses en 2027 ; en novembre, Musalem (Fed de Saint-Louis) a évoqué 100 à 150 points de base de hausses d'ici le printemps 2027.",
+     "how": "L'argent ne rapporte aucun intérêt ; des taux américains plus élevés rendent obligations et dépôts plus attractifs, les investisseurs vendent l'argent et son prix baisse."
     },
     "ar": {
-     "text": "تراجع الدولار عن أعلى مستوى في 21 شهرًا: قفزت الفضة 2.58% إلى 43.37 دولارًا في 17 ديسمبر مع عودة المشترين، وانخفض مؤشر الدولار إلى نحو 106.30 في 24 ديسمبر.",
-     "how": "تُسعَّر الفضة بالدولار؛ ضعف الدولار يجعلها أرخص للمشترين الآخرين فيرتفع الطلب والسعر."
+     "text": "رفع الاحتياطي الفيدرالي الفائدة إلى 4.00–4.25% في 9 ديسمبر وأشار إلى مزيد من الرفع في 2027؛ وفي نوفمبر قال موسالم من فرع سانت لويس إن رفعًا بين 100 و150 نقطة أساس قد يلزم بحلول ربيع 2027.",
+     "how": "الفضة لا تدر فائدة؛ ارتفاع الفائدة الأمريكية يجعل السندات والودائع أكثر جاذبية، فيبيع المستثمرون الفضة وينخفض سعرها."
     },
     "sources": [
      {
-      "title": "Gold and silver rebound as US dollar eases, Wall Street surges",
-      "source": "Kitco",
-      "url": "https://www.kitco.com/news/article/2026-12-17/gold-and-silver-rebound-us-dollar-eases-wall-street-surges-despite-elevated",
-      "date": "2026-12-17T00:00:00Z"
+      "title": "Federal Reserve issues FOMC statement",
+      "source": "Federal Reserve",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+      "date": "2026-12-09T00:00:00Z"
      },
      {
-      "title": "Gold and silver extend gains as dollar eases, US-China trade truce lifts sentiment",
+      "title": "Silver and copper lead gold lower as the dollar rises",
       "source": "Kitco",
-      "url": "https://www.kitco.com/news/article/2026-12-24/gold-and-silver-extend-gains-dollar-eases-us-china-trade-truce-lifts",
-      "date": "2026-12-24T00:00:00Z"
-     },
-     {
-      "title": "Dollar eyes best year since 2022, yuan rises on trade truce",
-      "source": "Reuters",
-      "url": "https://www.kitco.com/news/off-the-wire/2026-12-24/dollar-eyes-best-year-2022-yuan-rises-trade-truce",
-      "date": "2026-12-24T00:00:00Z"
-     }
-    ]
-   },
-   {
-    "dir": "up",
-    "w": 25,
-    "text": "The US and China agreed to extend their trade truce by six months to 10 July 2027; silver outperformed gold on 24 December, rising 1.33% to about $42.54.",
-    "how": "Silver is largely an industrial metal; less trade-war risk improves the outlook for factory demand, which lifts its price.",
-    "fr": {
-     "text": "Les États-Unis et la Chine ont prolongé leur trêve commerciale de six mois, jusqu'au 10 juillet 2027 ; l'argent a fait mieux que l'or le 24 décembre, en hausse de 1,33 % vers 42,54 $.",
-     "how": "L'argent est surtout un métal industriel ; moins de risque de guerre commerciale améliore la demande attendue des usines, ce qui soutient son prix."
-    },
-    "ar": {
-     "text": "اتفقت الولايات المتحدة والصين على تمديد هدنتهما التجارية ستة أشهر حتى 10 يوليو 2027؛ وتفوقت الفضة على الذهب في 24 ديسمبر بارتفاع 1.33% إلى نحو 42.54 دولارًا.",
-     "how": "الفضة معدن صناعي إلى حد كبير؛ تراجع خطر الحرب التجارية يحسّن توقعات طلب المصانع فيرتفع سعرها."
-    },
-    "sources": [
-     {
-      "title": "Gold and silver extend gains as dollar eases, US-China trade truce lifts sentiment",
-      "source": "Kitco",
-      "url": "https://www.kitco.com/news/article/2026-12-24/gold-and-silver-extend-gains-dollar-eases-us-china-trade-truce-lifts",
-      "date": "2026-12-24T00:00:00Z"
-     },
-     {
-      "title": "Dollar eyes best year since 2022, yuan rises on trade truce",
-      "source": "Reuters",
-      "url": "https://www.kitco.com/news/off-the-wire/2026-12-24/dollar-eyes-best-year-2022-yuan-rises-trade-truce",
-      "date": "2026-12-24T00:00:00Z"
-     }
-    ]
-   },
-   {
-    "dir": "up",
-    "w": 15,
-    "text": "Weak US data revived buying: durable goods orders fell 1.6% in November and new home sales dropped 11%, reported on 23 December.",
-    "how": "Weak data lowers the chance of more Fed hikes; lower expected rates make non-yielding metals like silver more attractive.",
-    "fr": {
-     "text": "Des données américaines faibles ont relancé les achats : commandes de biens durables en baisse de 1,6 % en novembre et ventes de logements neufs en chute de 11 %, publiées le 23 décembre.",
-     "how": "Des données faibles réduisent les chances de nouvelles hausses de la Fed ; des taux attendus plus bas rendent l'argent, sans rendement, plus attractif."
-    },
-    "ar": {
-     "text": "أعادت بيانات أمريكية ضعيفة الشراء: تراجعت طلبيات السلع المعمرة 1.6% في نوفمبر وانخفضت مبيعات المنازل الجديدة 11%، وفق بيانات 23 ديسمبر.",
-     "how": "البيانات الضعيفة تقلل احتمال رفع الفائدة مجددًا، فتصبح المعادن التي لا تدر عائدًا مثل الفضة أكثر جاذبية."
-    },
-    "sources": [
-     {
-      "title": "Precious metals recover as Wall Street rallies, investors weigh mixed US data",
-      "source": "Kitco",
-      "url": "https://www.kitco.com/news/article/2026-12-23/precious-metals-recover-wall-street-rallies-investors-weigh-mixed-us",
-      "date": "2026-12-23T00:00:00Z"
-     },
-     {
-      "title": "US durable goods orders, November 2026",
-      "source": "ceo.com.pl",
-      "url": "https://ceo.com.pl/en/us-durable-goods-orders-november-2026",
-      "date": "2026-12-24T00:00:00Z"
+      "url": "https://www.kitco.com/opinion/2026-11-18/silver-and-copper-lead-gold-lower-dollar-rises",
+      "date": "2026-11-18T00:00:00Z"
      },
      {
       "title": "Gold and silver extend gains as dollar eases, US-China trade truce lifts sentiment",
@@ -1838,40 +1816,108 @@
    },
    {
     "dir": "down",
-    "w": 25,
-    "text": "The Fed raised rates to 4.00–4.25% on 9 December and signalled more hikes in 2027; silver fell back to $41.36 after the decision, and markets price about an 85% chance of a January hike.",
-    "how": "Higher US rates raise the return on cash and bonds and support the dollar, so investors hold less non-yielding silver.",
+    "w": 30,
+    "text": "The dollar index reached 103.91 on 18 November, its highest since April 2025, then 106.62 on 16 December after hawkish Fed projections; silver lost about 12% between 4 and 18 November, to about $45.50.",
+    "how": "Silver is priced in dollars; a stronger dollar makes it dearer for buyers using other currencies, so demand and the dollar price fall.",
     "fr": {
-     "text": "La Fed a relevé ses taux à 4,00–4,25 % le 9 décembre et annoncé d'autres hausses en 2027 ; l'argent est retombé à 41,36 $ après la décision, et les marchés voient environ 85 % de chances d'une hausse en janvier.",
-     "how": "Des taux américains plus élevés rémunèrent mieux le cash et les obligations et soutiennent le dollar ; les investisseurs détiennent moins d'argent, qui ne rapporte rien."
+     "text": "L'indice du dollar a atteint 103,91 le 18 novembre, plus haut depuis avril 2025, puis 106,62 le 16 décembre après des projections restrictives de la Fed ; l'argent a perdu environ 12 % entre le 4 et le 18 novembre, vers 45,50 $.",
+     "how": "L'argent est coté en dollars ; un dollar plus fort le renchérit pour les acheteurs en autres devises, la demande et le prix en dollars baissent."
     },
     "ar": {
-     "text": "رفع الاحتياطي الفيدرالي الفائدة إلى 4.00–4.25% في 9 ديسمبر وأشار إلى مزيد من الرفع في 2027؛ وتراجعت الفضة إلى 41.36 دولارًا بعد القرار، وتسعّر الأسواق احتمالًا بنحو 85% لرفع في يناير.",
-     "how": "ارتفاع الفائدة الأمريكية يزيد عائد النقد والسندات ويدعم الدولار، فيقل احتفاظ المستثمرين بالفضة التي لا تدر عائدًا."
+     "text": "بلغ مؤشر الدولار 103.91 في 18 نوفمبر، أعلى مستوى منذ أبريل 2025، ثم 106.62 في 16 ديسمبر بعد توقعات متشددة للفيدرالي؛ وخسرت الفضة نحو 12% بين 4 و18 نوفمبر إلى نحو 45.50 دولارًا.",
+     "how": "تُسعَّر الفضة بالدولار؛ قوة الدولار تجعلها أغلى للمشترين بعملات أخرى، فينخفض الطلب والسعر بالدولار."
     },
     "sources": [
      {
-      "title": "Federal Reserve issues FOMC statement",
-      "source": "Federal Reserve",
-      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
-      "date": "2026-12-09T00:00:00Z"
+      "title": "Silver and copper lead gold lower as the dollar rises",
+      "source": "Kitco",
+      "url": "https://www.kitco.com/opinion/2026-11-18/silver-and-copper-lead-gold-lower-dollar-rises",
+      "date": "2026-11-18T00:00:00Z"
      },
      {
-      "title": "Two-billion-dollar deals: major players bet on silver (GoldInvest analysis)",
-      "source": "SMM (Shanghai Metals Market)",
-      "url": "https://news.metal.com/newscontent/RNMS4EVRLBJX7CVHJ3ZP4JPZUTK3QZILZ64ECDA-two-billion-dollar-deals-major-players-bet-on-silver",
-      "date": "2026-12-24T00:00:00Z"
+      "title": "Dollar scales new highs on hawkish Fed projections, fresh US data",
+      "source": "Reuters",
+      "url": "https://live.euronext.com/en/financial-news/dollar-scales-new-highs-hawkish-fed-projections-fresh-us-data",
+      "date": "2026-12-16T00:00:00Z"
+     }
+    ]
+   },
+   {
+    "dir": "down",
+    "w": 15,
+    "text": "US 10-year Treasury yields rose to about 5.04% in mid-December as traders bet on another Fed hike in January, adding to selling of precious metals.",
+    "how": "Higher bond yields raise the income an investor gives up by holding silver, so funds cut their silver holdings and the price drops.",
+    "fr": {
+     "text": "Le rendement des bons du Trésor américain à 10 ans est monté vers 5,04 % mi-décembre, les marchés pariant sur une nouvelle hausse de la Fed en janvier, ce qui a accentué les ventes de métaux précieux.",
+     "how": "Des rendements obligataires plus élevés augmentent le revenu perdu en détenant de l'argent ; les fonds réduisent leurs positions et le prix baisse."
+    },
+    "ar": {
+     "text": "ارتفع عائد سندات الخزانة الأمريكية لأجل 10 سنوات إلى نحو 5.04% في منتصف ديسمبر مع رهانات على رفع جديد للفائدة في يناير، ما زاد بيع المعادن النفيسة.",
+     "how": "ارتفاع عوائد السندات يزيد الدخل الذي يخسره المستثمر بالاحتفاظ بالفضة، فتقلص الصناديق حيازاتها وينخفض السعر."
+    },
+    "sources": [
+     {
+      "title": "Dollar retreats, pound falls after BoE meeting",
+      "source": "Reuters",
+      "url": "https://www.brecorder.com/news/40454196/dollar-retreats-pound-falls-after-boe-meeting",
+      "date": "2026-12-18T00:00:00Z"
      },
+     {
+      "title": "Gold slips to near three-week low as rate-hike bets lift yields",
+      "source": "Reuters",
+      "url": "https://www.kitco.com/news/off-the-wire/2026-12-21/gold-slips-near-three-week-low-rate-hike-bets-lift-yields",
+      "date": "2026-12-21T00:00:00Z"
+     }
+    ]
+   },
+   {
+    "dir": "up",
+    "w": 15,
+    "text": "Late December brought a partial rebound from the late-November low below $40: the dollar eased and the US and China extended their trade truce to 10 July 2027; silver rose 1.33% to about $42.54 on 24 December.",
+    "how": "A softer dollar and less trade-war risk improve demand from investors and factories, which supports the silver price.",
+    "fr": {
+     "text": "Fin décembre, l'argent a rebondi en partie depuis son plus bas de fin novembre sous 40 $ : le dollar a faibli et les États-Unis et la Chine ont prolongé leur trêve commerciale au 10 juillet 2027 ; +1,33 % vers 42,54 $ le 24 décembre.",
+     "how": "Un dollar plus faible et moins de risque de guerre commerciale améliorent la demande des investisseurs et des usines, ce qui soutient le prix."
+    },
+    "ar": {
+     "text": "شهد أواخر ديسمبر ارتدادًا جزئيًا من قاع أواخر نوفمبر دون 40 دولارًا: تراجع الدولار ومددت الولايات المتحدة والصين هدنتهما التجارية حتى 10 يوليو 2027؛ وارتفعت الفضة 1.33% إلى نحو 42.54 دولارًا في 24 ديسمبر.",
+     "how": "ضعف الدولار وتراجع خطر الحرب التجارية يحسّنان طلب المستثمرين والمصانع، ما يدعم سعر الفضة."
+    },
+    "sources": [
      {
       "title": "Gold and silver extend gains as dollar eases, US-China trade truce lifts sentiment",
       "source": "Kitco",
       "url": "https://www.kitco.com/news/article/2026-12-24/gold-and-silver-extend-gains-dollar-eases-us-china-trade-truce-lifts",
       "date": "2026-12-24T00:00:00Z"
+     },
+     {
+      "title": "Dollar eyes best year since 2022, yuan rises on trade truce",
+      "source": "Reuters",
+      "url": "https://www.kitco.com/news/off-the-wire/2026-12-24/dollar-eyes-best-year-2022-yuan-rises-trade-truce",
+      "date": "2026-12-24T00:00:00Z"
      }
     ]
    }
   ],
-  "context": []
+  "context": [
+   {
+    "text": "Solar panel makers keep cutting silver use (thrifting, copper metallisation): Metals Focus estimates a 38.8 Moz deficit in 2026, its sixth, but a small surplus in 2027; BloombergNEF cut 2026 solar installations to 584 GW.",
+    "sources": [
+     {
+      "title": "Silver prices expected to consolidate in early 2027 as solar demand weakens",
+      "source": "pv magazine",
+      "url": "https://www.pv-magazine.com/2026/12/18/silver-prices-expected-to-consolidate-in-early-2027-as-solar-demand-weakens/",
+      "date": "2026-12-18T00:00:00Z"
+     },
+     {
+      "title": "Why the silver price case now rests on investors",
+      "source": "Kitco",
+      "url": "https://www.kitco.com/opinion/2026-11-05/why-silver-price-case-now-rests-investors",
+      "date": "2026-11-05T00:00:00Z"
+     }
+    ]
+   }
+  ]
  },
  "alu": {
   "at": "2026-12-27T21:51:07Z",
