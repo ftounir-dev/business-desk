@@ -1,6 +1,72 @@
 {
  "runs": [
   {
+   "at": "2026-12-28T13:07:57.268Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "sunoil",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Sunflower oil has traded at a significant historical premium over palm oil (gap currently +255 USD/t), limiting substitution appeal for price-sensitive buyers."
+    },
+    {
+     "id": "cocoa",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "High cocoa input costs are squeezing chocolate makers' profit margins, with companies like Barry Callebaut reporting profits below forecast."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures -0.2% and MEG futures +3.0% in China, adding about 38 RMB to the raw-material cost of a tonne of PET (+0.6%)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "causes pulling against the fall outweighed those behind it",
+     "action": "re-weighted 60/40",
+     "text": "Down 1.2% in a week, from about 1,033 to 1,021 USD/t"
+    },
+    {
+     "id": "pet_cn",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned, and US crude stocks unexpectedly rose 828,000 barrels; Zhengzhou PET futures then fell 1.77% on 24 December."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures -0.2% and MEG futures +3.0% in China, adding about 38 RMB to the raw-material cost of a tonne of PET (+0.6%)."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Oil dropped about 7% in the week to 11 December and hit a four-month low on 15 December as forecasts of a 2027 supply surplus and weaker demand outweighed shipping threats."
+    },
+    {
+     "id": "sugar",
+     "rule": "sources are older than the move (over 14 days)",
+     "action": "moved to background",
+     "text": "Bunge planned to exit sugar trading following a prolonged market slump."
+    },
+    {
+     "id": "sugar",
+     "rule": "not verified: only Nasdaq (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Sugar prices settled lower in thin holiday trade as market participation dried up."
+    },
+    {
+     "id": "sugar",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: -1.5% is inside this market's usual range of about ±4.8% over this period, so no specific event is needed to explain it."
+    }
+   ]
+  },
+  {
    "at": "2026-12-28T12:33:42.562Z",
    "mode": "rules",
    "findings": [
@@ -4873,36 +4939,6 @@
      "rule": "not verified: only Plastics News (needs a tier-1 source or two different outlets)",
      "action": "set aside as unconfirmed",
      "text": "Resin buyers kept purchasing flat as they weighed risks heading into 2027, preventing upward price momentum."
-    }
-   ]
-  },
-  {
-   "at": "2026-12-25T20:07:13.526Z",
-   "mode": "rules",
-   "findings": [
-    {
-     "id": "gold",
-     "rule": "no sourced cause explains the fall",
-     "action": "flagged",
-     "text": "Down 15.6% over 3 months, from ~4,321 to 3,646.70 USD/oz"
-    },
-    {
-     "id": "gold",
-     "rule": "summary replaced: no reliable cause for the move",
-     "action": "updated",
-     "text": "Down 15.6% over 3 months, from ~4,321 to 3,646.70 USD/oz"
-    },
-    {
-     "id": "silver",
-     "rule": "no sourced cause explains the fall",
-     "action": "flagged",
-     "text": "Down 34% over 3 months, from about 64 to 42.42"
-    },
-    {
-     "id": "silver",
-     "rule": "summary replaced: no reliable cause for the move",
-     "action": "updated",
-     "text": "Down 34% over 3 months, from about 64 to 42.42"
     }
    ]
   }
