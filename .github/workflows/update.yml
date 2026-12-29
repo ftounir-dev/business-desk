@@ -27,13 +27,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 2
       - name: How was this run started?
         run: |
           if [ "${{ github.event_name }}" = "push" ] && git diff --name-only HEAD~1 HEAD | grep -qx ".github/kick"; then echo "BD_EVENT=schedule" >> "$GITHUB_ENV"; else echo "BD_EVENT=${{ github.event_name }}" >> "$GITHUB_ENV"; fi
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: "20"
       - name: Build today's brief
