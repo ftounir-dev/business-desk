@@ -1,57 +1,69 @@
 {
- "at": "2026-12-28T23:16:24.225Z",
+ "at": "2026-12-29T23:39:39.639Z",
  "counts": {
-  "high": 2,
-  "medium": 11,
+  "high": 4,
+  "medium": 9,
   "low": 0
  },
- "checks": "66 passed, 0 failed",
+ "checks": "68 passed, 0 failed",
  "reliability": {
   "pages build and deployment": {
-   "runs": 862,
+   "runs": 866,
    "failed": 0,
    "fail_pct": 0,
    "median_min": 0.8,
    "max_min": 5.9,
    "longest_gap_h": 0.2
   },
-  "Market prices (continuous)": {
-   "runs": 36,
-   "failed": 0,
-   "fail_pct": 0,
-   "median_min": 315,
-   "max_min": 468.4,
-   "longest_gap_h": 5.9
-  },
   "Update Business Desk": {
-   "runs": 81,
-   "failed": 3,
-   "fail_pct": 3.7,
-   "median_min": 12.7,
+   "runs": 85,
+   "failed": 2,
+   "fail_pct": 2.4,
+   "median_min": 14.4,
    "max_min": 44.3,
    "longest_gap_h": 8.6
   },
+  "Market prices (continuous)": {
+   "runs": 35,
+   "failed": 0,
+   "fail_pct": 0,
+   "median_min": 345.4,
+   "max_min": 468.4,
+   "longest_gap_h": 5.9
+  },
   "Video trial": {
-   "runs": 21,
-   "failed": 1,
-   "fail_pct": 4.8,
-   "median_min": 3.2,
+   "runs": 14,
+   "failed": 0,
+   "fail_pct": 0,
+   "median_min": 3.1,
    "max_min": 6,
-   "longest_gap_h": 18.1
+   "longest_gap_h": 8.7
   }
  },
  "findings": [
   {
    "sev": "high",
-   "area": "data",
-   "what": "data/brief.json last written 5 h ago (limit 3 h)",
-   "fix": "check the workflow / desk"
+   "area": "health",
+   "what": "news:worldwide: only 0 stories in the last 48 h",
+   "fix": "widen the section's queries in config.json"
   },
   {
    "sev": "high",
-   "area": "data",
-   "what": "data/health.json last written 4 h ago (limit 3 h)",
-   "fix": "check the workflow / desk"
+   "area": "health",
+   "what": "news:congo: only 0 stories in the last 48 h",
+   "fix": "widen the section's queries in config.json"
+  },
+  {
+   "sev": "high",
+   "area": "health",
+   "what": "news:bev: only 0 stories in the last 96 h",
+   "fix": "widen the section's queries in config.json"
+  },
+  {
+   "sev": "high",
+   "area": "health",
+   "what": "news:lebanon: only 0 stories in the last 96 h",
+   "fix": "widen the section's queries in config.json"
   },
   {
    "sev": "medium",
@@ -68,43 +80,37 @@
   {
    "sev": "medium",
    "area": "health",
-   "what": "sunoil: price is 5 days old (2026-12-24)",
-   "fix": "check the source"
+   "what": "news:africa: only 1 stories in the last 48 h",
+   "fix": "widen the section's queries in config.json"
   },
   {
    "sev": "medium",
    "area": "health",
-   "what": "pet_fea: price is 13 days old (2026-12-16)",
-   "fix": "check the source"
+   "what": "news:official: only 1 stories in the last 168 h",
+   "fix": "widen the section's queries in config.json"
   },
   {
    "sev": "medium",
    "area": "health",
-   "what": "pet_eu: price is 11 days old (2026-12-18)",
-   "fix": "check the source"
+   "what": "news:markets: only 1 stories in the last 48 h",
+   "fix": "widen the section's queries in config.json"
   },
   {
    "sev": "medium",
    "area": "health",
-   "what": "ref:fr_wci: reference is 12 days old (2026-12-17)",
-   "fix": "analyst desk: look for a newer public figure"
+   "what": "news:cfo: only 2 stories in the last 96 h",
+   "fix": "widen the section's queries in config.json"
   },
   {
    "sev": "medium",
    "area": "health",
-   "what": "ref:fr_cn_eu: reference is 12 days old (2026-12-17)",
-   "fix": "analyst desk: look for a newer public figure"
-  },
-  {
-   "sev": "medium",
-   "area": "health",
-   "what": "news:bev: only 2 stories in the last 96 h",
+   "what": "news:freight: only 2 stories in the last 96 h",
    "fix": "widen the section's queries in config.json"
   },
   {
    "sev": "medium",
    "area": "reliability",
-   "what": "Update Business Desk: 3 failed run(s) this week",
+   "what": "Update Business Desk: 2 failed run(s) this week",
    "fix": "read the failed runs' logs"
   },
   {
@@ -112,12 +118,6 @@
    "area": "reliability",
    "what": "Update Business Desk: a 8.6 h gap without runs",
    "fix": "check the schedule and the on-time kick task"
-  },
-  {
-   "sev": "medium",
-   "area": "reliability",
-   "what": "Video trial: 1 failed run(s) this week",
-   "fix": "read the failed runs' logs"
   }
  ]
 }
