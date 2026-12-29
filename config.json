@@ -473,6 +473,16 @@
           "q": "(site:jeuneafrique.com OR site:agenceecofin.com OR site:theafricareport.com) économie",
           "hl": "fr",
           "gl": "SN"
+        },
+        {
+          "q": "(site:reuters.com OR site:bloomberg.com) Africa economy OR \"central bank\" OR currency",
+          "hl": "en",
+          "gl": "GB"
+        },
+        {
+          "q": "(site:businessday.ng OR site:theafricareport.com OR site:african.business) economy OR inflation OR naira",
+          "hl": "en",
+          "gl": "NG"
         }
       ]
     },
@@ -505,6 +515,16 @@
           "q": "(site:agenceecofin.com OR site:jeuneafrique.com OR site:financialafrik.com) (Congo OR CEMAC OR BEAC)",
           "hl": "fr",
           "gl": "CG"
+        },
+        {
+          "q": "(site:agenceecofin.com OR site:rfi.fr OR site:jeuneafrique.com) Congo Brazzaville",
+          "hl": "fr",
+          "gl": "CG"
+        },
+        {
+          "q": "Congo Brazzaville FMI OR dette OR pétrole OR \"Pointe-Noire\" économie",
+          "hl": "fr",
+          "gl": "FR"
         }
       ]
     },
@@ -543,6 +563,21 @@
           "q": "Congo Brazzaville TVA OR \"impôt sur les sociétés\" OR \"droits d'accises\" OR DGID",
           "hl": "fr",
           "gl": "CG"
+        },
+        {
+          "q": "site:gouvernement.cg OR site:finances.gouv.cg communiqué OR décret OR \"conseil des ministres\"",
+          "hl": "fr",
+          "gl": "CG"
+        },
+        {
+          "q": "(site:agenceecofin.com OR site:financialafrik.com OR site:adiac-congo.com) Congo décret OR loi OR BEAC OR CEMAC",
+          "hl": "fr",
+          "gl": "CG"
+        },
+        {
+          "q": "BEAC \"Comité de politique monétaire\" OR \"appel d'offres\" OR \"taux directeur\"",
+          "hl": "fr",
+          "gl": "CM"
         }
       ]
     },
@@ -560,6 +595,21 @@
           "q": "oil prices OR Brent OR OPEC OR \"gold price\" OR \"dollar index\"",
           "hl": "en",
           "gl": "GB"
+        },
+        {
+          "q": "(site:reuters.com OR site:cnbc.com OR site:bloomberg.com) stocks OR dollar OR Treasury yields OR oil",
+          "hl": "en",
+          "gl": "US"
+        },
+        {
+          "q": "\"global markets\" OR \"world stocks\" OR \"dollar index\" OR \"Treasury yields\"",
+          "hl": "en",
+          "gl": "US"
+        },
+        {
+          "q": "marchés OR dollar OR euro OR pétrole (site:lesechos.fr OR site:boursorama.com OR site:latribune.fr)",
+          "hl": "fr",
+          "gl": "FR"
         }
       ]
     },
@@ -738,6 +788,16 @@
           "q": "SDTM \"Côte d'Ivoire\" OR Unilever \"Côte d'Ivoire\" actionnaire",
           "hl": "fr",
           "gl": "CI"
+        },
+        {
+          "q": "(site:reuters.com OR site:lorientlejour.com OR site:naharnet.com) Lebanon economy OR government OR banks",
+          "hl": "en",
+          "gl": "LB"
+        },
+        {
+          "q": "Liban économie OR \"Banque du Liban\" OR gouvernement (site:lorientlejour.com OR site:rfi.fr OR site:lemonde.fr)",
+          "hl": "fr",
+          "gl": "LB"
         }
       ]
     },
@@ -804,6 +864,21 @@
           "q": "bunker fuel prices VLSFO OR \"marine fuel\"",
           "hl": "en",
           "gl": "SG"
+        },
+        {
+          "q": "(site:reuters.com OR site:lloydslist.com OR site:splash247.com) container shipping rates OR freight",
+          "hl": "en",
+          "gl": "GB"
+        },
+        {
+          "q": "(site:joc.com OR site:theloadstar.com OR site:seatrade-maritime.com) West Africa OR Hormuz OR \"container rates\"",
+          "hl": "en",
+          "gl": "US"
+        },
+        {
+          "q": "tanker rates OR \"war risk insurance\" OR \"shipping insurance\" Hormuz OR Gulf",
+          "hl": "en",
+          "gl": "GB"
         }
       ]
     }
