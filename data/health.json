@@ -1,9 +1,9 @@
 {
- "at": "2026-12-29T07:17:47.742Z",
+ "at": "2026-12-29T08:31:24.413Z",
  "ok": false,
  "counts": {
-  "high": 3,
-  "medium": 5,
+  "high": 2,
+  "medium": 4,
   "low": 2
  },
  "issues": [
@@ -24,15 +24,6 @@
    "level": "high",
    "key": "ojuice",
    "text": "explanation describes a fall but the price rose 3.6%"
-  },
-  {
-   "sev": "high",
-   "where": "text",
-   "what": "3 broken values (undefined/NaN) in visible text",
-   "fix": "find the template that prints them",
-   "level": "high",
-   "key": "text",
-   "text": "3 broken values (undefined/NaN) in visible text"
   },
   {
    "sev": "medium",
@@ -69,15 +60,6 @@
    "level": "medium",
    "key": "ref:fr_cn_eu",
    "text": "reference is 12 days old (2026-12-17)"
-  },
-  {
-   "sev": "medium",
-   "where": "news:bev",
-   "what": "only 2 stories in the last 96 h",
-   "fix": "widen the section's queries in config.json",
-   "level": "medium",
-   "key": "news:bev",
-   "text": "only 2 stories in the last 96 h"
   },
   {
    "sev": "low",
