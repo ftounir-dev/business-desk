@@ -1,12 +1,21 @@
 {
- "at": "2026-12-29T01:54:53.001Z",
- "ok": true,
+ "at": "2026-12-29T02:20:37.251Z",
+ "ok": false,
  "counts": {
-  "high": 0,
+  "high": 1,
   "medium": 4,
   "low": 2
  },
  "issues": [
+  {
+   "sev": "high",
+   "where": "wti",
+   "what": "explanation describes a fall but the price rose 0.8%",
+   "fix": "drivers rerun / analyst desk",
+   "level": "high",
+   "key": "wti",
+   "text": "explanation describes a fall but the price rose 0.8%"
+  },
   {
    "sev": "medium",
    "where": "pet_fea",
