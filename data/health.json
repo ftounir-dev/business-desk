@@ -1,83 +1,38 @@
 {
- "at": "2026-12-29T10:59:44.805Z",
- "ok": false,
+ "at": "2026-12-29T11:46:59.244Z",
+ "ok": true,
  "counts": {
-  "high": 5,
+  "high": 0,
   "medium": 3,
   "low": 2
  },
  "issues": [
   {
-   "sev": "high",
-   "where": "wti",
-   "what": "explanation describes a fall but the price rose 1.1%",
-   "fix": "drivers rerun / analyst desk",
-   "level": "high",
-   "key": "wti",
-   "text": "explanation describes a fall but the price rose 1.1%"
-  },
-  {
-   "sev": "high",
-   "where": "pta_cn",
-   "what": "explanation describes a fall but the price rose 0.5%",
-   "fix": "drivers rerun / analyst desk",
-   "level": "high",
-   "key": "pta_cn",
-   "text": "explanation describes a fall but the price rose 0.5%"
-  },
-  {
-   "sev": "high",
-   "where": "ojuice",
-   "what": "explanation describes a fall but the price rose 3.6%",
-   "fix": "drivers rerun / analyst desk",
-   "level": "high",
-   "key": "ojuice",
-   "text": "explanation describes a fall but the price rose 3.6%"
-  },
-  {
-   "sev": "high",
-   "where": "news:official",
-   "what": "only 0 stories in the last 168 h",
-   "fix": "widen the section's queries in config.json",
-   "level": "high",
-   "key": "news:official",
-   "text": "only 0 stories in the last 168 h"
-  },
-  {
-   "sev": "high",
-   "where": "news:freight",
-   "what": "only 0 stories in the last 96 h",
-   "fix": "widen the section's queries in config.json",
-   "level": "high",
-   "key": "news:freight",
-   "text": "only 0 stories in the last 96 h"
-  },
-  {
    "sev": "medium",
-   "where": "news:africa",
+   "where": "news:congo",
    "what": "only 2 stories in the last 48 h",
    "fix": "widen the section's queries in config.json",
    "level": "medium",
-   "key": "news:africa",
+   "key": "news:congo",
    "text": "only 2 stories in the last 48 h"
   },
   {
    "sev": "medium",
-   "where": "news:congo",
-   "what": "only 1 stories in the last 48 h",
+   "where": "news:official",
+   "what": "only 2 stories in the last 168 h",
    "fix": "widen the section's queries in config.json",
    "level": "medium",
-   "key": "news:congo",
-   "text": "only 1 stories in the last 48 h"
+   "key": "news:official",
+   "text": "only 2 stories in the last 168 h"
   },
   {
    "sev": "medium",
    "where": "news:markets",
-   "what": "only 2 stories in the last 48 h",
+   "what": "only 1 stories in the last 48 h",
    "fix": "widen the section's queries in config.json",
    "level": "medium",
    "key": "news:markets",
-   "text": "only 2 stories in the last 48 h"
+   "text": "only 1 stories in the last 48 h"
   },
   {
    "sev": "low",

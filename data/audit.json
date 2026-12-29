@@ -1,6 +1,72 @@
 {
  "runs": [
   {
+   "at": "2026-12-29T11:46:46.530Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "soyoil",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: 0.0% is inside this market's usual range of about ±6.6% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "soyoil",
+     "rule": "no sourced cause explains the rise",
+     "action": "flagged",
+     "text": "Up 1.2% today to 1,296 USD/t, flat over the month (-0.1%)"
+    },
+    {
+     "id": "pet_cn",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +0.1% and MEG futures +1.9% in China, adding about 36 RMB to the raw-material cost of a tonne of PET (+0.5%)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent dropped 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned and US crude stocks rose; Zhengzhou PET futures then dropped 1.77% to 7,750 yuan/t on 24 December."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +0.1% and MEG futures +1.9% in China, adding about 36 RMB to the raw-material cost of a tonne of PET (+0.5%)."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Crude fell more than 3% on 23 December after Trump ruled out immediate action on Iran; on 24 December Zhengzhou PET futures fell 1.75% to 7,752 yuan/t and PTA 1.92%."
+    },
+    {
+     "id": "meg_cn",
+     "rule": "the analyst view only says there is no trigger",
+     "action": "not used",
+     "text": "MEG prices rallied nearly 9.4% over the past month to reach 650 USD/t. Since the provided sources contain no specific news triggers for this recent upward push, the move reflects broader chemical complex dynamics and tig"
+    },
+    {
+     "id": "maize",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Maize found some support as US ethanol output neared record levels, boosting domestic industrial consumption."
+    },
+    {
+     "id": "coffee",
+     "rule": "not verified: only www.stonex.com (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Arabica coffee prices moved up sharply driven by speculative buying activity."
+    },
+    {
+     "id": "coffee",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Prospects for commodity index rebalancing triggered supportive buying from funds."
+    }
+   ]
+  },
+  {
    "at": "2026-12-29T10:59:12.923Z",
    "mode": "rules",
    "findings": [
@@ -5029,72 +5095,6 @@
      "rule": "procurement advice does not match the 3-month outlook (up)",
      "action": "flagged",
      "text": "Secure 4 weeks of cover now; wait for dips toward 1,005 before adding further volume."
-    }
-   ]
-  },
-  {
-   "at": "2026-12-25T21:01:29.779Z",
-   "mode": "rules",
-   "findings": [
-    {
-     "id": "gold",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A normal fluctuation: +2.4% is inside this market's usual range of about ±7.4% over this period, so no specific event is needed to explain it."
-    },
-    {
-     "id": "silver",
-     "rule": "no news cause: part of a wider move in a closely linked market",
-     "action": "added",
-     "text": "Part of a wider move: Gold fell 15.6% over 3 months too; the two move together (correlation 0.89)."
-    },
-    {
-     "id": "silver",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Part of a wider move: Gold fell 15.6% over 3 months too; the two move together (correlation 0.89)."
-    },
-    {
-     "id": "cocoa",
-     "rule": "sources are older than the move (over 40 days)",
-     "action": "moved to background",
-     "text": "Main cocoa harvests in Ivory Coast are expected to decline sharply for the third consecutive year."
-    },
-    {
-     "id": "cocoa",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Ivory Coast cocoa arrivals slumped due to El Niño drought and regional weather concerns."
-    },
-    {
-     "id": "sunoil",
-     "rule": "no news cause for the move: explained from our price data (relative price vs a substitute)",
-     "action": "added",
-     "text": "Sunflower oil had become 472 USD/t dearer than Palm oil a month ago; the gap has since narrowed to 259 (Sunflower oil -7.0%, Palm oil +10.5%)."
-    },
-    {
-     "id": "sunoil",
-     "rule": "causes pulling against the fall outweighed those behind it",
-     "action": "re-weighted 60/40",
-     "text": "Down 7% over a month, from ~1,502 to 1,396.9 USD/t."
-    },
-    {
-     "id": "sunoil",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Sunflower oil had become 472 USD/t dearer than Palm oil a month ago; the gap has since narrowed to 259 (Sunflower oil -7.0%, Palm oil +10.5%)."
-    },
-    {
-     "id": "pet_cn",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A small move (-1.0%): no market-moving news was reported for this period."
-    },
-    {
-     "id": "pet_eu",
-     "rule": "sources are older than the move (over 14 days)",
-     "action": "moved to background",
-     "text": "The EU opened a safeguard investigation into PET-chain imports, raising regulatory risks for foreign suppliers."
     }
    ]
   }
