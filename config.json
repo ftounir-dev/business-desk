@@ -641,6 +641,21 @@
           "q": "(site:reuters.com OR site:kitco.com OR site:nasdaq.com) commodities OR gold OR \"crude oil\" OR \"palm oil\" OR sugar",
           "hl": "en",
           "gl": "US"
+        },
+        {
+          "q": "(site:apnews.com OR site:aljazeera.com OR site:investing.com) \"oil prices\" OR \"stock markets\" OR dollar OR \"gold prices\"",
+          "hl": "en",
+          "gl": "US"
+        },
+        {
+          "q": "(site:businessday.co.za OR site:brecorder.com OR site:fxstreet.com) oil OR dollar OR gold OR \"Wall Street\"",
+          "hl": "en",
+          "gl": "GB"
+        },
+        {
+          "q": "(site:zonebourse.com OR site:lefigaro.fr OR site:agenceecofin.com) Bourse OR pétrole OR dollar OR \"cours de l'or\"",
+          "hl": "fr",
+          "gl": "FR"
         }
       ]
     },
@@ -778,6 +793,21 @@
           "q": "(site:plasticsnews.com OR site:chemanalyst.com OR site:icis.com) \"bottle grade\" OR \"PET resin\" OR rPET price",
           "hl": "en",
           "gl": "US"
+        },
+        {
+          "q": "(site:thedrinksbusiness.com OR site:bevnet.com OR site:drinksint.com) beverage OR brewer OR \"soft drinks\" OR bottler",
+          "hl": "en",
+          "gl": "GB"
+        },
+        {
+          "q": "(site:sustainableplastics.com OR site:recycling-magazine.com OR site:letsrecycle.com) PET OR rPET OR \"plastic bottles\"",
+          "hl": "en",
+          "gl": "GB"
+        },
+        {
+          "q": "(site:lsa-conso.fr OR site:lesechos.fr) boissons OR sodas OR embouteillage OR \"bouteilles plastique\"",
+          "hl": "fr",
+          "gl": "FR"
         }
       ]
     },
