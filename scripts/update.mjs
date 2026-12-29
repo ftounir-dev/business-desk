@@ -723,6 +723,28 @@ for (const n of cfg.news) {
   if (!MOCK) await new Promise(res => setTimeout(res, 800));   // space out Google News requests
 }
 headlines = dedupeTitles(headlines);   // an official notice may also appear in Congo & CEMAC
+function seenKey(h) { return String((h && h.title) || "").toLowerCase().replace(/\s+/g, " ").trim().slice(0, 80); }
+// No story from a previous day comes back: each story's first appearance is logged in data/seen.json (by link, title and
+// near-identical wording). Only stories first seen today (Brazzaville) stay; before 09:00 those first seen after 21:00 yesterday too.
+let SEEN = []; try { SEEN = JSON.parse(await fs.readFile(path.join(ROOT, "data/seen.json"), "utf8")); } catch {}
+if (!SEEN.length) { try { SEEN = (prevBrief.news || []).map(h => ({ k: seenKey(h), u: h.url || "", t: h.title, at: new Date(Math.min(Date.now(), +new Date(h.date) || Date.now())).toISOString() })); } catch {} }
+{
+  const nowL = new Date(Date.now() + 36e5), mid = Date.UTC(nowL.getUTCFullYear(), nowL.getUTCMonth(), nowL.getUTCDate()) - 36e5;
+  const cutoff = nowL.getUTCHours() < 9 ? mid - 3 * 36e5 : mid;
+  const toks = t => new Set(String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter(w => w.length > 3));
+  const old = SEEN.filter(x => +new Date(x.at) < cutoff), oldK = new Set(old.map(x => x.k)), oldU = new Set(old.map(x => x.u).filter(Boolean)), oldT = old.map(x => toks(x.t));
+  const known = new Set(SEEN.map(x => x.k)), nowIso = new Date().toISOString();
+  const before = headlines.length;
+  headlines = headlines.filter(h => {
+    const k = seenKey(h);
+    if (!known.has(k)) { SEEN.push({ k, u: h.url || "", t: h.title, at: nowIso }); known.add(k); }
+    if (oldK.has(k) || (h.url && oldU.has(h.url))) return false;
+    const T = toks(h.title);
+    return !(T.size >= 4 && oldT.some(o => { let c = 0; for (const w of T) if (o.has(w)) c++; return c / Math.min(T.size, o.size) >= 0.75; }));
+  });
+  SEEN = SEEN.filter(x => Date.now() - new Date(x.at) < 8 * 864e5);
+  log.push(`seen: ${before - headlines.length} stories from earlier days left out`);
+}
 GN = prevBrief.gn_cache || {}; photoDeadline = Date.now() + 150e3;
 if (!MOCK) await addPhotos(headlines.filter(h => !h.img));
 
@@ -932,7 +954,7 @@ else {
   if (summary && summary.en) {
     const have = summary.en.filter(x => x.cat === "congo").length, top2 = summary.en.slice(0, 2).some(x => x.cat === "congo");
     if (have < 3 || !top2) {
-      const cand = headlines.filter(h => h.cat === "congo" && (Date.now() - new Date(h.date)) / 36e5 <= 96 && !summary.en.some(x => x.title === ((h.t && h.t.en) || h.title)))
+      const cand = headlines.filter(h => h.cat === "congo" && (Date.now() - new Date(h.date)) / 36e5 <= 96 && !dupOf(h) && !summary.en.some(x => x.title === ((h.t && h.t.en) || h.title)))
         .sort((a, b) => (b.official ? 1 : 0) - (a.official ? 1 : 0) || (b.score || 0) - (a.score || 0)).slice(0, Math.max(0, 3 - have));
       const lab = cfg.news.find(x => x.cat === "congo") || { label_en: "Congo & CEMAC", label_fr: "Congo & CEMAC" };
       const mk = (h, lg) => ({ level: "high", kind: "news", cat: "congo", owner: lg === "fr" ? lab.label_fr : lg === "ar" ? (lab.label_ar || lab.label_en) : lab.label_en, title: (h.t && h.t[lg]) || h.title, detail: (h.d && h.d[lg]) || h.desc || "", source: h.source, date: h.date, url: h.url, impact: "", score: h.score || 4 });
@@ -1162,6 +1184,7 @@ await writeWidgetFeed(brief);
 // remember what this edition showed, so later editions (morning, evening, next days) don't repeat it
 if (!keepBrief && summary && summary.en) { const mine = summary.en.slice(0, 9).map(x => ({ title: x.title, url: x.url || "", ed: ED_KEY, at: new Date().toISOString() }));
   await fs.writeFile(path.join(ROOT, "data", "shown.json"), JSON.stringify([...SHOWN.filter(x => x.ed !== ED_KEY), ...mine], null, 1)); }
+await fs.writeFile(path.join(ROOT, "data", "seen.json"), JSON.stringify(SEEN));
 console.log(`brief.json written: ${markets.length} markets, ${headlines.length} headlines, summary=${summaryMode}`);
 // Phone alert when a new edition is ready (ntfy app, free)
 if (!keepBrief && !MOCK && cfg.ntfy_topic && (summary.en || []).length) {
