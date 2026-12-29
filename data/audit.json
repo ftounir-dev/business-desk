@@ -1,9 +1,21 @@
 {
  "runs": [
   {
-   "at": "2026-12-29T23:32:02.124Z",
+   "at": "2026-12-29T23:46:46.389Z",
    "mode": "rules",
    "findings": [
+    {
+     "id": "sunoil",
+     "rule": "correlation explanation rested on an unverified source",
+     "action": "replaced by the computed figures",
+     "text": "Over 90 days it moves largely independently of Palm oil (0.16), largely independently of Soybean oil (-0.11), largely independently of Brent (0.07)."
+    },
+    {
+     "id": "sunoil",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Weaker demand: India's November sunflower oil imports dropped 48.7% to 114,855 t (SEA) as refiners switched to cheaper palm oil, which reached a 15-month high of 965,528 t."
+    },
     {
      "id": "pet_cn",
      "rule": "feedstock cost change measured from PTA and MEG futures",
@@ -29,16 +41,46 @@
      "text": "Crude fell more than 3% on 23 December after Trump ruled out immediate action on Iran; on 24 December Zhengzhou PET futures fell 1.75% to 7,752 yuan/t and PTA 1.92%."
     },
     {
-     "id": "coffee",
-     "rule": "not verified: only www.stonex.com (needs a tier-1 source or two different outlets)",
+     "id": "pta_cn",
+     "rule": "procurement advice does not match the 3-month outlook (up)",
+     "action": "flagged",
+     "text": "Buy 4-6 weeks of cover now; wait for dips toward 775 before adding more volume."
+    },
+    {
+     "id": "meg_cn",
+     "rule": "the analyst view only says there is no trigger",
+     "action": "not used",
+     "text": "The strong one-month rally of nearly 9% to a three-month high lacks a specific headline catalyst in today's restricted news set, pointing instead to underlying regional supply tightness or broader synthetic fiber chain d"
+    },
+    {
+     "id": "maize",
+     "rule": "not verified: only AgroLatam (needs a tier-1 source or two different outlets)",
      "action": "set aside as unconfirmed",
-     "text": "Speculators drove arabica prices up sharply earlier in the period."
+     "text": "Chinese buying rebounded in Chicago, offsetting dollar strength."
+    },
+    {
+     "id": "maize",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "CRISPR gene editing innovations help tropical maize adapt to temperate breeding, pointing to future productivity gains."
+    },
+    {
+     "id": "maize",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: -0.3% is inside this market's usual range of about ±5.9% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "maize",
+     "rule": "no sourced cause explains the rise",
+     "action": "flagged",
+     "text": "Stable over the month, down 0.3% from ~176 to 175 USD/t"
     },
     {
      "id": "coffee",
      "rule": "not verified: only Nasdaq (needs a tier-1 source or two different outlets)",
      "action": "set aside as unconfirmed",
-     "text": "Coffee prices fell as the Brazilian real weakened."
+     "text": "Ample inventories weighed on arabica coffee values."
     },
     {
      "id": "coffee",
@@ -47,22 +89,16 @@
      "text": "A normal fluctuation: +0.4% is inside this market's usual range of about ±9.2% over this period, so no specific event is needed to explain it."
     },
     {
-     "id": "ojuice",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A normal fluctuation: +6.4% is inside this market's usual range of about ±18.7% over this period, so no specific event is needed to explain it."
-    },
-    {
-     "id": "ojuice",
-     "rule": "the analyst view only says there is no trigger",
-     "action": "not used",
-     "text": "Prices rose 6.4% over the past month despite a daily gain of 1.12% and a longer-term 35% drop over the year. Recent short-term price action lacks direct headline catalysts in current feeds, reflecting broader historical "
+     "id": "coffee",
+     "rule": "no sourced cause explains the rise",
+     "action": "flagged",
+     "text": "Up 0.4% over the month, from ~6,193 to 6,218 USD/t"
     },
     {
      "id": "gbpusd",
      "rule": "background not verified",
      "action": "removed",
-     "text": "Sterling remains near multi-month lows as interest rate expectations in the UK and US stay closely watched."
+     "text": "Persistent rate-hike bets by the US Federal Reserve alongside BoE decisions have kept sterling trading near 20-month lows."
     }
    ]
   },
