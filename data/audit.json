@@ -1,6 +1,96 @@
 {
  "runs": [
   {
+   "at": "2026-12-29T18:18:52.357Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "cocoa",
+     "rule": "sources are older than the move (over 14 days)",
+     "action": "moved to background",
+     "text": "Abundant global supplies and a rallying U.S. dollar weighed on cocoa prices."
+    },
+    {
+     "id": "cocoa",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "African cocoa farmers and regulatory bodies face friction regarding European green trade rules and ministry disputes, creating ongoing structural uncertainty for origin supplies."
+    },
+    {
+     "id": "cocoa",
+     "rule": "no sourced cause explains the fall",
+     "action": "flagged",
+     "text": "Down 4.3% in a week, from ~5,736 to 5,489.73 USD/t"
+    },
+    {
+     "id": "cocoa",
+     "rule": "summary replaced: no reliable cause for the move",
+     "action": "updated",
+     "text": "Down 4.3% in a week, from ~5,736 to 5,489.73 USD/t"
+    },
+    {
+     "id": "pet_cn",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +0.5% and MEG futures +1.3% in China, adding about 46 RMB to the raw-material cost of a tonne of PET (+0.7%)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent dropped 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned and US crude stocks rose; Zhengzhou PET futures then dropped 1.77% to 7,750 yuan/t on 24 December."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +0.5% and MEG futures +1.3% in China, adding about 46 RMB to the raw-material cost of a tonne of PET (+0.7%)."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Crude fell more than 3% on 23 December after Trump ruled out immediate action on Iran; on 24 December Zhengzhou PET futures fell 1.75% to 7,752 yuan/t and PTA 1.92%."
+    },
+    {
+     "id": "wheat",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "European wheat prices traded at EUR 0.235/kg FOB, reflecting local physical market levels."
+    },
+    {
+     "id": "wheat",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Falling oil prices put additional downward pressure on grain markets through biofuel linkages."
+    },
+    {
+     "id": "diesel",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Despite the monthly drop, diesel finished the year significantly higher, rising about $1.50 per gallon over the course of 2026 due to cumulative supply tightness."
+    },
+    {
+     "id": "copper",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "The long-term outlook highlights a persistent structural mining investment gap that could constrain future supply even as near-term prices fluctuate."
+    },
+    {
+     "id": "copper",
+     "rule": "causes pulling against the fall outweighed those behind it",
+     "action": "re-weighted 60/40",
+     "text": "Down 1.5% over the month, from ~12,159 to 11,977 USD/t"
+    },
+    {
+     "id": "copper",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Geopolitical conflicts and sluggish job market data in Europe pressured industrial metals demand."
+    }
+   ]
+  },
+  {
    "at": "2026-12-29T16:18:39.881Z",
    "mode": "rules",
    "findings": [
@@ -4650,66 +4740,6 @@
   },
   {
    "at": "2026-12-25T22:06:00.470Z",
-   "mode": "rules",
-   "findings": [
-    {
-     "id": "usdxaf",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A small move (-0.3%): no market-moving news was reported for this period."
-    },
-    {
-     "id": "eurusd",
-     "rule": "wrong direction: a stronger dollar pushes EUR/USD down",
-     "action": "relabelled up -> down",
-     "text": "Strong U.S. economic and inflation data backed Fed rate hike bets, pushing the dollar higher against the euro."
-    },
-    {
-     "id": "eurusd",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Strong U.S. economic and inflation data backed Fed rate hike bets, pushing the dollar higher against the euro."
-    },
-    {
-     "id": "brent",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A normal fluctuation: -0.7% is inside this market's usual range of about ±13.4% over this period, so no specific event is needed to explain it."
-    },
-    {
-     "id": "brent",
-     "rule": "no sourced cause explains the fall",
-     "action": "flagged",
-     "text": "Down 0.7% over a month, from about 91 to 90.8 USD/bbl"
-    },
-    {
-     "id": "sunoil",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "European vegetable oil prices have diverged due to Ukrainian export logistics constraints, with sunflower oil moving independently from rapeseed and palm oil."
-    },
-    {
-     "id": "pet_cn",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A small move (-1.0%): no market-moving news was reported for this period."
-    },
-    {
-     "id": "pet_fea",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A small move (0.0%): no market-moving news was reported for this period."
-    },
-    {
-     "id": "pet_eu",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A small move (0.0%): no market-moving news was reported for this period."
-    }
-   ]
-  },
-  {
-   "at": "2026-12-25T22:05:44.327Z",
    "mode": "rules",
    "findings": [
     {
