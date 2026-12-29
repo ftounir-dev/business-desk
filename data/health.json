@@ -1,12 +1,66 @@
 {
- "at": "2026-12-29T21:23:15.171Z",
- "ok": true,
+ "at": "2026-12-29T23:32:12.602Z",
+ "ok": false,
  "counts": {
-  "high": 0,
-  "medium": 2,
+  "high": 4,
+  "medium": 5,
   "low": 2
  },
  "issues": [
+  {
+   "sev": "high",
+   "where": "news:worldwide",
+   "what": "only 0 stories in the last 48 h",
+   "fix": "widen the section's queries in config.json",
+   "level": "high",
+   "key": "news:worldwide",
+   "text": "only 0 stories in the last 48 h"
+  },
+  {
+   "sev": "high",
+   "where": "news:congo",
+   "what": "only 0 stories in the last 48 h",
+   "fix": "widen the section's queries in config.json",
+   "level": "high",
+   "key": "news:congo",
+   "text": "only 0 stories in the last 48 h"
+  },
+  {
+   "sev": "high",
+   "where": "news:bev",
+   "what": "only 0 stories in the last 96 h",
+   "fix": "widen the section's queries in config.json",
+   "level": "high",
+   "key": "news:bev",
+   "text": "only 0 stories in the last 96 h"
+  },
+  {
+   "sev": "high",
+   "where": "news:lebanon",
+   "what": "only 0 stories in the last 96 h",
+   "fix": "widen the section's queries in config.json",
+   "level": "high",
+   "key": "news:lebanon",
+   "text": "only 0 stories in the last 96 h"
+  },
+  {
+   "sev": "medium",
+   "where": "news:africa",
+   "what": "only 1 stories in the last 48 h",
+   "fix": "widen the section's queries in config.json",
+   "level": "medium",
+   "key": "news:africa",
+   "text": "only 1 stories in the last 48 h"
+  },
+  {
+   "sev": "medium",
+   "where": "news:official",
+   "what": "only 1 stories in the last 168 h",
+   "fix": "widen the section's queries in config.json",
+   "level": "medium",
+   "key": "news:official",
+   "text": "only 1 stories in the last 168 h"
+  },
   {
    "sev": "medium",
    "where": "news:markets",
@@ -18,12 +72,21 @@
   },
   {
    "sev": "medium",
-   "where": "news:bev",
-   "what": "only 1 stories in the last 96 h",
+   "where": "news:cfo",
+   "what": "only 2 stories in the last 96 h",
    "fix": "widen the section's queries in config.json",
    "level": "medium",
-   "key": "news:bev",
-   "text": "only 1 stories in the last 96 h"
+   "key": "news:cfo",
+   "text": "only 2 stories in the last 96 h"
+  },
+  {
+   "sev": "medium",
+   "where": "news:freight",
+   "what": "only 2 stories in the last 96 h",
+   "fix": "widen the section's queries in config.json",
+   "level": "medium",
+   "key": "news:freight",
+   "text": "only 2 stories in the last 96 h"
   },
   {
    "sev": "low",
