@@ -1,9 +1,9 @@
 {
- "at": "2026-12-28T18:49:43.887Z",
+ "at": "2026-12-29T00:05:43.521Z",
  "ok": true,
  "counts": {
   "high": 0,
-  "medium": 6,
+  "medium": 5,
   "low": 2
  },
  "issues": [
@@ -51,15 +51,6 @@
    "level": "medium",
    "key": "ref:fr_cn_eu",
    "text": "reference is 12 days old (2026-12-17)"
-  },
-  {
-   "sev": "medium",
-   "where": "news:bev",
-   "what": "only 2 stories in the last 96 h",
-   "fix": "widen the section's queries in config.json",
-   "level": "medium",
-   "key": "news:bev",
-   "text": "only 2 stories in the last 96 h"
   },
   {
    "sev": "low",

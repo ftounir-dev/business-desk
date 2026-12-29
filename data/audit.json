@@ -1,6 +1,90 @@
 {
  "runs": [
   {
+   "at": "2026-12-29T00:03:35.505Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "sunoil",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Despite year-on-year increases in the FAO Vegetable Oil Price Index, spot prices in key Black Sea origins reflect localized supply availability and slow prompt demand."
+    },
+    {
+     "id": "palmoil",
+     "rule": "correlation explanation rested on an unverified source",
+     "action": "replaced by the computed figures",
+     "text": "Over 90 days it moves partly with Soybean oil (0.31), largely independently of Sunflower oil (0.18), partly with Brent (0.33)."
+    },
+    {
+     "id": "palmoil",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Malaysian crude palm oil output fell 12.7% in November to about 1.88 Mt (MPOB) as the seasonal low-production period began; forecasts point to lower Malaysian and Indonesian output."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs fell over the week: PTA futures -1.1% and MEG futures +0.6% in China, taking about 46 RMB to the raw-material cost of a tonne of PET (-0.7%)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned, and US crude stocks unexpectedly rose 828,000 barrels; Zhengzhou PET futures then fell 1.77% on 24 December."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "sources are older than the move (over 14 days)",
+     "action": "moved to background",
+     "text": "Oil dropped about 7% in the week to 11 December and hit a four-month low on 15 December as forecasts of a 2027 supply surplus and weaker demand outweighed shipping threats."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs fell over the week: PTA futures -1.1% and MEG futures +0.6% in China, taking about 46 RMB to the raw-material cost of a tonne of PET (-0.7%)."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "On 16 December four tankers caught fire in the Strait of Hormuz and US crude stocks fell; Brent jumped 3.62% to $86.18 and Chinese PX, PTA, MEG and PET futures hit limit-up on 17 December."
+    },
+    {
+     "id": "maize",
+     "rule": "not verified: only Nasdaq (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Thin holiday trading and general agricultural selling tied to trade friction fears weighed on feed grain prices."
+    },
+    {
+     "id": "maize",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "European and Ukrainian corn prices show strong regional divergence, creating regional spread disparities for international feed and starch buyers."
+    },
+    {
+     "id": "maize",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Weak export demand persisted after the USDA lowered US grain export outlooks in early December."
+    },
+    {
+     "id": "gbpusd",
+     "rule": "correlation explanation rested on an unverified source",
+     "action": "replaced by the computed figures",
+     "text": "Over 90 days it moves closely with EUR/USD (0.86)."
+    },
+    {
+     "id": "gbpusd",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "The Bank of England surprised markets by holding Bank Rate at 4.0% on 18 December by a 5-4 vote; sterling fell 0.6% to a fresh 20-month low against the dollar right after."
+    }
+   ]
+  },
+  {
    "at": "2026-12-28T18:49:06.872Z",
    "mode": "rules",
    "findings": [
@@ -4819,30 +4903,6 @@
      "rule": "no cause confirmed by reliable sources",
      "action": "flagged",
      "text": "Down 1% over a week, from ~1,033 to 1,022.2 USD/t."
-    }
-   ]
-  },
-  {
-   "at": "2026-12-25T20:59:35.251Z",
-   "mode": "rules",
-   "findings": [
-    {
-     "id": "sunoil",
-     "rule": "no news cause for the move: explained from our price data (relative price vs a substitute)",
-     "action": "added",
-     "text": "Sunflower oil had become 472 USD/t dearer than Palm oil a month ago; the gap has since narrowed to 259 (Sunflower oil -7.0%, Palm oil +10.5%)."
-    },
-    {
-     "id": "sunoil",
-     "rule": "causes pulling against the fall outweighed those behind it",
-     "action": "re-weighted 60/40",
-     "text": "Down 7% over a month, from ~1,502 to 1,396.9 USD/t."
-    },
-    {
-     "id": "sunoil",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Sunflower oil had become 472 USD/t dearer than Palm oil a month ago; the gap has since narrowed to 259 (Sunflower oil -7.0%, Palm oil +10.5%)."
     }
    ]
   }
