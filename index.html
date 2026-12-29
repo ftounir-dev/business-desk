@@ -2527,7 +2527,7 @@ const T={
   offline:"Hors ligne : dernier brief enregistré sur ce téléphone.",ago_m:"min",ago_h:"h",ago_d:"j",now:"à l'instant",chart:"Dernier mois",nostories:"Pas encore d'articles dans cette rubrique. Elle se remplit à la prochaine mise à jour."}
 };
 const FRONT=["worldwide","africa","congo"]; // front-page sections, in reading order
-const GROUPS=["fx","commod","food","pack","freight","africa","rates"];
+const GROUPS=["fx","commod","food","pack","africa","rates"];
 const $=s=>document.querySelector(s);
 const store={get(k,d){try{const v=localStorage.getItem("bd:"+k);return v===null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem("bd:"+k,JSON.stringify(v));}catch(e){}}};
 let lang=store.get("lang",(navigator.language||"").startsWith("fr")?"fr":"en");
