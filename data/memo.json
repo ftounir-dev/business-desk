@@ -1,9 +1,9 @@
 {
-  "at": "2026-12-28T21:42:00Z",
-  "data_as_of": "Market closes of 24–28 Dec 2026 (sunflower oil 24 Dec; palm and soybean oil, sugar, PET China, PTA, MEG, Brent, diesel, USD/XAF 28 Dec; PET Asia FOB 16 Dec, Europe 18 Dec; Drewry 17 Dec; BEAC TIMP 8 Dec)",
+  "at": "2026-12-29T02:55:57Z",
+  "data_as_of": "Market closes of 28–29 Dec 2026 (palm, sunflower, sugar 28 Dec; soybean oil, PET China, PTA, MEG, PX, Brent, WTI, diesel, USD/XAF 29 Dec early trade; PET Asia FOB 16 Dec, Europe 18 Dec; Drewry 17 Dec; ENGINE bunker 22 Dec; BEAC TIMP 8 Dec)",
   "en": {
     "title": "Procurement & finance memo",
-    "takeaway": "Fix 4 weeks of Q1 PET now and negotiate the rest: China PET makers earn about 126 $/t over feedstock and futures sit at 1,006 $/t. Extend sugar cover to 8 weeks at 377 $/t (−6.8% in a month), don't chase palm oil (+11.5%), and buy sunflower and soybean oil as needed while US soybean oil stocks swell. The dollar is up 2.8% against the franc: ask USD suppliers for EUR quotes and claim lower fuel surcharges (diesel −14%).",
+    "takeaway": "Fix 4 weeks of Q1 PET now and the rest on dips: China PET makers earn about 127 $/t over feedstock while MEG is up 9.6% in a month. Hold sugar cover at 8 weeks (377 $/t, −6.8%), buy palm oil only on dips (+11.5%), and buy sunflower oil (−8.6%) for 6 weeks. The dollar is up 2.8% against the franc with 83% odds of a January Fed hike: pay due USD invoices now, ask for EUR quotes and claim lower fuel surcharges.",
     "sections": [
       {
         "h": "Decisions needed this week",
@@ -11,30 +11,30 @@
           {
             "tag": "Negotiate",
             "head": "Fix 4 weeks of Q1 PET",
-            "fig": "126 $/t margin",
-            "text": "China PET makers earn about 126 USD/t over feedstock and PTA is down 1.4% in a month. Futures are 1,006 USD/t, −1.5% in a week (the move text says −1.2%: figures don't tie). Fix 4 weeks now; fix all Q1 above 1,035 (+2.8%).",
-            "basis": "Data: brief (PET margin, PET futures, PTA, 28 Dec) · Derived: 1,035 ÷ 1,006.3 − 1 · Recommendation"
+            "fig": "1,018 $/t · margin 127",
+            "text": "China PET futures are 1,018 USD/t, −2.4% in a week, and makers earn about 127 USD/t over feedstock. MEG is up 9.6% in a month. Fix 4 weeks now; fix the rest of Q1 on any dip, or at once above 1,050 (+3.2%).",
+            "basis": "Data: brief (PET margin, PET futures, PTA, MEG, 29 Dec) · Derived: 1,050 ÷ 1,017.5 − 1 · Recommendation"
           },
           {
             "tag": "Sugar",
-            "head": "Extend sugar cover to 8 weeks",
+            "head": "Hold sugar cover at 8 weeks",
             "fig": "377 $/t · −6.8%",
-            "text": "Sugar is 377 USD/t, down 6.8% in a month (move text −6.5%) and 19.1% below its 15 Oct high of 466, as Brazil kept crushing late. Take 8 weeks of cover now; add 4 more below 370 USD/t (−1.8%).",
-            "basis": "Data: brief (28 Dec, 52-week high 15 Oct); analyst desk (Reuters, Barchart, CMB News) · Derived: 376.77 ÷ 465.84 − 1; 370 ÷ 376.77 − 1 · Recommendation"
+            "text": "Sugar is 377 USD/t, down 6.8% in a month and 19.1% below its 15 Oct high, as Brazil's late harvest added supply. India's duty-free import buying is an upside risk. Keep 8 weeks; add 4 below 370 USD/t (−1.8%).",
+            "basis": "Data: brief (sugar 28 Dec, 52-week high 15 Oct); analyst desk (Barchart, Reuters) · Derived: 376.77 ÷ 465.84 − 1; 370 ÷ 376.77 − 1 · Recommendation"
+          },
+          {
+            "tag": "Hold",
+            "head": "Buy palm oil only on dips",
+            "fig": "1,141 $/t · +11.5%",
+            "text": "Palm is up 11.5% in a month: Malaysian output fell 12.7% in November and Dec 1–25 exports rose about 11%. Stocks are still at a record. Buy current needs; take 4–6 weeks if it dips to 1,080 USD/t (−5.4%).",
+            "basis": "Data: brief (palm oil 28 Dec); analyst desk (MPOB via Reuters, Reuters 28 Dec) · Derived: 1,080 ÷ 1,141.4 − 1 · Recommendation"
           },
           {
             "tag": "Switch currency",
             "head": "Ask suppliers for EUR quotes",
             "fig": "USD +2.8% / month",
-            "text": "Ask every USD-priced supplier (PET, oils, sugar) to quote in EUR: the euro is fixed at 655.957 XAF, so a EUR price carries no currency risk. The dollar rose from about 598.0 to 614.7 XAF in a month.",
-            "basis": "Data: brief (USD/XAF 28 Dec) · Derived: 614.70 ÷ 1.028 · Recommendation"
-          },
-          {
-            "tag": "Hold",
-            "head": "Don't chase palm oil",
-            "fig": "Buy dips ≈1,080 $/t",
-            "text": "Palm is up 11.5% in a month (the move text says 11.9%) on lower Malaysian output, though stocks are at a record. Buy current needs only; take 4–6 weeks of cover if it dips to 1,080 USD/t, 5.4% below today's 1,141.",
-            "basis": "Data: brief (28 Dec); analyst desk (MPOB via Reuters) · Derived: 1,080 ÷ 1,141.42 − 1 · Recommendation"
+            "text": "The dollar rose from about 597.7 to 614.4 XAF in a month. The euro is fixed at 655.957 XAF, so a EUR price carries no currency risk: ask every USD supplier (PET, oils, sugar) for a EUR quote.",
+            "basis": "Data: brief (USD/XAF, EUR/USD 29 Dec); config (peg 655.957) · Derived: 614.4 ÷ 1.028 · Recommendation"
           }
         ]
       },
@@ -45,29 +45,29 @@
             "tag": "Palm oil",
             "head": "Palm oil per tonne",
             "fig": "1,141 $/t · +11.5%",
-            "text": "1,141 USD/t on 28 Dec against about 1,024 a month ago: up 11.5%. With the dollar also up 2.8% against the franc, palm costs about 14.6% more in francs.",
-            "basis": "Derived: 1,141.42 ÷ 1.115; 1.115 × 1.028 − 1 · Data: brief, close 28 Dec"
+            "text": "1,141 USD/t on 28 Dec against about 1,024 a month ago: up 11.5%. With the dollar up 2.8% against the franc, palm costs about 14.6% more in francs.",
+            "basis": "Derived: 1,141.4 ÷ 1.115; 1.115 × 1.028 − 1 · Data: brief, close 28 Dec"
           },
           {
             "tag": "Soft oils",
             "head": "Sunflower cheaper, soybean flat",
-            "fig": "Sun 1,397 · Soy 1,294",
-            "text": "Sunflower 1,397 USD/t (24 Dec, not updated since) vs about 1,502 a month ago: −7.0%, about −4.4% in francs. Soybean 1,294 vs about 1,280: +1.1%, about +3.9% in francs; US soybean oil stocks hit a five-month high in November.",
-            "basis": "Derived: 1,396.9 ÷ 0.93; 0.93 × 1.028 − 1; 1,294.33 ÷ 1.011; 1.011 × 1.028 − 1 · Data: brief (24 and 28 Dec); analyst desk (NOPA via CMB News, UkrAgroConsult)"
+            "fig": "Sun 1,378 · Soy 1,299",
+            "text": "Sunflower 1,378 USD/t vs about 1,508 a month ago: −8.6%, about −6.0% in francs. Soybean 1,299 vs about 1,298: +0.1%, about +2.9% in francs. Sunflower is now only 236 USD/t above palm.",
+            "basis": "Derived: 1,377.9 ÷ 0.914; 0.914 × 1.028 − 1; 1,299.2 ÷ 1.001; 1.001 × 1.028 − 1 · Data: brief (28–29 Dec)"
           },
           {
             "tag": "Sugar",
             "head": "Sugar per tonne",
             "fig": "377 $/t · −6.8%",
-            "text": "377 USD/t on 28 Dec against about 404 a month ago: down 6.8%. The fall is larger than the dollar's 2.8% rise, so sugar costs about 4.2% less in francs.",
+            "text": "377 USD/t on 28 Dec against about 404 a month ago: down 6.8%. The fall beats the dollar's 2.8% rise, so sugar costs about 4.2% less in francs.",
             "basis": "Derived: 376.77 ÷ 0.932; 0.932 × 1.028 − 1 · Data: brief, close 28 Dec"
           },
           {
             "tag": "PET resin",
             "head": "PET resin per tonne",
-            "fig": "1,006–1,473 $/t",
-            "text": "China futures 1,006 USD/t (no month history yet). Asia FOB 1,140 (16 Dec) and NW Europe 1,473 (18 Dec) have not updated over the holidays. IMARC November: NE Asia 1,290, Africa 1,190 (different basis); December not yet published.",
-            "basis": "Data: brief (28, 16, 18 Dec); IMARC Nov 2026 (config; IMARC page checked 28 Dec, still November)"
+            "fig": "1,018–1,473 $/t",
+            "text": "China futures 1,018 USD/t (no month history yet). Asia FOB 1,140 (16 Dec) and NW Europe 1,473 (18 Dec) have not updated over the holidays. IMARC November: NE Asia 1,290, Africa 1,190 (different basis); December not yet published.",
+            "basis": "Data: brief (29, 16, 18 Dec); IMARC Nov 2026 (config; page checked 29 Dec, still November)"
           }
         ]
       },
@@ -77,29 +77,29 @@
           {
             "tag": "Payables",
             "head": "Pay due USD invoices now",
-            "fig": "85% Jan hike odds",
-            "text": "Pay USD invoices already due at today's rate rather than wait for a euro rebound. The Fed raised rates on 9 December; on 28 December markets priced 85% odds of a January hike.",
+            "fig": "83% Jan hike odds",
+            "text": "Pay USD invoices already due at today's rate rather than wait for a euro rebound. The Fed raised rates on 9 December; on 28 December markets priced about 83% odds of another hike in January.",
             "basis": "Data: analyst desk (Federal Reserve 9 Dec; Reuters 28 Dec) · Recommendation"
           },
           {
             "tag": "Budget",
             "head": "Set Q1 budget rate",
             "fig": "620 XAF/USD",
-            "text": "Set the Q1 budget rate at 620 XAF per USD, 0.9% above today's 614.7. Ask banks what forward cover they can offer within BEAC rules.",
-            "basis": "Derived: 620 ÷ 614.70 − 1 · Data: brief (28 Dec) · Recommendation"
+            "text": "Set the Q1 budget rate at 620 XAF per USD, 0.9% above today's 614.4. Ask banks what forward cover they can offer within BEAC rules.",
+            "basis": "Derived: 620 ÷ 614.4 − 1 · Data: brief (29 Dec) · Recommendation"
           },
           {
             "tag": "Liquidity",
             "head": "Interbank rate above policy rate",
             "fig": "TIMP 5.27% vs 4.50%",
-            "text": "Interbank TIMP was 5.27% at BEAC's 8 Dec tender, 0.77 point above the 4.50% TIAO held on 14 Dec; no newer TIMP was published that we could find. Liquidity is tight: file import payment requests early.",
-            "basis": "Data: BEAC tender results via Waramina; BEAC CPM 14 Dec (config) · Derived: 5.27 − 4.50"
+            "text": "Interbank TIMP was 5.27% at BEAC's 8 Dec tender, 0.77 point above the 4.50% TIAO held on 14 Dec; no newer TIMP has been published. Liquidity is tight: file import payment requests early.",
+            "basis": "Data: BEAC tender results via Waramina (8 Dec); BEAC CPM 14 Dec (config) · Derived: 5.27 − 4.50"
           },
           {
             "tag": "Stock vs cash",
             "head": "Keep cash, not falling stock",
-            "fig": "Cover 2–4 weeks",
-            "text": "Where prices fall or feedstock eases (sunflower, soybean oil, PET) keep cash and short cover; stock would lose value while it sits. Exceptions: sugar to 8 weeks now, palm only on dips.",
+            "fig": "Cover 2–6 weeks",
+            "text": "Where prices fall (sunflower, soybean oil, aluminium cans) keep short cover and cash; stock would lose value while it sits. Exceptions: sugar at 8 weeks, sunflower to 6 weeks at today's low, palm only on dips.",
             "basis": "Recommendation"
           }
         ]
@@ -110,30 +110,30 @@
           {
             "tag": "Freight",
             "head": "Claim lower fuel surcharges",
-            "fig": "Diesel −14%/month",
-            "text": "US diesel futures fell 14.0% in a month and Brent 6.8%; ship fuel averaged 788 USD/t in December to 22 Dec. Ask carriers and truckers to cut January fuel surcharges.",
-            "basis": "Data: brief (28 Dec); ENGINE via config (22 Dec) · Recommendation"
+            "fig": "Diesel −13.8%/month",
+            "text": "US diesel futures fell 13.8% in a month and Brent 6.9%. Ship fuel averaged 788 USD/t in December to 22 Dec (ENGINE); Singapore spot was 773 on 28 Dec (Ship & Bunker). Ask carriers and truckers to cut January fuel surcharges.",
+            "basis": "Data: brief (diesel, Brent 29 Dec); ENGINE (config, 22 Dec); Ship & Bunker (28 Dec) · Recommendation"
           },
           {
             "tag": "Containers",
             "head": "Book Asia slots before CNY",
             "fig": "4,869 $/FEU",
-            "text": "Shanghai–Rotterdam spot was 4,869 USD per 40ft on 17 Dec after a 15% weekly jump; no newer Drewry index was found over Christmas. Confirm January–February slots for Chinese PET now.",
-            "basis": "Data: Drewry WCI 17 Dec (config; no newer index found on 28 Dec) · Recommendation"
+            "text": "Shanghai–Rotterdam spot was 4,869 USD per 40ft on 17 Dec after a 15% weekly jump; Drewry has published no newer index over Christmas. Confirm January–February slots for Chinese PET now.",
+            "basis": "Data: Drewry WCI 17 Dec (config; drewry.co.uk checked 29 Dec, no newer index) · Recommendation"
           },
           {
             "tag": "Gulf risk",
             "head": "Hormuz attacks keep feedstock firm",
-            "fig": "Brent 88.15 vs 90.80",
-            "text": "Mines set four tankers on fire near Hormuz on 26 Dec; US offers of direct talks with Iran eased prices on 28 Dec. The app shows Brent at 88.15 USD/bbl but its move text says 90.80: figures don't tie.",
-            "basis": "Data: brief (28 Dec); Reuters 28 Dec · Derived: 90.80 − 88.15"
+            "fig": "Brent 88.89 $/bbl",
+            "text": "Mines set four tankers on fire near Hormuz on 26 Dec and Iran refuses talks without sanctions relief, while the US push for direct talks eased oil on 28 Dec. Brent 88.89, WTI 80.79 USD/bbl on 29 Dec.",
+            "basis": "Data: analyst desk (Reuters 28–29 Dec); brief (Brent, WTI 29 Dec)"
           },
           {
             "tag": "PET Europe",
             "head": "Keep Asia as main source",
             "fig": "+333 $/t vs Asia",
-            "text": "Europe PET 1,473 USD/t (18 Dec) vs Asia FOB 1,140 (16 Dec). EU anti-dumping duties of 6.6–24.2% already hit Chinese PET and a safeguard probe opened 6 Nov covers PET, rPET and their feedstocks.",
-            "basis": "Derived: 1,472.63 − 1,140 (different dates) · Data: brief; analyst desk (ICIS)"
+            "text": "Europe PET 1,473 USD/t (18 Dec) vs Asia FOB 1,140 (16 Dec). EU anti-dumping duties already hit Chinese PET and the safeguard probe opened 6 Nov covers PET, rPET and feedstocks; provisional measures are expected around end-Q1 2027.",
+            "basis": "Derived: 1,473.3 − 1,140 (different dates) · Data: brief; analyst desk (ICIS 6 Nov, Argus 13 Nov)"
           }
         ]
       },
@@ -144,29 +144,22 @@
             "tag": "Oil",
             "head": "Brent above 93.90: fix PET",
             "fig": "Trigger 93.90 $/bbl",
-            "text": "Brent hit 93.90 on 22 Dec after Houthi attacks. A close back above it would lift PTA and MEG costs: fix the rest of Q1 PET at once if it happens.",
-            "basis": "Data: analyst desk (Reuters 22 Dec) · Recommendation"
+            "text": "Brent hit 93.90 on 22 Dec after attacks on tankers; it is 88.89 now. A close back above it (+5.6%) would lift PTA and MEG costs: fix the rest of Q1 PET at once if it happens.",
+            "basis": "Data: analyst desk (Reuters 16 and 22 Dec); brief (Brent 29 Dec) · Derived: 93.90 ÷ 88.89 − 1 · Recommendation"
           },
           {
             "tag": "MEG",
-            "head": "MEG up 8% in a month",
-            "fig": "640 $/t · watch 680",
-            "text": "MEG is 640 USD/t, up 7.9% in a month after Gulf disruption, though the desk reports Chinese plants restarting. A close near 680 USD/t (+6.3%) would mean dearer PET.",
-            "basis": "Data: brief (28 Dec); analyst desk · Derived: 680 ÷ 639.73 − 1 · Recommendation"
-          },
-          {
-            "tag": "Dollar",
-            "head": "Dollar trigger",
-            "fig": "620 XAF/USD",
-            "text": "A move above 620 XAF per USD breaks the Q1 budget rate: review open USD exposure if it happens.",
-            "basis": "Recommendation"
+            "head": "MEG near 680: dearer PET",
+            "fig": "650 $/t · watch 680",
+            "text": "MEG is 650 USD/t, up 9.6% in a month after coal-based plant outages and Hormuz disruption. A close near 680 USD/t (+4.6%) would mean dearer PET: bring forward Q1 fixing if it happens.",
+            "basis": "Data: brief (MEG, 29 Dec); analyst desk (CCFGroup, Reuters) · Derived: 680 ÷ 650.1 − 1 · Recommendation"
           },
           {
             "tag": "Agenda",
             "head": "US jobs, CPI, Fed, ECB dates",
             "fig": "8·13·27 Jan · 4 Feb",
-            "text": "US December jobs report 8 Jan and CPI 13 Jan (both 14:30 Brazzaville), Fed decision 27 Jan (20:00), ECB 4 Feb (14:15). Strong US data or a Fed hike would lift the dollar against the franc.",
-            "basis": "Data: BLS, Federal Reserve and ECB calendars (config agenda)"
+            "text": "US December jobs report 8 Jan and CPI 13 Jan (both 14:30 Brazzaville), Fed decision 27 Jan (20:00), ECB 4 Feb (14:15). Strong US data or a Fed hike would lift the dollar against the franc above the 620 budget rate.",
+            "basis": "Data: BLS, Federal Reserve and ECB calendars (config agenda); Reuters 28 Dec (odds)"
           }
         ]
       }
@@ -174,71 +167,71 @@
   },
   "fr": {
     "title": "Note achats & finance",
-    "takeaway": "Fixer dès maintenant 4 semaines de PET du T1 et négocier le reste : les producteurs chinois gagnent environ 126 $/t au-dessus des matières premières et le contrat est à 1 006 $/t. Porter la couverture sucre à 8 semaines à 377 $/t (−6,8 % sur un mois), ne pas courir après l'huile de palme (+11,5 %) et acheter tournesol et soja au fil des besoins, les stocks américains d'huile de soja gonflant. Le dollar a pris 2,8 % face au franc : demander des prix en EUR aux fournisseurs en USD et exiger des surcharges carburant plus basses (gazole −14 %).",
+    "takeaway": "Fixer dès maintenant 4 semaines de PET du T1, le reste sur repli : les producteurs chinois de PET gagnent environ 127 $/t au-dessus des matières premières alors que le MEG a pris 9,6 % en un mois. Maintenir la couverture sucre à 8 semaines (377 $/t, −6,8 %), n'acheter l'huile de palme que sur repli (+11,5 %) et couvrir 6 semaines d'huile de tournesol (−8,6 %). Le dollar a gagné 2,8 % face au franc et le marché voit 83 % de chances d'une hausse de la Fed en janvier : payer maintenant les factures USD échues, demander des devis en EUR et exiger la baisse des surcharges carburant.",
     "sections": [
       {
-        "h": "Décisions de la semaine",
+        "h": "Décisions à prendre cette semaine",
         "items": [
           {
             "tag": "Négocier",
             "head": "Fixer 4 semaines de PET T1",
-            "fig": "Marge 126 $/t",
-            "text": "Producteurs chinois : ~126 USD/t de marge ; PTA −1,4 % sur un mois. Contrat à 1 006 USD/t, −1,5 % sur la semaine (le texte dit −1,2 % : écart). Fixer 4 semaines ; tout le T1 au-dessus de 1 035 (+2,8 %).",
-            "basis": "Data: brief (PET margin, PET futures, PTA, 28 Dec) · Derived: 1,035 ÷ 1,006.3 − 1 · Recommendation"
+            "fig": "1 018 $/t · marge 127",
+            "text": "Le PET à terme chinois vaut 1 018 USD/t, −2,4 % sur la semaine, et les producteurs gagnent environ 127 USD/t au-dessus des matières premières. Le MEG a pris 9,6 % en un mois. Fixer 4 semaines maintenant ; le reste du T1 sur repli, ou aussitôt au-dessus de 1 050 (+3,2 %).",
+            "basis": "Data: brief (PET margin, PET futures, PTA, MEG, 29 Dec) · Derived: 1,050 ÷ 1,017.5 − 1 · Recommendation"
           },
           {
             "tag": "Sucre",
-            "head": "Couverture sucre à 8 semaines",
+            "head": "Maintenir 8 semaines de sucre",
             "fig": "377 $/t · −6,8 %",
-            "text": "Le sucre est à 377 USD/t, −6,8 % sur un mois (texte −6,5 %) et 19,1 % sous son plus haut du 15 oct. (466), le Brésil ayant prolongé la récolte. Couvrir 8 semaines maintenant ; ajouter 4 semaines sous 370 USD/t (−1,8 %).",
-            "basis": "Data: brief (28 Dec, 52-week high 15 Oct); analyst desk (Reuters, Barchart, CMB News) · Derived: 376.77 ÷ 465.84 − 1; 370 ÷ 376.77 − 1 · Recommendation"
-          },
-          {
-            "tag": "Devise",
-            "head": "Demander des prix en EUR",
-            "fig": "USD +2,8 % / mois",
-            "text": "Demander à chaque fournisseur facturant en USD (PET, huiles, sucre) un prix en EUR : l'euro est fixé à 655,957 XAF, donc sans risque de change. Le dollar est passé d'environ 598,0 à 614,7 XAF en un mois.",
-            "basis": "Data: brief (USD/XAF 28 Dec) · Derived: 614.70 ÷ 1.028 · Recommendation"
+            "text": "Le sucre vaut 377 USD/t, −6,8 % en un mois et 19,1 % sous son pic du 15 oct., la récolte tardive du Brésil ayant accru l'offre. Les achats indiens en franchise de droits sont un risque haussier. Garder 8 semaines ; ajouter 4 sous 370 USD/t (−1,8 %).",
+            "basis": "Data: brief (sugar 28 Dec, 52-week high 15 Oct); analyst desk (Barchart, Reuters) · Derived: 376.77 ÷ 465.84 − 1; 370 ÷ 376.77 − 1 · Recommendation"
           },
           {
             "tag": "Attendre",
-            "head": "Ne pas courir après la palme",
-            "fig": "Acheter vers 1 080 $/t",
-            "text": "La palme a pris 11,5 % sur un mois (le texte dit 11,9 %) sur la baisse de production malaisienne, malgré des stocks record. Acheter les besoins courants ; couvrir 4–6 semaines si elle revient à 1 080 USD/t, 5,4 % sous 1 141.",
-            "basis": "Data: brief (28 Dec); analyst desk (MPOB via Reuters) · Derived: 1,080 ÷ 1,141.42 − 1 · Recommendation"
+            "head": "Palme : acheter seulement sur repli",
+            "fig": "1 141 $/t · +11,5 %",
+            "text": "La palme a pris 11,5 % en un mois : production malaisienne −12,7 % en novembre, exportations du 1er au 25 déc. +11 % environ. Les stocks restent records. Acheter le besoin courant ; couvrir 4 à 6 semaines si elle revient à 1 080 USD/t (−5,4 %).",
+            "basis": "Data: brief (palm oil 28 Dec); analyst desk (MPOB via Reuters, Reuters 28 Dec) · Derived: 1,080 ÷ 1,141.4 − 1 · Recommendation"
+          },
+          {
+            "tag": "Changer de devise",
+            "head": "Demander des devis en EUR",
+            "fig": "USD +2,8 % / mois",
+            "text": "Le dollar est passé d'environ 597,7 à 614,4 XAF en un mois. L'euro est fixé à 655,957 XAF : un prix en EUR ne porte aucun risque de change. Demander un devis en EUR à chaque fournisseur en USD (PET, huiles, sucre).",
+            "basis": "Data: brief (USD/XAF, EUR/USD 29 Dec); config (peg 655.957) · Derived: 614.4 ÷ 1.028 · Recommendation"
           }
         ]
       },
       {
-        "h": "Coûts unitaires : prix à la tonne en USD",
+        "h": "Économie unitaire : prix à la tonne en USD",
         "items": [
           {
             "tag": "Huile de palme",
             "head": "Palme à la tonne",
             "fig": "1 141 $/t · +11,5 %",
             "text": "1 141 USD/t le 28 déc. contre environ 1 024 il y a un mois : +11,5 %. Avec le dollar en hausse de 2,8 % face au franc, la palme coûte environ 14,6 % de plus en francs.",
-            "basis": "Derived: 1,141.42 ÷ 1.115; 1.115 × 1.028 − 1 · Data: brief, close 28 Dec"
+            "basis": "Derived: 1,141.4 ÷ 1.115; 1.115 × 1.028 − 1 · Data: brief, close 28 Dec"
           },
           {
             "tag": "Huiles fluides",
-            "head": "Tournesol en baisse, soja stable",
-            "fig": "1 397 / 1 294 $/t",
-            "text": "Tournesol 1 397 USD/t (24 déc.) vs ~1 502 un mois avant : −7,0 %, ~−4,4 % en francs. Soja 1 294 vs ~1 280 : +1,1 %, ~+3,9 % en francs ; stocks US d’huile de soja au plus haut de 5 mois.",
-            "basis": "Derived: 1,396.9 ÷ 0.93; 0.93 × 1.028 − 1; 1,294.33 ÷ 1.011; 1.011 × 1.028 − 1 · Data: brief (24 and 28 Dec); analyst desk (NOPA via CMB News, UkrAgroConsult)"
+            "head": "Tournesol moins cher, soja stable",
+            "fig": "1 378 / 1 299 $/t",
+            "text": "Tournesol 1 378 USD/t contre environ 1 508 il y a un mois : −8,6 %, soit −6,0 % en francs. Soja 1 299 contre 1 298 : +0,1 %, soit +2,9 % en francs. Le tournesol n'est plus que 236 USD/t au-dessus de la palme.",
+            "basis": "Derived: 1,377.9 ÷ 0.914; 0.914 × 1.028 − 1; 1,299.2 ÷ 1.001; 1.001 × 1.028 − 1 · Data: brief (28–29 Dec)"
           },
           {
             "tag": "Sucre",
             "head": "Sucre à la tonne",
             "fig": "377 $/t · −6,8 %",
-            "text": "377 USD/t le 28 déc. contre environ 404 il y a un mois : −6,8 %. La baisse dépasse la hausse de 2,8 % du dollar, le sucre coûte donc environ 4,2 % de moins en francs.",
+            "text": "377 USD/t le 28 déc. contre environ 404 il y a un mois : −6,8 %. La baisse dépasse la hausse de 2,8 % du dollar : le sucre coûte environ 4,2 % de moins en francs.",
             "basis": "Derived: 376.77 ÷ 0.932; 0.932 × 1.028 − 1 · Data: brief, close 28 Dec"
           },
           {
             "tag": "Résine PET",
             "head": "PET à la tonne",
-            "fig": "1 006–1 473 $/t",
-            "text": "Contrat chinois 1 006 USD/t (pas d'historique mensuel). Asie FOB 1 140 (16 déc.) et Europe du Nord-Ouest 1 473 (18 déc.) non mis à jour. IMARC novembre : Asie du Nord-Est 1 290, Afrique 1 190 (autre base) ; décembre non publié.",
-            "basis": "Data: brief (28, 16, 18 Dec); IMARC Nov 2026 (config; IMARC page checked 28 Dec, still November)"
+            "fig": "1 018–1 473 $/t",
+            "text": "PET à terme chinois 1 018 USD/t (pas encore d'historique sur un mois). Asie FOB 1 140 (16 déc.) et Europe du Nord-Ouest 1 473 (18 déc.) non mis à jour pendant les fêtes. IMARC novembre : Asie du Nord-Est 1 290, Afrique 1 190 (base différente) ; décembre pas encore publié.",
+            "basis": "Data: brief (29, 16, 18 Dec); IMARC Nov 2026 (config; page checked 29 Dec, still November)"
           }
         ]
       },
@@ -248,63 +241,63 @@
           {
             "tag": "Fournisseurs",
             "head": "Payer maintenant les factures USD échues",
-            "fig": "85 % hausse Fed janv.",
-            "text": "Régler au cours du jour les factures USD déjà échues plutôt que d'attendre un rebond de l'euro. La Fed a relevé ses taux le 9 décembre ; le 28 décembre, les marchés donnaient 85 % de chances d'une hausse en janvier.",
+            "fig": "83 % hausse en janvier",
+            "text": "Régler au cours du jour les factures USD déjà échues plutôt qu'attendre un rebond de l'euro. La Fed a relevé ses taux le 9 décembre ; le 28 décembre, le marché voyait environ 83 % de chances d'une nouvelle hausse en janvier.",
             "basis": "Data: analyst desk (Federal Reserve 9 Dec; Reuters 28 Dec) · Recommendation"
           },
           {
             "tag": "Budget",
             "head": "Fixer le cours budgétaire T1",
             "fig": "620 XAF/USD",
-            "text": "Fixer le cours budgétaire du T1 à 620 XAF par USD, 0,9 % au-dessus des 614,7 actuels. Demander aux banques quelle couverture à terme elles proposent dans le cadre des règles BEAC.",
-            "basis": "Derived: 620 ÷ 614.70 − 1 · Data: brief (28 Dec) · Recommendation"
+            "text": "Fixer le cours budgétaire du T1 à 620 XAF par USD, 0,9 % au-dessus des 614,4 du jour. Demander aux banques quelle couverture à terme elles peuvent offrir dans le cadre des règles BEAC.",
+            "basis": "Derived: 620 ÷ 614.4 − 1 · Data: brief (29 Dec) · Recommendation"
           },
           {
             "tag": "Liquidité",
-            "head": "Interbancaire au-dessus du taux directeur",
-            "fig": "TIMP 5,27 % / 4,50 %",
-            "text": "Le TIMP était à 5,27 % à l'appel d'offres BEAC du 8 déc., 0,77 point au-dessus du TIAO de 4,50 % maintenu le 14 déc. ; aucun TIMP plus récent trouvé. Trésorerie tendue : déposer tôt les demandes de transfert à l'import.",
-            "basis": "Data: BEAC tender results via Waramina; BEAC CPM 14 Dec (config) · Derived: 5.27 − 4.50"
+            "head": "TIMP au-dessus du taux directeur",
+            "fig": "TIMP 5,27 % vs 4,50 %",
+            "text": "Le TIMP était de 5,27 % à l'appel d'offres BEAC du 8 déc., 0,77 point au-dessus du TIAO de 4,50 % maintenu le 14 déc. ; aucun TIMP plus récent n'est publié. La liquidité est tendue : déposer tôt les demandes de transfert pour importations.",
+            "basis": "Data: BEAC tender results via Waramina (8 Dec); BEAC CPM 14 Dec (config) · Derived: 5.27 − 4.50"
           },
           {
             "tag": "Stock ou trésorerie",
             "head": "Garder la trésorerie, pas le stock",
-            "fig": "Couverture 2–4 sem.",
-            "text": "Là où les prix baissent ou les intrants se détendent (tournesol, soja, PET), garder la trésorerie et une couverture courte ; le stock perdrait de la valeur. Exceptions : sucre à 8 semaines, palme seulement sur repli.",
+            "fig": "Couverture 2–6 sem.",
+            "text": "Là où les prix baissent (tournesol, soja, canettes aluminium), garder une couverture courte et la trésorerie ; le stock perdrait de la valeur. Exceptions : sucre à 8 semaines, tournesol à 6 semaines au plus bas actuel, palme seulement sur repli.",
             "basis": "Recommendation"
           }
         ]
       },
       {
-        "h": "Risques fournisseurs & logistique",
+        "h": "Risques fournisseurs & chaîne logistique",
         "items": [
           {
             "tag": "Fret",
-            "head": "Exiger des surcharges carburant plus basses",
-            "fig": "Gazole −14 %/mois",
-            "text": "Le gazole américain a perdu 14,0 % en un mois et le Brent 6,8 % ; le carburant marine a coûté 788 USD/t en moyenne en décembre au 22. Demander aux transporteurs de baisser les surcharges carburant de janvier.",
-            "basis": "Data: brief (28 Dec); ENGINE via config (22 Dec) · Recommendation"
+            "head": "Exiger la baisse des surcharges carburant",
+            "fig": "Diesel −13,8 %/mois",
+            "text": "Le diesel américain a perdu 13,8 % en un mois et le Brent 6,9 %. Le fioul marin a coûté 788 USD/t en moyenne en décembre jusqu'au 22 (ENGINE) ; Singapour comptant 773 le 28 déc. (Ship & Bunker). Demander aux transporteurs de baisser les surcharges de janvier.",
+            "basis": "Data: brief (diesel, Brent 29 Dec); ENGINE (config, 22 Dec); Ship & Bunker (28 Dec) · Recommendation"
           },
           {
             "tag": "Conteneurs",
             "head": "Réserver l'Asie avant le Nouvel An chinois",
-            "fig": "4 869 $/EVP 40'",
-            "text": "Shanghai–Rotterdam valait 4 869 USD le 40 pieds le 17 déc. après +15 % en une semaine ; aucun indice Drewry plus récent trouvé pendant Noël. Confirmer dès maintenant les places janvier–février pour le PET chinois.",
-            "basis": "Data: Drewry WCI 17 Dec (config; no newer index found on 28 Dec) · Recommendation"
+            "fig": "4 869 $/FEU",
+            "text": "Le fret Shanghai–Rotterdam valait 4 869 USD le 40 pieds le 17 déc. après un bond de 15 % en une semaine ; Drewry n'a publié aucun indice plus récent pendant Noël. Confirmer dès maintenant les créneaux janvier–février pour le PET chinois.",
+            "basis": "Data: Drewry WCI 17 Dec (config; drewry.co.uk checked 29 Dec, no newer index) · Recommendation"
           },
           {
-            "tag": "Golfe",
-            "head": "Ormuz soutient les intrants",
-            "fig": "Brent 88,15 / 90,80",
-            "text": "Des mines ont incendié quatre pétroliers près d'Ormuz le 26 déc. ; l'offre américaine de pourparlers directs avec l'Iran a détendu les prix le 28 déc. L'appli affiche le Brent à 88,15 USD/b mais son texte dit 90,80 : écart.",
-            "basis": "Data: brief (28 Dec); Reuters 28 Dec · Derived: 90.80 − 88.15"
+            "tag": "Risque Golfe",
+            "head": "Ormuz maintient les matières fermes",
+            "fig": "Brent 88,89 $/b",
+            "text": "Des mines ont incendié quatre pétroliers près d'Ormuz le 26 déc. et l'Iran refuse de négocier sans levée des sanctions, tandis que l'offre américaine de discussions directes a détendu le pétrole le 28 déc. Brent 88,89, WTI 80,79 USD/b le 29 déc.",
+            "basis": "Data: analyst desk (Reuters 28–29 Dec); brief (Brent, WTI 29 Dec)"
           },
           {
             "tag": "PET Europe",
             "head": "Garder l'Asie comme source principale",
             "fig": "+333 $/t vs Asie",
-            "text": "PET Europe 1 473 USD/t (18 déc.) contre Asie FOB 1 140 (16 déc.). Des droits antidumping de 6,6–24,2 % frappent déjà le PET chinois et une enquête de sauvegarde ouverte le 6 nov. couvre PET, rPET et leurs intrants.",
-            "basis": "Derived: 1,472.63 − 1,140 (different dates) · Data: brief; analyst desk (ICIS)"
+            "text": "PET Europe 1 473 USD/t (18 déc.) contre Asie FOB 1 140 (16 déc.). Des droits antidumping frappent déjà le PET chinois et l'enquête de sauvegarde ouverte le 6 nov. couvre PET, rPET et matières premières ; des mesures provisoires sont attendues vers fin T1 2027.",
+            "basis": "Derived: 1,473.3 − 1,140 (different dates) · Data: brief; analyst desk (ICIS 6 Nov, Argus 13 Nov)"
           }
         ]
       },
@@ -313,31 +306,24 @@
         "items": [
           {
             "tag": "Pétrole",
-            "head": "Brent > 93,90 : fixer le PET",
+            "head": "Brent au-dessus de 93,90 : fixer le PET",
             "fig": "Seuil 93,90 $/b",
-            "text": "Le Brent a touché 93,90 le 22 déc. après des attaques houthies. Une clôture au-dessus renchérirait PTA et MEG : fixer alors immédiatement le reste du PET du T1.",
-            "basis": "Data: analyst desk (Reuters 22 Dec) · Recommendation"
+            "text": "Le Brent a touché 93,90 le 22 déc. après des attaques de pétroliers ; il est à 88,89. Une clôture au-dessus (+5,6 %) renchérirait PTA et MEG : fixer aussitôt le reste du PET du T1.",
+            "basis": "Data: analyst desk (Reuters 16 and 22 Dec); brief (Brent 29 Dec) · Derived: 93.90 ÷ 88.89 − 1 · Recommendation"
           },
           {
             "tag": "MEG",
-            "head": "MEG +8 % sur un mois",
-            "fig": "640 $/t · seuil 680",
-            "text": "Le MEG est à 640 USD/t, +7,9 % sur un mois après les perturbations dans le Golfe, même si des usines chinoises redémarrent. Une clôture vers 680 USD/t (+6,3 %) signifierait un PET plus cher.",
-            "basis": "Data: brief (28 Dec); analyst desk · Derived: 680 ÷ 639.73 − 1 · Recommendation"
-          },
-          {
-            "tag": "Dollar",
-            "head": "Seuil dollar",
-            "fig": "620 XAF/USD",
-            "text": "Au-dessus de 620 XAF par USD, le cours budgétaire du T1 est dépassé : revoir alors l'exposition USD ouverte.",
-            "basis": "Recommendation"
+            "head": "MEG vers 680 : PET plus cher",
+            "fig": "650 $/t · seuil 680",
+            "text": "Le MEG vaut 650 USD/t, +9,6 % en un mois après des arrêts d'usines au charbon et les perturbations d'Ormuz. Une clôture vers 680 USD/t (+4,6 %) signifierait un PET plus cher : avancer alors la fixation du T1.",
+            "basis": "Data: brief (MEG, 29 Dec); analyst desk (CCFGroup, Reuters) · Derived: 680 ÷ 650.1 − 1 · Recommendation"
           },
           {
             "tag": "Agenda",
             "head": "Emploi US, IPC, Fed, BCE",
-            "fig": "8·13·27 janv. · 4 fév.",
-            "text": "Emploi américain de décembre le 8 janv. et IPC le 13 janv. (14 h 30 Brazzaville), Fed le 27 janv. (20 h), BCE le 4 fév. (14 h 15). Des données US fortes ou une hausse de la Fed renforceraient le dollar face au franc.",
-            "basis": "Data: BLS, Federal Reserve and ECB calendars (config agenda)"
+            "fig": "8–27 janv. · 4 févr.",
+            "text": "Emploi américain de décembre le 8 janv. et IPC le 13 janv. (14 h 30 à Brazzaville), décision de la Fed le 27 janv. (20 h), BCE le 4 févr. (14 h 15). Des chiffres US solides ou une hausse de la Fed porteraient le dollar au-dessus du cours budgétaire de 620.",
+            "basis": "Data: BLS, Federal Reserve and ECB calendars (config agenda); Reuters 28 Dec (odds)"
           }
         ]
       }
@@ -345,38 +331,38 @@
   },
   "ar": {
     "title": "مذكرة المشتريات والمالية",
-    "takeaway": "ثبّتوا الآن 4 أسابيع من PET للربع الأول وتفاوضوا على الباقي: يربح المنتجون الصينيون نحو 126 $/t فوق كلفة المواد الأولية والعقود عند 1,006 $/t. مدّدوا تغطية السكر إلى 8 أسابيع عند 377 $/t (−6.8% في شهر)، ولا تلاحقوا زيت النخيل (+11.5%)، واشتروا زيت دوار الشمس والصويا حسب الحاجة مع تضخم مخزونات زيت الصويا الأمريكية. ارتفع الدولار 2.8% مقابل الفرنك: اطلبوا من موردي USD عروضاً باليورو وطالبوا بخفض رسوم الوقود (الديزل −14%).",
+    "takeaway": "ثبّتوا الآن أسعار 4 أسابيع من PET للربع الأول والباقي عند أي تراجع: يربح منتجو PET في الصين نحو 127 $/t فوق كلفة المواد الأولية بينما ارتفع MEG بنسبة 9.6% في شهر. أبقوا تغطية السكر عند 8 أسابيع (377 $/t، −6.8%)، واشتروا زيت النخيل عند التراجع فقط (+11.5%)، وغطّوا 6 أسابيع من زيت دوار الشمس (−8.6%). ارتفع الدولار 2.8% أمام الفرنك مع احتمال 83% لرفع الفائدة الأمريكية في يناير: سدّدوا فواتير USD المستحقة الآن، واطلبوا عروضاً باليورو، وطالبوا بخفض رسوم الوقود.",
     "sections": [
       {
-        "h": "قرارات هذا الأسبوع",
+        "h": "قرارات مطلوبة هذا الأسبوع",
         "items": [
           {
             "tag": "تفاوض",
-            "head": "ثبّتوا 4 أسابيع من PET",
-            "fig": "هامش 126 $/t",
-            "text": "يربح منتجو PET الصينيون نحو 126 USD/t فوق كلفة المواد الأولية، وتراجع PTA 1.4% في شهر. العقود عند 1,006 USD/t، −1.5% في أسبوع (نص الحركة يقول −1.2%: الرقمان لا يتطابقان). ثبّتوا 4 أسابيع الآن، وكل الربع الأول فوق 1,035 (+2.8%).",
-            "basis": "Data: brief (PET margin, PET futures, PTA, 28 Dec) · Derived: 1,035 ÷ 1,006.3 − 1 · Recommendation"
+            "head": "ثبّتوا 4 أسابيع من PET للربع الأول",
+            "fig": "1,018 $/t · هامش 127",
+            "text": "العقود الآجلة لـPET في الصين عند 1,018 USD/t، بتراجع 2.4% في أسبوع، ويربح المنتجون نحو 127 USD/t فوق المواد الأولية. ارتفع MEG بنسبة 9.6% في شهر. ثبّتوا 4 أسابيع الآن والباقي عند أي تراجع، أو فوراً فوق 1,050 (+3.2%).",
+            "basis": "Data: brief (PET margin, PET futures, PTA, MEG, 29 Dec) · Derived: 1,050 ÷ 1,017.5 − 1 · Recommendation"
           },
           {
             "tag": "السكر",
-            "head": "مدّوا تغطية السكر 8 أسابيع",
+            "head": "أبقوا تغطية السكر 8 أسابيع",
             "fig": "377 $/t · −6.8%",
-            "text": "السكر عند 377 USD/t، منخفضاً 6.8% في شهر (نص الحركة −6.5%) و19.1% دون ذروة 15 أكتوبر البالغة 466، مع استمرار البرازيل في العصر. خذوا تغطية 8 أسابيع الآن، وأضيفوا 4 دون 370 USD/t (−1.8%).",
-            "basis": "Data: brief (28 Dec, 52-week high 15 Oct); analyst desk (Reuters, Barchart, CMB News) · Derived: 376.77 ÷ 465.84 − 1; 370 ÷ 376.77 − 1 · Recommendation"
-          },
-          {
-            "tag": "العملة",
-            "head": "اطلبوا عروضاً باليورو",
-            "fig": "USD +2.8% / شهر",
-            "text": "اطلبوا من كل مورد يسعّر بالدولار (PET، الزيوت، السكر) عرضاً باليورو: اليورو مثبت عند 655.957 XAF، فلا مخاطر صرف. ارتفع الدولار من نحو 598.0 إلى 614.7 XAF في شهر.",
-            "basis": "Data: brief (USD/XAF 28 Dec) · Derived: 614.70 ÷ 1.028 · Recommendation"
+            "text": "السكر عند 377 USD/t، بانخفاض 6.8% في شهر و19.1% دون ذروة 15 أكتوبر، بعدما زاد الحصاد البرازيلي المتأخر المعروض. مشتريات الهند المعفاة من الرسوم خطر صعودي. أبقوا 8 أسابيع وأضيفوا 4 دون 370 USD/t (−1.8%).",
+            "basis": "Data: brief (sugar 28 Dec, 52-week high 15 Oct); analyst desk (Barchart, Reuters) · Derived: 376.77 ÷ 465.84 − 1; 370 ÷ 376.77 − 1 · Recommendation"
           },
           {
             "tag": "انتظار",
-            "head": "لا تلاحقوا زيت النخيل",
-            "fig": "شراء قرب 1,080 $/t",
-            "text": "ارتفع النخيل 11.5% في شهر (النص يقول 11.9%) بسبب تراجع إنتاج ماليزيا رغم مخزونات قياسية. اشتروا الاحتياجات الجارية فقط، وخذوا تغطية 4–6 أسابيع إذا هبط إلى 1,080 USD/t، أي 5.4% دون 1,141.",
-            "basis": "Data: brief (28 Dec); analyst desk (MPOB via Reuters) · Derived: 1,080 ÷ 1,141.42 − 1 · Recommendation"
+            "head": "زيت النخيل عند التراجع فقط",
+            "fig": "1,141 $/t · +11.5%",
+            "text": "ارتفع النخيل 11.5% في شهر: تراجع إنتاج ماليزيا 12.7% في نوفمبر وزادت الصادرات نحو 11% بين 1 و25 ديسمبر. المخزونات ما زالت قياسية. اشتروا الحاجة الجارية، وغطّوا 4–6 أسابيع إذا هبط إلى 1,080 USD/t (−5.4%).",
+            "basis": "Data: brief (palm oil 28 Dec); analyst desk (MPOB via Reuters, Reuters 28 Dec) · Derived: 1,080 ÷ 1,141.4 − 1 · Recommendation"
+          },
+          {
+            "tag": "تغيير العملة",
+            "head": "اطلبوا عروضاً باليورو",
+            "fig": "USD +2.8% / شهر",
+            "text": "ارتفع الدولار من نحو 597.7 إلى 614.4 فرنك في شهر. اليورو مثبّت عند 655.957 فرنكاً، فالسعر باليورو بلا مخاطر صرف: اطلبوا من كل مورّد بالدولار (PET، الزيوت، السكر) عرضاً باليورو.",
+            "basis": "Data: brief (USD/XAF, EUR/USD 29 Dec); config (peg 655.957) · Derived: 614.4 ÷ 1.028 · Recommendation"
           }
         ]
       },
@@ -387,29 +373,29 @@
             "tag": "زيت النخيل",
             "head": "زيت النخيل للطن",
             "fig": "1,141 $/t · +11.5%",
-            "text": "1,141 USD/t في 28 ديسمبر مقابل نحو 1,024 قبل شهر: +11.5%. ومع ارتفاع الدولار 2.8% مقابل الفرنك، يكلف النخيل نحو 14.6% أكثر بالفرنك.",
-            "basis": "Derived: 1,141.42 ÷ 1.115; 1.115 × 1.028 − 1 · Data: brief, close 28 Dec"
+            "text": "1,141 USD/t في 28 ديسمبر مقابل نحو 1,024 قبل شهر: ارتفاع 11.5%. ومع صعود الدولار 2.8% أمام الفرنك، يكلّف النخيل نحو 14.6% أكثر بالفرنك.",
+            "basis": "Derived: 1,141.4 ÷ 1.115; 1.115 × 1.028 − 1 · Data: brief, close 28 Dec"
           },
           {
             "tag": "الزيوت السائلة",
             "head": "دوار الشمس أرخص والصويا مستقر",
-            "fig": "شمس 1,397 · صويا 1,294",
-            "text": "دوار الشمس 1,397 USD/t (24 ديسمبر، لم يُحدَّث) مقابل نحو 1,502 قبل شهر: −7.0%، ونحو −4.4% بالفرنك. الصويا 1,294 مقابل نحو 1,280: +1.1%، ونحو +3.9% بالفرنك؛ ومخزونات زيت الصويا الأمريكية عند أعلى مستوى في خمسة أشهر في نوفمبر.",
-            "basis": "Derived: 1,396.9 ÷ 0.93; 0.93 × 1.028 − 1; 1,294.33 ÷ 1.011; 1.011 × 1.028 − 1 · Data: brief (24 and 28 Dec); analyst desk (NOPA via CMB News, UkrAgroConsult)"
+            "fig": "شمس 1,378 · صويا 1,299",
+            "text": "دوار الشمس 1,378 USD/t مقابل نحو 1,508 قبل شهر: −8.6%، أي نحو −6.0% بالفرنك. الصويا 1,299 مقابل نحو 1,298: +0.1%، أي نحو +2.9% بالفرنك. لم يعد دوار الشمس يزيد على النخيل إلا 236 USD/t.",
+            "basis": "Derived: 1,377.9 ÷ 0.914; 0.914 × 1.028 − 1; 1,299.2 ÷ 1.001; 1.001 × 1.028 − 1 · Data: brief (28–29 Dec)"
           },
           {
             "tag": "السكر",
             "head": "السكر للطن",
             "fig": "377 $/t · −6.8%",
-            "text": "377 USD/t في 28 ديسمبر مقابل نحو 404 قبل شهر: −6.8%. الهبوط أكبر من ارتفاع الدولار 2.8%، فيكلف السكر نحو 4.2% أقل بالفرنك.",
+            "text": "377 USD/t في 28 ديسمبر مقابل نحو 404 قبل شهر: انخفاض 6.8%. الهبوط يفوق ارتفاع الدولار 2.8%، فيكلّف السكر نحو 4.2% أقل بالفرنك.",
             "basis": "Derived: 376.77 ÷ 0.932; 0.932 × 1.028 − 1 · Data: brief, close 28 Dec"
           },
           {
             "tag": "راتنج PET",
             "head": "PET للطن",
-            "fig": "1,006–1,473 $/t",
-            "text": "العقود الصينية 1,006 USD/t (لا تاريخ شهري بعد). آسيا FOB عند 1,140 (16 ديسمبر) وشمال غرب أوروبا 1,473 (18 ديسمبر) لم تُحدَّث خلال العطلات. مؤشر IMARC لنوفمبر: شمال شرق آسيا 1,290 وأفريقيا 1,190 (أساس مختلف)؛ ديسمبر لم يُنشر بعد.",
-            "basis": "Data: brief (28, 16, 18 Dec); IMARC Nov 2026 (config; IMARC page checked 28 Dec, still November)"
+            "fig": "1,018–1,473 $/t",
+            "text": "العقود الصينية 1,018 USD/t (لا تاريخ لشهر بعد). آسيا FOB عند 1,140 (16 ديسمبر) وشمال غرب أوروبا 1,473 (18 ديسمبر) لم تُحدَّث خلال العطلات. مؤشر IMARC لنوفمبر: شمال شرق آسيا 1,290 وأفريقيا 1,190 (أساس مختلف)؛ ديسمبر لم يُنشر بعد.",
+            "basis": "Data: brief (29, 16, 18 Dec); IMARC Nov 2026 (config; page checked 29 Dec, still November)"
           }
         ]
       },
@@ -418,30 +404,30 @@
         "items": [
           {
             "tag": "المدفوعات",
-            "head": "سددوا فواتير USD المستحقة الآن",
-            "fig": "85% رفع الفائدة يناير",
-            "text": "سددوا فواتير الدولار المستحقة بسعر اليوم بدل انتظار تعافي اليورو. رفع الاحتياطي الفيدرالي الفائدة في 9 ديسمبر، وفي 28 ديسمبر سعّرت الأسواق احتمال رفع في يناير بنسبة 85%.",
+            "head": "سدّدوا فواتير USD المستحقة الآن",
+            "fig": "83% رفع في يناير",
+            "text": "سدّدوا فواتير الدولار المستحقة بسعر اليوم بدل انتظار ارتداد اليورو. رفع الاحتياطي الفيدرالي الفائدة في 9 ديسمبر، وفي 28 ديسمبر سعّرت الأسواق احتمالاً بنحو 83% لرفع جديد في يناير.",
             "basis": "Data: analyst desk (Federal Reserve 9 Dec; Reuters 28 Dec) · Recommendation"
           },
           {
             "tag": "الموازنة",
-            "head": "حددوا سعر موازنة الربع الأول",
+            "head": "حدّدوا سعر موازنة الربع الأول",
             "fig": "620 XAF/USD",
-            "text": "حددوا سعر موازنة الربع الأول عند 620 XAF للدولار، أي 0.9% فوق 614.7 الحالي. اسألوا البنوك عن التغطية الآجلة المتاحة ضمن قواعد BEAC.",
-            "basis": "Derived: 620 ÷ 614.70 − 1 · Data: brief (28 Dec) · Recommendation"
+            "text": "حدّدوا سعر موازنة الربع الأول عند 620 فرنكاً للدولار، أي 0.9% فوق سعر اليوم 614.4. اسألوا البنوك عن التغطية الآجلة الممكنة ضمن قواعد BEAC.",
+            "basis": "Derived: 620 ÷ 614.4 − 1 · Data: brief (29 Dec) · Recommendation"
           },
           {
             "tag": "السيولة",
             "head": "سعر ما بين البنوك فوق سعر الفائدة",
-            "fig": "TIMP 5.27% / 4.50%",
-            "text": "بلغ TIMP بين البنوك 5.27% في مناقصة BEAC في 8 ديسمبر، أي 0.77 نقطة فوق TIAO البالغ 4.50% المثبت في 14 ديسمبر؛ ولم نجد رقماً أحدث. السيولة مشدودة: قدّموا طلبات تحويل الواردات مبكراً.",
-            "basis": "Data: BEAC tender results via Waramina; BEAC CPM 14 Dec (config) · Derived: 5.27 − 4.50"
+            "fig": "TIMP 5.27% مقابل 4.50%",
+            "text": "بلغ TIMP نسبة 5.27% في مناقصة BEAC في 8 ديسمبر، أي 0.77 نقطة فوق TIAO البالغ 4.50% والمُبقى عليه في 14 ديسمبر؛ لم يُنشر TIMP أحدث. السيولة مشدودة: قدّموا طلبات تحويل الواردات مبكراً.",
+            "basis": "Data: BEAC tender results via Waramina (8 Dec); BEAC CPM 14 Dec (config) · Derived: 5.27 − 4.50"
           },
           {
-            "tag": "المخزون والنقد",
-            "head": "احتفظوا بالنقد لا بالمخزون",
-            "fig": "تغطية 2–4 أسابيع",
-            "text": "حيث تتراجع الأسعار أو المواد الأولية (دوار الشمس، الصويا، PET) احتفظوا بالنقد وتغطية قصيرة؛ فالمخزون سيفقد قيمته. الاستثناءات: السكر 8 أسابيع الآن، والنخيل عند الانخفاض فقط.",
+            "tag": "المخزون أم النقد",
+            "head": "احتفظوا بالنقد لا بمخزون يتراجع",
+            "fig": "تغطية 2–6 أسابيع",
+            "text": "حيث تنخفض الأسعار (دوار الشمس، الصويا، علب الألمنيوم) أبقوا التغطية قصيرة والنقد متاحاً؛ فالمخزون يفقد قيمته. الاستثناءات: السكر 8 أسابيع، ودوار الشمس 6 أسابيع عند أدناه الحالي، والنخيل عند التراجع فقط.",
             "basis": "Recommendation"
           }
         ]
@@ -452,30 +438,30 @@
           {
             "tag": "الشحن",
             "head": "طالبوا بخفض رسوم الوقود",
-            "fig": "الديزل −14%/شهر",
-            "text": "تراجعت عقود الديزل الأمريكية 14.0% في شهر وبرنت 6.8%، وبلغ متوسط وقود السفن 788 USD/t في ديسمبر حتى 22 منه. اطلبوا من الناقلين خفض رسوم الوقود لشهر يناير.",
-            "basis": "Data: brief (28 Dec); ENGINE via config (22 Dec) · Recommendation"
+            "fig": "الديزل −13.8%/شهر",
+            "text": "هبطت عقود الديزل الأمريكية 13.8% في شهر وبرنت 6.9%. بلغ متوسط وقود السفن 788 USD/t في ديسمبر حتى 22 منه (ENGINE)، وسعر سنغافورة الفوري 773 في 28 ديسمبر (Ship & Bunker). اطلبوا من الناقلين خفض رسوم وقود يناير.",
+            "basis": "Data: brief (diesel, Brent 29 Dec); ENGINE (config, 22 Dec); Ship & Bunker (28 Dec) · Recommendation"
           },
           {
             "tag": "الحاويات",
-            "head": "احجزوا من آسيا قبل رأس السنة الصينية",
+            "head": "احجزوا شحنات آسيا قبل رأس السنة الصينية",
             "fig": "4,869 $/FEU",
-            "text": "بلغ سعر شنغهاي–روتردام 4,869 USD للحاوية 40 قدماً في 17 ديسمبر بعد قفزة 15% في أسبوع؛ ولم نجد مؤشر Drewry أحدث خلال عيد الميلاد. أكدوا الآن حجوزات يناير–فبراير لـPET الصيني.",
-            "basis": "Data: Drewry WCI 17 Dec (config; no newer index found on 28 Dec) · Recommendation"
+            "text": "بلغ سعر شنغهاي–روتردام الفوري 4,869 USD للحاوية 40 قدماً في 17 ديسمبر بعد قفزة أسبوعية 15%؛ ولم تنشر Drewry مؤشراً أحدث خلال الميلاد. أكّدوا الآن حجوزات يناير–فبراير لـPET الصيني.",
+            "basis": "Data: Drewry WCI 17 Dec (config; drewry.co.uk checked 29 Dec, no newer index) · Recommendation"
           },
           {
             "tag": "مخاطر الخليج",
-            "head": "هجمات هرمز تدعم المواد الأولية",
-            "fig": "برنت 88.15 / 90.80",
-            "text": "أشعلت ألغام النار في أربع ناقلات قرب هرمز في 26 ديسمبر، وخففت دعوة واشنطن لمحادثات مباشرة مع إيران الأسعار في 28 ديسمبر. يعرض التطبيق برنت عند 88.15 USD/bbl لكن نص الحركة يقول 90.80: الرقمان لا يتطابقان.",
-            "basis": "Data: brief (28 Dec); Reuters 28 Dec · Derived: 90.80 − 88.15"
+            "head": "هجمات هرمز تُبقي المواد الأولية مرتفعة",
+            "fig": "برنت 88.89 $/bbl",
+            "text": "أشعلت ألغام النار في أربع ناقلات قرب هرمز في 26 ديسمبر وترفض إيران التفاوض دون رفع العقوبات، بينما خفّف عرض المحادثات الأمريكي المباشر النفط في 28 ديسمبر. برنت 88.89 وWTI 80.79 USD/bbl في 29 ديسمبر.",
+            "basis": "Data: analyst desk (Reuters 28–29 Dec); brief (Brent, WTI 29 Dec)"
           },
           {
             "tag": "PET أوروبا",
-            "head": "أبقوا آسيا المصدر الرئيسي",
+            "head": "أبقوا آسيا مصدراً رئيسياً",
             "fig": "+333 $/t مقابل آسيا",
-            "text": "PET أوروبا 1,473 USD/t (18 ديسمبر) مقابل آسيا FOB عند 1,140 (16 ديسمبر). رسوم مكافحة الإغراق 6.6–24.2% تطال PET الصيني، وتحقيق وقائي فُتح في 6 نوفمبر يشمل PET وrPET وموادهما الأولية.",
-            "basis": "Derived: 1,472.63 − 1,140 (different dates) · Data: brief; analyst desk (ICIS)"
+            "text": "PET أوروبا 1,473 USD/t (18 ديسمبر) مقابل آسيا FOB 1,140 (16 ديسمبر). رسوم مكافحة الإغراق تطال PET الصيني، وتحقيق الحماية المفتوح في 6 نوفمبر يشمل PET وrPET والمواد الأولية؛ ويُتوقع فرض تدابير مؤقتة قرب نهاية الربع الأول 2027.",
+            "basis": "Derived: 1,473.3 − 1,140 (different dates) · Data: brief; analyst desk (ICIS 6 Nov, Argus 13 Nov)"
           }
         ]
       },
@@ -486,29 +472,22 @@
             "tag": "النفط",
             "head": "برنت فوق 93.90: ثبّتوا PET",
             "fig": "عتبة 93.90 $/bbl",
-            "text": "بلغ برنت 93.90 في 22 ديسمبر بعد هجمات الحوثيين. إغلاق فوقه سيرفع كلفة PTA وMEG: ثبّتوا باقي PET للربع الأول فوراً إن حدث.",
-            "basis": "Data: analyst desk (Reuters 22 Dec) · Recommendation"
+            "text": "بلغ برنت 93.90 في 22 ديسمبر بعد هجمات على ناقلات، وهو الآن 88.89. إغلاق فوقها (+5.6%) سيرفع كلفة PTA وMEG: ثبّتوا باقي PET للربع الأول فوراً إن حدث.",
+            "basis": "Data: analyst desk (Reuters 16 and 22 Dec); brief (Brent 29 Dec) · Derived: 93.90 ÷ 88.89 − 1 · Recommendation"
           },
           {
             "tag": "MEG",
-            "head": "MEG +8% في شهر",
-            "fig": "640 $/t · عتبة 680",
-            "text": "MEG عند 640 USD/t، مرتفعاً 7.9% في شهر بعد اضطرابات الخليج، رغم إعادة تشغيل مصانع صينية. إغلاق قرب 680 USD/t (+6.3%) يعني PET أغلى.",
-            "basis": "Data: brief (28 Dec); analyst desk · Derived: 680 ÷ 639.73 − 1 · Recommendation"
-          },
-          {
-            "tag": "الدولار",
-            "head": "عتبة الدولار",
-            "fig": "620 XAF/USD",
-            "text": "تجاوز 620 XAF للدولار يكسر سعر موازنة الربع الأول: راجعوا حينها التعرض المفتوح للدولار.",
-            "basis": "Recommendation"
+            "head": "MEG قرب 680: PET أغلى",
+            "fig": "650 $/t · عتبة 680",
+            "text": "MEG عند 650 USD/t، بارتفاع 9.6% في شهر بعد توقف مصانع تعمل بالفحم واضطرابات هرمز. إغلاق قرب 680 USD/t (+4.6%) يعني PET أغلى: قدّموا تثبيت الربع الأول إن حدث.",
+            "basis": "Data: brief (MEG, 29 Dec); analyst desk (CCFGroup, Reuters) · Derived: 680 ÷ 650.1 − 1 · Recommendation"
           },
           {
             "tag": "الأجندة",
             "head": "الوظائف والتضخم الأمريكي والفيدرالي والمركزي الأوروبي",
-            "fig": "8 و13 و27/1 · 4/2",
-            "text": "تقرير الوظائف الأمريكي لديسمبر في 8 يناير والتضخم في 13 يناير (14:30 برازافيل)، قرار الفيدرالي 27 يناير (20:00)، والمركزي الأوروبي 4 فبراير (14:15). بيانات أمريكية قوية أو رفع للفائدة يقويان الدولار مقابل الفرنك.",
-            "basis": "Data: BLS, Federal Reserve and ECB calendars (config agenda)"
+            "fig": "8–27 يناير · 4 فبراير",
+            "text": "تقرير الوظائف الأمريكي لديسمبر في 8 يناير والتضخم في 13 يناير (14:30 برازافيل)، وقرار الفيدرالي في 27 يناير (20:00)، والمركزي الأوروبي في 4 فبراير (14:15). بيانات أمريكية قوية أو رفع للفائدة سيدفعان الدولار فوق سعر الموازنة 620.",
+            "basis": "Data: BLS, Federal Reserve and ECB calendars (config agenda); Reuters 28 Dec (odds)"
           }
         ]
       }
