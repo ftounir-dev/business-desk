@@ -4,9 +4,16 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { assetHeadlineOk, sectionOk, isRepCongo, isDRC, readScore, sameStory, actorSwap, dedupeTitles, dedupeGroup } from "./rules.mjs";
+import { SECTION, assetHeadlineOk, sectionOk, isRepCongo, isDRC, readScore, sameStory, actorSwap, dedupeTitles, dedupeGroup } from "./rules.mjs";
 
 let fail = 0, pass = 0;
+// A published story belongs to its section when the title and its English translation, read together, carry a section keyword,
+// and neither of them, read on its own, hits an exclusion. (Gluing them into one string let "…key names" + "CFO Churn…" read as "names … CFO".)
+function newsInSection(n) {
+  const s = SECTION[n.cat]; if (!s) return true;
+  const parts = [n.title, n.t && n.t.en].filter(Boolean);
+  return s.must.test(parts.join("\n")) && parts.every(p => !s.exclude.test(p));
+}
 const ok = (cond, msg) => { if (cond) pass++; else { fail++; console.log("FAIL  " + msg); } };
 
 /* 1. Markets: headlines attached to prices */
@@ -28,6 +35,8 @@ ok(sectionOk("bev", "EU deposit return rules push brands toward rPET bottles"), 
 ok(sectionOk("bev", "Raw sugar futures hit three-month high on Brazil output worries"), "Beverages: world sugar market kept");
 ok(!sectionOk("cfo", "60 100 dollars découverts sur un voyageur à Godomey"), "CFO: cash found on a traveller excluded");
 ok(!sectionOk("cfo", "Police seize $2 million in counterfeit notes"), "CFO: crime excluded");
+ok(newsInSection({ cat: "cfo", title: "CFO Churn: India Inc records 543 CFO appointments in 2026; HDFC Bank, Nestlé, SBI among key names", t: { en: "CFO Churn: India Inc records 543 CFO appointments in 2026; HDFC Bank, Nestle, SBI among key names" } }), "CFO: title and translation are checked one by one (no match across the join)");
+ok(!newsInSection({ cat: "cfo", title: "Acme names Jane Doe CFO", t: { en: "Acme names Jane Doe CFO" } }), "CFO: an appointment headline is still excluded");
 ok(!sectionOk("cfo", "PayPal taps Xero's Claire Bramley as CFO, succeeding Jamie Miller"), "CFO: executive appointments excluded");
 ok(!sectionOk("bev", "Coca-Cola stock: TD Cowen names 2027 top pick, lifts target to $112"), "Beverages: share-price stories excluded");
 ok(!sectionOk("bev", "Coca-Cola Company Price Today | KO Live Price, Chart & Market Cap"), "Beverages: stock quote pages excluded");
@@ -84,7 +93,7 @@ if (process.argv.includes("--brief")) {
   for (const m of B.markets || []) if (m.why && m.why.source) ok(assetHeadlineOk(m.id, m.why.en, null), `markets: ${m.id} headline "${m.why.en}"`);
   for (const n of B.news || []) ok(!isDRC(n.title + " " + ((n.t && n.t.en) || "")), `no DRC in news: "${n.title}"`);
   for (const x of ((B.summary || {}).en || [])) ok(!isDRC(x.title + " " + (x.detail || "")), `no DRC in Today: "${x.title}"`);
-  for (const n of B.news || []) if (n.cat === "bev" || n.cat === "cfo") ok(sectionOk(n.cat, n.title + " " + ((n.t && n.t.en) || "")), `news ${n.cat}: "${n.title}"`);
+  for (const n of B.news || []) if (n.cat === "bev" || n.cat === "cfo") ok(newsInSection(n), `news ${n.cat}: "${n.title}"`);
   for (const lang of ["en", "fr"]) for (const e of ((B.on_this_day || {})[lang] || {}).congo || []) ok(isRepCongo(e.text), `events congo (${lang}): "${e.text.slice(0, 80)}"`);
   for (const a of B.agenda || []) { ok(!!a.url && !!a.source, `agenda "${a.en}" has a source`); ok(a.status === "confirmed" || a.status === "tentative", `agenda "${a.en}" has a status`); ok(!!(a.institution && a.country), `agenda "${a.en}" has institution and country`); ok(!!(a.date || a.month), `agenda "${a.en}" has a date or month`); }
   for (const r of B.static_rates || []) if (r.group === "pack") { ok(!/usa|united states|americas|brazil|australia/i.test(r.name + " " + (r.region || "")), `packaging excludes Americas/Australia: ${r.name}`); ok(!!(r.period && r.basis && r.grade && r.source), `packaging ${r.id} has period, basis, grade, source`); }
