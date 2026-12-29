@@ -1,20 +1,20 @@
 {
- "at": "2026-12-29T08:31:24.413Z",
+ "at": "2026-12-29T08:52:49.432Z",
  "ok": false,
  "counts": {
-  "high": 2,
-  "medium": 4,
+  "high": 4,
+  "medium": 6,
   "low": 2
  },
  "issues": [
   {
    "sev": "high",
    "where": "wti",
-   "what": "explanation describes a fall but the price rose 0.8%",
+   "what": "explanation describes a fall but the price rose 0.9%",
    "fix": "drivers rerun / analyst desk",
    "level": "high",
    "key": "wti",
-   "text": "explanation describes a fall but the price rose 0.8%"
+   "text": "explanation describes a fall but the price rose 0.9%"
   },
   {
    "sev": "high",
@@ -24,6 +24,24 @@
    "level": "high",
    "key": "ojuice",
    "text": "explanation describes a fall but the price rose 3.6%"
+  },
+  {
+   "sev": "high",
+   "where": "news:official",
+   "what": "only 0 stories in the last 168 h",
+   "fix": "widen the section's queries in config.json",
+   "level": "high",
+   "key": "news:official",
+   "text": "only 0 stories in the last 168 h"
+  },
+  {
+   "sev": "high",
+   "where": "news:freight",
+   "what": "only 0 stories in the last 96 h",
+   "fix": "widen the section's queries in config.json",
+   "level": "high",
+   "key": "news:freight",
+   "text": "only 0 stories in the last 96 h"
   },
   {
    "sev": "medium",
@@ -45,21 +63,39 @@
   },
   {
    "sev": "medium",
-   "where": "ref:fr_wci",
-   "what": "reference is 12 days old (2026-12-17)",
-   "fix": "analyst desk: look for a newer public figure",
+   "where": "news:africa",
+   "what": "only 1 stories in the last 48 h",
+   "fix": "widen the section's queries in config.json",
    "level": "medium",
-   "key": "ref:fr_wci",
-   "text": "reference is 12 days old (2026-12-17)"
+   "key": "news:africa",
+   "text": "only 1 stories in the last 48 h"
   },
   {
    "sev": "medium",
-   "where": "ref:fr_cn_eu",
-   "what": "reference is 12 days old (2026-12-17)",
-   "fix": "analyst desk: look for a newer public figure",
+   "where": "news:congo",
+   "what": "only 1 stories in the last 48 h",
+   "fix": "widen the section's queries in config.json",
    "level": "medium",
-   "key": "ref:fr_cn_eu",
-   "text": "reference is 12 days old (2026-12-17)"
+   "key": "news:congo",
+   "text": "only 1 stories in the last 48 h"
+  },
+  {
+   "sev": "medium",
+   "where": "news:markets",
+   "what": "only 1 stories in the last 48 h",
+   "fix": "widen the section's queries in config.json",
+   "level": "medium",
+   "key": "news:markets",
+   "text": "only 1 stories in the last 48 h"
+  },
+  {
+   "sev": "medium",
+   "where": "news:lebanon",
+   "what": "only 2 stories in the last 96 h",
+   "fix": "widen the section's queries in config.json",
+   "level": "medium",
+   "key": "news:lebanon",
+   "text": "only 2 stories in the last 96 h"
   },
   {
    "sev": "low",

@@ -1,21 +1,9 @@
 {
  "runs": [
   {
-   "at": "2026-12-29T08:29:06.771Z",
-   "mode": "rules",
+   "at": "2026-12-29T08:52:28.834Z",
+   "mode": "rules+ai",
    "findings": [
-    {
-     "id": "soyoil",
-     "rule": "correlation explanation rested on an unverified source",
-     "action": "replaced by the computed figures",
-     "text": "Over 90 days it moves partly with Palm oil (0.31), largely independently of Sunflower oil (-0.11), partly with Brent (0.37)."
-    },
-    {
-     "id": "soyoil",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "US processors crushed a record 234.19 million bushels in October and oil stocks rose 11.2% to ~531,000 t; by 30 November stocks jumped 17.3% to 623,200 t, a five-month high, 13% above expectations."
-    },
     {
      "id": "pet_cn",
      "rule": "feedstock cost change measured from PTA and MEG futures",
@@ -48,15 +36,75 @@
     },
     {
      "id": "pta_cn",
-     "rule": "not verified: only Textile Today (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Hormuz disruption increased pressure on global synthetic fiber supply chains, threatening feedstock flows."
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: -2.2% is inside this market's usual range of about ±5.3% over this period, so no specific event is needed to explain it."
     },
     {
-     "id": "pta_cn",
-     "rule": "sources are older than the move (over 100 days)",
+     "id": "meg_cn",
+     "rule": "no cause confirmed by reliable sources",
+     "action": "flagged",
+     "text": "Down 0.1% on the day, but up 9.4% over the past month to 649 USD/t"
+    },
+    {
+     "id": "maize",
+     "rule": "sources are older than the move (over 40 days)",
      "action": "moved to background",
-     "text": "Chinese petrochemical producers idled capacity as margins crumbled, reducing output."
+     "text": "Chicago grain futures fall on oil retreat and improved US weather outlook."
+    },
+    {
+     "id": "maize",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Corn holds onto gains when ethanol output nears record levels, providing a steady domestic industrial consumption base."
+    },
+    {
+     "id": "maize",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "USDA slashes exports, leading to a sink near a 6-month low as global demand forecasts weaken."
+    },
+    {
+     "id": "gbpusd",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Sterling has hovered near multi-month lows as markets price in shifting monetary policy expectations between the UK and the US."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "AI reviewer: Empty sources data make this cause unsupported.",
+     "action": "removed",
+     "text": "Feedstock costs rose over the week: PTA futures +0.1% and MEG futures +1.9% in China, adding about 36 RMB to the raw-material cost of a tonne of PET (+0.5%)."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "AI reviewer: Empty sources data make this cause unsupported.",
+     "action": "removed",
+     "text": "Feedstock costs rose over the week: PTA futures +0.1% and MEG futures +1.9% in China, adding about 36 RMB to the raw-material cost of a tonne of PET (+0.5%)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +0.1% and MEG futures +1.9% in China, adding about 36 RMB to the raw-material cost of a tonne of PET (+0.5%)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent dropped 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned and US crude stocks rose; Zhengzhou PET futures then dropped 1.77% to 7,750 yuan/t on 24 December."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +0.1% and MEG futures +1.9% in China, adding about 36 RMB to the raw-material cost of a tonne of PET (+0.5%)."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "On 16 December four tankers caught fire in the Strait of Hormuz and US crude stocks fell; Brent jumped 3.62% to $86.18, and Chinese PX, PTA, MEG and PET futures hit limit-up on 17 December."
     },
     {
      "id": "pta_cn",
@@ -65,46 +113,10 @@
      "text": "A normal fluctuation: -2.2% is inside this market's usual range of about ±5.3% over this period, so no specific event is needed to explain it."
     },
     {
-     "id": "pta_cn",
-     "rule": "procurement advice does not match the 3-month outlook (up)",
+     "id": "meg_cn",
+     "rule": "no cause confirmed by reliable sources",
      "action": "flagged",
-     "text": "Secure 4 weeks cover; wait for dips toward 770 before scaling up longer-term volumes."
-    },
-    {
-     "id": "maize",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Ethanol output neared record levels, offering some underlying support to corn demand through biofuel processing channels."
-    },
-    {
-     "id": "coffee",
-     "rule": "not verified: only no source (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Ample supplies further drove down coffee prices."
-    },
-    {
-     "id": "coffee",
-     "rule": "sources are older than the move (over 7 days)",
-     "action": "moved to background",
-     "text": "Weakness in the Brazilian Real weighed on arabica coffee prices."
-    },
-    {
-     "id": "coffee",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A normal fluctuation: -1.8% is inside this market's usual range of about ±2.0% over this period, so no specific event is needed to explain it."
-    },
-    {
-     "id": "diesel",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Markets monitor whether an extended eight-week streak of diesel price declines is finally reaching its floor."
-    },
-    {
-     "id": "copper",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Despite short-term supply outages, analysts note a persistent long-term mining investment gap facing the copper sector."
+     "text": "Down 0.1% on the day, but up 9.4% over the past month to 649 USD/t"
     }
    ]
   },
