@@ -1,6 +1,90 @@
 {
  "runs": [
   {
+   "at": "2026-12-29T07:17:26.402Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "pet_cn",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +0.1% and MEG futures +1.9% in China, adding about 36 RMB to the raw-material cost of a tonne of PET (+0.5%)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "causes pulling against the fall outweighed those behind it",
+     "action": "re-weighted 60/40",
+     "text": "Down 1.2% in a week, from about 1,033 to 1,021 USD/t"
+    },
+    {
+     "id": "pet_cn",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent dropped 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned and US crude stocks rose; Zhengzhou PET futures then dropped 1.77% to 7,750 yuan/t on 24 December."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +0.1% and MEG futures +1.9% in China, adding about 36 RMB to the raw-material cost of a tonne of PET (+0.5%)."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "On 16 December four tankers caught fire in the Strait of Hormuz and US crude stocks fell; Brent jumped 3.62% to $86.18, and Chinese PX, PTA, MEG and PET futures hit limit-up on 17 December."
+    },
+    {
+     "id": "pta_cn",
+     "rule": "not verified: only Fibre2Fashion (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Chinese market eased while Indian feedstock prices rose, reflecting regional demand imbalances."
+    },
+    {
+     "id": "pta_cn",
+     "rule": "sources are older than the move (over 14 days)",
+     "action": "moved to background",
+     "text": "Chinese petrochemical producers idled capacity as margins crumbled, reducing available supply."
+    },
+    {
+     "id": "pta_cn",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Hormuz disruptions have increased pressure on global synthetic fiber supply chains, threatening feedstock availability for downstream buyers."
+    },
+    {
+     "id": "pta_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: +0.1% is inside this market's usual range of about ±1.5% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "maize",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Ethanol output neared record levels, providing a steady domestic baseline demand floor for corn despite weak export numbers."
+    },
+    {
+     "id": "coffee",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Weakness in the Brazilian Real exerted downward counter-pressure by improving farmers' local currency margins."
+    },
+    {
+     "id": "diesel",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Extended periods of price declines may be reaching a floor, signaling potential stabilization for transport and generator fuel costs."
+    },
+    {
+     "id": "gbpusd",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Markets continue to trade in ranges around 1.2800 as traders weigh hawkish Federal Reserve bets against potential future rate hikes by the Bank of England."
+    }
+   ]
+  },
+  {
    "at": "2026-12-29T02:19:39.844Z",
    "mode": "rules+ai",
    "findings": [
@@ -4897,54 +4981,6 @@
      "rule": "move inside the usual range",
      "action": "explained as a normal fluctuation",
      "text": "A small move (-1.0%): no market-moving news was reported for this period."
-    }
-   ]
-  },
-  {
-   "at": "2026-12-25T21:00:25.176Z",
-   "mode": "rules",
-   "findings": [
-    {
-     "id": "gold",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A normal fluctuation: +2.4% is inside this market's usual range of about ±7.4% over this period, so no specific event is needed to explain it."
-    },
-    {
-     "id": "silver",
-     "rule": "no news cause: part of a wider move in a closely linked market",
-     "action": "added",
-     "text": "Part of a wider move: Gold fell 15.6% over 3 months too; the two move together (correlation 0.89)."
-    },
-    {
-     "id": "silver",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Part of a wider move: Gold fell 15.6% over 3 months too; the two move together (correlation 0.89)."
-    },
-    {
-     "id": "sunoil",
-     "rule": "no news cause for the move: explained from our price data (relative price vs a substitute)",
-     "action": "added",
-     "text": "Sunflower oil had become 472 USD/t dearer than Palm oil a month ago; the gap has since narrowed to 259 (Sunflower oil -7.0%, Palm oil +10.5%)."
-    },
-    {
-     "id": "sunoil",
-     "rule": "causes pulling against the fall outweighed those behind it",
-     "action": "re-weighted 60/40",
-     "text": "Down 7% over a month, from ~1,502 to 1,396.9 USD/t."
-    },
-    {
-     "id": "sunoil",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Sunflower oil had become 472 USD/t dearer than Palm oil a month ago; the gap has since narrowed to 259 (Sunflower oil -7.0%, Palm oil +10.5%)."
-    },
-    {
-     "id": "pet_cn",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A normal fluctuation: -1.0% is inside this market's usual range of about ±2.0% over this period, so no specific event is needed to explain it."
     }
    ]
   }
