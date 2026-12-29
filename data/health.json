@@ -1,20 +1,29 @@
 {
- "at": "2026-12-29T08:52:49.432Z",
+ "at": "2026-12-29T10:59:44.805Z",
  "ok": false,
  "counts": {
-  "high": 4,
-  "medium": 6,
+  "high": 5,
+  "medium": 3,
   "low": 2
  },
  "issues": [
   {
    "sev": "high",
    "where": "wti",
-   "what": "explanation describes a fall but the price rose 0.9%",
+   "what": "explanation describes a fall but the price rose 1.1%",
    "fix": "drivers rerun / analyst desk",
    "level": "high",
    "key": "wti",
-   "text": "explanation describes a fall but the price rose 0.9%"
+   "text": "explanation describes a fall but the price rose 1.1%"
+  },
+  {
+   "sev": "high",
+   "where": "pta_cn",
+   "what": "explanation describes a fall but the price rose 0.5%",
+   "fix": "drivers rerun / analyst desk",
+   "level": "high",
+   "key": "pta_cn",
+   "text": "explanation describes a fall but the price rose 0.5%"
   },
   {
    "sev": "high",
@@ -45,30 +54,12 @@
   },
   {
    "sev": "medium",
-   "where": "pet_fea",
-   "what": "price is 13 days old (2026-12-16)",
-   "fix": "check the source",
-   "level": "medium",
-   "key": "pet_fea",
-   "text": "price is 13 days old (2026-12-16)"
-  },
-  {
-   "sev": "medium",
-   "where": "pet_eu",
-   "what": "price is 11 days old (2026-12-18)",
-   "fix": "check the source",
-   "level": "medium",
-   "key": "pet_eu",
-   "text": "price is 11 days old (2026-12-18)"
-  },
-  {
-   "sev": "medium",
    "where": "news:africa",
-   "what": "only 1 stories in the last 48 h",
+   "what": "only 2 stories in the last 48 h",
    "fix": "widen the section's queries in config.json",
    "level": "medium",
    "key": "news:africa",
-   "text": "only 1 stories in the last 48 h"
+   "text": "only 2 stories in the last 48 h"
   },
   {
    "sev": "medium",
@@ -82,20 +73,11 @@
   {
    "sev": "medium",
    "where": "news:markets",
-   "what": "only 1 stories in the last 48 h",
+   "what": "only 2 stories in the last 48 h",
    "fix": "widen the section's queries in config.json",
    "level": "medium",
    "key": "news:markets",
-   "text": "only 1 stories in the last 48 h"
-  },
-  {
-   "sev": "medium",
-   "where": "news:lebanon",
-   "what": "only 2 stories in the last 96 h",
-   "fix": "widen the section's queries in config.json",
-   "level": "medium",
-   "key": "news:lebanon",
-   "text": "only 2 stories in the last 96 h"
+   "text": "only 2 stories in the last 48 h"
   },
   {
    "sev": "low",
