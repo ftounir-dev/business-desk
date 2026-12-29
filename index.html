@@ -2627,8 +2627,10 @@ function renderSixty(){
   if(!n){$("#sixty").innerHTML="";return;}
   const em=c=>(REEL_CATS[c]||REEL_CATS.worldwide)[0];
   const tl=t=>String(t||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim().slice(0,48);
-  const inEd=new Set(items.map(x=>tl(x.title)));
-  const more=[...(B.news||[])].filter(h=>!junk(h)&&(Date.now()-new Date(h.date))/36e5<=48&&(h.score==null||h.score>=1||h.cat==="lebanon"||h.cat==="congo"||h.official)&&!inEd.has(tl(h.title))&&!inEd.has(tl(h.t&&h.t.en))).sort((a,b)=>b.date.localeCompare(a.date));
+  const inEd=new Set(items.map(x=>tl(x.title))),edU=new Set(items.map(x=>x.url).filter(Boolean));
+  const tkz=t=>new Set(String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(w=>w.length>3)),edT=items.map(x=>tkz(x.title));
+  const inBrief=h=>edU.has(h.url)||[h.title,h.t&&h.t.en].some(t=>{const T=tkz(t);return T.size>=3&&edT.some(o=>{let c=0;for(const w of T)if(o.has(w))c++;return c/Math.min(T.size,o.size)>=0.6;});});   // a story already in the briefing is not repeated in the sections below
+  const more=[...(B.news||[])].filter(h=>!junk(h)&&(Date.now()-new Date(h.date))/36e5<=48&&(h.score==null||h.score>=1||h.cat==="lebanon"||h.cat==="congo"||h.official)&&!inEd.has(tl(h.title))&&!inEd.has(tl(h.t&&h.t.en))&&!inBrief(h)).sort((a,b)=>b.date.localeCompare(a.date));
   const moreOf=h=>h.cat==="markets"?"worldwide":h.cat;
   const cats=[...new Set([...items.map(catOf),...more.map(moreOf)])];
   if(tcFilter!=="all"&&!cats.includes(tcFilter))tcFilter="all";
@@ -2658,7 +2660,7 @@ function renderSixty(){
           ${meta(x,hot(x)&&!hero)}<h3>${esc(x.title)}</h3>${gist(x)&&gist(x)!==x.title?`<p class="tc-g">${esc(gist(x))}</p>`:""}</div>
         ${!hero?`<span class="nc-th${img?"":" nc-thm"}"><img src="${img||mp}" alt="" loading="lazy" data-map="${img?mp:""}" onerror="if(this.dataset.map){this.src=this.dataset.map;this.dataset.map='';}else this.parentElement.remove()"></span>`:""}
       </button>${body(x)}</article>`;};
-  const seenT=new Set(),moreU=more.filter(h=>{const k=(h.cat==="official"?"o:":"")+tl((h.t&&h.t.en)||h.title);if(seenT.has(k))return false;seenT.add(k);return true;});   // the same headline once
+  const seenT=new Set(),seenU=new Set(),moreU=more.filter(h=>{const k=tl((h.t&&h.t.en)||h.title);if(seenT.has(k)||(h.url&&seenU.has(h.url)))return false;seenT.add(k);if(h.url)seenU.add(h.url);return true;});   // one story, one place   // the same headline once
   const agoS=d=>{const h=Math.round((Date.now()-new Date(d))/36e5);return h<1?L("now","maintenant","الآن"):h<24?`${h} h`:`${Math.round(h/24)} ${L("d","j","ي")}`;};
   const bcard=({x,k})=>{const c=catOf(x),g=geoOf(x,c),mp=coverOf(g),img=x.img?esc(x.img):"",gs=gist(x);
     return `<article class="nb${isR(x)?" rd":""}" style="--cc:${catColor(c)}"><button type="button" class="nb-b" data-tc="${k}">

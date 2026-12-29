@@ -106,9 +106,21 @@ export function actorSwap(source, impact) {
   return funds.test(s) && !banks.test(s) && banks.test(i);
 }
 
-// The Official section repeats official notices that the Congo section also shows: de-duplicate within each group, never across them
+// One story, one section. An official notice lives in the Official section only; any other story shown twice
+// (same link, same title, or the same event told in near-identical words) stays in the first section that has it.
 export const dedupeGroup = h => (h && h.cat === "official" ? "official" : "news");
+const tkey = h => String((h && h.title) || "").toLowerCase().replace(/\s+/g, " ").trim().slice(0, 60);
+const toks = t => new Set(String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter(w => w.length > 3));
 export function dedupeTitles(list) {
-  const seen = new Set();
-  return list.filter(h => { const k = dedupeGroup(h) + ":" + String((h && h.title) || "").toLowerCase().slice(0, 60); if (seen.has(k)) return false; seen.add(k); return true; });
+  const officialKeys = new Set(list.filter(h => h && h.cat === "official").map(tkey));
+  const seenK = new Set(), seenU = new Set(), kept = [];
+  return list.filter(h => {
+    const k = tkey(h), u = String((h && h.url) || "");
+    if (h.cat !== "official" && officialKeys.has(k)) return false;          // the Official section has it
+    if (seenK.has(k) || (u && seenU.has(u))) return false;
+    const T = toks(h.title);
+    if (T.size >= 4 && kept.some(o => { let c = 0; for (const w of T) if (o.has(w)) c++; return c / Math.min(T.size, o.size) >= 0.75; })) return false;   // same event, near-identical words
+    seenK.add(k); if (u) seenU.add(u); kept.push(T); return true;
+  });
 }
+

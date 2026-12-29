@@ -38,8 +38,9 @@ ok(sectionOk("cfo", "Cameroun : les SVT boudent les émissions obligataires du T
 /* 2b. Official section (27 Dec 2026: every notice was dropped as a duplicate of the Congo copy) */
 { const n = "Note circulaire n° 1700/MFBPP-CAB relative à l'usage du NIU";
   const out = dedupeTitles([{ cat: "congo", title: n, official: true }, { cat: "official", title: n, official: true }, { cat: "official", title: n }, { cat: "africa", title: n }]);
-  ok(out.some(h => h.cat === "official"), "an official notice shown in Congo & CEMAC also stays in the Official section");
-  ok(out.filter(h => h.cat === "official").length === 1 && out.filter(h => h.cat !== "official").length === 1, "duplicates are still removed within each group");
+  ok(out.length === 1 && out[0].cat === "official", "an official notice appears once, in the Official section only");
+  const ev = dedupeTitles([{ cat: "worldwide", title: "Microfinance : la COBAC demande le retrait d'agrément de 34 EMF au Cameroun", url: "a" }, { cat: "cfo", title: "Microfinance : la COBAC demande le retrait d'agrément de 34 EMF au Cameroun", url: "b" }, { cat: "markets", title: "Gold rises", url: "a" }]);
+  ok(ev.length === 1, "the same story never shows in two sections (same title or same link)");
   ok(dedupeGroup({ cat: "official" }) === "official" && dedupeGroup({ cat: "congo" }) === "news", "de-duplication groups: Official on its own, every other section together"); }
 
 /* 3. Events: Republic of Congo vs DRC */
