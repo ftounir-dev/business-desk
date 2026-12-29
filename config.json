@@ -656,6 +656,21 @@
           "q": "(site:zonebourse.com OR site:lefigaro.fr OR site:agenceecofin.com) Bourse OR pétrole OR dollar OR \"cours de l'or\"",
           "hl": "fr",
           "gl": "FR"
+        },
+        {
+          "q": "\"Brent crude\" OR \"oil futures\" OR \"WTI crude\" settle OR settled OR \"per barrel\"",
+          "hl": "en",
+          "gl": "US"
+        },
+        {
+          "q": "(site:marketscreener.com OR site:rigzone.com OR site:forexlive.com) oil OR dollar OR euro OR \"Treasury yields\"",
+          "hl": "en",
+          "gl": "GB"
+        },
+        {
+          "q": "(site:france24.com OR site:lemonde.fr OR site:rfi.fr) marchés OR pétrole OR dollar OR euro OR \"taux d'intérêt\"",
+          "hl": "fr",
+          "gl": "FR"
         }
       ]
     },
@@ -808,6 +823,21 @@
           "q": "(site:lsa-conso.fr OR site:lesechos.fr) boissons OR sodas OR embouteillage OR \"bouteilles plastique\"",
           "hl": "fr",
           "gl": "FR"
+        },
+        {
+          "q": "(site:foodbusinessafrica.com OR site:food-business-africa.com) beverage OR brewery OR bottling OR juice OR \"bottled water\"",
+          "hl": "en",
+          "gl": "KE"
+        },
+        {
+          "q": "(site:packaginginsights.com OR site:plasticstoday.com OR site:packagingdive.com) PET OR rPET OR bottles OR \"beverage packaging\"",
+          "hl": "en",
+          "gl": "US"
+        },
+        {
+          "q": "(site:beveragedaily.com OR site:just-drinks.com OR site:drinksbusinessreview.com) 2027 outlook OR prices OR bottlers OR \"soft drinks\"",
+          "hl": "en",
+          "gl": "GB"
         }
       ]
     },
