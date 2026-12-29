@@ -1,6 +1,108 @@
 {
  "runs": [
   {
+   "at": "2026-12-29T16:00:41.510Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "soyoil",
+     "rule": "not verified: only УкрАгроКонсалт (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Strength in crude oil and correlated vegetable oil markets provided spillover buying support."
+    },
+    {
+     "id": "soyoil",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "US military strikes on Cuba heightened risks for Gulf Coast energy and commodity shipping lanes."
+    },
+    {
+     "id": "cocoa",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "European sustainability regulations continue to spark debate regarding cost burdens on African smallholder farmers, potentially reshaping supply chains."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +0.5% and MEG futures +1.3% in China, adding about 46 RMB to the raw-material cost of a tonne of PET (+0.7%)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent dropped 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned and US crude stocks rose; Zhengzhou PET futures then dropped 1.77% to 7,750 yuan/t on 24 December."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +0.5% and MEG futures +1.3% in China, adding about 46 RMB to the raw-material cost of a tonne of PET (+0.7%)."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Crude fell more than 3% on 23 December after Trump ruled out immediate action on Iran; on 24 December Zhengzhou PET futures fell 1.75% to 7,752 yuan/t and PTA 1.92%."
+    },
+    {
+     "id": "pta_cn",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Disruptions in the Strait of Hormuz have increased operational pressures on global synthetic fiber supply chains, threatening feedstock availability."
+    },
+    {
+     "id": "pta_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: +0.5% is inside this market's usual range of about ±1.5% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "pta_cn",
+     "rule": "the analyst view only says there is no trigger",
+     "action": "not used",
+     "text": "The modest weekly gain in PTA futures lacks a direct, contemporaneous news catalyst in the verified tier-1 headlines. Prices remain supported by broader financial flows favoring petrochemicals amidst geopolitical tension"
+    },
+    {
+     "id": "wheat",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Agricultural markets in 2026 were heavily defined by changing weather patterns and shifting export quotas."
+    },
+    {
+     "id": "diesel",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "An extended period of price declines may be ending as market conditions stabilize following weeks of downward momentum."
+    },
+    {
+     "id": "copper",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Industry analysts point to a significant long-term mining investment gap, highlighting potential supply deficits despite recent price slides."
+    },
+    {
+     "id": "copper",
+     "rule": "no sourced cause explains the fall",
+     "action": "flagged",
+     "text": "Down 16.5% over 3 months to ~12,048"
+    },
+    {
+     "id": "copper",
+     "rule": "summary replaced: no reliable cause for the move",
+     "action": "updated",
+     "text": "Down 16.5% over 3 months to ~12,048"
+    },
+    {
+     "id": "gbpusd",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Sterling has hovered near 20-month lows as rate expectations by both the Federal Reserve and the Bank of England keep the currency range-bound."
+    }
+   ]
+  },
+  {
    "at": "2026-12-29T13:42:55.643Z",
    "mode": "rules",
    "findings": [
@@ -4687,60 +4789,6 @@
      "rule": "background not verified",
      "action": "removed",
      "text": "European vegetable oil prices have diverged due to Ukrainian export logistics constraints, with sunflower oil moving independently from rapeseed and palm oil."
-    },
-    {
-     "id": "pet_cn",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A small move (-1.0%): no market-moving news was reported for this period."
-    },
-    {
-     "id": "pet_fea",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A small move (0.0%): no market-moving news was reported for this period."
-    },
-    {
-     "id": "pet_eu",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A small move (0.0%): no market-moving news was reported for this period."
-    }
-   ]
-  },
-  {
-   "at": "2026-12-25T21:58:12.636Z",
-   "mode": "rules",
-   "findings": [
-    {
-     "id": "usdxaf",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A small move (-0.4%): no market-moving news was reported for this period."
-    },
-    {
-     "id": "eurusd",
-     "rule": "no sourced cause explains the fall",
-     "action": "flagged",
-     "text": "Down 2.3% in a month, from ~1.097 to 1.071"
-    },
-    {
-     "id": "eurusd",
-     "rule": "summary replaced: no reliable cause for the move",
-     "action": "updated",
-     "text": "Down 2.3% in a month, from ~1.097 to 1.071"
-    },
-    {
-     "id": "brent",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A normal fluctuation: -0.7% is inside this market's usual range of about ±13.4% over this period, so no specific event is needed to explain it."
-    },
-    {
-     "id": "brent",
-     "rule": "no sourced cause explains the fall",
-     "action": "flagged",
-     "text": "Down 0.7% over a month, from about 91 to 90.8 USD/bbl"
     },
     {
      "id": "pet_cn",
