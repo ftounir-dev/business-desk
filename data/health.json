@@ -1,9 +1,9 @@
 {
- "at": "2026-12-30T00:12:54.767Z",
+ "at": "2026-12-30T02:03:46.199Z",
  "ok": false,
  "counts": {
-  "high": 4,
-  "medium": 4,
+  "high": 2,
+  "medium": 5,
   "low": 2
  },
  "issues": [
@@ -26,31 +26,13 @@
    "text": "only 0 stories in the last 48 h"
   },
   {
-   "sev": "high",
-   "where": "news:bev",
-   "what": "only 0 stories in the last 96 h",
-   "fix": "widen the section's queries in config.json",
-   "level": "high",
-   "key": "news:bev",
-   "text": "only 0 stories in the last 96 h"
-  },
-  {
-   "sev": "high",
-   "where": "news:freight",
-   "what": "only 0 stories in the last 96 h",
-   "fix": "widen the section's queries in config.json",
-   "level": "high",
-   "key": "news:freight",
-   "text": "only 0 stories in the last 96 h"
-  },
-  {
    "sev": "medium",
    "where": "news:africa",
-   "what": "only 1 stories in the last 48 h",
+   "what": "only 2 stories in the last 48 h",
    "fix": "widen the section's queries in config.json",
    "level": "medium",
    "key": "news:africa",
-   "text": "only 1 stories in the last 48 h"
+   "text": "only 2 stories in the last 48 h"
   },
   {
    "sev": "medium",
@@ -63,21 +45,30 @@
   },
   {
    "sev": "medium",
-   "where": "news:markets",
-   "what": "only 2 stories in the last 48 h",
-   "fix": "widen the section's queries in config.json",
-   "level": "medium",
-   "key": "news:markets",
-   "text": "only 2 stories in the last 48 h"
-  },
-  {
-   "sev": "medium",
    "where": "news:lebanon",
    "what": "only 2 stories in the last 96 h",
    "fix": "widen the section's queries in config.json",
    "level": "medium",
    "key": "news:lebanon",
    "text": "only 2 stories in the last 96 h"
+  },
+  {
+   "sev": "medium",
+   "where": "news:tech",
+   "what": "only 2 stories in the last 48 h",
+   "fix": "widen the section's queries in config.json",
+   "level": "medium",
+   "key": "news:tech",
+   "text": "only 2 stories in the last 48 h"
+  },
+  {
+   "sev": "medium",
+   "where": "news:freight",
+   "what": "only 1 stories in the last 96 h",
+   "fix": "widen the section's queries in config.json",
+   "level": "medium",
+   "key": "news:freight",
+   "text": "only 1 stories in the last 96 h"
   },
   {
    "sev": "low",

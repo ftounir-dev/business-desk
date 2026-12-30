@@ -1,6 +1,48 @@
 {
  "runs": [
   {
+   "at": "2026-12-30T02:03:08.943Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "soyoil",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "US soybean oil is increasingly redirected toward domestic biofuel feedstocks, hitting record production shares and tightening traditional export supplies for buyers."
+    },
+    {
+     "id": "pta_cn",
+     "rule": "sources are older than the move (over 40 days)",
+     "action": "moved to background",
+     "text": "Petrochemical producers idled capacity as margins crumbled."
+    },
+    {
+     "id": "pta_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: -1.0% is inside this market's usual range of about ±2.9% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "coffee",
+     "rule": "not verified: only TradingView (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Weakness in the Brazilian real reduced local grower returns in dollar terms, undercutting international coffee prices."
+    },
+    {
+     "id": "coffee",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Coffee prices were boosted by index fund rebalancing and heavy speculative buying."
+    },
+    {
+     "id": "copper",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "A persistent mining investment gap highlights structural supply risks for copper over the coming years even during periods of price consolidation."
+    }
+   ]
+  },
+  {
    "at": "2026-12-30T00:09:20.782Z",
    "mode": "rules",
    "findings": [
@@ -4831,48 +4873,6 @@
      "rule": "sources are older than the move (over 14 days)",
      "action": "moved to background",
      "text": "The European Union opened a safeguard investigation into PET-chain imports, raising potential supply restriction concerns."
-    }
-   ]
-  },
-  {
-   "at": "2026-12-25T22:13:02.912Z",
-   "mode": "rules",
-   "findings": [
-    {
-     "id": "brent",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A normal fluctuation: -0.7% is inside this market's usual range of about ±13.4% over this period, so no specific event is needed to explain it."
-    },
-    {
-     "id": "brent",
-     "rule": "no sourced cause explains the fall",
-     "action": "flagged",
-     "text": "Down 0.7% over a month, from about 91 to 90.8 USD/bbl"
-    },
-    {
-     "id": "silver",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Analysts project silver reaching $54 by Q4 2027 as markets eventually price in Fed easing, while government debt becomes a key longer-term driver."
-    },
-    {
-     "id": "pet_cn",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A small move (-1.0%): no market-moving news was reported for this period."
-    },
-    {
-     "id": "pet_fea",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A small move (0.0%): no market-moving news was reported for this period."
-    },
-    {
-     "id": "pet_eu",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A small move (0.0%): no market-moving news was reported for this period."
     }
    ]
   }
