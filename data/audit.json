@@ -1,26 +1,38 @@
 {
  "runs": [
   {
-   "at": "2026-12-30T15:12:30.654Z",
+   "at": "2026-12-30T15:27:04.479Z",
    "mode": "rules",
    "findings": [
     {
      "id": "soyoil",
-     "rule": "summary says steady while the price moved",
-     "action": "replaced",
-     "text": "Soybean oil held relatively steady on the day but faced pressure over the quarter from falling crude oil markets."
+     "rule": "not verified: only УкрАгроКонсалт (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Cheaper crude oil limits gains for vegetable oil prices."
     },
     {
      "id": "soyoil",
-     "rule": "summary rewritten from the audited main cause",
+     "rule": "no sourced cause explains the fall",
+     "action": "flagged",
+     "text": "Down 14% over 3 months, from ~1,496 to 1,286 USD/t"
+    },
+    {
+     "id": "soyoil",
+     "rule": "correlation explanation rested on an unverified source",
+     "action": "replaced by the computed figures",
+     "text": "Over 90 days it moves partly with Palm oil (0.31), largely independently of Sunflower oil (-0.11), partly with Brent (0.38)."
+    },
+    {
+     "id": "soyoil",
+     "rule": "summary replaced: no reliable cause for the move",
      "action": "updated",
-     "text": "Crude oil market pressure weighs directly on soybean oil prices."
+     "text": "Down 14% over 3 months, from ~1,496 to 1,286 USD/t"
     },
     {
      "id": "pet_cn",
      "rule": "feedstock cost change measured from PTA and MEG futures",
      "action": "added as price data",
-     "text": "Feedstock costs fell over the week: PTA futures -1.4% and MEG futures -1.6% in China, taking about 97 RMB to the raw-material cost of a tonne of PET (-1.4%)."
+     "text": "Feedstock costs fell over the week: PTA futures -1.3% and MEG futures -1.6% in China, taking about 92 RMB to the raw-material cost of a tonne of PET (-1.4%)."
     },
     {
      "id": "pet_cn",
@@ -32,7 +44,7 @@
      "id": "pet_fea",
      "rule": "feedstock cost change measured from PTA and MEG futures",
      "action": "added as price data",
-     "text": "Feedstock costs fell over the week: PTA futures -1.4% and MEG futures -1.6% in China, taking about 97 RMB to the raw-material cost of a tonne of PET (-1.4%)."
+     "text": "Feedstock costs fell over the week: PTA futures -1.3% and MEG futures -1.6% in China, taking about 92 RMB to the raw-material cost of a tonne of PET (-1.4%)."
     },
     {
      "id": "pet_fea",
@@ -44,13 +56,7 @@
      "id": "wheat",
      "rule": "background not verified",
      "action": "removed",
-     "text": "Structural shifts in input costs and export logistics continue to shape the 2027 grain outlook."
-    },
-    {
-     "id": "wheat",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "European wheat prices FOB reflect regional supply dynamics independent of CBOT futures."
+     "text": "Supply outlooks and shifting trade policies remain key trends for 2027, requiring buyers to monitor logistics and geopolitical frictions closely."
     },
     {
      "id": "ojuice",
@@ -77,40 +83,40 @@
      "text": "Down 3.3% on the day, after a 4.3% jump on 29 December"
     },
     {
-     "id": "diesel",
-     "rule": "wrong direction: less supply pushes the price up",
-     "action": "relabelled down -> up",
-     "text": "West of Suez crude prices fell alongside declining gasoil refining cracks."
+     "id": "ojuice",
+     "rule": "summary replaced: no reliable cause for the move",
+     "action": "updated",
+     "text": "Down 3.3% on the day, after a 4.3% jump on 29 December"
     },
     {
      "id": "diesel",
      "rule": "not verified: only Quantum Commodity Intelligence (needs a tier-1 source or two different outlets)",
      "action": "set aside as unconfirmed",
-     "text": "West of Suez crude prices fell alongside declining gasoil refining cracks."
+     "text": "WTI crude prices fell despite geopolitical supply disruptions."
+    },
+    {
+     "id": "diesel",
+     "rule": "not verified: only Quantum Commodity Intelligence (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Dated Brent prices fell and low-sulfur gasoil crack spreads slid to a six-month low."
     },
     {
      "id": "diesel",
      "rule": "background not verified",
      "action": "removed",
-     "text": "Despite recent weeks of declines, diesel prices experienced a volatile year with substantial cumulative gains, driven by tightening product markets."
+     "text": "Diesel prices rose significantly over the course of 2026, driven by tight distillate markets and managed reserves like the Northeast Home Heating Oil Reserve."
     },
     {
      "id": "diesel",
      "rule": "no news cause: part of a wider move in a closely linked market",
      "action": "added",
-     "text": "Part of a wider move: Brent fell 10.8% over a month too; the two move together (correlation 0.7). Main verified driver: API data showed US crude stocks up 8.5 million barrels in the week to 25 December, versus a forecast"
+     "text": "Part of a wider move: Brent fell 11.1% over a month too; the two move together (correlation 0.7). Main verified driver: API data showed US crude stocks up 8.5 million barrels in the week to 25 December, versus a forecast"
     },
     {
      "id": "diesel",
      "rule": "summary rewritten from the audited main cause",
      "action": "updated",
-     "text": "Part of a wider move: Brent fell 10.8% over a month too; the two move together (correlation 0.7). Main verified driver: API data showed US crude stocks up 8.5 million barrels in the week to 25 December, versus a forecast"
-    },
-    {
-     "id": "gbpusd",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "UK house prices posted their first annual decline since 2024, signaling cooling domestic economic momentum that could constrain future central bank policy."
+     "text": "Part of a wider move: Brent fell 11.1% over a month too; the two move together (correlation 0.7). Main verified driver: API data showed US crude stocks up 8.5 million barrels in the week to 25 December, versus a forecast"
     }
    ]
   },
