@@ -407,19 +407,19 @@
       "name": "rPET pellet · NW Europe",
       "grade": "Recycled PET, food-grade pellet",
       "region": "Northwest Europe",
-      "value": 1723,
-      "low": 1718,
-      "high": 1728,
+      "value": 1525,
+      "low": 1470,
+      "high": 1580,
       "dp": 0,
       "unit": "EUR/t",
       "currency": "EUR",
-      "date": "2026-06-30",
-      "period": "end Jun 2026",
-      "basis": "Food-grade pellets, delivered duty paid NW Europe (DDP NWE), midpoint of €1,718–1,728",
+      "date": "2026-10-30",
+      "period": "30 Oct 2026",
+      "basis": "Food-grade pellet, delivered NW Europe (del NWE), midpoint of €1,470–1,580",
       "historical": true,
-      "note": "Latest public rPET pellet figure: OPIS assessment at end-June 2026, as reported by post-consumer.eu. Current weekly rPET prices are behind paid services (OPIS, Argus, ICIS).",
-      "source": "OPIS via post-consumer.eu",
-      "url": "https://post-consumer.eu/what-is-rpet/"
+      "note": "Latest public rPET pellet figure: Argus Recycled Polymers assessment of 30 Oct 2026 (issue 26-44, public sample), up €10/t on the week; spot virgin PET was €1,320–1,380/t delivered. Argus method differs from the earlier OPIS series (end-June €1,718–1,728). Current weekly prices are behind paid services.",
+      "source": "Argus Recycled Polymers (public sample issue)",
+      "url": "https://view.argusmedia.com/rs/584-BUW-606/images/CHE-Report-Sample-Recycled-Polymers.pdf"
     },
     {
       "id": "rpet_eu_flake",
@@ -427,19 +427,19 @@
       "name": "rPET flake · NW Europe",
       "grade": "Recycled PET, colourless bottle flake",
       "region": "Northwest Europe",
-      "value": 1336,
-      "low": 1331,
-      "high": 1341,
+      "value": 1080,
+      "low": 1040,
+      "high": 1120,
       "dp": 0,
       "unit": "EUR/t",
       "currency": "EUR",
-      "date": "2026-06-30",
-      "period": "end Jun 2026",
-      "basis": "Colourless flakes, delivered duty paid NW Europe (DDP NWE), midpoint of €1,331–1,341",
+      "date": "2026-10-30",
+      "period": "30 Oct 2026",
+      "basis": "Colourless bottle flake, delivered NW Europe (del NWE), midpoint of €1,040–1,120",
       "historical": true,
-      "note": "Latest public rPET flake figure: OPIS assessment at end-June 2026, as reported by post-consumer.eu.",
-      "source": "OPIS via post-consumer.eu",
-      "url": "https://post-consumer.eu/what-is-rpet/"
+      "note": "Latest public rPET flake figure: Argus Recycled Polymers assessment of 30 Oct 2026 (issue 26-44, public sample), down €20/t on the week. Argus method differs from the earlier OPIS series (end-June €1,331–1,341).",
+      "source": "Argus Recycled Polymers (public sample issue)",
+      "url": "https://view.argusmedia.com/rs/584-BUW-606/images/CHE-Report-Sample-Recycled-Polymers.pdf"
     }
   ],
   "news": [
@@ -636,6 +636,21 @@
           "q": "\"Pointe-Noire\" port OR SNPC OR CORAF OR pétrole 2027",
           "hl": "fr",
           "gl": "CG"
+        },
+        {
+          "q": "(site:tribune-eco.cg OR site:finances.gouv.cg OR site:adiac-congo.com) \"Conseil des ministres\" OR \"loi de finances\" OR SNPC OR BEAC",
+          "hl": "fr",
+          "gl": "CG"
+        },
+        {
+          "q": "\"Congo-Brazzaville\" OR Brazzaville (site:agenceecofin.com OR site:financialafrik.com OR site:tribune-eco.cg) économie OR pétrole OR gaz",
+          "hl": "fr",
+          "gl": "CG"
+        },
+        {
+          "q": "Congo Brazzaville Nkossa OR \"Trident Energy\" OR \"Mongo Mpoukou\" OR TotalEnergies OR Eni gaz OR pétrole",
+          "hl": "fr",
+          "gl": "FR"
         }
       ]
     },
@@ -819,6 +834,21 @@
         },
         {
           "q": "(site:businessday.co.za OR site:theedgemalaysia.com OR site:zawya.com) oil OR dollar OR gold OR markets",
+          "hl": "en",
+          "gl": "GB"
+        },
+        {
+          "q": "(site:wsj.com OR site:ft.com OR site:bloomberg.com) \"Fed minutes\" OR \"dollar\" OR \"Treasury yields\" OR \"oil prices\"",
+          "hl": "en",
+          "gl": "US"
+        },
+        {
+          "q": "(site:energynow.ca OR site:oilprice.com OR site:euronext.com) \"oil prices\" OR Brent OR \"crude inventories\"",
+          "hl": "en",
+          "gl": "US"
+        },
+        {
+          "q": "(site:brecorder.com OR site:investing.com) Reuters \"oil prices\" OR \"gold prices\" OR \"dollar\" today",
           "hl": "en",
           "gl": "GB"
         }
@@ -1325,6 +1355,19 @@
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm"
     },
     {
+      "date": "2027-01-28",
+      "time": "08:30",
+      "tz": "ET (14:30 Brazzaville)",
+      "status": "confirmed",
+      "institution": "US Bureau of Economic Analysis",
+      "country": "United States",
+      "en": "US GDP for Q4 2026 (advance estimate) and December PCE inflation, the Fed's preferred price gauge: hot figures would support more hikes and a firmer dollar against the franc",
+      "fr": "PIB américain du 4e trimestre 2026 (estimation avancée) et inflation PCE de décembre, l'indicateur préféré de la Fed : des chiffres élevés soutiendraient de nouvelles hausses et un dollar plus ferme face au franc",
+      "ar": "الناتج المحلي الأمريكي للربع الرابع 2026 (التقدير الأولي) وتضخم نفقات الاستهلاك الشخصي لديسمبر، المقياس المفضل للاحتياطي الفيدرالي: أرقام مرتفعة تدعم مزيداً من رفع الفائدة ودولاراً أقوى أمام الفرنك",
+      "source": "BEA 2027 release schedule",
+      "url": "https://bea.gov/news/schedule/next-year"
+    },
+    {
       "date": "2027-02-04",
       "time": "14:15",
       "tz": "CET (14:15 Brazzaville)",
@@ -1338,6 +1381,32 @@
       "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr260630~9f54a0a4fb.en.html"
     },
     {
+      "date": "2027-02-05",
+      "time": "08:30",
+      "tz": "ET (14:30 Brazzaville)",
+      "status": "confirmed",
+      "institution": "US Bureau of Labor Statistics",
+      "country": "United States",
+      "en": "US jobs report (Employment Situation) for January 2027: the first labour figure after the Fed's 27 January decision",
+      "fr": "Rapport sur l'emploi américain (Employment Situation) de janvier 2027 : le premier chiffre de l'emploi après la décision de la Fed du 27 janvier",
+      "ar": "تقرير الوظائف الأمريكي لشهر يناير 2027: أول بيانات للتوظيف بعد قرار الاحتياطي الفيدرالي في 27 يناير",
+      "source": "BLS release schedule, February 2027",
+      "url": "https://www.bls.gov/schedule/2027/02_sched_list.htm"
+    },
+    {
+      "date": "2027-02-11",
+      "time": "08:30",
+      "tz": "ET (14:30 Brazzaville)",
+      "status": "confirmed",
+      "institution": "US Bureau of Labor Statistics",
+      "country": "United States",
+      "en": "US consumer prices (CPI) for January 2027: a high figure would back further Fed hikes and a firmer dollar against the franc",
+      "fr": "Prix à la consommation américains (IPC) de janvier 2027 : un chiffre élevé appuierait de nouvelles hausses de la Fed et un dollar plus ferme face au franc",
+      "ar": "أسعار المستهلك الأمريكية لشهر يناير 2027: رقم مرتفع يدعم مزيداً من رفع الفائدة ودولاراً أقوى أمام الفرنك",
+      "source": "BLS release schedule, February 2027",
+      "url": "https://www.bls.gov/schedule/2027/02_sched_list.htm"
+    },
+    {
       "date": "2027-06-06",
       "time": null,
       "tz": null,
@@ -1349,6 +1418,19 @@
       "ar": "الاجتماع الوزاري الـ43 لأوبك وخارجها: قرار مستويات الإنتاج لعام 2027 (أو قبل ذلك إذا سمحت ظروف السوق)",
       "source": "OPEC press release, 29 November 2026",
       "url": "https://opec.org/pr-detail/2063628-29-november-2026.html"
+    },
+    {
+      "date": null,
+      "time": null,
+      "tz": null,
+      "status": "expected",
+      "institution": "BEAC — Monetary Policy Committee (CPM)",
+      "country": "CEMAC",
+      "en": "First BEAC policy committee of 2027: the CPM adopted its 2027 calendar on 14 Dec 2026 but has not published the dates; it will review the 4.50% TIAO",
+      "fr": "Premier Comité de politique monétaire de la BEAC en 2027 : le CPM a arrêté son calendrier 2027 le 14 décembre 2026 sans en publier les dates ; il réexaminera le TIAO de 4,50 %",
+      "ar": "أول اجتماع للجنة السياسة النقدية لبنك دول وسط أفريقيا في 2027: اعتمدت اللجنة جدول 2027 في 14 ديسمبر 2026 دون نشر المواعيد؛ وستراجع سعر الفائدة الرئيسي البالغ 4.50%",
+      "source": "Tribune Eco (15 Dec 2026), quoting the BEAC press release",
+      "url": "https://www.tribune-eco.cg/cemac-indicateurs-au-vert-la-beac-maintient-son-taux-directeur-a-450/"
     }
   ],
   "reads": {
