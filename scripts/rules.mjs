@@ -63,7 +63,11 @@ export const FLUFF = /\b(time to (buy|sell)|prediction:|investment in [\w .&-]+ 
 export function staleYear(t) { const y = new Date().getUTCFullYear(), ys = (String(t).match(/\b(19|20)\d{2}\b/g) || []).map(Number); return ys.length > 0 && ys.every(v => v < y - 1); }
 export const BOILER = /\s*(Add Yahoo as a preferred source[^.]*\.?|Follow us on [^.]*\.|Subscribe to [^.]*newsletter[^.]*\.|Read more:?.*$|Click here[^.]*\.)\s*/gi;
 export const JUNK = /\b(stock price, news, quote|quote and history|interactive stock chart|play-by-play|box score|choose a nudge|nudge word|horoscope|recipe|starts new role|joins as|appointed (as )?(vice president|vp|director)|named (vice president|vp)|price prediction|stock forecast|price target|price today|live price|marketcap|tokenized|perpetuals?|binge|crime drama|tv series|apple tv|netflix|appoints|appointed|names .* as (chief|ceo|cfo|head)|trends explained|key terms explained|per share of|working capital per share|\| tag \||\btag\b \||racecards?|horse racing|should you buy|is it a buy|dividend stocks? picked|nba|nfl|knicks|lakers)\b/i;
+// A small local business, venue or event abroad is never news for Rayan, whatever section's keywords it matches
+// (e.g. a Montreal craft-beer pub in Beverages). Congo, Official and Lebanon keep their local stories.
+export const LOCAL_ABROAD = /\b(brasseries? artisanales?|microbrasseries?|broue-?pubs?|brewpubs?|craft (beer|brew\w*|distiller\w*)|taprooms?|pubs?|bistros?|restos?|restaurants?|food trucks?|bakery|boulangerie|corner shop|d[ée]panneur|family[- ]owned|mom-and-pop|local (shop|store|business|council|police|school)|city council|conseil municipal|county|comt[ée]|high school|lyc[ée]e|obituary|n[ée]crologie|wedding|mariage|festival|concert)\b/i;
 export function sectionOk(cat, text) {
+  if (!["congo", "official", "lebanon"].includes(cat) && LOCAL_ABROAD.test(text)) return false;
   const s = SECTION[cat]; if (!s) return true;
   return s.must.test(text) && !s.exclude.test(text);
 }

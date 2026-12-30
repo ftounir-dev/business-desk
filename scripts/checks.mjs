@@ -26,6 +26,10 @@ ok(assetHeadlineOk("brent", "Oil shipped through Hormuz falls as Iranian strikes
 ok(!assetHeadlineOk("silver", "Team wins silver medal at African Games", "worldwide"), "silver medal is not silver");
 
 /* 2. News sections */
+ok(!sectionOk("bev", "Le Saint-Bock frôle la faillite, le Vermont encaisse, « Achetons canadien » se bute au prix"), "Beverages: a Montreal craft-beer pub is not news");
+ok(!sectionOk("worldwide", "Montreal restaurant closes after 40 years"), "Any section: a local business abroad is not news");
+ok(sectionOk("bev", "Heineken cuts 2027 outlook as beer volumes fall"), "Beverages: a major brewer stays");
+ok(sectionOk("congo", "Brazzaville : un restaurant ouvre au centre-ville"), "Congo keeps its local stories");
 ok(!sectionOk("bev", "Pakistan Weekly Inflation Falls 0.65% as Tomato Prices Drop 30%"), "Beverages: Pakistani inflation / tomato prices excluded");
 ok(!sectionOk("bev", "Sugar prices soar across India, reaching near seventy rupees in major cities"), "Beverages: Indian retail sugar prices excluded");
 ok(!sectionOk("bev", "Petrol, sugar, rice prices fall in Kabul"), "Beverages: Kabul retail prices excluded");

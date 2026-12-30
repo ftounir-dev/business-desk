@@ -2409,6 +2409,8 @@ html.nrd-open{overflow:hidden}
 .ln-f label{display:flex;flex-direction:column;gap:6px;font-size:.78rem;font-weight:600;color:var(--muted)}
 .ln-f input,.ln-f select{font:inherit;font-size:1rem;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text)}
 .ln-f .ln-save{align-self:stretch;min-height:44px}
+.nrd-nr{font:inherit;font-size:.9rem;font-weight:700;padding:12px 18px;border-radius:999px;min-height:46px;background:none;color:var(--muted,#888);border:1px solid var(--line);cursor:pointer}.nrd-nr:disabled{opacity:.5}.nrd-nrq{margin-top:10px;font-size:.88rem;color:var(--muted,#888)}.nrd-nrq p{margin:0 0 8px}.nrd-ms{font:inherit;font-size:.88rem;font-weight:700;padding:10px 16px;border-radius:999px;background:var(--surface);color:var(--text);border:1px solid var(--line);cursor:pointer}
+.mute-rs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:18px 16px 4px;font-size:.82rem;color:var(--muted,#888);text-align:center}.mute-rs button{font:inherit;font-size:.82rem;font-weight:700;background:none;border:1px solid var(--line);color:var(--text);border-radius:999px;padding:8px 14px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -2616,11 +2618,14 @@ function geoHas(t,iso){geoInit();t=String(t||"").toLowerCase();return Object.ent
 function geoOf(x,c){const def={lebanon:"LB",congo:"CG"}[c],tt=(x.t&&x.t.en)||x.title;if(def&&geoHas(tt,def))return def;return geoFind((x.t&&x.t.en)||x.title)||geoFind(x.title)||geoFind(x.gist||String(x.detail||"").slice(0,300))||({lebanon:"LB",congo:"CG",cemac:"cemac"}[c])||"world";}
 const geoName=g=>{const i=lang==="fr"?1:lang==="ar"?2:0;if(GEO_REGN[g])return GEO_REGN[g][i];try{return new Intl.DisplayNames([lang],{type:"region"}).of(g);}catch(e){return g;}};
 const coverOf=g=>"assets/covers/"+g+".webp";
+// "Not relevant": a story the reader hides never shows again; hiding its source mutes that outlet everywhere
+const MUTE={get(){return store.get("mute",{t:[],s:[]});},hid(x){const m=this.get(),t=String((x&&x.title)||"").toLowerCase().slice(0,60),s=String((x&&x.source)||"").toLowerCase().trim();return(!!s&&m.s.includes(s))||m.t.includes(t)||m.t.includes(String((x&&x.url)||""));},
+  add(kind,v){const m=this.get();if(!m[kind].includes(v)){m[kind].push(v);if(m[kind].length>300)m[kind].shift();store.set("mute",m);}}};
 function renderSixty(){
   const FLUFF=/\b(time to (buy|sell)|prediction:|investment in [\w .&-]+ (made )?today|worth this much|if you invested|could make you|here'?s what i think|what i think it'?s worth|could (rise|soar|jump|surge|double) \d|beat the s&p|is it a buy|should you buy|stocks? to buy|millionaire|(\d+|three|two|five) reasons why|playoffs?|touchdown|quarterback|head coach|tupelo|varsity|defen[cs]e (led|held)|season opener)\b/i;
   const yy=new Date().getFullYear(),old=t=>{const ys=(String(t).match(/\b(19|20)\d{2}\b/g)||[]).map(Number);return ys.length>0&&ys.every(v=>v<yy-1);};
   const junk=h=>FLUFF.test(h.title||"")||old(h.title||"")||/https?:\/\//.test(h.title||"")||/^(facebook|instagram|tiktok|x\.com)$/i.test(String(h.source||"").trim());
-  const fr=lang==="fr",ar=lang==="ar",L=(e,f,a)=>ar?a:fr?f:e,items=(B.summary[lang]||B.summary.en||[]).filter(x=>!junk(x)),n=items.length;
+  const fr=lang==="fr",ar=lang==="ar",L=(e,f,a)=>ar?a:fr?f:e,items=(B.summary[lang]||B.summary.en||[]).filter(x=>!junk(x)&&!MUTE.hid(x)),n=items.length;
   const isR=x=>!!NX.read[nxId(x)],read=items.filter(isR).length;
   $("#sixty-h").innerHTML=`${L("The news","L'actualité","الأخبار")}`;
   $("#sixty-sub").textContent="";$("#bf-ring").innerHTML="";
@@ -2630,7 +2635,7 @@ function renderSixty(){
   const inEd=new Set(items.map(x=>tl(x.title))),edU=new Set(items.map(x=>x.url).filter(Boolean));
   const tkz=t=>new Set(String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(w=>w.length>3)),edT=items.map(x=>tkz(x.title));
   const inBrief=h=>edU.has(h.url)||[h.title,h.t&&h.t.en].some(t=>{const T=tkz(t);return T.size>=3&&edT.some(o=>{let c=0;for(const w of T)if(o.has(w))c++;return c/Math.min(T.size,o.size)>=0.6;});});   // a story already in the briefing is not repeated in the sections below
-  const more=[...(B.news||[])].filter(h=>!junk(h)&&(Date.now()-new Date(h.date))/36e5<=48&&(h.score==null||h.score>=1||h.cat==="lebanon"||h.cat==="congo"||h.official)&&!inEd.has(tl(h.title))&&!inEd.has(tl(h.t&&h.t.en))&&!inBrief(h)).sort((a,b)=>b.date.localeCompare(a.date));
+  const more=[...(B.news||[])].filter(h=>!junk(h)&&!MUTE.hid(h)&&(Date.now()-new Date(h.date))/36e5<=48&&(h.score==null||h.score>=1||h.cat==="lebanon"||h.cat==="congo"||h.official)&&!inEd.has(tl(h.title))&&!inEd.has(tl(h.t&&h.t.en))&&!inBrief(h)).sort((a,b)=>b.date.localeCompare(a.date));
   const isCG=h=>/\b(congo|congolais|congolaise|brazzaville|pointe[- ]noire|sassou|makosso|dolisie|oyo)\b/i.test(((h.title||"")+" "+((h.t&&h.t.en)||"")).normalize("NFD").replace(/[\u0300-\u036f]/g,""))&&!/\b(rdc|kinshasa|drc|democratic republic)\b/i.test(h.title||"");
   const adiac=h=>/adiac-congo|d[ée]p[êe]ches de brazzaville/i.test((h.source||"")+" "+(h.url||""));
   const otherCemac=h=>/\b(cameroun|cameroon|gabon|tchad|chad|centrafri|guinee equatoriale|equatorial guinea)\b/i.test(((h.title||"")+" "+((h.t&&h.t.en)||"")).normalize("NFD").replace(/[\u0300-\u036f]/g,""));
@@ -2683,7 +2688,9 @@ function renderSixty(){
     if(ml.length)html+=`<h4 class="nc-mh">${L("More headlines","Autres titres","عناوين أخرى")}</h4><div class="tc-more">${ml.slice(0,show).map(h=>`<a class="tm" href="${esc(h.url)}" target="_blank" rel="noopener" style="--cc:${catColor(moreOf(h))}"><span class="tm-k"><i></i>${esc(catLabel(moreOf(h)))} · ${esc(h.source)} · ${ago(h.date)} ${vb(h)}</span><b>${esc((lang!=="en"&&h.t&&h.t[lang])||h.title)}</b></a>`).join("")}
       ${ml.length>show?`<button type="button" class="tm-all" id="tm-all">${L("Show all","Tout afficher","عرض الكل")} (${ml.length-show})</button>`:""}</div>`; }
   if(read>=n)html+=`<div class="tc-done"><b>🎉 ${L("You're all caught up","Vous êtes à jour","أنت على اطلاع كامل")}</b><span>${L("Next edition around","Prochaine édition vers","العدد التالي حوالي")} ${edNext().toLocaleTimeString(loc(),{hour:"2-digit",minute:"2-digit"})}</span></div>`;
+  {const m=MUTE.get();if(m.t.length||m.s.length)html+=`<div class="mute-rs">${m.s.length?`<span>${L("Hidden sources:","Sources masquées :","مصادر مخفية:")} ${m.s.map(esc).join(", ")}</span>`:""}<button type="button" id="mute-undo">${L("Show hidden stories again","Réafficher les articles masqués","إظهار المقالات المخفية")}</button></div>`;}
   $("#sixty").innerHTML=html;
+  $("#mute-undo")?.addEventListener("click",()=>{store.set("mute",{t:[],s:[]});renderSixty();});
   $("#sixty").querySelectorAll("[data-tf]").forEach(b=>b.onclick=()=>{tcFilter=b.dataset.tf;renderSixty();});
   if($("#tm-all"))$("#tm-all").onclick=()=>{store.set("tc_more",true);renderSixty();};
   $("#sixty").querySelectorAll("[data-sh]").forEach(b=>b.onclick=async e=>{e.stopPropagation();const u=b.dataset.sh,t=b.dataset.st;
@@ -2693,7 +2700,7 @@ function renderSixty(){
   const readOne=k=>{const x=items[k];if(!x)return;NX.read[nxId(x)]=Date.now();store.set("nx_read",NX.read);const ed=edState();ed.seen[k]=1;if(Object.keys(ed.seen).length>=n){ed.done=true;const D=store.get("ed_days",{});D[dayKey(new Date())]=1;store.set("ed_days",D);}edSave(ed);};
   const sheet=k=>{const x=items[k];if(!x)return;readOne(k);
     const c=catOf(x),g=geoOf(x,c),mp=coverOf(g),img=x.img?esc(x.img):"";let v=document.getElementById("nrd");if(!v){v=document.createElement("div");v.id="nrd";document.body.appendChild(v);}
-    const close=fb=>{if(fb!==true)BK.done();v.classList.remove("on");H0.classList.remove("nrd-open");document.removeEventListener("keydown",kd);setTimeout(()=>{v.innerHTML="";},220);$("#sixty").querySelectorAll(`[data-tc="${k}"]`).forEach(b=>b.closest(".nb,.tc")?.classList.add("rd"));};
+    const close=fb=>{if(fb!==true)BK.done();if(v._redo){v._redo=false;setTimeout(()=>{try{renderSixty();}catch(e){}},240);}v.classList.remove("on");H0.classList.remove("nrd-open");document.removeEventListener("keydown",kd);setTimeout(()=>{v.innerHTML="";},220);$("#sixty").querySelectorAll(`[data-tc="${k}"]`).forEach(b=>b.closest(".nb,.tc")?.classList.add("rd"));};
     const kd=e=>{if(e.key==="Escape")close();else if(e.key==="ArrowRight"||e.key==="ArrowLeft"){const d=(e.key==="ArrowRight")!==(document.documentElement.dir==="rtl")?1:-1,j=k+d;if(items[j]){v.innerHTML="";document.removeEventListener("keydown",kd);sheet(j);}}};
     const H0=document.documentElement;
     v.innerHTML=`<div class="nrd-bg" data-x></div><article class="nrd-p" role="dialog" aria-modal="true" aria-label="${esc(x.title)}" style="--cc:${catColor(c)}">
@@ -2702,10 +2709,13 @@ function renderSixty(){
       <div class="nrd-tx">${meta(x,hot(x))}<h2>${esc(x.title)}</h2>${gist(x)&&gist(x)!==x.title?`<p class="nrd-g">${esc(gist(x))}</p>`:""}
         <p class="nrd-d">${esc(x.detail||"")}</p>
         ${x.impact?`<div class="nrd-w"><b>💡 ${L("Why it matters to you","Pourquoi c'est important pour vous","لماذا يهمك")}</b><p>${esc(String(x.impact).replace(/^\s*(?:impact[^:]{0,30}|الأثر|التأثير)\s*[:：]\s*/i,""))}</p></div>`:""}
-        <div class="nrd-a">${x.url?`<a class="nrd-src" href="${esc(x.url)}" target="_blank" rel="noopener">${L("Read the full article","Lire l'article complet","اقرأ المقال كاملاً")} ↗</a>`:""}<button type="button" class="nrd-sh">${L("Share","Partager","مشاركة")} ⤴</button></div>
+        <div class="nrd-a">${x.url?`<a class="nrd-src" href="${esc(x.url)}" target="_blank" rel="noopener">${L("Read the full article","Lire l'article complet","اقرأ المقال كاملاً")} ↗</a>`:""}<button type="button" class="nrd-sh">${L("Share","Partager","مشاركة")} ⤴</button><button type="button" class="nrd-nr">${L("Not relevant","Pas pertinent","غير مهم")}</button></div>
+        <div class="nrd-nrq" hidden><p>${L("Hidden. It won't show again.","Masqué. Il ne reviendra plus.","تم الإخفاء ولن يظهر مجدداً.")}</p>${x.source?`<button type="button" class="nrd-ms">${L("Also hide everything from","Masquer aussi tout ce qui vient de","إخفاء كل ما يأتي من")} ${esc(x.source)}</button>`:""}</div>
         <div class="nrd-nav">${items[k-1]?`<button type="button" data-j="${k-1}">‹ ${L("Previous","Précédent","السابق")}</button>`:"<span></span>"}${items[k+1]?`<button type="button" data-j="${k+1}">${L("Next","Suivant","التالي")} ›</button>`:""}</div></div></article>`;
     v.querySelectorAll("[data-x]").forEach(b=>b.onclick=close);
     v.querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>{document.removeEventListener("keydown",kd);$("#sixty").querySelectorAll(`[data-tc="${k}"]`).forEach(b=>b.closest(".nb,.tc")?.classList.add("rd"));sheet(+b.dataset.j);});
+    v.querySelector(".nrd-nr").onclick=()=>{MUTE.add("t",String(x.title||"").toLowerCase().slice(0,60));if(x.url)MUTE.add("t",x.url);v.querySelector(".nrd-nr").disabled=true;v.querySelector(".nrd-nrq").hidden=false;setTimeout(()=>{if(!v.querySelector(".nrd-ms"))close();},1600);v._redo=true;};
+    v.querySelector(".nrd-ms")?.addEventListener("click",()=>{MUTE.add("s",String(x.source||"").toLowerCase().trim());close();});
     v.querySelector(".nrd-sh").onclick=async()=>{try{if(navigator.share)await navigator.share({title:x.title,text:x.title,url:x.url});else{await navigator.clipboard.writeText(x.title+"\n"+(x.url||""));v.querySelector(".nrd-sh").textContent="✓";}}catch(e){}};
     // swipe down on the photo closes it
     let y0=null;const p=v.querySelector(".nrd-p");p.addEventListener("touchstart",e=>{y0=p.scrollTop<=0?e.touches[0].clientY:null;},{passive:true});p.addEventListener("touchend",e=>{if(y0!=null&&e.changedTouches[0].clientY-y0>110)close();y0=null;},{passive:true});
