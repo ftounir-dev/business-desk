@@ -2632,7 +2632,9 @@ function renderSixty(){
   const inBrief=h=>edU.has(h.url)||[h.title,h.t&&h.t.en].some(t=>{const T=tkz(t);return T.size>=3&&edT.some(o=>{let c=0;for(const w of T)if(o.has(w))c++;return c/Math.min(T.size,o.size)>=0.6;});});   // a story already in the briefing is not repeated in the sections below
   const more=[...(B.news||[])].filter(h=>!junk(h)&&(Date.now()-new Date(h.date))/36e5<=48&&(h.score==null||h.score>=1||h.cat==="lebanon"||h.cat==="congo"||h.official)&&!inEd.has(tl(h.title))&&!inEd.has(tl(h.t&&h.t.en))&&!inBrief(h)).sort((a,b)=>b.date.localeCompare(a.date));
   const isCG=h=>/\b(congo|congolais|congolaise|brazzaville|pointe[- ]noire|sassou|makosso|dolisie|oyo)\b/i.test(((h.title||"")+" "+((h.t&&h.t.en)||"")).normalize("NFD").replace(/[\u0300-\u036f]/g,""))&&!/\b(rdc|kinshasa|drc|democratic republic)\b/i.test(h.title||"");
-  const moreOf=h=>h.cat==="markets"?"worldwide":h.cat==="congo"&&!isCG(h)?"cemac":h.cat;   // Congo and CEMAC are two sections
+  const adiac=h=>/adiac-congo|d[ée]p[êe]ches de brazzaville/i.test((h.source||"")+" "+(h.url||""));
+  const otherCemac=h=>/\b(cameroun|cameroon|gabon|tchad|chad|centrafri|guinee equatoriale|equatorial guinea)\b/i.test(((h.title||"")+" "+((h.t&&h.t.en)||"")).normalize("NFD").replace(/[\u0300-\u036f]/g,""));
+  const moreOf=h=>h.cat==="markets"?"worldwide":h.cat==="congo"&&!isCG(h)&&!(adiac(h)&&!otherCemac(h))?"cemac":h.cat;   // a Dépêches de Brazzaville story is Congo unless it names another CEMAC country   // Congo and CEMAC are two sections
   const T_ORDER=["congo","lebanon","cemac","worldwide","official","africa","cfo","bev","tech","freight"],tOrd=c=>{const i=T_ORDER.indexOf(c);return i<0?99:i;};
   const cats=[...new Set([...items.map(catOf),...more.map(moreOf)])].sort((a,b)=>tOrd(a)-tOrd(b));   // Today: briefing, Congo, Lebanon, CEMAC, World, then the rest
   if(tcFilter!=="all"&&!cats.includes(tcFilter))tcFilter="all";
@@ -2673,7 +2675,7 @@ function renderSixty(){
       <span class="nh-tx"><span class="nh-k">${esc(h.source||"")} · ${agoS(h.date)} ${vb(h)}</span><b>${esc(ttl)}</b></span></a>`;};
   if(tcFilter==="all"){
     if(list.length)html+=`<section class="nd-sec nd-brief" style="--cc:#d9a441"><div class="nd-hd"><h4><span>⭐</span>${L("Today's briefing","Le briefing du jour","موجز اليوم")}<em>${list.length}</em></h4>${list.length>1?dkNav():""}</div><div class="nd-row" tabindex="0">${list.map(bcard).join("")}</div></section>`;
-    const secs=cats.map(c=>[c,moreU.filter(h=>moreOf(h)===c).slice(0,15)]).filter(([,l])=>l.length);
+    const secs=cats.map(c=>[c,moreU.filter(h=>moreOf(h)===c).sort((a,b)=>c==="congo"?adiac(b)-adiac(a):0).slice(0,15)]).filter(([,l])=>l.length);
     html+=secs.map(([c,l])=>`<section class="nd-sec" style="--cc:${catColor(c)}"><div class="nd-hd"><h4><span>${em(c)}</span>${esc(c==="congo"?L("Congo","Congo","الكونغو"):catLabel(c))}<em>${l.length}</em></h4>${l.length>1?dkNav():""}</div><div class="nd-row" tabindex="0">${l.map((h,ix)=>hcard(h,ix)).join("")}</div></section>`).join("");
   } else html+=(top?card(top,true):"")+(rest.length?`<div class="nc-grid">${rest.map(o=>card(o,false)).join("")}</div>`:"");
   if(tcFilter!=="all"){ const ml=moreU.filter(h=>moreOf(h)===tcFilter), show=store.get("tc_more",false)?ml.length:Math.min(ml.length,12);

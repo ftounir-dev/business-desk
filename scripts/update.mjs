@@ -309,24 +309,44 @@ function importance(h) {
   s -= Math.min(1.5, Math.max(0, ageH - 12) / 24);       // fresher is better, gently
   return Math.round(Math.max(0, Math.min(5, s)) * 10) / 10;
 }
+// Les Dépêches de Brazzaville (adiac-congo.com) is Rayan's reference for Congo: its whole feed is read (sport and culture aside)
+// and its stories lead the Congo section.
+let ADIAC_MEMO = null;
+const isAdiac = h => /adiac-congo|d[ée]p[êe]ches de brazzaville/i.test((h.source || "") + " " + (h.url || ""));
+function adiacNews() { return ADIAC_MEMO ||= (async () => {
+  const out = [];
+  for (const u of ["https://www.adiac-congo.com/rss.xml", "https://www.adiac-congo.com/feed"]) {
+    try {
+      const xml = await get(u, "xml"); const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(m => m[1]);
+      if (!items.length) continue;
+      for (const b of items.slice(0, 30)) { const title = cleanTitle(tag(b, "title"), "Les Dépêches de Brazzaville"), date = new Date(tag(b, "pubDate") || Date.now()).toISOString();
+        if (title && !KEY_DOWN.test(title)) out.push({ cat: "congo", lang: "fr", title, source: "Les Dépêches de Brazzaville", url: tag(b, "link"), date, adiac: true }); }
+      log.push(`adiac: ${items.length} items, ${out.length} kept from ${u}`); return out;
+    } catch (e) { /* try the next address */ }
+  }
+  log.push("adiac: no readable feed"); return out;
+})(); }
 async function news(n) {
   const all = [];
   for (const q of n.queries) {
     try { all.push(...await newsQuery(n.cat, q)); } catch (e) { log.push(`news ${n.cat} (${q.hl}): ${e.message}`); }
   }
+  if (n.cat === "congo") { try { all.push(...await adiacNews()); } catch (e) { log.push("adiac: " + e.message); } }
   if (n.cat === "congo" || n.cat === "official") { for (const oc of ["congo", "cemac"]) { try { all.push(...(await officialNews(oc)).map(h => ({ ...h, cat: n.cat }))); } catch (e) { log.push("official: " + e.message); } } }
   const strict = !!SECTION[n.cat];
   const fresh = all.filter(h => !JUNK.test(h.title || "") && !FLUFF.test(h.title || "") && !staleYear(h.title || "") && !/https?:\/\//i.test(h.title || "") && !/^facebook$|^instagram$|^x\.com$|^tiktok$/i.test(String(h.source || "").trim()) && !isJunkSource(h.source) && !/\+\w+\+/.test(h.title || "") && !/\bundefined\b/i.test(h.title || "") && String(h.title || "").trim().split(/\s+/).length >= 5 && (Date.now() - new Date(h.date)) / 36e5 <= (h.official ? 24 * 7 : ["lebanon", "bev", "cfo", "freight"].includes(n.cat) ? 96 : n.cat === "official" ? 24 * 7 : 48) && !isDRC(h.title + " " + (h.desc || "")));   // official notices stay a week   // nothing older than 48 hours; no DRC news
-  const rel = strict ? fresh.filter(h => sectionOk(n.cat, h.title) || (h.official && /Ministère des Finances|Impôts|BEAC|Dépêches/.test(h.source) && sectionOk(n.cat, "Congo " + h.title))) : fresh;   // v37: on-topic only; an official Congolese source counts as Congo news even when its title omits "Congo" (Beverages & packaging, CFO & treasury)
+  const rel = strict ? fresh.filter(h => sectionOk(n.cat, h.title) || (n.cat === "congo" && isAdiac(h)) || (h.official && /Ministère des Finances|Impôts|BEAC|Dépêches/.test(h.source) && sectionOk(n.cat, "Congo " + h.title))) : fresh;   // v37: on-topic only; an official Congolese source counts as Congo news even when its title omits "Congo" (Beverages & packaging, CFO & treasury)
   if (strict) log.push(`${n.cat}: ${rel.length}/${all.length} on topic`);
   if (strict && !rel.length) log.push(`${n.cat} sample: ${all.slice(0, 3).map(h => Math.round((Date.now() - new Date(h.date)) / 36e5) + "h " + (h.title || "").slice(0, 60)).join(" | ")}`);
   if (n.cat === "congo") log.push(`official: ${all.filter(h => h.official).length} found, ${rel.filter(h => h.official).length} recent; e.g. ${all.filter(h => h.official).slice(0, 3).map(h => h.date.slice(0, 10) + " " + h.title.slice(0, 50)).join(" | ")}`);
-  rel.forEach(h => h.score = h.official ? Math.min(5, Math.max(4, importance(h) + 2)) : importance(h));   // official and regulatory notices lead
+  rel.forEach(h => h.score = h.official ? Math.min(5, Math.max(4, importance(h) + 2)) : importance(h));
+  if (n.cat === "congo") rel.forEach(h => { if (isAdiac(h) && !h.official) h.score = Math.min(5, Math.max(3, h.score + 1.5)); });   // Les Dépêches de Brazzaville first   // official and regulatory notices lead
   const keep = rel.filter(h => h.score >= 1.5);                 // drop the filler when there is enough real news
   const pool = strict ? (keep.length >= 3 ? keep : rel) : keep.length >= 3 ? keep : rel.filter(h => h.score >= 1);   // filler (score under 1) never pads a section   // strict sections: fewer stories rather than off-topic ones
   const sorted = pool.sort((a, b) => b.score - a.score || b.date.localeCompare(a.date));
   const off = sorted.filter(h => h.official).slice(0, 3);          // up to 3 official notices always make the section
-  return [...off, ...sorted.filter(h => !off.includes(h))].slice(0, cfg.news_per_category);
+  const adi = n.cat === "congo" ? sorted.filter(h => !off.includes(h) && isAdiac(h)).slice(0, 6) : [];   // up to 6 stories of Les Dépêches de Brazzaville
+  return [...off, ...adi, ...sorted.filter(h => !off.includes(h) && !adi.includes(h))].slice(0, cfg.news_per_category + adi.length);
 }
 
 /* ---------- Summary: AI if a key is set, rules otherwise ---------- */
@@ -837,7 +857,7 @@ let moved = 0;
 for (const h of headlines) {
   const tx = txtOf(h), drc = /\b(rdc|drc|kinshasa|démocratique|democratic)\b/i.test(tx) && !/brazzaville|cemac|cémac|beac/i.test(tx);
   const cem = CEMAC_RE.test(tx) && !drc, oth = OTHER_AFR_RE.test(tx) || drc;
-  if (h.cat === "congo" && !cem && !(h.official && /Ministère des Finances|Impôts|Dépêches|adiac/i.test(h.source + " " + (h.url || "")))) { h.cat = "africa"; moved++; }   // official Congolese sources stay in Congo   // not about Congo or CEMAC: file under Africa
+  if (h.cat === "congo" && !cem && !((h.official || h.adiac) && /Ministère des Finances|Impôts|Dépêches|adiac/i.test(h.source + " " + (h.url || "")) && !oth)) { h.cat = "africa"; moved++; }   // official Congolese sources stay in Congo   // not about Congo or CEMAC: file under Africa
   else if (h.cat === "africa" && cem && !oth) { h.cat = "congo"; moved++; }
 }
 const toks = h => { const w = words((h.t && h.t.en) || h.title); return { set: new Set(w), nums: new Set(w.filter(x => /\d/.test(x))) }; };
