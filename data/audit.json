@@ -1,6 +1,120 @@
 {
  "runs": [
   {
+   "at": "2026-12-30T15:12:30.654Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "soyoil",
+     "rule": "summary says steady while the price moved",
+     "action": "replaced",
+     "text": "Soybean oil held relatively steady on the day but faced pressure over the quarter from falling crude oil markets."
+    },
+    {
+     "id": "soyoil",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Crude oil market pressure weighs directly on soybean oil prices."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs fell over the week: PTA futures -1.4% and MEG futures -1.6% in China, taking about 97 RMB to the raw-material cost of a tonne of PET (-1.4%)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned and US crude stocks rose; Zhengzhou February PET then fell 1.77% to 7,750 yuan/t on 24 December."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs fell over the week: PTA futures -1.4% and MEG futures -1.6% in China, taking about 97 RMB to the raw-material cost of a tonne of PET (-1.4%)."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned for now; US crude stocks rose 828,000 barrels and the dollar held near a 21-month high."
+    },
+    {
+     "id": "wheat",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Structural shifts in input costs and export logistics continue to shape the 2027 grain outlook."
+    },
+    {
+     "id": "wheat",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "European wheat prices FOB reflect regional supply dynamics independent of CBOT futures."
+    },
+    {
+     "id": "ojuice",
+     "rule": "sources are older than the move (over 7 days)",
+     "action": "moved to background",
+     "text": "Fundecitrus also raised expected fruit losses to 36.5% as greening, leprosis and canker spread, and its forecast is still almost 9% below last season's 292.94 million boxes."
+    },
+    {
+     "id": "ojuice",
+     "rule": "sources are older than the move (over 7 days)",
+     "action": "moved to background",
+     "text": "USDA's first 2026/27 forecast put Florida's orange crop at 10 million boxes, down 23% from last season's roughly 13 million, after freezes in the 2025 winter."
+    },
+    {
+     "id": "ojuice",
+     "rule": "sources are older than the move (over 7 days)",
+     "action": "moved to background",
+     "text": "On 10 December Fundecitrus raised Brazil's 2026/27 orange forecast to 267.45 million boxes, up 1.6% from September and 4.8% from May, because rain far above average (142% above in September) made fruit heavier."
+    },
+    {
+     "id": "ojuice",
+     "rule": "no cause confirmed by reliable sources",
+     "action": "flagged",
+     "text": "Down 3.3% on the day, after a 4.3% jump on 29 December"
+    },
+    {
+     "id": "diesel",
+     "rule": "wrong direction: less supply pushes the price up",
+     "action": "relabelled down -> up",
+     "text": "West of Suez crude prices fell alongside declining gasoil refining cracks."
+    },
+    {
+     "id": "diesel",
+     "rule": "not verified: only Quantum Commodity Intelligence (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "West of Suez crude prices fell alongside declining gasoil refining cracks."
+    },
+    {
+     "id": "diesel",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Despite recent weeks of declines, diesel prices experienced a volatile year with substantial cumulative gains, driven by tightening product markets."
+    },
+    {
+     "id": "diesel",
+     "rule": "no news cause: part of a wider move in a closely linked market",
+     "action": "added",
+     "text": "Part of a wider move: Brent fell 10.8% over a month too; the two move together (correlation 0.7). Main verified driver: API data showed US crude stocks up 8.5 million barrels in the week to 25 December, versus a forecast"
+    },
+    {
+     "id": "diesel",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Part of a wider move: Brent fell 10.8% over a month too; the two move together (correlation 0.7). Main verified driver: API data showed US crude stocks up 8.5 million barrels in the week to 25 December, versus a forecast"
+    },
+    {
+     "id": "gbpusd",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "UK house prices posted their first annual decline since 2024, signaling cooling domestic economic momentum that could constrain future central bank policy."
+    }
+   ]
+  },
+  {
    "at": "2026-12-30T13:02:12.438Z",
    "mode": "rules",
    "findings": [
@@ -4656,30 +4770,6 @@
   },
   {
    "at": "2026-12-26T04:00:21.719Z",
-   "mode": "rules",
-   "findings": [
-    {
-     "id": "usdxaf",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Forecasters have pushed back their calls for dollar weakness into 2027 as the U.S. currency proved more resilient than expected."
-    },
-    {
-     "id": "sunoil",
-     "rule": "finance advice relies on an FX move that is not happening (EUR/USD -2.6% in a month)",
-     "action": "clause removed",
-     "text": "Reflect declining sunoil trends in Q1 costings; use EUR strength to optimize import invoice settlements."
-    },
-    {
-     "id": "pet_cn",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A small move (-1.5%): no market-moving news was reported for this period."
-    }
-   ]
-  },
-  {
-   "at": "2026-12-26T04:00:12.809Z",
    "mode": "rules",
    "findings": [
     {
