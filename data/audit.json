@@ -1,6 +1,120 @@
 {
  "runs": [
   {
+   "at": "2026-12-30T18:18:54.395Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "pet_cn",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs fell over the week: PTA futures -1.3% and MEG futures -1.6% in China, taking about 92 RMB to the raw-material cost of a tonne of PET (-1.4%)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned and US crude stocks rose; Zhengzhou February PET then fell 1.77% to 7,750 yuan/t on 24 December."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs fell over the week: PTA futures -1.3% and MEG futures -1.6% in China, taking about 92 RMB to the raw-material cost of a tonne of PET (-1.4%)."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned for now; US crude stocks rose 828,000 barrels and the dollar held near a 21-month high."
+    },
+    {
+     "id": "meg_cn",
+     "rule": "the analyst view only says there is no trigger",
+     "action": "not used",
+     "text": "The strong monthly gain lacks a specific breaking news trigger in the current source headlines, pointing to underlying technical strength or tightening regional blends. Buyers should monitor ethylene supply chains closel"
+    },
+    {
+     "id": "wheat",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Crop market volatility remains high, with ongoing Black Sea shipping disruptions clashing against overall improved supply forecasts."
+    },
+    {
+     "id": "maize",
+     "rule": "sources are older than the move (over 100 days)",
+     "action": "moved to background",
+     "text": "Chicago grain futures fell on an oil retreat and improved weather outlooks."
+    },
+    {
+     "id": "maize",
+     "rule": "not verified: only Farm Progress (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Corn sank near a six-month low after the USDA slashed export projections."
+    },
+    {
+     "id": "maize",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Despite global futures weakness, specific regional demand remains active, such as feed demand from Tunisia supporting local physical prices."
+    },
+    {
+     "id": "maize",
+     "rule": "no news cause: part of a wider move in a closely linked market",
+     "action": "added",
+     "text": "Part of a wider move: Wheat (CBOT) fell 18.8% over 3 months too; the two move together (correlation 0.67). Main verified driver: Plentiful global supply and a strong dollar pushed Chicago wheat toward a 10-month low on 1"
+    },
+    {
+     "id": "maize",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Part of a wider move: Wheat (CBOT) fell 18.8% over 3 months too; the two move together (correlation 0.67). Main verified driver: Plentiful global supply and a strong dollar pushed Chicago wheat toward a 10-month low on 1"
+    },
+    {
+     "id": "coffee",
+     "rule": "not verified: only no source (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Arabica coffee turned lower on ample inventories."
+    },
+    {
+     "id": "coffee",
+     "rule": "sources are older than the move (over 7 days)",
+     "action": "moved to background",
+     "text": "Arabica prices surged sharply due to buying by speculators and short-covering."
+    },
+    {
+     "id": "coffee",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Commodity index rebalancing events provided underlying support for coffee prices toward year-end."
+    },
+    {
+     "id": "coffee",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: +0.0% is inside this market's usual range of about ±2.0% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "ojuice",
+     "rule": "not verified: only Howl.Link (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Soft commodity futures faced general selling pressure and sector-wide declines toward year-end."
+    },
+    {
+     "id": "ojuice",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: -4.0% is inside this market's usual range of about ±9.2% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "gbpusd",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "UK retail sector shows strain with retailer Poundstretcher entering administration, reflecting domestic consumer caution."
+    }
+   ]
+  },
+  {
    "at": "2026-12-30T16:33:55.578Z",
    "mode": "rules",
    "findings": [
@@ -4843,60 +4957,6 @@
      "rule": "not verified: only no source (needs a tier-1 source or two different outlets)",
      "action": "set aside as unconfirmed",
      "text": "Spot prices fell amid seasonal demand weakness as year-end buying slowed down."
-    }
-   ]
-  },
-  {
-   "at": "2026-12-26T04:26:14.005Z",
-   "mode": "rules+ai",
-   "findings": [
-    {
-     "id": "eurusd",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Despite persistent European Central Bank rate hike possibilities, the euro remains constrained by strong U.S. yields and economic outperformance, though technical indicators suggest potential exhaustion for euro bears."
-    },
-    {
-     "id": "brent",
-     "rule": "causes pulling against the fall outweighed those behind it",
-     "action": "re-weighted 60/40",
-     "text": "Down 0.7% over the month, slipping from ~91 to 90.80 USD/bbl"
-    },
-    {
-     "id": "brent",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Markets digested a weaker demand outlook and rising U.S. crude stocks, putting downward pressure on prices."
-    },
-    {
-     "id": "silver",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Private equity exits in UK auto groups highlight shifts in industrial holdings, affecting underlying sentiment."
-    },
-    {
-     "id": "cocoa",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Chocolate makers report profits below forecasts due to pricey cocoa, squeezing manufacturer margins."
-    },
-    {
-     "id": "sunoil",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Rising palm and soybean oil prices have failed to support sunflower oil prices due to disconnected regional demand."
-    },
-    {
-     "id": "pet_cn",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A small move (-1.2%): no market-moving news was reported for this period."
-    },
-    {
-     "id": "pet_eu",
-     "rule": "not verified: only no source (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Spot prices fell as seasonal demand weakness reduced spot buying activity from converters."
     }
    ]
   }
