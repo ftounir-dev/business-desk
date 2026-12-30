@@ -1,20 +1,20 @@
 {
  "runs": [
   {
-   "at": "2026-12-30T15:49:32.402Z",
-   "mode": "rules+ai",
+   "at": "2026-12-30T16:15:01.448Z",
+   "mode": "rules",
    "findings": [
     {
      "id": "soyoil",
-     "rule": "not verified: only AgroLatam (needs a tier-1 source or two different outlets)",
+     "rule": "not verified: only Barchart.com (needs a tier-1 source or two different outlets)",
      "action": "set aside as unconfirmed",
-     "text": "Incremental Chinese buying interest in Chicago futures offset some dollar strength and provided a floor for prices."
+     "text": "Falling crude oil prices reduced the economic viability of using soybean oil for biodiesel, depressing overall demand."
     },
     {
      "id": "soyoil",
      "rule": "summary rewritten from the audited main cause",
      "action": "updated",
-     "text": "Cheaper crude oil and energy market pressures reduced the biofuel feedstock value of soybean oil."
+     "text": "A stronger US dollar made dollar-priced agricultural commodities more expensive for overseas buyers, curbing export demand."
     },
     {
      "id": "pet_cn",
@@ -41,58 +41,52 @@
      "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned for now; US crude stocks rose 828,000 barrels and the dollar held near a 21-month high."
     },
     {
-     "id": "maize",
-     "rule": "not verified: only CMB News (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Regional feed demand from buyers like Tunisia provided supportive cash market pricing."
+     "id": "meg_cn",
+     "rule": "the analyst view only says there is no trigger",
+     "action": "not used",
+     "text": "The one-month rise of 5.6% lacks specific headline attribution in the provided sources beyond market structure listings."
     },
     {
-     "id": "maize",
-     "rule": "not verified: only AgroLatam (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Chinese buying stepped in to offset dollar strength, supporting Chicago futures against broader commodity weakness."
-    },
-    {
-     "id": "maize",
+     "id": "wheat",
      "rule": "background not verified",
      "action": "removed",
-     "text": "Corn prices eased in Europe and on CBOT during late December sessions despite earlier Chinese demand support."
+     "text": "Analyst reports point to evolving weather and trade trends shaping grain output for 2027, requiring buyers to monitor inventory levels."
     },
     {
      "id": "maize",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A normal fluctuation: +0.8% is inside this market's usual range of about ±5.9% over this period, so no specific event is needed to explain it."
+     "rule": "sources are older than the move (over 40 days)",
+     "action": "moved to background",
+     "text": "Improved US weather outlooks and an oil market retreat caused occasional profit-taking and lower closes on European exchanges."
+    },
+    {
+     "id": "maize",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Chinese buying and regional feed demand from Tunisia supported Chicago futures, offsetting broader dollar strength."
     },
     {
      "id": "coffee",
      "rule": "wrong direction: more supply pushes the price down",
      "action": "relabelled up -> down",
-     "text": "Speculators increased net long positions, pushing arabica prices higher despite ample physical inventories."
-    },
-    {
-     "id": "coffee",
-     "rule": "not verified: only www.stonex.com (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Speculators increased net long positions, pushing arabica prices higher despite ample physical inventories."
+     "text": "A weaker Brazilian real late in the month caused coffee prices to fall as local farmers gained more incentive to export."
     },
     {
      "id": "coffee",
      "rule": "not verified: only Nasdaq (needs a tier-1 source or two different outlets)",
      "action": "set aside as unconfirmed",
-     "text": "Commodity index rebalancing forced passive funds to buy coffee contracts, driving up prices."
+     "text": "A weaker Brazilian real late in the month caused coffee prices to fall as local farmers gained more incentive to export."
     },
     {
      "id": "coffee",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Arabica coffee turned lower on ample inventories during parts of the month, showing underlying physical supply comfort."
+     "rule": "not verified: only www.stonex.com (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Sharp buying by speculators drove arabica prices higher earlier in the month."
     },
     {
      "id": "coffee",
      "rule": "move inside the usual range",
      "action": "explained as a normal fluctuation",
-     "text": "A normal fluctuation: +2.8% is inside this market's usual range of about ±9.2% over this period, so no specific event is needed to explain it."
+     "text": "A normal fluctuation: +3.0% is inside this market's usual range of about ±9.2% over this period, so no specific event is needed to explain it."
     },
     {
      "id": "ojuice",
@@ -126,33 +120,15 @@
     },
     {
      "id": "diesel",
-     "rule": "wrong direction: less supply pushes the price up",
-     "action": "relabelled down -> up",
-     "text": "Crude oil prices fell alongside declining low-sulfur gasoil refining cracks."
-    },
-    {
-     "id": "diesel",
-     "rule": "not verified: only Quantum Commodity Intelligence (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Crude oil prices fell alongside declining low-sulfur gasoil refining cracks."
-    },
-    {
-     "id": "diesel",
      "rule": "background not verified",
      "action": "removed",
-     "text": "Despite recent weekly declines, diesel experienced significant net inflation over the course of the year, rising about $1.50 per gallon."
+     "text": "Despite substantial net gains over the full course of 2026, current end-of-year product cracks are softening significantly west of Suez."
     },
     {
-     "id": "diesel",
-     "rule": "no news cause: part of a wider move in a closely linked market",
-     "action": "added",
-     "text": "Part of a wider move: Brent fell 9.5% over a week too; the two move together (correlation 0.7). Main verified driver: API data showed US crude stocks up 8.5 million barrels in the week to 25 December, versus a forecast 5"
-    },
-    {
-     "id": "diesel",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Part of a wider move: Brent fell 9.5% over a week too; the two move together (correlation 0.7). Main verified driver: API data showed US crude stocks up 8.5 million barrels in the week to 25 December, versus a forecast 5"
+     "id": "gbpusd",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Market focus remains heavily tied to Bank of England policy shifts, dictating sterling's medium-term yield appeal against the dollar and euro."
     }
    ]
   },
