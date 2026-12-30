@@ -265,7 +265,8 @@ if (gIds.length && left() > 90e3) {
 const sigOf = d => (d.points || []).map(p => p.text).join("|").slice(0, 3000);
 for (const id of ids) { const d = item(B, id).drivers, p = prev[id]; if (d && !d.explain && p && p.explain && (p.explain.sig === sigOf(d) || Date.now() - new Date(p.explain.at) < 12 * 36e5)) d.explain = p.explain; }
 const exIds = ids.filter(id => { const d = item(B, id).drivers; return d && (d.points || []).length && (!d.explain || (d.explain.sig !== sigOf(d) && Date.now() - new Date(d.explain.at) > 6 * 36e5) || Date.now() - new Date(d.explain.at) > 36 * 36e5); })
-  .sort((a, b) => Math.abs((item(B, b).hist || {}).m1 || 0) - Math.abs((item(B, a).hist || {}).m1 || 0)).slice(0, 8);
+  .sort((a, b) => { const P = ["sunoil", "palmoil", "sugar", "pet_cn", "brent", "eurusd", "usdxaf"], pa = P.indexOf(a), pb = P.indexOf(b);   // ITE's key costs first, then the biggest moves
+    return (pa < 0 ? 99 : pa) - (pb < 0 ? 99 : pb) || Math.abs((item(B, b).hist || {}).m1 || 0) - Math.abs((item(B, a).hist || {}).m1 || 0); }).slice(0, 8);
 for (const ch of exIds.reduce((a, id, i) => (i % 2 ? a[a.length - 1].push(id) : a.push([id]), a), [])) {
   if (left() < 200e3) break;   // leave time for the outlook and the translations
   try {
