@@ -1,6 +1,162 @@
 {
  "runs": [
   {
+   "at": "2026-12-30T15:49:32.402Z",
+   "mode": "rules+ai",
+   "findings": [
+    {
+     "id": "soyoil",
+     "rule": "not verified: only AgroLatam (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Incremental Chinese buying interest in Chicago futures offset some dollar strength and provided a floor for prices."
+    },
+    {
+     "id": "soyoil",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Cheaper crude oil and energy market pressures reduced the biofuel feedstock value of soybean oil."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs fell over the week: PTA futures -1.3% and MEG futures -1.6% in China, taking about 92 RMB to the raw-material cost of a tonne of PET (-1.4%)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned and US crude stocks rose; Zhengzhou February PET then fell 1.77% to 7,750 yuan/t on 24 December."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs fell over the week: PTA futures -1.3% and MEG futures -1.6% in China, taking about 92 RMB to the raw-material cost of a tonne of PET (-1.4%)."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned for now; US crude stocks rose 828,000 barrels and the dollar held near a 21-month high."
+    },
+    {
+     "id": "maize",
+     "rule": "not verified: only CMB News (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Regional feed demand from buyers like Tunisia provided supportive cash market pricing."
+    },
+    {
+     "id": "maize",
+     "rule": "not verified: only AgroLatam (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Chinese buying stepped in to offset dollar strength, supporting Chicago futures against broader commodity weakness."
+    },
+    {
+     "id": "maize",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Corn prices eased in Europe and on CBOT during late December sessions despite earlier Chinese demand support."
+    },
+    {
+     "id": "maize",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: +0.8% is inside this market's usual range of about ±5.9% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "coffee",
+     "rule": "wrong direction: more supply pushes the price down",
+     "action": "relabelled up -> down",
+     "text": "Speculators increased net long positions, pushing arabica prices higher despite ample physical inventories."
+    },
+    {
+     "id": "coffee",
+     "rule": "not verified: only www.stonex.com (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Speculators increased net long positions, pushing arabica prices higher despite ample physical inventories."
+    },
+    {
+     "id": "coffee",
+     "rule": "not verified: only Nasdaq (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Commodity index rebalancing forced passive funds to buy coffee contracts, driving up prices."
+    },
+    {
+     "id": "coffee",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Arabica coffee turned lower on ample inventories during parts of the month, showing underlying physical supply comfort."
+    },
+    {
+     "id": "coffee",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: +2.8% is inside this market's usual range of about ±9.2% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "ojuice",
+     "rule": "sources are older than the move (over 7 days)",
+     "action": "moved to background",
+     "text": "Fundecitrus also raised expected fruit losses to 36.5% as greening, leprosis and canker spread, and its forecast is still almost 9% below last season's 292.94 million boxes."
+    },
+    {
+     "id": "ojuice",
+     "rule": "sources are older than the move (over 7 days)",
+     "action": "moved to background",
+     "text": "USDA's first 2026/27 forecast put Florida's orange crop at 10 million boxes, down 23% from last season's roughly 13 million, after freezes in the 2025 winter."
+    },
+    {
+     "id": "ojuice",
+     "rule": "sources are older than the move (over 7 days)",
+     "action": "moved to background",
+     "text": "On 10 December Fundecitrus raised Brazil's 2026/27 orange forecast to 267.45 million boxes, up 1.6% from September and 4.8% from May, because rain far above average (142% above in September) made fruit heavier."
+    },
+    {
+     "id": "ojuice",
+     "rule": "no cause confirmed by reliable sources",
+     "action": "flagged",
+     "text": "Down 3.3% on the day, after a 4.3% jump on 29 December"
+    },
+    {
+     "id": "ojuice",
+     "rule": "summary replaced: no reliable cause for the move",
+     "action": "updated",
+     "text": "Down 3.3% on the day, after a 4.3% jump on 29 December"
+    },
+    {
+     "id": "diesel",
+     "rule": "wrong direction: less supply pushes the price up",
+     "action": "relabelled down -> up",
+     "text": "Crude oil prices fell alongside declining low-sulfur gasoil refining cracks."
+    },
+    {
+     "id": "diesel",
+     "rule": "not verified: only Quantum Commodity Intelligence (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Crude oil prices fell alongside declining low-sulfur gasoil refining cracks."
+    },
+    {
+     "id": "diesel",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Despite recent weekly declines, diesel experienced significant net inflation over the course of the year, rising about $1.50 per gallon."
+    },
+    {
+     "id": "diesel",
+     "rule": "no news cause: part of a wider move in a closely linked market",
+     "action": "added",
+     "text": "Part of a wider move: Brent fell 9.5% over a week too; the two move together (correlation 0.7). Main verified driver: API data showed US crude stocks up 8.5 million barrels in the week to 25 December, versus a forecast 5"
+    },
+    {
+     "id": "diesel",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Part of a wider move: Brent fell 9.5% over a week too; the two move together (correlation 0.7). Main verified driver: API data showed US crude stocks up 8.5 million barrels in the week to 25 December, versus a forecast 5"
+    }
+   ]
+  },
+  {
    "at": "2026-12-30T15:27:04.479Z",
    "mode": "rules",
    "findings": [
@@ -4771,30 +4927,6 @@
      "rule": "move inside the usual range",
      "action": "explained as a normal fluctuation",
      "text": "A small move (-1.2%): no market-moving news was reported for this period."
-    }
-   ]
-  },
-  {
-   "at": "2026-12-26T04:00:21.719Z",
-   "mode": "rules",
-   "findings": [
-    {
-     "id": "usdxaf",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Forecasters have pushed back their calls for dollar weakness into 2027 as the U.S. currency proved more resilient than expected."
-    },
-    {
-     "id": "sunoil",
-     "rule": "finance advice relies on an FX move that is not happening (EUR/USD -2.6% in a month)",
-     "action": "clause removed",
-     "text": "Reflect declining sunoil trends in Q1 costings; use EUR strength to optimize import invoice settlements."
-    },
-    {
-     "id": "pet_cn",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A small move (-1.5%): no market-moving news was reported for this period."
     }
    ]
   }
