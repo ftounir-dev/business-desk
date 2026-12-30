@@ -345,8 +345,9 @@ async function news(n) {
   const pool = strict ? (keep.length >= 3 ? keep : rel) : keep.length >= 3 ? keep : rel.filter(h => h.score >= 1);   // filler (score under 1) never pads a section   // strict sections: fewer stories rather than off-topic ones
   const sorted = pool.sort((a, b) => b.score - a.score || b.date.localeCompare(a.date));
   const off = sorted.filter(h => h.official).slice(0, 3);          // up to 3 official notices always make the section
-  const adi = n.cat === "congo" ? sorted.filter(h => !off.includes(h) && isAdiac(h)).slice(0, 6) : [];   // up to 6 stories of Les Dépêches de Brazzaville
-  return [...off, ...adi, ...sorted.filter(h => !off.includes(h) && !adi.includes(h))].slice(0, cfg.news_per_category + adi.length);
+  const adi = n.cat === "congo" ? sorted.filter(h => !off.includes(h) && isAdiac(h)).slice(0, 5) : [];   // Congo: up to 5 stories of Les Dépêches de Brazzaville lead...
+  const others = sorted.filter(h => !off.includes(h) && !adi.includes(h) && !(n.cat === "congo" && isAdiac(h)));   // ...and the other Congolese and regional sources follow, up to 8
+  return [...off, ...adi, ...others.slice(0, cfg.news_per_category)];
 }
 
 /* ---------- Summary: AI if a key is set, rules otherwise ---------- */
