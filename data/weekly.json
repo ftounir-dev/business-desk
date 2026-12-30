@@ -1,110 +1,50 @@
 {
- "at": "2026-12-29T23:39:39.639Z",
+ "at": "2026-12-30T23:03:07.740Z",
  "counts": {
-  "high": 4,
-  "medium": 9,
+  "high": 0,
+  "medium": 3,
   "low": 0
  },
- "checks": "68 passed, 0 failed",
+ "checks": "72 passed, 0 failed",
  "reliability": {
   "pages build and deployment": {
-   "runs": 866,
+   "runs": 884,
    "failed": 0,
    "fail_pct": 0,
    "median_min": 0.8,
    "max_min": 5.9,
    "longest_gap_h": 0.2
   },
-  "Update Business Desk": {
-   "runs": 85,
-   "failed": 2,
-   "fail_pct": 2.4,
-   "median_min": 14.4,
-   "max_min": 44.3,
-   "longest_gap_h": 8.6
-  },
   "Market prices (continuous)": {
-   "runs": 35,
+   "runs": 37,
    "failed": 0,
    "fail_pct": 0,
    "median_min": 345.4,
    "max_min": 468.4,
    "longest_gap_h": 5.9
   },
+  "Update Business Desk": {
+   "runs": 76,
+   "failed": 2,
+   "fail_pct": 2.6,
+   "median_min": 16.7,
+   "max_min": 44.3,
+   "longest_gap_h": 8.6
+  },
   "Video trial": {
-   "runs": 14,
+   "runs": 3,
    "failed": 0,
    "fail_pct": 0,
-   "median_min": 3.1,
-   "max_min": 6,
-   "longest_gap_h": 8.7
+   "median_min": 2.7,
+   "max_min": 2.7,
+   "longest_gap_h": 3.9
   }
  },
  "findings": [
   {
-   "sev": "high",
-   "area": "health",
-   "what": "news:worldwide: only 0 stories in the last 48 h",
-   "fix": "widen the section's queries in config.json"
-  },
-  {
-   "sev": "high",
-   "area": "health",
-   "what": "news:congo: only 0 stories in the last 48 h",
-   "fix": "widen the section's queries in config.json"
-  },
-  {
-   "sev": "high",
-   "area": "health",
-   "what": "news:bev: only 0 stories in the last 96 h",
-   "fix": "widen the section's queries in config.json"
-  },
-  {
-   "sev": "high",
-   "area": "health",
-   "what": "news:lebanon: only 0 stories in the last 96 h",
-   "fix": "widen the section's queries in config.json"
-  },
-  {
-   "sev": "medium",
-   "area": "settings",
-   "what": "reference rpet_eu_fgp dated 2026-06-30 (over 4 months)",
-   "fix": "analyst desk refresh"
-  },
-  {
-   "sev": "medium",
-   "area": "settings",
-   "what": "reference rpet_eu_flake dated 2026-06-30 (over 4 months)",
-   "fix": "analyst desk refresh"
-  },
-  {
    "sev": "medium",
    "area": "health",
-   "what": "news:africa: only 1 stories in the last 48 h",
-   "fix": "widen the section's queries in config.json"
-  },
-  {
-   "sev": "medium",
-   "area": "health",
-   "what": "news:official: only 1 stories in the last 168 h",
-   "fix": "widen the section's queries in config.json"
-  },
-  {
-   "sev": "medium",
-   "area": "health",
-   "what": "news:markets: only 1 stories in the last 48 h",
-   "fix": "widen the section's queries in config.json"
-  },
-  {
-   "sev": "medium",
-   "area": "health",
-   "what": "news:cfo: only 2 stories in the last 96 h",
-   "fix": "widen the section's queries in config.json"
-  },
-  {
-   "sev": "medium",
-   "area": "health",
-   "what": "news:freight: only 2 stories in the last 96 h",
+   "what": "news:markets: only 2 stories in the last 48 h",
    "fix": "widen the section's queries in config.json"
   },
   {
