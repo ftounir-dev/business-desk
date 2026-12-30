@@ -1,6 +1,72 @@
 {
  "runs": [
   {
+   "at": "2026-12-30T12:30:24.933Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "cocoa",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "West African weather conditions and supply concerns continue to fluctuate, while institutional disputes in Ivory Coast create local regulatory uncertainty for exporters."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs fell over the week: PTA futures -1.0% and MEG futures -0.3% in China, taking about 56 RMB to the raw-material cost of a tonne of PET (-0.8%)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent dropped 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned and US crude stocks rose; Zhengzhou PET futures then dropped 1.77% to 7,750 yuan/t on 24 December."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs fell over the week: PTA futures -1.0% and MEG futures -0.3% in China, taking about 56 RMB to the raw-material cost of a tonne of PET (-0.8%)."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Crude fell more than 3% on 23 December after Trump ruled out immediate action on Iran; on 24 December Zhengzhou PET futures fell 1.75% to 7,752 yuan/t and PTA 1.92%."
+    },
+    {
+     "id": "coffee",
+     "rule": "not verified: only Nasdaq (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Ample port and certified inventories reduced urgent buying demand among commercial roasters."
+    },
+    {
+     "id": "coffee",
+     "rule": "not verified: only Barchart.com (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Weakness in the Brazilian real encouraged local growers and co-ops to step up dollar-denominated export sales."
+    },
+    {
+     "id": "coffee",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Year-end commodity index rebalancing flows provided underlying buying support across international coffee futures earlier in the month."
+    },
+    {
+     "id": "coffee",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: +3.0% is inside this market's usual range of about ±9.2% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "gbpusd",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "UK house prices posted their first annual decline since 2024, highlighting domestic economic headwinds that could influence future central bank easing."
+    }
+   ]
+  },
+  {
    "at": "2026-12-30T12:02:40.199Z",
    "mode": "rules",
    "findings": [
@@ -4651,126 +4717,6 @@
      "rule": "no sourced cause explains the fall",
      "action": "flagged",
      "text": "Down 0.1% over a week, hovering around 615"
-    },
-    {
-     "id": "pet_cn",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A small move (-1.5%): no market-moving news was reported for this period."
-    }
-   ]
-  },
-  {
-   "at": "2026-12-26T00:10:42.015Z",
-   "mode": "rules+ai",
-   "findings": [
-    {
-     "id": "eurusd",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "The European Central Bank is expected to keep the door open to further rate hikes in 2027, which may influence future exchange rate directions."
-    },
-    {
-     "id": "wti",
-     "rule": "causes pulling against the fall outweighed those behind it",
-     "action": "re-weighted 60/40",
-     "text": "Down 12.4% over 3 months, from ~92 to 80.93 USD/bbl"
-    },
-    {
-     "id": "wti",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "U.S. crude stock builds fueled oversupply concerns."
-    },
-    {
-     "id": "gold",
-     "rule": "the wording contradicts the direction (confusing for a reader)",
-     "action": "removed",
-     "text": "Energy-driven inflation fears lifted yields, creating downward pressure on precious metals."
-    },
-    {
-     "id": "gold",
-     "rule": "the wording contradicts the direction (confusing for a reader)",
-     "action": "removed",
-     "text": "Persistent U.S. rate-hike bets lifted Treasury yields, increasing the opportunity cost of holding non-yielding bullion."
-    },
-    {
-     "id": "gold",
-     "rule": "no news cause: part of a wider move in a closely linked market",
-     "action": "added",
-     "text": "Part of a wider move: Silver fell 34.0% over 3 months too; the two move together (correlation 0.89)."
-    },
-    {
-     "id": "gold",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Part of a wider move: Silver fell 34.0% over 3 months too; the two move together (correlation 0.89)."
-    },
-    {
-     "id": "silver",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Analysts project higher prices by Q4 2027 as markets price in future Fed easing, while government debt could become a key price driver."
-    },
-    {
-     "id": "silver",
-     "rule": "correlation explanation rested on an unverified source",
-     "action": "replaced by the computed figures",
-     "text": "Over 90 days it moves closely with Gold (0.89)."
-    },
-    {
-     "id": "silver",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "US prices rose 0.4% in October and core PCE inflation hit 3.3%, so markets priced Fed hikes; 10-year yields briefly topped 5% and the Fed raised rates to 4.00–4.25% on 9 December."
-    },
-    {
-     "id": "soyoil",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Soybean oil prices increasingly follow crude energy markets rather than traditional grain fundamentals."
-    },
-    {
-     "id": "sunoil",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Argentina has replaced the Black Sea as a top sunflower oil supplier to India, shifting traditional trade routes."
-    },
-    {
-     "id": "pet_cn",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A small move (-1.5%): no market-moving news was reported for this period."
-    },
-    {
-     "id": "pet_eu",
-     "rule": "sources are older than the move (over 14 days)",
-     "action": "moved to background",
-     "text": "The European Union opened a safeguard investigation into PET-chain imports, raising regulatory risks for foreign suppliers."
-    },
-    {
-     "id": "wti",
-     "rule": "AI reviewer: Easing fears of supply disruptions remove risk premium, pushing prices down.",
-     "action": "relabelled up -> down",
-     "text": "Traders reacted as military action against Iran was ruled out, easing fears of supply disruptions."
-    },
-    {
-     "id": "gold",
-     "rule": "AI reviewer: Correlation with silver is a statistical description, not an independent economic cause.",
-     "action": "removed",
-     "text": "Part of a wider move: Silver fell 34.0% over 3 months too; the two move together (correlation 0.89)."
-    },
-    {
-     "id": "gold",
-     "rule": "no news cause: part of a wider move in a closely linked market",
-     "action": "added",
-     "text": "Part of a wider move: Silver fell 34.0% over 3 months too; the two move together (correlation 0.89). Main verified driver: US prices rose 0.4% in October and core PCE inflation hit 3.3%, so markets priced Fed hikes; 10-y"
-    },
-    {
-     "id": "gold",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Part of a wider move: Silver fell 34.0% over 3 months too; the two move together (correlation 0.89). Main verified driver: US prices rose 0.4% in October and core PCE inflation hit 3.3%, so markets priced Fed hikes; 10-y"
     },
     {
      "id": "pet_cn",
