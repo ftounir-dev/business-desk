@@ -1,12 +1,21 @@
 {
- "at": "2026-12-30T23:41:59.343Z",
+ "at": "2026-12-30T23:59:38.344Z",
  "ok": false,
  "counts": {
-  "high": 2,
+  "high": 3,
   "medium": 6,
   "low": 2
  },
  "issues": [
+  {
+   "sev": "high",
+   "where": "coffee",
+   "what": "explanation describes a fall but the price rose 4.0%",
+   "fix": "drivers rerun / analyst desk",
+   "level": "high",
+   "key": "coffee",
+   "text": "explanation describes a fall but the price rose 4.0%"
+  },
   {
    "sev": "high",
    "where": "news:congo",

@@ -1,7 +1,7 @@
 {
  "runs": [
   {
-   "at": "2026-12-30T23:41:48.063Z",
+   "at": "2026-12-30T23:58:41.310Z",
    "mode": "rules",
    "findings": [
     {
@@ -29,52 +29,46 @@
      "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned for now; US crude stocks rose 828,000 barrels and the dollar held near a 21-month high."
     },
     {
-     "id": "maize",
-     "rule": "not verified: only CMB News (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Tunisian feed demand increased, driving regional purchases and providing a supportive floor for physical grain values."
+     "id": "pet_eu",
+     "rule": "procurement advice does not match the 3-month outlook (up)",
+     "action": "flagged",
+     "text": "Buy 4 weeks cover now; wait for dips toward 1,430 before locking longer-term volumes."
     },
     {
-     "id": "maize",
-     "rule": "not verified: only AgroLatam (needs a tier-1 source or two different outlets)",
+     "id": "coffee",
+     "rule": "not verified: only Barchart.com (needs a tier-1 source or two different outlets)",
      "action": "set aside as unconfirmed",
-     "text": "Chinese buying stepped into the market, absorbing export supplies and supporting Chicago futures despite a stronger dollar."
+     "text": "Arabica coffee rebounded as pending Brazil coffee gradings fell."
     },
     {
-     "id": "maize",
+     "id": "coffee",
      "rule": "background not verified",
      "action": "removed",
-     "text": "Earlier in the period, the USDA slashed export projections, which had pushed maize prices toward six-month lows before demand rebounded."
+     "text": "Commodity index rebalancing has provided supportive passive inflows for coffee prices recently."
     },
     {
-     "id": "maize",
+     "id": "coffee",
      "rule": "move inside the usual range",
      "action": "explained as a normal fluctuation",
-     "text": "A normal fluctuation: +0.7% is inside this market's usual range of about ±5.9% over this period, so no specific event is needed to explain it."
+     "text": "A normal fluctuation: +4.0% is inside this market's usual range of about ±9.2% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "coffee",
+     "rule": "no sourced cause explains the fall",
+     "action": "flagged",
+     "text": "Down 19.5% over the past year, dropping from ~7,767 to 6,252 USD/t, despite a 4% monthly bounce"
     },
     {
      "id": "ojuice",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Soft commodity analysts project varied supply conditions into 2027, urging buyers to monitor weather patterns in key growing regions for potential cost shocks."
-    },
-    {
-     "id": "ojuice",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Agricultural markets faced broad downward pressure through late 2026, driven by seasonal adjustments and shifting demand across related soft commodities."
+     "rule": "not verified: only Howl.Link (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Futures remained under pressure as broad soft commodity sectors faced selling interest."
     },
     {
      "id": "ojuice",
      "rule": "move inside the usual range",
      "action": "explained as a normal fluctuation",
      "text": "A normal fluctuation: -3.5% is inside this market's usual range of about ±9.1% over this period, so no specific event is needed to explain it."
-    },
-    {
-     "id": "ojuice",
-     "rule": "correlation explanation rested on an unverified source",
-     "action": "replaced by the computed figures",
-     "text": "Over 90 days it moves largely independently of Raw sugar (ICE No.11) (-0.16)."
     }
    ]
   },
