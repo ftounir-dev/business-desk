@@ -1,5 +1,5 @@
 {
- "at": "2026-12-29T23:46:56.892Z",
+ "at": "2026-12-30T00:12:54.767Z",
  "ok": false,
  "counts": {
   "high": 4,
@@ -27,15 +27,6 @@
   },
   {
    "sev": "high",
-   "where": "news:markets",
-   "what": "only 0 stories in the last 48 h",
-   "fix": "widen the section's queries in config.json",
-   "level": "high",
-   "key": "news:markets",
-   "text": "only 0 stories in the last 48 h"
-  },
-  {
-   "sev": "high",
    "where": "news:bev",
    "what": "only 0 stories in the last 96 h",
    "fix": "widen the section's queries in config.json",
@@ -44,13 +35,22 @@
    "text": "only 0 stories in the last 96 h"
   },
   {
+   "sev": "high",
+   "where": "news:freight",
+   "what": "only 0 stories in the last 96 h",
+   "fix": "widen the section's queries in config.json",
+   "level": "high",
+   "key": "news:freight",
+   "text": "only 0 stories in the last 96 h"
+  },
+  {
    "sev": "medium",
    "where": "news:africa",
-   "what": "only 2 stories in the last 48 h",
+   "what": "only 1 stories in the last 48 h",
    "fix": "widen the section's queries in config.json",
    "level": "medium",
    "key": "news:africa",
-   "text": "only 2 stories in the last 48 h"
+   "text": "only 1 stories in the last 48 h"
   },
   {
    "sev": "medium",
@@ -63,21 +63,21 @@
   },
   {
    "sev": "medium",
-   "where": "news:lebanon",
-   "what": "only 1 stories in the last 96 h",
+   "where": "news:markets",
+   "what": "only 2 stories in the last 48 h",
    "fix": "widen the section's queries in config.json",
    "level": "medium",
-   "key": "news:lebanon",
-   "text": "only 1 stories in the last 96 h"
+   "key": "news:markets",
+   "text": "only 2 stories in the last 48 h"
   },
   {
    "sev": "medium",
-   "where": "news:freight",
-   "what": "only 1 stories in the last 96 h",
+   "where": "news:lebanon",
+   "what": "only 2 stories in the last 96 h",
    "fix": "widen the section's queries in config.json",
    "level": "medium",
-   "key": "news:freight",
-   "text": "only 1 stories in the last 96 h"
+   "key": "news:lebanon",
+   "text": "only 2 stories in the last 96 h"
   },
   {
    "sev": "low",
