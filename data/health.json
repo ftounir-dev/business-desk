@@ -1,9 +1,9 @@
 {
- "at": "2026-12-30T10:55:09.488Z",
+ "at": "2026-12-30T11:31:16.742Z",
  "ok": false,
  "counts": {
   "high": 1,
-  "medium": 1,
+  "medium": 2,
   "low": 2
  },
  "issues": [
@@ -15,6 +15,15 @@
    "level": "high",
    "key": "news:congo",
    "text": "only 0 stories in the last 48 h"
+  },
+  {
+   "sev": "medium",
+   "where": "news:worldwide",
+   "what": "only 1 stories in the last 48 h",
+   "fix": "widen the section's queries in config.json",
+   "level": "medium",
+   "key": "news:worldwide",
+   "text": "only 1 stories in the last 48 h"
   },
   {
    "sev": "medium",
