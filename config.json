@@ -452,7 +452,22 @@
         "Federal Reserve OR ECB OR \"European Central Bank\" OR \"Bank of England\" OR \"People's Bank of China\" rates",
         "oil prices OR OPEC OR commodities OR \"trade war\" OR tariffs economy",
         "IMF OR \"World Bank\" OR G20 OR \"global growth\" OR \"China economy\" OR \"euro zone economy\"",
-        "(site:reuters.com OR site:ft.com OR site:bloomberg.com OR site:economist.com) (economy OR markets OR central bank)"
+        "(site:reuters.com OR site:ft.com OR site:bloomberg.com OR site:economist.com) (economy OR markets OR central bank)",
+        {
+          "q": "world economy OR global markets OR central banks",
+          "hl": "en",
+          "gl": "GB"
+        },
+        {
+          "q": "(site:apnews.com OR site:reuters.com OR site:cnbc.com) economy OR inflation OR \"central bank\" OR tariffs",
+          "hl": "en",
+          "gl": "US"
+        },
+        {
+          "q": "économie mondiale OR \"banque centrale\" OR inflation OR croissance (site:lemonde.fr OR site:lesechos.fr OR site:rfi.fr)",
+          "hl": "fr",
+          "gl": "FR"
+        }
       ]
     },
     {
@@ -484,6 +499,16 @@
           "q": "(site:businessday.ng OR site:theafricareport.com OR site:african.business) economy OR inflation OR naira",
           "hl": "en",
           "gl": "NG"
+        },
+        {
+          "q": "(site:agenceecofin.com OR site:financialafrik.com) Afrique économie OR banque OR dette",
+          "hl": "fr",
+          "gl": "CI"
+        },
+        {
+          "q": "Africa IMF OR \"World Bank\" OR AfDB OR Eurobond OR \"central bank\"",
+          "hl": "en",
+          "gl": "ZA"
         }
       ]
     },
@@ -541,6 +566,21 @@
           "q": "site:adiac-congo.com économie OR \"loi de finances\" OR Trésor OR BEAC OR pétrole",
           "hl": "fr",
           "gl": "CG"
+        },
+        {
+          "q": "(site:rfi.fr OR site:africanews.com OR site:apanews.net) Congo Brazzaville OR \"Pointe-Noire\"",
+          "hl": "fr",
+          "gl": "CG"
+        },
+        {
+          "q": "\"Congo-Brazzaville\" OR Brazzaville (site:financialafrik.com OR site:latribune.fr OR site:lemonde.fr)",
+          "hl": "fr",
+          "gl": "FR"
+        },
+        {
+          "q": "Brazzaville gouvernement OR ministre OR SNPC OR \"Pointe-Noire\" annonce",
+          "hl": "fr",
+          "gl": "CG"
         }
       ]
     },
@@ -594,6 +634,16 @@
           "q": "BEAC \"Comité de politique monétaire\" OR \"appel d'offres\" OR \"taux directeur\"",
           "hl": "fr",
           "gl": "CM"
+        },
+        {
+          "q": "(site:ecofinances.net OR site:investiraucameroun.com) BEAC OR CEMAC OR COBAC",
+          "hl": "fr",
+          "gl": "CM"
+        },
+        {
+          "q": "Congo Brazzaville décret OR \"loi de finances\" OR \"conseil des ministres\" (site:adiac-congo.com OR site:lesdepechesdebrazzaville.fr)",
+          "hl": "fr",
+          "gl": "CG"
         }
       ]
     },
@@ -904,6 +954,16 @@
           "q": "Liban économie OR \"Banque du Liban\" OR gouvernement (site:lorientlejour.com OR site:rfi.fr OR site:lemonde.fr)",
           "hl": "fr",
           "gl": "LB"
+        },
+        {
+          "q": "(site:apnews.com OR site:aljazeera.com OR site:france24.com) Lebanon",
+          "hl": "en",
+          "gl": "US"
+        },
+        {
+          "q": "Lebanon economy OR banks OR \"central bank\" OR IMF (site:reuters.com OR site:bloomberg.com OR site:thenationalnews.com)",
+          "hl": "en",
+          "gl": "GB"
         }
       ]
     },
@@ -927,6 +987,21 @@
           "q": "technologie OR \"intelligence artificielle\" OR numérique OR fintech Afrique",
           "hl": "fr",
           "gl": "CI"
+        },
+        {
+          "q": "(site:reuters.com OR site:ft.com OR site:bloomberg.com) technology OR AI OR chips OR semiconductors",
+          "hl": "en",
+          "gl": "US"
+        },
+        {
+          "q": "(site:techcabal.com OR site:techpoint.africa OR site:agenceecofin.com) fintech OR telecoms OR startup OR \"mobile money\"",
+          "hl": "en",
+          "gl": "NG"
+        },
+        {
+          "q": "\"intelligence artificielle\" OR semi-conducteurs OR télécoms (site:lesechos.fr OR site:lemonde.fr OR site:latribune.fr)",
+          "hl": "fr",
+          "gl": "FR"
         }
       ]
     },
@@ -985,6 +1060,21 @@
           "q": "tanker rates OR \"war risk insurance\" OR \"shipping insurance\" Hormuz OR Gulf",
           "hl": "en",
           "gl": "GB"
+        },
+        {
+          "q": "(site:reuters.com OR site:splash247.com OR site:gcaptain.com) shipping OR tanker OR \"container rates\" OR Hormuz",
+          "hl": "en",
+          "gl": "US"
+        },
+        {
+          "q": "Drewry OR Xeneta OR Freightos \"container rates\"",
+          "hl": "en",
+          "gl": "US"
+        },
+        {
+          "q": "fret maritime OR \"transport maritime\" OR armateurs (site:journalmarinemarchande.eu OR site:lantenne.com)",
+          "hl": "fr",
+          "gl": "FR"
         }
       ]
     }
@@ -1012,11 +1102,11 @@
       "status": "confirmed",
       "institution": "US Federal Reserve (FOMC)",
       "country": "United States",
-      "en": "Fed interest-rate decision (FOMC meeting 8–9 Dec, with projections)",
-      "fr": "Décision de taux de la Fed (réunion du FOMC des 8–9 déc., avec projections)",
-      "ar": "قرار الفائدة للاحتياطي الفيدرالي (اجتماع 8–9 ديسمبر مع التوقعات)",
-      "source": "Federal Reserve calendar",
-      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+      "en": "The Fed raised its policy rate by 0.25 point to 4.00–4.25% (vote 12-0) at its 8–9 Dec meeting",
+      "fr": "La Fed a relevé son taux directeur de 0,25 point à 4,00–4,25 % (vote 12-0) lors de sa réunion des 8–9 déc.",
+      "ar": "رفع الاحتياطي الفيدرالي سعر الفائدة 0.25 نقطة إلى 4.00–4.25% (بتصويت 12-0) في اجتماعه يومي 8–9 ديسمبر",
+      "source": "Federal Reserve, FOMC statement (9 Dec 2026)",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
     },
     {
       "date": "2026-12-14",
@@ -1041,6 +1131,19 @@
       "ar": "اعتمد البرلمان الكونغولي قانون مالية 2027 (الجمعية الوطنية في 15 ديسمبر ومجلس الشيوخ في 16 ديسمبر): إيرادات 3,120.8 مليار فرنك، ونفقات 2,638.4 مليار فرنك، وفائض 482.4 مليار فرنك؛ على أساس نمو 6.9% وسعر برنت 78.7 دولاراً",
       "source": "AllAfrica / Les Dépêches de Brazzaville, 17 Dec 2026",
       "url": "https://fr.allafrica.com/stories/202612170479.html"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "14:00",
+      "tz": "ET (20:00 Brazzaville)",
+      "status": "confirmed",
+      "institution": "US Federal Reserve (FOMC)",
+      "country": "United States",
+      "en": "Minutes of the Fed's 8–9 Dec meeting, when it raised rates to 4.00–4.25%: signs of more hikes would firm the dollar against the franc",
+      "fr": "Compte rendu de la réunion de la Fed des 8–9 déc., où elle a relevé ses taux à 4,00–4,25 % : des signes de nouvelles hausses raffermiraient le dollar face au franc",
+      "ar": "محضر اجتماع الاحتياطي الفيدرالي يومي 8–9 ديسمبر الذي رفع فيه الفائدة إلى 4.00–4.25%: أي إشارة إلى زيادات أخرى ستعزز الدولار أمام الفرنك",
+      "source": "Federal Reserve calendar, December 2026",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
     },
     {
       "date": "2027-01-08",
