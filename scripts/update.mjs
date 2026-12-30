@@ -320,8 +320,8 @@ function adiacNews() { return ADIAC_MEMO ||= (async () => {
       const xml = await get(u, "xml"); const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(m => m[1]);
       if (!items.length) continue;
       for (const b of items.slice(0, 30)) { const title = cleanTitle(tag(b, "title"), "Les Dépêches de Brazzaville"), date = new Date(tag(b, "pubDate") || Date.now()).toISOString();
-        if (title && !KEY_DOWN.test(title)) out.push({ cat: "congo", lang: "fr", title, source: "Les Dépêches de Brazzaville", url: tag(b, "link"), date, adiac: true }); }
-      log.push(`adiac: ${items.length} items, ${out.length} kept from ${u}`); return out;
+        if (title && !KEY_DOWN.test(title) && !/^edition[_ ]/i.test(title) && !/\bsupplement\b/i.test(title)) out.push({ cat: "congo", lang: "fr", title, source: "Les Dépêches de Brazzaville", url: tag(b, "link"), date, adiac: true }); }
+      log.push(`adiac: ${items.length} items, ${out.length} kept from ${u}; e.g. ${items.slice(0, 4).map(b => tag(b, "title").slice(0, 45)).join(" | ")}`); return out;
     } catch (e) { /* try the next address */ }
   }
   log.push("adiac: no readable feed"); return out;
@@ -347,6 +347,7 @@ async function news(n) {
   const off = sorted.filter(h => h.official).slice(0, 3);          // up to 3 official notices always make the section
   const adi = n.cat === "congo" ? sorted.filter(h => !off.includes(h) && isAdiac(h)).slice(0, 5) : [];   // Congo: up to 5 stories of Les Dépêches de Brazzaville lead...
   const others = sorted.filter(h => !off.includes(h) && !adi.includes(h) && !(n.cat === "congo" && isAdiac(h)));   // ...and the other Congolese and regional sources follow, up to 8
+  if (n.cat === "congo") log.push(`congo mix: ${all.length} found (${all.filter(isAdiac).length} Dépêches), ${fresh.length} recent, ${rel.length} on topic, ${pool.length} kept → ${off.length} official + ${adi.length} Dépêches + ${Math.min(others.length, cfg.news_per_category)} others`);
   return [...off, ...adi, ...others.slice(0, cfg.news_per_category)];
 }
 
@@ -764,7 +765,7 @@ if (!SEEN.length) { try { SEEN = (prevBrief.news || []).map(h => ({ k: seenKey(h
     return !(T.size >= 4 && oldT.some(o => { let c = 0; for (const w of T) if (o.has(w)) c++; return c / Math.min(T.size, o.size) >= 0.75; }));
   });
   SEEN = SEEN.filter(x => Date.now() - new Date(x.at) < 8 * 864e5);
-  log.push(`seen: ${before - headlines.length} stories from earlier days left out`);
+  log.push(`seen: ${before - headlines.length} stories from earlier days left out; Congo left: ${headlines.filter(h => h.cat === "congo").length}`);
 }
 GN = prevBrief.gn_cache || {}; photoDeadline = Date.now() + 150e3;
 if (!MOCK) await addPhotos(headlines.filter(h => !h.img));
