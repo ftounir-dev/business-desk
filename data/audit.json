@@ -1,6 +1,108 @@
 {
  "runs": [
   {
+   "at": "2026-12-30T12:02:40.199Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "cocoa",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Regulatory disputes in Ivory Coast and debates over European green supply-chain laws continue to create friction for exporters and farmers heading into 2027."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs fell over the week: PTA futures -1.0% and MEG futures -0.3% in China, taking about 56 RMB to the raw-material cost of a tonne of PET (-0.8%)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent dropped 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned and US crude stocks rose; Zhengzhou PET futures then dropped 1.77% to 7,750 yuan/t on 24 December."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs fell over the week: PTA futures -1.0% and MEG futures -0.3% in China, taking about 56 RMB to the raw-material cost of a tonne of PET (-0.8%)."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Crude fell more than 3% on 23 December after Trump ruled out immediate action on Iran; on 24 December Zhengzhou PET futures fell 1.75% to 7,752 yuan/t and PTA 1.92%."
+    },
+    {
+     "id": "sugar",
+     "rule": "correlation explanation rested on an unverified source",
+     "action": "replaced by the computed figures",
+     "text": "Over 90 days it moves largely independently of Maize / corn (CBOT) (0.08), largely independently of Brent (0.1)."
+    },
+    {
+     "id": "sugar",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brazil produced 1.86 million t of sugar in the second half of November, up 74% year on year, as mills extended crushing after rain-delayed harvesting; a weaker real on 28 December spurred more export sales."
+    },
+    {
+     "id": "wheat",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "FOB wheat prices in Europe fell to 0.235 EUR/kg in late December, keeping export competition tough for international sellers."
+    },
+    {
+     "id": "coffee",
+     "rule": "not verified: only Barchart.com (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "The Brazilian real weakened against the US dollar, encouraging producer selling."
+    },
+    {
+     "id": "coffee",
+     "rule": "not verified: only Nasdaq (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Upcoming annual commodity index rebalancing drove institutional buying into coffee contracts."
+    },
+    {
+     "id": "coffee",
+     "rule": "not verified: only www.stonex.com (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Speculative fund buyers aggressively built long positions in New York arabica futures."
+    },
+    {
+     "id": "coffee",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Reports of ample exchange-certified inventories capped rallies late in December as roasters maintained comfortable near-term cover."
+    },
+    {
+     "id": "coffee",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: +3.0% is inside this market's usual range of about ±9.2% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "ojuice",
+     "rule": "procurement advice does not match the 3-month outlook (up)",
+     "action": "flagged",
+     "text": "Buy 4-6 weeks cover; wait for dips toward 2,700 before scaling in further."
+    },
+    {
+     "id": "copper",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "A persistent multi-billion-dollar mining investment gap points to long-term supply constraints, keeping foundational metal costs elevated despite short-term economic turbulence."
+    },
+    {
+     "id": "gbpusd",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "UK house prices posted their first annual decline since 2024, highlighting domestic economic cooling that could constrain future central bank policy."
+    }
+   ]
+  },
+  {
    "at": "2026-12-30T11:27:34.174Z",
    "mode": "rules",
    "findings": [
@@ -4675,96 +4777,6 @@
      "rule": "move inside the usual range",
      "action": "explained as a normal fluctuation",
      "text": "A small move (-1.5%): no market-moving news was reported for this period."
-    }
-   ]
-  },
-  {
-   "at": "2026-12-25T23:56:27.347Z",
-   "mode": "rules+ai",
-   "findings": [
-    {
-     "id": "usdxaf",
-     "rule": "the wording contradicts the direction (confusing for a reader)",
-     "action": "removed",
-     "text": "Improving risk appetite lifted global equities, prompting investors to sell safe-haven U.S. dollars in favor of riskier assets."
-    },
-    {
-     "id": "usdxaf",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A small move (-0.3%): no market-moving news was reported for this period."
-    },
-    {
-     "id": "eurusd",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Forecasters have pushed their euro weakness expectations further into 2027, though the ECB keeps the door open to further rate hikes next year."
-    },
-    {
-     "id": "brent",
-     "rule": "causes pulling against the fall outweighed those behind it",
-     "action": "re-weighted 60/40",
-     "text": "Down 0.7% over a month, from ~91 to 90.80 USD/bbl"
-    },
-    {
-     "id": "brent",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Analysts and markets anticipated a potential oil glut, weighing on longer-term price sentiment despite near-term geopolitical risks."
-    },
-    {
-     "id": "wti",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Despite recent drops, WTI posts strong annual gains compared to a year ago, though monthly volatility remains high for manufacturers."
-    },
-    {
-     "id": "gold",
-     "rule": "the wording contradicts the direction (confusing for a reader)",
-     "action": "removed",
-     "text": "Persistent U.S. rate-hike bets and energy-driven inflation fears lifted bond yields, increasing the opportunity cost of holding non-yielding gold."
-    },
-    {
-     "id": "gold",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Earlier in the period, a softer Fed rate outlook and a cryptocurrency sell-off drove safe-haven capital inflows into gold."
-    },
-    {
-     "id": "silver",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Analysts project structural factors like government debt and eventual Fed easing could drive precious metals higher by late 2027, altering long-term investment flows."
-    },
-    {
-     "id": "soyoil",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Soybean oil prices increasingly track broader crude oil and energy market trends rather than traditional grain cycles due to biofuel integration."
-    },
-    {
-     "id": "pet_cn",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Developed countries launched record safeguard investigations, impacting South Korean exports and altering global trade flows."
-    },
-    {
-     "id": "pet_cn",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A small move (-1.0%): no market-moving news was reported for this period."
-    },
-    {
-     "id": "pet_fea",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Tariffs risk backfiring on US resin producers, creating ongoing uncertainty in international trade patterns."
-    },
-    {
-     "id": "pet_eu",
-     "rule": "sources are older than the move (over 14 days)",
-     "action": "moved to background",
-     "text": "EU opens safeguard investigation into PET-chain imports."
     }
    ]
   }
