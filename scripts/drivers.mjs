@@ -244,7 +244,7 @@ const gIds = ids.filter(id => !id.startsWith("s:") && WHY[id]).sort((a, b) => we
 if (gIds.length && left() > 90e3) {
   log("grounded research for " + gIds.join(", "));
   for (const id of gIds) {
-    if (left() < 75e3) break;
+    if (left() < 330e3) break;   // keep time for the explanations, the outlook and the translations
     const g = await grounded(id); if (!g) continue;
     const d = item(B, id).drivers, base = (d.heads || []).length;
     // the search results become numbered sources; a cause keeps only sites that the search really returned
@@ -257,6 +257,43 @@ if (gIds.length && left() > 90e3) {
     }).filter(p => p.src.length);
     if (pts.length) { d.points = pts.slice(0, 5); d.points_fr = []; if (g.out.en) d.en = String(g.out.en); d.grounded = new Date().toISOString(); delete d.i18n; log(`grounded ${id}: ${pts.length} sourced causes`); }
   }
+}
+
+// ---- "Explain" (the ✨ button in Markets): the move told as a story a CFO can follow — what happened, the chain of causes,
+// what it means for a Brazzaville drinks and snacks maker, what to watch. Built ONLY from the verified causes and their
+// sources above; refreshed when the causes change or after 36 hours, a few markets per run.
+const sigOf = d => (d.points || []).map(p => p.text).join("|").slice(0, 3000);
+for (const id of ids) { const d = item(B, id).drivers, p = prev[id]; if (d && !d.explain && p && p.explain && (p.explain.sig === sigOf(d) || Date.now() - new Date(p.explain.at) < 12 * 36e5)) d.explain = p.explain; }
+const exIds = ids.filter(id => { const d = item(B, id).drivers; return d && (d.points || []).length && (!d.explain || (d.explain.sig !== sigOf(d) && Date.now() - new Date(d.explain.at) > 6 * 36e5) || Date.now() - new Date(d.explain.at) > 36 * 36e5); })
+  .sort((a, b) => Math.abs((item(B, b).hist || {}).m1 || 0) - Math.abs((item(B, a).hist || {}).m1 || 0)).slice(0, 8);
+for (const ch of exIds.reduce((a, id, i) => (i % 2 ? a[a.length - 1].push(id) : a.push([id]), a), [])) {
+  if (left() < 200e3) break;   // leave time for the outlook and the translations
+  try {
+    const facts = ch.map(id => { const m = item(B, id), d = m.drivers || {};
+      return `\n[${id}] ${m.name} (${m.unit}), now ${m.value}. ${d.move || movesOf(id)}
+${dataFacts(id) ? "Verified price data: " + dataFacts(id) : ""}
+Verified causes: ${(d.points || []).map(p => `(${p.dir}) ${p.text}${p.how ? " — how: " + p.how : ""} [sources ${(p.src || []).join(",")}]`).join(" | ")}
+${d.analysis ? "Analysis: " + d.analysis : ""}
+Sources: ${(d.heads || []).slice(0, 24).map((h, i) => `[${i + 1}] ${h.title} (${h.source})`).join(" | ")}
+${d.outlook ? "Outlook: 2 weeks " + (d.outlook.short?.dir || "") + " — " + (d.outlook.short?.why || "") + "; 3 months " + (d.outlook.medium?.dir || "") + " — " + (d.outlook.medium?.why || "") : ""}`; }).join("\n");
+    const t = await llm(`You explain market moves to the CFO of ITE Congo, a Brazzaville maker of mineral water, juices, soft drinks, malt drinks, energy drinks, snacks and vinegar; he pays suppliers in USD and EUR and earns in XAF (fixed to the euro at 655.957). He presses an "Explain" button because he wants to understand EXACTLY how and why the market moved, like a senior analyst talking him through it (e.g. "Indian refiners shifted from sunflower to palm oil because palm became cheaper after the import-duty change; India is the largest buyer, so sunflower demand fell...").
+STRICT RULES: use ONLY the verified causes, data and sources given; never add a fact, number, date or name that is not in them; if a link in the chain is not in the sources, say it is not confirmed. Plain words, short sentences, explain any jargon (e.g. "refiners: the companies that turn crude oil seeds into cooking oil"). Name who the actors are and where.
+For each item write:
+- "title": one line, the move and its main reason;
+- "what": 2 sentences, what happened to the price and over what period;
+- "why": 3 to 5 steps of the cause-and-effect chain, each one sentence, in order (step 1 leads to step 2...), each with its source numbers;
+- "means": 2-3 sentences on what it means for ITE Congo: say plainly whether this item is a direct input (sugar, PET, palm oil for snacks, CO2, diesel, packaging...) or only an indirect signal, and the likely effect on costs, buying or budget;
+- "watch": 2-3 short signposts.
+Give the same in French ("fr", CEMAC/SYSCOHADA financial French) and Modern Standard Arabic ("ar"), fully translated, numbers and names unchanged.
+${facts}
+Return ONLY JSON: {"<id>": {"en": {"title": "", "what": "", "why": [{"text": "", "src": [1]}], "means": "", "watch": [""]}, "fr": {...same...}, "ar": {...same...}}}`, 9000);
+    const J = loose(t);
+    for (const id of ch) { const x = J[id], d = item(B, id).drivers, n = (d.heads || []).length;
+      const ok = o => o && o.title && o.what && Array.isArray(o.why) && o.why.length >= 2;
+      if (!ok(x && x.en)) { log(`explain ${id}: no usable answer`); continue; }
+      const fix = o => ok(o) ? { ...o, why: o.why.map(w => ({ text: String(w.text || w), src: (Array.isArray(w.src) ? w.src : []).map(Number).filter(k => k >= 1 && k <= n) })), watch: (o.watch || []).slice(0, 3).map(String) } : null;
+      d.explain = { en: fix(x.en), fr: fix(x.fr), ar: fix(x.ar), sig: sigOf(d), at: new Date().toISOString() }; log(`explain ${id}: written`); }
+  } catch (e) { log("explain: " + e.message.slice(0, 120)); }
 }
 
 const OUT = {};
@@ -299,43 +336,6 @@ ${JSON.stringify(src)}`, 7000);
   } catch (e) { log("i18n: " + e.message.slice(0, 120)); }
 }
 for (const id of ids) { const d = item(B, id).drivers; if (d && !d.i18n && prev[id] && prev[id].i18n && prev[id].at === d.at) d.i18n = prev[id].i18n; }
-
-// ---- "Explain" (the ✨ button in Markets): the move told as a story a CFO can follow — what happened, the chain of causes,
-// what it means for a Brazzaville drinks and snacks maker, what to watch. Built ONLY from the verified causes and their
-// sources above; refreshed when the causes change or after 36 hours, a few markets per run.
-const sigOf = d => (d.points || []).map(p => p.text).join("|").slice(0, 3000);
-for (const id of ids) { const d = item(B, id).drivers, p = prev[id]; if (d && !d.explain && p && p.explain && (p.explain.sig === sigOf(d) || Date.now() - new Date(p.explain.at) < 12 * 36e5)) d.explain = p.explain; }
-const exIds = ids.filter(id => { const d = item(B, id).drivers; return d && (d.points || []).length && (!d.explain || (d.explain.sig !== sigOf(d) && Date.now() - new Date(d.explain.at) > 6 * 36e5) || Date.now() - new Date(d.explain.at) > 36 * 36e5); })
-  .sort((a, b) => Math.abs((item(B, b).hist || {}).m1 || 0) - Math.abs((item(B, a).hist || {}).m1 || 0)).slice(0, 8);
-for (const ch of exIds.reduce((a, id, i) => (i % 2 ? a[a.length - 1].push(id) : a.push([id]), a), [])) {
-  if (left() < 70e3) break;
-  try {
-    const facts = ch.map(id => { const m = item(B, id), d = m.drivers || {};
-      return `\n[${id}] ${m.name} (${m.unit}), now ${m.value}. ${d.move || movesOf(id)}
-${dataFacts(id) ? "Verified price data: " + dataFacts(id) : ""}
-Verified causes: ${(d.points || []).map(p => `(${p.dir}) ${p.text}${p.how ? " — how: " + p.how : ""} [sources ${(p.src || []).join(",")}]`).join(" | ")}
-${d.analysis ? "Analysis: " + d.analysis : ""}
-Sources: ${(d.heads || []).slice(0, 24).map((h, i) => `[${i + 1}] ${h.title} (${h.source})`).join(" | ")}
-${d.outlook ? "Outlook: 2 weeks " + (d.outlook.short?.dir || "") + " — " + (d.outlook.short?.why || "") + "; 3 months " + (d.outlook.medium?.dir || "") + " — " + (d.outlook.medium?.why || "") : ""}`; }).join("\n");
-    const t = await llm(`You explain market moves to the CFO of ITE Congo, a Brazzaville maker of mineral water, juices, soft drinks, malt drinks, energy drinks, snacks and vinegar; he pays suppliers in USD and EUR and earns in XAF (fixed to the euro at 655.957). He presses an "Explain" button because he wants to understand EXACTLY how and why the market moved, like a senior analyst talking him through it (e.g. "Indian refiners shifted from sunflower to palm oil because palm became cheaper after the import-duty change; India is the largest buyer, so sunflower demand fell...").
-STRICT RULES: use ONLY the verified causes, data and sources given; never add a fact, number, date or name that is not in them; if a link in the chain is not in the sources, say it is not confirmed. Plain words, short sentences, explain any jargon (e.g. "refiners: the companies that turn crude oil seeds into cooking oil"). Name who the actors are and where.
-For each item write:
-- "title": one line, the move and its main reason;
-- "what": 2 sentences, what happened to the price and over what period;
-- "why": 3 to 5 steps of the cause-and-effect chain, each one sentence, in order (step 1 leads to step 2...), each with its source numbers;
-- "means": 2-3 sentences on what it means for ITE Congo: say plainly whether this item is a direct input (sugar, PET, palm oil for snacks, CO2, diesel, packaging...) or only an indirect signal, and the likely effect on costs, buying or budget;
-- "watch": 2-3 short signposts.
-Give the same in French ("fr", CEMAC/SYSCOHADA financial French) and Modern Standard Arabic ("ar"), fully translated, numbers and names unchanged.
-${facts}
-Return ONLY JSON: {"<id>": {"en": {"title": "", "what": "", "why": [{"text": "", "src": [1]}], "means": "", "watch": [""]}, "fr": {...same...}, "ar": {...same...}}}`, 9000);
-    const J = loose(t);
-    for (const id of ch) { const x = J[id], d = item(B, id).drivers, n = (d.heads || []).length;
-      const ok = o => o && o.title && o.what && Array.isArray(o.why) && o.why.length >= 2;
-      if (!ok(x && x.en)) { log(`explain ${id}: no usable answer`); continue; }
-      const fix = o => ok(o) ? { ...o, why: o.why.map(w => ({ text: String(w.text || w), src: (Array.isArray(w.src) ? w.src : []).map(Number).filter(k => k >= 1 && k <= n) })), watch: (o.watch || []).slice(0, 3).map(String) } : null;
-      d.explain = { en: fix(x.en), fr: fix(x.fr), ar: fix(x.ar), sig: sigOf(d), at: new Date().toISOString() }; log(`explain ${id}: written`); }
-  } catch (e) { log("explain: " + e.message.slice(0, 120)); }
-}
 
 await fs.writeFile(FILE, JSON.stringify(B, null, 1));
 log(`${ids.length} items · why ${Object.keys(WHY).length} · outlook ${Object.keys(OUT).length}`);
