@@ -1,6 +1,96 @@
 {
  "runs": [
   {
+   "at": "2026-12-30T20:23:34.589Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "pet_cn",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs fell over the week: PTA futures -1.3% and MEG futures -1.6% in China, taking about 92 RMB to the raw-material cost of a tonne of PET (-1.4%)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned and US crude stocks rose; Zhengzhou February PET then fell 1.77% to 7,750 yuan/t on 24 December."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs fell over the week: PTA futures -1.3% and MEG futures -1.6% in China, taking about 92 RMB to the raw-material cost of a tonne of PET (-1.4%)."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned for now; US crude stocks rose 828,000 barrels and the dollar held near a 21-month high."
+    },
+    {
+     "id": "wheat",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Wheat prices fell in Europe to EUR 0.235/kg FOB, reflecting ample regional availability and cheaper global import parity."
+    },
+    {
+     "id": "wheat",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Market observers note ongoing structural trends in input costs and logistics impacting grain pricing heading into 2027."
+    },
+    {
+     "id": "maize",
+     "rule": "not verified: only Farm Progress (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Corn sank near a 6-month low after the USDA slashed export projections."
+    },
+    {
+     "id": "maize",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Regional demand from buyers like Tunisia for animal feed (EUR 0.16/kg FCA) provides pockets of physical support despite macro weakness."
+    },
+    {
+     "id": "maize",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Chinese buying occasionally offsets dollar strength in Chicago grain pits, though broader trend pressures remain intact."
+    },
+    {
+     "id": "maize",
+     "rule": "no news cause: part of a wider move in a closely linked market",
+     "action": "added",
+     "text": "Part of a wider move: Wheat (CBOT) fell 18.4% over 3 months too; the two move together (correlation 0.67). Main verified driver: Plentiful global supply and a strong dollar pushed Chicago wheat toward a 10-month low on 1"
+    },
+    {
+     "id": "maize",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Part of a wider move: Wheat (CBOT) fell 18.4% over 3 months too; the two move together (correlation 0.67). Main verified driver: Plentiful global supply and a strong dollar pushed Chicago wheat toward a 10-month low on 1"
+    },
+    {
+     "id": "ojuice",
+     "rule": "not verified: only Barchart.com (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Market positioning and soft commodity outlook reports for 2027 prompted profit-taking after prior months' gains."
+    },
+    {
+     "id": "ojuice",
+     "rule": "not verified: only Howl.Link, Valor International (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Soft commodities faced broad downward pressure and November declines led by agricultural markets."
+    },
+    {
+     "id": "ojuice",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: +4.7% is inside this market's usual range of about ±18.7% over this period, so no specific event is needed to explain it."
+    }
+   ]
+  },
+  {
    "at": "2026-12-30T18:18:54.395Z",
    "mode": "rules",
    "findings": [
@@ -4903,60 +4993,6 @@
      "rule": "move inside the usual range",
      "action": "explained as a normal fluctuation",
      "text": "A small move (-1.2%): no market-moving news was reported for this period."
-    }
-   ]
-  },
-  {
-   "at": "2026-12-26T07:08:35.156Z",
-   "mode": "rules+ai",
-   "findings": [
-    {
-     "id": "silver",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Analysts and forecasters are positioning for 2027 by debating the relative outperformance of gold versus silver, watching industrial demand trends and macroeconomic headwinds closely."
-    },
-    {
-     "id": "silver",
-     "rule": "correlation explanation rested on an unverified source",
-     "action": "replaced by the computed figures",
-     "text": "Over 90 days it moves closely with Gold (0.89)."
-    },
-    {
-     "id": "silver",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "US prices rose 0.4% in October and core PCE inflation hit 3.3%, so markets priced Fed hikes; 10-year yields briefly topped 5% and the Fed raised rates to 4.00–4.25% on 9 December."
-    },
-    {
-     "id": "cocoa",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Chocolate makers like Barry Callebaut report profits below forecasts due to pricey cocoa, leading to consumer-facing shrinkflation and higher retail chocolate prices."
-    },
-    {
-     "id": "pet_cn",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A small move (-1.2%): no market-moving news was reported for this period."
-    },
-    {
-     "id": "pet_fea",
-     "rule": "not verified: only no source (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "European spot prices fell amid seasonal demand weakness, reducing export pull from Asia."
-    },
-    {
-     "id": "pet_eu",
-     "rule": "sources are older than the move (over 14 days)",
-     "action": "moved to background",
-     "text": "The European Union opened a safeguard investigation into PET-chain imports, introducing regulatory supply scrutiny."
-    },
-    {
-     "id": "pet_eu",
-     "rule": "not verified: only no source (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Spot prices fell amid seasonal demand weakness as year-end buying slowed down."
     }
    ]
   }
