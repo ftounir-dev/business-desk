@@ -2411,6 +2411,22 @@ html.nrd-open{overflow:hidden}
 .ln-f .ln-save{align-self:stretch;min-height:44px}
 .nrd-nr{font:inherit;font-size:.9rem;font-weight:700;padding:12px 18px;border-radius:999px;min-height:46px;background:none;color:var(--muted,#888);border:1px solid var(--line);cursor:pointer}.nrd-nr:disabled{opacity:.5}.nrd-nrq{margin-top:10px;font-size:.88rem;color:var(--muted,#888)}.nrd-nrq p{margin:0 0 8px}.nrd-ms{font:inherit;font-size:.88rem;font-weight:700;padding:10px 16px;border-radius:999px;background:var(--surface);color:var(--text);border:1px solid var(--line);cursor:pointer}
 .mute-rs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:18px 16px 4px;font-size:.82rem;color:var(--muted,#888);text-align:center}.mute-rs button{font:inherit;font-size:.82rem;font-weight:700;background:none;border:1px solid var(--line);color:var(--text);border-radius:999px;padding:8px 14px;cursor:pointer}
+#aix{position:fixed;inset:0;z-index:9800;pointer-events:none}#aix.on{pointer-events:auto}
+.aix-bg{position:absolute;inset:0;background:rgba(0,0,0,.45);opacity:0;transition:opacity .2s}#aix.on .aix-bg{opacity:1}
+.aix-p{position:absolute;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:var(--bg,#fff);color:var(--text);border-radius:22px 22px 0 0;padding:16px 20px calc(24px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .22s ease;max-width:760px;margin:0 auto;box-shadow:0 -8px 30px rgba(0,0,0,.2)}
+#aix.on .aix-p{transform:none}
+.aix-p header{display:flex;align-items:center;gap:10px;margin-bottom:8px}.aix-p header small{flex:1;color:var(--muted,#888);font-weight:700;font-size:.82rem}
+.aix-tag,.aix-b span{display:inline-flex;align-items:center;gap:4px;font-size:.72rem;font-weight:800;letter-spacing:.02em;padding:4px 9px;border-radius:999px;background:linear-gradient(135deg,#6d4aff,#2f7cf6);color:#fff}
+.aix-x{border:0;background:var(--surface);color:var(--text);width:36px;height:36px;border-radius:50%;font-size:1rem;cursor:pointer}
+.aix-p h2{font-size:1.18rem;line-height:1.3;margin:4px 0 8px}.aix-w{margin:0 0 12px;line-height:1.5}
+.aix-p h4{font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted,#888);margin:16px 0 8px}
+.aix-c{margin:0;padding:0 0 0 22px}.aix-c li{margin:0 0 10px;line-height:1.5}.aix-c li p{margin:0}
+.aix-p sup a{display:inline-block;min-width:16px;padding:0 4px;margin-left:3px;border-radius:6px;background:var(--surface);color:var(--text);font-size:.68rem;font-weight:800;text-decoration:none;text-align:center}
+.aix-m{background:var(--surface);border-radius:14px;padding:4px 14px 12px;margin-top:14px}.aix-m p{margin:0;line-height:1.5}
+.aix-wt{margin:0;padding:0 0 0 20px}.aix-wt li{margin:0 0 6px;line-height:1.45}
+.aix-s{margin-top:14px}.aix-s summary{cursor:pointer;font-weight:700;font-size:.88rem}.aix-s a{display:block;padding:8px 0;border-bottom:1px solid var(--line);color:var(--text);text-decoration:none;font-size:.86rem;line-height:1.35}.aix-s a small{color:var(--muted,#888)}
+.aix-n{font-size:.74rem;color:var(--muted,#888);margin:16px 0 0}
+.aix-b{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 12px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-weight:800;font-size:.95rem;cursor:pointer;text-align:start}
 </style>
 </head>
 <body>
@@ -3668,7 +3684,7 @@ function mkExplain(m){
       bar=`<div class="olb"><div class="olb-t"><span class="olb-r" style="left:${P(r[0])}%;width:${(P(r[1])-P(r[0])).toFixed(1)}%"></span>${base!=null?`<span class="olb-b" style="left:${P(base)}%"></span>`:""}<span class="olb-n" style="left:${P(m.value)}%"></span></div><div class="olb-l"><span>${F(r[0])}</span><span>${F(r[1])}</span></div></div>`;}
     const cf=String(x.conf||"").toLowerCase();
     return`<div class="ol-b ${cls}"><div class="ol-top"><small>${lab}</small><span class="ol-cf ${cf}">${L("Confidence","Confiance","الثقة")}: ${esc(({high:L("high","élevée","عالية"),medium:L("medium","moyenne","متوسطة"),low:L("low","faible","منخفضة")})[String(x.conf||"").toLowerCase()]||x.conf||"–")}</span></div><div class="ol-d"><i>${arrow(x.dir)}</i><b>${dl(x.dir)}</b></div>${base!=null?`<div class="ol-base"><span>${L("Most likely price","Prix le plus probable","السعر الأرجح")}</span><b>${F(base)} <small>${esc(m.unit||"")}</small>${isFinite(m.value)&&m.value?` <em class="${base>=m.value?"up":"dn"}">${base>=m.value?"+":""}${((base/m.value-1)*100).toFixed(1)}% ${L("vs today","vs aujourd'hui","مقارنة باليوم")}</em>`:""}</b></div>`:""}${bar}<p>${esc(x.why||"")}</p></div>`;};
-  return`<div class="xpl">
+  return`<div class="xpl">${d.explain&&d.explain.en?`<button type="button" class="aix-b" data-aix="${esc(m.key||m.id)}"><span>✨ AI</span>${L("Explain this move","Expliquer ce mouvement","اشرح هذه الحركة")}</button>`:""}
     <div class="xm ${/^\s*(up|rose|higher|en hausse|hausse)/i.test(mv||"")?"up":/^\s*(down|fell|lower|en baisse|baisse)/i.test(mv||"")?"dn":big>0.05?"up":big<-0.05?"dn":"fl"}">
       ${mv?`<div class="xm-h">${/^\s*(up|rose|higher|en hausse|hausse)/i.test(mv)?"▲":/^\s*(down|fell|lower|en baisse|baisse)/i.test(mv)?"▼":big>0.05?"▲":big<-0.05?"▼":"●"} ${esc(mv)}</div>`:""}
       ${hz.length?`<div class="xm-z">${hz.map(([k,x])=>`<div><small>${k}</small>${pc(x)}</div>`).join("")}</div>`:""}
@@ -3873,6 +3889,24 @@ function normMoves(B){
 }
 /* market viewer: one market at a time in a panel (full screen on phones, a side drawer on laptops),
    with previous / next, swipe, arrow keys, and shortcuts to each section of the explanation */
+// ✨ AI explanation of a market move: the story, the chain of causes with sources, what it means for ITE, what to watch
+function aiExplain(m){
+  const L=(e,f,a)=>lang==="ar"?a:lang==="fr"?f:e,d=m.drivers||{},X=d.explain||{},x=(lang!=="en"&&X[lang])||X.en;if(!x)return;
+  const heads=d.heads||[],sup=a=>(a||[]).filter(n=>heads[n-1]).map(n=>`<a href="${esc(heads[n-1].url||"#")}" target="_blank" rel="noopener" title="${esc(heads[n-1].title)}">${n}</a>`).join("");
+  let v=document.getElementById("aix");if(!v){v=document.createElement("div");v.id="aix";document.body.appendChild(v);}
+  const close=fb=>{if(fb!==true)BK.done();v.classList.remove("on");setTimeout(()=>{v.innerHTML="";},200);};
+  const used=[...new Set((x.why||[]).flatMap(w=>w.src||[]))].filter(n=>heads[n-1]).sort((a,b)=>a-b);
+  v.innerHTML=`<div class="aix-bg" data-x></div><article class="aix-p" role="dialog" aria-modal="true" aria-label="${L("AI explanation","Explication IA","شرح بالذكاء الاصطناعي")}">
+    <header><span class="aix-tag">✨ AI</span><small>${esc(mkName(m))}</small><button type="button" class="aix-x" data-x aria-label="${L("Close","Fermer","إغلاق")}">✕</button></header>
+    <h2>${esc(x.title)}</h2><p class="aix-w">${esc(x.what)}</p>
+    <h4>${L("How it happened","Comment c'est arrivé","كيف حدث ذلك")}</h4><ol class="aix-c">${(x.why||[]).map(w=>`<li><p>${esc(w.text)}${(w.src||[]).length?`<sup>${sup(w.src)}</sup>`:""}</p></li>`).join("")}</ol>
+    ${x.means?`<div class="aix-m"><h4>${L("What it means for ITE","Ce que cela signifie pour ITE","ماذا يعني ذلك لـ ITE")}</h4><p>${esc(x.means)}</p></div>`:""}
+    ${(x.watch||[]).length?`<h4>${L("What to watch","À surveiller","ما يجب مراقبته")}</h4><ul class="aix-wt">${x.watch.map(w=>`<li>${esc(w)}</li>`).join("")}</ul>`:""}
+    ${used.length?`<details class="aix-s"><summary>${L("Sources","Sources","المصادر")}</summary>${used.map(n=>`<a href="${esc(heads[n-1].url||"#")}" target="_blank" rel="noopener"><b>${n}</b> ${esc(heads[n-1].title)} <small>${esc(heads[n-1].source||"")}</small></a>`).join("")}</details>`:""}
+    <p class="aix-n">${L("Written by AI from the sourced causes; check the sources before acting.","Rédigé par l'IA à partir des causes sourcées ; vérifiez les sources avant d'agir.","كتبه الذكاء الاصطناعي من الأسباب الموثقة؛ تحقق من المصادر قبل اتخاذ القرار.")} · ${fdate(X.at)}</p></article>`;
+  v.querySelectorAll("[data-x]").forEach(b=>b.onclick=close);
+  BK.push(close);requestAnimationFrame(()=>v.classList.add("on"));
+}
 function mkViewer(){
   const L=(e,f,a)=>lang==="ar"?a:lang==="fr"?f:e;
   let v=document.getElementById("mkv");
@@ -3896,6 +3930,7 @@ function mkViewer(){
   v.querySelectorAll("[data-x]").forEach(b=>b.onclick=mkClose);
   v.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>mkGo(+b.dataset.go));
   v.querySelectorAll("[data-alert]").forEach(b=>b.onclick=ev=>{ev.stopPropagation();openSheet(b.dataset.alert);});
+  v.querySelectorAll("[data-aix]").forEach(b=>b.onclick=ev=>{ev.stopPropagation();aiExplain(m);});
   // section shortcuts from the explanation's own headings
   const body=v.querySelector("#mkv-b"),hs=[...body.querySelectorAll(".rec-h,.xpl h4,.xg-h,.xwh")].filter(h=>h.offsetParent!==null&&h.textContent.trim());
   const short=s0=>s0.replace(/[:：].*$/,"").split(/ · |\s~|\s\(|\s—/)[0].replace(/\s+/g," ").trim().slice(0,26);
