@@ -321,10 +321,25 @@ function adiacNews() { return ADIAC_MEMO ||= (async () => {
       if (!items.length) continue;
       for (const b of items.slice(0, 30)) { const title = cleanTitle(tag(b, "title"), "Les Dépêches de Brazzaville"), date = new Date(tag(b, "pubDate") || Date.now()).toISOString();
         if (title && !KEY_DOWN.test(title) && !/^edition[_ ]/i.test(title) && !/\bsupplement\b/i.test(title)) out.push({ cat: "congo", lang: "fr", title, source: "Les Dépêches de Brazzaville", url: tag(b, "link"), date, adiac: true }); }
-      log.push(`adiac: ${items.length} items, ${out.length} kept from ${u}; e.g. ${items.slice(0, 4).map(b => tag(b, "title").slice(0, 45)).join(" | ")}`); return out;
+      log.push(`adiac feed: ${items.length} items, ${out.length} articles`); break;
     } catch (e) { /* try the next address */ }
   }
-  log.push("adiac: no readable feed"); return out;
+  // The feed mostly lists the PDF editions, so the article links are read from the site's pages (newest id first)
+  const seenU = new Set(out.map(h => h.url)), page = [];
+  for (const u of ["https://www.adiac-congo.com/", "https://www.adiac-congo.com/rubrique/economie", "https://www.adiac-congo.com/rubrique/politique", "https://www.adiac-congo.com/rubrique/societe"]) {
+    try {
+      const html = await get(u, "text"); let n = 0;
+      for (const m of html.matchAll(/<a[^>]+href="((?:https:\/\/www\.adiac-congo\.com)?\/content\/[a-z0-9-]+-(\d{5,7}))"[^>]*>([^<]{25,220})<\/a>/gi)) {
+        const url = m[1].startsWith("http") ? m[1] : "https://www.adiac-congo.com" + m[1];
+        const title = m[3].replace(/&#0?39;|&rsquo;/g, "’").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/\s+/g, " ").trim();
+        if (seenU.has(url) || title.split(" ").length < 5 || KEY_DOWN.test(title) || /^(edition|suppl[ée]ment)/i.test(title)) continue;
+        seenU.add(url); page.push({ id: +m[2], h: { cat: "congo", lang: "fr", title, source: "Les Dépêches de Brazzaville", url, date: new Date().toISOString(), adiac: true } }); n++;
+      }
+      log.push(`adiac page ${u.replace("https://www.adiac-congo.com", "") || "/"}: ${n} articles`);
+    } catch (e) { log.push(`adiac page ${u}: ${e.message}`); }
+  }
+  out.push(...page.sort((a, b) => b.id - a.id).slice(0, 25).map(x => x.h));
+  return out;
 })(); }
 async function news(n) {
   const all = [];
@@ -345,10 +360,10 @@ async function news(n) {
   const pool = strict ? (keep.length >= 3 ? keep : rel) : keep.length >= 3 ? keep : rel.filter(h => h.score >= 1);   // filler (score under 1) never pads a section   // strict sections: fewer stories rather than off-topic ones
   const sorted = pool.sort((a, b) => b.score - a.score || b.date.localeCompare(a.date));
   const off = sorted.filter(h => h.official).slice(0, 3);          // up to 3 official notices always make the section
-  const adi = n.cat === "congo" ? sorted.filter(h => !off.includes(h) && isAdiac(h)).slice(0, 5) : [];   // Congo: up to 5 stories of Les Dépêches de Brazzaville lead...
+  const adi = n.cat === "congo" ? sorted.filter(h => !off.includes(h) && isAdiac(h)).slice(0, 10) : [];   // Congo: up to 5 stories of Les Dépêches de Brazzaville lead...
   const others = sorted.filter(h => !off.includes(h) && !adi.includes(h) && !(n.cat === "congo" && isAdiac(h)));   // ...and the other Congolese and regional sources follow, up to 8
   if (n.cat === "congo") log.push(`congo mix: ${all.length} found (${all.filter(isAdiac).length} Dépêches), ${fresh.length} recent, ${rel.length} on topic, ${pool.length} kept → ${off.length} official + ${adi.length} Dépêches + ${Math.min(others.length, cfg.news_per_category)} others`);
-  return [...off, ...adi, ...others.slice(0, cfg.news_per_category)];
+  return [...off, ...adi, ...others.slice(0, cfg.news_per_category * 2)];   // extra candidates: the section is cut to size after the no-repeat filter
 }
 
 /* ---------- Summary: AI if a key is set, rules otherwise ---------- */
@@ -766,6 +781,13 @@ if (!SEEN.length) { try { SEEN = (prevBrief.news || []).map(h => ({ k: seenKey(h
   });
   SEEN = SEEN.filter(x => Date.now() - new Date(x.at) < 8 * 864e5);
   log.push(`seen: ${before - headlines.length} stories from earlier days left out; Congo left: ${headlines.filter(h => h.cat === "congo").length}`);
+  // now cut each section to size: up to 3 official notices, in Congo up to 5 Dépêches stories, then the others
+  const cnt = {};
+  headlines = headlines.filter(h => { const c = cnt[h.cat] ||= { o: 0, a: 0, n: 0 };
+    if (h.official && c.o < 3) return ++c.o;
+    if (h.cat === "congo" && isAdiac(h)) return c.a < 5 && ++c.a;
+    return c.n < cfg.news_per_category && ++c.n; });
+  log.push(`congo final: ${cnt.congo ? `${cnt.congo.o} official + ${cnt.congo.a} Dépêches + ${cnt.congo.n} others` : "none"}`);
 }
 GN = prevBrief.gn_cache || {}; photoDeadline = Date.now() + 150e3;
 if (!MOCK) await addPhotos(headlines.filter(h => !h.img));
