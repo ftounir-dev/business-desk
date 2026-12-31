@@ -67,6 +67,7 @@ async function price0(m) {
         const ser = (res?.timestamp || []).map((t, i) => [new Date(t * 1000).toISOString().slice(0, 10), res.indicators?.quote?.[0]?.close?.[i]]).filter(p => typeof p[1] === "number");
         const k = ser.length ? q.value / ser[ser.length - 1][1] : 0;
         if (ser.length > 120 && k > .8 && k < 1.25) { const S = ser.map(([d, v]) => [d, +(v * k).toPrecision(6)]); q.long = S.slice(-260); q.hist = { ...histStats(S), ...(q.hist || {}) }; log.push(`history ${m.id}: ${S.length} days from Yahoo ${m.ticker}`); }
+        else log.push(`history ${m.id}: Yahoo ${m.ticker} not used (${ser.length} days, last ${ser.length ? ser[ser.length - 1][1] : "-"} vs ${q.value}, ratio ${k ? k.toFixed(2) : "-"})`);
       } catch (e) { log.push(`history ${m.id}: ${e.message}`); } }
       return q; } catch (e) { log.push(`te ${m.id}: ${e.message} (using fallback)`); } }
   if (m.fred) return fredPrice(m);
