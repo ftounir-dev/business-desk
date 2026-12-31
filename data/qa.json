@@ -1,22 +1,78 @@
 {
- "at": "2026-12-31T23:51:37.763Z",
+ "at": "2026-12-31T23:57:31.405Z",
  "checked": {
   "markets": 29,
   "news": 22,
-  "briefing": 7
+  "briefing": 5
  },
- "found": 1,
- "fixed": 1,
+ "found": 8,
+ "fixed": 8,
  "issues": [
   {
+   "area": "history",
+   "what": "pta_cn: series jumps 897 days (old data glued to today)"
+  },
+  {
+   "area": "history",
+   "what": "meg_cn: series jumps 897 days (old data glued to today)"
+  },
+  {
+   "area": "news",
+   "what": "junk: «India notifies 2nd phase of UK trade pact concessions from Jan 1; cuts» (ET Manufacturing)"
+  },
+  {
+   "area": "news",
+   "what": "junk: «H2APEX: CFO Bert Althaus to Leave the Company - Jorg Klowat to Take Ov» (Yahoo Finance)"
+  },
+  {
+   "area": "news",
+   "what": "junk: «KMDA: CFO Chaime Orlev leaves Kamada; interim finance head named» (Quantisnow)"
+  },
+  {
+   "area": "news",
+   "what": "junk: «Best CFO Events in Silicon Valley in 2027: Raising Capital, Selling a » (Grit Daily News)"
+  },
+  {
    "area": "briefing",
-   "what": "briefing order was not by impact"
+   "what": "junk in today's briefing: «H2APEX: CFO Bert Althaus to Leave the Company - Jorg Klowat to Take Ov»"
+  },
+  {
+   "area": "briefing",
+   "what": "junk in today's briefing: «Best CFO Events in Silicon Valley in 2027: Raising Capital, Selling a »"
   }
  ],
  "corrections": [
   {
+   "area": "history",
+   "what": "pta_cn: history and its % changes removed"
+  },
+  {
+   "area": "history",
+   "what": "meg_cn: history and its % changes removed"
+  },
+  {
+   "area": "news",
+   "what": "removed"
+  },
+  {
+   "area": "news",
+   "what": "removed"
+  },
+  {
+   "area": "news",
+   "what": "removed"
+  },
+  {
+   "area": "news",
+   "what": "removed"
+  },
+  {
    "area": "briefing",
-   "what": "top story now «Presidential election in March 2026: a vote hailed by observ»"
+   "what": "removed"
+  },
+  {
+   "area": "briefing",
+   "what": "removed"
   }
  ],
  "history": [
@@ -84,6 +140,11 @@
    "at": "2026-12-31T23:51:37.763Z",
    "found": 1,
    "fixed": 1
+  },
+  {
+   "at": "2026-12-31T23:57:31.405Z",
+   "found": 8,
+   "fixed": 8
   }
  ]
 }
