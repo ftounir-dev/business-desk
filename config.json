@@ -910,6 +910,21 @@
           "q": "(site:cemac.int OR site:gabonreview.com OR site:alwihdainfo.com) BEAC OR CEMAC communiqué OR décision OR règlement",
           "hl": "fr",
           "gl": "CM"
+        },
+        {
+          "q": "(site:waramina.com OR site:media.bluestargroup.africa OR site:tribune-eco.cg) BEAC OR CEMAC OR Congo",
+          "hl": "fr",
+          "gl": "CG"
+        },
+        {
+          "q": "Congo Brazzaville \"conseil des ministres\" OR \"loi de finances 2027\" OR décret janvier 2027",
+          "hl": "fr",
+          "gl": "CG"
+        },
+        {
+          "q": "(site:ecofinances.net OR site:onlybenki.com) BEAC \"appel d'offres\" OR TIMP OR \"taux interbancaire\" 2027",
+          "hl": "fr",
+          "gl": "CM"
         }
       ]
     },
@@ -1070,6 +1085,21 @@
         },
         {
           "q": "(site:swissinfo.ch OR site:japantimes.co.jp OR site:scmp.com) Bloomberg markets wrap OR oil OR dollar",
+          "hl": "en",
+          "gl": "GB"
+        },
+        {
+          "q": "(site:mansfield.energy OR site:energynow.com OR site:fortune.com) \"oil prices\" OR \"price of oil\" OR diesel",
+          "hl": "en",
+          "gl": "US"
+        },
+        {
+          "q": "(site:cnbc.com OR site:benzinga.com OR site:kitco.com) commodities OR gold OR copper OR oil \"2027\"",
+          "hl": "en",
+          "gl": "US"
+        },
+        {
+          "q": "(site:reuters.com OR site:bloomberg.com) \"markets wrap\" OR \"global markets\" OR \"dollar\" first trading day 2027",
           "hl": "en",
           "gl": "GB"
         }
