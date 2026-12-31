@@ -1,14 +1,32 @@
 {
- "at": "2026-12-31T23:46:05.970Z",
+ "at": "2026-12-31T23:47:20.496Z",
  "checked": {
   "markets": 29,
   "news": 18,
   "briefing": 7
  },
- "found": 0,
- "fixed": 0,
- "issues": [],
- "corrections": [],
+ "found": 2,
+ "fixed": 2,
+ "issues": [
+  {
+   "area": "history",
+   "what": "pta_cn: series jumps 897 days (old data glued to today)"
+  },
+  {
+   "area": "history",
+   "what": "meg_cn: series jumps 897 days (old data glued to today)"
+  }
+ ],
+ "corrections": [
+  {
+   "area": "history",
+   "what": "pta_cn: history and its % changes removed"
+  },
+  {
+   "area": "history",
+   "what": "meg_cn: history and its % changes removed"
+  }
+ ],
  "history": [
   {
    "at": "2026-12-31T20:44:02.508Z",
@@ -69,6 +87,11 @@
    "at": "2026-12-31T23:46:05.970Z",
    "found": 0,
    "fixed": 0
+  },
+  {
+   "at": "2026-12-31T23:47:20.496Z",
+   "found": 2,
+   "fixed": 2
   }
  ]
 }
