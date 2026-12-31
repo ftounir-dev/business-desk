@@ -362,9 +362,9 @@ async function rootsFromArticles(m, d) {
         if (docs.length >= 9) break; }
     } catch {}
   }
-  if (!docs.length) return null;
+  if (!docs.length) { log(`behind ${m.id}: no article could be read`); return null; }
   const t = await llm(`Use ONLY the article texts below; never add a fact, number, date or name that is not in them.\n` + rootsAsk(m, d) + "\n\n" + docs.map((x, i) => `[${x.site}] ${x.title}\n${x.text}`).join("\n\n") + "\n\n" + rootsJson, 5000);
-  const out = loose(t); if (!out || !Array.isArray(out.items)) return null;
+  const out = loose(t); if (!out || !Array.isArray(out.items)) { log(`behind ${m.id}: ${docs.length} articles read, but the answer was not usable (${String(t || "").length} chars)`); return null; }
   return { out, links: docs.map(x => ({ title: x.title, url: x.url })) };
 }
 for (const id of rtIds) {
