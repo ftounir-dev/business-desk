@@ -1,7 +1,73 @@
 {
  "runs": [
   {
-   "at": "2026-12-30T23:58:41.310Z",
+   "at": "2026-12-31T00:15:04.848Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "pet_cn",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs fell over the week: PTA futures -1.3% and MEG futures -1.6% in China, taking about 92 RMB to the raw-material cost of a tonne of PET (-1.4%)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned and US crude stocks rose; Zhengzhou February PET then fell 1.77% to 7,750 yuan/t on 24 December."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs fell over the week: PTA futures -1.3% and MEG futures -1.6% in China, taking about 92 RMB to the raw-material cost of a tonne of PET (-1.4%)."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned for now; US crude stocks rose 828,000 barrels and the dollar held near a 21-month high."
+    },
+    {
+     "id": "maize",
+     "rule": "not verified: only CMB News (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Corn prices rose following increased feed demand from destinations like Tunisia."
+    },
+    {
+     "id": "maize",
+     "rule": "not verified: only AgroLatam (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Chinese buying stepped in to support Chicago futures, offsetting the downward pressure from a stronger US dollar."
+    },
+    {
+     "id": "maize",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Earlier USDA export slashes had previously driven prices near six-month lows, highlighting sensitivity to official supply-demand reports."
+    },
+    {
+     "id": "maize",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: +0.7% is inside this market's usual range of about ±5.9% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "ojuice",
+     "rule": "not verified: only Howl.Link (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Orange juice futures remained under pressure towards year-end."
+    },
+    {
+     "id": "ojuice",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: -3.5% is inside this market's usual range of about ±9.1% over this period, so no specific event is needed to explain it."
+    }
+   ]
+  },
+  {
+   "at": "2026-12-30T23:41:48.063Z",
    "mode": "rules",
    "findings": [
     {
@@ -4885,84 +4951,6 @@
      "rule": "finance advice relies on an FX move that is not happening (EUR/USD -2.6% in a month)",
      "action": "clause removed",
      "text": "Budget European resin at $1,470/t USD equivalent; EUR strength directly impacts local settlement costs."
-    }
-   ]
-  },
-  {
-   "at": "2026-12-26T10:56:47.903Z",
-   "mode": "rules+ai",
-   "findings": [
-    {
-     "id": "silver",
-     "rule": "the wording contradicts the direction (confusing for a reader)",
-     "action": "removed",
-     "text": "Energy-driven inflation fears lifted yields and caused a dollar-related dip."
-    },
-    {
-     "id": "silver",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "US rate-hike bets persist despite soft inflation, lifting yields and pressuring precious metals."
-    },
-    {
-     "id": "sunoil",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Argentina has replaced the Black Sea as India's top supplier, while Ukrainian FOB prices hold steady at EUR 0.39/kg FCA for seeds."
-    },
-    {
-     "id": "soyoil",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Soybean oil prices increasingly follow crude oil dynamics rather than traditional grain trends, linking energy shocks to edible oil values."
-    },
-    {
-     "id": "cocoa",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Processors like Barry Callebaut report profits below forecasts due to pricey cocoa, while shoppers face soaring chocolate prices."
-    },
-    {
-     "id": "pet_cn",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A small move (-1.2%): no market-moving news was reported for this period."
-    },
-    {
-     "id": "pet_cn",
-     "rule": "the analyst view only says there is no trigger",
-     "action": "not used",
-     "text": "Chinese PET futures slipped marginally over the week with no direct catalyst reported in available headlines. In this market, domestic margins track paraxylene feedstocks and downstream bottle packaging run rates, so pro"
-    },
-    {
-     "id": "pet_fea",
-     "rule": "not verified: only no source (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Converters reduced spot resin purchases as downstream beverage packaging consumption entered its typical winter lull."
-    },
-    {
-     "id": "pet_fea",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Indian buyers are already preparing advance contracts for anticipated summer demand, providing a floor for regional Asian trade."
-    },
-    {
-     "id": "pet_fea",
-     "rule": "no cause confirmed by reliable sources",
-     "action": "flagged",
-     "text": "Down 2.56% on the day to $1,140 per tonne"
-    },
-    {
-     "id": "pet_fea",
-     "rule": "summary replaced: no reliable cause for the move",
-     "action": "updated",
-     "text": "Down 2.56% on the day to $1,140 per tonne"
-    },
-    {
-     "id": "pet_eu",
-     "rule": "sources are older than the move (over 14 days)",
-     "action": "moved to background",
-     "text": "The European Commission opened a safeguard investigation into PET-chain imports, raising the prospect of future trade restrictions."
     }
    ]
   }
