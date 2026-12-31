@@ -4115,7 +4115,7 @@ function textRuns(pg){
         frag+=w[0][c];fb=fb?{left:fb.left,right:Math.max(fb.right,q.right),top:fb.top,bottom:Math.max(fb.bottom,q.bottom)}:{left:q.left,right:q.right,top:q.top,bottom:q.bottom};}
       if(frag)words.push([frag,fb]);}
     for(const [wt,b] of words){
-      if(ln&&Math.abs(b.top-R.top-ln.top)<fs*.5){ln.text+=" "+wt;ln.right=Math.max(ln.right,b.right-R.left);ln.bottom=Math.max(ln.bottom,b.bottom-R.top);}
+      if(ln&&Math.abs(b.top-R.top-ln.top)<fs*.5){ln.text+=" "+wt;ln.right=Math.max(ln.right,b.right-R.left);ln.left=Math.min(ln.left,b.left-R.left);ln.bottom=Math.max(ln.bottom,b.bottom-R.top);}
       else{push();ln={text:wt,left:b.left-R.left,right:b.right-R.left,top:b.top-R.top,bottom:b.bottom-R.top,fs,ff,bold,it,col,ls:cs.letterSpacing};}}
     push();}
   return runs;
@@ -4123,22 +4123,28 @@ function textRuns(pg){
 function drawRuns(pdf,runs,visible){
   const k=210/794,PT=k/0.3528;
   const rgb=c=>{const m=String(c).match(/\d+(\.\d+)?/g);if(String(c)[0]==="#"){const h=c.slice(1);const v=h.length===3?h.split("").map(x=>parseInt(x+x,16)):[0,2,4].map(i=>parseInt(h.slice(i,i+2),16));return v;}return m?m.slice(0,3).map(Number):[26,23,20];};
-  const fix=t=>t.replace(/\u2212/g,"\u2013").replace(/[\u2011\u2012]/g,"-").replace(/\u202f|\u00a0/g," ").replace(/[^\x20-\x7e\u00a0-\u00ff\u2013\u2014\u2018\u2019\u201c\u201d\u2026\u2022\u20ac]/g,"");
-  for(const r of runs){const t=fix(r.text).trim();if(!t)continue;
+  const AR=/[\u0600-\u06ff\u0750-\u077f\ufb50-\ufdff\ufe70-\ufeff]/;
+  const fix=(t,ar)=>t.replace(/\u2212/g,"\u2013").replace(/[\u2011\u2012]/g,"-").replace(/\u202f|\u00a0/g," ").replace(/[\u200e\u200f\u061c]/g,"").replace(ar?/[^\x20-\x7e\u00a0-\u00ff\u2013\u2014\u2018\u2019\u201c\u201d\u2026\u2022\u20ac\u0600-\u06ff\u0750-\u077f\ufb50-\ufdff\ufe70-\ufeff]/g:/[^\x20-\x7e\u00a0-\u00ff\u2013\u2014\u2018\u2019\u201c\u201d\u2026\u2022\u20ac]/g,"");
+  for(const r of runs){const ar=AR.test(r.text)&&pdf.__amiri;let t=fix(r.text,ar).trim();if(!t)continue;if(ar)t=t.replace(/\s*\(\s*/g," – ").replace(/\s*\)\s*/g," ").replace(/^ – /,"").trim();   // brackets come out mirrored in Arabic PDF text: use a dash instead
+    if(ar){pdf.setFont("amiri",r.bold?"bold":"normal");pdf.setFontSize(r.fs*PT);const [R1,G1,B1]=rgb(r.col);pdf.setTextColor(R1,G1,B1);
+      pdf.text(t,r.right*k,(r.bottom-r.fs*.3)*k,{align:"right",renderingMode:visible?"fill":"invisible"});continue;}
     pdf.setFont(r.ff,r.bold&&r.it?"bolditalic":r.bold?"bold":r.it?"italic":"normal");pdf.setFontSize(r.fs*PT);
     const want=(r.right-r.left)*k,have=pdf.getTextWidth(t),cs=t.length>1?(want-have)/(t.length-1):0;
     const [R0,G0,B0]=rgb(r.col);pdf.setTextColor(R0,G0,B0);
-    pdf.text(t,r.left*k,(r.bottom-r.fs*.235)*k,{renderingMode:visible?"fill":"invisible",charSpace:Math.max(-.6,Math.min(1.6,cs))});}
+    pdf.text(t,r.left*k,(r.bottom-r.fs*.235)*k,{renderingMode:visible?"fill":"invisible",charSpace:Math.max(-.25,Math.min(1.6,cs))});}
   pdf.setTextColor(0,0,0);
 }
 async function pagesToPdf(pages){
-  const {h2c,jsPDF}=await loadH2P(),pdf=new jsPDF({unit:"mm",format:"a4",orientation:"portrait",compress:true}),vec=lang!=="ar";
+  const {h2c,jsPDF}=await loadH2P(),pdf=new jsPDF({unit:"mm",format:"a4",orientation:"portrait",compress:true}),vec=true;
+  if(lang==="ar"){   // Arabic: embed the Amiri font (Arabic and Latin glyphs) so the Arabic text is sharp and copyable too
+    const b64=async u=>{const ab=await (await fetch(u)).arrayBuffer(),by=new Uint8Array(ab);let s0="";for(let q=0;q<by.length;q+=32768)s0+=String.fromCharCode.apply(null,by.subarray(q,q+32768));return btoa(s0);};
+    try{pdf.addFileToVFS("amiri-r.ttf",await b64("vendor/amiri-regular.ttf"));pdf.addFont("amiri-r.ttf","amiri","normal");pdf.addFileToVFS("amiri-b.ttf",await b64("vendor/amiri-bold.ttf"));pdf.addFont("amiri-b.ttf","amiri","bold");pdf.__amiri=true;}catch(e){console.log("amiri",e);}}
   for(let i=0;i<pages.length;i++){const pg=pages[i],runs=vec?textRuns(pg):[];
-    if(vec)pg.classList.add("rn-notext");
+    if(vec)pg.classList.add("rn-notext");if(lang==="ar"&&!pdf.__amiri)pg.classList.remove("rn-notext");
     const c=await h2c(pg,{scale:3,backgroundColor:"#fffdf9",useCORS:true,logging:false,windowWidth:794,width:794,height:1123});
     pg.classList.remove("rn-notext");
     if(i)pdf.addPage();pdf.addImage(c.toDataURL("image/jpeg",.95),"JPEG",0,0,210,297);
-    if(vec)drawRuns(pdf,runs,true);}
+    if(vec)drawRuns(pdf,runs,!(lang==="ar"&&!pdf.__amiri));}
   return pdf.output("blob");
 }
 async function mkReport(m,btn){
@@ -4150,7 +4156,7 @@ async function mkReport(m,btn){
     const pages=[...root.querySelectorAll(".rn-pg")];
     // fit each page on one A4 sheet: shrink its type step by step until nothing overflows
     for(const pg of pages){const body=pg.querySelector(".rn-body");let k=1;pg.style.fontSize="15px";
-      while(body.scrollHeight>body.clientHeight+1&&k>.72){k-=.03;pg.style.fontSize=(15*k).toFixed(2)+"px";}}
+      while(body.scrollHeight>body.clientHeight+1&&k>.64){k-=.03;pg.style.fontSize=(15*k).toFixed(2)+"px";}}
     const now=new Date(),name=`${mkName(m).replace(/[^\w\u00C0-\u024F\u0600-\u06FF]+/g,"-")}-${now.toISOString().slice(0,10)}.pdf`;
     const blob=await pagesToPdf(pages);
     wrap.remove();

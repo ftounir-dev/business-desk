@@ -266,9 +266,9 @@ const sigOf = d => (d.points || []).map(p => p.text).join("|").slice(0, 3000);
 for (const id of ids) { const d = item(B, id).drivers, p = prev[id]; if (d && !d.explain && p && p.explain && (p.explain.sig === sigOf(d) || Date.now() - new Date(p.explain.at) < 12 * 36e5)) d.explain = p.explain; }
 const exIds = ids.filter(id => { const d = item(B, id).drivers; return d && (d.points || []).length && (!d.explain || d.explain.v !== 2 || (d.explain.sig !== sigOf(d) && Date.now() - new Date(d.explain.at) > 6 * 36e5) || Date.now() - new Date(d.explain.at) > 36 * 36e5); })
   .sort((a, b) => { const P = ["sunoil", "palmoil", "sugar", "pet_cn", "brent", "eurusd", "usdxaf"], pa = P.indexOf(a), pb = P.indexOf(b);   // ITE's key costs first, then the biggest moves
-    return (pa < 0 ? 99 : pa) - (pb < 0 ? 99 : pb) || Math.abs((item(B, b).hist || {}).m1 || 0) - Math.abs((item(B, a).hist || {}).m1 || 0); }).slice(0, 8);
+    return (pa < 0 ? 99 : pa) - (pb < 0 ? 99 : pb) || Math.abs((item(B, b).hist || {}).m1 || 0) - Math.abs((item(B, a).hist || {}).m1 || 0); }).slice(0, 4);
 for (const ch of exIds.reduce((a, id, i) => (i % 2 ? a[a.length - 1].push(id) : a.push([id]), a), [])) {
-  if (left() < 200e3) break;   // leave time for the outlook and the translations
+  if (left() < 330e3) break;   // leave time for the outlook and the translations
   try {
     const facts = ch.map(id => { const m = item(B, id), d = m.drivers || {};
       return `\n[${id}] ${m.name} (${m.unit}), now ${m.value}. ${d.move || movesOf(id)}
@@ -323,10 +323,11 @@ Return ONLY JSON with these keys: ${ch.join(", ")}. Each: {"short": {"dir": "up|
 for (const id of ids) { const m = item(B, id), o = OUT[id]; if (o && (o.short || o.medium)) m.drivers.outlook = { ...o, at: new Date().toISOString() }; else if (prev[id] && prev[id].outlook) m.drivers.outlook = prev[id].outlook; }
 
 // ---- French and Arabic: one translation pass over everything written in English (English stays the master) ----
-const enOf = id => { const d = item(B, id).drivers || {}, o = d.outlook || {};
+const enOfD = d0 => { const d = d0 || {}, o = d.outlook || {};
   return { move: d.move || "", en: d.en || "", points: (d.points || []).map(x => x.text), analysis: d.analysis || "", context: (d.context || []).map(x => x.text), hows: (d.points || []).map(x => x.how || ""), corr: d.corr || "", tags: d.tags || [],
     short_base: o.short?.base || "", short_why: o.short?.why || "", medium_base: o.medium?.base || "", medium_why: o.medium?.why || "",
     watch: o.watch || [], reco_procurement: o.reco?.procurement || "", reco_finance: o.reco?.finance || "", action: o.action || "" }; };
+const enOf = id => enOfD(item(B, id).drivers);
 for (const ch of chunks) {
   if (left() < 60e3) break;
   try {
@@ -339,6 +340,13 @@ ${JSON.stringify(src)}`, 7000);
   } catch (e) { log("i18n: " + e.message.slice(0, 120)); }
 }
 for (const id of ids) { const d = item(B, id).drivers; if (d && !d.i18n && prev[id] && prev[id].i18n && prev[id].at === d.at) d.i18n = prev[id].i18n; }
+// a market not re-translated this run keeps every earlier translation whose English is unchanged, so French and Arabic never fall back to English
+for (const id of ids) { const d = item(B, id).drivers, p = prev[id]; if (!d || !p || !p.i18n) continue;
+  const E = enOfD(d), P = enOfD(p), same = k => JSON.stringify(E[k]) === JSON.stringify(P[k]);
+  d.i18n = d.i18n || {};
+  for (const lg of ["fr", "ar"]) { const old = p.i18n[lg]; if (!old) continue; const cur = d.i18n[lg] || {};
+    for (const k of Object.keys(E)) if ((cur[k] == null || cur[k] === "" || (Array.isArray(cur[k]) && !cur[k].length)) && old[k] != null && same(k)) cur[k] = old[k];
+    d.i18n[lg] = cur; } }
 
 await fs.writeFile(FILE, JSON.stringify(B, null, 1));
 log(`${ids.length} items · why ${Object.keys(WHY).length} · outlook ${Object.keys(OUT).length}`);
