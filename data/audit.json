@@ -1,6 +1,72 @@
 {
  "runs": [
   {
+   "at": "2026-12-31T13:35:29.918Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "gold",
+     "rule": "correlation explanation rested on an unverified source",
+     "action": "replaced by the computed figures",
+     "text": "Over 90 days it moves largely independently of EUR/USD (0.06), closely with Silver (0.89)."
+    },
+    {
+     "id": "gold",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "The Fed raised rates to 4.00–4.25% on 9 December; core PCE inflation reached 3.4% in November, its highest since November 2023, and markets price an 85% chance of another hike in January."
+    },
+    {
+     "id": "silver",
+     "rule": "not verified: only pv magazine Global (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Solar industry demand weakened, reducing industrial consumption of silver as year-end approached."
+    },
+    {
+     "id": "silver",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Fed tightening and hawkish tilt strengthened the U.S. dollar, reducing the appeal of non-yielding precious metals like silver."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.5% and MEG futures +3.6% in China, adding about 338 RMB to the raw-material cost of a tonne of PET (+5.0%)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent rose 3.7% to $87.43 and WTI 3.8% on 31 December after The New York Times reported Trump is weighing fresh strikes on Iran; Houthi strikes on Saudi Arabia and Hormuz disruption added to the premium."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.5% and MEG futures +3.6% in China, adding about 338 RMB to the raw-material cost of a tonne of PET (+5.0%)."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned for now; US crude stocks rose 828,000 barrels and the dollar held near a 21-month high."
+    },
+    {
+     "id": "px_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: -7.8% is inside this market's usual range of about ±16.1% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "ojuice",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: -4.6% is inside this market's usual range of about ±18.6% over this period, so no specific event is needed to explain it."
+    }
+   ]
+  },
+  {
    "at": "2026-12-31T13:16:08.172Z",
    "mode": "rules",
    "findings": [
@@ -4995,42 +5061,6 @@
      "rule": "move inside the usual range",
      "action": "explained as a normal fluctuation",
      "text": "A small move (-0.2%): no market-moving news was reported for this period."
-    }
-   ]
-  },
-  {
-   "at": "2026-12-27T07:14:10.874Z",
-   "mode": "rules+ai",
-   "findings": [
-    {
-     "id": "silver",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Silver is experiencing its worst year since 1981, highlighting significant broader structural pressures despite recent monthly gains."
-    },
-    {
-     "id": "sunoil",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Argentina increasingly replaces the Black Sea as a top supplier for key import markets like India, altering global trade flows."
-    },
-    {
-     "id": "soyoil",
-     "rule": "not verified: only www.stonex.com (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Soybean oil futures increasingly follow crude oil market dynamics due to biofuel demand links."
-    },
-    {
-     "id": "soyoil",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Pre-holiday positioning and slight session gains in the broader soy complex supported prices."
-    },
-    {
-     "id": "cocoa",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "High cocoa costs continue to squeeze chocolate manufacturers' profit margins and drive up retail prices for shoppers."
     }
    ]
   }
