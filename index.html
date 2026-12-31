@@ -2555,6 +2555,9 @@ html.nrd-open{overflow:hidden}
 
 
 
+.rn-notext,.rn-notext *{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}.rn-notext svg text{fill:transparent!important}.rn-notext .rn-gl{color:inherit!important}
+.rn-ef.down .rn-gl{-webkit-text-fill-color:#9b1c1c!important;color:#9b1c1c!important}.rn-ef.up .rn-gl{-webkit-text-fill-color:#1d6b3a!important;color:#1d6b3a!important}.rn-ef .rn-gl{-webkit-text-fill-color:#6d6559;color:#6d6559}
+.rn-chain,.rn-ul,.rn-notes ol{list-style:none!important}.rn-chain li,.rn-ul li,.rn-notes li{position:relative;padding-inline-start:1.5em!important}.rn-mk{position:absolute;inset-inline-start:0;top:0;font-family:Arial,Helvetica,sans-serif;font-weight:700;color:#7a1f2b}.rn-chain{padding-inline-start:0!important}.rn-ul{padding-inline-start:0!important}.rn-notes ol{padding-inline-start:0!important}.rn-notes li{padding-inline-start:1.9em!important}
 </style>
 </head>
 <body>
@@ -4070,27 +4073,51 @@ let H2P=null;
 function loadH2P(){return H2P||=Promise.all(["vendor/html2canvas-pro.min.js","vendor/jspdf.umd.min.js"].map(src=>new Promise((ok,no)=>{const sc=document.createElement("script");sc.src=src;sc.onload=ok;sc.onerror=()=>no(new Error("load "+src));document.head.appendChild(sc);})))
   .then(()=>{const h=window.html2canvas;return{h2c:typeof h==="function"?h:(h.default||h.html2canvas),jsPDF:window.jspdf.jsPDF};}).catch(e=>{H2P=null;throw e;});}
 // render fixed A4 pages (794×1123 px each) to a PDF, one image per page
-// an invisible text layer laid exactly over the page picture, so the PDF's text can be selected, searched and copied
-function textLayer(pdf,pg){
-  const R=pg.getBoundingClientRect(),k=210/794,PT=k/0.3528;
-  const fix=t=>t.replace(/[\u2212\u2011\u2012]/g,"-").replace(/[\u25bc\u25b2\u25ba\u2713\u2197\u2198]/g,"").replace(/\u202f|\u00a0/g," ").replace(/[^\x20-\x7e\u00a0-\u00ff\u2013\u2014\u2018\u2019\u201c\u201d\u2026\u2022\u20ac]/g,"");
-  const out=(ln,cs,fs)=>{if(!ln)return;const t=fix(ln.text).trim();if(!t)return;const same=t===ln.text.trim()&&cs.textTransform==="none";
-    const ff=/Arial|Helvetica|sans-serif/.test(cs.fontFamily.split(",")[0])||!/Georgia|Times|serif/.test(cs.fontFamily)?"helvetica":"times",bold=+cs.fontWeight>=600,it=cs.fontStyle==="italic";
-    pdf.setFont(ff,bold&&it?"bolditalic":bold?"bold":it?"italic":"normal");pdf.setFontSize(fs*PT);
-    const want=(ln.right-ln.left)*k,have=pdf.getTextWidth(t),cs2=same&&t.length>1?(want-have)/(t.length-1):0;
-    pdf.text(t,(ln.left-R.left)*k,(ln.bottom-R.top-fs*.24)*k,{renderingMode:"invisible",charSpace:Math.max(-1,Math.min(2,cs2))});};
+// Crisp text: every line of text is measured on the page, the page is pictured WITHOUT its text (rules, charts, shading),
+// then each line is written back as real PDF text in the same place, size, weight and colour: sharp at any zoom, and copyable
+function textRuns(pg){
+  const R=pg.getBoundingClientRect(),runs=[];
   const W=document.createTreeWalker(pg,NodeFilter.SHOW_TEXT);let n;
-  while((n=W.nextNode())){const t=n.nodeValue;if(!t||!t.trim())continue;const el=n.parentElement;if(!el)continue;const cs=getComputedStyle(el);if(cs.visibility==="hidden"||cs.display==="none")continue;
-    const fs=parseFloat(el.getAttribute&&el.getAttribute("font-size"))*(el.ownerSVGElement?el.ownerSVGElement.getBoundingClientRect().width/el.ownerSVGElement.viewBox.baseVal.width:1)||parseFloat(cs.fontSize);
-    let ln=null;for(const w of t.matchAll(/\S+/g)){const r=document.createRange();r.setStart(n,w.index);r.setEnd(n,w.index+w[0].length);const b=r.getBoundingClientRect();if(!b.width)continue;
-      if(ln&&Math.abs(b.top-ln.top)<fs*.5){ln.text+=" "+w[0];ln.right=b.right;ln.bottom=Math.max(ln.bottom,b.bottom);}else{out(ln,cs,fs);ln={text:w[0],left:b.left,right:b.right,top:b.top,bottom:b.bottom};}}
-    out(ln,cs,fs);}
+  while((n=W.nextNode())){const t0=n.nodeValue;if(!t0||!t0.trim())continue;const el=n.parentElement;if(!el||el.closest(".rn-gl"))continue;const cs=getComputedStyle(el);if(cs.visibility==="hidden"||cs.display==="none")continue;
+    const svg=el.ownerSVGElement,sc=svg?svg.getBoundingClientRect().width/svg.viewBox.baseVal.width:1;
+    const fs=svg?parseFloat(el.getAttribute("font-size")||12)*sc:parseFloat(cs.fontSize);
+    const t=cs.textTransform==="uppercase"?t0.toUpperCase():t0;
+    const fam=(svg?el.getAttribute("font-family")||"":cs.fontFamily).split(",")[0],ff=/Georgia|Times|serif/i.test(fam)&&!/sans/i.test(fam)?"times":"helvetica";
+    const fw=svg?(el.getAttribute("font-weight")||"400"):cs.fontWeight,bold=fw==="bold"||+fw>=600,it=cs.fontStyle==="italic";
+    const col=svg?(el.getAttribute("fill")||"#1a1714"):cs.color;
+    let ln=null;const push=()=>{if(ln)runs.push(ln);};
+    const words=[];for(const w of t.matchAll(/\S+/g)){const r=document.createRange();r.setStart(n,w.index);r.setEnd(n,w.index+w[0].length);const rs=[...r.getClientRects()].filter(q=>q.width>0);if(!rs.length)continue;
+      if(rs.length===1){words.push([w[0],rs[0]]);continue;}
+      // a word broken over two lines (after a dash): split it where the line breaks
+      let frag="",fb=null;for(let c=0;c<w[0].length;c++){const rc=document.createRange();rc.setStart(n,w.index+c);rc.setEnd(n,w.index+c+1);const q=rc.getBoundingClientRect();
+        if(fb&&Math.abs(q.top-fb.top)>fs*.5){words.push([frag,fb]);frag="";fb=null;}
+        frag+=w[0][c];fb=fb?{left:fb.left,right:Math.max(fb.right,q.right),top:fb.top,bottom:Math.max(fb.bottom,q.bottom)}:{left:q.left,right:q.right,top:q.top,bottom:q.bottom};}
+      if(frag)words.push([frag,fb]);}
+    for(const [wt,b] of words){
+      if(ln&&Math.abs(b.top-R.top-ln.top)<fs*.5){ln.text+=" "+wt;ln.right=Math.max(ln.right,b.right-R.left);ln.bottom=Math.max(ln.bottom,b.bottom-R.top);}
+      else{push();ln={text:wt,left:b.left-R.left,right:b.right-R.left,top:b.top-R.top,bottom:b.bottom-R.top,fs,ff,bold,it,col,ls:cs.letterSpacing};}}
+    push();}
+  return runs;
 }
-async function pagesToPdf(pages,note){
-  const {h2c,jsPDF}=await loadH2P(),pdf=new jsPDF({unit:"mm",format:"a4",orientation:"portrait",compress:true});
-  for(let i=0;i<pages.length;i++){const c=await h2c(pages[i],{scale:2,backgroundColor:"#fffdf9",useCORS:true,logging:false,windowWidth:794,width:794,height:1123});
-    if(i)pdf.addPage();pdf.addImage(c.toDataURL("image/jpeg",.92),"JPEG",0,0,210,297);
-    if(lang!=="ar")textLayer(pdf,pages[i]);}
+function drawRuns(pdf,runs,visible){
+  const k=210/794,PT=k/0.3528;
+  const rgb=c=>{const m=String(c).match(/\d+(\.\d+)?/g);if(String(c)[0]==="#"){const h=c.slice(1);const v=h.length===3?h.split("").map(x=>parseInt(x+x,16)):[0,2,4].map(i=>parseInt(h.slice(i,i+2),16));return v;}return m?m.slice(0,3).map(Number):[26,23,20];};
+  const fix=t=>t.replace(/\u2212/g,"\u2013").replace(/[\u2011\u2012]/g,"-").replace(/\u202f|\u00a0/g," ").replace(/[^\x20-\x7e\u00a0-\u00ff\u2013\u2014\u2018\u2019\u201c\u201d\u2026\u2022\u20ac]/g,"");
+  for(const r of runs){const t=fix(r.text).trim();if(!t)continue;
+    pdf.setFont(r.ff,r.bold&&r.it?"bolditalic":r.bold?"bold":r.it?"italic":"normal");pdf.setFontSize(r.fs*PT);
+    const want=(r.right-r.left)*k,have=pdf.getTextWidth(t),cs=t.length>1?(want-have)/(t.length-1):0;
+    const [R0,G0,B0]=rgb(r.col);pdf.setTextColor(R0,G0,B0);
+    pdf.text(t,r.left*k,(r.bottom-r.fs*.235)*k,{renderingMode:visible?"fill":"invisible",charSpace:Math.max(-.6,Math.min(1.6,cs))});}
+  pdf.setTextColor(0,0,0);
+}
+async function pagesToPdf(pages){
+  const {h2c,jsPDF}=await loadH2P(),pdf=new jsPDF({unit:"mm",format:"a4",orientation:"portrait",compress:true}),vec=lang!=="ar";
+  for(let i=0;i<pages.length;i++){const pg=pages[i],runs=vec?textRuns(pg):[];
+    if(vec)pg.classList.add("rn-notext");
+    const c=await h2c(pg,{scale:3,backgroundColor:"#fffdf9",useCORS:true,logging:false,windowWidth:794,width:794,height:1123});
+    pg.classList.remove("rn-notext");
+    if(i)pdf.addPage();pdf.addImage(c.toDataURL("image/jpeg",.95),"JPEG",0,0,210,297);
+    if(vec)drawRuns(pdf,runs,true);}
   return pdf.output("blob");
 }
 async function mkReport(m,btn){
@@ -4157,18 +4184,18 @@ function rpHtml(m){
   if(pts.length){const wt=pts.reduce((t0,q)=>t0+(+q.w||0),0)||1,dn=Math.round(pts.filter(q=>q.dir==="down").reduce((t0,q)=>t0+(+q.w||0),0)/wt*100);
     p1+=`<h2 class="rn-h"><b>1</b>${L("What moved the price","Ce qui a fait bouger le prix","ما الذي حرّك السعر")}<span>${L(`${dn}% of the pressure pushed it lower, ${100-dn}% higher`,`${dn} % de la pression à la baisse, ${100-dn} % à la hausse`,`${dn}% من الضغط نحو الانخفاض و${100-dn}% نحو الارتفاع`)}</span></h2>
       <table class="rn-tb"><thead><tr><th>#</th><th>${L("Driver and how it works","Facteur et mécanisme","العامل وكيف يؤثر")}</th><th>${L("Effect","Effet","الأثر")}</th><th>${L("Weight","Poids","الوزن")}</th></tr></thead><tbody>
-      ${[...pts].sort((a,b)=>(+b.w||0)-(+a.w||0)).map((q,k)=>`<tr><td class="rn-n">${k+1}</td><td><p>${esc(q.text)}${ref(q.src)}</p>${q.how?`<p class="rn-how">${esc(q.how)}</p>`:""}</td><td class="rn-ef ${q.dir}">${q.dir==="down"?"▼":"▲"} ${dirW(q.dir)}${q.verify&&q.verify.by&&q.verify.by.length?`<small>${L("Confirmed:","Confirmé :","مؤكَّد:")} ${esc(q.verify.by.slice(0,2).join(", "))}</small>`:""}</td><td class="rn-w"><b>${q.w?Math.round(q.w)+"%":"—"}</b><span><i style="width:${Math.min(100,(+q.w||0)/Math.max(...pts.map(z=>+z.w||1))*100)}%"></i></span></td></tr>`).join("")}</tbody></table>`;}
+      ${[...pts].sort((a,b)=>(+b.w||0)-(+a.w||0)).map((q,k)=>`<tr><td class="rn-n">${k+1}</td><td><p>${esc(q.text)}${ref(q.src)}</p>${q.how?`<p class="rn-how">${esc(q.how)}</p>`:""}</td><td class="rn-ef ${q.dir}"><span class="rn-gl">${q.dir==="down"?"▼":"▲"}</span> ${dirW(q.dir)}${q.verify&&q.verify.by&&q.verify.by.length?`<small>${L("Confirmed:","Confirmé :","مؤكَّد:")} ${esc(q.verify.by.slice(0,2).join(", "))}</small>`:""}</td><td class="rn-w"><b>${q.w?Math.round(q.w)+"%":"—"}</b><span><i style="width:${Math.min(100,(+q.w||0)/Math.max(...pts.map(z=>+z.w||1))*100)}%"></i></span></td></tr>`).join("")}</tbody></table>`;}
   // ================= PAGE 2 =================
   let p2="";
   if(x&&(x.why||[]).length){p2+=`<h2 class="rn-h"><b>2</b>${L("The chain of events","L'enchaînement des faits","تسلسل الأحداث")}<span>${L("written by AI from the sourced drivers","rédigé par l'IA à partir des facteurs sourcés","كتبه الذكاء الاصطناعي من العوامل الموثقة")}</span></h2>`;
     if((x.key||[]).length)p2+=`<table class="rn-keys"><tr>${x.key.map(k=>`<td><b>${esc(k.value)}</b><span>${esc(k.label)}</span></td>`).join("")}</tr></table>`;
-    p2+=`<ol class="rn-chain">${x.why.map(w=>`<li>${w.who?`<b>${esc(w.who)}.</b> `:""}${esc(w.text)}${ref(w.src)}</li>`).join("")}</ol>`;
+    p2+=`<ol class="rn-chain">${x.why.map((w,k)=>`<li><span class="rn-mk">${k+1}.</span>${w.who?`<b>${esc(w.who)}.</b> `:""}${esc(w.text)}${ref(w.src)}</li>`).join("")}</ol>`;
     if(x.means)p2+=`<blockquote class="rn-q"><div class="rn-sc">${L("Implication for the business","Implication pour l'entreprise","الأثر على الأعمال")}${x.link?` · ${x.link==="direct"?L("direct input","intrant direct","مدخل مباشر"):L("indirect signal","signal indirect","مؤشر غير مباشر")}`:""}</div>${esc(x.means)}</blockquote>`;}
   // two columns: outlook | background
   let colA="",colB="";
   if(o.short||o.medium){const num=v=>parseFloat(String(v||"").replace(/[^\d.]/g,""));
     colA+=`<h2 class="rn-h"><b>3</b>${L("Outlook","Perspectives","التوقعات")}</h2><table class="rn-tb rn-ot"><thead><tr><th>${L("Horizon","Horizon","الأفق")}</th><th>${L("View","Vue","التوقع")}</th><th>${L("Most likely","Probable","الأرجح")}</th><th>${L("Range","Fourchette","النطاق")}</th></tr></thead><tbody>
-      ${[["short",L("2 weeks","2 semaines","أسبوعان")],["medium",L("3 months","3 mois","3 أشهر")]].filter(z=>o[z[0]]).map(([k,lb])=>{const z=o[k];return`<tr><td><b>${lb}</b><small>${L("Confidence","Confiance","الثقة")}: ${conf(z.conf)}</small></td><td class="rn-ef ${z.dir}">${z.dir==="down"?"▼":z.dir==="up"?"▲":"►"} ${dirW(z.dir)}</td><td>${esc(z.base||"—")}</td><td>${esc(z.range||"—")}</td></tr>${z.why?`<tr class="rn-why"><td colspan="4">${esc(z.why)}</td></tr>`:""}`;}).join("")}</tbody></table>`;
+      ${[["short",L("2 weeks","2 semaines","أسبوعان")],["medium",L("3 months","3 mois","3 أشهر")]].filter(z=>o[z[0]]).map(([k,lb])=>{const z=o[k];return`<tr><td><b>${lb}</b><small>${L("Confidence","Confiance","الثقة")}: ${conf(z.conf)}</small></td><td class="rn-ef ${z.dir}"><span class="rn-gl">${z.dir==="down"?"▼":z.dir==="up"?"▲":"►"}</span> ${dirW(z.dir)}</td><td>${esc(z.base||"—")}</td><td>${esc(z.range||"—")}</td></tr>${z.why?`<tr class="rn-why"><td colspan="4">${esc(z.why)}</td></tr>`:""}`;}).join("")}</tbody></table>`;
     const r1=String((o.short||{}).range||"").split(/[-–]/).map(num),r2=String((o.medium||{}).range||"").split(/[-–]/).map(num),b1=num((o.short||{}).base),b2=num((o.medium||{}).base);
     if(S3.length>8&&isFinite(r1[0])&&isFinite(r2[0])){const W=340,H=170,PL=2,PR=52,PT=8,PB=20,N=S3.length,tot=N+90;
       const vals=[...S3.map(q=>q[1]),r1[0],r1[1],r2[0],r2[1]].filter(isFinite),lo=Math.min(...vals),hi=Math.max(...vals),pad=(hi-lo)*.08||1,a=lo-pad,b=hi+pad;
@@ -4183,10 +4210,10 @@ function rpHtml(m){
   const wl=[...(o.watch||[]),...((x&&x.watch)||[])].filter((v,i,a)=>a.indexOf(v)===i).slice(0,5);
   if(ctx.length||d.corr||cd.length){colB+=`<h2 class="rn-h"><b>4</b>${L("Background","Contexte","الخلفية")}</h2>${ctx.slice(0,2).map(c=>`<p>${esc(c.text)}${ref(c.src)}</p>`).join("")}${d.corr?`<p>${esc(d.corr)}</p>`:""}`;
     if(cd.length)colB+=`<table class="rn-tb rn-sm"><thead><tr><th>${L("Related market","Marché lié","سوق مرتبط")}</th><th>${L("Correl.","Corrél.","الارتباط")}</th><th>${L("1 month","1 mois","شهر")}</th></tr></thead><tbody>${cd.map(c=>`<tr><td>${esc(c.name)}</td><td>${c.r>0?"+":""}${(+c.r).toFixed(2)}</td><td>${pct(c.m1b)}</td></tr>`).join("")}</tbody></table>`;}
-  if(wl.length)colB+=`<h2 class="rn-h"><b>5</b>${L("What to watch","À surveiller","ما يجب مراقبته")}</h2><ul class="rn-ul">${wl.map(w=>`<li>${esc(w)}</li>`).join("")}</ul>`;
+  if(wl.length)colB+=`<h2 class="rn-h"><b>5</b>${L("What to watch","À surveiller","ما يجب مراقبته")}</h2><ul class="rn-ul">${wl.map(w=>`<li><span class="rn-mk">•</span>${esc(w)}</li>`).join("")}</ul>`;
   if(colA||colB)p2+=`<div class="rn-2c"><div>${colA}</div><div>${colB}</div></div>`;
   const used=[...new Set([...pts.flatMap(q=>q.src||[]),...ctx.slice(0,2).flatMap(c=>c.src||[]),...((x&&x.why)||[]).flatMap(w=>w.src||[])])].filter(n=>heads[n-1]).sort((a,b)=>a-b);
-  if(used.length)p2+=`<div class="rn-notes"><div class="rn-sc">${L("Notes and sources","Notes et sources","الملاحظات والمصادر")}</div><ol>${used.map(n=>{const s0=heads[n-1];return`<li value="${n}">${esc(s0.source||"")}, “${esc(s0.title)}”${s0.date?", "+ds(s0.date):""}.</li>`;}).join("")}</ol>
+  if(used.length)p2+=`<div class="rn-notes"><div class="rn-sc">${L("Notes and sources","Notes et sources","الملاحظات والمصادر")}</div><ol>${used.map(n=>{const s0=heads[n-1];return`<li value="${n}"><span class="rn-mk">${n}.</span>${esc(s0.source||"")}, “${esc(s0.title)}”${s0.date?", "+ds(s0.date):""}.</li>`;}).join("")}</ol>
 </div>`;
   return `<section class="rn-pg"><div class="rn-body">${p1}</div>${foot(1)}</section><section class="rn-pg"><div class="rn-body">${p2}</div>${foot(2)}</section>`;
 }
