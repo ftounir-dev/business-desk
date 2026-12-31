@@ -2626,7 +2626,7 @@ html.nrd-open{overflow:hidden}
   #v-today>#vid{grid-column:2 / 3!important;grid-row:2!important;margin:14px 0 0}
   #v-today>#vid .vid-mini{width:100%}
   #v-today>#vid .vid-mini,#v-today>#vid .vid-mini b{color:#fff!important}#v-today>#vid .vid-mini small{color:rgba(255,255,255,.7)!important}
-  #v-today>:not(#stories):not(#movers):not(#vid){grid-column:1 / 2!important}
+  #v-today>:not(#stories):not(#movers):not(#vid):not(#rail-x){grid-column:1 / 2!important}
   #v-today:has(#vid.open)>#vid{grid-column:1 / 2!important;grid-row:1!important;margin:0 0 18px}#v-today:has(#vid.open)>#stories{grid-row:2 / span 6!important}
   /* the news: chips wrap, the briefing becomes a front-page grid with a lead story */
   #sixty .tc-chips{flex-wrap:wrap;overflow:visible;row-gap:8px}
@@ -2647,6 +2647,76 @@ html.nrd-open{overflow:hidden}
 }
 @media (min-width:2000px){#v-today:not([hidden]){grid-template-columns:minmax(0,1fr) 380px}#sixty .nd-row{grid-template-columns:repeat(5,minmax(0,1fr))}html{font-size:17px}}
 
+.otd-dt{display:none}
+@media (min-width:1100px){
+  /* ---- On this day: a date masthead, the world timeline as the main column, Congo and Lebanon beside it, the agenda in a right rail ---- */
+  #v-events:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,26vw,440px);column-gap:34px;align-items:start}
+  #v-events>#otd-wrap{grid-column:1;grid-row:1 / span 4;min-width:0}
+  #v-events>section:not(#otd-wrap){grid-column:2;position:sticky;top:18px}
+  #v-events>:not(section){grid-column:1 / -1}
+  #otd-wrap .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding-bottom:14px;border-bottom:3px double var(--text);margin-bottom:22px}
+  #otd-wrap .sec-head h2{font-size:2rem!important;margin:0}
+  .otd-dt{display:flex;align-items:center;gap:12px}
+  .otd-dt b{font-family:var(--display);font-size:3.4rem;line-height:.9;color:var(--gold,#c9962b)}
+  .otd-dt span{display:flex;flex-direction:column}.otd-dt em{font-style:normal;font-family:var(--display);font-size:1.35rem;font-weight:700;text-transform:capitalize}
+  .otd-dt small{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+  #otd{display:grid!important;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px 28px;align-items:start}
+  #otd>.otl-g:first-child{grid-row:span 3}
+  #otd .otl-h{font-size:.8rem;margin-bottom:12px}
+  /* the world timeline: year in a column, the story beside it */
+  #otd>.otl-g:first-child .otl li:not(.ft){display:grid;grid-template-columns:96px 1fr;column-gap:16px;align-items:start;padding:16px 18px}
+  #otd>.otl-g:first-child .otl li:not(.ft) .otl-y{grid-column:1;grid-row:1 / span 3;flex-direction:column;align-items:flex-start;gap:2px}
+  #otd>.otl-g:first-child .otl li:not(.ft) .otl-y b{font-family:var(--display);font-size:1.7rem;line-height:1}
+  #otd>.otl-g:first-child .otl li:not(.ft)>:not(.otl-y){grid-column:2}
+  #otd>.otl-g:first-child .otl li:not(.ft) p{font-size:1rem;line-height:1.55;margin:4px 0 0}
+  /* the featured event: a wide hero */
+  #otd .otl li.ft{display:grid;grid-template-columns:1fr;padding:22px 24px 20px;min-height:180px}
+  #otd .otl li.ft{background:linear-gradient(135deg,#0f1b33,#1c3157)!important;color:#eef2f8!important;border:0!important}
+  #otd .otl li.ft p,#otd .otl li.ft .otl-y b{color:#fff!important}#otd .otl li.ft .otl-y span{color:#9fb0c8!important}
+  #otd .otl li.ft.has-im{grid-template-columns:minmax(0,1fr) 150px!important;column-gap:22px!important}
+  #otd .otl li.ft .otl-im{width:150px!important;height:190px!important;border-radius:12px!important}
+  #otd .otl li.ft .otl-y b{font-family:var(--display);font-size:2.4rem!important;line-height:1}
+  #otd .otl li.ft p{font-size:1.15rem;line-height:1.5;margin-top:8px}
+  #otd .otl li{opacity:1!important}
+  /* agenda in the rail: one column */
+  #v-events .agenda{display:flex!important;flex-direction:column;gap:12px}
+  #v-events .agenda>li{width:auto!important;grid-column:auto!important}
+  #v-events .agenda .ag-hero{margin-bottom:4px}
+
+  /* ---- Today: below the briefing, the sections sit side by side as newspaper columns of headlines ---- */
+  #sixty{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:30px;align-items:start}
+  #sixty>.tc-chips,#sixty>.nd-brief,#sixty>:not(.nd-sec){grid-column:1 / -1}
+  #sixty>.nd-sec:not(.nd-brief){margin:0 0 26px;padding-top:12px;border-top:2px solid var(--text)}
+  #sixty>.nd-sec:not(.nd-brief) .nd-row{display:flex!important;flex-direction:column;gap:0}
+  #sixty>.nd-sec:not(.nd-brief) .nd-row>a.nh{display:grid!important;grid-template-columns:120px 1fr;gap:14px;align-items:start;padding:12px 0!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:none!important;box-shadow:none!important;height:auto!important;min-height:0!important;transform:none!important}
+  #sixty>.nd-sec:not(.nd-brief) .nd-row>a.nh:last-child{border-bottom:0!important}
+  #sixty>.nd-sec:not(.nd-brief) .nd-row>a.nh .nh-im{width:120px!important;height:78px!important;aspect-ratio:auto!important;border-radius:8px;overflow:hidden;position:relative!important}
+  #sixty>.nd-sec:not(.nd-brief) .nd-row>a.nh .nh-im img{width:100%;height:100%;object-fit:cover}
+  #sixty>.nd-sec:not(.nd-brief) .nd-row>a.nh .nh-tx{padding:0!important;position:static!important;background:none!important;color:var(--text)!important}
+  #sixty>.nd-sec:not(.nd-brief) .nd-row>a.nh .nh-tx b{font-size:1.02rem;line-height:1.35;color:var(--text)!important;-webkit-line-clamp:3}
+  #sixty>.nd-sec:not(.nd-brief) .nd-row>a.nh .nh-k{color:var(--muted)!important}
+  #sixty>.nd-sec:not(.nd-brief) .nd-row>a.nh:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  #sixty>.nd-sec .nd-hd h4{font-family:var(--display)}
+}
+@media (min-width:1700px){#sixty{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rail-x{display:none}
+@media (min-width:1100px){
+  #v-today>#rail-x{display:flex;flex-direction:column;gap:14px;grid-column:2 / 3!important;grid-row:3!important;margin-top:14px}
+  .rx-c{display:block;border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:12px 16px 14px;color:var(--text);text-decoration:none}
+  .rx-c h4{margin:0 0 8px;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .rx-ag{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:start;padding:8px 0;border-top:1px solid var(--line);color:var(--text);text-decoration:none}
+  .rx-ag:first-of-type{border-top:0}
+  .rx-d{display:flex;flex-direction:column;align-items:center;border:1px solid var(--line);border-radius:10px;padding:3px 0;line-height:1.1}
+  .rx-d small{font-size:.62rem;font-weight:800;text-transform:uppercase;color:var(--gold,#c9962b)}.rx-d b{font-size:1.1rem}
+  .rx-t{font-size:.86rem;font-weight:600;line-height:1.35}.rx-t small{display:block;font-weight:400;color:var(--muted);font-size:.74rem;margin-top:2px}
+  .rx-otd b{font-family:var(--display);font-size:1.6rem;color:var(--gold,#c9962b);line-height:1}.rx-otd p{margin:6px 0 0;font-size:.88rem;line-height:1.45}
+  .rx-c:hover,.rx-ag:hover .rx-t{color:var(--text)}a.rx-otd:hover{border-color:var(--gold,#c9962b)}
+  #v-today>#movers{position:static}
+}
+.vid-x{display:none}
+.vid.open .vid-x{display:grid;place-items:center;margin-inline-start:auto;width:34px;height:34px;flex:none;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.12);color:#fff;font-size:.95rem;cursor:pointer}
+.vid.open .vid-x:hover{background:rgba(255,255,255,.22)}
+.vid-h{display:flex;align-items:center;gap:10px}
 </style>
 </head>
 <body>
@@ -2674,6 +2744,7 @@ if(f>1.04){f=Math.min(f,1.6);var px=((innerWidth<720?15:16)/f).toFixed(2)+"px",s
   <div class="hero" id="hero" hidden></div>
   <div class="movers" id="movers" data-h="Key prices"></div>
   <section class="vid" id="vid" hidden></section>
+  <aside class="rail-x" id="rail-x"></aside>
   <section id="stories">
     <div class="bf-head"><div><h2 class="sec" id="sixty-h"></h2><p class="sub" id="sixty-sub"></p></div><div class="bf-ring" id="bf-ring"></div></div>
     <div id="sixty"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
@@ -3317,6 +3388,8 @@ function renderOTD(){
   const pre=e=>e.kind==="born"?((lang==="ar"?"وُلد: ":fr?"Naissance : ":"Born: ")):e.kind==="died"?((lang==="ar"?"توفي: ":fr?"Décès : ":"Died: ")):"";
   const G=[["world",`<i class="flg w"></i>`,(lang==="ar"?"العالم":fr?"Monde":"Worldwide"),""],["congo",`<i class="flg cg"></i>`,(lang==="ar"?"الكونغو":"Congo"),(lang==="ar"?"هذا الأسبوع في التاريخ":fr?"cette semaine dans l'histoire":"this week in history")],["lebanon",`<i class="flg lb"></i>`,(lang==="ar"?"لبنان":fr?"Liban":"Lebanon"),(lang==="ar"?"هذا الأسبوع في التاريخ":fr?"cette semaine dans l'histoire":"this week in history")]];
   $("#otd-wrap").hidden=!G.some(x=>(g[x[0]]||[]).length);
+  { const hd=document.querySelector("#otd-wrap .sec-head");if(hd&&!hd.querySelector(".otd-dt")){const lc=lang==="ar"?"ar-u-nu-latn":fr?"fr-FR":"en-GB";
+    hd.insertAdjacentHTML("beforeend",`<div class="otd-dt"><b>${n.toLocaleDateString(lc,{day:"numeric"})}</b><span><em>${n.toLocaleDateString(lc,{month:"long"})}</em><small>${n.toLocaleDateString(lc,{weekday:"long"})}</small></span></div>`);} }
   const yNow=new Date().getFullYear(),ago=y=>{const d=yNow-(+String(y).match(/\d{3,4}/)?.[0]||yNow);return d>0?(lang==="ar"?`قبل ${d} سنة`:fr?`il y a ${d} an${d>1?"s":""}`:`${d} year${d>1?"s":""} ago`):"";};
   let first=true;
   $("#otd").innerHTML=G.filter(([k])=>(g[k]||[]).length).map(([k,f,name,sub])=>{const l=g[k];
@@ -3782,6 +3855,17 @@ function renderRead(){ // v41: one pick, a short list, a weekly goal
   const all=R.more||[];
   document.querySelectorAll("#v-read [data-rid]").forEach(el=>el.onclick=()=>{const a=el.dataset.rid==="pick"?p:all[+el.dataset.rid];if(a){const was=isR(a);rdMark(a);if(!was)rdBurst();setTimeout(renderRead,900);}});
 }
+// Web edition: the Today rail also shows what comes next and a moment from this day in history
+function webRail(){const box=document.getElementById("rail-x");if(!box||!B)return;
+  const fr=lang==="fr",ar=lang==="ar",L=(e,f,a)=>ar?a:fr?f:e,lc=ar?"ar-u-nu-latn":fr?"fr-FR":"en-GB",today=new Date().toISOString().slice(0,10);
+  const key=a=>a.date||((a.month||"9999-12")+"-28");
+  const ag=(B.agenda||[]).filter(a=>a.date?a.date>=today:(a.month||"")>=today.slice(0,7)).sort((a,b)=>key(a).localeCompare(key(b))).slice(0,3);
+  const O=B.on_this_day&&(B.on_this_day[lang]||B.on_this_day.en),w=Array.isArray(O)?O:(O&&O.world)||[],e=w[0];
+  let h="";
+  if(ag.length)h+=`<section class="rx-c"><h4>${L("Coming up","À venir","قادم")}</h4>${ag.map(a=>{const d=a.date?new Date(a.date+"T12:00:00"):null,t=(a[lang]||a.en||"").split(/[:—]/)[0];
+    return`<a href="#events" class="rx-ag"><span class="rx-d">${d?`<small>${d.toLocaleDateString(lc,{month:"short"})}</small><b>${d.getDate()}</b>`:`<b>·</b>`}</span><span class="rx-t">${esc(t.slice(0,90))}<small>${esc(a.institution||"")}</small></span></a>`;}).join("")}</section>`;
+  if(e)h+=`<a href="#events" class="rx-c rx-otd"><h4>${L("On this day","Ce jour-là","في مثل هذا اليوم")}</h4><b>${esc(String(e.year))}</b><p>${esc((e.text||"").slice(0,170))}${(e.text||"").length>170?"…":""}</p></a>`;
+  box.innerHTML=h;}
 function renderAgenda(){
   const today=new Date().toISOString().slice(0,10),fr=lang==="fr",ar=lang==="ar",L=(e,f,a)=>ar?a:fr?f:e;
   const key=a=>a.date||((a.month||"9999-12")+"-28");
@@ -3804,6 +3888,7 @@ function renderAgenda(){
       <div class="ag-t"><span class="ag-ic">${ic(a)}</span>${esc(a[lang]||a.en)}</div>
       <div class="ag-m"><span class="ag-st ${conf?"ok":"tb"}">${conf?L("Confirmed","Confirmé","مؤكد"):L("Tentative","Provisoire","مبدئي")}</span>${a.time?`<span>🕑 ${esc(a.time)}${a.tz?" "+esc(lang==="ar"?a.tz.replace(/Brazzaville/g,"برازافيل").replace(/\bET\b/,"بتوقيت نيويورك").replace(/\bCET\b/,"بتوقيت وسط أوروبا"):a.tz):""}</span>`:a.date?"":`<span>${L("Date not announced","Date non annoncée","لم يُعلن الموعد")}</span>`}${inD?`<span class="ag-in">${inD}</span>`:""}</div>
       <div class="ag-s">${esc((lang!=="en"&&a.i18n&&a.i18n[lang]&&a.i18n[lang].institution)||a.institution||"")}${a.country?" · "+esc((lang!=="en"&&a.i18n&&a.i18n[lang]&&a.i18n[lang].country)||a.country):""}${a.url?` · <a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.source||L("Source","Source","المصدر"))} ↗</a>`:""}</div></div></li>`;}).join("");
+  try{webRail();}catch(e){}
 }
 const MK_IC={fx:"💱",commod:"🛢️",food:"🌾",pack:"🧴",freight:"🚢",africa:"🌍",rates:"🏦"};
 const MKN={pet_cn:["Contrats Chine, hors TVA","عقود الصين، دون ضريبة"],usdxaf:["USD/XAF","USD/XAF"],eurusd:["EUR/USD","EUR/USD"],brent:["Brent","برنت"],wti:["Pétrole WTI","خام غرب تكساس WTI"],gold:["Or","الذهب"],silver:["Argent","الفضة"],sunoil:["Huile de tournesol (export golfe des États-Unis)","زيت دوار الشمس (تصدير خليج أمريكا)"],palmoil:["Huile de palme (Malaisie)","زيت النخيل (ماليزيا)"],soyoil:["Huile de soja","زيت الصويا"],cocoa:["Cacao","الكاكاو"],sugar:["Sucre","السكر"],pet_fea:["FOB Extrême-Orient","تسليم فوب، الشرق الأقصى"],pet_eu:["Europe du Nord-Ouest, livré","شمال غرب أوروبا، شامل التسليم"],pta_cn:["Matière PTA (contrats Chine, hors TVA)","PTA، مادة أولية (عقود الصين، دون ضريبة)"],meg_cn:["Matière MEG (contrats Chine, hors TVA)","MEG، مادة أولية (عقود الصين، دون ضريبة)"],px_cn:["Paraxylène (contrats Chine, hors TVA)","البارازيلين (عقود الصين، دون ضريبة)"],pet_margin:["Marge des producteurs de PET, Chine (contrats − coût des matières)","هامش منتجي PET في الصين (العقود − كلفة المواد الأولية)"]};
@@ -3833,6 +3918,8 @@ async function loadVideo(){
   <div class="vid-b"><video controls playsinline preload="metadata" src="${esc(v.url)}#t=0.5"></video>${(v.stories||[]).length?`<div class="vid-in"><b>${L("In this video","Dans cette vidéo","في هذا الفيديو")}</b><ol><li><span>01</span>${L("Markets: USD/XAF, oil, gold, edible oils","Marchés : USD/XAF, pétrole, or, huiles","الأسواق: الدولار/الفرنك، النفط، الذهب، الزيوت")}</li>${v.stories.slice(0,6).map((x,i)=>`<li><span>${String(i+2).padStart(2,"0")}</span><em>${esc(x.kicker||"")}</em>${esc(x.title)}</li>`).join("")}</ol></div>`:""}</div><a class="vid-o" href="${esc(v.url)}" target="_blank" rel="noopener">${L("Open the video full screen","Ouvrir la vidéo en plein écran","فتح الفيديو بملء الشاشة")} ↗</a>`;
   el.insertAdjacentHTML("afterbegin",`<button type="button" class="vid-mini" aria-label="${L("Play the video report","Lire le reportage vidéo","تشغيل التقرير المصوّر")}"><span class="vm-pl">▶</span><span class="vm-t"><b>${L("Video report","Reportage vidéo","التقرير المصوّر")} · ${ed}</b><small>${d.toLocaleDateString(loc(),{weekday:"short",day:"numeric",month:"short"})} ${d.toLocaleTimeString(loc(),{hour:"2-digit",minute:"2-digit"})}${(v.stories||[]).length?` · ${esc([...new Set(v.stories.map(x=>(x.kicker||"").trim()).filter(Boolean))].slice(0,4).map(k=>k.charAt(0)+k.slice(1).toLowerCase()).join(", "))}`:""}</small></span><span class="vm-d" id="vm-d"></span></button>`);
   el.classList.remove("open");
+  { const hd=el.querySelector(".vid-h"); if(hd&&!hd.querySelector(".vid-x")){hd.insertAdjacentHTML("beforeend",`<button type="button" class="vid-x" aria-label="${L("Close the video","Fermer la vidéo","إغلاق الفيديو")}">✕</button>`);
+    hd.querySelector(".vid-x").onclick=ev=>{ev.stopPropagation();const v0=el.querySelector("video");if(v0)v0.pause();el.classList.remove("open");};} }
   const vd=el.querySelector("video");
   if(vd)vd.addEventListener("loadedmetadata",()=>{const t=Math.round(vd.duration||0);if(t)el.querySelector("#vm-d").textContent=`${Math.floor(t/60)}:${String(t%60).padStart(2,"0")}`;});
   el.querySelector(".vid-mini").onclick=()=>{el.classList.add("open");const top=el.getBoundingClientRect().top+scrollY-(document.querySelector(".mast")?.offsetHeight||0)-(document.querySelector(".ticker")?.offsetHeight||0)-8;scrollTo({top,behavior:"smooth"});if(vd){vd.play().catch(()=>{});if(innerHeight<560){try{(vd.requestFullscreen||vd.webkitRequestFullscreen||vd.webkitEnterFullscreen).call(vd);}catch(e){}}}};
@@ -4699,7 +4786,7 @@ function applyText(){
   if(theme)document.documentElement.dataset.theme=theme;else delete document.documentElement.dataset.theme;
   document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
 }
-function renderAll(){applyText();if(!B)return;renderTop();renderHero();renderWeek();renderPush();renderSixty();renderFront();renderOTD();renderAgenda();renderMarkets();renderNews();renderDecide();}
+function renderAll(){applyText();if(!B)return;renderTop();renderHero();renderWeek();renderPush();renderSixty();renderFront();renderOTD();renderAgenda();renderMarkets();renderNews();renderDecide();try{webRail();}catch(e){}}
 {const lb=$("#lang"),lm=$("#lang-m"),show=o=>{lm.hidden=!o;lb.setAttribute("aria-expanded",o?"true":"false");};
 lb.onclick=e=>{e.stopPropagation();show(lm.hidden);};
 lm.onclick=e=>{const b=e.target.closest("[data-l]");if(!b)return;e.stopPropagation();show(false);if(b.dataset.l!==lang){lang=b.dataset.l;store.set("lang",lang);renderAll();}};
