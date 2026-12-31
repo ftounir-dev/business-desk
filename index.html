@@ -2579,7 +2579,7 @@ html.nrd-open{overflow:hidden}
 .rn-foot span:first-child::before{content:"";display:inline-block;width:8px;height:8px;background:#7a1f2b;margin-inline-end:6px;vertical-align:0}
 .rn-2c>div:first-child{padding-inline-end:4px}
 .rn-ot td:first-child b{font-family:Arial,Helvetica,sans-serif;font-size:.95em}
-.mkw,.mkw-top{display:none}
+.mkw,.mkw-top,.mkw-sw{display:none}
 @media (min-width:1100px){
   #mk>.mgroup:not(.mk-quotes){display:none!important}
   .mkw{display:block;margin:6px 0 22px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
@@ -2756,7 +2756,7 @@ html.nrd-open{overflow:hidden}
 .tk .tku{color:color-mix(in srgb,#2f9e68 78%,var(--text))}.tk .tkd{color:color-mix(in srgb,#d1603d 82%,var(--text))}.tk .tkf{color:var(--muted)}
 /* web markets: the month's cost moves on top, a USD/XAF switch, sortable columns, a wide detail */
 @media (min-width:1100px){
-  .mkw-top{display:flex;align-items:stretch;gap:14px;margin:4px 0 14px}
+  .mkw-top{display:flex;justify-content:flex-end;margin:4px 0 14px}
   .mkw-band{flex:1;display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;min-width:0}
   .mkw-bh{flex:0 0 100%;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
   .mkw-bi{flex:1 1 210px;display:flex;flex-direction:column;gap:3px;text-align:start;padding:10px 14px;border:1px solid var(--line);border-inline-start:4px solid var(--c);border-radius:12px;background:var(--surface);color:var(--text);cursor:pointer;font:inherit}
@@ -2766,7 +2766,8 @@ html.nrd-open{overflow:hidden}
   .mkw-bn em.up{color:color-mix(in srgb,#2f9e68 78%,var(--text))}.mkw-bn em.dn{color:color-mix(in srgb,#d1603d 82%,var(--text))}
   .mkw-bt{font-size:.8rem;color:var(--muted)}
   .mkw-bq{font-size:.9rem;color:var(--muted);padding:8px 0}
-  .mkw-sw{align-self:flex-end;display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface)}
+  #mk .mk-key-only{gap:10px;align-items:center}
+  .mkw-sw{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface)}
   .mkw-sw button{border:0;background:none;color:var(--muted);font:inherit;font-size:.78rem;font-weight:800;padding:6px 14px;border-radius:999px;cursor:pointer}
   .mkw-sw button.on{background:#d9a441;color:#1b1406}
   .mkw-t thead th.so{cursor:pointer;user-select:none}.mkw-t thead th.so:hover,.mkw-t thead th.so.on{color:var(--text)}
@@ -4253,7 +4254,7 @@ function mkWebTable(rows){
       <td class="wx rg">${!st&&isFinite(h.lo52)&&isFinite(h.hi52)&&h.hi52>h.lo52?`<div class="rg-b"><i style="left:${Math.max(0,Math.min(100,(m.value-h.lo52)/(h.hi52-h.lo52)*100)).toFixed(1)}%"></i></div><div class="rg-l"><span>${fmt(h.lo52,m.dp)}</span><span>${fmt(h.hi52,m.dp)}</span></div>`:""}</td><td class="sp">${sp(m)}</td>${imp(m)}<td class="ar">›</td></tr>`;};
   const shown=rows.filter(m=>mkShown(m)),hid=store.get("mk_hide",[]),key=MK_KEY.map(id=>rows.find(m=>m.id===id&&!hid.includes(mkKey(m)))).filter(Boolean);   // key costs show unless hidden on purpose
   const grp=(label,ic,list,kg)=>list.length?`<tbody><tr class="gh"><th colspan="12"><span>${ic}</span>${label}</th></tr>${srt(list).map(m=>row(m,kg)).join("")}</tbody>`:"";
-  const body=grp(L("Our key costs","Nos coûts clés","تكاليفنا الرئيسية"),"◆",key,true)+GROUPS.map(g=>grp(t("g_"+g),MK_IC[g]||"•",mkSort(shown.filter(m=>(m.group||"commod")===g&&!MK_KEY.includes(m.id))))).join("");
+  const body=GROUPS.map(g=>grp(t("g_"+g),MK_IC[g]||"•",mkSort(shown.filter(m=>(m.group||"commod")===g)))).join("");
   // the band: the moves of this month that change our costs, said in one line each
   const mv=rows.filter(m=>m.cost&&!m.static&&m.hist&&isFinite(m.hist.m1)&&Math.abs(m.hist.m1)>=3).sort((a,b)=>Math.abs(b.hist.m1)-Math.abs(a.hist.m1)).slice(0,4);
   const band=`<div class="mkw-band"><b class="mkw-bh">${L("This month, for us","Ce mois-ci, pour nous","هذا الشهر، بالنسبة لنا")}</b>${mv.length?mv.map(m=>{const v=m.hist.m1,up=Math.sign(v)*m.cost>0;
@@ -4263,9 +4264,10 @@ function mkWebTable(rows){
   const th=(c,lbl,cl="")=>`<th class="n so ${cl}${S&&S.c===c?" on":""}" data-sort="${c}" tabindex="0" aria-sort="${S&&S.c===c?(S.d<0?"descending":"ascending"):"none"}">${lbl}${S&&S.c===c?(S.d<0?" ▼":" ▲"):""}</th>`;
   const usd=X?" (USD)":"";
   const sw=`<div class="mkw-sw" role="group" aria-label="${L("Currency","Devise","العملة")}"><button type="button" data-x="0" class="${X?"":"on"}">USD</button><button type="button" data-x="1" class="${X?"on":""}">XAF</button></div>`;
-  return`<div class="mkw-top">${band}${sw}</div><div class="mkw"><table class="mkw-t"><thead><tr><th>${L("Market","Marché","السوق")}</th><th class="n">${L("Last","Dernier","آخر")}</th>${th("d",L("Day","Jour","يوم"))}${th("w1","1W")}${th("m1","1M")}${th("m3","3M")}${th("m6","6M","wx")}${th("y1","1Y")}<th class="wx">${L("52-week range","Fourchette 52 sem.","نطاق 52 أسبوعاً")}${usd}</th><th>${L("3 months","3 mois","3 أشهر")}${usd}</th><th>${L("For us","Pour nous","بالنسبة لنا")}</th><th></th></tr></thead>${body}</table></div>`;
+  return`<div class="mkw-top">${sw}</div><div class="mkw"><table class="mkw-t"><thead><tr><th>${L("Market","Marché","السوق")}</th><th class="n">${L("Last","Dernier","آخر")}</th>${th("d",L("Day","Jour","يوم"))}${th("w1","1W")}${th("m1","1M")}${th("m3","3M")}${th("m6","6M","wx")}${th("y1","1Y")}<th class="wx">${L("52-week range","Fourchette 52 sem.","نطاق 52 أسبوعاً")}${usd}</th><th>${L("3 months","3 mois","3 أشهر")}${usd}</th><th>${L("For us","Pour nous","بالنسبة لنا")}</th><th></th></tr></thead>${body}</table></div>`;
 }
 function bindWebTable(){
+  { const k=document.querySelector("#mk .mk-key"),sw=document.querySelector(".mkw-top .mkw-sw"); if(k&&sw){k.prepend(sw);document.querySelector(".mkw-top")?.remove();} }   // the USD/XAF switch sits beside Edit
   document.querySelectorAll(".mkw-t th[data-sort]").forEach(h=>{const go=()=>{const c=h.dataset.sort,S=window.__mkwS;window.__mkwS=!S||S.c!==c?{c,d:-1}:S.d<0?{c,d:1}:null;renderMarkets();};h.onclick=go;h.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}};});
   document.querySelectorAll(".mkw-sw [data-x]").forEach(b=>b.onclick=()=>{try{localStorage.setItem("mkwx",b.dataset.x);}catch(e){}renderMarkets();});
   document.querySelectorAll(".mkw-band [data-m]").forEach(b=>b.onclick=()=>{open=b.dataset.m;window.__mkDir=0;renderMarkets();});
