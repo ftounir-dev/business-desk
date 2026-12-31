@@ -2741,7 +2741,10 @@ html.nrd-open{overflow:hidden}
   #v-today>#rail-x,#v-today>#vid{margin-top:14px!important}
   #v-today>#rail-x{gap:14px!important}
 }
-.vid .vid-mini,.vid .vid-mini b{color:#fff!important}.vid .vid-mini small{color:rgba(255,255,255,.72)!important}
+/* the folded video card follows the theme (light card in light mode); the open player stays dark */
+.vid:not(.open){background:var(--surface)!important;border:1px solid color-mix(in srgb,#e2232a 35%,var(--line))!important}
+.vid:not(.open) .vid-mini,.vid:not(.open) .vid-mini b,#v-today>#vid:not(.open) .vid-mini,#v-today>#vid:not(.open) .vid-mini b{color:var(--text)!important}
+.vid:not(.open) .vid-mini small,#v-today>#vid:not(.open) .vid-mini small,.vid:not(.open) .vm-d{color:var(--muted)!important}
 </style>
 </head>
 <body>
