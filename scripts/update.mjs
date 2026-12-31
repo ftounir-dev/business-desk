@@ -59,7 +59,16 @@ async function price0(m) {
   if (m.intratec) return intratecPrice(m);
   if (m.chemportal) return chemportalPrice(m);
   if (m.bizaq) return bizaqPrice(m);
-  if (m.te) { try { return await tePrice(m); } catch (e) { log.push(`te ${m.id}: ${e.message} (using fallback)`); } }
+  if (m.te) { try { const q = await tePrice(m);
+      // Trading Economics gives today's price; when its history is short, take the year of daily closes from Yahoo (same contract),
+      // scaled to today's price, so the chart has 1M, 3M, 6M and 1Y like the other markets
+      if (m.ticker && !(q.long && q.long.length > 120)) { try {
+        const j = await get(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(m.ticker)}?range=2y&interval=1d`), res = j?.chart?.result?.[0];
+        const ser = (res?.timestamp || []).map((t, i) => [new Date(t * 1000).toISOString().slice(0, 10), res.indicators?.quote?.[0]?.close?.[i]]).filter(p => typeof p[1] === "number");
+        const k = ser.length ? q.value / ser[ser.length - 1][1] : 0;
+        if (ser.length > 120 && k > .8 && k < 1.25) { const S = ser.map(([d, v]) => [d, +(v * k).toPrecision(6)]); q.long = S.slice(-260); q.hist = { ...histStats(S), ...(q.hist || {}) }; log.push(`history ${m.id}: ${S.length} days from Yahoo ${m.ticker}`); }
+      } catch (e) { log.push(`history ${m.id}: ${e.message}`); } }
+      return q; } catch (e) { log.push(`te ${m.id}: ${e.message} (using fallback)`); } }
   if (m.fred) return fredPrice(m);
   const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(m.ticker)}?range=2y&interval=1d`;
   const j = await get(url);
@@ -177,8 +186,12 @@ async function sinaPrice(m) {
   let series = [], long, hist;
   try {
     const k = await fetch(`https://stock2.finance.sina.com.cn/futures/api/json.php/IndexService.getInnerFuturesDailyKLine?symbol=${m.code || "PR0"}`, { headers: { "Referer": "https://finance.sina.com.cn/", "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(15000) });
-    const rows = k.ok ? JSON.parse(await k.text()) : [];
-    const S = (Array.isArray(rows) ? rows : []).map(r => [String(r[0]).slice(0, 10), parseFloat(r[4])]).filter(p => /^\d{4}-\d\d-\d\d$/.test(p[0]) && isFinite(p[1]) && p[1] > 0);
+    let rows = []; try { rows = k.ok ? JSON.parse(await k.text()) : []; } catch {}
+    if (!Array.isArray(rows) || rows.length < 30) {   // second public endpoint (JSONP, rows as {d,o,h,l,c})
+      const k2 = await fetch(`https://stock2.finance.sina.com.cn/futures/api/jsonp.php/var%20_${m.code || "PR0"}=/InnerFuturesNewService.getDailyKLine?symbol=${m.code || "PR0"}`, { headers: { "Referer": "https://finance.sina.com.cn/", "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(15000) });
+      const tx = k2.ok ? await k2.text() : "", mm = tx.match(/\[[\s\S]*\]/); try { rows = mm ? JSON.parse(mm[0]) : []; } catch { rows = []; } }
+    const S = (Array.isArray(rows) ? rows : []).map(r => Array.isArray(r) ? [String(r[0]).slice(0, 10), parseFloat(r[4])] : [String(r.d || r.date || "").slice(0, 10), parseFloat(r.c ?? r.close)]).filter(p => /^\d{4}-\d\d-\d\d$/.test(p[0]) && isFinite(p[1]) && p[1] > 0);
+    log.push(`history ${m.id}: ${S.length} days from Sina ${m.code || "PR0"}`);
     if (S.length >= 30) {
       if (S[S.length - 1][0] < day) S.push([day, last]); else S[S.length - 1][1] = last;
       const U = S.map(([d, v]) => [d, +usd(v).toFixed(1)]);       // at today's CNY rate, so the % changes are the market's own
@@ -712,7 +725,10 @@ if (!eurusd) { console.error("EUR/USD unavailable; keeping previous brief.", log
 const fx = { eurusd: eurusd.value, usdxaf: cfg.eur_xaf_peg / eurusd.value, usdxaf_prev: cfg.eur_xaf_peg / eurusd.prev, date: eurusd.date };
 markets.unshift({ id: "usdxaf", group: "fx", name: "USD/XAF", unit: "XAF per USD", dp: 1, cost: 1, value: fx.usdxaf, prev: fx.usdxaf_prev,
   date: fx.date, change_pct: (fx.usdxaf / fx.usdxaf_prev - 1) * 100,
-  series: eurusd.series.map(([d, v]) => [d, cfg.eur_xaf_peg / v]), source: "655.957 ÷ EUR/USD", url: eurusd.url });
+  series: eurusd.series.map(([d, v]) => [d, cfg.eur_xaf_peg / v]),
+  long: (eurusd.long || []).map(([d, v]) => [d, +(cfg.eur_xaf_peg / v).toFixed(3)]),   // a full year, like EUR/USD: 1M, 3M, 6M and 1Y charts
+  source: "655.957 ÷ EUR/USD", url: eurusd.url });
+{ const xa = markets.find(m => m.id === "usdxaf"); if (xa && xa.long && xa.long.length > 30) xa.hist = histStats(xa.long); }
 
 
 // Small feed for the Android Home screen widget (the full brief is too large for it)

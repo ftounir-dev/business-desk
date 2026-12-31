@@ -4170,6 +4170,12 @@ function rpHtml(m){
     <p class="rn-disc">${L("Produced automatically by Business Desk from public market data and the sources listed; drivers are checked against them and AI text is written only from them. Information for decision-making, not financial advice.","Produit automatiquement par Business Desk à partir de données de marché publiques et des sources listées ; facteurs vérifiés auprès d'elles, texte IA rédigé uniquement à partir d'elles. Aide à la décision, pas un conseil financier.","أُعدّ آلياً بواسطة Business Desk من بيانات سوق عامة والمصادر المذكورة؛ العوامل موثقة بها ونص الذكاء الاصطناعي مستمد منها فقط. معلومات لدعم القرار وليست نصيحة مالية.")}</p></div>`;
   return `<section class="rn-pg"><div class="rn-body">${p1}</div>${foot(1)}</section><section class="rn-pg"><div class="rn-body">${p2}</div>${foot(2)}</section>`;
 }
+// USD/XAF is 655.957 ÷ EUR/USD (XAF is fixed to the euro): give it EUR/USD's full year of history, so it has 1M, 3M, 6M and 1Y like the others
+function fixB(b){try{const all=[];(function w(x){if(!x||typeof x!=="object")return;if(Array.isArray(x)){x.forEach(w);return;}if(x.id&&"value" in x)all.push(x);else for(const k in x)w(x[k]);})(b.markets||b);
+  const eu=all.find(m=>m.id==="eurusd"),PEG=655.957;if(!eu||!(eu.long||[]).length)return;
+  all.filter(m=>m.id==="usdxaf"&&(!(m.long||[]).length||m.long.length<eu.long.length*.8)).forEach(m=>{m.long=eu.long.map(([d,v])=>[d,+(PEG/v).toFixed(3)]);
+    const ago=n=>{const t=Date.now()-n*864e5,p=m.long.filter(q=>+new Date(q[0])<=t).pop();return p?(m.value/p[1]-1)*100:null;};
+    m.hist={...(m.hist||{}),w1:m.hist&&isFinite(m.hist.w1)?m.hist.w1:ago(7),m1:ago(30),m3:ago(91),y1:ago(365)};});}catch(e){}}
 function mkViewer(){
   const L=(e,f,a)=>lang==="ar"?a:lang==="fr"?f:e;
   let v=document.getElementById("mkv");
@@ -4555,8 +4561,8 @@ let lastLoad=0,loading=false;
 async function load(manual){
   if(loading)return;loading=true;const rb=$("#refresh");if(rb)rb.classList.add("spin");
   const before=B&&B.generated_at;
-  try{const r=await fetch("data/brief.json?ts="+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;B=await r.json();store.set("last",B);try{window.__NB={};window.__NT={};(B.news||[]).forEach(n=>{if(n.url)window.__NB[n.url]=n;window.__NT[(n.title||"").slice(0,60).toLowerCase()]=n;});}catch(e){}offline=false;loadVideo();try{fetch("data/memo.json?ts="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{try{if(j&&B&&B.memo_i18n&&B.memo_i18n.at===j.at&&!j.ar)j.ar=B.memo_i18n.ar;}catch(e){}window.__MEMO=j;if(j&&typeof renderDecide==="function")try{renderDecide();}catch(e){}}).catch(()=>{});}catch(e){}}
-  catch(e){B=B||store.get("last",null);offline=true;if(!B){$("#banner-text").textContent="Couldn't load the brief. Check your connection and reopen the app.";loading=false;if(rb)rb.classList.remove("spin");return;}}
+  try{const r=await fetch("data/brief.json?ts="+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;B=await r.json();fixB(B);store.set("last",B);try{window.__NB={};window.__NT={};(B.news||[]).forEach(n=>{if(n.url)window.__NB[n.url]=n;window.__NT[(n.title||"").slice(0,60).toLowerCase()]=n;});}catch(e){}offline=false;loadVideo();try{fetch("data/memo.json?ts="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{try{if(j&&B&&B.memo_i18n&&B.memo_i18n.at===j.at&&!j.ar)j.ar=B.memo_i18n.ar;}catch(e){}window.__MEMO=j;if(j&&typeof renderDecide==="function")try{renderDecide();}catch(e){}}).catch(()=>{});}catch(e){}}
+  catch(e){B=B||store.get("last",null);if(B)fixB(B);offline=true;if(!B){$("#banner-text").textContent="Couldn't load the brief. Check your connection and reopen the app.";loading=false;if(rb)rb.classList.remove("spin");return;}}
   try{if(B)normMoves(B);}catch(e){console.log(e)}
   if(B&&B.categories){const O=["worldwide","africa","congo","lebanon"],r=id=>{const i=O.indexOf(id);return i<0?O.length:i;};B.categories=B.categories.map((c,i)=>[c,i]).sort((a,b)=>r(a[0].id)-r(b[0].id)||a[1]-b[1]).map(x=>x[0]);}
   if(B){const fresh=x=>!x.date||(Date.now()-new Date(x.date))/36e5<=(["lebanon","bev","cfo","freight"].includes(x.cat)?96:x.cat==="official"?168:48);   // nothing older than 48 hours on Today or News
