@@ -2708,6 +2708,12 @@ html.nrd-open{overflow:hidden}
 }
 @media (min-width:1700px){#sixty{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:1100px){#sixty.packed{grid-auto-rows:4px;row-gap:0;align-items:start}#sixty.packed>*{align-self:start}}
+/* section titles on the web: bigger, and a short bar in the section's own colour under the name (not underlined: that would read as a link) */
+@media (min-width:1100px){
+  #sixty>.nd-sec:not(.nd-brief) .nd-hd h4{font-size:1.32rem!important;letter-spacing:.005em;border-inline-start:0!important;padding:0 0 11px!important;margin-bottom:4px!important;
+    background:linear-gradient(var(--cc),var(--cc)) left bottom / 46px 3px no-repeat!important}
+  [dir="rtl"] #sixty>.nd-sec:not(.nd-brief) .nd-hd h4{background-position:right bottom!important}
+}
 /* air between the briefing cards and the section columns under them */
 @media (min-width:1100px){#sixty>.nd-brief{margin-bottom:34px!important}}
 /* a light rule between the sections, so each one reads as its own block */
