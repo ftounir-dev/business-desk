@@ -2728,6 +2728,7 @@ html.nrd-open{overflow:hidden}
 }
 @media (min-width:1600px){.mkw-t .wx{display:table-cell}}
 @media (min-width:1800px){.tm-list{grid-template-columns:repeat(3,minmax(0,1fr))!important}.tm-sum{grid-template-columns:1fr 1fr}}
+@media (min-width:1100px){.mkw-t tr[data-m]:focus-visible{outline:2px solid #d9a441;outline-offset:-2px}}
 </style>
 </head>
 <body>
@@ -4187,6 +4188,8 @@ function renderMarkets(){
   $("#mk").insertAdjacentHTML("beforeend",quotesHTML());
   { const ed=document.querySelector("#mk .mk-key"); if(ed) ed.insertAdjacentHTML("afterend",mkWebTable(rows)); }
   document.querySelectorAll("#mk [data-m]").forEach(b=>b.onclick=()=>{open=b.dataset.m;window.__mkDir=0;renderMarkets();});
+  // web table: Enter opens a row, the up and down arrows move between rows
+  document.querySelectorAll(".mkw-t tr[data-m]").forEach((tr,i,all)=>tr.onkeydown=e=>{if(e.key==="Enter"){tr.click();}else if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();const n=all[i+(e.key==="ArrowDown"?1:-1)];if(n)n.focus();}});
   mkCols();
   // section shortcuts (stick just under the header)
   { const hd=document.querySelector("header"); if(hd&&getComputedStyle(hd).position!=="static") document.documentElement.style.setProperty("--mk-top",hd.offsetHeight+"px"); else document.documentElement.style.setProperty("--mk-top","0px"); }
