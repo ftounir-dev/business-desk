@@ -3770,7 +3770,7 @@ function renderHero(){
   const ids=["usdxaf","eurusd","brent","gold","sunoil"],ms=ids.map(id=>B.markets.find(m=>m.id===id)).filter(Boolean);
   const big=ms.reduce((a,m)=>Math.abs(m.change_pct||0)>Math.abs(a.change_pct||0)?m:a,ms[0]||{});
   $("#movers").innerHTML=ms.map(m=>{const ch=m.change_pct||0,e=dirEff(ch);
-    return `<div class="mv${m===big&&Math.abs(ch)>=0.5?" big":""}"><span class="n">${esc({usdxaf:"USD/XAF",eurusd:"EUR/USD",sunoil:lang==="fr"?"Tournesol":lang==="ar"?"دوار الشمس":"Sunflower"}[m.id]||mkName(m))}</span><span class="v">${fmt(m.value,m.dp)}</span><span class="c ${e==="relief"?"up":e==="pressure"?"down":""}">${ch>0?"▲":ch<0?"▼":"•"} ${fmt(Math.abs(ch),2)}%</span></div>`;}).join("");
+    return `<div class="mv"><span class="n">${esc({usdxaf:"USD/XAF",eurusd:"EUR/USD",sunoil:lang==="fr"?"Tournesol":lang==="ar"?"دوار الشمس":"Sunflower"}[m.id]||mkName(m))}</span><span class="v">${fmt(m.value,m.dp)}</span><span class="c ${e==="relief"?"up":e==="pressure"?"down":""}">${ch>0?"▲":ch<0?"▼":"•"} ${fmt(Math.abs(ch),2)}%</span></div>`;}).join("");
   $("#movers").querySelectorAll(".v").forEach((v,i)=>{const m=ms[i];if(!m||matchMedia("(prefers-reduced-motion: reduce)").matches)return;const end=m.value,t0=performance.now(),f=now=>{const k=Math.min(1,(now-t0)/900),e=1-Math.pow(1-k,3);v.textContent=fmt(end*(0.985+0.015*e),m.dp);if(k<1)requestAnimationFrame(f);};requestAnimationFrame(f);});
   try{renderGlance();}catch(e){console.log(e)}
   const unseen=(typeof NX!=="undefined")?B.news.filter(n=>!NX.read[nxId(n)]&&new Date(n.date).getTime()>NX.prev).length:0;
