@@ -2412,19 +2412,37 @@ html.nrd-open{overflow:hidden}
 .nrd-nr{font:inherit;font-size:.9rem;font-weight:700;padding:12px 18px;border-radius:999px;min-height:46px;background:none;color:var(--muted,#888);border:1px solid var(--line);cursor:pointer}.nrd-nr:disabled{opacity:.5}.nrd-nrq{margin-top:10px;font-size:.88rem;color:var(--muted,#888)}.nrd-nrq p{margin:0 0 8px}.nrd-ms{font:inherit;font-size:.88rem;font-weight:700;padding:10px 16px;border-radius:999px;background:var(--surface);color:var(--text);border:1px solid var(--line);cursor:pointer}
 .mute-rs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:18px 16px 4px;font-size:.82rem;color:var(--muted,#888);text-align:center}.mute-rs button{font:inherit;font-size:.82rem;font-weight:700;background:none;border:1px solid var(--line);color:var(--text);border-radius:999px;padding:8px 14px;cursor:pointer}
 #aix{position:fixed;inset:0;z-index:9800;pointer-events:none}#aix.on{pointer-events:auto}
-.aix-bg{position:absolute;inset:0;background:rgba(0,0,0,.45);opacity:0;transition:opacity .2s}#aix.on .aix-bg{opacity:1}
-.aix-p{position:absolute;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:var(--bg,#fff);color:var(--text);border-radius:22px 22px 0 0;padding:16px 20px calc(24px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .22s ease;max-width:760px;margin:0 auto;box-shadow:0 -8px 30px rgba(0,0,0,.2)}
+.aix-bg{position:absolute;inset:0;background:rgba(0,0,0,.5);opacity:0;transition:opacity .2s}#aix.on .aix-bg{opacity:1}
+.aix-p{position:absolute;left:0;right:0;bottom:0;max-height:92vh;overflow:auto;overscroll-behavior:contain;background:var(--bg,#fff);color:var(--text);border-radius:24px 24px 0 0;padding:8px 20px calc(28px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .24s cubic-bezier(.2,.8,.2,1);max-width:760px;margin:0 auto;box-shadow:0 -10px 40px rgba(0,0,0,.25)}
 #aix.on .aix-p{transform:none}
-.aix-p header{display:flex;align-items:center;gap:10px;margin-bottom:8px}.aix-p header small{flex:1;color:var(--muted,#888);font-weight:700;font-size:.82rem}
-.aix-tag,.aix-b span{display:inline-flex;align-items:center;gap:4px;font-size:.72rem;font-weight:800;letter-spacing:.02em;padding:4px 9px;border-radius:999px;background:linear-gradient(135deg,#6d4aff,#2f7cf6);color:#fff}
+.aix-grip{width:40px;height:4px;border-radius:4px;background:var(--line);margin:4px auto 10px}
+.aix-p header{display:flex;align-items:center;gap:10px;margin-bottom:10px}.aix-p header small{flex:1;color:var(--muted,#888);font-weight:700;font-size:.84rem}
+.aix-tag,.aix-b span{display:inline-flex;align-items:center;gap:4px;font-size:.72rem;font-weight:800;padding:4px 10px;border-radius:999px;background:linear-gradient(135deg,#6d4aff,#2f7cf6);color:#fff;box-shadow:0 2px 8px rgba(80,70,255,.3)}
 .aix-x{border:0;background:var(--surface);color:var(--text);width:36px;height:36px;border-radius:50%;font-size:1rem;cursor:pointer}
-.aix-p h2{font-size:1.18rem;line-height:1.3;margin:4px 0 8px}.aix-w{margin:0 0 12px;line-height:1.5}
-.aix-p h4{font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted,#888);margin:16px 0 8px}
-.aix-c{margin:0;padding:0 0 0 22px}.aix-c li{margin:0 0 10px;line-height:1.5}.aix-c li p{margin:0}
-.aix-p sup a{display:inline-block;min-width:16px;padding:0 4px;margin-left:3px;border-radius:6px;background:var(--surface);color:var(--text);font-size:.68rem;font-weight:800;text-decoration:none;text-align:center}
-.aix-m{background:var(--surface);border-radius:14px;padding:4px 14px 12px;margin-top:14px}.aix-m p{margin:0;line-height:1.5}
-.aix-wt{margin:0;padding:0 0 0 20px}.aix-wt li{margin:0 0 6px;line-height:1.45}
-.aix-s{margin-top:14px}.aix-s summary{cursor:pointer;font-weight:700;font-size:.88rem}.aix-s a{display:block;padding:8px 0;border-bottom:1px solid var(--line);color:var(--text);text-decoration:none;font-size:.86rem;line-height:1.35}.aix-s a small{color:var(--muted,#888)}
+.aix-p h2{font-size:1.28rem;line-height:1.28;margin:2px 0 14px;letter-spacing:-.01em}
+.aix-ch{background:var(--surface);border-radius:18px;padding:14px 14px 10px;margin:0 0 14px}
+.aix-chh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.aix-chh small{display:block;font-size:.72rem;color:var(--muted,#888);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.aix-chh b{font-size:1.6rem;font-variant-numeric:tabular-nums;margin-inline-end:6px}.aix-chh span{color:var(--muted,#888);font-size:.82rem}
+.aix-chh em{font-style:normal;color:#fff;font-weight:800;font-size:.86rem;padding:6px 10px;border-radius:10px;white-space:nowrap;font-variant-numeric:tabular-nums}.aix-chh em small{display:block;color:#fff;opacity:.9;font-weight:700;font-size:.66rem;text-transform:uppercase;letter-spacing:.04em;text-align:end}
+.aix-ch svg{display:block;width:100%;height:120px;margin-top:8px}.aix-m1{stroke:var(--line);stroke-width:1;stroke-dasharray:3 3;vector-effect:non-scaling-stroke}
+.aix-chx{display:flex;justify-content:space-between;font-size:.7rem;color:var(--muted,#888);margin-top:2px}
+.aix-chr{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.76rem;color:var(--muted,#888);margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}.aix-chr b{color:var(--text);font-variant-numeric:tabular-nums}
+.aix-w{margin:0 0 14px;line-height:1.55;font-size:1rem}.aix-n1{font-weight:800;color:var(--text);font-variant-numeric:tabular-nums}
+.aix-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;margin:0 0 6px}.aix-k div{border:1px solid var(--line);border-radius:14px;padding:10px 12px}.aix-k b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}.aix-k small{display:block;font-size:.76rem;color:var(--muted,#888);line-height:1.3;margin-top:2px}
+.aix-p h4{font-size:.76rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted,#888);margin:20px 0 10px}
+.aix-c{list-style:none;margin:0;padding:0}
+.aix-st{display:flex;gap:12px;position:relative;padding-bottom:14px}.aix-st:not(:last-child)::before{content:"";position:absolute;inset-inline-start:15px;top:34px;bottom:0;width:2px;background:var(--line)}
+.aix-dot{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:.95rem;background:var(--surface);color:var(--text);border:2px solid var(--line)}
+.aix-st.rel .aix-dot{background:#1f9d55;border-color:#1f9d55;color:#fff}.aix-st.prs .aix-dot{background:#d64545;border-color:#d64545;color:#fff}
+.aix-sc{flex:1;min-width:0;background:var(--surface);border-radius:14px;padding:10px 12px}.aix-sc p{margin:4px 0 0;line-height:1.5;font-size:.93rem}
+.aix-who{display:inline-block;font-size:.74rem;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--bg,#fff);border:1px solid var(--line);margin-inline-end:6px}
+.aix-dir{font-size:.74rem;font-weight:700;color:var(--muted,#888)}.aix-st.rel .aix-dir{color:#1f9d55}.aix-st.prs .aix-dir{color:#d64545}
+.aix-src{margin-top:6px;display:flex;gap:4px;flex-wrap:wrap}.aix-src a{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:7px;background:var(--bg,#fff);border:1px solid var(--line);color:var(--text);font-size:.7rem;font-weight:800;text-decoration:none}
+.aix-m{border-radius:16px;padding:2px 14px 14px;margin-top:8px;background:var(--surface);border-inline-start:4px solid #2f7cf6}.aix-m.direct{border-inline-start-color:#d68a00}
+.aix-mh{display:flex;align-items:center;justify-content:space-between;gap:8px}.aix-mh h4{margin:14px 0 8px}.aix-mh span{font-size:.72rem;font-weight:800;padding:4px 9px;border-radius:999px;background:rgba(47,124,246,.14);color:#2f7cf6;white-space:nowrap}.aix-m.direct .aix-mh span{background:rgba(214,138,0,.16);color:#b37300}
+.aix-m p{margin:0;line-height:1.55}
+.aix-wt{display:grid;gap:8px}.aix-wt div{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:10px 12px}.aix-wt span{flex:none}.aix-wt p{margin:0;line-height:1.45;font-size:.92rem}
+.aix-s{margin-top:16px;border-top:1px solid var(--line);padding-top:10px}.aix-s summary{cursor:pointer;font-weight:800;font-size:.88rem;padding:6px 0}.aix-s a{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);color:var(--text);text-decoration:none;font-size:.86rem;line-height:1.35}.aix-s a b{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;background:var(--surface);font-size:.7rem}.aix-s a small{color:var(--muted,#888)}
 .aix-n{font-size:.74rem;color:var(--muted,#888);margin:16px 0 0}
 .aix-b{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 12px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-weight:800;font-size:.95rem;cursor:pointer;text-align:start}
 </style>
@@ -3889,20 +3907,47 @@ function normMoves(B){
 }
 /* market viewer: one market at a time in a panel (full screen on phones, a side drawer on laptops),
    with previous / next, swipe, arrow keys, and shortcuts to each section of the explanation */
-// ✨ AI explanation of a market move: the story, the chain of causes with sources, what it means for ITE, what to watch
+// ✨ AI explanation of a market move: a price chart, the key figures, the chain of causes (who, which way, sources),
+// what it means for ITE, what to watch
 function aiExplain(m){
   const L=(e,f,a)=>lang==="ar"?a:lang==="fr"?f:e,d=m.drivers||{},X=d.explain||{},x=(lang!=="en"&&X[lang])||X.en;if(!x)return;
-  const heads=d.heads||[],sup=a=>(a||[]).filter(n=>heads[n-1]).map(n=>`<a href="${esc(heads[n-1].url||"#")}" target="_blank" rel="noopener" title="${esc(heads[n-1].title)}">${n}</a>`).join("");
+  const heads=d.heads||[],cost=m.cost>0;
+  const hl=t=>esc(t).replace(/([+−\-–]?\$?\d[\d,.\s]*\d*(?:\s?%|\s?(?:USD|EUR|XAF|FCFA)\/?t?|\s?(?:Mt|t|million t|bn|billion|milliards?|millions?))?)/g,'<b class="aix-n1">$1</b>');
+  const sup=a=>(a||[]).filter(n=>heads[n-1]).map(n=>`<a href="${esc(heads[n-1].url||"#")}" target="_blank" rel="noopener" title="${esc(heads[n-1].title+" — "+(heads[n-1].source||""))}">${n}</a>`).join("");
+  // chart: last 3 months of daily prices
+  const pts=(m.long||[]).filter(p=>p&&isFinite(p[1])),cut=Date.now()-92*864e5,S=pts.filter(p=>+new Date(p[0])>=cut);
+  let chart="";
+  if(S.length>8){const W=340,H=120,P=6,ys=S.map(p=>p[1]),lo=Math.min(...ys),hi=Math.max(...ys),r=(hi-lo)||1,X0=i=>P+i*(W-2*P)/(S.length-1),Y0=v=>P+8+(hi-v)*(H-2*P-16)/r;
+    const line=S.map((p,i)=>`${i?"L":"M"}${X0(i).toFixed(1)} ${Y0(p[1]).toFixed(1)}`).join(" "),a0=S[0][1],a1=S[S.length-1][1],ch=(a1/a0-1)*100;
+    const good=cost?ch<0:ch>0,col=Math.abs(ch)<0.5?"var(--muted,#888)":good?"#1f9d55":"#d64545";
+    const iH=ys.indexOf(hi),iL=ys.indexOf(lo),m1=S.findIndex(p=>+new Date(p[0])>=Date.now()-31*864e5);
+    const dp=m.value<10?3:m.value<100?2:0,F=v=>Number(v).toLocaleString(lang==="fr"?"fr-FR":"en-US",{maximumFractionDigits:dp,minimumFractionDigits:dp});
+    const dt=s=>new Date(s).toLocaleDateString(lang==="fr"?"fr-FR":lang==="ar"?"ar":"en-GB",{day:"numeric",month:"short"});
+    chart=`<div class="aix-ch"><div class="aix-chh"><div><small>${L("Now","Actuel","الآن")}</small><b>${F(a1)}</b><span>${esc(m.unit||"")}</span></div><em style="background:${col}">${ch>0?"▲":"▼"} ${Math.abs(ch).toFixed(1)}% <small>${L("3 months","3 mois","3 أشهر")}</small></em></div>
+      <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="aixg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".28"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
+        ${m1>0?`<line x1="${X0(m1)}" x2="${X0(m1)}" y1="4" y2="${H-4}" class="aix-m1"/>`:""}
+        <path d="${line} L${X0(S.length-1)} ${H} L${X0(0)} ${H} Z" fill="url(#aixg)"/><path d="${line}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+        <path d="M${X0(S.length-1)} ${Y0(a1)} l0.01 0" stroke="${col}" stroke-width="9" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+      <div class="aix-chx"><span>${dt(S[0][0])}</span>${m1>0?`<span>${L("1 month ago","Il y a 1 mois","قبل شهر")}</span>`:""}<span>${L("Today","Aujourd'hui","اليوم")}</span></div>
+      <div class="aix-chr"><span>${L("High","Haut","الأعلى")} <b>${F(hi)}</b> · ${dt(S[iH][0])}</span><span>${L("Low","Bas","الأدنى")} <b>${F(lo)}</b> · ${dt(S[iL][0])}</span></div></div>`;}
+  const used=[...new Set((x.why||[]).flatMap(w=>w.src||[]))].filter(n=>heads[n-1]).sort((a,b)=>a-b);
+  const eff=dir=>!dir?"":(dir==="down")===cost?"rel":"prs";   // for a cost: down is relief
+  const dirTxt=dir=>dir==="down"?L("pushes the price down","fait baisser le prix","يخفض السعر"):dir==="up"?L("pushes the price up","fait monter le prix","يرفع السعر"):"";
+  const steps=(x.why||[]).map((w,i,a)=>`<li class="aix-st ${eff(w.dir)}"><div class="aix-dot">${w.dir==="down"?"↓":w.dir==="up"?"↑":i+1}</div><div class="aix-sc">${w.who?`<span class="aix-who">${esc(w.who)}</span>`:""}${w.dir?`<span class="aix-dir">${dirTxt(w.dir)}</span>`:""}<p>${hl(w.text)}</p>${(w.src||[]).length?`<div class="aix-src">${sup(w.src)}</div>`:""}</div></li>`).join("");
+  const link=x.link||(/indirect|not a direct|indirecte|غير مباشر/i.test(x.means||"")?"indirect":"");
   let v=document.getElementById("aix");if(!v){v=document.createElement("div");v.id="aix";document.body.appendChild(v);}
   const close=fb=>{if(fb!==true)BK.done();v.classList.remove("on");setTimeout(()=>{v.innerHTML="";},200);};
-  const used=[...new Set((x.why||[]).flatMap(w=>w.src||[]))].filter(n=>heads[n-1]).sort((a,b)=>a-b);
   v.innerHTML=`<div class="aix-bg" data-x></div><article class="aix-p" role="dialog" aria-modal="true" aria-label="${L("AI explanation","Explication IA","شرح بالذكاء الاصطناعي")}">
-    <header><span class="aix-tag">✨ AI</span><small>${esc(mkName(m))}</small><button type="button" class="aix-x" data-x aria-label="${L("Close","Fermer","إغلاق")}">✕</button></header>
-    <h2>${esc(x.title)}</h2><p class="aix-w">${esc(x.what)}</p>
-    <h4>${L("How it happened","Comment c'est arrivé","كيف حدث ذلك")}</h4><ol class="aix-c">${(x.why||[]).map(w=>`<li><p>${esc(w.text)}${(w.src||[]).length?`<sup>${sup(w.src)}</sup>`:""}</p></li>`).join("")}</ol>
-    ${x.means?`<div class="aix-m"><h4>${L("What it means for ITE","Ce que cela signifie pour ITE","ماذا يعني ذلك لـ ITE")}</h4><p>${esc(x.means)}</p></div>`:""}
-    ${(x.watch||[]).length?`<h4>${L("What to watch","À surveiller","ما يجب مراقبته")}</h4><ul class="aix-wt">${x.watch.map(w=>`<li>${esc(w)}</li>`).join("")}</ul>`:""}
-    ${used.length?`<details class="aix-s"><summary>${L("Sources","Sources","المصادر")}</summary>${used.map(n=>`<a href="${esc(heads[n-1].url||"#")}" target="_blank" rel="noopener"><b>${n}</b> ${esc(heads[n-1].title)} <small>${esc(heads[n-1].source||"")}</small></a>`).join("")}</details>`:""}
+    <div class="aix-grip"></div>
+    <header><span class="aix-tag">✨ AI</span><small>${MK_IC[m.group||"commod"]||""} ${esc(mkName(m))}</small><button type="button" class="aix-x" data-x aria-label="${L("Close","Fermer","إغلاق")}">✕</button></header>
+    <h2>${esc(x.title)}</h2>
+    ${chart}
+    <p class="aix-w">${hl(x.what)}</p>
+    ${(x.key||[]).length?`<div class="aix-k">${x.key.map(k=>`<div><b>${esc(k.value)}</b><small>${esc(k.label)}</small></div>`).join("")}</div>`:""}
+    <h4>${L("How it happened","Comment c'est arrivé","كيف حدث ذلك")}</h4><ol class="aix-c">${steps}</ol>
+    ${x.means?`<div class="aix-m ${link}"><div class="aix-mh"><h4>${L("What it means for ITE","Ce que cela signifie pour ITE","ماذا يعني ذلك لـ ITE")}</h4>${link?`<span>${link==="direct"?L("Direct input","Intrant direct","مدخل مباشر"):L("Indirect signal","Signal indirect","مؤشر غير مباشر")}</span>`:""}</div><p>${hl(x.means)}</p></div>`:""}
+    ${(x.watch||[]).length?`<h4>${L("What to watch","À surveiller","ما يجب مراقبته")}</h4><div class="aix-wt">${x.watch.map(w=>`<div><span>👁</span><p>${esc(w)}</p></div>`).join("")}</div>`:""}
+    ${used.length?`<details class="aix-s"><summary>${L("Sources","Sources","المصادر")} · ${used.length}</summary>${used.map(n=>`<a href="${esc(heads[n-1].url||"#")}" target="_blank" rel="noopener"><b>${n}</b><span>${esc(heads[n-1].title)} <small>${esc(heads[n-1].source||"")}</small></span></a>`).join("")}</details>`:""}
     <p class="aix-n">${L("Written by AI from the sourced causes; check the sources before acting.","Rédigé par l'IA à partir des causes sourcées ; vérifiez les sources avant d'agir.","كتبه الذكاء الاصطناعي من الأسباب الموثقة؛ تحقق من المصادر قبل اتخاذ القرار.")} · ${fdate(X.at)}</p></article>`;
   v.querySelectorAll("[data-x]").forEach(b=>b.onclick=close);
   BK.push(close);requestAnimationFrame(()=>v.classList.add("on"));

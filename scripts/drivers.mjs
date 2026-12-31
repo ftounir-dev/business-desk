@@ -264,7 +264,7 @@ if (gIds.length && left() > 90e3) {
 // sources above; refreshed when the causes change or after 36 hours, a few markets per run.
 const sigOf = d => (d.points || []).map(p => p.text).join("|").slice(0, 3000);
 for (const id of ids) { const d = item(B, id).drivers, p = prev[id]; if (d && !d.explain && p && p.explain && (p.explain.sig === sigOf(d) || Date.now() - new Date(p.explain.at) < 12 * 36e5)) d.explain = p.explain; }
-const exIds = ids.filter(id => { const d = item(B, id).drivers; return d && (d.points || []).length && (!d.explain || (d.explain.sig !== sigOf(d) && Date.now() - new Date(d.explain.at) > 6 * 36e5) || Date.now() - new Date(d.explain.at) > 36 * 36e5); })
+const exIds = ids.filter(id => { const d = item(B, id).drivers; return d && (d.points || []).length && (!d.explain || d.explain.v !== 2 || (d.explain.sig !== sigOf(d) && Date.now() - new Date(d.explain.at) > 6 * 36e5) || Date.now() - new Date(d.explain.at) > 36 * 36e5); })
   .sort((a, b) => { const P = ["sunoil", "palmoil", "sugar", "pet_cn", "brent", "eurusd", "usdxaf"], pa = P.indexOf(a), pb = P.indexOf(b);   // ITE's key costs first, then the biggest moves
     return (pa < 0 ? 99 : pa) - (pb < 0 ? 99 : pb) || Math.abs((item(B, b).hist || {}).m1 || 0) - Math.abs((item(B, a).hist || {}).m1 || 0); }).slice(0, 8);
 for (const ch of exIds.reduce((a, id, i) => (i % 2 ? a[a.length - 1].push(id) : a.push([id]), a), [])) {
@@ -282,18 +282,20 @@ STRICT RULES: use ONLY the verified causes, data and sources given; never add a 
 For each item write:
 - "title": one line, the move and its main reason;
 - "what": 2 sentences, what happened to the price and over what period;
-- "why": 3 to 5 steps of the cause-and-effect chain, each one sentence, in order (step 1 leads to step 2...), each with its source numbers;
+- "why": 3 to 5 steps of the cause-and-effect chain, each one sentence, in order (step 1 leads to step 2...), each with its source numbers, "who" (the actor or place in 1-3 words, e.g. "Indian refiners", "Argentina", "Black Sea sellers") and "dir" ("down" if this step pushes the price down, "up" if it pushes it up);
+- "key": 2 or 3 key figures taken word for word from the sources, each {"label": "India sunflower imports, Nov", "value": "−48.7%"} (short label, value with its unit);
+- "link": "direct" if this item is a direct input for ITE, otherwise "indirect";
 - "means": 2-3 sentences on what it means for ITE Congo: say plainly whether this item is a direct input (sugar, PET, palm oil for snacks, CO2, diesel, packaging...) or only an indirect signal, and the likely effect on costs, buying or budget;
 - "watch": 2-3 short signposts.
 Give the same in French ("fr", CEMAC/SYSCOHADA financial French) and Modern Standard Arabic ("ar"), fully translated, numbers and names unchanged.
 ${facts}
-Return ONLY JSON: {"<id>": {"en": {"title": "", "what": "", "why": [{"text": "", "src": [1]}], "means": "", "watch": [""]}, "fr": {...same...}, "ar": {...same...}}}`, 9000);
+Return ONLY JSON: {"<id>": {"en": {"title": "", "what": "", "key": [{"label": "", "value": ""}], "why": [{"who": "", "dir": "down", "text": "", "src": [1]}], "link": "indirect", "means": "", "watch": [""]}, "fr": {...same...}, "ar": {...same...}}}`, 9000);
     const J = loose(t);
     for (const id of ch) { const x = J[id], d = item(B, id).drivers, n = (d.heads || []).length;
       const ok = o => o && o.title && o.what && Array.isArray(o.why) && o.why.length >= 2;
       if (!ok(x && x.en)) { log(`explain ${id}: no usable answer`); continue; }
-      const fix = o => ok(o) ? { ...o, why: o.why.map(w => ({ text: String(w.text || w), src: (Array.isArray(w.src) ? w.src : []).map(Number).filter(k => k >= 1 && k <= n) })), watch: (o.watch || []).slice(0, 3).map(String) } : null;
-      d.explain = { en: fix(x.en), fr: fix(x.fr), ar: fix(x.ar), sig: sigOf(d), at: new Date().toISOString() }; log(`explain ${id}: written`); }
+      const fix = o => ok(o) ? { ...o, why: o.why.map(w => ({ text: String(w.text || w), who: String(w.who || "").slice(0, 40), dir: /up/i.test(w.dir) ? "up" : /down/i.test(w.dir) ? "down" : "", src: (Array.isArray(w.src) ? w.src : []).map(Number).filter(k => k >= 1 && k <= n) })), key: (Array.isArray(o.key) ? o.key : []).filter(k => k && k.label && k.value).slice(0, 3).map(k => ({ label: String(k.label).slice(0, 60), value: String(k.value).slice(0, 24) })), link: /^direct/i.test(o.link) ? "direct" : "indirect", watch: (o.watch || []).slice(0, 3).map(String) } : null;
+      d.explain = { en: fix(x.en), fr: fix(x.fr), ar: fix(x.ar), sig: sigOf(d), v: 2, at: new Date().toISOString() }; log(`explain ${id}: written`); }
   } catch (e) { log("explain: " + e.message.slice(0, 120)); }
 }
 
