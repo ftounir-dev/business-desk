@@ -1,6 +1,84 @@
 {
  "runs": [
   {
+   "at": "2026-12-31T13:16:08.172Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "silver",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Analysts expect economic softness in 2027 to temper Fed hawkishness, potentially weakening the dollar and supporting a recovery in silver and gold prices."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.5% and MEG futures +3.6% in China, adding about 338 RMB to the raw-material cost of a tonne of PET (+5.0%)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent rose 3.7% to $87.43 and WTI 3.8% on 31 December after The New York Times reported Trump is weighing fresh strikes on Iran; Houthi strikes on Saudi Arabia and Hormuz disruption added to the premium."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.5% and MEG futures +3.6% in China, adding about 338 RMB to the raw-material cost of a tonne of PET (+5.0%)."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned for now; US crude stocks rose 828,000 barrels and the dollar held near a 21-month high."
+    },
+    {
+     "id": "meg_cn",
+     "rule": "the analyst view only says there is no trigger",
+     "action": "not used",
+     "text": "MEG prices climbed significantly over the past month, mirroring broader petrochemical strength in China. The headlines lack a specific fresh disruption event to explain the day's move."
+    },
+    {
+     "id": "coffee",
+     "rule": "not verified: only Nasdaq (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Dry weather in Brazil threatened crop yields, providing underlying support that partially offset selling pressure."
+    },
+    {
+     "id": "coffee",
+     "rule": "not verified: only no source (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Brazilian real weakness reduced local currency export barriers, increasing selling pressure."
+    },
+    {
+     "id": "coffee",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Prospects for commodity index rebalance buying continue to influence speculative flows in softs markets."
+    },
+    {
+     "id": "coffee",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: -4.2% is inside this market's usual range of about ±4.3% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "ojuice",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: -3.8% is inside this market's usual range of about ±9.1% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "ojuice",
+     "rule": "the analyst view only says there is no trigger",
+     "action": "not used",
+     "text": "No clear news trigger in the sources to explain the weekly and daily moves. Historically, orange juice prices have faced severe pressure from bleak production outlooks and record lows in US crops."
+    }
+   ]
+  },
+  {
    "at": "2026-12-31T12:53:03.372Z",
    "mode": "rules",
    "findings": [
@@ -4955,11 +5033,6 @@
      "text": "High cocoa costs continue to squeeze chocolate manufacturers' profit margins and drive up retail prices for shoppers."
     }
    ]
-  },
-  {
-   "at": "2026-12-26T22:31:47.442Z",
-   "mode": "rules+ai",
-   "findings": []
   }
  ]
 }
