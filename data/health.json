@@ -1,20 +1,101 @@
 {
- "at": "2026-12-31T22:52:03.977Z",
- "ok": true,
+ "at": "2026-12-31T23:28:57.517Z",
+ "ok": false,
  "counts": {
-  "high": 0,
-  "medium": 1,
+  "high": 2,
+  "medium": 8,
   "low": 2
  },
  "issues": [
   {
-   "sev": "medium",
+   "sev": "high",
    "where": "news:markets",
+   "what": "only 0 stories in the last 48 h",
+   "fix": "widen the section's queries in config.json",
+   "level": "high",
+   "key": "news:markets",
+   "text": "only 0 stories in the last 48 h"
+  },
+  {
+   "sev": "high",
+   "where": "news:lebanon",
+   "what": "only 0 stories in the last 96 h",
+   "fix": "widen the section's queries in config.json",
+   "level": "high",
+   "key": "news:lebanon",
+   "text": "only 0 stories in the last 96 h"
+  },
+  {
+   "sev": "medium",
+   "where": "news:worldwide",
    "what": "only 2 stories in the last 48 h",
    "fix": "widen the section's queries in config.json",
    "level": "medium",
-   "key": "news:markets",
+   "key": "news:worldwide",
    "text": "only 2 stories in the last 48 h"
+  },
+  {
+   "sev": "medium",
+   "where": "news:africa",
+   "what": "only 1 stories in the last 48 h",
+   "fix": "widen the section's queries in config.json",
+   "level": "medium",
+   "key": "news:africa",
+   "text": "only 1 stories in the last 48 h"
+  },
+  {
+   "sev": "medium",
+   "where": "news:congo",
+   "what": "only 2 stories in the last 48 h",
+   "fix": "widen the section's queries in config.json",
+   "level": "medium",
+   "key": "news:congo",
+   "text": "only 2 stories in the last 48 h"
+  },
+  {
+   "sev": "medium",
+   "where": "news:bev",
+   "what": "only 1 stories in the last 96 h",
+   "fix": "widen the section's queries in config.json",
+   "level": "medium",
+   "key": "news:bev",
+   "text": "only 1 stories in the last 96 h"
+  },
+  {
+   "sev": "medium",
+   "where": "news:tech",
+   "what": "only 1 stories in the last 48 h",
+   "fix": "widen the section's queries in config.json",
+   "level": "medium",
+   "key": "news:tech",
+   "text": "only 1 stories in the last 48 h"
+  },
+  {
+   "sev": "medium",
+   "where": "edition",
+   "what": "fr edition has 8 stories vs 7 in English",
+   "fix": "translation pass",
+   "level": "medium",
+   "key": "edition",
+   "text": "fr edition has 8 stories vs 7 in English"
+  },
+  {
+   "sev": "medium",
+   "where": "edition",
+   "what": "ar edition has 5 stories vs 7 in English",
+   "fix": "translation pass",
+   "level": "medium",
+   "key": "edition",
+   "text": "ar edition has 5 stories vs 7 in English"
+  },
+  {
+   "sev": "medium",
+   "where": "arabic:edition",
+   "what": "2 of 7 edition stories have no Arabic text",
+   "fix": "i18n.mjs translation pass",
+   "level": "medium",
+   "key": "arabic:edition",
+   "text": "2 of 7 edition stories have no Arabic text"
   },
   {
    "sev": "low",
