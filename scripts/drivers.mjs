@@ -268,7 +268,7 @@ for (const id of ids) { const d = item(B, id).drivers, p = prev[id]; if (d && !d
 const exIds = ids.filter(id => { const d = item(B, id).drivers; return d && (d.points || []).length && (!d.explain || d.explain.v !== 4 || (d.explain.sig !== sigOf(d) && Date.now() - new Date(d.explain.at) > 6 * 36e5) || Date.now() - new Date(d.explain.at) > 36 * 36e5); })
   .sort((a, b) => { const P = ["sunoil", "palmoil", "soyoil", "sugar", "pet_cn", "brent", "eurusd", "usdxaf"], pa = P.indexOf(a), pb = P.indexOf(b);   // the company's key costs first, then the biggest moves
     return (pa < 0 ? 99 : pa) - (pb < 0 ? 99 : pb) || Math.abs((item(B, b).hist || {}).m1 || 0) - Math.abs((item(B, a).hist || {}).m1 || 0); }).slice(0, 4);
-for (const ch of exIds.reduce((a, id, i) => (i % 2 ? a[a.length - 1].push(id) : a.push([id]), a), [])) {
+for (const ch of exIds.map(id => [id])) {   // one market per call: two at once in three languages was often cut short
   if (left() < 330e3) break;   // leave time for the outlook and the translations
   try {
     const facts = ch.map(id => { const m = item(B, id), d = m.drivers || {};
@@ -295,7 +295,7 @@ Return ONLY JSON: {"<id>": {"en": {"title": "", "what": "", "key": [{"label": ""
     const J = loose(t);
     for (const id of ch) { const x = J[id], d = item(B, id).drivers, n = (d.heads || []).length;
       const ok = o => o && o.title && o.what && Array.isArray(o.why) && o.why.length >= 2;
-      if (!ok(x && x.en)) { log(`explain ${id}: no usable answer`); continue; }
+      if (!ok(x && x.en)) { log(`explain ${id}: no usable answer (${!t ? "empty reply" : !J || typeof J !== "object" ? "reply is not JSON, " + String(t).length + " chars" : !x ? "item missing, keys: " + Object.keys(J).slice(0, 4).join(",") : "missing " + ["title", "what", "why"].filter(k => !(x.en || {})[k] || (k === "why" && !((x.en || {}).why || []).length >= 2)).join("/")})`); continue; }
       const fix = o => ok(o) ? { ...o, why: o.why.map(w => ({ text: String(w.text || w), who: String(w.who || "").slice(0, 40), dir: /up/i.test(w.dir) ? "up" : /down/i.test(w.dir) ? "down" : "", src: (Array.isArray(w.src) ? w.src : []).map(Number).filter(k => k >= 1 && k <= n) })), key: (Array.isArray(o.key) ? o.key : []).filter(k => k && k.label && k.value).slice(0, 3).map(k => ({ label: String(k.label).slice(0, 60), value: String(k.value).slice(0, 24) })), link: /^direct/i.test(o.link) ? "direct" : "indirect", users: String(o.users || "").slice(0, 80), watch: (o.watch || []).slice(0, 3).map(String) } : null;
       d.explain = { en: fix(x.en), fr: fix(x.fr), ar: fix(x.ar), sig: sigOf(d), v: 4, at: new Date().toISOString() }; log(`explain ${id}: written`); }
   } catch (e) { log("explain: " + e.message.slice(0, 120)); }
@@ -309,15 +309,15 @@ const topPts = d => [...(d.points || [])].map((p, i) => ({ ...p, i })).sort((a, 
 const ptSig = d => topPts(d).map(p => p.text).join("|").slice(0, 2000);
 // v2: one answer per news item (the top 4 by weight), shown inside that item's card
 const rtIds = ids.filter(id => { const d = item(B, id).drivers || {}; if (!topPts(d).length) return false;
-  const p = prev[id] && prev[id].roots; if (!d.roots && p && p.v === 2) d.roots = p;
-  return !d.roots || d.roots.v !== 2 || d.roots.sig !== ptSig(d) || Date.now() - new Date(d.roots.at) > 24 * 36e5; })
+  const p = prev[id] && prev[id].roots; if (!d.roots && p && p.v >= 2) d.roots = p;
+  return !d.roots || d.roots.v !== 3 || d.roots.sig !== ptSig(d) || Date.now() - new Date(d.roots.at) > 24 * 36e5; })
   .sort((a, b) => { const P = ["sunoil", "palmoil", "soyoil", "sugar", "pet_cn", "brent", "eurusd", "usdxaf"], pa = P.indexOf(a), pb = P.indexOf(b); return (pa < 0 ? 99 : pa) - (pb < 0 ? 99 : pb); }).slice(0, 2);
 const dom = u => String(u || "").toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").split("/")[0];
 const rootsAsk = (m, d) => `Market: ${m.name} (${m.unit}). ${d.move || ""}
 The news items that moved this price, already verified (number, weight = share of all the pressure on the price, direction):
 ${topPts(d).map((p, k) => `${k + 1}. [${p.w || "?"}%, pushes ${p.dir}] ${p.text}${p.how ? " (how: " + p.how + ")" : ""}`).join("\n")}
 The CFO of a Brazzaville drinks, snacks and condiments (mayonnaise, ketchup) maker wants to understand EACH of these news items: for each one, answer "why did that happen?", one level deeper than the news itself (e.g. the news "India's sunflower oil imports fell 48.7% as refiners switched to palm oil" -> why did refiners switch? palm became the cheapest oil after a price correction, the September duty cut, Black Sea supply troubles...). Name the actors (who, where), give figures and dates when the sources give them, explain any jargon in a few words; 3 to 5 short, plain sentences.
-Then go ONE MORE LEVEL down in "next": take the main reason of your answer and ask "and why is that?" (e.g. "Why does India go for the cheapest oil?"), answered in 2 to 4 sentences.
+Then go ONE MORE LEVEL down in "next": take the main economic reason of your answer and ask "and why is that?" (e.g. "Why does India go for the cheapest oil?"), answered in 2 to 4 sentences. Ask only about market reasons (prices, policy, crops, stocks, demand, costs), never about why a war, attack or disaster happened. If the sources cannot answer it, leave "next" out entirely rather than writing that it is not reported.
 Never guess: if the sources do not say, write that it is not reported.`;
 const rootsJson = `Return ONLY JSON, one item per news item, in the same order: {"items": [{"point": 1, "q": "the question, max 14 words", "a": "the answer", "sites": ["domain names of the sources used"], "next": {"q": "the follow-up question, max 14 words", "a": "its answer", "sites": [""]}}], "fr": [{"q": "", "a": "", "next": {"q": "", "a": ""}}], "ar": [{"q": "", "a": "", "next": {"q": "", "a": ""}}]} with "fr" in financial French and "ar" in Modern Standard Arabic, same items in the same order, fully translated, numbers and names unchanged.`;
 async function rootsGrounded(m, d) {
@@ -344,6 +344,24 @@ async function rootsFromArticles(m, d) {
       const text = body.replace(/<(script|style|nav|header|footer|aside)[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&#\d+;|&\w+;/g, " ").replace(/\s+/g, " ").trim();
       if (text.length > 600) docs.push({ title: h.title, url: h.url, site: dom(h.url), text: text.slice(0, 3500) }); } catch {}
   }
+  // the source articles alone rarely say WHY: search the news for each item and read a few more reports (summaries always, full text when the site allows)
+  const tagX = (b, n) => ((b.match(new RegExp(`<${n}[^>]*>([\\s\\S]*?)<\/${n}>`)) || [])[1] || "").replace(/<!\[CDATA\[|\]\]>/g, "").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/\s+/g, " ").trim();
+  const seen = new Set(docs.map(x => x.url));
+  for (const p of topPts(d)) {
+    if (left() < 220e3 || docs.length >= 9) break;
+    const q = String(p.text).replace(/\([^)]*\)/g, " ").replace(/[^\p{L}\p{N}%.\- ]/gu, " ").split(/\s+/).filter(w => w.length > 2).slice(0, 9).join(" ") + " why";
+    try { const r = await fetch(`https://www.bing.com/news/search?q=${encodeURIComponent(q)}&format=rss&mkt=en-US`, { signal: AbortSignal.timeout(10e3), headers: { "user-agent": "Mozilla/5.0 (BusinessDesk research)" } }); if (!r.ok) continue;
+      const items = [...(await r.text()).matchAll(/<item>([\s\S]*?)<\/item>/g)].slice(0, 4).map(m => m[1]);
+      for (const b of items) { let url = tagX(b, "link"); const u0 = url.match(/[?&]url=([^&]+)/); if (u0) url = decodeURIComponent(u0[1]); if (!/^https?:/.test(url) || seen.has(url)) continue; seen.add(url);
+        const title = tagX(b, "title"), desc = tagX(b, "description"); let text = desc;
+        try { const r2 = await fetch(url, { signal: AbortSignal.timeout(10e3), headers: { "user-agent": "Mozilla/5.0 (BusinessDesk research)", accept: "text/html" }, redirect: "follow" });
+          if (r2.ok) { const html = (await r2.text()).slice(0, 600e3), body = (html.match(/<article[\s\S]*?<\/article>/i) || [html])[0];
+            const full = body.replace(/<(script|style|nav|header|footer|aside)[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&#\d+;|&\w+;/g, " ").replace(/\s+/g, " ").trim();
+            if (full.length > 600) text = full.slice(0, 3000); } } catch {}
+        if (text && text.length > 80) docs.push({ title, url, site: dom(url), text });
+        if (docs.length >= 9) break; }
+    } catch {}
+  }
   if (!docs.length) return null;
   const t = await llm(`Use ONLY the article texts below; never add a fact, number, date or name that is not in them.\n` + rootsAsk(m, d) + "\n\n" + docs.map((x, i) => `[${x.site}] ${x.title}\n${x.text}`).join("\n\n") + "\n\n" + rootsJson, 5000);
   const out = loose(t); if (!out || !Array.isArray(out.items)) return null;
@@ -356,7 +374,8 @@ for (const id of rtIds) {
   if (!g) { g = await rootsFromArticles(m, d).catch(err => (log(`behind ${id}: ${err.message.slice(0, 80)}`), null)); via = "articles"; }
   if (!g) { log(`behind ${id}: no sourced answer`); continue; }
   const pick = (sites) => { const S = (sites || []).map(dom); const L2 = g.links.filter(l => S.some(s => s && (dom(l.url).includes(s.split(".")[0]) || dom(l.title).includes(s.split(".")[0])))); return (L2.length ? L2 : []).slice(0, 4); };
-  const nx = (n, srcFallback) => n && n.q && n.a ? { q: String(n.q).slice(0, 140), a: String(n.a).slice(0, 700), src: pick(n.sites).length ? pick(n.sites) : srcFallback } : null;
+  const EMPTY = /not (?:been )?reported|no (?:further )?(?:reason|detail|explanation)|do(?:es)? not (?:say|give|explain|state)|ne (?:précisent|disent|sont) pas|non précisé|غير مذكور|لم تذكر/i;
+  const nx = (n, srcFallback) => n && n.q && n.a && !EMPTY.test(n.a) ? { q: String(n.q).slice(0, 140), a: String(n.a).slice(0, 700), src: pick(n.sites).length ? pick(n.sites) : srcFallback } : null;
   // each answer is tied to its news item: "pt" is the item's own text, so the app can put them in the same card
   const items = g.out.items.filter(x => x && x.q && x.a).slice(0, 4).map((x, k) => { const src = pick(x.sites), P = tp[(+x.point || k + 1) - 1] || tp[k]; return { pt: P ? P.text : "", q: String(x.q).slice(0, 140), a: String(x.a).slice(0, 900), src, next: nx(x.next, src) }; }).filter(x => x.pt && (x.src.length || via === "articles"));
   if (via === "articles") items.forEach(x => { if (!x.src.length) x.src = g.links.slice(0, 3); if (x.next && !x.next.src.length) x.next.src = x.src; });
@@ -365,7 +384,7 @@ for (const id of rtIds) {
   const keep = g.out.items.map((x, i) => items.some(y => y.q === String(x.q).slice(0, 140)) ? i : -1).filter(i => i >= 0);
   const loc = arr => arr ? keep.map((i, k) => ({ pt: items[k].pt, q: String(arr[i]?.q || items[k].q).slice(0, 160), a: String(arr[i]?.a || items[k].a).slice(0, 1000), src: items[k].src,
     next: items[k].next ? { q: String(arr[i]?.next?.q || items[k].next.q).slice(0, 160), a: String(arr[i]?.next?.a || items[k].next.a).slice(0, 800), src: items[k].next.src } : null })) : null;
-  d.roots = { en: items, fr: loc(fr), ar: loc(ar), via, sig: ptSig(d), v: 2, at: new Date().toISOString() };
+  d.roots = { en: items, fr: loc(fr), ar: loc(ar), via, sig: ptSig(d), v: 3, at: new Date().toISOString() };
   log(`behind ${id}: ${items.length} answers (${via})`);
 }
 
