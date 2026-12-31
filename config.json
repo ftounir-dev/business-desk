@@ -482,6 +482,16 @@
           "q": "(site:france24.com OR site:latribune.fr OR site:lefigaro.fr) \"économie mondiale\" OR Fed OR BCE OR inflation",
           "hl": "fr",
           "gl": "FR"
+        },
+        {
+          "q": "(site:reuters.com OR site:ft.com) \"global economy\" OR \"world economy\" OR inflation OR \"rate hike\" 2027",
+          "hl": "en",
+          "gl": "GB"
+        },
+        {
+          "q": "(site:bloomberg.com OR site:wsj.com) economy OR \"central bank\" OR Fed OR ECB OR tariffs",
+          "hl": "en",
+          "gl": "US"
         }
       ]
     },
@@ -534,6 +544,16 @@
           "q": "(site:jeuneafrique.com OR site:rfi.fr OR site:lemonde.fr) Afrique économie OR croissance OR dette OR FMI",
           "hl": "fr",
           "gl": "FR"
+        },
+        {
+          "q": "(site:reuters.com OR site:bloomberg.com) Africa debt OR IMF OR \"central bank\" OR Eurobond OR currency 2027",
+          "hl": "en",
+          "gl": "ZA"
+        },
+        {
+          "q": "(site:agenceecofin.com OR site:jeuneafrique.com) Afrique FMI OR \"Banque mondiale\" OR dette OR budget 2027",
+          "hl": "fr",
+          "gl": "CM"
         }
       ]
     },
@@ -656,6 +676,16 @@
           "q": "Congo Brazzaville Nkossa OR \"Trident Energy\" OR \"Mongo Mpoukou\" OR TotalEnergies OR Eni gaz OR pétrole",
           "hl": "fr",
           "gl": "FR"
+        },
+        {
+          "q": "(site:agenceecofin.com OR site:jeuneafrique.com OR site:rfi.fr) \"Congo-Brazzaville\" OR \"République du Congo\" OR Brazzaville 2027",
+          "hl": "fr",
+          "gl": "CG"
+        },
+        {
+          "q": "(site:reuters.com OR site:bloomberg.com) \"Republic of Congo\" oil OR IMF OR debt OR budget",
+          "hl": "en",
+          "gl": "GB"
         }
       ]
     },
@@ -749,6 +779,16 @@
           "q": "COBAC OR \"Commission bancaire de l'Afrique centrale\" décision OR sanction OR règlement 2027",
           "hl": "fr",
           "gl": "CM"
+        },
+        {
+          "q": "(site:beac.int OR site:agenceecofin.com OR site:ecofinances.net) BEAC communiqué OR \"appel d'offres\" OR CPM 2027",
+          "hl": "fr",
+          "gl": "CM"
+        },
+        {
+          "q": "Congo Brazzaville \"loi de finances 2027\" OR \"Conseil des ministres\" OR décret (site:adiac-congo.com OR site:agenceecofin.com)",
+          "hl": "fr",
+          "gl": "CG"
         }
       ]
     },
@@ -871,6 +911,16 @@
           "q": "(site:lesechos.fr OR site:boursorama.com OR site:zonebourse.com) \"matières premières\" OR \"cours du pétrole\" OR \"prix du sucre\"",
           "hl": "fr",
           "gl": "FR"
+        },
+        {
+          "q": "(site:reuters.com OR site:bloomberg.com) \"oil prices\" OR Brent OR \"dollar\" OR \"gold\" settle",
+          "hl": "en",
+          "gl": "US"
+        },
+        {
+          "q": "(site:ft.com OR site:wsj.com OR site:cnbc.com) markets OR \"oil prices\" OR \"Treasury yields\" OR dollar 2027",
+          "hl": "en",
+          "gl": "GB"
         }
       ]
     },
@@ -1038,6 +1088,16 @@
           "q": "(site:beveragedaily.com OR site:just-drinks.com OR site:drinksbusinessreview.com) 2027 outlook OR prices OR bottlers OR \"soft drinks\"",
           "hl": "en",
           "gl": "GB"
+        },
+        {
+          "q": "(site:reuters.com OR site:bloomberg.com) Coca-Cola OR PepsiCo OR Heineken OR Diageo OR bottler 2027",
+          "hl": "en",
+          "gl": "GB"
+        },
+        {
+          "q": "(site:icis.com OR site:argusmedia.com OR site:plasticsnews.com) PET OR rPET OR \"bottle grade\" prices 2027",
+          "hl": "en",
+          "gl": "US"
         }
       ]
     },
@@ -1124,6 +1184,16 @@
           "q": "Liban (site:lorientlejour.com OR site:france24.com OR site:lepoint.fr) gouvernement OR économie OR banques",
           "hl": "fr",
           "gl": "FR"
+        },
+        {
+          "q": "(site:reuters.com OR site:apnews.com OR site:aljazeera.com) Lebanon OR Beirut economy OR government OR banks",
+          "hl": "en",
+          "gl": "US"
+        },
+        {
+          "q": "(site:lorientlejour.com OR site:rfi.fr OR site:france24.com) Liban économie OR gouvernement OR FMI OR banques",
+          "hl": "fr",
+          "gl": "LB"
         }
       ]
     },
@@ -1177,6 +1247,16 @@
           "q": "(site:jeuneafrique.com OR site:agenceecofin.com OR site:cio-mag.com) numérique OR télécoms OR fintech OR \"intelligence artificielle\" Afrique",
           "hl": "fr",
           "gl": "SN"
+        },
+        {
+          "q": "(site:reuters.com OR site:bloomberg.com OR site:ft.com) AI OR chips OR semiconductors OR Nvidia OR OpenAI 2027",
+          "hl": "en",
+          "gl": "GB"
+        },
+        {
+          "q": "(site:techcabal.com OR site:agenceecofin.com OR site:techpoint.africa) fintech OR \"mobile money\" OR telecoms OR AI Afrique OR Africa",
+          "hl": "en",
+          "gl": "NG"
         }
       ]
     },
