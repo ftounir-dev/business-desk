@@ -2799,6 +2799,11 @@ html.nrd-open{overflow:hidden}
 }
 /* the 3-month / 52-week range bar in the market detail: a plain track, no cost colours (same rule as the tables) */
 .xm-bar{background:color-mix(in srgb,currentColor 22%,transparent)!important}
+/* web markets: the column headings stay in view while scrolling (under the price strip). "clip" keeps the rounded corners without making the table its own scroll box, which stopped the sticky row */
+@media (min-width:1100px){
+  .mkw{overflow:clip!important}
+  .mkw-t thead th{position:sticky!important;top:var(--mk-top,0px)!important;z-index:5!important;background:var(--surface)!important;box-shadow:0 1px 0 var(--line)}
+}
 </style>
 </head>
 <body>
