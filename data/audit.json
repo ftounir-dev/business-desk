@@ -1,6 +1,132 @@
 {
  "runs": [
   {
+   "at": "2026-12-31T18:13:20.206Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "silver",
+     "rule": "not verified: only pv magazine Global (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Solar demand weakened, softening industrial consumption for silver."
+    },
+    {
+     "id": "silver",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "A stronger U.S. dollar and rising yields increased the opportunity cost of holding non-yielding precious metals."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.5% and MEG futures +3.6% in China, adding about 338 RMB to the raw-material cost of a tonne of PET (+5.0%)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent rose 6.1% to $89.46 and WTI 6.2% to $81.12 on 31 December after The New York Times reported Trump is weighing new Iran strikes; Houthis said they hit four Saudi sites."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.5% and MEG futures +3.6% in China, adding about 338 RMB to the raw-material cost of a tonne of PET (+5.0%)."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned for now; US crude stocks rose 828,000 barrels and the dollar held near a 21-month high."
+    },
+    {
+     "id": "coffee",
+     "rule": "sources are older than the move (over 40 days)",
+     "action": "moved to background",
+     "text": "Prices rose as speculators covered short positions and increased bullish bets."
+    },
+    {
+     "id": "coffee",
+     "rule": "not verified: only Nasdaq (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Arabica coffee prices recovered as the US dollar weakened."
+    },
+    {
+     "id": "coffee",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: +5.3% is inside this market's usual range of about ±8.9% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "ojuice",
+     "rule": "sources are older than the move (over 14 days)",
+     "action": "moved to background",
+     "text": "The same Fundecitrus update raised expected fruit losses from greening, leprosis and canker to 36.5% from 31.7%, and the crop is still forecast nearly 9% below the previous season's 292.94 million boxes."
+    },
+    {
+     "id": "ojuice",
+     "rule": "sources are older than the move (over 14 days)",
+     "action": "moved to background",
+     "text": "Itaú BBA reported high US juice stocks and weaker world consumption limiting new purchases; Brazil’s July–December juice exports rose 2% to 353,000 t while their average price fell 40% to $2,230.90/t."
+    },
+    {
+     "id": "ojuice",
+     "rule": "sources are older than the move (over 14 days)",
+     "action": "moved to background",
+     "text": "Fundecitrus raised Brazil's 2026/27 orange crop (São Paulo–Minas belt) to 267.45 million boxes on 10 December, up 1.6% from September's 263.15 million, as rain 64% above average made fruit heavier."
+    },
+    {
+     "id": "ojuice",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: -8.6% is inside this market's usual range of about ±9.2% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "diesel",
+     "rule": "wrong direction: less supply pushes the price up",
+     "action": "relabelled down -> up",
+     "text": "Slumping refining margins (cracks) and falling crude prices weighed heavily on refined fuel values over the month."
+    },
+    {
+     "id": "diesel",
+     "rule": "not verified: only Quantum Commodity Intelligence (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Slumping refining margins (cracks) and falling crude prices weighed heavily on refined fuel values over the month."
+    },
+    {
+     "id": "diesel",
+     "rule": "not verified: only Newsquawk (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "US heating oil and distillate stocks fell by 0.785 million barrels, tightening immediate market availability."
+    },
+    {
+     "id": "diesel",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Despite late-year corrections, diesel finished 2026 significantly higher, rising roughly $1.50 per gallon over the course of the year due to tight refining capacity."
+    },
+    {
+     "id": "diesel",
+     "rule": "no news cause: part of a wider move in a closely linked market",
+     "action": "added",
+     "text": "Part of a wider move: Brent fell 5.1% over a month too; the two move together (correlation 0.71). Main verified driver: Brent rose 6.1% to $89.46 and WTI 6.2% to $81.12 on 31 December after The New York Times reported Tr"
+    },
+    {
+     "id": "diesel",
+     "rule": "correlation explanation rested on an unverified source",
+     "action": "replaced by the computed figures",
+     "text": "Over 90 days it moves closely with Brent (0.71), closely with Crude Oil WTI (0.74)."
+    },
+    {
+     "id": "diesel",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Part of a wider move: Brent fell 5.1% over a month too; the two move together (correlation 0.71). Main verified driver: Brent rose 6.1% to $89.46 and WTI 6.2% to $81.12 on 31 December after The New York Times reported Tr"
+    }
+   ]
+  },
+  {
    "at": "2026-12-31T17:18:30.973Z",
    "mode": "rules",
    "findings": [
@@ -4924,66 +5050,6 @@
    "at": "2026-12-27T11:28:16.418Z",
    "mode": "rules+ai",
    "findings": [
-    {
-     "id": "pet_fea",
-     "rule": "procurement advice does not match the 3-month outlook (up)",
-     "action": "flagged",
-     "text": "Delay large FOB bulk bookings until export premiums show clear signs of softening."
-    }
-   ]
-  },
-  {
-   "at": "2026-12-27T11:14:10.612Z",
-   "mode": "rules+ai",
-   "findings": [
-    {
-     "id": "silver",
-     "rule": "the wording contradicts the direction (confusing for a reader)",
-     "action": "removed",
-     "text": "Persistent US rate-hike bets and energy-driven inflation fears lifted yields, curbing precious metals gains."
-    },
-    {
-     "id": "silver",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Gold and silver rose as the US dollar slipped, making dollar-priced metals cheaper for international buyers."
-    },
-    {
-     "id": "sunoil",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Black Sea and Ukrainian export pricing remains steady at regional origins, while the narrowing price premium over palm oil (down to 259 USD/t) makes sunoil more attractive to food processors."
-    },
-    {
-     "id": "soyoil",
-     "rule": "not verified: only Nasdaq (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Pre-holiday profit-taking and quieter trading ahead of the Christmas Eve close caused minor pullbacks."
-    },
-    {
-     "id": "soyoil",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Soybean oil pricing increasingly tracks crude energy markets rather than traditional grains, linking edible oil costs directly to energy policy and fossil fuel trends."
-    },
-    {
-     "id": "soyoil",
-     "rule": "summary says steady while the price moved",
-     "action": "replaced",
-     "text": "Soybean oil prices held steady over the month, supported by robust biofuel demand and crude oil linkages despite pre-holiday positioning."
-    },
-    {
-     "id": "soyoil",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Strong structural demand for soybean oil as a biofuel feedstock provided a solid price floor."
-    },
-    {
-     "id": "cocoa",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Producers and exporters like Ivory Coast face policy and price adjustments for mid-crops, while retail chocolate prices soar for shoppers, signaling high input pass-through."
-    },
     {
      "id": "pet_fea",
      "rule": "procurement advice does not match the 3-month outlook (up)",
