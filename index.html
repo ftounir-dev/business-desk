@@ -2595,6 +2595,7 @@ html.nrd-open{overflow:hidden}
   .mkw-t td.nm b{display:block;font-weight:700}.mkw-t td.nm small{color:var(--muted);font-size:.74rem}
   .mkw-t td.px{font-weight:700;font-size:.95rem}
   .mkw-t td.pr{color:#d1603d}.mkw-t td.rl{color:#2f9e68}.mkw-t td.fl{color:var(--text)}.mkw-t td.mu{color:var(--muted)}
+  .mkw-t td.up,.mkw-t td .up{color:color-mix(in srgb,#2f9e68 78%,var(--text))}.mkw-t td.dn,.mkw-t td .dn{color:color-mix(in srgb,#d1603d 82%,var(--text))}.mkw-t td.fl,.mkw-t td .fl{color:var(--muted)}
   .mkw-t td.sp{width:132px}.mkw-t td.sp svg{display:block}
   .mkw-t td.im span{display:inline-block;font-size:.7rem;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap}
   .mkw-t td.im .pr{background:color-mix(in srgb,#d1603d 15%,transparent);color:#d1603d}.mkw-t td.im .rl{background:color-mix(in srgb,#2f9e68 15%,transparent);color:#2f9e68}
@@ -2722,7 +2723,7 @@ html.nrd-open{overflow:hidden}
   .mkw-t .wx{display:none}
   .mkw-t td.n span.pr{color:#d1603d}.mkw-t td.n span.rl{color:#2f9e68}
   .mkw-t th:first-child{width:auto}.mkw-t th.n{width:84px}
-  .rg-b{position:relative;height:5px;border-radius:5px;background:linear-gradient(90deg,#2f9e68,#d9a441,#d1603d);margin:4px 0 4px}
+  .rg-b{position:relative;height:5px;border-radius:5px;background:color-mix(in srgb,var(--text) 16%,transparent);margin:4px 0 4px}
   .rg-b i{position:absolute;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--surface);border:2px solid var(--text)}
   .rg-l{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.68rem;color:var(--muted)}
   .mkw-t td.rg{width:180px;min-width:160px}
@@ -2746,6 +2747,8 @@ html.nrd-open{overflow:hidden}
 .vid:not(.open){background:var(--surface)!important;border:1px solid color-mix(in srgb,#e2232a 35%,var(--line))!important}
 .vid:not(.open) .vid-mini,.vid:not(.open) .vid-mini b,#v-today>#vid:not(.open) .vid-mini,#v-today>#vid:not(.open) .vid-mini b{color:var(--text)!important}
 .vid:not(.open) .vid-mini small,#v-today>#vid:not(.open) .vid-mini small,.vid:not(.open) .vm-d{color:var(--muted)!important}
+/* the price strip follows the same rule as the markets table: green up, red down */
+.tk .tku{color:color-mix(in srgb,#2f9e68 78%,var(--text))}.tk .tkd{color:color-mix(in srgb,#d1603d 82%,var(--text))}.tk .tkf{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -2903,7 +2906,7 @@ function renderTop(){
   const g=new Date(B.prices_at&&B.prices_at>B.generated_at?B.prices_at:B.generated_at);
   $("#dateline").textContent=`${new Date().toLocaleDateString(loc(),{weekday:"short",day:"numeric",month:"short"})} · ${t("updated")} ${g.toLocaleTimeString(loc(),{hour:"2-digit",minute:"2-digit"})}`;
   const tk=["usdxaf","eurusd","brent","wti","gold","silver"].map(M).filter(m=>m&&mkShown(m));
-  const tkHtml=tk.map(m=>{const e=effect(m);return`<span class="tk" data-id="${m.id}"><b>${esc(mkName(m))}</b><span class="v">${fmt(m.value,m.dp)}</span><span class="${e}">${m.change_pct>0?"▲":m.change_pct<0?"▼":"·"}${fmt(Math.abs(m.change_pct),1)}%</span></span>`;}).join("");
+  const tkHtml=tk.map(m=>{const e=effect(m);return`<span class="tk" data-id="${m.id}"><b>${esc(mkName(m))}</b><span class="v">${fmt(m.value,m.dp)}</span><span class="${m.change_pct>=.05?"tku":m.change_pct<=-.05?"tkd":"tkf"}">${m.change_pct>0?"▲":m.change_pct<0?"▼":"·"}${fmt(Math.abs(m.change_pct),1)}%</span></span>`;}).join("");
   $("#ticker").innerHTML=`<div class="tk-run">${tkHtml}<span class="tk-gap"></span>${tkHtml}<span class="tk-gap"></span></div>`;
   { // wide screens: repeat the strip until it is long enough to keep scrolling (one copy can be narrower than the window)
     const tk=$("#ticker"),run=tk&&tk.querySelector(".tk-run");if(run){const one=run.scrollWidth/2;tk._period=one;
@@ -4185,16 +4188,19 @@ function mkEditor(){
 // Web (laptop/desktop): Markets as a dense watchlist table, one section per group, the detail docked on the right
 function mkWebTable(rows){
   const L=(e,f,a)=>lang==="ar"?a:lang==="fr"?f:e;
-  const pc=(v,m)=>{if(!isFinite(v))return`<td class="n mu">—</td>`;const c=!m.cost||Math.abs(v)<.05?"fl":Math.sign(v)*m.cost>0?"pr":"rl";return`<td class="n ${c}">${v>0?"+":v<0?"−":""}${Math.abs(v).toFixed(Math.abs(v)>=10?1:2)}%</td>`;};
+  // one rule for every number in the table: green = went up, red = went down, grey = flat. What it means for our costs is in the "For us" column.
+  const dirC=v=>!isFinite(v)||Math.abs(v)<.05?"fl":v>0?"up":"dn";
+  const pcs=(v,dp)=>`${v>0?"+":v<0?"−":""}${Math.abs(v).toFixed(dp)}%`;
+  const pc=(v,m,dp=1)=>{if(!isFinite(v))return`<td class="n mu">—</td>`;return`<td class="n ${dirC(v)}">${pcs(v,dp)}</td>`;};
   const sp=m=>{const S=(m.long&&m.long.length>5?m.long:(m.series||[])).filter(q=>isFinite(q[1])).slice(-66);if(S.length<4)return"";const ys=S.map(q=>q[1]),lo=Math.min(...ys),hi=Math.max(...ys),r=(hi-lo)||1,W=120,H=30;
-    const ch=ys[ys.length-1]/ys[0]-1,col=!m.cost||Math.abs(ch)<.002?"var(--muted)":Math.sign(ch)*m.cost>0?"#d1603d":"#2f9e68";
+    const ch=ys[ys.length-1]/ys[0]-1,col=Math.abs(ch)<.0005?"var(--muted)":ch>0?"#2f9e68":"#d1603d";
     return`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><path d="${S.map((q,i)=>`${i?"L":"M"}${(i*W/(S.length-1)).toFixed(1)} ${(2+(hi-q[1])*(H-4)/r).toFixed(1)}`).join(" ")}" fill="none" stroke="${col}" stroke-width="1.6" stroke-linejoin="round"/></svg>`;};
   const imp=m=>{const v=m.hist&&isFinite(m.hist.m1)?m.hist.m1:m.change_pct;if(!m.cost||!isFinite(v)||Math.abs(v)<.3)return`<td class="im"></td>`;const up=Math.sign(v)*m.cost>0;return`<td class="im"><span class="${up?"pr":"rl"}">${up?L("Cost ↑","Coût ↑","تكلفة ↑"):L("Cost ↓","Coût ↓","تكلفة ↓")}</span></td>`;};
   const body=GROUPS.map(g=>{const list=mkSort(rows.filter(m=>(m.group||"commod")===g&&mkShown(m)));if(!list.length)return"";
     return`<tbody><tr class="gh"><th colspan="12"><span>${MK_IC[g]||"•"}</span>${t("g_"+g)}</th></tr>${list.map(m=>{const k=m.key||m.id,h=m.hist||{},st=m.static;
       return`<tr data-m="${esc(k)}" class="${open===k?"on":""}" tabindex="0"><td class="nm"><b>${esc(mkName(m))}</b><small>${esc(m.unit||"")}${m.period?" · "+esc(m.period):""}</small></td>
-        <td class="n px">${fmt(m.value,m.dp)}</td>${st?pc(m.mchg,m)+`<td class="n mu">—</td><td class="n mu">—</td><td class="n mu">—</td><td class="n mu">—</td>`:pc(m.change_pct,m)+pc(h.w1,m)+pc(h.m1,m)+pc(h.m3,m)+pc(h.y1,m)}
-        <td class="n wx">${st?"—":(isFinite(h.m6)?`<span class="${!m.cost||Math.abs(h.m6)<.05?"":Math.sign(h.m6)*m.cost>0?"pr":"rl"}">${h.m6>0?"+":h.m6<0?"−":""}${Math.abs(h.m6).toFixed(1)}%</span>`:"—")}</td><td class="wx rg">${!st&&isFinite(h.lo52)&&isFinite(h.hi52)&&h.hi52>h.lo52?`<div class="rg-b"><i style="left:${Math.max(0,Math.min(100,(m.value-h.lo52)/(h.hi52-h.lo52)*100)).toFixed(1)}%"></i></div><div class="rg-l"><span>${fmt(h.lo52,m.dp)}</span><span>${fmt(h.hi52,m.dp)}</span></div>`:""}</td><td class="sp">${sp(m)}</td>${imp(m)}<td class="ar">›</td></tr>`;}).join("")}</tbody>`;}).join("");
+        <td class="n px">${fmt(m.value,m.dp)}</td>${st?pc(m.mchg,m,2)+`<td class="n mu">—</td><td class="n mu">—</td><td class="n mu">—</td><td class="n mu">—</td>`:pc(m.change_pct,m,2)+pc(h.w1,m)+pc(h.m1,m)+pc(h.m3,m)+pc(h.y1,m)}
+        <td class="n wx">${st?"—":(isFinite(h.m6)?`<span class="${dirC(h.m6)}">${pcs(h.m6,1)}</span>`:"—")}</td><td class="wx rg">${!st&&isFinite(h.lo52)&&isFinite(h.hi52)&&h.hi52>h.lo52?`<div class="rg-b"><i style="left:${Math.max(0,Math.min(100,(m.value-h.lo52)/(h.hi52-h.lo52)*100)).toFixed(1)}%"></i></div><div class="rg-l"><span>${fmt(h.lo52,m.dp)}</span><span>${fmt(h.hi52,m.dp)}</span></div>`:""}</td><td class="sp">${sp(m)}</td>${imp(m)}<td class="ar">›</td></tr>`;}).join("")}</tbody>`;}).join("");
   return`<div class="mkw"><table class="mkw-t"><thead><tr><th>${L("Market","Marché","السوق")}</th><th class="n">${L("Last","Dernier","آخر")}</th><th class="n">${L("Day","Jour","يوم")}</th><th class="n">1W</th><th class="n">1M</th><th class="n">3M</th><th class="n">1Y</th><th class="n wx">6M</th><th class="wx">${L("52-week range","Fourchette 52 sem.","نطاق 52 أسبوعاً")}</th><th>${L("3 months","3 mois","3 أشهر")}</th><th>${L("For us","Pour nous","بالنسبة لنا")}</th><th></th></tr></thead>${body}</table></div>`;
 }
 function renderMarkets(){
