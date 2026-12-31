@@ -2544,6 +2544,7 @@ html.nrd-open{overflow:hidden}
 .rn-tb tr:has(+ .rn-why) td{border-bottom:0}
 .rn-keys{width:100%;border-collapse:collapse;margin:.2em 0 .8em}.rn-keys td{border-top:3px solid #1a1714;padding:.55em .9em .3em 0;vertical-align:top;width:33%}
 .rn-keys b{display:block;font-size:1.7em;font-weight:400;line-height:1.1;color:#7a1f2b}.rn-keys span{display:block;margin-top:.2em;font-family:Arial,Helvetica,sans-serif;font-size:.72em;line-height:1.3;color:#4a443b}
+.rn-why2{margin:3px 0 0;font-size:.92em;color:#3b352e}.rn-why2 i{font-style:normal;font-weight:700}
 .rn-bq{margin:0 0 9px}.rn-bq p{margin:0 0 3px}.rn-bqq{font-weight:700}.rn-bqn{padding-inline-start:14px;border-inline-start:2px solid #d9d4cc;color:#3b352e}
 .rn-chain{margin:0 0 .8em;padding-inline-start:1.6em}.rn-chain li{margin-bottom:.45em;padding-inline-start:.3em;text-align:justify}.rn-chain li::marker{font-family:Arial,Helvetica,sans-serif;font-weight:700;color:#7a1f2b}
 .rn-chain li b{font-family:Arial,Helvetica,sans-serif;font-size:.86em;color:#2e2822}
@@ -2823,10 +2824,10 @@ html.nrd-open{overflow:hidden}
 .aix-nx .aix-ql{padding:0 0 8px}
 .aix-ql a{font-size:.74rem;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 9px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* market analysis: six numbered parts, same order as the PDF */
-.xs-story .xs{margin:0 0 22px}
+.xs-story .xsec{margin:0 0 22px}
 .xs-h{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:1.02rem;font-weight:800;letter-spacing:.01em}
 .xs-h>b{flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;background:var(--text);color:var(--bg)}
-.xs-h>small{font-weight:500;color:var(--muted);font-size:.78rem}
+.xs-h{flex-wrap:wrap}.xs-h>small{flex:0 0 100%;padding-inline-start:36px;margin-top:-6px;font-weight:500;color:var(--muted);font-size:.78rem}
 .xs-sub{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 8px}
 .xs-more{margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:0 12px}
 .xs-more>summary{cursor:pointer;padding:11px 0;font-weight:700;font-size:.9rem;color:var(--muted);list-style:none}
@@ -2837,6 +2838,24 @@ html.nrd-open{overflow:hidden}
   .mkv-in .xpl.xs-story>*{grid-area:auto!important;grid-row:auto!important;min-width:0}
   .mkv-in .xpl.xs-story>.xs-c1{grid-column:1!important}.mkv-in .xpl.xs-story>.xs-c2{grid-column:2!important}
   .mkv-in .xpl.xs-story>.xs-src,.mkv-in .xpl.xs-story>.xpl-n{grid-column:1 / -1!important}}
+/* the news cards: each news item with its weight, how it moves the price, why it happened, and its sources */
+.ncs{display:flex;flex-direction:column;gap:10px}
+.nc{display:block!important;min-width:0;border:1px solid var(--line);border-inline-start:4px solid var(--nc);border-radius:14px;background:var(--surface);padding:12px 14px}
+.nc.up{--nc:#2f9e68}.nc.dn{--nc:#d1603d}
+.nc-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px}
+.nc-w{font-family:var(--mono);font-weight:800;font-size:.95rem;padding:2px 9px;border-radius:8px;background:color-mix(in srgb,var(--nc) 16%,transparent);color:color-mix(in srgb,var(--nc) 80%,var(--text))}
+.nc-d{font-size:.78rem;font-weight:700;color:color-mix(in srgb,var(--nc) 85%,var(--text))}
+.nc-v{font-size:.72rem;color:var(--muted);margin-inline-start:auto}
+.nc-t{margin:0 0 8px;font-weight:700;font-size:.98rem;line-height:1.45}
+.nc-b{margin:8px 0 0;padding-top:8px;border-top:1px dashed var(--line)}
+.nc-b small{display:block;font-size:.66rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.nc-b p{margin:0;font-size:.9rem;line-height:1.55}
+.nc-n{margin-top:8px;padding:8px 10px;border-inline-start:2px solid color-mix(in srgb,var(--text) 22%,transparent);background:color-mix(in srgb,var(--text) 4%,transparent);border-radius:0 8px 8px 0}
+.nc-n b{font-size:.86rem}.nc-n p{margin:3px 0 0;font-size:.88rem}
+.nc-s{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.nc-s:empty{display:none}
+.nc-s .xs{display:flex;flex-wrap:wrap;gap:6px}
+.nc-s a{font-size:.72rem;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 9px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.xs-why .xnet{margin:0 0 10px}
 </style>
 </head>
 <body>
@@ -4135,36 +4154,46 @@ function mkExplain(m){
   const take=(sel,drop)=>{const e=q(sel);if(!e)return"";(drop||[]).forEach(z=>e.querySelectorAll(z).forEach(n=>n.remove()));return e.outerHTML;};
   const hl=t=>esc(t).replace(/([+−\-–]?\$?\d[\d,.\s]*\d*(?:\s?%|\s?(?:USD|EUR|XAF|FCFA)\/?t?|\s?(?:Mt|t|million t|bn|billion|milliards?|millions?))?)/g,'<b class="aix-n1">$1</b>');
   const sup=a=>(a||[]).filter(n=>heads[n-1]).map(n=>`<a href="${esc(heads[n-1].url||"#")}" target="_blank" rel="noopener" title="${esc(heads[n-1].title+" — "+(heads[n-1].source||""))}">${n}</a>`).join("");
-  const SH=[null,L("What happened","Les faits","ما حدث"),L("Why","Pourquoi","لماذا"),L("Behind","Derrière","ما وراءها"),L("For us","Pour nous","لنا"),L("Next","La suite","ماذا بعد"),L("To do","À faire","ماذا نفعل")];
+  const SH=[null,L("What happened","Les faits","ما حدث"),L("The news","Les nouvelles","الأخبار"),"",L("For us","Pour nous","لنا"),L("Next","La suite","ماذا بعد"),L("To do","À faire","ماذا نفعل")];
   const H=(n,t,sub)=>`<h3 class="xs-h" data-s="${esc(SH[n])}"><b>${n}</b><span>${t}</span>${sub?`<small>${sub}</small>`:""}</h3>`;
   // 1 · what happened
-  const s1=`<section class="xs xs-what">${H(1,L("What happened","Ce qui s'est passé","ما الذي حدث"))}${take(".xm")}
+  const s1=`<section class="xsec xs-what">${H(1,L("What happened","Ce qui s'est passé","ما الذي حدث"))}${take(".xm")}
     ${x&&x.what?`<p class="aix-w">${hl(x.what)}</p>`:""}
     ${x&&(x.key||[]).length?`<div class="aix-k">${x.key.map(k=>`<div><b>${esc(k.value)}</b><small>${esc(k.label)}</small></div>`).join("")}</div>`:""}
     </section>`;
-  // 2 · why it moved: the chain of events first; every force with its weight, background and unconfirmed reports folded underneath
-  const dirTxt=dir=>dir==="down"?L("pushes the price down","fait baisser le prix","يخفض السعر"):dir==="up"?L("pushes the price up","fait monter le prix","يرفع السعر"):"";
-  const chain=x&&(x.why||[]).length?`<ol class="aix-c">${x.why.map((w,i)=>`<li class="aix-st ${w.dir==="up"?"rel":w.dir==="down"?"prs":""}"><div class="aix-dot">${w.dir==="down"?"↓":w.dir==="up"?"↑":i+1}</div><div class="aix-sc">${w.who?`<span class="aix-who">${esc(w.who)}</span>`:""}${w.dir?`<span class="aix-dir">${dirTxt(w.dir)}</span>`:""}<p>${hl(w.text)}</p>${(w.src||[]).length?`<div class="aix-src">${sup(w.src)}</div>`:""}</div></li>`).join("")}</ol>`:"";
-  const forces=take(".xw",[":scope > h4",":scope > details.xw-s"]);
-  const s2=chain||forces?`<section class="xs xs-why">${H(2,L("Why it moved","Pourquoi ça a bougé","لماذا تحرك"))}${chain?chain+(forces?`<details class="xs-more"><summary>${L("All the forces in detail","Toutes les forces en détail","كل العوامل بالتفصيل")}</summary>${forces}</details>`:""):forces}</section>`:"";
-  // 3 · behind the causes: why the causes themselves happened, and one level further
-  const R=d.roots||{},rq=(lang!=="en"&&R[lang])||R.en||[];
-  const lk=a=>(a||[]).length?`<div class="aix-ql">${a.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(String(l.title||"").replace(/^www\./,"").slice(0,60))}</a>`).join("")}</div>`:"";
-  const s3=rq.length?`<section class="xs xs-behind">${H(3,L("Behind the causes","Derrière les causes","ما وراء الأسباب"))}<div class="aix-bh">${rq.map((r,i)=>`<details class="aix-q"${i===0?" open":""}><summary><span class="aix-qm">?</span><b>${esc(r.q)}</b></summary><p>${hl(r.a)}</p>${lk(r.src)}${r.next&&r.next.q?`<div class="aix-nx"><div class="aix-nq"><span>↳</span><b>${esc(r.next.q)}</b></div><p>${hl(r.next.a)}</p>${lk(r.next.src)}</div>`:""}</details>`).join("")}</div></section>`:"";
+  // 2 · the news that moved the price: one card per news item, with its weight, how it moves the price,
+  //     why it happened (and why that happened), and its sources
+  const dl=locD(d)||d,P0=d.points||[],PL=dl.points||P0;
+  const R=d.roots||{},RR=(lang!=="en"&&R[lang])||R.en||[],rootOf=k=>R.v===2?RR.find(r=>r.pt===(P0[k]||{}).text):null;
+  const lk=a=>(a||[]).map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(String(l.title||"").replace(/^www\./,"").slice(0,60))}</a>`).join("");
+  const dirTxt=dir=>dir==="down"?L("pushes the price down","fait baisser le prix","يخفض السعر"):L("pushes the price up","fait monter le prix","يرفع السعر");
+  const order=P0.map((p,k)=>k).sort((a,b)=>(+P0[b].w||0)-(+P0[a].w||0));
+  const card=k=>{const p=PL[k]||P0[k],r=rootOf(k),v=p.verify||{},up=/up/i.test(p.dir);
+    const ver=v.level==="data"?`✓ ${L("From our price data","Selon nos données de prix","من بيانات أسعارنا")}`:v.level==="tier1"?`✓ ${L("Verified","Vérifié","موثّق")}${(v.by||[]).length?" · "+esc(v.by.slice(0,2).join(", ")):""}`:"";
+    return`<div class="nc ${up?"up":"dn"}"><div class="nc-h">${p.w?`<span class="nc-w" title="${L("Share of all the pressure on the price","Part de toute la pression sur le prix","حصة من مجمل الضغط على السعر")}">${Math.round(p.w)}%</span>`:""}<span class="nc-d">${up?"↑":"↓"} ${dirTxt(p.dir)}</span>${ver?`<span class="nc-v">${ver}</span>`:""}</div>
+      <p class="nc-t">${hl(p.text)}</p>
+      ${p.how?`<div class="nc-b"><small>${L("How it moves the price","Comment cela agit sur le prix","كيف يؤثر على السعر")}</small><p>${esc(p.how)}</p></div>`:""}
+      ${r?`<div class="nc-b nc-r"><small>${L("Why it happened","Pourquoi c'est arrivé","لماذا حدث ذلك")}</small><p>${hl(r.a)}</p>${r.next&&r.next.q?`<div class="nc-n"><b>↳ ${esc(r.next.q)}</b><p>${hl(r.next.a)}</p></div>`:""}</div>`:""}
+      <div class="nc-s">${srcChips(d,p.src)}${r?`<span class="xs">${lk([...(r.src||[]),...((r.next&&r.next.src)||[])].filter((l,i,a)=>a.findIndex(z=>z.url===l.url)===i))}</span>`:""}</div></div>`;};
+  const net=q(".xnet"),more=[take(".xg.ctx"),take(".xunc")].join("");
+  const share=(()=>{const W=P0.reduce((t,p)=>t+(+p.w||0),0);if(!W)return"";const dn=Math.round(P0.filter(p=>/down/i.test(p.dir)).reduce((t,p)=>t+(+p.w||0),0)/W*100);return L(`${dn}% of the pressure pushed it down, ${100-dn}% up`,`${dn} % de la pression à la baisse, ${100-dn} % à la hausse`,`${dn}% من الضغط نحو الانخفاض و${100-dn}% نحو الارتفاع`);})();
+  const s2=P0.length?`<section class="xsec xs-why">${H(2,L("The news that moved it","Les nouvelles qui l'ont fait bouger","الأخبار التي حرّكته"),share)}${net?net.outerHTML:""}<div class="ncs">${order.map(card).join("")}</div>${more?`<details class="xs-more"><summary>${L("Background and unconfirmed reports","Contexte et informations non confirmées","الخلفية والتقارير غير المؤكدة")}</summary>${more}</details>`:""}</section>`
+    :take(".xw",[":scope > h4",":scope > details.xw-s"])?`<section class="xsec xs-why">${H(2,L("Why it moved","Pourquoi ça a bougé","لماذا تحرك"))}${take(".xw",[":scope > h4",":scope > details.xw-s"])}</section>`:"";
+  const s3="";
   // 4 · what it means for us
   const link=x&&(x.link||(/indirect|not a direct|indirecte|غير مباشر/i.test(x.means||"")?"indirect":""));
-  const s4=x&&x.means?`<section class="xs xs-means">${H(4,L("What it means for us","Ce que cela signifie pour nous","ماذا يعني ذلك لنا"))}<div class="aix-m ${link||""}">${link?`<div class="aix-mh"><span>${link==="direct"?L("Direct input","Intrant direct","مدخل مباشر"):L("Indirect signal","Signal indirect","مؤشر غير مباشر")}</span></div>`:""}<p>${hl(x.means)}</p></div></section>`:"";
+  const s4=x&&x.means?`<section class="xsec xs-means">${H(4,L("What it means for us","Ce que cela signifie pour nous","ماذا يعني ذلك لنا"))}<div class="aix-m ${link||""}">${link?`<div class="aix-mh"><span>${link==="direct"?L("Direct input","Intrant direct","مدخل مباشر"):L("Indirect signal","Signal indirect","مؤشر غير مباشر")}</span></div>`:""}<p>${hl(x.means)}</p></div></section>`:"";
   // 5 · what next
   const next=take(".xo",[":scope > h4"]);
   const cone=take(".cc");
-  const s5=next||cone?`<section class="xs xs-next">${H(5,L("What next","Et maintenant","ماذا بعد"))}${cone}${next}</section>`:"";
+  const s5=next||cone?`<section class="xsec xs-next">${H(5,L("What next","Et maintenant","ماذا بعد"))}${cone}${next}</section>`:"";
   // 6 · what to do: the recommendation, then what to watch
   const rec=take(".rec",[".rec-h"]);
   const wl=[...(o.watch||[]),...((x&&x.watch)||[])].map(String).filter((v,i,a)=>v&&a.findIndex(z=>z.toLowerCase()===v.toLowerCase())===i).slice(0,5);
-  const s6=rec||wl.length?`<section class="xs xs-do">${H(6,L("What to do","Que faire","ماذا نفعل"))}${rec}${wl.length?`<div class="xs-sub">${L("Watch for","À surveiller","راقب")}</div><div class="aix-wt">${wl.map(w=>`<div><span>👁</span><p>${esc(w)}</p></div>`).join("")}</div>`:""}</section>`:"";
+  const s6=rec||wl.length?`<section class="xsec xs-do">${H(6,L("What to do","Que faire","ماذا نفعل"))}${rec}${wl.length?`<div class="xs-sub">${L("Watch for","À surveiller","راقب")}</div><div class="aix-wt">${wl.map(w=>`<div><span>👁</span><p>${esc(w)}</p></div>`).join("")}</div>`:""}</section>`:"";
   // sources: everything used, once
   const src=take(".xw-s");
-  const foot=`${src?`<section class="xs xs-src">${src}</section>`:""}${take(".xpl-n")}`;
+  const foot=`${src?`<section class="xsec xs-src">${src}</section>`:""}${take(".xpl-n")}`;
   let k=0;const num=h=>h.replace(/(<h3 class="xs-h"[^>]*><b>)\d+(<\/b>)/g,(z,a,b)=>a+(++k)+b);   // parts that have nothing to show are left out, the others stay numbered 1, 2, 3...
   return num(`<div class="xpl xs-story"><div class="xs-c1">${s1}${s2}${s3}</div><div class="xs-c2">${s4}${s5}${s6}</div>${foot}</div>`);
 }
@@ -4630,22 +4659,29 @@ function rpHtml(m){
   p1+=`<div class="rn-cols"><aside>${side}</aside><main>${main}</main></div>`;
   const wt0=pts.reduce((t0,q)=>t0+(+q.w||0),0),dn0=wt0?Math.round(pts.filter(q=>q.dir==="down").reduce((t0,q)=>t0+(+q.w||0),0)/wt0*100):null;
   const share=dn0!=null?L(`${dn0}% of the pressure pushed it lower, ${100-dn0}% higher`,`${dn0} % de la pression à la baisse, ${100-dn0} % à la hausse`,`${dn0}% من الضغط نحو الانخفاض و${100-dn0}% نحو الارتفاع`):"";
-  if(x&&(x.why||[]).length){p1+=`<h2 class="rn-h"><b>2</b>${L("Why it moved","Pourquoi le prix a bougé","لماذا تحرك السعر")}${share?`<span>${share}</span>`:""}</h2>`;
-    if((x.key||[]).length)p1+=`<table class="rn-keys"><tr>${x.key.map(k=>`<td><b>${esc(k.value)}</b><span>${esc(k.label)}</span></td>`).join("")}</tr></table>`;
-    p1+=`<ol class="rn-chain">${x.why.map((w,k)=>`<li><span class="rn-mk">${k+1}</span>${w.who?`<b>${esc(w.who)}.</b> `:""}${esc(w.text)}${ref(w.src)}</li>`).join("")}</ol>`;}
-  else if(pts.length){const wt=pts.reduce((t0,q)=>t0+(+q.w||0),0)||1,dn=Math.round(pts.filter(q=>q.dir==="down").reduce((t0,q)=>t0+(+q.w||0),0)/wt*100);
-    p1+=`<h2 class="rn-h"><b>2</b>${L("Why it moved","Pourquoi le prix a bougé","لماذا تحرك السعر")}<span>${L(`${dn}% of the pressure pushed it lower, ${100-dn}% higher`,`${dn} % de la pression à la baisse, ${100-dn} % à la hausse`,`${dn}% من الضغط نحو الانخفاض و${100-dn}% نحو الارتفاع`)}</span></h2>
-      <table class="rn-tb"><thead><tr><th>#</th><th>${L("Driver and how it works","Facteur et mécanisme","العامل وكيف يؤثر")}</th><th>${L("Effect","Effet","الأثر")}</th><th>${L("Weight","Poids","الوزن")}</th></tr></thead><tbody>
-      ${[...pts].sort((a,b)=>(+b.w||0)-(+a.w||0)).map((q,k)=>`<tr><td class="rn-n">${k+1}</td><td><p>${esc(q.text)}${ref(q.src)}</p>${q.how?`<p class="rn-how">${esc(q.how)}</p>`:""}</td><td class="rn-ef ${q.dir}"><span class="rn-gl">${q.dir==="down"?"▼":"▲"}</span> ${dirW(q.dir)}${q.verify&&q.verify.by&&q.verify.by.length?`<small>${L("Confirmed:","Confirmé :","مؤكَّد:")} ${esc(q.verify.by.slice(0,2).join(", "))}</small>`:""}</td><td class="rn-w"><b>${q.w?Math.round(q.w)+"%":"—"}</b><span><i style="width:${Math.min(100,(+q.w||0)/Math.max(...pts.map(z=>+z.w||1))*100)}%"></i></span></td></tr>`).join("")}</tbody></table>`;}
-  // ================= PAGE 2 =================  3 behind the causes · 4 what it means · 5 what next | 6 what to do · sources
-  let p2="";
-  const R0=(m.drivers&&m.drivers.roots)||{},RQ=noCo((lang!=="en"&&R0[lang])||R0.en||[]),RL=[];
+  let pN="";   // part 2, the news one by one: printed at the top of page 2
+  const R0=(m.drivers&&m.drivers.roots)||{},RQ=R0.v===2?noCo((lang!=="en"&&R0[lang])||R0.en||[]):[],RL=[],P0=(m.drivers&&m.drivers.points)||[];
   const rl=a=>{const ns=(a||[]).filter(l=>l&&l.url).map(l=>{let k=RL.findIndex(z=>z.url===l.url);if(k<0){RL.push(l);k=RL.length-1;}return "R"+(k+1);});return ns.length?`<sup>${ns.join(",")}</sup>`:"";};
-  if(RQ.length)p2+=`<h2 class="rn-h"><b>3</b>${L("Behind the causes","Derrière les causes","ما وراء الأسباب")}<span>${L("why the causes themselves happened","pourquoi les causes elles-mêmes sont apparues","لماذا حدثت الأسباب نفسها")}</span></h2>`+RQ.map(r=>`<div class="rn-bq"><p class="rn-bqq">${esc(r.q)}</p><p>${esc(r.a)}${rl(r.src)}</p>${r.next&&r.next.q?`<p class="rn-bqn"><b>${esc(r.next.q)}</b> ${esc(r.next.a)}${rl(r.next.src)}</p>`:""}</div>`).join("");
-  if(x&&x.means)p2+=`<h2 class="rn-h"><b>4</b>${L("What it means for the business","Ce que cela signifie pour l'entreprise","ماذا يعني ذلك للشركة")}${x.link?`<span>${x.link==="direct"?L("direct input","intrant direct","مدخل مباشر"):L("indirect signal","signal indirect","مؤشر غير مباشر")}</span>`:""}</h2><blockquote class="rn-q">${esc(x.means)}</blockquote>`;
+  const rootFor=q=>{const k=pts.indexOf(q),en=(P0[k]||{}).text;return RQ.find(r=>r.pt===en);};
+  if(x&&(x.key||[]).length&&pts.length)pN+=`<h2 class="rn-h"><b>2</b>${L("The news that moved it","Les nouvelles qui l'ont fait bouger","الأخبار التي حرّكته")}${share?`<span>${share}</span>`:""}</h2><table class="rn-keys"><tr>${x.key.map(k=>`<td><b>${esc(k.value)}</b><span>${esc(k.label)}</span></td>`).join("")}</tr></table>`;
+  if(pts.length){const wt=pts.reduce((t0,q)=>t0+(+q.w||0),0)||1,dn=Math.round(pts.filter(q=>q.dir==="down").reduce((t0,q)=>t0+(+q.w||0),0)/wt*100);
+    pN+=(x&&(x.key||[]).length?"":`<h2 class="rn-h"><b>2</b>${L("The news that moved it","Les nouvelles qui l'ont fait bouger","الأخبار التي حرّكته")}`)+(x&&(x.key||[]).length?"":`<span>${L(`${dn}% of the pressure pushed it lower, ${100-dn}% higher`,`${dn} % de la pression à la baisse, ${100-dn} % à la hausse`,`${dn}% من الضغط نحو الانخفاض و${100-dn}% نحو الارتفاع`)}</span></h2>`)+`
+      <table class="rn-tb"><thead><tr><th>#</th><th>${L("The news, how it works and why it happened","La nouvelle, son mécanisme et pourquoi","الخبر وآليته وسببه")}</th><th>${L("Effect","Effet","الأثر")}</th><th>${L("Weight","Poids","الوزن")}</th></tr></thead><tbody>
+      ${[...pts].sort((a,b)=>(+b.w||0)-(+a.w||0)).map((q,k)=>`<tr><td class="rn-n">${k+1}</td><td><p>${esc(q.text)}${ref(q.src)}</p>${q.how?`<p class="rn-how">${esc(q.how)}</p>`:""}${(r=>r?`<p class="rn-why2"><b>${L("Why it happened.","Pourquoi.","لماذا حدث ذلك.")}</b> ${esc(r.a)}${rl(r.src)}${r.next&&r.next.q?` <i>${esc(r.next.q)}</i> ${esc(r.next.a)}${rl(r.next.src)}`:""}</p>`:"")(rootFor(q))}</td><td class="rn-ef ${q.dir}"><span class="rn-gl">${q.dir==="down"?"▼":"▲"}</span> ${dirW(q.dir)}${q.verify&&q.verify.by&&q.verify.by.length?`<small>${L("Confirmed:","Confirmé :","مؤكَّد:")} ${esc(q.verify.by.slice(0,2).join(", "))}</small>`:""}</td><td class="rn-w"><b>${q.w?Math.round(q.w)+"%":"—"}</b><span><i style="width:${Math.min(100,(+q.w||0)/Math.max(...pts.map(z=>+z.w||1))*100)}%"></i></span></td></tr>`).join("")}</tbody></table>`;}
+  // part 2 starts on page 1 under "What happened" and continues on page 2: rows go on page 1 while they fit (about 1,150 characters)
+  { const tb=pN.match(/^([\s\S]*?<tbody>)([\s\S]*?)(<\/tbody><\/table>)$/);
+    if(tb){const rows=tb[2].split(/(?<=<\/tr>)/).filter(z=>z.trim()),len=z=>z.replace(/<[^>]+>/g,"").length;let n=0,c=0;
+      for(const r of rows){if(n&&c+len(r)>1150)break;c+=len(r);n++;}
+      const head=tb[1].slice(tb[1].indexOf('<table class="rn-tb">')),top=tb[1].slice(0,tb[1].indexOf('<table class="rn-tb">'));
+      p1+=top+head+rows.slice(0,n).join("")+tb[3];
+      pN=n<rows.length?`<h2 class="rn-h"><b>2</b>${L("The news that moved it (continued)","Les nouvelles qui l'ont fait bouger (suite)","الأخبار التي حرّكته (تابع)")}</h2>`+head+rows.slice(n).join("")+tb[3]:"";}
+    else{p1+=pN;pN="";}}
+  // ================= PAGE 2 =================  3 what it means · 4 what next | 5 what to do · sources
+  let p2=pN;
+  if(x&&x.means)p2+=`<h2 class="rn-h"><b>3</b>${L("What it means for the business","Ce que cela signifie pour l'entreprise","ماذا يعني ذلك للشركة")}${x.link?`<span>${x.link==="direct"?L("direct input","intrant direct","مدخل مباشر"):L("indirect signal","signal indirect","مؤشر غير مباشر")}</span>`:""}</h2><blockquote class="rn-q">${esc(x.means)}</blockquote>`;
   let colA="",colB="";
   if(o.short||o.medium){const num=v=>parseFloat(String(v||"").replace(/[^\d.]/g,""));
-    colA+=`<h2 class="rn-h"><b>5</b>${L("What next","Perspectives","ماذا بعد")}</h2><table class="rn-tb rn-ot"><thead><tr><th>${L("Horizon","Horizon","الأفق")}</th><th>${L("View","Vue","التوقع")}</th><th>${L("Most likely","Probable","الأرجح")}</th><th>${L("Range","Fourchette","النطاق")}</th></tr></thead><tbody>
+    colA+=`<h2 class="rn-h"><b>4</b>${L("What next","Perspectives","ماذا بعد")}</h2><table class="rn-tb rn-ot"><thead><tr><th>${L("Horizon","Horizon","الأفق")}</th><th>${L("View","Vue","التوقع")}</th><th>${L("Most likely","Probable","الأرجح")}</th><th>${L("Range","Fourchette","النطاق")}</th></tr></thead><tbody>
       ${[["short",L("2 weeks","2 semaines","أسبوعان")],["medium",L("3 months","3 mois","3 أشهر")]].filter(z=>o[z[0]]).map(([k,lb])=>{const z=o[k];return`<tr><td><b>${lb}</b><small>${L("Confidence","Confiance","الثقة")}: ${conf(z.conf)}</small></td><td class="rn-ef ${z.dir}"><span class="rn-gl">${z.dir==="down"?"▼":z.dir==="up"?"▲":"►"}</span> ${dirW(z.dir)}</td><td>${esc(z.base||"—")}</td><td>${esc(z.range||"—")}</td></tr>${z.why?`<tr class="rn-why"><td colspan="4">${esc(z.why)}</td></tr>`:""}`;}).join("")}</tbody></table>`;
     const r1=String((o.short||{}).range||"").split(/[-–]/).map(num),r2=String((o.medium||{}).range||"").split(/[-–]/).map(num),b1=num((o.short||{}).base),b2=num((o.medium||{}).base);
     if(S3.length>8&&isFinite(r1[0])&&isFinite(r2[0])){const W=340,H=150,PL=2,PR=52,PT=8,PB=20,N=S3.length,tot=N+90;
@@ -4659,7 +4695,7 @@ function rpHtml(m){
         <text x="${x0-4}" y="${H-5}" font-size="11" text-anchor="end" fill="#6d6559" font-family="Georgia,serif">${L("today","auj.","اليوم")}</text><text x="${x2}" y="${H-5}" font-size="11" text-anchor="end" fill="#6d6559" font-family="Georgia,serif">+3 ${L("mo","mois","أشهر")}</text></svg>
         <div class="rn-src">${L("Shaded: expected range; dashed: most likely path.","Ombré : fourchette attendue ; pointillés : trajectoire probable.","المظلل: النطاق المتوقع؛ المتقطع: المسار الأرجح.")}</div></figure>`;}}
   const wl=[...(o.watch||[]),...((x&&x.watch)||[])].filter((v,i,a)=>v&&a.findIndex(z=>String(z).toLowerCase()===String(v).toLowerCase())===i).slice(0,5);
-  if(rc.procurement||rc.finance||wl.length){colB+=`<h2 class="rn-h"><b>6</b>${L("What to do","Que faire","ماذا نفعل")}</h2>`;
+  if(rc.procurement||rc.finance||wl.length){colB+=`<h2 class="rn-h"><b>5</b>${L("What to do","Que faire","ماذا نفعل")}</h2>`;
     if(rc.procurement)colB+=`<p><b>${L("Procurement.","Achats.","المشتريات.")}</b> ${esc(rc.procurement)}</p>`;
     if(rc.finance)colB+=`<p><b>${L("Finance.","Finance.","المالية.")}</b> ${esc(rc.finance)}</p>`;
     if(wl.length)colB+=`<div class="rn-sc">${L("What to watch","À surveiller","ما يجب مراقبته")}</div><ul class="rn-ul">${wl.map(w=>`<li><span class="rn-mk">•</span>${esc(w)}</li>`).join("")}</ul>`;}
