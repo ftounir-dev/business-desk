@@ -23,6 +23,7 @@ jobs:
       - name: Refresh prices every 10 minutes
         env:
           BD_PRICES_ONLY: "1"
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "business-desk-bot"; git config user.email "bot@users.noreply.github.com"
           end=$(( $(date +%s) + 345*60 ))
@@ -34,6 +35,17 @@ jobs:
             if ! git diff --cached --quiet; then
               git commit -qm "Prices $(date -u +'%H:%M') UTC"
               for i in 1 2 3 4; do git pull -q --rebase --autostash -X theirs && git push -q && break; sleep $((i*5)); done
+            fi
+            # Backup trigger: GitHub sometimes skips the hourly news update. Between 05:00 and 23:00 Brazzaville,
+            # if no news update has started in the last 75 minutes (and none is running), start one now.
+            h=$(( ( $(date -u +%H | sed 's/^0//') + 1 ) % 24 ))
+            if [ "$h" -ge 5 ] && [ "$h" -lt 23 ]; then
+              last=$(gh run list -R "$GITHUB_REPOSITORY" -w update.yml -L 1 --json createdAt,status -q '.[0].createdAt + " " + .[0].status' 2>/dev/null || echo "")
+              ts=$(date -d "${last%% *}" +%s 2>/dev/null || echo 0); st="${last##* }"
+              if [ "$st" != "in_progress" ] && [ "$st" != "queued" ] && [ "$st" != "pending" ] && [ $(( $(date +%s) - ts )) -gt 4500 ]; then
+                echo "news update late (last started ${last:-never}): starting one"
+                gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/update.yml/dispatches" -f ref=main || echo "could not start the update"
+              fi
             fi
             sleep 600
           done
