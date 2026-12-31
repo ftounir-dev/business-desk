@@ -27,8 +27,8 @@
     "ok": true
    },
    "bev": {
-    "fresh": 4,
-    "total": 4,
+    "fresh": 5,
+    "total": 5,
     "ok": true
    },
    "cfo": {
@@ -57,7 +57,7 @@
   "translate": "google",
   "static_days": 17
  },
- "generated_at": "2026-12-31T00:24:45.828Z",
+ "generated_at": "2026-12-31T01:09:13.161Z",
  "follow": [
   "BEAC",
   "CEMAC",
@@ -82,8 +82,8 @@
  "summary_mode": "ai",
  "peg": 655.957,
  "fx": {
-  "eurusd": 1.06022047996521,
-  "usdxaf": 618.6986691876812,
+  "eurusd": 1.05988347530365,
+  "usdxaf": 618.8953930167394,
   "usdxaf_prev": 617.1243860912546,
   "date": "2026-12-31"
  },
@@ -95,10 +95,10 @@
    "unit": "XAF per USD",
    "dp": 1,
    "cost": 1,
-   "value": 618.7642762868203,
+   "value": 618.8953930167394,
    "prev": 617.1243860912546,
    "date": "2026-12-31",
-   "change_pct": 0.26573090166674973,
+   "change_pct": 0.286977303992475,
    "series": [
     [
      "2026-12-01",
@@ -186,7 +186,7 @@
     ],
     [
      "2026-12-31",
-     618.7642762868203
+     618.8953930167394
     ]
    ],
    "source": "655.957 ÷ EUR/USD",
@@ -248,14 +248,14 @@
     ],
     [
      "2026-12-31",
-     618.6986691876812
+     618.8953930167394
     ]
    ],
    "drivers": {
-    "at": "2026-12-31T00:29:13.377Z",
-    "chg": 0.25509980352547146,
-    "move": "Up 2.7% over a month, to 618.7 XAF per USD (mirror of EUR/USD)",
-    "move_fr": "En hausse de 2,7% en un mois, d'environ 602 à 618,70",
+    "at": "2026-12-31T01:13:57.919Z",
+    "chg": 0.286977303992475,
+    "move": "Up 2.7% over a month, to 618.9 XAF per USD (mirror of EUR/USD)",
+    "move_fr": "Hausse de 2,7 % en un mois, de ~603 à 619 XAF par USD",
     "points": [
      {
       "dir": "up",
@@ -384,14 +384,12 @@
     "en": "The CFA franc is fixed to the euro (655.957 XAF per euro), so USD/XAF moves exactly opposite to EUR/USD: over a month the euro fell 2.6% against the dollar, so one dollar buys 2.7% more francs. Behind the euro's move: The euro fell because the US Federal Reserve raised rates on 9 December and markets expect another hike in January, while the ECB is expected to pause, drawing money into the dollar.",
     "fr": "Le franc CFA est arrimé à l'euro (655,957 XAF pour 1 euro) : l'USD/XAF évolue exactement à l'inverse de l'EUR/USD ; sur un mois, l'euro a reculé de 2.6 % face au dollar, donc un dollar achète 2.7 % de francs en plus.",
     "tags": [
-     "USD Strength",
-     "Fed Rate Hikes",
-     "Geopolitics"
+     "Fed rate hikes",
+     "Strong dollar"
     ],
     "tags_fr": [
-     "Force du Dollar",
-     "Hausses de Taux de la Fed",
-     "Géopolitique"
+     "Hausses de taux de la Fed",
+     "Dollar fort"
     ],
     "corr": "",
     "corr_fr": "",
@@ -688,25 +686,24 @@
        "فرنك الـ CFA مربوط عند 655.957 لكل يورو، لذا فإن زوج USD/XAF يعكس ببساطة زوج EUR/USD: فالفواتير المسعرة باليورو لا تحمل أي مخاطر لسعر الصرف، بينما تتبع فواتير الدولار الفجوة في أسعار الفائدة بين الفيدرالي والمركزي الأوروبي."
       ],
       "tags": [
-       "قوة الدولار",
-       "رفع أسعار الفائدة الفيدرالية",
-       "الجيوسياسة"
+       "ارتفاع أسعار الفائدة الفيدرالية",
+       "دولار قوي"
       ],
       "watch": [
-       "محضر اجتماع الاحتياطي الفيدرالي الأمريكي وإشارات السياسة",
-       "إعلانات السياسة النقدية للبنك المركزي الأوروبي وبيانات التضخم في منطقة اليورو"
+       "بيانات الوظائف غير الزراعية ومؤشرات التضخم في الولايات المتحدة",
+       "خطاب السياسة النقدية للبنك المركزي الأوروبي مقابل إشارات بنك الاحتياطي الفيدرالي"
       ],
-      "move": "ارتفع بنسبة 2.7% على مدار شهر إلى 618.7 XAF لكل دولار أمريكي (مرآة لزوج EUR/USD)",
-      "short_why": "التوقعات المتشددة لبنك الاحتياطي الفيدرالي والزخم القوي للدولار الأمريكي ستواصل الضغط على XAF المرتبط باليورو على المدى القريب.",
-      "medium_why": "من المحتمل أن يكون الارتداد متوسطًا مع استقرار توقعات أسعار الفائدة الأمريكية في نهاية المطاف والعثور على اليورو موطئ قدم أكثر ثباتًا مقابل العملة الأمريكية.",
-      "reco_procurement": "عامل قوة الدولار الأمريكي في تكاليف الاستيراد؛ - تأخير الالتزامات غير العاجلة بالعملة الأجنبية حتى حدوث انخفاضات طفيفة في الدولار.",
-      "reco_finance": "الحفاظ على ميزانية الربع الأول عند مستويات USD/XAF الحالية؛ مراقبة تعرض العملات الأجنبية عن كثب حيث يختبر الدولار المقاومة."
+      "move": "ارتفع بنسبة 2.7% على مدار شهر إلى 618.9 XAF لكل دولار أمريكي (مرآة لزوج EUR/USD)",
+      "short_why": "أدى الزخم القوي للدولار مدفوعًا بمحضر اجتماع بنك الاحتياطي الفيدرالي المتشدد إلى دفع الدولار الأمريكي للارتفاع مقابل XAF المرتبط باليورو.",
+      "medium_why": "من المفترض أن يجد زوج يورو/دولار EUR/USD بعض التوازن المتوسط ​​مع استقرار أسعار رفع أسعار الفائدة الأمريكية مقابل البيانات الكلية الأوروبية.",
+      "reco_procurement": "قم بإبرام عقود الاستيراد المقومة باليورو حيثما أمكن ذلك للتخفيف من قوة الدولار المستمرة مقابل ربط XAF.",
+      "reco_finance": "تعديل توقعات التدفق النقدي على المدى القصير من أجل تعزيز قوة الدولار؛ التحوط بالدولار الأمريكي نظرا لارتفاع الدولار خلال 22 شهرا."
      }
     },
     "desk": "2026-12-30T21:38:27Z",
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-31T00:38:25.792Z",
+     "at": "2026-12-31T01:22:54.953Z",
      "mode": "rules",
      "issues": 0
     }
@@ -719,10 +716,10 @@
    "unit": "USD per EUR",
    "dp": 4,
    "cost": -1,
-   "value": 1.0601080656051636,
+   "value": 1.05988347530365,
    "prev": 1.062925100326538,
    "date": "2026-12-31",
-   "change_pct": -0.2650266439760518,
+   "change_pct": -0.28615610092882493,
    "series": [
     [
      "2026-12-01",
@@ -810,7 +807,7 @@
     ],
     [
      "2026-12-31",
-     1.0601080656051636
+     1.05988347530365
     ]
    ],
    "long": [
@@ -1852,20 +1849,20 @@
     ],
     [
      "2026-12-31",
-     1.06011
+     1.05988
     ]
    ],
    "hist": {
     "w1": -1,
     "m1": -2.6,
     "m3": -5.8,
-    "m6": -7.3,
+    "m6": -7.4,
     "y1": -8.8,
     "hi52": 1.2017642259597778,
-    "lo52": 1.0601080656051636,
+    "lo52": 1.05988347530365,
     "hi52_date": "2026-01-28",
     "lo52_date": "2026-12-31",
-    "ma20": 1.07465,
+    "ma20": 1.07464,
     "ma50": 1.09473,
     "ma200": 1.13854,
     "vol_ann": 5.6,
@@ -1873,7 +1870,7 @@
     "since": "2024-12-31",
     "hi3m": 1.12545,
     "hi3m_date": "2026-10-04",
-    "lo3m": 1.06022,
+    "lo3m": 1.05988,
     "lo3m_date": "2026-12-31"
    },
    "source": "Yahoo Finance",
@@ -1888,10 +1885,10 @@
     "related": true
    },
    "drivers": {
-    "at": "2026-12-31T00:29:13.378Z",
-    "chg": -0.2544507002889662,
+    "at": "2026-12-31T01:13:57.919Z",
+    "chg": -0.28615610092882493,
     "move": "Down 2.3% in a month, from ~1.097 to 1.071",
-    "move_fr": "En baisse de 2,6% en un mois, d'environ 1,089 à 1,06",
+    "move_fr": "Baisse de 2,6 % en un mois, de ~1,088 à 1,060 USD par EUR",
     "points": [
      {
       "dir": "down",
@@ -2090,17 +2087,15 @@
     "en": "The euro fell because the US Federal Reserve raised rates on 9 December and markets expect another hike in January, while the ECB is expected to pause, drawing money into the dollar.",
     "fr": "L'euro a baissé car la Réserve fédérale américaine a relevé ses taux le 9 décembre et les marchés attendent une nouvelle hausse en janvier, alors que la BCE devrait faire une pause, ce qui attire les capitaux vers le dollar.",
     "tags": [
-     "Dollar Strength",
-     "Fed Rate Hikes",
-     "EUR/USD Pressure"
+     "Fed hawkish tilt",
+     "Dollar strength"
     ],
     "tags_fr": [
-     "Force du Dollar",
-     "Hausses de Taux de la Fed",
-     "Pression sur l'EUR/USD"
+     "Politique agressive de la Fed",
+     "Force du dollar"
     ],
-    "corr": "Moves independently of Brent (0.18 correlation) and Gold (0.06 correlation); last month EUR/USD fell 2.4% while Brent dropped 10.5% due to oil-specific oversupply fears.",
-    "corr_fr": "Évolue indépendamment du Brent (corrélation de 0,18) et de l'or (corrélation de 0,06) ; le mois dernier, l'EUR/USD a chuté de 2,4% tandis que le Brent a baissé de 10,5% en raison de craintes spécifiques de surcapacité pétrolière.",
+    "corr": "Moves independently of Gold (0.06 correlation) and Brent (0.18 correlation) over 90 days; last month EUR/USD fell 2.4% while Brent fell 10.5% due to separate energy market oversupply pressures.",
+    "corr_fr": "Évolution indépendante par rapport à l'or (corrélation de 0,06) et au Brent (corrélation de 0,18) sur 90 jours ; le mois dernier, l'EUR/USD a baissé de 2,4 % tandis que le Brent a chuté de 10,5 % en raison de pressions de surcapacité propres au marché de l'énergie.",
     "corr_src": [],
     "corr_data": [
      {
@@ -2420,26 +2415,25 @@
        "يتجه الدولار نحو تسجيل أفضل عام له منذ عام 2022 (بارتفاع بنحو 8%) ويتجه اليورو نحو الأسوأ منذ عام 2015 (بنحو −9%)، مدفوعاً برفع الفائدة من قبل الفيدرالي في مواجهة التضخم المدفوع بالطاقة وتدفقات رؤوس الأموال إلى تجارة الذكاء الاصطناعي الأمريكية."
       ],
       "tags": [
-       "قوة الدولار",
-       "رفع أسعار الفائدة الفيدرالية",
-       "ضغط اليورو/الدولار الأمريكي"
+       "بنك الاحتياطي الفيدرالي الميل المتشدد",
+       "قوة الدولار"
       ],
       "watch": [
-       "بيانات الوظائف غير الزراعية ومؤشرات التضخم في الولايات المتحدة",
-       "المعنويات الاقتصادية في منطقة اليورو وموقف سعر الفائدة من البنك المركزي الأوروبي"
+       "كسر مستوى الدعم 1.0600",
+       "التحول في التوظيف في الولايات المتحدة أو بيانات التضخم التي تغير توقعات سعر الفائدة الفيدرالي"
       ],
       "move": "انخفض بنسبة 2.3% خلال شهر، من 1.097 إلى 1.071 تقريبًا",
-      "corr": "يتحرك بشكل مستقل عن خام برنت (ارتباط 0.18) والذهب (ارتباط 0.06)؛ وانخفض اليورو مقابل الدولار الأمريكي الشهر الماضي بنسبة 2.4% بينما انخفض خام برنت بنسبة 10.5% بسبب المخاوف من زيادة المعروض النفطي.",
-      "short_why": "أدت البيانات الأمريكية القوية والتوقعات المتشددة لسعر الفائدة من بنك الاحتياطي الفيدرالي إلى دفع الدولار إلى الارتفاع، مما دفع اليورو نحو أدنى مستوياته منذ 22 شهرًا.",
-      "medium_why": "لا تزال الأسعار أدنى من المتوسطين المتحركين الرئيسيين لمدة 50 و200 يوم، لكن ظروف ذروة البيع تشير إلى التماسك خلال الربع القادم.",
-      "reco_procurement": "قم بتأمين فواتير الموردين باليورو على الفور للتخفيف من انزلاق العملة المحتمل حيث يختبر الزوج الدعم الرئيسي.",
-      "reco_finance": "حافظ على خطوط التحوط الخاصة باليورو نشطة؛ لا توجد تعديلات فورية مطلوبة في الأسعار لهياكل التكلفة المقومة باليورو حتى الآن."
+      "corr": "يتحرك بشكل مستقل عن الذهب (ارتباط 0.06) وبرنت (ارتباط 0.18) على مدار 90 يومًا؛ وانخفض زوج يورو/دولار EUR/USD الشهر الماضي بنسبة 2.4% بينما انخفض خام برنت بنسبة 10.5% بسبب ضغوط زيادة المعروض المنفصلة في سوق الطاقة.",
+      "short_why": "محضر اجتماع بنك الاحتياطي الفيدرالي المتشدد وارتفاع الدولار يضغطان على الزوج دون متوسطاته المتحركة نحو أدنى مستوياته خلال 22 شهرًا.",
+      "medium_why": "عمليات البيع الممتدة تجعل اليورو في منطقة ذروة البيع، لكن الفروق القوية في العائدات الأمريكية تحد من التعافي الكبير على المدى القريب.",
+      "reco_procurement": "عامل ضعف اليورو / الدولار الأقوى في تكاليف المواد الخام المستوردة على الفور.",
+      "reco_finance": "الحفاظ على ميزانية الربع الأول بالأسعار الفورية الحالية؛ تجنب الشراء العنيف لليورو حتى يستمر الدعم الفني."
      }
     },
     "desk": "2026-12-30T21:38:27Z",
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-31T00:38:25.792Z",
+     "at": "2026-12-31T01:22:54.953Z",
      "mode": "rules",
      "issues": 0
     }
@@ -3617,10 +3611,10 @@
     "ar": "انخفاض 4.6% بالتوازي مع Crude Oil WTI (−2.1%): حركة عامة وليست خبرًا منفردًا."
    },
    "drivers": {
-    "at": "2026-12-31T00:29:13.379Z",
+    "at": "2026-12-31T01:13:57.920Z",
     "chg": -4.554100447288922,
     "move": "Down 13.4% over 3 months, to $88.89 a barrel",
-    "move_fr": "En baisse de 10,8% en un mois, d'environ 96 à 85,30 USD/bbl",
+    "move_fr": "Baisse de 10,8 % en un mois, de ~96 à 85 USD/bbl",
     "points": [
      {
       "dir": "down",
@@ -3772,17 +3766,15 @@
     "en": "Brent fell again on 30 December, the expiring February contract settling 2.6% lower at $87.03, because US government data confirmed the biggest crude stock build since August and Middle East exports kept flowing despite new attacks on Saudi and Gulf energy targets.",
     "fr": "Le Brent a encore reculé le 30 décembre, le contrat de février arrivant à échéance clôturant en baisse de 2,6 % à 87,03 $, car les données officielles américaines ont confirmé la plus forte hausse des stocks de brut depuis août et les exportations du Moyen-Orient ont continué malgré de nouvelles attaques contre des cibles énergétiques saoudiennes et du Golfe.",
     "tags": [
-     "Oversupply Concerns",
-     "2027 Surplus",
-     "Market Share Battle"
+     "Oversupply outlook",
+     "Surplus expectations"
     ],
     "tags_fr": [
-     "Craintes de Surcapacité",
-     "Excédent 2027",
-     "Bataille de Parts de Marché"
+     "Perspectives de surproduction",
+     "Attentes d'excédent"
     ],
-    "corr": "Moves closely with WTI (0.86 correlation); last month Brent fell 10.5% and WTI fell 11.2% as growing US crude inventories weighed on global oil benchmarks.",
-    "corr_fr": "Évolue en étroite corrélation avec le WTI (corrélation de 0,86) ; le mois dernier, le Brent a chuté de 10,5% et le WTI de 11,2% alors que la croissance des stocks de brut américains pesait sur les indices de référence mondiaux.",
+    "corr": "Moves closely with Crude Oil WTI (0.86 correlation) over 90 days; last month Brent fell 10.5% and WTI fell 11.2%, maintaining a steady WTI-Brent spread of about 8 USD/bbl.",
+    "corr_fr": "Évolution proche de celle du brut WTI (corrélation de 0,86) sur 90 jours ; le mois dernier, le Brent a baissé de 10,5 % et le WTI de 11,2 %, maintenant un écart stable d'environ 8 USD/bbl entre le WTI et le Brent.",
     "corr_src": [],
     "corr_data": [
      {
@@ -4081,26 +4073,25 @@
        "تتوقع وكالة الطاقة الدولية انخفاض الطلب العالمي على النفط بمقدار 2.7 مليون برميل يومياً في عام 2026، وتقول إن إعادة بناء مخزونات الخام التي سُحبت خلال حرب إيران قد تستغرق حتى عام 2028، حتى مع وجود فائض في عام 2027."
       ],
       "tags": [
-       "مخاوف فائض العرض",
-       "2027 الفائض",
-       "معركة حصة السوق"
+       "توقعات فائض العرض",
+       "فائض التوقعات"
       ],
       "watch": [
        "تقارير مخزون النفط الخام الأمريكي الأسبوعية من تقييم الأثر البيئي (EIA) ومعهد API (API).",
        "قرارات حصص إنتاج أوبك بلس ومدى الالتزام بها"
       ],
       "move": "منخفض بنسبة 13.4% خلال 3 أشهر، ليصل إلى 88.89 دولاراً للبرميل",
-      "corr": "يتحرك بشكل وثيق مع خام غرب تكساس الوسيط (ارتباط 0.86)؛ وانخفض خام برنت الشهر الماضي بنسبة 10.5% وانخفض خام غرب تكساس الوسيط بنسبة 11.2%، حيث أثر نمو مخزونات الخام الأمريكية على معايير النفط العالمية.",
       "short_why": "إن ارتفاع مخزونات النفط الخام الأمريكية والمخاوف بشأن زيادة العرض تفوق المخاطر الجيوسياسية في الشرق الأوسط، مما يحافظ على الزخم الهبوطي.",
       "medium_why": "ومن شأن تعديلات إنتاج أوبك والطلب في فصل الشتاء أن يوازن بين تراكم المخزونات الأمريكية الهائل، مما يؤدي إلى تعزيز محدود النطاق.",
       "reco_procurement": "تأمين عقود الشحن والخدمات اللوجستية الآن للحصول على رسوم إضافية أقل على الوقود نتيجة لانخفاض أسعار النفط مؤخرًا.",
-      "reco_finance": "تعكس خطوط الأساس المنخفضة للطاقة في توقعات التكلفة اللوجستية للربع الأول؛ توقف عن استخدام زيت التحوط حتى يتشكل دعم أكثر وضوحًا."
+      "reco_finance": "تعكس خطوط الأساس المنخفضة للطاقة في توقعات التكلفة اللوجستية للربع الأول؛ توقف عن استخدام زيت التحوط حتى يتشكل دعم أكثر وضوحًا.",
+      "corr": "يتحرك بشكل وثيق مع النفط الخام خام غرب تكساس الوسيط (ارتباط 0.86) على مدار 90 يومًا؛ وانخفض خام برنت الشهر الماضي بنسبة 10.5% وانخفض خام غرب تكساس الوسيط بنسبة 11.2%، ليحافظا على فارق ثابت بين خام غرب تكساس الوسيط وبرنت يبلغ حوالي 8 دولارات أمريكية للبرميل."
      }
     },
     "desk": "2026-12-30T21:38:27Z",
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-31T00:38:25.792Z",
+     "at": "2026-12-31T01:22:54.953Z",
      "mode": "rules",
      "issues": 0
     }
@@ -5278,10 +5269,10 @@
     "ar": "انخفاض 2.1% بالتوازي مع Brent (−4.6%): حركة عامة وليست خبرًا منفردًا."
    },
    "drivers": {
-    "at": "2026-12-31T00:29:13.380Z",
+    "at": "2026-12-31T01:13:57.921Z",
     "chg": -2.1411408018142786,
     "move": "Down 9.4% over 3 months, to $80.96 a barrel",
-    "move_fr": "En baisse de 6,3% en un mois, d'environ 82 à 77,24 USD/bbl",
+    "move_fr": "Baisse de 6,3 % en un mois, de ~82 à 77 USD/bbl",
     "points": [
      {
       "dir": "down",
@@ -5433,17 +5424,15 @@
     "en": "WTI settled 3.3% lower at $76.36 on 30 December, taking its December loss to about 7%, because US government data showed the biggest crude stock build since early August while Middle East exports kept flowing and 2027 surplus forecasts weighed.",
     "fr": "Le WTI a clôturé en baisse de 3,3 % à 76,36 $ le 30 décembre, portant sa perte de décembre à environ 7 %, car les données officielles américaines ont montré la plus forte hausse des stocks de brut depuis début août, tandis que les exportations du Moyen-Orient continuaient et que les prévisions d'excédent en 2027 pesaient.",
     "tags": [
-     "US Inventory Build",
-     "Geopolitical Disconnect",
-     "WTI Slump"
+     "US inventory build",
+     "Oversupply concerns"
     ],
     "tags_fr": [
-     "Hausse des Stocks Américains",
-     "Déconnexion Géopolitique",
-     "Recul du WTI"
+     "Hausse des stocks américains",
+     "Craintes de surproduction"
     ],
-    "corr": "Moves closely with Brent (0.86 correlation); last month WTI fell 11.2% while Brent fell 10.5% with the WTI-Brent gap holding steady around -8 USD/bbl.",
-    "corr_fr": "Évolue en étroite corrélation avec le Brent (corrélation de 0,86) ; le mois dernier, le WTI a chuté de 11,2% tandis que le Brent a baissé de 10,5%, l'écart WTI-Brent restant stable autour de -8 USD/bbl.",
+    "corr": "Moves closely with Brent (0.86 correlation) over 90 days; last month WTI fell 11.2% while Brent fell 10.5%, with the price gap remaining steady at 8 USD/bbl.",
+    "corr_fr": "Évolution proche de celle du Brent (corrélation de 0,86) sur 90 jours ; le mois dernier, le WTI a baissé de 11,2 % tandis que le Brent a chuté de 10,5 %, l'écart de prix restant stable à 8 USD/bbl.",
     "corr_src": [],
     "corr_data": [
      {
@@ -5778,25 +5767,24 @@
       ],
       "tags": [
        "بناء المخزون الأمريكي",
-       "الانفصال الجيوسياسي",
-       "تراجع خام غرب تكساس الوسيط"
+       "مخاوف فائض العرض"
       ],
       "watch": [
        "بيانات المخزون كوشينغ الولايات المتحدة",
        "تحديثات أمن الإمداد وحركة الناقلات في الشرق الأوسط"
       ],
       "move": "منخفض بنسبة 9.4% خلال 3 أشهر، ليصل إلى 80.96 دولاراً للبرميل",
-      "corr": "يتحرك بشكل وثيق مع خام برنت (ارتباط 0.86)؛ وانخفض خام غرب تكساس الوسيط الشهر الماضي بنسبة 11.2% بينما انخفض خام برنت بنسبة 10.5% مع ثبات الفجوة بين خام غرب تكساس الوسيط وبرنت عند -8 دولار أمريكي للبرميل.",
       "short_why": "يستمر تراكم المخزون الأمريكي المستمر والإنتاج المحلي القوي في التأثير بشكل كبير على العقود الآجلة لخام غرب تكساس الوسيط على المدى القريب.",
       "medium_why": "وتظل الأسعار أقل بكثير من متوسطي MA50 وMA200، مما يشير إلى زخم ضعيف يقابله مخاطر العرض العالمية الأساسية.",
       "reco_procurement": "استفد من أسعار الطاقة الناعمة للتفاوض على شروط التسليم المناسبة مع موردي النقل المحليين.",
-      "reco_finance": "استخدم ضعف الطاقة الحالي لتحقيق الاستقرار في ميزانيات التصنيع العامة للربع القادم."
+      "reco_finance": "استخدم ضعف الطاقة الحالي لتحقيق الاستقرار في ميزانيات التصنيع العامة للربع القادم.",
+      "corr": "يتحرك بشكل وثيق مع خام برنت (ارتباط 0.86) على مدى 90 يومًا؛ وانخفض خام غرب تكساس الوسيط الشهر الماضي بنسبة 11.2% بينما انخفض خام برنت بنسبة 10.5%، مع بقاء فجوة الأسعار ثابتة عند 8 دولارات أمريكية للبرميل."
      }
     },
     "desk": "2026-12-30T21:38:27Z",
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-31T00:38:25.792Z",
+     "at": "2026-12-31T01:22:54.953Z",
      "mode": "rules",
      "issues": 0
     }
@@ -6974,10 +6962,10 @@
     "ar": "انخفاض 1.0% بالتوازي مع Silver (−1.4%) وEUR/USD (−0.3%): حركة عامة وليست خبرًا منفردًا."
    },
    "drivers": {
-    "at": "2026-12-31T00:29:13.382Z",
+    "at": "2026-12-31T01:13:57.923Z",
     "chg": -0.9567323377694725,
     "move": "Down 0.6% in a month, from about 3,639 to 3,617 USD/oz",
-    "move_fr": "En baisse de 3,7% en un mois, d'environ 3 666 à 3 530,10 USD/oz",
+    "move_fr": "Baisse de 3,7 % en un mois, de ~3,666 à 3,530 USD/oz",
     "points": [
      {
       "dir": "down",
@@ -7153,17 +7141,15 @@
     "en": "Gold slipped over the month because the US Federal Reserve raised rates on 9 December and markets price an 85% chance of another hike in January, which lifted bond yields and the dollar.",
     "fr": "L'or a légèrement reculé sur le mois car la Réserve fédérale a relevé ses taux le 9 décembre et les marchés anticipent à 85 % une nouvelle hausse en janvier, ce qui a fait monter les rendements obligataires et le dollar.",
     "tags": [
-     "Dollar Strength",
-     "Fed Rate Hikes",
-     "Gold Selloff"
+     "Strong dollar",
+     "Fed rate expectations"
     ],
     "tags_fr": [
-     "Force du Dollar",
-     "Hausses de Taux de la Fed",
-     "Vente Massive d'Or"
+     "Dollar fort",
+     "Attentes de taux de la Fed"
     ],
-    "corr": "Moves independently of EUR/USD (0.06 correlation); last month gold fell 3.7% while EUR/USD dropped 2.6% as broader dollar strength weighed on both assets.",
-    "corr_fr": "Évolue indépendamment de l'EUR/USD (corrélation de 0,06) ; le mois dernier, l'or a chuté de 3,7% tandis que l'EUR/USD a baissé de 2,6% alors que la force globale du dollar pesait sur les deux actifs.",
+    "corr": "Moves independently of EUR/USD (0.06 correlation) over 90 days; last month Gold fell 4.1% while EUR/USD fell 2.4%, driven primarily by rising US yields and dollar strength.",
+    "corr_fr": "Évolution indépendante par rapport à l'EUR/USD (corrélation de 0,06) sur 90 jours ; le mois dernier, l'or a baissé de 4,1 % tandis que l'EUR/USD a chuté de 2,4 %, portés principalement par la hausse des rendements américains et la force du dollar.",
     "corr_src": [],
     "corr_data": [
      {
@@ -7367,26 +7353,25 @@
        "الذهب منخفض بأكثر من 16% في عام 2026 ويتجه نحو تسجيل أكبر تراجع سنوي له منذ عام 2013، مع قيام الفدرالي والبنوك المركزية الأخرى برفع أسعار الفائدة لمواجهة التضخم المدفوع بأسعار الطاقة."
       ],
       "tags": [
-       "قوة الدولار",
-       "رفع أسعار الفائدة الفيدرالية",
-       "عمليات بيع الذهب"
+       "دولار قوي",
+       "توقعات سعر الفائدة الفيدرالي"
       ],
       "watch": [
-       "تحركات عوائد الخزانة الأمريكية",
-       "تقارير اقتناء احتياطي الذهب من البنك المركزي العالمي"
+       "الحفاظ على مستوى الدعم النفسي البالغ 3500 دولار أمريكي للأونصة",
+       "ذروة مؤشر الدولار الأمريكي وانعكاسه"
       ],
       "move": "بانخفاض قدره 0.6% في شهر، من نحو 3,639 إلى 3,617 USD/oz",
-      "corr": "يتحرك بشكل مستقل عن EUR/USD (ارتباط 0.06)؛ وانخفض الذهب الشهر الماضي بنسبة 3.7% بينما انخفض اليورو/دولار بنسبة 2.6% حيث أثرت قوة الدولار الأوسع على كلا الأصلين.",
-      "short_why": "إن الخطاب المتشدد من بنك الاحتياطي الفيدرالي وارتفاع الدولار الأمريكي يقلل من جاذبية السبائك على المدى القريب، مما يدفع الأسعار نحو أدنى مستوياتها في عدة أسابيع.",
-      "medium_why": "من المرجح أن يوفر الطلب الهيكلي من البنوك المركزية وتدفقات الملاذ الآمن أرضية على الرغم من قوة الدولار على المدى القصير.",
-      "reco_procurement": "لا ينطبق بشكل مباشر على مدخلات التعبئة والتغليف أو المواد الخام؛ مراقبة كمؤشر عام للمشاعر الكلية.",
-      "reco_finance": "تجاهل تقلبات الذهب لوضع الميزانية التشغيلية؛ الحفاظ على التركيز على التعرض للعملة الأساسية والسلع."
+      "corr": "يتحرك بشكل مستقل عن EUR/USD (ارتباط 0.06) على مدار 90 يومًا؛ انخفض الذهب الشهر الماضي بنسبة 4.1% بينما انخفض اليورو/الدولار الأمريكي بنسبة 2.4%، مدفوعًا في المقام الأول بارتفاع عوائد السندات الأمريكية وقوة الدولار.",
+      "short_why": "يستمر ارتفاع الدولار الأمريكي والتوقعات المتشددة لأسعار الفائدة الفيدرالية في دفع التصفية في نهاية العام والضعف الفني.",
+      "medium_why": "إن الارتداد المتوسط بعد عمليات البيع العنيفة في نهاية العام والطلب النهائي على الملاذ الآمن من شأنه أن يدعم التعافي في عام 2027.",
+      "reco_procurement": "لا ينطبق على المدخلات المباشرة للسلع الاستهلاكية سريعة الحركة؛ مراقبة كمؤشر أوسع للمشاعر الكلية.",
+      "reco_finance": "تجاهل ضعف الذهب بالنسبة لتكاليف التشغيل؛ استخدم إشارات استقرار السبائك لاحقًا في الربع الأول كمقياس لاستنفاد الدولار."
      }
     },
     "desk": "2026-12-30T21:38:27Z",
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-31T00:38:25.792Z",
+     "at": "2026-12-31T01:22:54.953Z",
      "mode": "rules",
      "issues": 0
     }
@@ -8564,10 +8549,10 @@
     "ar": "انخفاض 1.4% بالتوازي مع Gold (−1.0%): حركة عامة وليست خبرًا منفردًا."
    },
    "drivers": {
-    "at": "2026-12-31T00:29:13.382Z",
+    "at": "2026-12-31T01:13:57.923Z",
     "chg": -1.3808883413898632,
     "move": "Down 31.1% over 3 months, from 61 to 42.20 USD/oz",
-    "move_fr": "En baisse de 5,5 % en un mois à 40,56 USD/oz, avec une forte glissade sur 3 mois depuis 61",
+    "move_fr": "En baisse de 32,5 % sur 3 mois, de ~60 à 40,56",
     "points": [
      {
       "dir": "down",
@@ -8713,21 +8698,20 @@
     "en": "Silver fell over three months because the US Federal Reserve kept raising rates, including on 9 December with more hikes expected, and the dollar climbed to its highest since early 2025.",
     "fr": "L'argent a chuté sur trois mois car la Réserve fédérale a continué de relever ses taux, notamment le 9 décembre, avec d'autres hausses attendues, et le dollar a atteint son plus haut depuis début 2025.",
     "tags": [
-     "Dollar strength",
-     "Fed hawkishness",
-     "Yields"
+     "US Dollar",
+     "Yields",
+     "Fed Policy"
     ],
     "tags_fr": [
-     "Force du dollar",
-     "Tonicité de la Fed",
-     "Rendements"
+     "Dollar US",
+     "Rendements",
+     "Politique Fed"
     ],
-    "corr": "Moves closely with gold (0.89 correlation over 90 days); last month silver fell 8.3% while gold dropped 4.1% as broad macroeconomic pressures impacted the metals complex.",
-    "corr_fr": "Évolue en étroite corrélation avec l'or (0,89 sur 90 jours) ; le mois dernier, l'argent a baissé de 8,3 % tandis que l'or a chuté de 4,1 % sous l'effet de pressions macroéconomiques globales.",
+    "corr": "Moves closely with gold (0.89); last month silver fell 5.5% while gold fell 8.3% as both faced pressure from rising yields.",
+    "corr_fr": "Évolution proche de l'or (0,89) ; le mois dernier, l'argent a baissé de 5,5 % tandis que l'or a baissé de 8,3 % sous la pression des rendements.",
     "corr_src": [
      1,
-     2,
-     3
+     2
     ],
     "corr_data": [
      {
@@ -8872,26 +8856,26 @@
       ],
       "en": "تراجعت الفضة خلال ثلاثة أشهر لأن الاحتياطي الفيدرالي الأمريكي واصل رفع الفائدة، ومنها في 9 ديسمبر مع توقع زيادات أخرى، وصعد الدولار إلى أعلى مستوى منذ مطلع 2025.",
       "tags": [
-       "قوة الدولار",
-       "تشدد بنك الاحتياطي الفيدرالي",
-       "عوائد السندات"
+       "الدولار الأمريكي",
+       "عوائد السندات",
+       "سياسة بنك الاحتياطي الفيدرالي"
       ],
       "watch": [
        "مسار سعر الفائدة لبنك الاحتياطي الفيدرالي الأمريكي وبيانات التوظيف القادمة",
        "زخم مؤشر الدولار الأمريكي (DXY) واتجاه عوائد سندات الخزانة"
       ],
       "move": "منخفضاً بنسبة 31.1% خلال 3 أشهر، من 61 إلى 42.20 USD/oz",
-      "corr": "يتحرك بشكل وثيق مع الذهب (ارتباط 0.89 على مدى 90 يومًا)؛ وانخفضت الفضة الشهر الماضي بنسبة 8.3٪ بينما انخفض الذهب بنسبة 4.1٪ حيث أثرت ضغوط الاقتصاد الكلي الواسعة على مجمع المعادن.",
       "short_why": "يستمر الدولار الأمريكي القوي والموقف المتشدد لبنك الاحتياطي الفيدرالي في الضغط على المعادن الثمينة إلى ما دون المتوسطات المتحركة قصيرة المدى.",
       "medium_why": "يختبر السوق أدنى مستوياته خلال 52 أسبوعًا بالقرب من 40؛ الارتداد المتوسط ​​المحتمل إذا أدت بيانات الاقتصاد الكلي إلى تخفيف توقعات سعر الفائدة الفيدرالي.",
       "reco_procurement": "احتفظ بعمليات الشراء الفورية حيث تختبر الأسعار أدنى مستوياتها؛ لا تؤمن غطاءً طويل المدى نظرًا للزخم الهبوطي.",
-      "reco_finance": "احتفظ بسيولة الدولار الأمريكي جاهزة لتكاليف المدخلات، مع الأخذ في الاعتبار قوة العملة مقابل اليورو."
+      "reco_finance": "احتفظ بسيولة الدولار الأمريكي جاهزة لتكاليف المدخلات، مع الأخذ في الاعتبار قوة العملة مقابل اليورو.",
+      "corr": "يتحرك بشكل وثيق مع الذهب (0.89)؛ وانخفضت الفضة الشهر الماضي بنسبة 5.5% بينما انخفض الذهب بنسبة 8.3% حيث واجه كلاهما ضغوطًا من ارتفاع العائدات."
      }
     },
     "desk": "2026-12-30T17:26:26Z",
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-31T00:38:25.792Z",
+     "at": "2026-12-31T01:22:54.953Z",
      "mode": "rules",
      "issues": 0
     }
@@ -8927,6 +8911,7 @@
     "ma50": 1497.84,
     "ma200": 1573.35,
     "vol_ann": 9.6,
+    "y2": null,
     "since": "2025-12-26"
    },
    "source": "Trading Economics",
@@ -9926,10 +9911,10 @@
     ]
    ],
    "drivers": {
-    "at": "2026-12-31T00:29:13.383Z",
+    "at": "2026-12-31T01:13:57.924Z",
     "chg": -1.4,
     "move": "Down 7% over a month, from about 1,502 to 1,397 USD/t",
-    "move_fr": "En baisse de 10,6 % en un mois à 1 348 USD/t, atteignant un plus bas de 3 mois",
+    "move_fr": "En baisse de 10,6 % en un mois, de ~1 509 à 1 348 USD/t",
     "points": [
      {
       "dir": "down",
@@ -10052,26 +10037,26 @@
     "en": "Sunflower oil fell because buyers turned to cheaper oils — India nearly halved its November purchases in favour of palm oil — while Argentina offered more oil and crude oil slid.",
     "fr": "L'huile de tournesol a baissé car les acheteurs se sont tournés vers des huiles moins chères — l'Inde a presque divisé par deux ses achats de novembre au profit de la palme — tandis que l'Argentine proposait plus d'huile et que le pétrole reculait.",
     "tags": [
-     "Energy pressure",
-     "Premium adjustment",
-     "Regional supply"
+     "Substitution",
+     "Price Gap",
+     "Energy Drag"
     ],
     "tags_fr": [
-     "Pression énergétique",
-     "Ajustement de prime",
-     "Offre régionale"
+     "Substitution",
+     "Écart de prix",
+     "Impact énergie"
     ],
-    "corr": "Moves independently of palm oil (0.16 correlation) and soybean oil (-0.1); last month sunflower oil dropped 10.6% while palm oil rose 10.8% and soybean oil fell 0.7%, as expensive premiums adjusted.",
-    "corr_fr": "Évolue indépendamment de l'huile de palme (corrélation de 0,16) et de l'huile de soja (-0,1) ; le mois dernier, l'huile de tournesol a chuté de 10,6 % tandis que l'huile de palme a progressé de 10,8 % et l'huile de soja a baissé de 0,7 %, les primes élevées s'étant ajustées.",
+    "corr": "Moves weakly with palm oil (0.16); last month sunflower oil fell 10.6% while palm oil rose 10.8% as substitution dismantled the price gap.",
+    "corr_fr": "Faible corrélation avec l'huile de palme (0,16) ; le mois dernier, l'huile de tournesol a chuté de 10,6 % tandis que l'huile de palme a progressé de 10,8 %, la substitution ayant résorbé l'écart de prix.",
     "corr_src": [],
     "corr_data": [
      {
       "peer": "palmoil",
       "name": "Palm oil",
-      "r": 0.15,
+      "r": 0.16,
       "n": 90,
       "m1a": -10.6,
-      "m1b": 11
+      "m1b": 10.8
      },
      {
       "peer": "soyoil",
@@ -10092,7 +10077,7 @@
     ],
     "analysis": "",
     "analysis_fr": "",
-    "data_facts": "Sunflower oil vs Palm oil: gap now +199 USD/t, a month ago +472, 3 months ago +376\nSunflower oil vs Soybean oil: gap now +69 USD/t, a month ago +220, 3 months ago +12",
+    "data_facts": "Sunflower oil vs Palm oil: gap now +201 USD/t, a month ago +472, 3 months ago +376\nSunflower oil vs Soybean oil: gap now +69 USD/t, a month ago +220, 3 months ago +12",
     "heads": [
      {
       "title": "India palm oil imports hit 15-month high as refiners switch from rival oils",
@@ -10190,6 +10175,57 @@
      }
     ],
     "srcv": 6,
+    "i18n": {
+     "fr": {
+      "points": [
+       "Achats en recul : les importations indiennes d'huile de tournesol ont chuté de 48,7 % en novembre à 114 855 t (SEA), les raffineurs passant à la palme moins chère, au plus haut de 15 mois (965 528 t).",
+       "Plus d'huile proposée par l'Argentine : stocks en hausse d'environ 25 % à ~150 000 t et prévision de récolte 2026/27 portée à 7,8 Mt, en plus de l'offre de la mer Noire.",
+       "Le brut est tombé à un plus bas de quatre mois à la mi-décembre, réduisant la demande de biodiesel en huiles végétales ; les offres d'huile ukrainienne livrée en Inde ont baissé de 10–20 $/t à 1 370–1 380 $/t.",
+       "Les attaques russes ont réduit la trituration ukrainienne : l'USDA a abaissé de 500 000 t à 4,5 Mt la prévision d'exportation d'huile, et les exportations du 1er au 17 décembre ont reculé de 1,2 % tandis que la graine renchérissait de 20 $ à 370 $/t."
+      ],
+      "hows": [
+       "L'Inde est le premier acheteur ; quand elle achète moins, les vendeurs de la mer Noire et d'Argentine doivent baisser leurs offres pour trouver d'autres clients.",
+       "Avec plus d'huile pour les mêmes acheteurs (Inde, Turquie, Europe), les vendeurs baissent leurs offres pour conclure.",
+       "Quand le gazole baisse, incorporer de l'huile végétale rapporte moins ; les producteurs de carburant achètent moins et les huiles suivent le pétrole.",
+       "Moins d'huile ukrainienne à l'export et des marges de trituration comprimées limitent la baisse des offres, ce qui freine le recul."
+      ],
+      "en": "L'huile de tournesol a baissé car les acheteurs se sont tournés vers des huiles moins chères — l'Inde a presque divisé par deux ses achats de novembre au profit de la palme — tandis que l'Argentine proposait plus d'huile et que le pétrole reculait."
+     },
+     "ar": {
+      "points": [
+       "تراجع المشتريات: انخفضت واردات الهند من زيت دوار الشمس في نوفمبر 48.7% إلى 114,855 طناً (SEA) مع تحوّل المصافي إلى زيت النخيل الأرخص الذي بلغ أعلى مستوى في 15 شهراً عند 965,528 طناً.",
+       "مزيد من الزيت المعروض من الأرجنتين: ارتفعت المخزونات نحو 25% إلى ~150 ألف طن وزادت توقعات محصول 2026/27 إلى 7.8 مليون طن، إضافة إلى معروض البحر الأسود.",
+       "هبط النفط الخام إلى أدنى مستوى في أربعة أشهر منتصف ديسمبر، ما أضعف الطلب على الزيوت النباتية للديزل الحيوي؛ وانخفضت عروض زيت دوار الشمس الأوكراني تسليم الهند 10–20 دولارا للطن إلى 1,370–1,380 دولارا.",
+       "قلّصت الهجمات الروسية عصر البذور في أوكرانيا: خفّضت وزارة الزراعة الأمريكية توقع صادرات زيت دوار الشمس الأوكرانية 500 ألف طن إلى 4.5 مليون طن، وتراجعت صادرات 1–17 ديسمبر 1.2% بينما ارتفعت كلفة البذور 20 دولاراً إلى 370 دولاراً للطن."
+      ],
+      "hows": [
+       "الهند أكبر مشترٍ؛ وعندما تشتري أقل يضطر البائعون في البحر الأسود والأرجنتين إلى خفض عروضهم لإيجاد عملاء آخرين.",
+       "مع زيادة الزيت المعروض على المشترين أنفسهم في الهند وتركيا وأوروبا، يخفض البائعون عروضهم لإتمام المبيعات.",
+       "عندما يرخص الديزل يقل عائد خلط الزيت النباتي بالوقود، فيشتري المنتجون أقل وتتبع أسعار الزيوت النفط نزولاً.",
+       "قلة الزيت الأوكراني المتاح للتصدير وضغط هوامش المعاصر يحدّان من خفض البائعين لعروضهم، فيتباطأ الهبوط."
+      ],
+      "en": "انخفض زيت دوار الشمس لأن المشترين تحولوا إلى زيوت أرخص — إذ خفّضت الهند مشترياتها في نوفمبر إلى النصف تقريباً لصالح زيت النخيل — بينما عرضت الأرجنتين مزيداً من الزيت وتراجع النفط.",
+      "context": [
+       "أوكرانيا تصدر كميات أكبر من البذور الخام وكميات أقل من الزيوت: بين 1 و17 ديسمبر، ارتفعت صادرات البذور بنسبة 8.6% والكسبة بنسبة 26.6%، بينما انخفض متوسط قيمة تصدير الزيت بنسبة 6.6% ليصل إلى 1,135 دولاراً للطن؛ وبلغت عروض التسليم على ظهر السفينة (FOB) في شمال أوروبا لفترة فبراير-مارس 1,315 دولاراً للطن في 17 ديسمبر."
+      ],
+      "tags": [
+       "ضغط الطاقة",
+       "تعديل قسط",
+       "العرض الإقليمي"
+      ],
+      "watch": [
+       "تطورات ممرات التصدير في البحر الأسود وتدفقات الإمدادات في البحر الأسود",
+       "تؤثر اتجاهات أسعار النفط الخام على معنويات زيت الطعام على نطاق أوسع"
+      ],
+      "move": "منخفضاً بنسبة 7% خلال شهر، من حوالي 1,502 إلى 1,397 USD/t",
+      "corr": "يتحرك بشكل مستقل عن زيت النخيل (ارتباط 0.16) وزيت فول الصويا (-0.1)؛ وانخفض سعر زيت عباد الشمس الشهر الماضي بنسبة 10.6%، بينما ارتفع سعر زيت النخيل بنسبة 10.8%، وانخفض زيت فول الصويا بنسبة 0.7%، مع تعديل أقساط التأمين الباهظة الثمن.",
+      "short_why": "متأثرًا بالنفط الخام الأرخص وتضييق علاوات الأسعار مقابل الزيوت النباتية المنافسة.",
+      "medium_why": "التداول تحت المتوسطات المتحركة مع انخفاض التقلبات السنوية يشير إلى تصحيح هبوطي ثابت من أعلى المستويات السابقة.",
+      "reco_procurement": "قم بالشراء بشكل مباشر خلال الأسابيع 2-4 القادمة حيث تستمر الأسعار في التراجع نحو أدنى مستوياتها الأخيرة.",
+      "reco_finance": "إعادة تنظيم ميزانيات المشتريات للربع الأول نحو الأسفل لتعكس تراجع أسعار زيت الشمس."
+     }
+    },
+    "carried_at": "2026-12-31T00:29:13.383Z",
     "explain": {
      "en": {
       "title": "Sunflower oil falls 10.6% as Indian refiners switch to palm oil and Argentina supply rises",
@@ -10354,60 +10390,10 @@
      },
      "at": "2026-12-31T00:38:25.720Z"
     },
-    "i18n": {
-     "fr": {
-      "points": [
-       "Achats en recul : les importations indiennes d'huile de tournesol ont chuté de 48,7 % en novembre à 114 855 t (SEA), les raffineurs passant à la palme moins chère, au plus haut de 15 mois (965 528 t).",
-       "Plus d'huile proposée par l'Argentine : stocks en hausse d'environ 25 % à ~150 000 t et prévision de récolte 2026/27 portée à 7,8 Mt, en plus de l'offre de la mer Noire.",
-       "Le brut est tombé à un plus bas de quatre mois à la mi-décembre, réduisant la demande de biodiesel en huiles végétales ; les offres d'huile ukrainienne livrée en Inde ont baissé de 10–20 $/t à 1 370–1 380 $/t.",
-       "Les attaques russes ont réduit la trituration ukrainienne : l'USDA a abaissé de 500 000 t à 4,5 Mt la prévision d'exportation d'huile, et les exportations du 1er au 17 décembre ont reculé de 1,2 % tandis que la graine renchérissait de 20 $ à 370 $/t."
-      ],
-      "hows": [
-       "L'Inde est le premier acheteur ; quand elle achète moins, les vendeurs de la mer Noire et d'Argentine doivent baisser leurs offres pour trouver d'autres clients.",
-       "Avec plus d'huile pour les mêmes acheteurs (Inde, Turquie, Europe), les vendeurs baissent leurs offres pour conclure.",
-       "Quand le gazole baisse, incorporer de l'huile végétale rapporte moins ; les producteurs de carburant achètent moins et les huiles suivent le pétrole.",
-       "Moins d'huile ukrainienne à l'export et des marges de trituration comprimées limitent la baisse des offres, ce qui freine le recul."
-      ],
-      "en": "L'huile de tournesol a baissé car les acheteurs se sont tournés vers des huiles moins chères — l'Inde a presque divisé par deux ses achats de novembre au profit de la palme — tandis que l'Argentine proposait plus d'huile et que le pétrole reculait."
-     },
-     "ar": {
-      "points": [
-       "تراجع المشتريات: انخفضت واردات الهند من زيت دوار الشمس في نوفمبر 48.7% إلى 114,855 طناً (SEA) مع تحوّل المصافي إلى زيت النخيل الأرخص الذي بلغ أعلى مستوى في 15 شهراً عند 965,528 طناً.",
-       "مزيد من الزيت المعروض من الأرجنتين: ارتفعت المخزونات نحو 25% إلى ~150 ألف طن وزادت توقعات محصول 2026/27 إلى 7.8 مليون طن، إضافة إلى معروض البحر الأسود.",
-       "هبط النفط الخام إلى أدنى مستوى في أربعة أشهر منتصف ديسمبر، ما أضعف الطلب على الزيوت النباتية للديزل الحيوي؛ وانخفضت عروض زيت دوار الشمس الأوكراني تسليم الهند 10–20 دولارا للطن إلى 1,370–1,380 دولارا.",
-       "قلّصت الهجمات الروسية عصر البذور في أوكرانيا: خفّضت وزارة الزراعة الأمريكية توقع صادرات زيت دوار الشمس الأوكرانية 500 ألف طن إلى 4.5 مليون طن، وتراجعت صادرات 1–17 ديسمبر 1.2% بينما ارتفعت كلفة البذور 20 دولاراً إلى 370 دولاراً للطن."
-      ],
-      "hows": [
-       "الهند أكبر مشترٍ؛ وعندما تشتري أقل يضطر البائعون في البحر الأسود والأرجنتين إلى خفض عروضهم لإيجاد عملاء آخرين.",
-       "مع زيادة الزيت المعروض على المشترين أنفسهم في الهند وتركيا وأوروبا، يخفض البائعون عروضهم لإتمام المبيعات.",
-       "عندما يرخص الديزل يقل عائد خلط الزيت النباتي بالوقود، فيشتري المنتجون أقل وتتبع أسعار الزيوت النفط نزولاً.",
-       "قلة الزيت الأوكراني المتاح للتصدير وضغط هوامش المعاصر يحدّان من خفض البائعين لعروضهم، فيتباطأ الهبوط."
-      ],
-      "en": "انخفض زيت دوار الشمس لأن المشترين تحولوا إلى زيوت أرخص — إذ خفّضت الهند مشترياتها في نوفمبر إلى النصف تقريباً لصالح زيت النخيل — بينما عرضت الأرجنتين مزيداً من الزيت وتراجع النفط.",
-      "context": [
-       "أوكرانيا تصدر كميات أكبر من البذور الخام وكميات أقل من الزيوت: بين 1 و17 ديسمبر، ارتفعت صادرات البذور بنسبة 8.6% والكسبة بنسبة 26.6%، بينما انخفض متوسط قيمة تصدير الزيت بنسبة 6.6% ليصل إلى 1,135 دولاراً للطن؛ وبلغت عروض التسليم على ظهر السفينة (FOB) في شمال أوروبا لفترة فبراير-مارس 1,315 دولاراً للطن في 17 ديسمبر."
-      ],
-      "tags": [
-       "ضغط الطاقة",
-       "تعديل قسط",
-       "العرض الإقليمي"
-      ],
-      "watch": [
-       "تطورات ممرات التصدير في البحر الأسود وتدفقات الإمدادات في البحر الأسود",
-       "تؤثر اتجاهات أسعار النفط الخام على معنويات زيت الطعام على نطاق أوسع"
-      ],
-      "move": "منخفضاً بنسبة 7% خلال شهر، من حوالي 1,502 إلى 1,397 USD/t",
-      "corr": "يتحرك بشكل مستقل عن زيت النخيل (ارتباط 0.16) وزيت فول الصويا (-0.1)؛ وانخفض سعر زيت عباد الشمس الشهر الماضي بنسبة 10.6%، بينما ارتفع سعر زيت النخيل بنسبة 10.8%، وانخفض زيت فول الصويا بنسبة 0.7%، مع تعديل أقساط التأمين الباهظة الثمن.",
-      "short_why": "متأثرًا بالنفط الخام الأرخص وتضييق علاوات الأسعار مقابل الزيوت النباتية المنافسة.",
-      "medium_why": "التداول تحت المتوسطات المتحركة مع انخفاض التقلبات السنوية يشير إلى تصحيح هبوطي ثابت من أعلى المستويات السابقة.",
-      "reco_procurement": "قم بالشراء بشكل مباشر خلال الأسابيع 2-4 القادمة حيث تستمر الأسعار في التراجع نحو أدنى مستوياتها الأخيرة.",
-      "reco_finance": "إعادة تنظيم ميزانيات المشتريات للربع الأول نحو الأسفل لتعكس تراجع أسعار زيت الشمس."
-     }
-    },
     "desk": "2026-12-30T17:26:26Z",
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-31T00:38:25.792Z",
+     "at": "2026-12-31T01:22:54.953Z",
      "mode": "rules",
      "issues": 0
     }
@@ -10434,7 +10420,7 @@
     "hi3m_date": "2026-10-20",
     "lo3m": 998.05,
     "lo3m_date": "2026-12-08",
-    "m6": 3.3,
+    "m6": 3.1,
     "hi52": 1242.54,
     "lo52": 984.21,
     "hi52_date": "2026-08-21",
@@ -10443,6 +10429,7 @@
     "ma50": 1084.04,
     "ma200": 1133.76,
     "vol_ann": 25.6,
+    "y2": null,
     "since": "2025-12-25"
    },
    "source": "Trading Economics",
@@ -11434,10 +11421,10 @@
     ]
    ],
    "drivers": {
-    "at": "2026-12-31T00:29:13.382Z",
+    "at": "2026-12-31T01:13:57.923Z",
     "chg": 0.15,
     "move": "Up 11.9% over a month, from ~1,017 to 1,138 USD/t",
-    "move_fr": "En hausse de 12,7 % en un mois à 1 147 USD/t, se redressant fortement par rapport aux bas de début décembre",
+    "move_fr": "En hausse de 12,7 % en un mois, de ~1 018 à 1 147 USD/t",
     "points": [
      {
       "dir": "up",
@@ -11588,17 +11575,17 @@
     "en": "Palm oil rose because Malaysian output fell after its seasonal peak while December exports grew about 11%, so record stocks are now expected to shrink.",
     "fr": "L'huile de palme a monté car la production malaisienne a chuté après son pic saisonnier alors que les exportations de décembre ont progressé d'environ 11 %, si bien que les stocks records devraient désormais baisser.",
     "tags": [
-     "Indonesian policy",
-     "Substitution gap",
-     "Export fees"
+     "Price Gaps",
+     "Indonesian Policy",
+     "Biofuels"
     ],
     "tags_fr": [
+     "Écarts de prix",
      "Politique indonésienne",
-     "Écart de substitution",
-     "Frais d'exportation"
+     "Biocarburants"
     ],
-    "corr": "Moves with soybean oil (0.31 correlation) and Brent (0.32); last month palm oil rose 10.8% while soybean oil dropped 0.7% and sunflower oil fell 10.6%, as the price gap narrowed.",
-    "corr_fr": "Évolue avec l'huile de soja (corrélation de 0,31) et le Brent (0,32) ; le mois dernier, l'huile de palme a progressé de 10,8 % tandis que l'huile de soja a baissé de 0,7 % et l'huile de tournesol de 10,6 %, l'écart de prix s'étant resserré.",
+    "corr": "Moves with Brent (0.32) and soybean oil (0.31); last month palm oil rose 10.8% while Brent fell 10.7%, decoupling due to agricultural fundamentals.",
+    "corr_fr": "Évolution liée au Brent (0,32) et à l'huile de soja (0,31) ; le mois dernier, l'huile de palme a progressé de 10,8 % alors que le Brent a chuté de 10,7 %, se désacouplant en raison des fondamentaux agricoles.",
     "corr_src": [],
     "corr_data": [
      {
@@ -11606,15 +11593,15 @@
       "name": "Soybean oil",
       "r": 0.31,
       "n": 90,
-      "m1a": 11,
+      "m1a": 10.8,
       "m1b": -0.7
      },
      {
       "peer": "sunoil",
       "name": "Sunflower oil",
-      "r": 0.15,
+      "r": 0.16,
       "n": 90,
-      "m1a": 11,
+      "m1a": 10.8,
       "m1b": -10.6
      },
      {
@@ -11622,13 +11609,13 @@
       "name": "Brent",
       "r": 0.32,
       "n": 90,
-      "m1a": 11,
+      "m1a": 10.8,
       "m1b": -10.7
      }
     ],
     "analysis": "",
     "analysis_fr": "",
-    "data_facts": "Palm oil vs Soybean oil: gap now -130 USD/t, a month ago -253, 3 months ago -365\nPalm oil vs Sunflower oil: gap now -199 USD/t, a month ago -472, 3 months ago -376",
+    "data_facts": "Palm oil vs Soybean oil: gap now -132 USD/t, a month ago -253, 3 months ago -365\nPalm oil vs Sunflower oil: gap now -201 USD/t, a month ago -472, 3 months ago -376",
     "heads": [
      {
       "title": "Malaysia's palm oil stocks rise 2.17% in November, MPOB says",
@@ -11903,26 +11890,26 @@
        "تتوقع جمعية زيت النخيل الإندونيسية انخفاض الإنتاج في عام 2027 بنسبة 3.1% ليصل إلى 59.87 مليون طن، وتراجع الصادرات بنسبة 12.3% لتصل إلى 29.73 مليون طن مع نمو استخدام الوقود الحيوي، مما قد يقلل الكميات الواصلة للمشترين العالميين العام المقبل."
       ],
       "tags": [
+       "فجوات الأسعار",
        "السياسة الاندونيسية",
-       "فجوة الاستبدال",
-       "رسوم التصدير"
+       "الوقود الحيوي"
       ],
       "watch": [
        "تحولات في سياسات التصدير في الدول المنتجة وتغييرات في التفويضات",
        "ينتشر السعر بالنسبة لزيوت فول الصويا وعباد الشمس"
       ],
       "move": "ارتفاع بنسبة 11.9% على مدى شهر، من 1017 إلى 1138 دولارًا أمريكيًا/طن",
-      "corr": "يتحرك مع زيت فول الصويا (ارتباط 0.31) وبرنت (0.32)؛ وفي الشهر الماضي، ارتفع سعر زيت النخيل بنسبة 10.8%، بينما انخفض زيت فول الصويا بنسبة 0.7%، وانخفض زيت عباد الشمس بنسبة 10.6%، مع تضييق الفجوة السعرية.",
       "short_why": "تتماسك الأسعار بالقرب من متوسط 200 يوم مدعومة بالتحولات الأخيرة في سياسة المنتجين.",
       "medium_why": "ومن شأن الطلب الموسمي على الصادرات وتضييق الفروق مع الزيوت المنافسة أن يدعم الاتجاه الصعودي التدريجي.",
       "reco_procurement": "تأمين تغطية لمدة 6-8 أسابيع عند المستويات الحالية التي تبلغ حوالي 1,145 دولارًا أمريكيًا/طن قبل تعزيز الطلب الموسمي.",
-      "reco_finance": "قم بتأمين مدفوعات الموردين بالدولار الأمريكي للربع الأول للحماية من الانجراف التصاعدي المحتمل في زيوت الطعام."
+      "reco_finance": "قم بتأمين مدفوعات الموردين بالدولار الأمريكي للربع الأول للحماية من الانجراف التصاعدي المحتمل في زيوت الطعام.",
+      "corr": "يتحرك مع برنت (0.32) وزيت فول الصويا (0.31)؛ وفي الشهر الماضي ارتفع سعر زيت النخيل بنسبة 10.8% بينما انخفض خام برنت بنسبة 10.7%، بسبب الأساسيات الزراعية."
      }
     },
     "desk": "2026-12-30T17:26:26Z",
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-31T00:38:25.792Z",
+     "at": "2026-12-31T01:22:54.953Z",
      "mode": "rules",
      "issues": 0
     }
@@ -13095,10 +13082,10 @@
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/ZL%3DF",
    "drivers": {
-    "at": "2026-12-31T00:29:13.385Z",
+    "at": "2026-12-31T01:13:57.926Z",
     "chg": -0.6332345198567291,
     "move": "Down 0.8% over the past month, from about 1,288 to 1,278 USD/t",
-    "move_fr": "En baisse de 14,4 % sur 3 mois à 1 280 USD/t, se stabilisant sur le dernier mois (-0,7 %)",
+    "move_fr": "En baisse de 14,4 % sur 3 mois, de ~1 495 à 1 280 USD/t",
     "points": [
      {
       "dir": "down",
@@ -13163,17 +13150,17 @@
     "en": "Soybean oil edged lower over the month because crude oil's slide to four-month lows made biodiesel blending less profitable, while a rally in rival palm oil limited the drop.",
     "fr": "L'huile de soja a légèrement reculé sur le mois car la chute du brut à des plus bas de quatre mois a rendu le biodiesel moins rentable, tandis que la hausse de l'huile de palme concurrente a limité la baisse.",
     "tags": [
-     "Energy linkage",
-     "Crop output",
-     "Biodiesel demand"
+     "Energy Inventories",
+     "Dollar Strength",
+     "Biofuels"
     ],
     "tags_fr": [
-     "Lien énergétique",
-     "Production agricole",
-     "Demande de biocarburants"
+     "Stocks énergétiques",
+     "Force du dollar",
+     "Biocarburants"
     ],
-    "corr": "Moves with Brent crude (0.38 correlation) and palm oil (0.31); last month soybean oil fell 0.7% while palm oil gained 10.8% and Brent faced pressure.",
-    "corr_fr": "Évolue avec le brut Brent (corrélation de 0,38) et l'huile de palme (0,31) ; le mois dernier, l'huile de soja a baissé de 0,7 % tandis que l'huile de palme a progressé de 10,8 % et que le Brent a subit des pressions.",
+    "corr": "Moves with Brent (0.38) and palm oil (0.31); last month soybean oil fell 0.7% while palm oil rose 10.8%.",
+    "corr_fr": "Évolution liée au Brent (0,38) et à l'huile de palme (0,31) ; le mois dernier, l'huile de soja a baissé de 0,7 % tandis que l'huile de palme a augmenté de 10,8 %.",
     "corr_src": [],
     "corr_data": [
      {
@@ -13182,7 +13169,7 @@
       "r": 0.31,
       "n": 90,
       "m1a": -0.7,
-      "m1b": 11
+      "m1b": 10.8
      },
      {
       "peer": "sunoil",
@@ -13203,7 +13190,7 @@
     ],
     "analysis": "",
     "analysis_fr": "",
-    "data_facts": "Soybean oil vs Palm oil: gap now +130 USD/t, a month ago +253, 3 months ago +365\nSoybean oil vs Sunflower oil: gap now -69 USD/t, a month ago -219, 3 months ago -12",
+    "data_facts": "Soybean oil vs Palm oil: gap now +132 USD/t, a month ago +253, 3 months ago +365\nSoybean oil vs Sunflower oil: gap now -69 USD/t, a month ago -219, 3 months ago -12",
     "heads": [
      {
       "title": "Oil Falls as Middle East Crude Flows Hold",
@@ -13265,76 +13252,47 @@
     },
     "i18n": {
      "fr": {
-      "move": "En baisse de 14,4 % sur 3 mois, de ~1 495 à 1 280 USD/t",
-      "en": "L'huile de soja a légèrement reculé sur le mois car la chute du brut à des plus bas de quatre mois a rendu le biodiesel moins rentable, tandis que la hausse de l'huile de palme concurrente a limité la baisse.",
       "points": [
        "Le Brent a perdu 0,9 % à 89,37 $ et le WTI 1,2 % à 78,93 $ le 29 décembre, les flux du Moyen-Orient tenant et un excédent étant attendu en 2027 ; selon Barchart, la baisse de l'énergie a freiné l'huile de soja.",
        "Une forte demande des acheteurs a porté les expéditions malaisiennes d’huile de palme de 11 à 11,4 % sur un mois du 1er au 25 décembre, et le contrat de mars a clôturé à 4 775 ringgits, plus haut de neuf semaines ; le soja CBOT a pris 0,43 %."
-      ],
-      "analysis": "",
-      "context": [
-       "Les prévisions de l'USDA maintiennent une utilisation stable de l'huile de soja pour les biocarburants, tandis que les chaînes d'approvisionnement s'adaptent aux perturbations liées aux conditions climatiques extrêmes et aux risques géopolitiques."
       ],
       "hows": [
        "L'huile de soja sert à produire du biodiesel aux États-Unis ; un brut et un gazole moins chers rendent le mélange moins rentable et réduisent la demande d'huile de soja.",
        "L'huile de palme et l'huile de soja se disputent les mêmes acheteurs ; quand la palme renchérit, la demande se reporte sur le soja et en fait monter le prix."
       ],
-      "corr": "Évolution corrélée au Brent (0,38) et à l'huile de palme (0,31) ; le mois dernier, l'huile de soja a baissé de 0,7 % tandis que l'huile de palme a progressé de 11 %.",
-      "tags": [
-       "Corrélation au pétrole brut",
-       "Stocks américains",
-       "Force du dollar"
-      ],
-      "short_base": "1260,00",
-      "short_why": "La baisse des prix du pétrole brut et l'augmentation des stocks d'énergie pèsent lourdement sur la demande induite par les biocarburants.",
-      "medium_base": "1280,00",
-      "medium_why": "Les prix évoluent près du support des moyennes mobiles clés, équilibrant des perspectives de récoltes abondantes face aux mandats de biodiesel.",
-      "watch": [
-       "Données hebdomadaires sur les stocks d'énergie et de biocarburants aux États-Unis",
-       "Météo des cultures en Amérique du Sud",
-       "Tendances du marché du pétrole brut"
-      ],
-      "reco_procurement": "Maintenir 4 semaines de couverture ; saisir les volumes lors des replis vers 1,220 USD/t alors que la faiblesse de l'énergie pèse.",
-      "reco_finance": "Maintenir les hypothèses de base du coût des huiles comestibles stables autour de 1 280 USD/t pour le trimestre à venir.",
-      "action": ""
+      "en": "L'huile de soja a légèrement reculé sur le mois car la chute du brut à des plus bas de quatre mois a rendu le biodiesel moins rentable, tandis que la hausse de l'huile de palme concurrente a limité la baisse."
      },
      "ar": {
-      "move": "منخفض بنسبة 0.8% خلال الشهر الماضي، من حوالي 1,288 إلى 1,278 USD/t",
-      "en": "تراجع زيت الصويا قليلاً خلال الشهر لأن هبوط النفط الخام إلى أدنى مستوياته في أربعة أشهر قلّل ربحية خلط الديزل الحيوي، فيما حدّ ارتفاع زيت النخيل المنافس من التراجع.",
       "points": [
        "تراجع برنت 0.9% إلى 89.37 دولاراً وغرب تكساس 1.2% إلى 78.93 دولاراً في 29 ديسمبر مع استمرار تدفقات الشرق الأوسط وتوقع فائض في 2027؛ وقالت Barchart إن تراجع الطاقة كبح زيت الصويا.",
        "رفع الطلب القوي من المشترين شحنات زيت النخيل الماليزي 11–11.4% على أساس شهري في 1–25 ديسمبر، وأغلق عقد مارس عند 4,775 رينغيت، أعلى مستوى في تسعة أسابيع؛ وارتفع زيت الصويا في شيكاغو 0.43%."
-      ],
-      "analysis": "",
-      "context": [
-       "تحافظ توقعات وزارة الزراعة الأمريكية على استخدام ثابت لزيت الصويا للوقود الحيوي، بينما تتكيف سلاسل الإمداد مع الاضطرابات الناجمة عن الظروف الجوية القاسية والمخاطر الجيوسياسية."
       ],
       "hows": [
        "يُستخدم زيت الصويا لإنتاج الديزل الحيوي في الولايات المتحدة؛ ورخص النفط والديزل يقلل ربحية الخلط ويخفض الطلب على زيت الصويا.",
        "يتنافس زيت النخيل وزيت الصويا على المشترين أنفسهم؛ فعندما يغلو النخيل ينتقل الطلب إلى الصويا فيرتفع سعره."
       ],
-      "corr": "يتحرك مع خام برنت (ارتباط 0.38) وزيت النخيل (0.31)؛ وانخفض سعر زيت فول الصويا الشهر الماضي بنسبة 0.7٪ بينما ارتفع زيت النخيل بنسبة 10.8٪ وواجه برنت ضغوطًا.",
+      "en": "تراجع زيت الصويا قليلاً خلال الشهر لأن هبوط النفط الخام إلى أدنى مستوياته في أربعة أشهر قلّل ربحية خلط الديزل الحيوي، فيما حدّ ارتفاع زيت النخيل المنافس من التراجع.",
       "tags": [
-       "ربط الطاقة",
-       "إخراج المحاصيل",
-       "الطلب على وقود الديزل الحيوي"
+       "مخزونات الطاقة",
+       "قوة الدولار",
+       "الوقود الحيوي"
       ],
-      "short_base": "1260.00",
-      "short_why": "الاستقرار بالقرب من المتوسط المتحرك لمدة 20 يومًا بعد الضغط الهبوطي الأخير من الاتجاهات الزراعية الأوسع.",
-      "medium_base": "1280.00",
-      "medium_why": "يتم التداول بسعر أقل بكثير من متوسط ​​200 يوم البالغ 1,503 دولار أمريكي/طن، مما يشير إلى استمرار الاتجاه الهبوطي الكلي في البذور الزيتية.",
       "watch": [
        "توقعات الطقس والحصاد في أمريكا الجنوبية",
        "اتجاه سوق النفط الخام والطلب على وقود الديزل الحيوي"
       ],
+      "move": "منخفض بنسبة 0.8% خلال الشهر الماضي، من حوالي 1,288 إلى 1,278 USD/t",
+      "short_why": "الاستقرار بالقرب من المتوسط المتحرك لمدة 20 يومًا بعد الضغط الهبوطي الأخير من الاتجاهات الزراعية الأوسع.",
+      "medium_why": "يتم التداول بسعر أقل بكثير من متوسط ​​200 يوم البالغ 1,503 دولار أمريكي/طن، مما يشير إلى استمرار الاتجاه الهبوطي الكلي في البذور الزيتية.",
       "reco_procurement": "الحفاظ على 4-6 أسابيع من التغطية؛ أضف بشكل انتقائي عند الانخفاضات نحو 1,220 دولار أمريكي/طن.",
-      "reco_finance": "حافظ على توافق الميزانية الأساسية مع المستويات الحالية، وتجنب التحوط المبكر على المدى الطويل."
+      "reco_finance": "حافظ على توافق الميزانية الأساسية مع المستويات الحالية، وتجنب التحوط المبكر على المدى الطويل.",
+      "corr": "يتحرك مع برنت (0.38) وزيت النخيل (0.31)؛ وانخفض سعر زيت فول الصويا الشهر الماضي بنسبة 0.7٪ بينما ارتفع زيت النخيل بنسبة 10.8٪."
      }
     },
     "desk": "2026-12-30T17:26:26Z",
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-31T00:38:25.792Z",
+     "at": "2026-12-31T01:22:54.953Z",
      "mode": "rules",
      "issues": 0
     }
@@ -13394,14 +13352,14 @@
     ],
     [
      "2026-12-30",
-     5249.34
+     5251
     ]
    ],
    "drivers": {
-    "at": "2026-12-31T00:29:13.382Z",
-    "chg": -5.01,
+    "at": "2026-12-31T01:13:57.923Z",
+    "chg": -4.98,
     "move": "Down 4.3% over the past week, from about 5,735 to 5,488 USD/t",
-    "move_fr": "En baisse de 7,9 % en une semaine à 5 249 USD/t, inversant une partie des gains précédents",
+    "move_fr": "En baisse de 7,9 % en une semaine, de ~5 701 à 5 251 USD/t",
     "points": [
      {
       "dir": "down",
@@ -13461,12 +13419,12 @@
     "en": "Cocoa fell over the week, and again today, mainly because improved Ivory Coast port arrivals and adequate soil moisture for the main crop eased fears of a poor harvest.",
     "fr": "Le cacao a reculé sur la semaine, et encore aujourd'hui, surtout parce que l'amélioration des arrivages dans les ports ivoiriens et une humidité des sols suffisante pour la récolte principale ont apaisé les craintes d'une mauvaise récolte.",
     "tags": [
-     "Dollar rally",
-     "ICE inventories",
+     "Dollar Strength",
+     "ICE Inventories",
      "Supply"
     ],
     "tags_fr": [
-     "Hausse du dollar",
+     "Force du dollar",
      "Stocks ICE",
      "Offre"
     ],
@@ -13577,7 +13535,7 @@
        "ارتفع فائض الكاكاو العالمي لموسم 2025/26 إلى حوالي 550,000 t مقابل 25,000 t بعد محاصيل وفيرة في كوت ديفوار وغانا؛ وخفضت كوت ديفوار سعر المزرعة لموسم 2026/27 بنسبة 57% ليصل إلى CFAF 1,200/kg."
       ],
       "tags": [
-       "صعود الدولار",
+       "قوة الدولار",
        "مخزونات ICE",
        "العرض"
       ],
@@ -13595,7 +13553,7 @@
     "desk": "2026-12-30T17:26:26Z",
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-31T00:38:25.792Z",
+     "at": "2026-12-31T01:22:54.953Z",
      "mode": "rules",
      "issues": 0
     }
@@ -13608,20 +13566,20 @@
    "unit": "USD/t",
    "dp": 0,
    "cost": 1,
-   "value": 1028.7151496694125,
-   "prev": 1015.9459934283647,
-   "change_pct": 1.256873527101332,
+   "value": 1015.7220173362977,
+   "prev": 1008.0671476630251,
+   "change_pct": 0.7593610892904001,
    "date": "2026-12-31",
    "series": [],
    "local": {
-    "value": 7734,
+    "value": 7696,
     "unit": "RMB/t",
     "prev": 7638
    },
    "source": "Zhengzhou Commodity Exchange via Sina Finance",
    "url": "https://finance.sina.com.cn/futures/quotes/PR0.shtml",
    "hist": {
-    "w1": -2
+    "w1": -0.9
    },
    "long": [
     [
@@ -13659,17 +13617,21 @@
     [
      "2026-12-30",
      1005.1635764076459
+    ],
+    [
+     "2026-12-31",
+     1015.7220173362977
     ]
    ],
    "drivers": {
-    "at": "2026-12-31T00:29:13.387Z",
-    "chg": -0.28803351662738397,
+    "at": "2026-12-31T01:14:05.181Z",
+    "chg": 0.7593610892904001,
     "move": "Down 1.2% in a week, from about 1,033 to 1,021 USD/t",
-    "move_fr": "En baisse de 2,0 % sur 1 semaine, de ~1 026 à 1 005 USD/t",
+    "move_fr": "En baisse de 0,9 % sur la semaine dernière, d'environ 1 025 à 1 015,72 USD/t",
     "points": [
      {
       "dir": "down",
-      "w": 32,
+      "w": 45,
       "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned and US crude stocks rose; Zhengzhou February PET then fell 1.77% to 7,750 yuan/t on 24 December.",
       "how": "PET is made from PTA and MEG, both derived from oil; when crude falls, feedstock costs drop and bottle-chip futures and offers follow.",
       "src": [
@@ -13686,22 +13648,7 @@
      },
      {
       "dir": "down",
-      "w": 29,
-      "data": true,
-      "feed": true,
-      "src": [],
-      "text": "Feedstock costs fell over the week: PTA futures -1.3% and MEG futures -1.6% in China, taking about 92 RMB to the raw-material cost of a tonne of PET (-1.4%).",
-      "how": "PTA and MEG are about 85–90% of the cost of making PET, so producers move their bottle-grade offers with them; cheaper feedstock lets PET makers cut prices.",
-      "verify": {
-       "level": "data",
-       "by": [
-        "Zhengzhou & Dalian futures"
-       ]
-      }
-     },
-     {
-      "dir": "down",
-      "w": 21,
+      "w": 30,
       "text": "Brent settled 0.7% lower at $90.15 on 28 December and 0.9% lower at $89.37 on 29 December, then fell 2.2% to $87.43 on 30 December on an 8.5-million-barrel US stock build.",
       "how": "Each further drop in crude lowers the cost of paraxylene, PTA and MEG, so chip makers keep trimming offers.",
       "src": [
@@ -13721,7 +13668,7 @@
      },
      {
       "dir": "up",
-      "w": 18,
+      "w": 25,
       "text": "Two tankers were struck near Oman on 28 December and Iran refused talks without sanctions relief; Brent rose 1.2% to $91.21 early on 29 December and February PET closed 0.03% higher at 7,672 yuan/t.",
       "how": "Attacks on Gulf shipping raise crude and feedstock costs, which briefly halted the slide in bottle-chip prices.",
       "src": [
@@ -13769,32 +13716,26 @@
       ],
       "text": "Deux pétroliers ont été touchés près d'Oman le 28 décembre et l'Iran a refusé de négocier sans levée des sanctions ; le Brent a gagné 1,2 % à 91,21 $ tôt le 29 décembre et le PET de février a clôturé en hausse de 0,03 % à 7 672 yuans/t.",
       "how": "Les attaques contre le transport maritime dans le Golfe renchérissent le brut et les matières premières, ce qui a brièvement stoppé la baisse du PET."
-     },
-     {
-      "dir": "down",
-      "w": 40,
-      "data": true,
-      "src": [],
-      "text": "Les coûts des matières premières ont baissé sur la période : contrats PTA -1.3% et MEG -1.6% en Chine, soit environ 92 RMB de moins par tonne de PET (-1.4%).",
-      "how": "Le PTA et le MEG représentent 85 à 90 % du coût du PET : les producteurs alignent leurs prix sur eux."
      }
     ],
-    "en": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned and US crude stocks rose; Zhengzhou February PET then fell 1.77% to 7,750 yuan/t on 24 December.",
-    "fr": "Le Brent a perdu 3,46 % à 90,65 $ le 23 décembre après que Trump a déclaré qu'aucune action militaire contre l'Iran n'était prévue et que les stocks américains ont augmenté ; le PET de février à Zhengzhou a cédé 1,77 % à 7 750 yuans/t le 24 décembre.",
+    "en": "China's PET bottle-chip futures fell over the week mainly because crude dropped 3.5% on 23 December after President Trump ruled out immediate action against Iran and kept sliding to 30 December on rising US stocks; tanker attacks near Oman on 28 December limited the fall.",
+    "fr": "Les contrats à terme chinois sur le PET bouteille ont reculé sur la semaine, surtout parce que le pétrole a chuté de 3,5 % le 23 décembre après que le président Trump a exclu une action immédiate contre l'Iran, puis a continué de baisser jusqu'au 30 décembre sur la hausse des stocks américains ; les attaques de pétroliers près d'Oman le 28 décembre ont limité la baisse.",
     "tags": [
-     "pet resin",
-     "bottle grade"
+     "PET resin",
+     "China futures",
+     "market drift"
     ],
     "tags_fr": [
      "résine PET",
-     "qualité bouteille"
+     "contrats Chine",
+     "dérive du marché"
     ],
     "corr": "",
     "corr_fr": "",
     "corr_src": [],
     "corr_data": [],
-    "analysis": "Chinese PET spot and futures prices softened modestly over the week alongside lower feedstock costs, though the moves lack specific headline drivers.",
-    "analysis_fr": "Les prix au comptant et les contrats futurs du PET chinois ont modérément fléchi sur la semaine en phase avec la baisse des matières premières, bien que manquant de catalyseurs précis.",
+    "analysis": "The 0.9% weekly dip in Chinese PET resin futures lacks a direct, sourced news catalyst in the provided headlines. Resin markets remain influenced by broader year-end buyer caution and regional trade policy debates, but no specific event explains this minor downward drift.",
+    "analysis_fr": "La baisse hebdomadaire de 0,9 % des contrats à terme sur la résine PET en Chine ne dispose pas d'un catalyseur d'actualité direct et sourcé dans les titres fournis. Les marchés des résines restent influencés par la prudence générale des acheteurs en fin d'année et les débats sur la politique commerciale régionale, mais aucun événement spécifique n'explique cette légère dérive à la baisse.",
     "data_facts": "",
     "heads": [
      {
@@ -13903,12 +13844,11 @@
     "i18n": {
      "fr": {
       "move": "En baisse de 2 % sur une semaine, passant d'environ 1 026 à 1 005 USD/t",
-      "en": "Le Brent a perdu 3,46 % à 90,65 $ le 23 décembre après que Trump a déclaré qu'aucune action militaire contre l'Iran n'était prévue et que les stocks américains ont augmenté ; le PET de février à Zhengzhou a cédé 1,77 % à 7 750 yuans/t le 24 décembre.",
+      "en": "Les contrats à terme chinois sur le PET bouteille ont reculé sur la semaine, surtout parce que le pétrole a chuté de 3,5 % le 23 décembre après que le président Trump a exclu une action immédiate contre l'Iran, puis a continué de baisser jusqu'au 30 décembre sur la hausse des stocks américains ; les attaques de pétroliers près d'Oman le 28 décembre ont limité la baisse.",
       "points": [
        "Le Brent a perdu 3,46 % à 90,65 $ le 23 décembre après que Trump a déclaré qu'aucune action militaire contre l'Iran n'était prévue et que les stocks américains ont augmenté ; le PET de février à Zhengzhou a cédé 1,77 % à 7 750 yuans/t le 24 décembre.",
        "Le Brent a clôturé en baisse de 0,7 % à 90,15 $ le 28 décembre, de 0,9 % à 89,37 $ le 29, puis a perdu 2,2 % à 87,43 $ le 30 après une hausse de 8,5 millions de barils des stocks américains.",
-       "Deux pétroliers ont été touchés près d'Oman le 28 décembre et l'Iran a refusé de négocier sans levée des sanctions ; le Brent a gagné 1,2 % à 91,21 $ tôt le 29 décembre et le PET de février a clôturé en hausse de 0,03 % à 7 672 yuans/t.",
-       "Les coûts des matières premières ont baissé sur la période : contrats PTA -1.3% et MEG -1.6% en Chine, soit environ 92 RMB de moins par tonne de PET (-1.4%)."
+       "Deux pétroliers ont été touchés près d'Oman le 28 décembre et l'Iran a refusé de négocier sans levée des sanctions ; le Brent a gagné 1,2 % à 91,21 $ tôt le 29 décembre et le PET de février a clôturé en hausse de 0,03 % à 7 672 yuans/t."
       ],
       "analysis": "Les prix ont légèrement dérivé à la baisse au cours de la semaine sans catalyseur de premier plan dans les titres fournis. Les acheteurs de résine ont globalement évalué les risques et maintenu des achats prudents à l'approche de la nouvelle année.",
       "context": [
@@ -13918,8 +13858,7 @@
       "hows": [
        "Le PET est fabriqué à partir de PTA et de MEG, tous deux issus du pétrole ; quand le brut baisse, les coûts des matières premières reculent et les prix du PET suivent.",
        "Chaque nouvelle baisse du brut réduit le coût du paraxylène, du PTA et du MEG, et les producteurs continuent de baisser leurs offres.",
-       "Les attaques contre le transport maritime dans le Golfe renchérissent le brut et les matières premières, ce qui a brièvement stoppé la baisse du PET.",
-       "Le PTA et le MEG représentent 85 à 90 % du coût du PET : les producteurs alignent leurs prix sur eux."
+       "Les attaques contre le transport maritime dans le Golfe renchérissent le brut et les matières premières, ce qui a brièvement stoppé la baisse du PET."
       ],
       "corr": "",
       "tags": [
@@ -13942,12 +13881,11 @@
      },
      "ar": {
       "move": "انخفض بنسبة 2% خلال أسبوع، متراجعاً من حوالي 1,026 إلى 1,005 دولار/طن",
-      "en": "هبط خام برنت 3.46% إلى 90.65 دولاراً في 23 ديسمبر بعد أن قال ترامب إنه لا توجد خطة لعمل عسكري ضد إيران وارتفعت مخزونات الخام الأمريكية، ثم تراجع عقد PET لشهر فبراير في تشنغتشو 1.77% إلى 7750 يواناً للطن في 24 ديسمبر.",
+      "en": "تراجعت العقود الآجلة الصينية لرقائق PET للعبوات خلال الأسبوع أساساً لأن النفط هبط 3.5% في 23 ديسمبر بعد أن استبعد الرئيس ترامب أي عمل فوري ضد إيران، ثم واصل التراجع حتى 30 ديسمبر مع ارتفاع المخزونات الأمريكية، فيما حدّت الهجمات على الناقلات قرب عُمان في 28 ديسمبر من التراجع.",
       "points": [
        "هبط خام برنت 3.46% إلى 90.65 دولاراً في 23 ديسمبر بعد أن قال ترامب إنه لا توجد خطة لعمل عسكري ضد إيران وارتفعت مخزونات الخام الأمريكية، ثم تراجع عقد PET لشهر فبراير في تشنغتشو 1.77% إلى 7750 يواناً للطن في 24 ديسمبر.",
        "أغلق برنت منخفضاً 0.7% عند 90.15 دولاراً في 28 ديسمبر، و0.9% عند 89.37 دولاراً في 29 ديسمبر، ثم خسر 2.2% إلى 87.43 دولاراً في 30 ديسمبر بعد زيادة المخزونات الأمريكية 8.5 مليون برميل.",
-       "تعرضت ناقلتان لهجوم قرب عُمان في 28 ديسمبر ورفضت إيران التفاوض دون رفع العقوبات، فارتفع برنت 1.2% إلى 91.21 دولاراً صباح 29 ديسمبر وأغلق عقد PET لشهر فبراير مرتفعاً 0.03% عند 7672 يواناً للطن.",
-       "انخفضت كلفة المواد الخام: عقود PTA -1.3% وMEG -1.6% في الصين، أي نحو 92 يوان للطن من PET (-1.4%)."
+       "تعرضت ناقلتان لهجوم قرب عُمان في 28 ديسمبر ورفضت إيران التفاوض دون رفع العقوبات، فارتفع برنت 1.2% إلى 91.21 دولاراً صباح 29 ديسمبر وأغلق عقد PET لشهر فبراير مرتفعاً 0.03% عند 7672 يواناً للطن."
       ],
       "analysis": "مالت الأسعار للتراجع بشكل طفيف خلال الأسبوع لعدم وجود محفزات أساسية في العناوين المقدمة. قام مشترو الراتنج عموماً بوزن المخاطر والحفاظ على حذر المشتريات متوجهين نحو العام الجديد.",
       "context": [
@@ -13957,8 +13895,7 @@
       "hows": [
        "يُصنع PET من حمض PTA وجلايكول MEG المشتقين من النفط، فعندما ينخفض الخام تنخفض تكلفة المواد الأولية وتتبعها أسعار رقائق العبوات.",
        "كل تراجع إضافي في الخام يخفض تكلفة البارازايلين وPTA وMEG، فيواصل المنتجون خفض عروضهم.",
-       "الهجمات على الملاحة في الخليج ترفع تكلفة الخام والمواد الأولية، مما أوقف مؤقتاً تراجع أسعار رقائق العبوات.",
-       "يمثل PTA وMEG نحو 85–90% من كلفة إنتاج PET، فيحرّك المنتجون أسعارهم معهما."
+       "الهجمات على الملاحة في الخليج ترفع تكلفة الخام والمواد الأولية، مما أوقف مؤقتاً تراجع أسعار رقائق العبوات."
       ],
       "corr": "",
       "tags": [
@@ -14149,11 +14086,10 @@
     },
     "desk": "2026-12-30T17:26:26Z",
     "unconfirmed": [],
-    "unexplained": false,
     "audit": {
-     "at": "2026-12-31T00:38:25.792Z",
+     "at": "2026-12-31T01:22:54.953Z",
      "mode": "rules",
-     "issues": 2
+     "issues": 0
     }
    }
   },
@@ -14191,14 +14127,14 @@
     ]
    ],
    "drivers": {
-    "at": "2026-12-31T00:30:02.628Z",
+    "at": "2026-12-31T01:13:57.928Z",
     "chg": -1.3157894736842104,
     "move": "Down 1.3% in the week to 23 December, from 1,140 to 1,125 USD/t",
-    "move_fr": "Stable sur la semaine à 1 125 USD/t, en baisse de 1,3 % sur la journée",
+    "move_fr": "En baisse de 1,32 % sur la semaine à 1 125 USD/t",
     "points": [
      {
       "dir": "down",
-      "w": 54,
+      "w": 75,
       "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned for now; US crude stocks rose 828,000 barrels and the dollar held near a 21-month high.",
       "how": "Cheaper crude cuts the cost of PTA and MEG, so Asian producers lower PET export offers to keep cargoes moving.",
       "src": [
@@ -14213,23 +14149,8 @@
       }
      },
      {
-      "dir": "down",
-      "w": 29,
-      "data": true,
-      "feed": true,
-      "src": [],
-      "text": "Feedstock costs fell over the week: PTA futures -1.3% and MEG futures -1.6% in China, taking about 92 RMB to the raw-material cost of a tonne of PET (-1.4%).",
-      "how": "PTA and MEG are about 85–90% of the cost of making PET, so producers move their bottle-grade offers with them; cheaper feedstock lets PET makers cut prices.",
-      "verify": {
-       "level": "data",
-       "by": [
-        "Zhengzhou & Dalian futures"
-       ]
-      }
-     },
-     {
       "dir": "up",
-      "w": 18,
+      "w": 25,
       "text": "Iran said four tankers caught fire in the Strait of Hormuz on 16 December, sending PX, PTA, MEG and PET futures limit-up on 17 December; attacks then spread to Fujairah, Basra and the Red Sea.",
       "how": "Attacks on Gulf export routes raise crude and feedstock costs, which limited the fall in Asian PET export offers.",
       "src": [
@@ -14270,32 +14191,26 @@
       ],
       "text": "L'Iran a indiqué que quatre pétroliers avaient pris feu dans le détroit d'Ormuz le 16 décembre, ce qui a porté les contrats PX, PTA, MEG et PET à la hausse maximale autorisée le 17 décembre ; les attaques se sont ensuite étendues à Fujaïrah, Bassorah et la mer Rouge.",
       "how": "Les attaques sur les routes d'exportation du Golfe renchérissent le brut et les matières premières, ce qui a limité la baisse des offres asiatiques de PET."
-     },
-     {
-      "dir": "down",
-      "w": 40,
-      "data": true,
-      "src": [],
-      "text": "Les coûts des matières premières ont baissé sur la période : contrats PTA -1.3% et MEG -1.6% en Chine, soit environ 92 RMB de moins par tonne de PET (-1.4%).",
-      "how": "Le PTA et le MEG représentent 85 à 90 % du coût du PET : les producteurs alignent leurs prix sur eux."
      }
     ],
-    "en": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned for now; US crude stocks rose 828,000 barrels and the dollar held near a 21-month high.",
-    "fr": "Le Brent a perdu 3,46 % à 90,65 $ le 23 décembre après que Trump a déclaré qu'aucune action militaire contre l'Iran n'était prévue pour l'instant ; les stocks américains ont augmenté de 828 000 barils et le dollar est resté proche d'un plus haut de 21 mois.",
+    "en": "Far East Asian PET export prices slipped in the week to 23 December mainly because crude fell 3.5% on 23 December after Trump ruled out immediate action on Iran, cutting feedstock costs, though Gulf tanker attacks limited the drop.",
+    "fr": "Les prix à l'export du PET en Extrême-Orient ont reculé sur la semaine au 23 décembre, surtout parce que le brut a chuté de 3,5 % le 23 décembre après que Trump a exclu une action immédiate contre l'Iran, ce qui a allégé le coût des matières premières ; les attaques de pétroliers dans le Golfe ont limité la baisse.",
     "tags": [
-     "fob asia",
-     "pet export"
+     "PET",
+     "FOB Asia",
+     "Pricing"
     ],
     "tags_fr": [
-     "fob asie",
-     "exportation PET"
+     "PET",
+     "FAB Asie",
+     "Tarification"
     ],
     "corr": "",
     "corr_fr": "",
     "corr_src": [],
     "corr_data": [],
-    "analysis": "Far East Asia FOB benchmark prices held flat over the weekly assessment period before correcting slightly, with no specific fresh news item cited.",
-    "analysis_fr": "Les prix de référence FAB Extrême-Orient se sont maintenus sur la période hebdomadaire avant de se corriger légèrement, sans actualité fraîche spécifique citée.",
+    "analysis": "Far East Asia FOB PET prices settled down 1.32% at 1,125 USD/t. Since no specific operational or macroeconomic driver is reported in the current source batch, this change reflects standard regional pricing adjustments.",
+    "analysis_fr": "Les prix CAF du PET en Extrême-Orient ont baissé de 1,32 % à 1 125 USD/t. Aucun facteur opérationnel ou macroéconomique spécifique n'étant signalé dans lot de sources actuel, cette variation reflète des ajustements de prix régionaux standard.",
     "data_facts": "",
     "heads": [
      {
@@ -14381,6 +14296,51 @@
      }
     ],
     "srcv": 6,
+    "i18n": {
+     "fr": {
+      "points": [
+       "Le Brent a perdu 3,46 % à 90,65 $ le 23 décembre après que Trump a déclaré qu'aucune action militaire contre l'Iran n'était prévue pour l'instant ; les stocks américains ont augmenté de 828 000 barils et le dollar est resté proche d'un plus haut de 21 mois.",
+       "L'Iran a indiqué que quatre pétroliers avaient pris feu dans le détroit d'Ormuz le 16 décembre, ce qui a porté les contrats PX, PTA, MEG et PET à la hausse maximale autorisée le 17 décembre ; les attaques se sont ensuite étendues à Fujaïrah, Bassorah et la mer Rouge."
+      ],
+      "hows": [
+       "Un brut moins cher réduit le coût du PTA et du MEG ; les producteurs asiatiques baissent donc leurs offres de PET à l'export pour écouler leurs cargaisons.",
+       "Les attaques sur les routes d'exportation du Golfe renchérissent le brut et les matières premières, ce qui a limité la baisse des offres asiatiques de PET."
+      ],
+      "en": "Les prix à l'export du PET en Extrême-Orient ont reculé sur la semaine au 23 décembre, surtout parce que le brut a chuté de 3,5 % le 23 décembre après que Trump a exclu une action immédiate contre l'Iran, ce qui a allégé le coût des matières premières ; les attaques de pétroliers dans le Golfe ont limité la baisse."
+     },
+     "ar": {
+      "points": [
+       "هبط برنت 3.46% إلى 90.65 دولاراً في 23 ديسمبر بعد أن قال ترامب إنه لا توجد خطة حالية لعمل عسكري ضد إيران، وارتفعت مخزونات الخام الأمريكية 828 ألف برميل وبقي الدولار قرب أعلى مستوى في 21 شهراً.",
+       "قالت إيران إن أربع ناقلات اشتعلت فيها النيران في مضيق هرمز في 16 ديسمبر، فبلغت العقود الآجلة لـPX وPTA وMEG وPET الحد الأعلى للارتفاع في 17 ديسمبر، ثم امتدت الهجمات إلى الفجيرة والبصرة والبحر الأحمر."
+      ],
+      "hows": [
+       "رخص الخام يخفض تكلفة PTA وMEG، فيخفض المنتجون الآسيويون عروض تصدير PET لتصريف شحناتهم.",
+       "الهجمات على طرق التصدير في الخليج ترفع تكلفة الخام والمواد الأولية، مما حدّ من تراجع عروض تصدير PET الآسيوية."
+      ],
+      "en": "تراجعت أسعار تصدير PET في الشرق الأقصى في الأسبوع المنتهي في 23 ديسمبر أساساً لأن الخام هبط 3.5% في 23 ديسمبر بعد أن استبعد ترامب أي عمل فوري ضد إيران، مما خفّض تكلفة المواد الأولية، بينما حدّت الهجمات على الناقلات في الخليج من التراجع.",
+      "context": [
+       "بعد هذه التحركات، انخفض برنت بأكثر من 2% ليسجل 87.43 دولاراً في 30 ديسمبر على خلفية بناء مخزونات الخام الأمريكي بمقدار 8.5 مليون برميل؛ وأغلق عقد فبراير لـ PET في تشنغتشو منخفضاً بنسبة 0.05% عند 7,658 يوان/طن.",
+       "ذكرت وكالة إيسيس (ICIS) أن تكلفة الشحن من الصين إلى جبل علي بلغت 400–500 دولار/طن في نوفمبر وديسمبر مع فترة عبور لا تقل عن شهرين؛ حيث يؤدي تعطل الملاحة في الخليج والبحر الأحمر إلى بقاء التكاليف الواصلة لبوليمرات التيرثالات (PET) الآسيوية مرتفعة خارج آسيا."
+      ],
+      "tags": [
+       "فوب آسيا",
+       "تصدير الحيوانات الأليفة",
+       "التسعير"
+      ],
+      "watch": [
+       "تكافؤ الصادرات الآسيوية وأسعار الشحن",
+       "سحب الطلب الأمريكي",
+       "أسعار الراتنجات الأمريكية/الأوروبية المنافسة"
+      ],
+      "move": "بانخفاض قدره 1.3% في الأسبوع المنتهي في 23 ديسمبر، من 1,140 إلى 1,125 USD/t",
+      "analysis": "ظلت الأسعار القياسية لشرق آسيا FOB ثابتة خلال فترة التقييم الأسبوعية قبل أن تصحح قليلاً، مع عدم ذكر أي أخبار جديدة محددة.",
+      "short_why": "عوضت الأسواق الضعيفة خلال العطلات وأسعار FOB الثابتة الانخفاضات الأخيرة في المنبع.",
+      "medium_why": "إن انخفاض تكاليف المواد الخام في آسيا سوف يؤدي في النهاية إلى انخفاض عروض التصدير على ظهر السفينة (FOB).",
+      "reco_procurement": "تأمين الشحنات الأساسية فقط؛ تأجيل الطلبات الكبيرة للتسليم في وقت متأخر من الربع الأول.",
+      "reco_finance": "تأكد من أن سيولة الدولار الأمريكي تتوافق مع جداول الاستيراد القادمة نظرًا لقوة الدولار."
+     }
+    },
+    "carried_at": "2026-12-31T00:30:02.628Z",
     "outlook": {
      "short": {
       "dir": "sideways",
@@ -14407,59 +14367,12 @@
      },
      "at": "2026-12-31T00:11:32.124Z"
     },
-    "i18n": {
-     "fr": {
-      "points": [
-       "Le Brent a perdu 3,46 % à 90,65 $ le 23 décembre après que Trump a déclaré qu'aucune action militaire contre l'Iran n'était prévue pour l'instant ; les stocks américains ont augmenté de 828 000 barils et le dollar est resté proche d'un plus haut de 21 mois.",
-       "L'Iran a indiqué que quatre pétroliers avaient pris feu dans le détroit d'Ormuz le 16 décembre, ce qui a porté les contrats PX, PTA, MEG et PET à la hausse maximale autorisée le 17 décembre ; les attaques se sont ensuite étendues à Fujaïrah, Bassorah et la mer Rouge.",
-       "Les coûts des matières premières ont baissé sur la période : contrats PTA -1.3% et MEG -1.6% en Chine, soit environ 92 RMB de moins par tonne de PET (-1.4%)."
-      ],
-      "hows": [
-       "Un brut moins cher réduit le coût du PTA et du MEG ; les producteurs asiatiques baissent donc leurs offres de PET à l'export pour écouler leurs cargaisons.",
-       "Les attaques sur les routes d'exportation du Golfe renchérissent le brut et les matières premières, ce qui a limité la baisse des offres asiatiques de PET.",
-       "Le PTA et le MEG représentent 85 à 90 % du coût du PET : les producteurs alignent leurs prix sur eux."
-      ],
-      "en": "Le Brent a perdu 3,46 % à 90,65 $ le 23 décembre après que Trump a déclaré qu'aucune action militaire contre l'Iran n'était prévue pour l'instant ; les stocks américains ont augmenté de 828 000 barils et le dollar est resté proche d'un plus haut de 21 mois."
-     },
-     "ar": {
-      "points": [
-       "هبط برنت 3.46% إلى 90.65 دولاراً في 23 ديسمبر بعد أن قال ترامب إنه لا توجد خطة حالية لعمل عسكري ضد إيران، وارتفعت مخزونات الخام الأمريكية 828 ألف برميل وبقي الدولار قرب أعلى مستوى في 21 شهراً.",
-       "قالت إيران إن أربع ناقلات اشتعلت فيها النيران في مضيق هرمز في 16 ديسمبر، فبلغت العقود الآجلة لـPX وPTA وMEG وPET الحد الأعلى للارتفاع في 17 ديسمبر، ثم امتدت الهجمات إلى الفجيرة والبصرة والبحر الأحمر.",
-       "انخفضت كلفة المواد الخام: عقود PTA -1.3% وMEG -1.6% في الصين، أي نحو 92 يوان للطن من PET (-1.4%)."
-      ],
-      "hows": [
-       "رخص الخام يخفض تكلفة PTA وMEG، فيخفض المنتجون الآسيويون عروض تصدير PET لتصريف شحناتهم.",
-       "الهجمات على طرق التصدير في الخليج ترفع تكلفة الخام والمواد الأولية، مما حدّ من تراجع عروض تصدير PET الآسيوية.",
-       "يمثل PTA وMEG نحو 85–90% من كلفة إنتاج PET، فيحرّك المنتجون أسعارهم معهما."
-      ],
-      "en": "هبط برنت 3.46% إلى 90.65 دولاراً في 23 ديسمبر بعد أن قال ترامب إنه لا توجد خطة حالية لعمل عسكري ضد إيران، وارتفعت مخزونات الخام الأمريكية 828 ألف برميل وبقي الدولار قرب أعلى مستوى في 21 شهراً.",
-      "context": [
-       "بعد هذه التحركات، انخفض برنت بأكثر من 2% ليسجل 87.43 دولاراً في 30 ديسمبر على خلفية بناء مخزونات الخام الأمريكي بمقدار 8.5 مليون برميل؛ وأغلق عقد فبراير لـ PET في تشنغتشو منخفضاً بنسبة 0.05% عند 7,658 يوان/طن.",
-       "ذكرت وكالة إيسيس (ICIS) أن تكلفة الشحن من الصين إلى جبل علي بلغت 400–500 دولار/طن في نوفمبر وديسمبر مع فترة عبور لا تقل عن شهرين؛ حيث يؤدي تعطل الملاحة في الخليج والبحر الأحمر إلى بقاء التكاليف الواصلة لبوليمرات التيرثالات (PET) الآسيوية مرتفعة خارج آسيا."
-      ],
-      "tags": [
-       "فوب آسيا",
-       "تصدير الحيوانات الأليفة"
-      ],
-      "watch": [
-       "تكافؤ الصادرات الآسيوية وأسعار الشحن",
-       "سحب الطلب الأمريكي"
-      ],
-      "move": "بانخفاض قدره 1.3% في الأسبوع المنتهي في 23 ديسمبر، من 1,140 إلى 1,125 USD/t",
-      "analysis": "ظلت الأسعار القياسية لشرق آسيا FOB ثابتة خلال فترة التقييم الأسبوعية قبل أن تصحح قليلاً، مع عدم ذكر أي أخبار جديدة محددة.",
-      "short_why": "عوضت الأسواق الضعيفة خلال العطلات وأسعار FOB الثابتة الانخفاضات الأخيرة في المنبع.",
-      "medium_why": "إن انخفاض تكاليف المواد الخام في آسيا سوف يؤدي في النهاية إلى انخفاض عروض التصدير على ظهر السفينة (FOB).",
-      "reco_procurement": "تأمين الشحنات الأساسية فقط؛ تأجيل الطلبات الكبيرة للتسليم في وقت متأخر من الربع الأول.",
-      "reco_finance": "تأكد من أن سيولة الدولار الأمريكي تتوافق مع جداول الاستيراد القادمة نظرًا لقوة الدولار."
-     }
-    },
     "desk": "2026-12-30T17:26:26Z",
     "unconfirmed": [],
-    "unexplained": false,
     "audit": {
-     "at": "2026-12-31T00:38:25.792Z",
+     "at": "2026-12-31T01:22:54.953Z",
      "mode": "rules",
-     "issues": 2
+     "issues": 0
     }
    }
   },
@@ -14470,12 +14383,12 @@
    "unit": "USD/t · weekly",
    "dp": 0,
    "cost": 1,
-   "value": 1462.9491305351257,
-   "prev": 1462.9491305351257,
+   "value": 1462.6391959190369,
+   "prev": 1462.6391959190369,
    "change_pct": 0,
    "date": "2026-12-23",
-   "low": 1457.6485902071,
-   "high": 1468.2496708631516,
+   "low": 1457.3397785425186,
+   "high": 1467.9386132955551,
    "series": [],
    "source": "Chemportal weekly polymer report",
    "url": "https://www.chemportal.com.tr/markets/polymers.html",
@@ -14493,7 +14406,7 @@
     ],
     [
      "2026-12-23",
-     1463.1042623519897
+     1462.6391959190369
     ]
    ],
    "drivers": {
@@ -14730,7 +14643,7 @@
        "رخص الخام يخفض تكلفة المواد الأولية، وقوة الدولار تعني أن طن PET الأوروبي المسعّر باليورو يساوي دولارات أقل.",
        "ارتفاع الخام والشحن ومخاطر الملاحة يجعل واردات PET من آسيا والشرق الأوسط أغلى، مما يدعم الأسعار الأوروبية."
       ],
-      "en": "استقرت أسعار PET في شمال غرب أوروبا لأن هبوط الخام 3.5% في 23 ديسمبر وقوة الدولار قابلتهما الهجمات على الملاحة في الخليج وارتفاع أجور الشحن بين آسيا وأوروبا التي تجعل الواردات أغلى.",
+      "en": "ظلت الأسعار ثابتة مع عدم وجود محفزات فورية تحرك السوق في العناوين الرئيسية الحالية. يجب على المشترين مراقبة قرارات الاتحاد الأوروبي الوقائية القادمة بشأن واردات PET ونقص العرض الإقليمي.",
       "context": [
        "بعد هذه التحركات، انخفض برنت بأكثر من 2% ليسجل 87.43 دولاراً في 30 ديسمبر على خلفية بناء مخزونات الخام الأمريكي بمقدار 8.5 مليون برميل؛ وأغلق عقد فبراير لـ PET في تشنغتشو منخفضاً بنسبة 0.05% عند 7,658 يوان/طن.",
        "فتح الاتحاد الأوروبي تحقيقاً وقائياً في 6 نوفمبر بشأن واردات PET وrPET وPTA وMEG؛ وتقول PET Europe إن التدابير المؤقتة قد تصدر حوالي نهاية الربع الأول من عام 2027، إضافة إلى رسوم مكافحة الإغراق بنسبة 6.6–24.2% على مادة PET الصينية.",
@@ -14755,12 +14668,12 @@
     },
     "desk": "2026-12-30T17:26:26Z",
     "unconfirmed": [],
-    "analyst": true,
     "audit": {
-     "at": "2026-12-31T00:38:25.792Z",
+     "at": "2026-12-31T01:22:54.953Z",
      "mode": "rules",
      "issues": 1
-    }
+    },
+    "analyst": true
    }
   },
   {
@@ -14770,9 +14683,9 @@
    "unit": "USD/t",
    "dp": 0,
    "cost": 1,
-   "value": 793.0178073867387,
-   "prev": 783.9729883826632,
-   "change_pct": 1.153715643026798,
+   "value": 784.4921609988245,
+   "prev": 777.8931354184172,
+   "change_pct": 0.8483203257550143,
    "date": "2026-12-31",
    "series": [
     [
@@ -14861,7 +14774,7 @@
     ],
     [
      "2026-12-31",
-     793
+     784.5
     ]
    ],
    "long": [
@@ -15903,24 +15816,24 @@
     ],
     [
      "2026-12-31",
-     793
+     784.5
     ]
    ],
    "hist": {
-    "w1": 0.6,
-    "m1": 0.3,
-    "m3": -1.6,
-    "m6": 3.2,
-    "y1": 6.8,
-    "hi52": 849.7,
-    "lo52": 739.5,
+    "w1": 0.3,
+    "m1": 0,
+    "m3": -1.9,
+    "m6": 2.9,
+    "y1": 6.4,
+    "hi52": 843.1,
+    "lo52": 733.8,
     "hi52_date": "2023-09-15",
     "lo52_date": "2023-12-14",
-    "ma20": 790.87,
-    "ma50": 786.698,
-    "ma200": 784.216,
-    "vol_ann": 10.9,
-    "y2": -33.1,
+    "ma20": 784.62,
+    "ma50": 780.554,
+    "ma200": 778.128,
+    "vol_ann": 10.7,
+    "y2": -33.3,
     "since": "2006-12-19",
     "hi3m": 804.6,
     "hi3m_date": "2024-07-03",
@@ -15928,244 +15841,129 @@
     "lo3m_date": "2024-05-14"
    },
    "local": {
-    "value": 5962,
+    "value": 5944,
     "unit": "RMB/t",
     "prev": 5894
    },
    "source": "Zhengzhou Commodity Exchange via Sina Finance",
    "url": "https://finance.sina.com.cn/futures/quotes/TA0.shtml",
    "drivers": {
-    "at": "2026-12-31T00:29:13.387Z",
-    "chg": -0.8143875127248013,
-    "move": "Down 1.0% in a month, from about 790 to 782 USD/t",
-    "move_fr": "En baisse de 3,6 % sur 3 mois, de ~800 à 772 USD/t, en recul de 0,8 % sur la journée",
-    "points": [
-     {
-      "dir": "down",
-      "w": 45,
-      "text": "Brent fell to $83.52, a four-month low, on 15 December as traders expected a 2027 supply surplus and weaker energy demand, with the dollar near a 21-month high.",
-      "how": "PTA is made from paraxylene, refined from crude; cheaper crude lowers PTA's production cost and futures follow.",
-      "src": [
-       1
-      ],
-      "desk": true,
-      "verify": {
-       "level": "tier1",
-       "by": [
-        "Reuters"
-       ]
-      }
-     },
-     {
-      "dir": "down",
-      "w": 25,
-      "text": "Brent fell 3.46% on 23 December after Trump ruled out immediate action against Iran, and lost another 2.2% to $87.43 on 30 December after an 8.5-million-barrel US crude stock build.",
-      "how": "Each drop in crude cuts the cost of paraxylene, PTA's feedstock, so PTA sellers lower prices.",
-      "src": [
-       3,
-       2
-      ],
-      "desk": true,
-      "verify": {
-       "level": "tier1",
-       "by": [
-        "Reuters"
-       ]
-      }
-     },
-     {
-      "dir": "up",
-      "w": 30,
-      "text": "Four tankers burned in Hormuz on 16 December, sending PTA futures limit-up on 17 December; two more were hit near Oman on 28 December and March PTA rose 0.51% to 5,930 yuan/t.",
-      "how": "Attacks on Gulf shipping raise crude and paraxylene costs, which pushed PTA back up and limited the monthly fall.",
-      "src": [
-       6,
-       7,
-       4,
-       5
-      ],
-      "desk": true,
-      "verify": {
-       "level": "tier1",
-       "by": [
-        "Reuters"
-       ]
-      }
-     }
-    ],
-    "points_fr": [
-     {
-      "dir": "down",
-      "w": 45,
-      "src": [
-       1
-      ],
-      "text": "Le Brent est tombé à 83,52 $, un plus bas de quatre mois, le 15 décembre, le marché anticipant un excédent d'offre en 2027 et une demande d'énergie plus faible, avec un dollar proche d'un plus haut de 21 mois.",
-      "how": "Le PTA est fabriqué à partir de paraxylène, issu du raffinage du brut ; un brut moins cher réduit son coût de production et les contrats suivent."
-     },
-     {
-      "dir": "down",
-      "w": 25,
-      "src": [
-       2,
-       3
-      ],
-      "text": "Le Brent a perdu 3,46 % le 23 décembre après que Trump a exclu une action immédiate contre l'Iran, puis encore 2,2 % à 87,43 $ le 30 décembre après une hausse de 8,5 millions de barils des stocks américains.",
-      "how": "Chaque baisse du brut réduit le coût du paraxylène, matière première du PTA, et les vendeurs de PTA baissent leurs prix."
-     },
-     {
-      "dir": "up",
-      "w": 30,
-      "src": [
-       4,
-       5,
-       6,
-       7
-      ],
-      "text": "Quatre pétroliers ont brûlé à Ormuz le 16 décembre, portant les contrats PTA à la hausse maximale le 17 ; deux autres ont été touchés près d'Oman le 28 décembre et le PTA de mars a gagné 0,51 % à 5 930 yuans/t.",
-      "how": "Les attaques contre le transport maritime du Golfe renchérissent le brut et le paraxylène, ce qui a fait remonter le PTA et limité sa baisse mensuelle."
-     }
-    ],
-    "en": "PTA futures slipped about 1% over the month mainly because crude fell to a four-month low on 15 December on 2027 surplus forecasts and dropped again from 23 December, while Gulf tanker attacks lifted prices in between.",
-    "fr": "Les contrats à terme sur le PTA ont perdu environ 1 % sur le mois, surtout parce que le brut est tombé à un plus bas de quatre mois le 15 décembre sur les prévisions d'excédent pour 2027 et a de nouveau reculé à partir du 23 décembre ; les attaques de pétroliers dans le Golfe ont soutenu les prix entre-temps.",
+    "at": "2026-12-31T01:13:57.928Z",
+    "chg": 0.8483203257550143,
+    "move": "Up 0.85% today to 784 USD/t",
+    "move_fr": "En hausse de 0,85 % aujourd'hui à 784 USD/t",
+    "points": [],
+    "points_fr": [],
+    "en": "Prices have remained flat over the month around 784 USD/t with little intraday volatility. Without fresh fundamental catalysts in today's headlines, the minor daily increase reflects routine futures market noise.",
+    "fr": "Les prix sont restés stables sur le mois autour de 784 USD/t avec peu de volatilité intrajournalière. En l'absence de nouveaux catalyseurs fondamentaux dans les titres d'aujourd'hui, la légère hausse quotidienne reflète le bruit habituel du marché à terme.",
     "tags": [
-     "PET feedstock",
-     "China futures",
-     "Capacity"
+     "PTA",
+     "China",
+     "Stable"
     ],
     "tags_fr": [
-     "matière première",
-     "contrats futurs chine"
+     "PTA",
+     "Chine",
+     "Stable"
     ],
     "corr": "",
     "corr_fr": "",
     "corr_src": [],
     "corr_data": [],
-    "analysis": "Prices drifted lower over the past three months amidst steady supply margins, though day-to-day moves lack explicit direct news triggers in the current headline feed.",
-    "analysis_fr": "Les prix ont légèrement baissé au cours des trois derniers mois dans un contexte de marges deoffre stables, bien que les variations quotidiennes manquent de catalyseurs d'actualité directs dans les sources.",
+    "analysis": "Prices have remained flat over the month around 784 USD/t with little intraday volatility. Without fresh fundamental catalysts in today's headlines, the minor daily increase reflects routine futures market noise.",
+    "analysis_fr": "Les prix sont restés stables sur le mois autour de 784 USD/t avec peu de volatilité intrajournalière. En l'absence de nouveaux catalyseurs fondamentaux dans les titres d'aujourd'hui, la légère hausse quotidienne reflète le bruit habituel du marché à terme.",
     "data_facts": "",
     "heads": [
      {
-      "title": "Oil prices fall to four-month low as demand worries outweigh threats",
+      "title": "Purified terephthalic acid prices, analytics and forecasts",
+      "source": "ICIS",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNOVFlaTkxU3RrQ3N4RDkweHF0VWpBMzUwOHhEZUp2VkJ6MFU0MUFHcWJuZHlIN1BRN3VqUC01Wm9qS0kxWDhWRjh4NEdqYlR5bkh1MVVDR2xIUnQxdkhkaXQ5dEFERUJBVkxxWVg5bzlnN0Zmc0tSUFpuN2VDdU5vZkV0SVU?oc=5",
+      "date": "2021-12-07T06:22:58.000Z"
+     },
+     {
+      "title": "Chinese Funds Favor Petchems Over Metals as War Roils Futures",
+      "source": "Bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPM1JoMEFzR3J4anF4aFNleHlIcVo3UVY4OVYyOWRGMHZRcldrTWhGcTVyTlI5b0hlb2s2NWZXWlFpZTRma0ZWZGNabkRjYmRNY2JuRUZERDJoc21CNkNHNXBwYzBhcV9Wd1JLaktnSXY4ZWx1YXRwMmRTS3c2UTJCS045b1ZQUVVWdUZ3ZUZGaFpFd2Z1cjZ0VHFrRFUtbzhvcURKSFFFbEo0SmU0Vmk5TUZ3?oc=5",
+      "date": "2026-03-18T07:00:00.000Z"
+     },
+     {
+      "title": "China PTA supply to continue growing on good margins despite weak prices",
+      "source": "ICIS",
+      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNUTdsVW5wLXVrazhyeFU1SXYtR0ZQOWQxaW95YUMwYjJlWEFPZkV5ME9BVEYyRGZab3BJNnFWemctTXE0Zl9KVGdaX1NnMjVmT3pPTklROVZGRmprVnVxRVpXSV9FdTduVjdDRk5xVkJQdDJhTWc5aVJWS3hhRF9ORFVWZk9ETENRTVE4WVJyN2hYQVViejJuMWZmVzBHdmFia1Zwc25MNjliRFNkVFBUZE9GdFdfaUhvVThmX2VRYmxCSHdCUmhIbFlia2JxejdnQ0E?oc=5",
+      "date": "2020-04-24T07:00:00.000Z"
+     },
+     {
+      "title": "China to allow foreign investors to invest in domestic PTA futures",
       "source": "Reuters",
-      "url": "https://live.euronext.com/en/financial-news/oil-prices-fall-four-month-low-demand-worries-outweigh-threats",
-      "date": "2026-12-15T00:00:00Z"
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPaVYtOW80ZHQ4YmVieHl1UlQxQW5zMHlrdmxadGxZZjZWZDZscmtTVHJoS0hNc2R6VzhERWx0eVhMYm5MZEZfUzVqUHhCVW5hel9pX3pIQTZkOHNRak84X2puN0hRVWZKdGNOeEQxdHNlaXVMeFg5VWhHX3NXM3UtZkZnLUpVZVBOT2JmR3V5dHdWcW9BUnNoSWZfOHNuQWhURUJpeDVoYlNEUXU0YUJuSVV6OA?oc=5",
+      "date": "2018-09-21T07:00:00.000Z"
      },
      {
-      "title": "Oil prices settle 3% lower after Trump rules out immediate military action against Iran",
+      "title": "ZCE mulls more polyester products futures in 2020",
+      "source": "Argus Media",
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQRXVnYlQ1bkFNZWZYRjdNbTdiTzFWNDMwYWlpVUxLSmhwNmJ2WUFJREs2VzNxT01vNnhmajdZbzI2R0d5VnkxQUJ4ZjBkVHdHMFR3Rml3S0NwUGliSElzdkFUdXd3RmF2REtjdVJpV2FKajVVWkhadVM2OUxOdFlwMktyWFF3R3VHYkJUQ053MHVSUlA3WTR1bXNoRm4wZk9oNDdsQ1QtVG5yc2I4MnhSVVFRNTNidFJQcTczRUEyUVpKdw?oc=5",
+      "date": "2019-09-09T07:00:00.000Z"
+     },
+     {
+      "title": "China aims to tackle over-capacity in some plastic and fibre petrochemicals",
       "source": "Reuters",
-      "url": "https://www.investing.com/news/commodities-news/oil-prices-fall-slightly-after-trump-says-no-iran-attack-plan-5101838",
-      "date": "2026-12-23T00:00:00Z"
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOWkxWMzRMLUpGNjZYMzUtTTJ4MThvT19HQ2MyRjBVSjZKNjhXMlFzNjBUWlFYcjAtOUJoOTlQc1ZwQk4tUS11bzllcWFGcUZvdkpWOEFwMUtFYTlMcHlzQUZZSGFwVlk5RE5tV05lLS0xWTQ5RGVCVnpuRXJJVjd1bWMyN2lyTFBKNzNlWDRNcU80Qk54YVhUSjZ0NVM4NC1GeXhaTjJwYThrUTctT19PUm5vZ3VLTVpjME00Tw?oc=5",
+      "date": "2025-10-27T07:00:00.000Z"
      },
      {
-      "title": "Oil falls more than 2% on rising US inventories",
-      "source": "Reuters",
-      "url": "https://live.euronext.com/en/financial-news/oil-falls-more-2-rising-us-inventories",
-      "date": "2026-12-30T00:00:00Z"
+      "title": "India PET weekly: Producer price hikes lift market sentiment; spot prices remain largely stable",
+      "source": "BigMint",
+      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNRnhYbFRfLVVqcDNIRExXUjBpSnVYZklScnd4cEREVk9Wdjg1bDBMMFVfbndQOS1jV0c4WmFPOWtnNzdPbVhna1NDTmllTGc5Z0ZVanpBc09HVVgxd3RIZG5BZVBSYk9MbWwxYl9kZDBnUlR0VGg2Sk4zRDFUQ1VEYXNSMk5Xa2o2azV2UGNGVVdZRFg4UUhCdkVnYTZqcHBsaGZKaXFrQU5jcXNfRUdGak03Q01BTV9MaTN1WjJmLTd5OTRFNF9XU01UZnUya2xhOEdKUHNR?oc=5",
+      "date": "2026-12-26T09:14:47.000Z"
      },
      {
-      "title": "Oil prices settle up 4% as Middle East tanker attacks fan supply concerns",
-      "source": "Reuters",
-      "url": "https://au.investing.com/news/commodities-news/oil-prices-rise-as-middle-east-tanker-attacks-revive-supply-concerns-4839656",
-      "date": "2026-12-17T00:00:00Z"
+      "title": "| India's polyester feedstock prices rise; Chinese market eases",
+      "source": "Fibre2Fashion",
+      "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNS0Q4V0VMWkMzUzlqdDZNbUhrdUg5MGwxVHh5NWc5WEJxLU5LNVRBVDRORjRXa3F6SktiVEx1RzVveExMWEFVVVNUR2ZvbXRUYk5SRXZlTFNOWi10bGVCZkExa3lTYmtfLUQwMTl4elFqdllQamg3MW1JT3RyRWgydklGR2x2Ty1sMW90N3lnQnJHYWk4YmJUbTJxM0FYemRwcDFBNzBWQWc3RDlhaElTNkdaYUtwMWVHMmxJOG9CTUwyYTZQNEpqdDY4R2IzZmNYMGFFMFJNS3h1c0VfUUE?oc=5",
+      "date": "2026-12-28T09:19:18.000Z"
      },
      {
-      "title": "Polyester futures hit limit-up as crude oil shock ripples through China's chemical chain",
-      "source": "CCFGroup",
-      "url": "https://www.ccfgroup.com/newscenter/newsview.php?Class_ID=D00000&Info_ID=2026121730113",
-      "date": "2026-12-17T00:00:00Z"
+      "title": "| Why are polyester yarn prices mixed despite rising feedstock costs?",
+      "source": "Fibre2Fashion",
+      "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQRkFxYXlJelV5SWxud080REtXR3M0a19qZGFVU1g0d0xBS2ZNVGczXzlXOElob1NVNS1paE9ZS3lHaHlYdGJHYnlzMi1jQmVxbXcwS3lSdVFJYXhTRTNGX084STFZajZZSnhieUxtNlN0cDdCVHdKNXZsMkJZMV9VY0Z0ZmszX3ZlemYxdkh4b1MyQkJudkFUTFY2WnlVWlZzbk5sX1pvdjdIVlhzOHBMUEp3TV93UklvSTM2SThNR2JfeFh5UXBKT01oODByQU9mdGFBVDVHY1ZHVWc5NE1pTFRFOGxZbFE?oc=5",
+      "date": "2026-12-03T08:00:00.000Z"
      },
      {
-      "title": "Oil prices rise as Hormuz tanker attacks revive supply concern",
-      "source": "Reuters",
-      "url": "https://www.businessday.co.za/markets/2026-12-29-oil-prices-rise-as-hormuz-tanker-attacks-revive-supply-concern/",
-      "date": "2026-12-29T00:00:00Z"
+      "title": "Hormuz disruption increases pressure on global synthetic fiber supply chains",
+      "source": "Textile Today",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNMXpKM29FSE0wcThWNlpRbDdZWnFhY2pwSkNkRTVfX3NtWFBQajBGWGwzd0RjbTExQmpXbXJreThhSDFSWGtVOTVkWmduX0RKNFU0dFhTdVVxZXloZko5dWxJeE5hRk93RzQyVVNjZ1FpcVgzZUJZbkxtTC1GMy02MmsycFVEZ1lrdVFfeFFuYjlOMnlhZzZKRnJDN0pPcEQ5VEt1MUdFMmxMbE9C?oc=5",
+      "date": "2026-12-07T08:00:00.000Z"
      },
      {
-      "title": "ZCE PTA futures contract for March closes 0.51% higher",
-      "source": "CCFGroup",
-      "url": "https://www.ccfgroup.com/newscenter/newsview.php?Class_ID=500000&Info_ID=2026122930081",
-      "date": "2026-12-29T00:00:00Z"
+      "title": "| India's polyester feedstock prices fall as Chinese market weakens",
+      "source": "Fibre2Fashion",
+      "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPdy1MOHRZbnJmc1ZzWk0yVmFJbDdRb2txOXlsNzNWZGl5NWtCMm9FUXU3Y0FBc3FRcTdPYWR1aGR0TTkyWEdXS2U0U2p6Y0hZMnpLZU50a2VfNkJyQ2RKTjllZW9BMHdRS0lGaUZUSTZjcUtxOXU2ang5VTViSjhtUmRPNFU1SXFDZTEwZjFKRnM3MkQyWHcwMTRWZ2JielFXT1FGWGIyRFFaWkNPM1JUcl9TS1NGTnNRNTVBUHd4SWE4OGlGcjZFUnVwT0tvOGtBZjh6U1UySm9pSEpHSkNCQkF6bWk?oc=5",
+      "date": "2026-12-14T08:00:00.000Z"
+     },
+     {
+      "title": "Most Traded Commodities in the World 2027: Top Futures by Volume",
+      "source": "EBC Financial Group",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQMl9qVXgyOTlYVWxJRG9pV0tfQW9DeENlUldSLTVONjJkc3dzb3Y2c2YxWjhubHllRHZZd3d6QTRCLW9iZUxsQjktQUxnYUFCZ0x3aEJENUp0ZnRvS3NXRmhvUmJFUlFIWVU2ZmlzYXFTVnl3Y0RfS0FaZWVtVzRQRGxyX3EwZW8?oc=5",
+      "date": "2026-12-18T08:00:00.000Z"
      }
     ],
-    "context": [],
+    "context": [
+     {
+      "text": "Chinese financial funds have favored petrochemicals over metals, while Beijing aims to tackle overcapacity in plastic and fibre petrochemicals, altering market balances.",
+      "src": [
+       2,
+       6
+      ],
+      "verify": {
+       "level": "tier1",
+       "by": [
+        "Bloomberg.com",
+        "Reuters"
+       ]
+      }
+     }
+    ],
     "srcv": 6,
-    "i18n": {
-     "fr": {
-      "move": "En baisse de 3,6 % sur 3 mois, passant d'environ 800 à 772 USD/t",
-      "en": "Les contrats à terme sur le PTA ont perdu environ 1 % sur le mois, surtout parce que le brut est tombé à un plus bas de quatre mois le 15 décembre sur les prévisions d'excédent pour 2027 et a de nouveau reculé à partir du 23 décembre ; les attaques de pétroliers dans le Golfe ont soutenu les prix entre-temps.",
-      "points": [
-       "Le Brent est tombé à 83,52 $, un plus bas de quatre mois, le 15 décembre, le marché anticipant un excédent d'offre en 2027 et une demande d'énergie plus faible, avec un dollar proche d'un plus haut de 21 mois.",
-       "Le Brent a perdu 3,46 % le 23 décembre après que Trump a exclu une action immédiate contre l'Iran, puis encore 2,2 % à 87,43 $ le 30 décembre après une hausse de 8,5 millions de barils des stocks américains.",
-       "Quatre pétroliers ont brûlé à Ormuz le 16 décembre, portant les contrats PTA à la hausse maximale le 17 ; deux autres ont été touchés près d'Oman le 28 décembre et le PTA de mars a gagné 0,51 % à 5 930 yuans/t."
-      ],
-      "analysis": "Les prix ont légèrement fléchi au cours des trois derniers mois, dans le droit fil des objectifs chinois de réduction de surcapacités dans la pétrochimie et de l'évolution des flux de capitaux. Les acheteurs doivent surveiller de près les mesures de capacités industrielles en Chine et l'évolution des coûts des matières premières.",
-      "context": [
-       "Les fonds financiers chinois privilégient la pétrochimie aux métaux sur fond de tensions géopolitiques, tandis que Pékin vise à résorber les surcapacités dans les plastiques et les fibres pétrochimiques, ce qui pèse sur la stabilité de l'offre à long terme."
-      ],
-      "hows": [
-       "Le PTA est fabriqué à partir de paraxylène, issu du raffinage du brut ; un brut moins cher réduit son coût de production et les contrats suivent.",
-       "Chaque baisse du brut réduit le coût du paraxylène, matière première du PTA, et les vendeurs de PTA baissent leurs prix.",
-       "Les attaques contre le transport maritime du Golfe renchérissent le brut et le paraxylène, ce qui a fait remonter le PTA et limité sa baisse mensuelle."
-      ],
-      "corr": "",
-      "tags": [
-       "Matière première PET",
-       "Futures Chine",
-       "Capacités"
-      ],
-      "short_base": "768",
-      "short_why": "La faiblesse du brut et la mollesse de la demande à court terme pèsent sur les prix, maintenant le PTA en dessous de ses moyennes mobiles.",
-      "medium_base": "775",
-      "medium_why": "La croissance persistante de l'offre en Chine compense les pressions sur les marges, neutralisant les fluctuations de la demande saisonnière sur le trimestre.",
-      "watch": [
-       "Orientation des prix du pétrole brut",
-       "Taux d'utilisation des unités de polyester en Chine",
-       "Tension sur l'offre de matière première PX"
-      ],
-      "reco_procurement": "Couvrir 4 à 6 semaines d'achats lors des replis vers 755 ; éviter les positions acheteuses agressives.",
-      "reco_finance": "Maintenir les hypothèses standard de besoin en fonds de roulement ; les coûts des intrants restent relativement stables en USD.",
-      "action": ""
-     },
-     "ar": {
-      "move": "انخفض بنسبة 3.6% over 3 months، من حوالي 800 إلى 772 دولار/طن",
-      "en": "تراجعت العقود الآجلة لـPTA نحو 1% خلال الشهر أساساً لأن الخام هبط إلى أدنى مستوى في أربعة أشهر في 15 ديسمبر بسبب توقعات فائض في 2027 ثم عاود التراجع منذ 23 ديسمبر، بينما رفعت الهجمات على الناقلات في الخليج الأسعار في الأثناء.",
-      "points": [
-       "هبط برنت إلى 83.52 دولاراً، وهو أدنى مستوى في أربعة أشهر، في 15 ديسمبر مع توقع فائض في المعروض عام 2027 وضعف الطلب على الطاقة، وبقاء الدولار قرب أعلى مستوى في 21 شهراً.",
-       "هبط برنت 3.46% في 23 ديسمبر بعد أن استبعد ترامب أي عمل فوري ضد إيران، ثم خسر 2.2% أخرى إلى 87.43 دولاراً في 30 ديسمبر بعد زيادة مخزونات الخام الأمريكية 8.5 مليون برميل.",
-       "احترقت أربع ناقلات في هرمز في 16 ديسمبر فبلغت عقود PTA الحد الأعلى للارتفاع في 17 ديسمبر، ثم أصيبت ناقلتان أخريان قرب عُمان في 28 ديسمبر وارتفع عقد مارس 0.51% إلى 5930 يواناً للطن."
-      ],
-      "analysis": "مالت الأسعار للتراجع خلال الأشهر الثلاثة الماضية بالتوازي مع الأهداف الصينية الأوسع لخفض الطاقة الزائدة في قطاع البتروكيماويات وتغير التدفقات المالية. يجب على المشترين مراقبة تدابير الطاقة الصناعية الصينية واتجاهات تكلفة اللقيم.",
-      "context": [
-       "تفضل الصناديق المالية الصينية البتروكيماويات على المعادن وسط الحرب، بينما تهدف بكين إلى معالجة الطاقة الزائدة في البتروكيماويات الخاصة بالبلاستيك والألياف، مما يؤثر على استقرار الإمدادات على المدى الطويل."
-      ],
-      "hows": [
-       "يُصنع PTA من البارازايلين المكرر من الخام، فرخص الخام يخفض تكلفة إنتاجه وتتبعه العقود الآجلة.",
-       "كل تراجع في الخام يخفض تكلفة البارازايلين، مادة PTA الأولية، فيخفض بائعو PTA أسعارهم.",
-       "الهجمات على الملاحة في الخليج ترفع تكلفة الخام والبارازايلين، مما أعاد رفع PTA وحدّ من تراجعه الشهري."
-      ],
-      "corr": "",
-      "tags": [
-       "لقيم PET",
-       "العقود الآجلة الصينية",
-       "الطاقة الإنتاجية"
-      ],
-      "short_base": "768",
-      "short_why": "ضعف النفط الخام وهدوء الطلب على المدى القريب يضغطان على الأسعار، مما يبقي PTA دون متوسطاتها المتحركة.",
-      "medium_base": "775",
-      "medium_why": "نمو الإمدادات المستمر في الصين يعوض ضغوط الهوامش، محيداً تقلبات الطلب الموسمية خلال الربع.",
-      "watch": [
-       "اتجاه أسعار النفط الخام",
-       "معدلات تشغيل البوليستر الصيني",
-       "مدى توفر لقيم PX"
-      ],
-      "reco_procurement": "تغطية 4-6 أسابيع من الاحتياجات عند التراجع نحو 755؛ وتجنب بناء مراكز شراء طويلة عدوانية.",
-      "reco_finance": "الحفاظ على افتراضات راسخة لرأس المال العامل القياسي؛ تظل تكاليف المدخلات مستقرة نسبياً بالدولار الأمريكي.",
-      "action": ""
-     },
-     "at": "2026-12-31T00:12:31.172Z"
-    },
-    "carried_at": "2026-12-30T07:13:00.038Z",
     "outlook": {
      "short": {
       "dir": "down",
@@ -16192,12 +15990,37 @@
      },
      "at": "2026-12-31T00:11:32.124Z"
     },
-    "desk": "2026-12-30T17:26:26Z",
     "unconfirmed": [],
+    "unexplained": true,
+    "analyst": true,
     "audit": {
-     "at": "2026-12-31T00:38:25.792Z",
+     "at": "2026-12-31T01:22:54.953Z",
      "mode": "rules",
-     "issues": 0
+     "issues": 1
+    },
+    "i18n": {
+     "ar": {
+      "context": [
+       "وتفضل الصناديق المالية الصينية البتروكيماويات على المعادن، في حين تهدف بكين إلى معالجة الطاقة الفائضة في البلاستيك والبتروكيماويات والألياف، مما يغير توازنات السوق."
+      ],
+      "tags": [
+       "منطقة التجارة التفضيلية",
+       "الصين",
+       "مستقر"
+      ],
+      "watch": [
+       "اتجاه أسعار النفط الخام",
+       "معدلات تشغيل البوليستر الصيني",
+       "PX ضيق إمدادات المواد الخام"
+      ],
+      "move": "ارتفع السعر اليوم بنسبة 0.85% ليصل إلى 784 دولارًا أمريكيًا/طن",
+      "en": "وظلت الأسعار ثابتة خلال الشهر عند حوالي 784 دولارًا أمريكيًا/طن مع تقلبات طفيفة خلال اليوم. وبدون محفزات أساسية جديدة في عناوين الأخبار اليوم، فإن الزيادة اليومية الطفيفة تعكس ضجيج سوق العقود الآجلة الروتينية.",
+      "analysis": "وظلت الأسعار ثابتة خلال الشهر عند حوالي 784 دولارًا أمريكيًا/طن مع تقلبات طفيفة خلال اليوم. وبدون محفزات أساسية جديدة في عناوين الأخبار اليوم، فإن الزيادة اليومية الطفيفة تعكس ضجيج سوق العقود الآجلة الروتينية.",
+      "short_why": "يؤثر ضعف النفط الخام والطلب الضعيف على المدى القريب على الأسعار، مما يبقي منطقة التجارة التفضيلية أقل من متوسطاتها المتحركة.",
+      "medium_why": "ويعوض نمو العرض المستمر في الصين ضغوط الهامش، مما يحيد تقلبات الطلب الموسمية خلال هذا الربع.",
+      "reco_procurement": "قم بشراء تغطية لمدة 4-6 أسابيع عند الانخفاضات نحو 755؛ تجنب المواقف الطويلة العدوانية.",
+      "reco_finance": "الحفاظ على افتراضات رأس المال العامل القياسية؛ تظل تكاليف المدخلات مستقرة نسبيًا بالدولار الأمريكي."
+     }
     }
    }
   },
@@ -16208,9 +16031,9 @@
    "unit": "USD/t",
    "dp": 0,
    "cost": 1,
-   "value": 638.7238361407445,
-   "prev": 640.9850408917634,
-   "change_pct": -0.35277028429134827,
+   "value": 628.491196277995,
+   "prev": 636.0140854396593,
+   "change_pct": -1.1828180120356913,
    "date": "2026-12-31",
    "series": [
     [
@@ -16299,7 +16122,7 @@
     ],
     [
      "2026-12-31",
-     638.7
+     628.5
     ]
    ],
    "long": [
@@ -16928,437 +16751,25 @@
      612.5
     ],
     [
-     "2024-02-07",
-     617.8
-    ],
-    [
-     "2024-02-08",
-     618.8
-    ],
-    [
-     "2024-02-19",
-     619
-    ],
-    [
-     "2024-02-20",
-     616.4
-    ],
-    [
-     "2024-02-21",
-     608.1
-    ],
-    [
-     "2024-02-22",
-     622.8
-    ],
-    [
-     "2024-02-23",
-     619
-    ],
-    [
-     "2024-02-26",
-     617.6
-    ],
-    [
-     "2024-02-27",
-     620.2
-    ],
-    [
-     "2024-02-28",
-     613.7
-    ],
-    [
-     "2024-02-29",
-     612.3
-    ],
-    [
-     "2024-03-01",
-     614.8
-    ],
-    [
-     "2024-03-04",
-     608.4
-    ],
-    [
-     "2024-03-05",
-     603.6
-    ],
-    [
-     "2024-03-06",
-     608.9
-    ],
-    [
-     "2024-03-07",
-     608.5
-    ],
-    [
-     "2024-03-08",
-     611.3
-    ],
-    [
-     "2024-03-11",
-     613.9
-    ],
-    [
-     "2024-03-12",
-     616.8
-    ],
-    [
-     "2024-03-13",
-     609.3
-    ],
-    [
-     "2024-03-14",
-     610.4
-    ],
-    [
-     "2024-03-15",
-     615
-    ],
-    [
-     "2024-03-18",
-     600.2
-    ],
-    [
-     "2024-03-19",
-     603.1
-    ],
-    [
-     "2024-03-20",
-     601.5
-    ],
-    [
-     "2024-03-21",
-     597.6
-    ],
-    [
-     "2024-03-22",
-     597.2
-    ],
-    [
-     "2024-03-25",
-     599
-    ],
-    [
-     "2024-03-26",
-     594.4
-    ],
-    [
-     "2024-03-27",
-     594.8
-    ],
-    [
-     "2024-03-28",
-     598
-    ],
-    [
-     "2024-03-29",
-     593.2
-    ],
-    [
-     "2024-04-01",
-     598.6
-    ],
-    [
-     "2024-04-02",
-     595.9
-    ],
-    [
-     "2024-04-03",
-     597.6
-    ],
-    [
-     "2024-04-08",
-     590.3
-    ],
-    [
-     "2024-04-09",
-     589.9
-    ],
-    [
-     "2024-04-10",
-     591.2
-    ],
-    [
-     "2024-04-11",
-     588
-    ],
-    [
-     "2024-04-12",
-     589
-    ],
-    [
-     "2024-04-15",
-     593.6
-    ],
-    [
-     "2024-04-16",
-     585.3
-    ],
-    [
-     "2024-04-17",
-     588
-    ],
-    [
-     "2024-04-18",
-     603.3
-    ],
-    [
-     "2024-04-19",
-     604.5
-    ],
-    [
-     "2024-04-22",
-     605.7
-    ],
-    [
-     "2024-04-23",
-     599.4
-    ],
-    [
-     "2024-04-24",
-     591.1
-    ],
-    [
-     "2024-04-25",
-     590.4
-    ],
-    [
-     "2024-04-26",
-     592.4
-    ],
-    [
-     "2024-04-29",
-     593.2
-    ],
-    [
-     "2024-04-30",
-     593.5
-    ],
-    [
-     "2024-05-06",
-     594.7
-    ],
-    [
-     "2024-05-07",
-     596.6
-    ],
-    [
-     "2024-05-08",
-     589.9
-    ],
-    [
-     "2024-05-09",
-     585.3
-    ],
-    [
-     "2024-05-10",
-     583
-    ],
-    [
-     "2024-05-13",
-     586.5
-    ],
-    [
-     "2024-05-14",
-     593.2
-    ],
-    [
-     "2024-05-15",
-     592.4
-    ],
-    [
-     "2024-05-16",
-     592.2
-    ],
-    [
-     "2024-05-17",
-     600.9
-    ],
-    [
-     "2024-05-20",
-     605.5
-    ],
-    [
-     "2024-05-21",
-     602
-    ],
-    [
-     "2024-05-22",
-     601.2
-    ],
-    [
-     "2024-05-23",
-     599.1
-    ],
-    [
-     "2024-05-24",
-     606.4
-    ],
-    [
-     "2024-05-27",
-     607.5
-    ],
-    [
-     "2024-05-28",
-     607.3
-    ],
-    [
-     "2024-05-29",
-     611.5
-    ],
-    [
-     "2024-05-30",
-     611.1
-    ],
-    [
-     "2024-05-31",
-     616.5
-    ],
-    [
-     "2024-06-03",
-     612.4
-    ],
-    [
-     "2024-06-04",
-     611.3
-    ],
-    [
-     "2024-06-05",
-     602
-    ],
-    [
-     "2024-06-06",
-     605.7
-    ],
-    [
-     "2024-06-07",
-     606.1
-    ],
-    [
-     "2024-06-12",
-     607.5
-    ],
-    [
-     "2024-06-13",
-     602.9
-    ],
-    [
-     "2024-06-14",
-     597.1
-    ],
-    [
-     "2024-06-17",
-     595.1
-    ],
-    [
-     "2024-06-18",
-     593.4
-    ],
-    [
-     "2024-06-19",
-     595.1
-    ],
-    [
-     "2024-06-20",
-     598.8
-    ],
-    [
-     "2024-06-21",
-     602.1
-    ],
-    [
-     "2024-06-24",
-     605.3
-    ],
-    [
-     "2024-06-25",
-     611.1
-    ],
-    [
-     "2024-06-26",
-     608.8
-    ],
-    [
-     "2024-06-27",
-     615.4
-    ],
-    [
-     "2024-06-28",
-     617.2
-    ],
-    [
-     "2024-07-01",
-     624.5
-    ],
-    [
-     "2024-07-02",
-     625.2
-    ],
-    [
-     "2024-07-03",
-     628.9
-    ],
-    [
-     "2024-07-04",
-     625
-    ],
-    [
-     "2024-07-05",
-     624.2
-    ],
-    [
-     "2024-07-08",
-     626.8
-    ],
-    [
-     "2024-07-09",
-     628.9
-    ],
-    [
-     "2024-07-10",
-     628.2
-    ],
-    [
-     "2024-07-11",
-     638.7
-    ],
-    [
-     "2024-07-12",
-     634.1
-    ],
-    [
-     "2024-07-15",
-     630.3
-    ],
-    [
-     "2024-07-16",
-     622.1
-    ],
-    [
-     "2024-07-17",
-     617.3
-    ],
-    [
      "2026-12-31",
-     638.7
+     628.5
     ]
    ],
    "hist": {
-    "w1": 0,
-    "m1": 7.3,
-    "m3": 7.6,
-    "m6": 2.6,
-    "y1": 20.2,
-    "hi52": 638.7,
-    "lo52": 525.9,
+    "w1": -0.8,
+    "m1": 6.4,
+    "m3": 6.7,
+    "m6": 1.7,
+    "y1": 19.2,
+    "hi52": 633.8,
+    "lo52": 521.9,
     "hi52_date": "2024-07-11",
     "lo52_date": "2023-08-16",
-    "ma20": 622.64,
-    "ma50": 609.434,
-    "ma200": 590.764,
-    "vol_ann": 13.1,
-    "y2": -15.4,
+    "ma20": 617.555,
+    "ma50": 604.604,
+    "ma200": 586.156,
+    "vol_ann": 12.3,
+    "y2": -16.1,
     "since": "2018-12-10",
     "hi3m": 633.8,
     "hi3m_date": "2024-07-11",
@@ -17366,17 +16777,17 @@
     "lo3m_date": "2024-05-10"
    },
    "local": {
-    "value": 4802,
+    "value": 4762,
     "unit": "RMB/t",
     "prev": 4819
    },
    "source": "Dalian Commodity Exchange via Sina Finance",
    "url": "https://finance.sina.com.cn/futures/quotes/EG0.shtml",
    "drivers": {
-    "at": "2026-12-31T00:29:13.387Z",
-    "chg": -1.9713633533928188,
+    "at": "2026-12-31T01:13:57.928Z",
+    "chg": -1.1828180120356913,
     "move": "Flat on the day (−0.1%), up 9.4% over the past month to 649 USD/t",
-    "move_fr": "En hausse de 5,6 % sur 1 mois, de ~590 à 623 USD/t, en recul de 2,0 % sur la journée",
+    "move_fr": "En baisse de 1,18 % aujourd'hui à 628 USD/t, après avoir progressé de 6,4 % le mois dernier, passant de 591 USD/t",
     "points": [
      {
       "dir": "up",
@@ -17466,22 +16877,24 @@
       "how": "Un brut moins cher réduit le coût du MEG issu du pétrole et la prime de risque liée au Golfe, si bien que les acheteurs paient moins cher les contrats."
      }
     ],
-    "en": "MEG advanced over the past month by 5.6% before facing a daily profit-taking correction, but no specific headline directly explains the immediate driver.",
-    "fr": "Le MEG a progressé de 5,6 % sur un mois avant de subir une correction journalière de prise de bénéfices, mais aucun titre ne détaille directement le catalyseur immédiat.",
+    "en": "The 1.18% drop follows a solid 6.4% monthly gain up to 628 USD/t. As no specific operational disruption or policy shift appears in the headlines today, this move looks like profit-taking after recent gains.",
+    "fr": "La baisse de 1,18 % fait suite à un solide gain mensuel de 6,4 % pour atteindre 628 USD/t. Aucune perturbation opérationnelle ou changement de politique spécifique n'apparaissant dans les gros titres aujourd'hui, ce mouvement ressemble à une prise de bénéfices après les gains récents.",
     "tags": [
-     "pet feedstock",
-     "glycol"
+     "MEG",
+     "China",
+     "Correction"
     ],
     "tags_fr": [
-     "matière PET",
-     "glycol"
+     "MEG",
+     "Chine",
+     "Correction"
     ],
     "corr": "",
     "corr_fr": "",
     "corr_src": [],
     "corr_data": [],
-    "analysis": "MEG advanced over the past month by 5.6% before facing a daily profit-taking correction, but no specific headline directly explains the immediate driver.",
-    "analysis_fr": "Le MEG a progressé de 5,6 % sur un mois avant de subir une correction journalière de prise de bénéfices, mais aucun titre ne détaille directement le catalyseur immédiat.",
+    "analysis": "The 1.18% drop follows a solid 6.4% monthly gain up to 628 USD/t. As no specific operational disruption or policy shift appears in the headlines today, this move looks like profit-taking after recent gains.",
+    "analysis_fr": "La baisse de 1,18 % fait suite à un solide gain mensuel de 6,4 % pour atteindre 628 USD/t. Aucune perturbation opérationnelle ou changement de politique spécifique n'apparaissant dans les gros titres aujourd'hui, ce mouvement ressemble à une prise de bénéfices après les gains récents.",
     "data_facts": "",
     "heads": [
      {
@@ -17588,26 +17001,28 @@
       ],
       "en": "ارتفعت العقود الآجلة لـMEG خلال الشهر أساساً لأن حرائق الناقلات في مضيق هرمز في 16 ديسمبر دفعتها إلى الحد الأعلى للارتفاع في اليوم التالي، وأبقت هجمات جديدة على ناقلات قرب عُمان في 28 ديسمبر المخاوف على إمدادات الخليج قائمة، ثم دفعها تراجع الخام في 30 ديسمبر إلى الانخفاض.",
       "tags": [
-       "تغذية الحيوانات الأليفة",
-       "جلايكول"
+       "ميج",
+       "الصين",
+       "تصحيح"
       ],
       "watch": [
-       "جداول صيانة مصنع الجليكول الآسيوي",
-       "معدلات تشغيل البوليستر المصب"
+       "انقطاع وحدة تكسير الإيثيلين في آسيا",
+       "مستويات مخزون الموانئ في الصين",
+       "الشركات الناشئة الجديدة للقدرات المشتقة"
       ],
       "move": "مستقر خلال اليوم (−0.1%)، ومرتفع بنسبة 9.4% خلال الشهر الماضي ليصل إلى 649 USD/t",
-      "analysis": "تقدم مؤشر MEG خلال الشهر الماضي بنسبة 5.6% قبل أن يواجه تصحيحًا يوميًا لجني الأرباح، لكن لا يوجد عنوان محدد يفسر المحرك المباشر بشكل مباشر.",
-      "short_why": "وتواجه المكاسب القوية الأخيرة عمليات جني أرباح بالقرب من المقاومة على الرغم من ثباتها فوق المتوسطات المتحركة الرئيسية.",
-      "medium_why": "يشير الاتجاه التصاعدي القوي لمدة عام واحد والمتوسطات الفنية الصحية إلى استمرار القوة الهيكلية.",
-      "reco_procurement": "تغطية 4 أسابيع الآن؛ قم بشراء حجم إضافي إذا انخفضت الأسعار إلى مستوى الدعم 615.",
-      "reco_finance": "الحفاظ على خط الأساس للربع الأول من MEG عند 625 دولارًا أمريكيًا/طن؛ تأمين المتطلبات الفورية نظرا للزخم."
+      "analysis": "ويأتي الانخفاض بنسبة 1.18% في أعقاب مكاسب شهرية قوية بنسبة 6.4% تصل إلى 628 دولارًا أمريكيًا/طن. نظرًا لعدم ظهور أي اضطراب تشغيلي أو تحول في السياسة في العناوين الرئيسية اليوم، فإن هذه الخطوة تبدو وكأنها جني أرباح بعد المكاسب الأخيرة.",
+      "short_why": "تتعزز المكاسب الشهرية الأخيرة حيث تحوم الأسعار فوق المتوسطات المتحركة قصيرة المدى على الرغم من حجم العطلات الخفيف.",
+      "medium_why": "يدعم الزخم الأقوى لمدة 12 شهرًا والطلب على المشتقات الانجراف التصاعدي نحو النطاق الإحصائي العلوي.",
+      "reco_procurement": "قم بتأمين مخزون MEG لمدة 6 أسابيع الآن قبل تشديد العرض المحتمل في الربع الأول.",
+      "reco_finance": "مراقبة التعرض للدولار الأمريكي عن كثب؛ الميزانية انجراف تصاعدي طفيف في تكاليف السلائف PET."
      }
     },
     "desk": "2026-12-30T17:26:26Z",
     "unconfirmed": [],
     "analyst": true,
     "audit": {
-     "at": "2026-12-31T00:38:25.792Z",
+     "at": "2026-12-31T01:22:54.953Z",
      "mode": "rules",
      "issues": 0
     }
@@ -17620,13 +17035,13 @@
    "unit": "USD/t",
    "dp": 0,
    "cost": 1,
-   "value": 1089.9006899910999,
-   "prev": 1078.4616541918278,
-   "change_pct": 1.0606808090774633,
+   "value": 1078.5447408617756,
+   "prev": 1070.0979881188541,
+   "change_pct": 0.7893438579181122,
    "date": "2026-12-31",
    "series": [],
    "local": {
-    "value": 8194,
+    "value": 8172,
     "unit": "RMB/t",
     "prev": 8108
    },
@@ -17648,138 +17063,88 @@
     [
      "2026-12-30",
      1060.8593523062837
+    ],
+    [
+     "2026-12-31",
+     1078.5447408617756
     ]
    ],
    "drivers": {
-    "at": "2026-12-31T00:29:13.387Z",
-    "chg": -0.8633448445979242,
-    "move": "Down 0.27% on the day at 1,087 USD/t",
-    "move_fr": "En baisse de 0,9 % sur la journée à 1 061 USD/t",
-    "points": [
-     {
-      "dir": "down",
-      "w": 55,
-      "text": "Brent erased gains of more than 1% on 29 December, trading 0.1% lower at $90.07 by 11:38 GMT in thin pre-holiday trade, then settled 0.9% lower at $89.37 as Middle East flows held.",
-      "how": "Paraxylene is refined from crude-based naphtha, so when crude gives back gains PX sellers cannot hold higher offers.",
-      "src": [
-       1,
-       2
-      ],
-      "desk": true,
-      "verify": {
-       "level": "tier1",
-       "by": [
-        "Reuters",
-        "Bloomberg"
-       ]
-      }
-     },
-     {
-      "dir": "up",
-      "w": 45,
-      "text": "Two tankers were struck near Oman on 28 December, the US destroyed an Iranian sea drone suspected of laying mines, and Iran refused talks without sanctions relief; March PX closed 0.88% higher at 8,232 yuan/t.",
-      "how": "The threat to Gulf oil shipments keeps crude and refined feedstocks dear, which props up PX prices.",
-      "src": [
-       3,
-       4
-      ],
-      "desk": true,
-      "verify": {
-       "level": "tier1",
-       "by": [
-        "Reuters"
-       ]
-      }
-     }
-    ],
-    "points_fr": [
-     {
-      "dir": "down",
-      "w": 55,
-      "src": [
-       1,
-       2
-      ],
-      "text": "Le Brent a effacé des gains de plus de 1 % le 29 décembre, reculant de 0,1 % à 90,07 $ à 11h38 GMT dans des échanges réduits avant les fêtes, puis a clôturé en baisse de 0,9 % à 89,37 $, les flux du Moyen-Orient se maintenant.",
-      "how": "Le paraxylène est raffiné à partir de naphta issu du brut ; quand le brut efface ses gains, les vendeurs de PX ne peuvent pas maintenir des offres plus élevées."
-     },
-     {
-      "dir": "up",
-      "w": 45,
-      "src": [
-       3,
-       4
-      ],
-      "text": "Deux pétroliers ont été touchés près d'Oman le 28 décembre, les États-Unis ont détruit un drone naval iranien soupçonné de poser des mines et l'Iran a refusé de négocier sans levée des sanctions ; le PX de mars a clôturé en hausse de 0,88 % à 8 232 yuans/t.",
-      "how": "La menace sur les exportations de pétrole du Golfe maintient le brut et ses dérivés à un niveau élevé, ce qui soutient le PX."
-     }
-    ],
-    "en": "Paraxylene edged lower because crude gave back its early gains on 29 December in thin pre-holiday trade, while new tanker attacks and Iran's refusal to talk kept a floor under prices.",
-    "fr": "Le paraxylène a légèrement reculé car le brut a effacé ses gains matinaux le 29 décembre dans des échanges réduits avant les fêtes, tandis que de nouvelles attaques de pétroliers et le refus iranien de négocier ont soutenu les prix.",
+    "at": "2026-12-31T01:13:57.928Z",
+    "chg": 0.7893438579181122,
+    "move": "Up 0.79% today to 1,079 USD/t",
+    "move_fr": "En hausse de 0,79 % aujourd'hui à 1 079 USD/t",
+    "points": [],
+    "points_fr": [],
+    "en": "A small move (+0.8%): no market-moving news was reported for this period.",
+    "fr": "Une fluctuation normale : +0.8 % reste dans la fourchette habituelle de ce marché (environ ±2.0 % sur cette période) ; aucun événement particulier n'est nécessaire pour l'expliquer.",
     "tags": [
-     "crude derivative",
-     "paraxylene"
+     "Paraxylene",
+     "China",
+     "Feedstock"
     ],
     "tags_fr": [
-     "dérivé du pétrole",
-     "paraxylène"
+     "Paraxylène",
+     "Chine",
+     "Matière première"
     ],
     "corr": "",
     "corr_fr": "",
     "corr_src": [],
     "corr_data": [],
-    "analysis": "Paraxylene eased slightly on the day, tracking broader crude-linked polyester precursor adjustments without a specific headline event.",
-    "analysis_fr": "Le paraxylène a légèrement fléchi sur la journée, suivant les ajustements des précurseurs polyester liés au brut sans événement marquant dans les actualités.",
+    "analysis": "Paraxylene trades at 1,079 USD/t. Without fresh fundamental disclosures in the source texts today, the minor uptick is a routine daily fluctuation.",
+    "analysis_fr": "Le paraxylène se négocie à 1 079 USD/t. En l'absence de nouvelles publications fondamentales dans les textes sources aujourd'hui, la légère hausse est une fluctuation quotidienne de routine.",
     "data_facts": "",
     "heads": [
      {
-      "title": "Oil prices steady as traders weigh attacks on tankers in Strait of Hormuz",
-      "source": "Reuters",
-      "url": "https://finance.yahoo.com/energy/articles/oil-prices-steady-traders-weigh-125158417.html",
-      "date": "2026-12-29T00:00:00Z"
+      "title": "Asia-Pacific Paraxylene Market Snapshot | Key Influences & Trends",
+      "source": "Argus Media",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxONk56YWl5dlo1aDRTM1ZySHZDV1dJS0dCQnI0SjZuRVUwU09Bajc3NDdXN01iTGFtd3V3ZXNieGlsUTdFbmEtYmI1VEt2dWp2QnhkNzVwOHZVTXFtU3lGaUpyV01pa2VxdHNrQkNFcExSMlhjOVRwVFUtZWlkSTFsS2pVRWFLM0JydklkTHBUZGJSdVFobjVTRUJUQTk4RDhJZ2hvMVlDVFpqMVFQNjZnSlNuXzFORk5vcENLYmd3aFR3d1BuRUFLRw?oc=5",
+      "date": "2025-03-05T08:00:00.000Z"
      },
      {
-      "title": "Oil Falls as Middle East Crude Flows Hold",
-      "source": "Bloomberg",
-      "url": "https://www.rigzone.com/news/wire/oil_falls_as_middle_east_crude_flows_hold-29-dec-2026-185427-article/",
-      "date": "2026-12-29T00:00:00Z"
+      "title": "INSIGHT: Europe expects huge impact from Asia PX tightness along domestic chain",
+      "source": "ICIS",
+      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPZkc0cEdJWk5ZVV9CaHNXZ3pxVzlPQklReUN6elZWUEdOY1JQY3h2Qm9sNG9yajBsRzNMT04xSDFYZlhxVGl1Z3hBYmpzSkRFRFZNVUQ1RzRLRzdRNmpFaEZsbDhXS04tMC1FYWN2Y0JzdkRCYlVINHZRMFpzUTA4cF9jTmFYU3BJdzU5SE93c0NKUk9IRzlJM0pnQlJtX2NfaFJKRnp2V2NZREpaZnVLc19ocm5qU040Q1hnT2VaZVNYZUM3UUhTblJNUzFXeXlINEFoUUJ3RnRpQQ?oc=5",
+      "date": "2026-03-16T07:00:00.000Z"
      },
      {
-      "title": "Oil prices rise as Hormuz tanker attacks revive supply concern",
-      "source": "Reuters",
-      "url": "https://www.businessday.co.za/markets/2026-12-29-oil-prices-rise-as-hormuz-tanker-attacks-revive-supply-concern/",
-      "date": "2026-12-29T00:00:00Z"
+      "title": "Platts Paraxylene CFR Taiwan & China Derivatives Price Assessments",
+      "source": "S&P Global",
+      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPTkM2dWd0VWw4QnZGTHA1NXByRFlyZWpzbUN1ejF2OXExcGZsSmtkeXg5c0hfWkVzMjlnbXZETDB3SkRzS1JjcjZqem82UlpJa2FwNnhaUXNnWTk3NFFCcmhETTc5RGVOcnFKdjdxVlJqSXJRT212Rm9LeG5ZczNfZGp2MjB4NjdzQ3VLVjFYR3JIMThONEtkY2VVdFloRkZYa1E4QWljZHRXcTlocWJJQjRJS1NJbEc1U3B5NExYRDhpVTA4dUk1UHF5WUE?oc=5",
+      "date": "2025-12-06T23:05:07.000Z"
      },
      {
-      "title": "ZCE Mar PX futures contract closes 0.88% higher",
-      "source": "CCFGroup",
-      "url": "https://www.ccfgroup.com/newscenter/newsview.php?Class_ID=500000&Info_ID=2026122930091",
-      "date": "2026-12-29T00:00:00Z"
+      "title": "Paraxylene-Orthoxylene Price Report",
+      "source": "ICIS",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOR1AtMjFtWi1iRHhXdXZYc1lHMFRfS2UwMDNFcy1XcENfeGVqdG1QVGFtQnV5Nmx0MXFOZ291OHhlMHJqNjl5YUdUT0JnaG42QkFHQXpTeWJIYV9mcWVDVm9jdEd1QTBrYm5lWkNvWGtwYTJ0cHczSzBCRktFODd2cXVn?oc=5",
+      "date": "2026-10-27T07:00:00.000Z"
      },
      {
-      "title": "ZCE Mar PX futures contract closes 1.83% lower",
-      "source": "CCFGroup",
-      "url": "https://www.ccfgroup.com/newscenter/newsview.php?Class_ID=500000&Info_ID=2026123030083",
-      "date": "2026-12-30T00:00:00Z"
+      "title": "Chinese Paraxylene Capacities: Scale, Cost Advantages, and Integration",
+      "source": "Argus Media",
+      "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNV3BQREdfNzZRb3hDNHlrX09QWm9pX3hqcnUyNWJrckxFNERDc0Q2MlhFSFdSd2NKQ1owbjNFZWVkcHFuNTdyU190R29hWG5rTjc0MWJ1MnBxWWRfWV9jcFI1WDl0ZGM1WDE5bnAzdHZpbEFiTzkzd0l1RHIxYVNlTVBNUzJXTjlKTUZpdk9kTEhQVXVDMGFwZkFBY2xkWmo3c05PbTVKVkVjajY0cHJKOTlScElmUUtNakFHTWxoOHFfQ2VWX1ZSdTNLQXAxU1B6RkNlOWd5V3pYV3pUM0R6RnhmUmZOZjJfNGpTRGJ5VmZlVUJ6Ui1J?oc=5",
+      "date": "2025-05-07T07:00:00.000Z"
      },
      {
-      "title": "Oil falls more than 2% on rising US inventories",
-      "source": "Reuters",
-      "url": "https://live.euronext.com/en/financial-news/oil-falls-more-2-rising-us-inventories",
-      "date": "2026-12-30T00:00:00Z"
+      "title": "PARAXYLENE",
+      "source": "ICIS",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9QbXlqUV9LeVdaeTVUYjJrc1oyd0xVc3VIczNyNWE1aWVFQjRaTUNwUy11X1pURmRSY2FZN0Z0VFhvZE03ZHc5aS04Smk3VzRfbFZ1VmVaaWM5VGMwZFR1U1RoVHVMdw?oc=5",
+      "date": "2018-11-19T09:00:36.000Z"
      }
     ],
     "context": [
      {
-      "text": "On 30 December March PX fell 1.83% to 8,050 yuan/t as Brent lost 2.2% to $87.43 on an 8.5-million-barrel US crude stock build.",
+      "text": "Europe faces major impacts from Asian paraxylene tightness along the domestic chain, while Chinese producers benefit from large scale and deep integration.",
       "src": [
-       5,
-       6
+       2,
+       5
       ],
       "verify": {
        "level": "tier1",
        "by": [
-        "Reuters"
+        "ICIS",
+        "Argus Media"
        ]
       }
      }
@@ -17811,86 +17176,42 @@
      },
      "at": "2026-12-31T00:11:32.124Z"
     },
+    "unconfirmed": [],
+    "noise": {
+     "pct": 0.79,
+     "band": 2
+    },
+    "unexplained": false,
+    "audit": {
+     "at": "2026-12-31T01:22:54.953Z",
+     "mode": "rules",
+     "issues": 1
+    },
     "i18n": {
-     "fr": {
-      "move": "Paraxylène stable à environ 1 061 USD/t avec un repli journalier de 0,86 %",
-      "en": "Le paraxylène a légèrement reculé car le brut a effacé ses gains matinaux le 29 décembre dans des échanges réduits avant les fêtes, tandis que de nouvelles attaques de pétroliers et le refus iranien de négocier ont soutenu les prix.",
-      "points": [
-       "Le Brent a effacé des gains de plus de 1 % le 29 décembre, reculant de 0,1 % à 90,07 $ à 11h38 GMT dans des échanges réduits avant les fêtes, puis a clôturé en baisse de 0,9 % à 89,37 $, les flux du Moyen-Orient se maintenant.",
-       "Deux pétroliers ont été touchés près d'Oman le 28 décembre, les États-Unis ont détruit un drone naval iranien soupçonné de poser des mines et l'Iran a refusé de négocier sans levée des sanctions ; le PX de mars a clôturé en hausse de 0,88 % à 8 232 yuans/t."
-      ],
-      "analysis": "Le paraxylène est globalement resté stable malgré un repli journalier mineur. L'intégration structurelle et les avantages de coûts dans les capacités chinoises continuent d'ancrer la dynamique des prix en Asie.",
-      "context": [
-       "L'Europe s'attend à un impact considérable des tensions sur le paraxylène asiatique le long de la chaîne domestique, sous l'effet d'effets d'échelle et d'avantages de coûts dans les capacités intégrées chinoises."
-      ],
-      "hows": [
-       "Le paraxylène est raffiné à partir de naphta issu du brut ; quand le brut efface ses gains, les vendeurs de PX ne peuvent pas maintenir des offres plus élevées.",
-       "La menace sur les exportations de pétrole du Golfe maintient le brut et ses dérivés à un niveau élevé, ce qui soutient le PX."
-      ],
-      "corr": "",
-      "tags": [
-       "Paraxylène",
-       "Futures Chine",
-       "Lien pétrole brut"
-      ],
-      "short_base": "1055",
-      "short_why": "Suit la baisse des cours du pétrole brut et un sentiment amont plus mou sur l'ensemble des chaînes pétrochimiques asiatiques.",
-      "medium_base": "1060",
-      "medium_why": "Le resserrement régional s'équilibre face à la faiblesse des marges aval, empêchant une cassure directionnelle décisive.",
-      "watch": [
-       "Évolution de la politique de production de l'OPEP+",
-       "Économie de l'arbitrage Asie-Europe",
-       "Calendriers de maintenance des usines de paraxylène"
-      ],
-      "reco_procurement": "Maintenir une couverture au jour le jour sur les intrants liés au PX jusqu'à l'émergence d'une tendance plus claire.",
-      "reco_finance": "Maintenir intacts les tampons budgétaires du T1 pour faire face aux variations volatiles des matières premières.",
-      "action": ""
-     },
      "ar": {
-      "move": "الباراكسيلين مستقر عند حوالي 1,061 دولار/طن مع انخفاض يومي بنسبة 0.86%",
-      "en": "تراجع البارازايلين قليلاً لأن الخام تخلى عن مكاسبه المبكرة في 29 ديسمبر في تداولات ضعيفة قبل العطلة، بينما وفّرت الهجمات الجديدة على الناقلات ورفض إيران التفاوض أرضية للأسعار.",
-      "points": [
-       "محا برنت مكاسب تجاوزت 1% في 29 ديسمبر، متراجعاً 0.1% إلى 90.07 دولاراً بحلول 11:38 بتوقيت غرينتش في تداولات ضعيفة قبل العطلة، ثم أغلق منخفضاً 0.9% عند 89.37 دولاراً مع استمرار تدفقات الشرق الأوسط.",
-       "تعرضت ناقلتان لهجوم قرب عُمان في 28 ديسمبر، ودمّرت الولايات المتحدة زورقاً مسيّراً إيرانياً يُشتبه في أنه كان يزرع ألغاماً، ورفضت إيران التفاوض دون رفع العقوبات، فأغلق عقد PX لشهر مارس مرتفعاً 0.88% عند 8232 يواناً للطن."
-      ],
-      "analysis": "حافظ الباراكسيلين على استقراره الإجمالي على الرغم من تراجع يومي طفيف. التكامل الهيكلي ومزايا التكلفة في الطاقات الصينية تواصل تثبيت ديناميكيات التسعير الآسيوية.",
       "context": [
-       "تتوقع أوروبا تأثيراً هائلاً من شح الباراكسيلين الآسيوي على طول السلسلة المحلية، مدفوعاً بوفورات الحجم ومزايا التكلفة في الطاقات الصينية المتكاملة."
+       "وتواجه أوروبا تأثيرات كبيرة ناجمة عن نقص مادة الباراكسيلين في آسيا على طول السلسلة المحلية، في حين يستفيد المنتجون الصينيون من التكامل العميق والواسع النطاق."
       ],
-      "hows": [
-       "يُكرر البارازايلين من النافثا المشتقة من الخام، فعندما يتخلى الخام عن مكاسبه لا يستطيع بائعو PX الإبقاء على عروض أعلى.",
-       "التهديد لشحنات النفط من الخليج يبقي الخام ومشتقاته مرتفعة الثمن، مما يدعم أسعار PX."
-      ],
-      "corr": "",
       "tags": [
        "الباراكسيلين",
-       "العقود الآجلة الصينية",
-       "ارتباط النفط الخام"
+       "الصين",
+       "اللقيم"
       ],
-      "short_base": "1055",
-      "short_why": "تتبع تراجع أسعار النفط الخام ومعنويات المنبع الأضعف عبر سلاسل البتروكيماويات الآسيوية.",
-      "medium_base": "1060",
-      "medium_why": "التوازن بين شح الإمدادات الإقليمية وضعف هوامش المصب يمنع حدوث اختراق اتجاهي حاسم.",
       "watch": [
-       "تحولات سياسة إنتاج أوبك+",
-       "اقتصاديات مواءمة الأسعار بين آسيا وأوروبا",
-       "جداول صيانة مصانع الباراكسيلين"
+       "تحولات في سياسة إنتاج أوبك+",
+       "اقتصاد المراجحة في آسيا وأوروبا",
+       "مواعيد صيانة مصنع البارازيلين"
       ],
-      "reco_procurement": "الاحتفاظ بتغطية تسليم فوري (Hand-to-mouth) للمدخلات المرتبطة بالـ PX حتى يلوح في الأفق اتجاه أكثر وضوحاً.",
-      "reco_finance": "الحفاظ على مخازن الموازنة للربع الأول سليمة للتعامل مع تقلبات اللقيم.",
-      "action": ""
-     },
-     "at": "2026-12-31T00:12:31.172Z"
-    },
-    "desk": "2026-12-30T17:26:26Z",
-    "unconfirmed": [],
-    "audit": {
-     "at": "2026-12-31T00:38:25.792Z",
-     "mode": "rules",
-     "issues": 0
+      "move": "ارتفع السعر اليوم بنسبة 0.79% ليصل إلى 1,079 دولارًا أمريكيًا/طن",
+      "en": "حركة صغيرة (+0.8%): لم يتم الإبلاغ عن أي أخبار مؤثرة على السوق خلال هذه الفترة.",
+      "analysis": "يتم تداول البارازيلين بسعر 1,079 دولار أمريكي/طن. وبدون الكشف الأساسي الجديد في النصوص المصدرية اليوم، فإن الارتفاع الطفيف هو تقلب يومي روتيني.",
+      "short_why": "تتبع انخفاض أسعار النفط الخام وضعف المعنويات في مجال المنبع عبر سلاسل البتروكيماويات الآسيوية.",
+      "medium_why": "يتوازن الضيق الإقليمي مع الهوامش النهائية الضعيفة، مما يمنع حدوث اختراق اتجاهي حاسم.",
+      "reco_procurement": "احتفظ بالتغطية المباشرة على المدخلات المرتبطة بـ PX حتى يظهر اتجاه أكثر وضوحًا.",
+      "reco_finance": "حافظ على مخازن ميزانية الربع الأول سليمة لتقلبات المواد الأولية المتقلبة."
+     }
     }
-   },
-   "hist": {}
+   }
   },
   {
    "id": "sugar",
@@ -19531,7 +18852,7 @@
     "desk": "2026-12-30T17:26:26Z",
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-31T00:38:25.792Z",
+     "at": "2026-12-31T01:22:54.953Z",
      "mode": "rules",
      "issues": 0
     }
@@ -21019,9 +20340,148 @@
     "desk": "2026-12-30T17:26:26Z",
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-31T00:38:25.792Z",
+     "at": "2026-12-31T01:22:54.953Z",
      "mode": "rules",
      "issues": 0
+    },
+    "explain": {
+     "en": {
+      "title": "Wheat (CBOT) Fell 3.5% Because Ample Global Supplies and Strong Dollar Outweighed Tender Demand",
+      "what": "Chicago wheat futures fell 3.5% over the month, moving from approximately 209 to 202 USD/t. This means global market prices for wheat decreased over this period.",
+      "why": [
+       {
+        "text": "Plentiful global supply and a strong dollar pushed Chicago wheat toward a 10-month low on 16 December, with US export shipments in the week to 24 December down 48% from the prior week.",
+        "src": [
+         2,
+         1
+        ]
+       },
+       {
+        "text": "US comments on 27 December that a chip-export bill killed China's plan to double purchases caused March Chicago wheat to fall 2.23% to $197.68/t on 28 December.",
+        "src": [
+         5,
+         4
+        ]
+       },
+       {
+        "text": "Australia's crop estimate rose about 2 million t to 32 million t, and 57% of US winter wheat was rated good to excellent.",
+        "src": [
+         3
+        ]
+       },
+       {
+        "text": "Strong import demand from Saudi Arabia, Algeria, and Pakistan's state agency buying 593,000 t absorbed export supplies.",
+        "src": [
+         7,
+         6
+        ]
+       },
+       {
+        "text": "Lower output expected in Russia and India, alongside Black Sea shipments curtailed by war, kept some floor under prices.",
+        "src": [
+         8
+        ]
+       }
+      ],
+      "means": "For ITE Congo, wheat is an indirect signal of global agricultural commodity trends and food inflation, as you do not produce flour or bread. It indicates that global grain input costs are under downward pressure due to abundant supplies, which may eventually ease broader food cost pressures.",
+      "watch": [
+       "Global wheat crop estimates from major exporters like Australia and Russia",
+       "Black Sea shipping conditions and geopolitical disruptions",
+       "Large state import tenders from major buyers like Pakistan and Middle Eastern nations"
+      ]
+     },
+     "fr": {
+      "title": "Le blé (CBOT) en baisse de 3,5 % en raison de l'abondance des approvisionnements mondiaux et d'un dollar fort qui ont surpassé la demande par appels d'offres",
+      "what": "Les contrats à terme sur le blé à Chicago ont chuté de 3,5 % au cours du mois, passant d'environ 209 à 202 USD/t. Cela signifie que les prix du marché mondial du blé ont baissé sur cette période.",
+      "why": [
+       {
+        "text": "L'abondance de l'offre mondiale et la force du dollar ont poussé le blé de Chicago vers un plus bas de 10 mois le 16 décembre, les expéditions à l'exportation des États-Unis pour la semaine se terminant le 24 décembre étant en baisse de 48 % par rapport à la semaine précédente.",
+        "src": [
+         2,
+         1
+        ]
+       },
+       {
+        "text": "Les déclarations américaines du 27 décembre selon lesquelles un projet de loi sur l'exportation de puces électroniques a torpillé le projet de la Chine de doubler ses achats ont fait chuter le blé de Chicago de 2,23 % à 197,68 $/t le 28 décembre.",
+        "src": [
+         5,
+         4
+        ]
+       },
+       {
+        "text": "L'estimation de la récolte de l'Australie a augmenté d'environ 2 millions de tonnes pour atteindre 32 millions de tonnes, et 57 % du blé d'hiver américain a été jugé de bon à excellent.",
+        "src": [
+         3
+        ]
+       },
+       {
+        "text": "La forte demande d'importation de l'Arabie saoudite, de l'Algérie et l'achat par l'agence étatique du Pakistan de 593 000 tonnes ont absorbé les stocks à l'exportation.",
+        "src": [
+         7,
+         6
+        ]
+       },
+       {
+        "text": "La baisse de production attendue en Russie et en Inde, ainsi que les expéditions de la mer Noire entravées par la guerre, ont limité la baisse des prix.",
+        "src": [
+         8
+        ]
+       }
+      ],
+      "means": "Pour ITE Congo, le blé est un signal indirect des tendances mondiales des matières premières agricoles et de l'inflation alimentaire, dans la mesure où vous ne produisez ni farine ni pain. Cela indique que les coûts mondiaux des intrants céréaliers subissent une pression à la baisse en raison de l'abondance des stocks, ce qui pourrait à terme atténuer les tensions sur les coûts alimentaires généraux.",
+      "watch": [
+       "Les estimations de récolte de blé des principaux exportateurs comme l'Australie et la Russie",
+       "Les conditions d'expédition en mer Noire et les perturbations géopolitiques",
+       "Les grands appels d'offres d'importation étatiques émanant de grands acheteurs comme le Pakistan et les pays du Moyen-Orient"
+      ]
+     },
+     "ar": {
+      "title": "انخفاض القمح (CBOT) بنسبة 3.5% بسبب وفرة الإمدادات العالمية وقوة الدولار التي فاقت طلب المناقصات",
+      "what": "انخفضت العقود الآجلة للقمح في شيكاغو بنسبة 3.5% خلال الشهر، منتقلة من حوالي 209 إلى 202 دولار/طن. وهذا يعني أن أسعار سوق القمح العالمية انخفظت خلال هذه الفترة.",
+      "why": [
+       {
+        "text": "دفعت الإمدادات العالمية الوفيرة والدولار القوي القمح في شيكاغو نحو أدنى مستوى له في 10 أشهر في 16 ديسمبر، حيث انخفضت شحنات التصدير الأمريكية في الأسبوع المنتهي في 24 ديسمبر بنسبة 48% عن الأسبوع السابق.",
+        "src": [
+         2,
+         1
+        ]
+       },
+       {
+        "text": "أدت تصريحات أمريكية في 27 ديسمبر بأن مشروع قانون تصدير رقائق الكهروضوئية قضى على خطة الصين لمضاعفة مشترياتها إلى انخفاض قمح شيكاغو لشهر مارس بنسبة 2.23% إلى 197.68 دولار/طن في 28 ديسمبر.",
+        "src": [
+         5,
+         4
+        ]
+       },
+       {
+        "text": "ارتفع تقدير محصول أستراليا بنحو 2 مليون طن ليصل إلى 32 مليون طن، وتم تصنيف 57% من القمح الشتوي الأمريكي بحالة جيدة إلى ممتازة.",
+        "src": [
+         3
+        ]
+       },
+       {
+        "text": "استوعب الطلب القوي على الواردات من السعودية والجزائر، وشراء وكالة الدولة في باكستان 593 ألف طن، إمدادات التصدير.",
+        "src": [
+         7,
+         6
+        ]
+       },
+       {
+        "text": "الانخفاض المتوقع في الإنتاج في روسيا والهند، إلى جانب شحنات البحر الأسود التي لا تزال مقيدة بسبب الحرب، حد من انخفاض الأسعار.",
+        "src": [
+         8
+        ]
+       }
+      ],
+      "means": "بالنسبة لشركة ITE Congo، يُعد القمح مؤشراً غير مباشر لاتجاهات السلع الزراعية العالمية وتضخم أسعار الغذاء، حيث أنكم لا تنتجون الدقيق أو الخبز. وهو يشير إلى أن تكاليف مدخلات الحبوب العالمية تحت ضغط هبوطي بسبب وفرة الإمدادات، مما قد يخفف في النهاية من الضغوط الواسعة على تكاليف الغذاء.",
+      "watch": [
+       "تقديرات محصول القمح العالمي من المصدرين الرئيسيين مثل أستراليا روسيا",
+       "ظروف الشحن في البحر الأسود والاضطرابات الجيوسياسية",
+       "مناقصات الاستيراد الحكومية الكبيرة من المشترين الرئيسيين مثل باكستان ودول الشرق الأوسط"
+      ]
+     },
+     "sig": "Plentiful global supply and a strong dollar pushed Chicago wheat toward a 10-month low on 16 December; US export shipments in the week to 24 December were 48% below the prior week, showing weak demand.|Trump said on 27 December that a US chip-export bill had killed China's plan to double purchases of US soybeans, wheat and corn; March Chicago wheat fell 2.23% to $197.68/t on 28 December.|Australia's crop estimate rose about 2 million t to 32 million t, and 57% of US winter wheat was rated good to excellent.|Strong import demand: Saudi Arabia and Algeria made large purchases in mid-December, and Pakistan's state agency bought 593,000 t in a tender over the 26–27 December weekend.|Lower output expected in Russia and India, and Black Sea shipments still curtailed by the Russia-Ukraine war; Argus expects Russian wheat output to fall in 2027/28.",
+     "at": "2026-12-31T01:16:33.259Z"
     }
    }
   },
@@ -22451,13 +21911,23 @@
     "i18n": {
      "fr": {
       "move": "En hausse de 0,7 % sur un mois, de ~173 à 175 USD/t",
-      "en": "Une fluctuation normale : +0.7 % reste dans la fourchette habituelle de ce marché (environ ±5.9 % sur cette période) ; aucun événement particulier n'est nécessaire pour l'expliquer.",
-      "points": [],
+      "en": "Le maïs a baissé sur trois mois car la récolte américaine a ajouté de l'offre alors que les exportations américaines étaient très en retard, ce qui a conduit l'USDA le 10 décembre à réduire sa prévision d'exportations et à relever les stocks américains ; fin décembre, les espoirs d'achats chinois se sont estompés.",
+      "points": [
+       "Demande à l'export faible : le 10 décembre, l'USDA a réduit de 2,54 millions de t sa prévision d'exportations de maïs américain 2026/27, à 80,65 millions de t, et relevé les stocks de fin de campagne à 47,21 millions de t.",
+       "Pression de la récolte et ventes des fonds à l'automne : la récolte américaine s'accélérant, les fonds ont réduit leur position nette acheteuse de 90 314 contrats à 55 943 dans la semaine au 27 octobre ; la production argentine et brésilienne était élevée.",
+       "Le 27 décembre, Trump a déclaré qu'un projet de loi américain sur les exportations de puces avait fait dérailler le projet chinois de doubler ses achats de soja, blé et maïs américains ; le maïs mars a perdu 1,85 % à 172,24 $/t le 28 décembre, les exportations américaines accusant un retard de 26,84 % sur la campagne précédente.",
+       "Le 10 novembre, l'USDA a réduit le rendement du maïs américain à 179,6 boisseaux par acre contre 181,2 et la récolte à 15,893 milliards de boisseaux, abaissant alors les stocks de fin de campagne à 1,758 milliard."
+      ],
       "analysis": "",
       "context": [
        "Des révisions à la baisse des exportations par l'USDA avaient auparavant poussé les prix près de leurs plus bas de six mois, mettant en évidence la sensibilité aux rapports officiels offre-demande."
       ],
-      "hows": [],
+      "hows": [
+       "Moins d'exportations laissent plus de maïs en stock aux États-Unis en fin de campagne : les vendeurs doivent baisser leurs prix pour l'écouler.",
+       "Une récolte rapide met beaucoup de grain nouveau sur le marché d'un coup, et les ventes de contrats par les fonds accentuent la baisse.",
+       "La perte d'espoir d'achats chinois massifs réduit la demande attendue de maïs américain : les cours à terme baissent.",
+       "Une récolte plus petite que prévu signifie moins de maïs à vendre, ce qui a soutenu les prix quelques semaines."
+      ],
       "corr": "Évolution corrélée au blé (0,67) sur 90 jours ; le mois dernier, le maïs a augmenté de 0,7 % tandis que le blé a baissé de 1,5 %, la vigueur de la demande en alimentation animale ayant soutenu le maïs par rapport au blé.",
       "tags": [
        "Achats chinois",
@@ -22477,13 +21947,23 @@
      },
      "ar": {
       "move": "منخفض بنسبة 11.5% خلال 3 أشهر، من حوالي 197 إلى 174 USD/t",
-      "en": "تذبذب طبيعي: 0.7% ضمن النطاق المعتاد لهذه السوق (نحو ±5.9% خلال هذه الفترة)، فلا حاجة لحدث محدد لتفسيره.",
-      "points": [],
+      "en": "تراجعت الذرة على مدى ثلاثة أشهر لأن الحصاد الأمريكي زاد المعروض بينما تأخرت الصادرات الأمريكية كثيراً، ما دفع وزارة الزراعة الأمريكية في 10 ديسمبر إلى خفض توقع الصادرات ورفع المخزونات الأمريكية، ثم تلاشت آمال المشتريات الصينية أواخر ديسمبر.",
+      "points": [
+       "ضعف الطلب على الصادرات: في 10 ديسمبر خفضت وزارة الزراعة الأمريكية توقع صادرات الذرة 2026/27 بمقدار 2.54 مليون طن إلى 80.65 مليون طن ورفعت المخزونات النهائية إلى 47.21 مليون طن.",
+       "ضغط الحصاد وبيع الصناديق في الخريف: مع تسارع الحصاد الأمريكي خفضت الصناديق صافي مراكز الشراء بمقدار 90,314 عقداً إلى 55,943 في الأسبوع المنتهي في 27 أكتوبر؛ وكان إنتاج الأرجنتين والبرازيل مرتفعاً.",
+       "قال ترامب في 27 ديسمبر إن مشروع قانون أمريكي لتقييد تصدير الرقائق أفشل خطة الصين لمضاعفة مشترياتها من فول الصويا والقمح والذرة الأمريكية؛ فتراجعت ذرة مارس 1.85% إلى 172.24 دولار للطن في 28 ديسمبر، مع تأخر الصادرات الأمريكية 26.84% عن الموسم الماضي.",
+       "في 10 نوفمبر خفضت وزارة الزراعة الأمريكية غلة الذرة إلى 179.6 بوشل للفدان من 181.2 والمحصول إلى 15.893 مليار بوشل، فخفضت المخزونات النهائية حينها إلى 1.758 مليار بوشل."
+      ],
       "analysis": "",
       "context": [
        "أدت التخفيضات السابقة في صادرات وزارة الزراعة الأمريكية (USDA) إلى دفع الأسعار قرب أدنى مستوياتها في ستة أشهر، مما يسلط الضوء على الحساسية تجاه تقارير العرض والطلب الرسمية."
       ],
-      "hows": [],
+      "hows": [
+       "قلة الصادرات تترك مزيداً من الذرة في المخازن الأمريكية بنهاية الموسم، فيضطر البائعون لقبول أسعار أدنى لتصريفها.",
+       "الحصاد السريع يطرح كميات كبيرة من الحبوب الجديدة دفعة واحدة، وبيع الصناديق للعقود الآجلة يزيد الضغط النزولي.",
+       "تلاشي آمال المشتريات الصينية الكبيرة يقلص الطلب المتوقع على الذرة الأمريكية، فتنخفض العقود الآجلة.",
+       "محصول أصغر من المتوقع يعني ذرة أقل للبيع، ما دعم الأسعار لبضعة أسابيع."
+      ],
       "corr": "يتحرك بشكل وثيق مع القمح (0.67) على مدى 90 يومًا؛ وفي الشهر الماضي ارتفعت أسعار الذرة بنسبة 0.7% بينما انخفض القمح بنسبة 1.5%.",
       "tags": [
        "الذرة",
@@ -22505,7 +21985,7 @@
     "desk": "2026-12-30T21:38:27Z",
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-31T00:38:25.792Z",
+     "at": "2026-12-31T01:22:54.953Z",
      "mode": "rules",
      "issues": 0
     }
@@ -23927,7 +23407,7 @@
     "desk": "2026-12-30T17:26:26Z",
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-31T00:38:25.792Z",
+     "at": "2026-12-31T01:22:54.953Z",
      "mode": "rules",
      "issues": 0
     }
@@ -25200,54 +24680,38 @@
     "outlook": {
      "short": {
       "dir": "down",
-      "base": "2750.0",
+      "base": "2750",
       "range": "2458-3188",
-      "medium": "down",
       "conf": "medium",
-      "why": "Prices remain under downward pressure alongside broader soft commodity weakness and technicals trading well below moving averages."
+      "why": "Prices remain below short-term moving averages following recent profit-taking, though extreme lows in US crop production limit downside momentum."
      },
      "medium": {
-      "dir": "down",
-      "base": "2400.0",
+      "dir": "up",
+      "base": "3100",
       "range": "1907-3739",
-      "conf": "low",
-      "why": "Long-term trend points lower from historical highs, but extreme annual volatility leaves room for unexpected weather shocks."
+      "conf": "medium",
+      "why": "Structural supply deficits from multi-year low US crops and disease pressures will eventually drive prices back toward moving averages."
      },
      "watch": [
-      "Weather patterns in key Brazilian and Floridian growing regions",
-      "Broad agricultural commodity index trends"
+      "Florida crop progress reports and USDA supply estimates",
+      "Fungicide and disease outbreak headlines in key producing regions"
      ],
      "reco": {
-      "procurement": "Buy hand-to-mouth for the next 2 weeks; wait for prices to test lower statistical bands before securing Q1 volume.",
-      "finance": "Budget concentrate imports using a conservative base of 2,750 USD/t given current downward momentum."
+      "procurement": "Buy 4-6 weeks of cover now; wait for dips toward 2,650 before adding further volumes.",
+      "finance": "Maintain Q1 budget buffers at 2,900 USD/t given high volatility; prepare for potential price adjustments."
      },
-     "at": "2026-12-31T00:11:32.124Z"
+     "at": "2026-12-31T01:22:54.876Z"
     },
-    "unconfirmed": [
-     {
-      "at": "2026-12-31T00:38:25.792Z",
-      "dir": "down",
-      "text": "Futures under pressure as soft commodities face selling pressure.",
-      "how": "Sellers offload contracts due to broad sector weakness, pushing prices lower as supply meets reduced buyer urgency.",
-      "src": [
-       2
-      ],
-      "by": [
-       "Howl.Link"
-      ],
-      "fr": null,
-      "ar": null
-     }
-    ],
+    "unconfirmed": [],
     "noise": {
      "pct": -3.5,
      "band": 9.1
     },
     "unexplained": false,
     "audit": {
-     "at": "2026-12-31T00:38:25.792Z",
+     "at": "2026-12-31T01:22:54.953Z",
      "mode": "rules",
-     "issues": 3
+     "issues": 2
     },
     "i18n": {
      "ar": {
@@ -25260,7 +24724,7 @@
        "بيانات المخزونات وطلب شركات التعبئة والتغليف"
       ],
       "move": "انخفاض بنسبة 3.5% خلال أسبوع، من حوالي 2,925 إلى 2,823",
-      "en": "تقلب طبيعي: -3.5% تقع ضمن النطاق المعتاد لهذا السوق البالغ حوالي ±9.1% خلال هذه الفترة، لذا لا توجد حاجة لحدث معين لتفسيره.",
+      "en": "تذبذب طبيعي: -3.5% ضمن النطاق المعتاد لهذه السوق (نحو ±9.1% خلال هذه الفترة)، فلا حاجة لحدث محدد لتفسيره.",
       "corr": "يتحرك بشكل مستقل عن السكر الخام (-0.16 على مدار 90 يوماً)، دون وجود ارتباط واضح في الفترة الأخيرة.",
       "short_why": "الأسعار تنحدر نحو الانخفاض وسط ضغوط بيعية واسعة في السلع الزراعية الخفيفة، على الرغم من العجز الهيكلي طويل الأجل في الإمدادات وانخفاض غلال المحاصيل في الولايات المتحدة.",
       "medium_why": "التداول أدنى بكثير من المتوسطين المتحركين MA50 وMA200؛ ومن المرجح أن يؤدي تدمير الطلب عند مستويات الأسعار القياسية إلى دفع الأسعار نحو العودة للمتوسط هبوطياً على مدار شهر.",
@@ -26785,27 +26249,27 @@
     "outlook": {
      "short": {
       "dir": "down",
-      "base": "2.65",
-      "range": "2.401-3.123",
+      "base": "2.650",
+      "range": "2.404-3.126",
       "conf": "high",
-      "why": "Unusually warm weather forecasts sharply reduce near-term heating demand, driving heavy liquidation and plunging spot prices."
+      "why": "Well-above-normal temperature forecasts cut heating demand while production runs near records, reinforced by the cheaper February contract rollover."
      },
      "medium": {
       "dir": "sideways",
+      "base": "2.950",
+      "range": "1.859-3.671",
       "conf": "medium",
-      "base": "2.90",
-      "range": "1.856-3.668",
-      "why": "Prices hover near annual lows; winter weather volatility will dictate range-bound recovery towards the 200-day moving average."
+      "why": "Prices should mean-revert toward the 200-day average as winter weather occasionally normalizes, balancing robust domestic supply."
      },
      "watch": [
-      "Extended winter weather forecasts",
-      "EIA weekly storage reports"
+      "Updated NOAA temperature forecasts for mid-to-late January",
+      "EIA weekly storage withdrawal reports"
      ],
      "reco": {
-      "procurement": "Secure spot utility needs now while unseasonably warm weather depresses gas input costs.",
-      "finance": "Keep energy contingency buffers intact as winter weather spikes remain an upside risk."
+      "procurement": "Cover immediate utility and generator needs spot; hold off on forward purchases while mild weather persists.",
+      "finance": "Reflect lower energy input costs in short-term operational budgets; hedge Q2 exposure if prices test 2.500."
      },
-     "at": "2026-12-30T23:54:45.977Z"
+     "at": "2026-12-31T01:22:54.876Z"
     },
     "i18n": {
      "fr": {
@@ -26883,7 +26347,7 @@
     "desk": "2026-12-30T17:26:26Z",
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-31T00:38:25.792Z",
+     "at": "2026-12-31T01:22:54.953Z",
      "mode": "rules",
      "issues": 0
     }
@@ -28490,32 +27954,32 @@
     "outlook": {
      "short": {
       "dir": "down",
-      "base": "2.95",
-      "range": "2.774-3.293",
+      "base": "2.950",
+      "range": "2.770-3.287",
       "conf": "medium",
-      "why": "Crude oil weakness and rising US distillate stocks continue to drag NY Harbor ULSD lower despite regional geopolitical friction."
+      "why": "Crude oil weakness and rising US distillate stocks continue to exert downward pressure on NY Harbor ULSD near-term."
      },
      "medium": {
-      "dir": "down",
+      "dir": "sideways",
+      "base": "3.400",
+      "range": "2.379-3.678",
       "conf": "medium",
-      "base": "2.85",
-      "range": "2.383-3.684",
-      "why": "Trading below all key moving averages with high refinery output capping distillate cracks across the West of Suez."
+      "why": "Prices will likely consolidate between recent lows and the 50-day average as refinery output balances seasonal transport demand."
      },
      "watch": [
-      "EIA distillate inventory data",
-      "Middle East and Red Sea shipping security"
+      "OPEC+ production quota decisions and crude inventory data",
+      "Geopolitical developments affecting maritime freight and supply routes"
      ],
      "reco": {
-      "procurement": "Maintain 3-4 weeks of diesel cover for factory generators and truck fleets; buy incrementally on weakness.",
-      "finance": "Reflect lower fuel surcharges and freight costs in Q1 logistics budgets."
+      "procurement": "Lock in 3 months of diesel cover at current multi-month lows around 3.03 USD/gal for fleet and generators.",
+      "finance": "Keep logistics budget assumptions conservative; no immediate transport tariff adjustments required."
      },
-     "at": "2026-12-30T23:54:45.977Z"
+     "at": "2026-12-31T01:22:54.876Z"
     },
     "desk": "2026-12-30T21:38:27Z",
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-31T00:38:25.792Z",
+     "at": "2026-12-31T01:22:54.953Z",
      "mode": "rules",
      "issues": 0
     }
@@ -30075,24 +29539,24 @@
       "base": "2520",
       "range": "2449-2693",
       "conf": "high",
-      "why": "Slumping to 18-month lows on projected oversupply, easing market squeezes, and broad industrial metals liquidations."
+      "why": "Unwinding of LME delivery squeezes and the return of Emirates Global Aluminium's smelter reinforce surplus expectations, dragging prices lower."
      },
      "medium": {
       "dir": "down",
-      "conf": "medium",
-      "base": "2450",
+      "base": "2600",
       "range": "2264-2878",
-      "why": "Persistent structural glut forecasts and prices firmly below the 200-day average point to a lower trading channel."
+      "conf": "medium",
+      "why": "Persistent glut forecasts and weak macroeconomic sentiment will keep prices well below the 200-day moving average."
      },
      "watch": [
-      "LME inventory shifts and spread caps",
-      "Global manufacturing PMI releases"
+      "LME warehouse inventory levels and spread regulations",
+      "Smelter output updates from major Middle Eastern and Asian producers"
      ],
      "reco": {
-      "procurement": "Lock in 3 months of can raw material cover given attractive multi-month lows around 2,571 USD/t.",
-      "finance": "Favorable input costs; hold finished beverage pricing steady and preserve gross margins."
+      "procurement": "Stagger purchases for can manufacturing; secure spot requirements as prices test 52-week lows.",
+      "finance": "Favorable raw material costs for packaging; maintain current product pricing without upward revision."
      },
-     "at": "2026-12-30T23:54:45.977Z"
+     "at": "2026-12-31T01:22:54.876Z"
     },
     "i18n": {
      "fr": {
@@ -30151,7 +29615,7 @@
     "desk": "2026-12-30T17:26:26Z",
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-31T00:38:25.792Z",
+     "at": "2026-12-31T01:22:54.953Z",
      "mode": "rules",
      "issues": 0
     }
@@ -31510,27 +30974,27 @@
     "outlook": {
      "short": {
       "dir": "up",
-      "base": "12300.0",
-      "range": "11485-12806",
+      "base": "12300",
+      "range": "11479-12799",
       "conf": "medium",
-      "why": "Supply disruptions and extended mine shutdowns in Chile provide immediate upward momentum despite broader macroeconomic headwinds."
+      "why": "Acute physical scarcity in China, record import premiums, and ongoing mine shutdowns in Chile support near-term momentum."
      },
      "medium": {
       "dir": "sideways",
-      "base": "12000.0",
-      "range": "10487-13803",
+      "base": "12800",
+      "range": "10482-13796",
       "conf": "medium",
-      "why": "Mine supply tightness balances against sluggish global industrial demand, keeping prices rangebound below the 200-day average."
+      "why": "Prices will oscillate between supply tightness in China and broader global manufacturing demand concerns below the 200-day average."
      },
      "watch": [
-      "Mine strike developments and court rulings in South America",
-      "Global manufacturing PMI prints"
+      "Resolution timeline for Anglo American's Los Bronces mine shutdown",
+      "Shanghai bonded warehouse inventory levels and import premiums"
      ],
      "reco": {
-      "procurement": "Buy hand-to-mouth; avoid chasing short-term price spikes driven by temporary mine shutdown headlines.",
-      "finance": "Hold electrical and maintenance spares budget flat; copper's divergence from other metals is temporary."
+      "procurement": "Maintain buffer stocks for electrical and maintenance needs; avoid aggressive long-term forward buying on current spikes.",
+      "finance": "Monitor overall metal basket exposure carefully as high volatility persists across industrial inputs."
      },
-     "at": "2026-12-31T00:11:32.124Z"
+     "at": "2026-12-31T01:22:54.876Z"
     },
     "i18n": {
      "fr": {
@@ -31580,7 +31044,7 @@
     "desk": "2026-12-30T17:26:26Z",
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-31T00:38:25.792Z",
+     "at": "2026-12-31T01:22:54.953Z",
      "mode": "rules",
      "issues": 0
     }
@@ -33092,7 +32556,7 @@
     "desk": "2026-12-30T17:26:26Z",
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-31T00:38:25.792Z",
+     "at": "2026-12-31T01:22:54.953Z",
      "mode": "rules",
      "issues": 0
     }
@@ -33105,10 +32569,10 @@
    "unit": "USD per GBP",
    "dp": 4,
    "cost": 0,
-   "value": 1.2700831890106201,
+   "value": 1.2696316242218018,
    "prev": 1.273236632347107,
    "date": "2026-12-31",
-   "change_pct": -0.24767142700518052,
+   "change_pct": -0.28313732370860434,
    "series": [
     [
      "2026-12-01",
@@ -33196,7 +32660,7 @@
     ],
     [
      "2026-12-31",
-     1.2700831890106201
+     1.2696316242218018
     ]
    ],
    "long": [
@@ -34238,7 +33702,7 @@
     ],
     [
      "2026-12-31",
-     1.27008
+     1.26963
     ]
    ],
    "hist": {
@@ -34248,18 +33712,18 @@
     "m6": -5.2,
     "y1": -5.2,
     "hi52": 1.382533073425293,
-    "lo52": 1.2700831890106201,
+    "lo52": 1.2696316242218018,
     "hi52_date": "2026-01-29",
     "lo52_date": "2026-12-31",
-    "ma20": 1.28603,
-    "ma50": 1.31004,
+    "ma20": 1.28601,
+    "ma50": 1.31003,
     "ma200": 1.33324,
     "vol_ann": 5.4,
     "y2": 1.2,
     "since": "2024-12-31",
     "hi3m": 1.34771,
     "hi3m_date": "2026-11-05",
-    "lo3m": 1.27008,
+    "lo3m": 1.26963,
     "lo3m_date": "2026-12-31"
    },
    "source": "Yahoo Finance",
@@ -34426,7 +33890,7 @@
       "name": "EUR/USD",
       "r": 0.86,
       "n": 90,
-      "m1a": -2.4,
+      "m1a": -2.5,
       "m1b": -2.4
      }
     ],
@@ -34579,7 +34043,7 @@
     "desk": "2026-12-30T17:26:26Z",
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-31T00:38:25.792Z",
+     "at": "2026-12-31T01:22:54.953Z",
      "mode": "rules",
      "issues": 0
     }
@@ -36078,9 +35542,136 @@
     "desk": "2026-12-30T17:26:26Z",
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-31T00:38:25.792Z",
+     "at": "2026-12-31T01:22:54.953Z",
      "mode": "rules",
      "issues": 0
+    },
+    "explain": {
+     "en": {
+      "title": "USD/NGN Rose 2.6% Because Falling Reserves and High Year-End Import Demand Weakened the Naira",
+      "what": "The USD/NGN exchange rate rose 2.6% over the past month, moving from approximately 1,357 to 1,393 NGN per USD. This means the Nigerian naira weakened against the US dollar over this period.",
+      "why": [
+       {
+        "text": "Nigeria's gross reserves fell about $2.55bn in December to $50.94bn on 23 December, leaving the central bank less room to sell dollars and defend the naira.",
+        "src": [
+         1,
+         2
+        ]
+       },
+       {
+        "text": "November FX inflows fell 29% to $5.9bn and net portfolio outflows reached $1.6bn, while Q3 imports rose 21.5% to $13.5bn, raising demand for dollars.",
+        "src": [
+         3
+        ]
+       },
+       {
+        "text": "Year-end dollar demand from imports and travel peaked, pushing official-market turnover to a 2026 record of $5.08bn in the week to 18 December.",
+        "src": [
+         4,
+         5
+        ]
+       },
+       {
+        "text": "The central bank raised dollar sales 18% to $2.9bn in November and let banks sell up to $1m cash to bureaux de change, pulling USD/NGN back from its highs as the naira closed at N1,390 on 29 December.",
+        "src": [
+         9,
+         7,
+         8,
+         6
+        ]
+       }
+      ],
+      "means": "For ITE Congo, the Nigerian naira is an indirect signal of regional currency and trade dynamics in West Africa, even though your functional currency is the XAF tied to the euro. It highlights how falling foreign reserves and seasonal import demand can pressure a neighboring or regional currency, though it has no direct impact on your USD and EUR supplier payments.",
+      "watch": [
+       "Nigeria's foreign exchange reserves level",
+       "Central bank dollar intervention sales volume",
+       "Seasonal import and travel demand for US dollars"
+      ]
+     },
+     "fr": {
+      "title": "USD/NGN en hausse de 2,6 % en raison de la baisse des réserves et de la forte demande d'importation de fin d'année qui ont affaibli le naira",
+      "what": "Le taux de change USD/NGN a augmenté de 2,6 % au cours du mois écoulé, passant d'environ 1 357 à 1 393 NGN par USD. Cela signifie que le naira nigérian s'est affaibli face au dollar américain sur cette période.",
+      "why": [
+       {
+        "text": "Les réserves brutes du Nigéria ont chuté d'environ 2,55 milliards de dollars en décembre pour s'établir à 50,94 milliards de dollars le 23 décembre, laissant à la banque centrale moins de marge pour vendre des dollars et défendre le naira.",
+        "src": [
+         1,
+         2
+        ]
+       },
+       {
+        "text": "Les entrées de devises en novembre ont chuté de 29 % à 5,9 milliards de dollars et les sorties nettes de portefeuille ont atteint 1,6 milliard de dollars, tandis que les importations du troisième trimestre ont augmenté de 21,5 % à 13,5 milliards de dollars, accroissant la demande de dollars.",
+        "src": [
+         3
+        ]
+       },
+       {
+        "text": "La demande de dollars de fin d'année liée aux importations et aux voyages a atteint un pic, poussant le volume du marché officiel à un record pour 2026 de 5,08 milliards de dollars la semaine se terminant le 18 décembre.",
+        "src": [
+         4,
+         5
+        ]
+       },
+       {
+        "text": "La banque centrale a augmenté ses ventes de dollars de 18 % à 2,9 milliards de dollars en novembre et a permis aux banques de vendre jusqu'à 1 million de dollars en espèces aux bureaux de change, ramenant l'USD/NGN de ses sommets alors que le naira clôturait à N1 390 le 29 décembre.",
+        "src": [
+         9,
+         7,
+         8,
+         6
+        ]
+       }
+      ],
+      "means": "Pour ITE Congo, le naira nigérian constitue un signal indirect de la dynamique monétaire et commerciale régionale en Afrique de l'Ouest, bien que votre monnaie fonctionnelle soit le XAF arrimé à l'euro. Cela met en évidence la manière dont la baisse des réserves de change et la demande saisonnière d'importations peuvent exercer des pressions sur une devise voisine ou régionale, sans impact direct sur vos paiements fournisseurs en USD et en EUR.",
+      "watch": [
+       "Le niveau des réserves de change du Nigéria",
+       "Le volume des ventes d'intervention en dollars de la banque centrale",
+       "La demande saisonnière de dollars liée aux importations et aux voyages"
+      ]
+     },
+     "ar": {
+      "title": "ارتفاع زوج الدولار/النايرا (USD/NGN) بنسبة 2.6% بسبب انخفاض الاحتياطيات وارتفاع الطلب على الواردات في نهاية العام مما أدى إلى ضعف النايرا",
+      "what": "ارتفع سعر صرف الدولار مقابل النايرا بنسبة 2.6% خلال الشهر الماضي، منتقلاً من حوالي 1,357 إلى 1,393 نايرات لكل دولار أمريكي. وهذا يعني أن النايرا النيجيرية قد ضعفت مقابل الدولار الأمريكي خلال هذه الفترة.",
+      "why": [
+       {
+        "text": "انخفضت احتياطيات نيجيريا الإجمالية بنوالي 2.55 مليار دولار في ديسمبر لتصل إلى 50.94 مليار دولار في 23 ديسمبر، مما ترك للبنك المركزي مجالاً أقل لبيع الدولار والدفاع عن النايرا.",
+        "src": [
+         1,
+         2
+        ]
+       },
+       {
+        "text": "انخفضت تدفقات النقد الأجنبي في نوفمبر بنسبة 29% لتصل إلى 5.9 مليار دولار وبلغت صافي التدفقات الخارجة للمحافظ الاستثمارية 1.6 مليار دولار، بينما ارتفعت واردات الربع الثالث بنسبة 21.5% لتصل إلى 13.5 مليار دولار، مما زاد الطلب على الدولار.",
+        "src": [
+         3
+        ]
+       },
+       {
+        "text": "بلغ الطلب على الدولار في نهاية العام بسبب الواردات والسفر ذروته، حيث بلغ حجم التداول في السوق الرسمية رقماً قياسياً لعام 2026 بلغ 5.08 مليار دولار في الأسبوع المنتهي في 18 ديسمبر.",
+        "src": [
+         4,
+         5
+        ]
+       },
+       {
+        "text": "رفع البنك المركزي مبيعاته من الدولار بنسبة 18% لتصل إلى 2.9 مليار دولار في نوفمبر وسمح للبنوك ببيع ما يصل إلى مليون دولار نقداً لمكاتب الصرافة، مما أدى إلى تراجع زوج الدولار/النايرا عن مستوياته المرتفعة حيث أغلقت النايرا عند 1,390 نايرا في 29 ديسمبر.",
+        "src": [
+         9,
+         7,
+         8,
+         6
+        ]
+       }
+      ],
+      "means": "بالنسبة لشركة ITE Congo، يُعد النايرا النيجيرية مؤشراً غير مباشر لديناميكيات العملة والتجارة الإقليمية في غرب إفريقيا، على الرغم من أن عملتكم التشغيلية هي الفرنك الإفريقي (XAF) المرتبط باليورو. وهو يوضح كيف يمكن أن يؤدي انخفاض الاحتياطيات الأجنبية والطلب الموسمى على الواردات إلى الضغط على العملات المجاورة أو الإقليمية، دون تأثير مباشر على مدفوعات الموردين بالدولار الأمريكي واليورو.",
+      "watch": [
+       "مستوى احتياطيات النقد الأجنبي في نيجيريا",
+       "حجم مبيعات تدخل البنك المركزي بالدولار",
+       "الطلب الموسمي على الواردات والسفر للحصول على الدولار"
+      ]
+     },
+     "sig": "Nigeria's gross reserves fell about $2.55bn in December to $50.94bn on 23 December, below the central bank's $51.04bn projection; SAMTL Research says CBN dollar sales cost about $2.4bn since October's peak.|Dollar inflows dropped: November FX inflows fell 29% to $5.9bn and net portfolio outflows reached $1.6bn, while Q3 imports rose 21.5% to $13.5bn, raising demand for dollars.|Year-end dollar demand from imports and travel peaked: official-market turnover hit a 2026 record of $5.08bn in the week to 18 December, and the naira closed at N1,405/$ on 15 December, its weakest since March.|The central bank raised dollar sales 18% to $2.9bn in November and let banks sell up to $1m cash to bureaux de change; the naira closed at N1,390 on 29 December, strongest since 8 December.",
+     "at": "2026-12-31T01:16:33.259Z"
     }
    }
   },
@@ -36091,18 +35682,18 @@
    "unit": "USD/t",
    "dp": 0,
    "cost": 0,
-   "value": 133.54036801705445,
-   "prev": 127.7832077089163,
+   "value": 131.2987002851792,
+   "prev": 126.79222571631897,
    "change_pct": null,
    "date": "2026-12-31",
    "series": [],
    "local": {
-    "value": 1003.9719999999998,
+    "value": 994.8340000000007,
     "unit": "RMB/t",
-    "cost_rmb": 6730
+    "cost_rmb": 6701
    },
    "computed": true,
-   "note": "Bottle-grade PET futures 7734 RMB/t minus feedstock cost 6730 RMB/t (0.859 × PTA 5962 + 0.335 × MEG 4802). Below ~300 RMB/t producers usually cut runs, which supports prices.",
+   "note": "Bottle-grade PET futures 7696 RMB/t minus feedstock cost 6701 RMB/t (0.859 × PTA 5944 + 0.335 × MEG 4762). Below ~300 RMB/t producers usually cut runs, which supports prices.",
    "source": "Calculated from Zhengzhou and Dalian futures (CCFGroup cost formula)",
    "url": "https://www.ccfgroup.com/",
    "long": [
@@ -36121,9 +35712,12 @@
     [
      "2026-12-30",
      133.5307546974961
+    ],
+    [
+     "2026-12-31",
+     131.2987002851792
     ]
-   ],
-   "hist": {}
+   ]
   }
  ],
  "static_rates": [
@@ -36689,7 +36283,7 @@
      {
       "title": "China’s November crude oil imports rebound to pre-war levels, rise 24 percent month-on-month",
       "source": "Polymerupdate",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5lZHVFNzNhdDB1Sm9xdFptT1ZoUi1IN0hxVm9NZEw5bTk3SGY1cnY0dWJHVDB6Ym5kR19rbzl1cFU1TUxKX2RHbkJFVDliUzlqd0hXbEMwVHZhLXc0b2hPXzExUTI2dw?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBoWTFzUXdRR2dNYmV3RTloYVlkcUJxQlFIdGJ0UzltNDJGcjNzRlM1d1d0UG93Vl9MNno1ZlJOU3FINGxFNEs5amJSRF9CdElERVc4MFJJaGI5SGk5WElv?oc=5",
       "date": "2026-12-08T08:00:00.000Z"
      },
      {
@@ -40642,27 +40236,6 @@
    "id": "n1-2026-12-30",
    "cat": "africa",
    "lang": "en",
-   "title": "Tullow Oil PLC (TQW0y.MU) | Stock Price & Latest News",
-   "source": "Reuters",
-   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1sWTBpYkJ1eHB4WDdkVUI2clM1WmJSTWZmTGI5MXBlZHNibUpDLUcyMWpkdGFLZjRjZjk2aEUybWdWeDJIcGNGcGVoTmoxbTBvcm84d0NMbkNZTlZVSXcwTEt0YnFuM21KTXRhcGk4RUw?oc=5",
-   "date": "2026-12-30T17:24:51.000Z",
-   "score": 5,
-   "t": {
-    "en": "Tullow Oil PLC (TQW0y.MU) | Stock Price & Latest News",
-    "fr": "Tullow Oil PLC (TQW0y.MU) | Cours de l’action et dernières nouvelles",
-    "ar": "زيت تالو PLC (TQW0y.MU) | أسعار الأسهم وآخر الأخبار"
-   },
-   "verify": {
-    "level": "tier1",
-    "by": [
-     "Reuters"
-    ]
-   }
-  },
-  {
-   "id": "n2-2026-12-30",
-   "cat": "africa",
-   "lang": "en",
    "title": "South Korea inflation quickens to 2.7% in 2026, keeps policy tightening bias alive",
    "source": "Reuters",
    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOaXRROEJfb19ocTJpd2dOdlRId2pJdjl4NjRnOG9RQlY4dmJmWV9nZ1FSWlNrMWtyT0IxQ0x5ekxIXy1kS3RGckUtTE5wT1dFQXhZQVNNXzlPWk00X0drb0VFNkVkX3ZQMmdtS1pDWXlSbzRmYkRLdG1tMlNZYS0wOEZzTFBMRkpfWm9VcTQta2ZTWVRDbmJoUDFqNlAyaUZrdm1wRUUzS2QzUGdOcUxrbmNBWkNOWWotTzlHenB1ckh4Zi1DS013?oc=5",
@@ -40687,15 +40260,14 @@
    }
   },
   {
-   "id": "n3-2026-12-30",
+   "id": "n2-2026-12-30",
    "cat": "africa",
    "lang": "en",
    "title": "Oil Market Braces for 2027 Surplus After a Year Beset by Crises",
-   "source": "Bloomberg",
+   "source": "Bloomberg.com",
    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQQmlxSlB2TVRMSTdvWTZMTUhubS1JclVHSWFjYmFZZHZPaHg0R0VnSjFxR2gzcU9IcnNyUmRLeG9wVXA5MkE1dkc5X0hubHBVa1NrbHlJWWpPUm1rTXlOR3AxWW9EWThZd3A2bXRvaUlUUXY5NDFiMGxJaUQyRE04aGhpZE9rcjhTdTNqeXJzSVdtZlhfU3lQOS1PQUxiTm9JN28xVFZ2MldWMGQyOVItQ2NVTE0?oc=5",
    "date": "2026-12-30T23:01:59.000Z",
    "score": 4.8,
-   "desc": "As oil prices close out their biggest annual increase in five years, traders are bracing for a 2027 that threatens both oversupply and tumult in equal measure.",
    "img": "https://www.bing.com/th?id=ONUT.rzf5qb6mzuVcnq2Cq-Z5LA&pid=News&w=900&h=1200&c=7&rs=1",
    "t": {
     "en": "Oil Market Braces for 2027 Surplus After a Year Beset by Crises",
@@ -40710,12 +40282,12 @@
    "verify": {
     "level": "tier1",
     "by": [
-     "Bloomberg"
+     "Bloomberg.com"
     ]
    }
   },
   {
-   "id": "n4-2026-12-30",
+   "id": "n3-2026-12-30",
    "cat": "official",
    "lang": "fr",
    "title": "SUNU : Gildas N’Zouba prend la direction de la zone CEMAC",
@@ -40742,28 +40314,7 @@
    }
   },
   {
-   "id": "n5-2026-12-30",
-   "cat": "official",
-   "lang": "fr",
-   "title": "Dons familiaux, assurance-vie, donations de titres : que change la loi de finances pour 2027 pour votre patrimoine",
-   "source": "J.P. Morgan Private Bank",
-   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxONzNoZllMb3NUZkNCM0Z6Ml9Wd0pRYlNuZ29KaEFrbU45YXl3RW0yR0RfZi1sSVRoaHlzbVJTUlhxRTBBNllwY3lQNmhCV0xLaV9xdzRPUF9zc29rLTkwdjVyNmJhV0ZoaEc2MGpFOXpsU1dzN2t1OEMzcUJPWFZvZHlvZ01tX0FPeFJQRXRUc2RZSFZpcnJoR0kxQ2tCZm9VU3N5QUUxREZkNGNpYlFWTmxFX2hVUFVGWDFVY1R4elFjNGt5ZmFHdHJ1T0ZNbVpJaHJLdTlLbTMwUQ?oc=5",
-   "date": "2026-12-30T06:30:00.000Z",
-   "score": 0.7,
-   "t": {
-    "fr": "Dons familiaux, assurance-vie, donations de titres : que change la loi de finances pour 2027 pour votre patrimoine",
-    "en": "Family donations, life insurance, securities donations: what does the finance law change for 2027 for your assets",
-    "ar": "التبرعات العائلية، التأمين على الحياة، التبرعات بالأوراق المالية: ما الذي يغيره قانون المالية لعام 2027 بالنسبة لأصولك؟"
-   },
-   "verify": {
-    "level": "single",
-    "by": [
-     "J.P. Morgan Private Bank"
-    ]
-   }
-  },
-  {
-   "id": "n6-2026-12-30",
+   "id": "n4-2026-12-30",
    "cat": "bev",
    "lang": "en",
    "title": "Omaha brewer with ALS brews beer in Europe to raise funds for ALS non-profit",
@@ -40790,7 +40341,7 @@
    }
   },
   {
-   "id": "n7-2026-12-30",
+   "id": "n5-2026-12-30",
    "cat": "cfo",
    "lang": "en",
    "title": "Dangers of using working capital to fund growth",
@@ -40811,7 +40362,7 @@
    }
   },
   {
-   "id": "n8-2026-12-30",
+   "id": "n6-2026-12-30",
    "cat": "cfo",
    "lang": "en",
    "title": "Form 4 Comstock Resources Inc: Roland O. Burns (Director, President & CFO) For: 28 December",
@@ -40832,7 +40383,7 @@
    }
   },
   {
-   "id": "n9-2026-12-30",
+   "id": "n7-2026-12-30",
    "cat": "cfo",
    "lang": "en",
    "title": "Vitesse Energy CFO buys $131,700 in common stock",
@@ -40853,7 +40404,7 @@
    }
   },
   {
-   "id": "n10-2026-12-30",
+   "id": "n8-2026-12-30",
    "cat": "cfo",
    "lang": "en",
    "title": "Blockchain Technology and a Shift in Corporate Treasury Functions",
@@ -40880,7 +40431,7 @@
    }
   },
   {
-   "id": "n11-2026-12-30",
+   "id": "n9-2026-12-30",
    "cat": "cfo",
    "lang": "en",
    "title": "FST Corp's CEO put $9,551 into the stock, and its CFO put in $14",
@@ -40901,7 +40452,7 @@
    }
   },
   {
-   "id": "n12-2026-12-30",
+   "id": "n10-2026-12-30",
    "cat": "lebanon",
    "lang": "en",
    "title": "Israeli drone strike hits bus in Tripoli, northern Lebanon",
@@ -40932,7 +40483,7 @@
    }
   },
   {
-   "id": "n13-2026-12-30",
+   "id": "n11-2026-12-30",
    "cat": "lebanon",
    "lang": "en",
    "title": "Israel says strike in Lebanon hit Hezbollah weapons, group denies claim",
@@ -40959,7 +40510,7 @@
    }
   },
   {
-   "id": "n14-2026-12-30",
+   "id": "n12-2026-12-30",
    "cat": "tech",
    "lang": "en",
    "title": "Maybank Singapore cyberattack caused by authentication flaws, central bank says",
@@ -40986,7 +40537,7 @@
    }
   },
   {
-   "id": "n15-2026-12-30",
+   "id": "n13-2026-12-30",
    "cat": "tech",
    "lang": "en",
    "title": "Emerging market investor mood at 2-year low as Fed, AI fears mount, HSBC survey shows",
@@ -41013,7 +40564,7 @@
    }
   },
   {
-   "id": "n16-2026-12-28",
+   "id": "n14-2026-12-28",
    "cat": "freight",
    "lang": "en",
    "title": "COSCO Shipping Holdings Co Ltd (CICOF.PK) | Stock Price & Latest News",
@@ -41034,14 +40585,36 @@
    }
   },
   {
-   "id": "n17-2026-12-30",
+   "id": "n15-2026-12-29",
+   "cat": "freight",
+   "lang": "en",
+   "title": "New satellite images reveal damage to Port of Havana",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQUkFjZTN4NDhVREJBbnFfQWprQU50MTQwV1hEN3diMFUxQmJZUWxtWEJtTjJuUGVIRkZFdzRyUDhBVENYT21EeGtCSVUtNHNCX1RWckJUQllaR1FMTXgtXzJibmxSY1ZSckEtOEVzSzVlcnktanJnRHpsOUpCelFMbzBvUDdyWVpKNVVNck9nZ21mQmpnN1E?oc=5",
+   "date": "2026-12-29T20:00:00.000Z",
+   "score": 2.4,
+   "img": "https://www.bing.com/th?id=ONUT.UHdMLlHv65Qzvg4WMXPU2w&pid=News&w=900&h=1200&c=7&rs=1",
+   "t": {
+    "en": "New satellite images reveal damage to Port of Havana",
+    "fr": "De nouvelles images satellite révèlent des dommages au port de La Havane",
+    "ar": "صور الأقمار الصناعية الجديدة تكشف الأضرار التي لحقت بميناء هافانا"
+   },
+   "verify": {
+    "level": "tier1",
+    "by": [
+     "Reuters"
+    ]
+   }
+  },
+  {
+   "id": "n16-2026-12-30",
    "cat": "freight",
    "lang": "en",
    "title": "ICTSI revises terms of Brazilian terminal acquisition",
    "source": "Splash247",
    "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOT1lXc1J6Y3ZkUm91UEVFVVdTOGtXT2FOYnExOVJESTlmbEpHcHl5U0w4ZkpQMDVLUlhNd1B6QjJBVHhJVTNiUWt4RUNfQTBLcUVPYWxNZXZ0Ni1sUGNvb0h0WWNTZDVPVkdtWFMtQVZ5cmJReExOTFNDOEV1TFY2Z2t3?oc=5",
    "date": "2026-12-30T11:25:32.000Z",
-   "score": 0.8999999999999999,
+   "score": 0.8,
    "t": {
     "en": "ICTSI revises terms of Brazilian terminal acquisition",
     "fr": "ICTSI révise les conditions d'acquisition du terminal brésilien",
@@ -41053,33 +40626,12 @@
      "Splash247"
     ]
    }
-  },
-  {
-   "id": "n18-2026-12-30",
-   "cat": "freight",
-   "lang": "en",
-   "title": "Evergreen promotes company veteran to president",
-   "source": "Splash247",
-   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBsSlVRb0MwWWVSY2gwQUplYklIbEtsNkd5ajRIRS1KR3NxWk83YW1EZGtPUlptTExFN1dkS1hxalRaVEhKblpEeVQwX2MzbHdTeTN5R3NHT3NheXhYYllDb1lHMkxmanE0TDFxWjJmZFFHV2NETkFFam1R?oc=5",
-   "date": "2026-12-30T11:03:18.000Z",
-   "score": 0.8,
-   "t": {
-    "en": "Evergreen promotes company veteran to president",
-    "fr": "Evergreen promeut un vétéran de l'entreprise au poste de président",
-    "ar": "يقوم Evergreen بترقية المخضرم في الشركة إلى منصب الرئيس"
-   },
-   "verify": {
-    "level": "single",
-    "by": [
-     "Splash247"
-    ]
-   }
   }
  ],
  "log": [
   "te soyoil: price sentence not found (using fallback)",
-  "worldwide: 473/876 on topic",
-  "africa: 243/744 on topic",
+  "worldwide: 479/878 on topic",
+  "africa: 241/740 on topic",
   "adiac feed: 10 items, 0 articles",
   "adiac page /: 21 articles",
   "adiac page /rubrique/economie: 5 articles",
@@ -41090,34 +40642,27 @@
   "official Les Dépêches de Brazzaville: 10 items from https://www.adiac-congo.com/rss.xml",
   "official BEAC: no readable feed",
   "official: 10 found, 5 recent; e.g. 2026-12-30 Règlement COBAC R-2026/01 relatif au service banca | 2026-12-29 Convention d'exploitation minière relative au mine | 2026-12-29 Loi n°48-2021 du 27 décembre 2021 portant approbat",
-  "congo mix: 801 found (39 Dépêches), 361 recent, 361 on topic, 230 kept → 3 official + 10 Dépêches + 8 others",
-  "official: 16/224 on topic",
-  "bev: 117/491 on topic",
-  "cfo: 54/105 on topic",
-  "lebanon: 213/712 on topic",
-  "tech: 319/621 on topic",
-  "freight: 135/382 on topic",
+  "congo mix: 798 found (39 Dépêches), 355 recent, 355 on topic, 225 kept → 3 official + 10 Dépêches + 8 others",
+  "official: 16/223 on topic",
+  "bev: 117/488 on topic",
+  "cfo: 50/104 on topic",
+  "lebanon: 212/710 on topic",
+  "tech: 322/626 on topic",
+  "freight: 139/381 on topic",
   "seen: 73 stories from earlier days left out; Congo left: 0",
   "congo final: none",
-  "photos: 11/20 {\"cached\":8,\"gnsig\":4,\"gnpage\":\"<!doctype html><html lang=\\\"en-US\\\" dir=\\\"ltr\\\"><head><base href\",\"nomatch\":15,\"othersrc\":26,\"empty\":15,\"sameStoryOtherOutlet\":1}",
-  "translated 4 new, reused 16, of 20",
+  "photos: 12/18 {\"cached\":10,\"empty\":15,\"othersrc\":13,\"nomatch\":6,\"gnsig\":2,\"gnpage\":\"<!doctype html><html lang=\\\"en-US\\\" dir=\\\"ltr\\\"><head><base href\",\"sameStoryOtherOutlet\":1}",
+  "translated 2 new, reused 16, of 18",
   "dedupe: 1 duplicates removed, 0 re-filed by region",
-  "ai try gemini-flash-latest 429 [{ \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error",
-  "ai: gemini gemini-flash-lite-latest",
-  "edition kept (0.9 h old)",
-  "photos: 0/2 {\"cached\":8,\"gnsig\":4,\"gnpage\":\"<!doctype html><html lang=\\\"en-US\\\" dir=\\\"ltr\\\"><head><base href\",\"nomatch\":15,\"othersrc\":26,\"empty\":21,\"sameStoryOtherOutlet\":1}",
-  "edition photos: 6/8"
+  "edition kept (1.1 h old)",
+  "photos: 0/3 {\"cached\":10,\"empty\":22,\"othersrc\":14,\"nomatch\":8,\"gnsig\":2,\"gnpage\":\"<!doctype html><html lang=\\\"en-US\\\" dir=\\\"ltr\\\"><head><base href\",\"sameStoryOtherOutlet\":1}",
+  "edition photos: 5/8"
  ],
  "gn_cache": {
   "https://news.google.com/rss/articles/CBMirAFBVV95cUxOZHRNYngybmtWMWpYQmdrbHJmTlRkLVFZVVczQjIzSHVoVnJDWHRuNFpfMjd2bm0wWVRMQlZRdkpBVlNDZ2s5WEtVazRGV1YwN1BUelBxQ1VQbUFOVWhIb3FnX1Y0d2xkV3ZCSmNJelZIc05yVDhORm1TTndqUXBSQnhkbXFaU0RTeHhlWW9xM0xFejdtU2RFT0N5WjBqSkQzZlhoaUZZMjdWcWpH?oc=5": {
    "v": 2,
    "img": "https://www.bing.com/th?id=ONUT.8AJKZ7bnQ5PpIpFJ_4WJKw&pid=News&w=900&h=1200&c=7&rs=1",
    "at": 1798676594773
-  },
-  "https://news.google.com/rss/articles/CBMicEFVX3lxTE1sWTBpYkJ1eHB4WDdkVUI2clM1WmJSTWZmTGI5MXBlZHNibUpDLUcyMWpkdGFLZjRjZjk2aEUybWdWeDJIcGNGcGVoTmoxbTBvcm84d0NMbkNZTlZVSXcwTEt0YnFuM21KTXRhcGk4RUw?oc=5": {
-   "v": 2,
-   "img": null,
-   "at": 1798676594637
   },
   "https://news.google.com/rss/articles/CBMixwFBVV95cUxOaXRROEJfb19ocTJpd2dOdlRId2pJdjl4NjRnOG9RQlY4dmJmWV9nZ1FSWlNrMWtyT0IxQ0x5ekxIXy1kS3RGckUtTE5wT1dFQXhZQVNNXzlPWk00X0drb0VFNkVkX3ZQMmdtS1pDWXlSbzRmYkRLdG1tMlNZYS0wOEZzTFBMRkpfWm9VcTQta2ZTWVRDbmJoUDFqNlAyaUZrdm1wRUUzS2QzUGdOcUxrbmNBWkNOWWotTzlHenB1ckh4Zi1DS013?oc=5": {
    "v": 2,
@@ -41134,11 +40679,6 @@
    "img": "https://www.financialafrik.com/wp-content/uploads/2026/12/gildas-nzouba-portrait-paysage.jpg",
    "at": 1798661755374
   },
-  "https://news.google.com/rss/articles/CBMi2gFBVV95cUxONzNoZllMb3NUZkNCM0Z6Ml9Wd0pRYlNuZ29KaEFrbU45YXl3RW0yR0RfZi1sSVRoaHlzbVJTUlhxRTBBNllwY3lQNmhCV0xLaV9xdzRPUF9zc29rLTkwdjVyNmJhV0ZoaEc2MGpFOXpsU1dzN2t1OEMzcUJPWFZvZHlvZ01tX0FPeFJQRXRUc2RZSFZpcnJoR0kxQ2tCZm9VU3N5QUUxREZkNGNpYlFWTmxFX2hVUFVGWDFVY1R4elFjNGt5ZmFHdHJ1T0ZNbVpJaHJLdTlLbTMwUQ?oc=5": {
-   "v": 2,
-   "img": null,
-   "at": 1798676594565
-  },
   "https://news.google.com/rss/articles/CBMitgFBVV95cUxQbkNPWDdqMGVSem9SYl9reUdEZXlwOG1oRGFEak5mUnM5eXlucUo3WW14ckp3cEE4aEd4YUdoVHFmcmU2WXZUek82bmhGdUhtcFNzbEltVmZyczZ2V2ZlNmFHb2Nxb3MxNWprYWp1ODJvSkY4eV9QbGVyUm5aeHhCeHc2SkZFck1JNUw2WmNURFJsWjg3Z25lNGRxbnpEMjNmT0JucXNxcnRsbXdROHhmQXZWS3l3Zw?oc=5": {
    "v": 2,
    "img": "https://www.bing.com/th?id=ONUT.d91bj4hR2z0cM2BBIHN4DA&pid=News&w=900&h=1200&c=7&rs=1",
@@ -41147,17 +40687,17 @@
   "https://news.google.com/rss/articles/CBMihgFBVV95cUxQRi1SdmI3by1XOGtZa0ZQRkdrcjUtWEg5NFhITFpCQ0dSUmEwdlA4czAtTGRSQmxKSVFOVGRucURibVZKY25ldHVUcjlCVDkxWG5iZ09iRUM3Y1R1VkptWUtMTkNFc2xGaTNyWTk2TVM1enVCa1dnSkh2dU5TdEhjZEtHNU1oZw?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798676595149
+   "at": 1798679352992
   },
   "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOQW5JTHJTSVBkWGpCcU9ra25FcVJMMjNjbVl6S2JvRFF4NXJ0enBEanJrMmNHR3B5Sk10TDdwdm5HQjVlTi00TUJjaW10SmhTV2NWX1QxMERaRWR2bEVtZDJzUlNuMVNEWHJSeHZtQjA3Vjh4SzM0WHgwdkFOcVdqalN1LUVBQWY3WVJWY3I4RW1vQzJJcTBHU0czNDZBdmV3MGQwd2tqRzQwNURzVEFqU2Y0MjZkQnpySW94aTdKTVJwTlNrNDZOY29vQkFwR2F6TW9lbDVkYVFsMmJOaXc?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798676685825
+   "at": 1798679225651
   },
   "https://news.google.com/rss/articles/CBMisAFBVV95cUxOcnQ5NURGMlVnQnhVRFFOVks5WExwN2VKdjZCY3RLcU93ZmtWdmhkVE9oMnF1TW9LblRYRVZHV1dpWWRpanpVb29tb2FZemV0TEtaZFVodEwwdWV1RGZad0d4Q2ppeWotU0dDR05DQzZjdlZKTnNmNWI5eElkVllhWG1ISVp4ckluSnpkMzJCN3p3Sm5Nc3ZQM2xGaG9SZTRUUlY3czNFcWxIQTd1eEJBSA?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798676685828
+   "at": 1798679353161
   },
   "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNQXQtWjBYLUNlbW91MWx2MHlqVVVFaUpQbW1kWGNkSmJlUUVkVXNhalRYRExMT3UzUDhtUkR5LWktbXdFWHJwdlk1MWdOVnl0WFVDRmI2azBKVFA0ekxzN1QtMG9yREVHZ0tLTjNrdWRtdUdEeWhtVi1GcmhjR3k0UFZOSVNOazZ6VGVzYkZYbjcwTTV6Y2d0MTJqejdTUE1jeU96cHBPU29xTGEybi1vaEZtWG9DemR4Tk5XcmMxaVNjY2tMU0tUUElDb3Q1UmN2UjdRdGV4OXI2V01Wdnc?oc=5": {
    "v": 2,
@@ -41167,7 +40707,7 @@
   "https://news.google.com/rss/articles/CBMingFBVV95cUxQUVphYkZhamJBS09aSTJZU0EtQlE4bU5lUjdqZXpZRTVXTFpsdzI0WnFVZklYT1lDRy1EMUxUM2Z6U0N6TWJLcXBlRWdDalFUNEoycXcxdWRIM1YzTVBCR0ZvOFhNVWY3OG0yTDhqRGpwWXBacThHbTBMS3FmLV9reXBkdGZLZHNzdjJSSlhKT0x5VnZ3MlBiaWNXaHFaQQ?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798676595277
+   "at": 1798679351996
   },
   "https://news.google.com/rss/articles/CBMikgFBVV95cUxQM1Ayc0NiMDFMT2QySVA3TWd3ZDJ6M1RkN29meW1KdEpmbjFnN1JrWHlWOEc1eUttLVdzbl9fV25WSk5yVFkwcm5naGh1V0ZzTmRYMldJT3ZESjhzb2E5b1laNE5QTXFZeUdvRXkxa1J6cXVSbVlJc3FNdFBKUzZJSHhiQm1yNWxid2NIZzVSdWhHQQ?oc=5": {
    "v": 2,
@@ -41192,24 +40732,24 @@
   "https://news.google.com/rss/articles/CBMicEFVX3lxTE5yZENnQzhlWGc3ZGdKUWZKQjgwUDJETEV0aEFZVDJZQzN0bEg4N2w5SUJzSHRDWWtPSUtISW9xekJ3N2djV1l6ZkN2SW51dFBOcWQ1bm05dElwRWEtZ1lDcW1rUTVKT0hhZlB1WEFLVHU?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798676595847
+   "at": 1798679226100
+  },
+  "https://news.google.com/rss/articles/CBMilgFBVV95cUxQUkFjZTN4NDhVREJBbnFfQWprQU50MTQwV1hEN3diMFUxQmJZUWxtWEJtTjJuUGVIRkZFdzRyUDhBVENYT21EeGtCSVUtNHNCX1RWckJUQllaR1FMTXgtXzJibmxSY1ZSckEtOEVzSzVlcnktanJnRHpsOUpCelFMbzBvUDdyWVpKNVVNck9nZ21mQmpnN1E?oc=5": {
+   "v": 2,
+   "img": "https://www.bing.com/th?id=ONUT.UHdMLlHv65Qzvg4WMXPU2w&pid=News&w=900&h=1200&c=7&rs=1",
+   "at": 1798679226618
   },
   "https://news.google.com/rss/articles/CBMiggFBVV95cUxOT1lXc1J6Y3ZkUm91UEVFVVdTOGtXT2FOYnExOVJESTlmbEpHcHl5U0w4ZkpQMDVLUlhNd1B6QjJBVHhJVTNiUWt4RUNfQTBLcUVPYWxNZXZ0Ni1sUGNvb0h0WWNTZDVPVkdtWFMtQVZ5cmJReExOTFNDOEV1TFY2Z2t3?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798676595858
-  },
-  "https://news.google.com/rss/articles/CBMiekFVX3lxTFBsSlVRb0MwWWVSY2gwQUplYklIbEtsNkd5ajRIRS1KR3NxWk83YW1EZGtPUlptTExFN1dkS1hxalRaVEhKblpEeVQwX2MzbHdTeTN5R3NHT3NheXhYYllDb1lHMkxmanE0TDFxWjJmZFFHV2NETkFFam1R?oc=5": {
-   "v": 2,
-   "img": null,
-   "at": 1798676595855
+   "at": 1798679226251
   }
  },
  "audit": {
-  "at": "2026-12-31T00:38:25.792Z",
+  "at": "2026-12-31T01:22:54.953Z",
   "mode": "rules",
-  "checked": 111,
-  "findings": 8
+  "checked": 104,
+  "findings": 5
  },
  "memo_i18n": {
   "at": "2026-12-30T21:41:10Z",
@@ -41370,6 +40910,5 @@
     }
    ]
   }
- },
- "prices_at": "2026-12-31T01:17:01.899Z"
+ }
 }

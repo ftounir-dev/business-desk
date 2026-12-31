@@ -1,6 +1,42 @@
 {
  "runs": [
   {
+   "at": "2026-12-31T01:22:54.953Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "pet_eu",
+     "rule": "procurement advice does not match the 3-month outlook (up)",
+     "action": "flagged",
+     "text": "Buy 4 weeks cover now; wait for dips toward 1,430 before locking longer-term volumes."
+    },
+    {
+     "id": "pta_cn",
+     "rule": "no cause confirmed by reliable sources",
+     "action": "flagged",
+     "text": "Up 0.85% today to 784 USD/t"
+    },
+    {
+     "id": "px_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (+0.8%): no market-moving news was reported for this period."
+    },
+    {
+     "id": "ojuice",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: -3.5% is inside this market's usual range of about ±9.1% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "ojuice",
+     "rule": "procurement advice does not match the 3-month outlook (up)",
+     "action": "flagged",
+     "text": "Buy 4-6 weeks of cover now; wait for dips toward 2,650 before adding further volumes."
+    }
+   ]
+  },
+  {
    "at": "2026-12-31T00:38:25.792Z",
    "mode": "rules",
    "findings": [
@@ -4879,66 +4915,6 @@
      "rule": "background not verified",
      "action": "removed",
      "text": "EU member states pressed for swift PFAS restriction, which could impact chemical formulations and packaging components for converters."
-    }
-   ]
-  },
-  {
-   "at": "2026-12-26T11:23:26.753Z",
-   "mode": "rules+ai",
-   "findings": [
-    {
-     "id": "silver",
-     "rule": "the wording contradicts the direction (confusing for a reader)",
-     "action": "removed",
-     "text": "US rate-hike bets and inflation fears lifted yields."
-    },
-    {
-     "id": "silver",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "A stronger dollar reduced metal appeal."
-    },
-    {
-     "id": "sunoil",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Prices in the Black Sea region and Ukraine remain steady around EUR 0.39/kg FCA for seeds and competitive for exports."
-    },
-    {
-     "id": "cocoa",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "High raw material costs continue to squeeze chocolate manufacturers' profit margins and push retail prices higher for consumers."
-    },
-    {
-     "id": "pet_cn",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A small move (-1.2%): no market-moving news was reported for this period."
-    },
-    {
-     "id": "pet_fea",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "European spot prices fell due to seasonal demand weakness, while contract values remained stable as buyers weigh risks for early 2027."
-    },
-    {
-     "id": "pet_eu",
-     "rule": "sources are older than the move (over 14 days)",
-     "action": "moved to background",
-     "text": "The EU opened a safeguard investigation into PET-chain imports."
-    },
-    {
-     "id": "pet_eu",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A small move (0.0%): no market-moving news was reported for this period."
-    },
-    {
-     "id": "pet_eu",
-     "rule": "finance advice relies on an FX move that is not happening (EUR/USD -2.6% in a month)",
-     "action": "clause removed",
-     "text": "Budget European resin at $1,470/t USD equivalent; EUR strength directly impacts local settlement costs."
     }
    ]
   }
