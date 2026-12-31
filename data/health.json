@@ -1,8 +1,8 @@
 {
- "at": "2026-12-31T01:23:31.760Z",
+ "at": "2026-12-31T07:25:33.744Z",
  "ok": false,
  "counts": {
-  "high": 2,
+  "high": 1,
   "medium": 6,
   "low": 2
  },
@@ -15,24 +15,6 @@
    "level": "high",
    "key": "news:congo",
    "text": "only 0 stories in the last 48 h"
-  },
-  {
-   "sev": "high",
-   "where": "news:markets",
-   "what": "only 0 stories in the last 48 h",
-   "fix": "widen the section's queries in config.json",
-   "level": "high",
-   "key": "news:markets",
-   "text": "only 0 stories in the last 48 h"
-  },
-  {
-   "sev": "medium",
-   "where": "news:worldwide",
-   "what": "only 1 stories in the last 48 h",
-   "fix": "widen the section's queries in config.json",
-   "level": "medium",
-   "key": "news:worldwide",
-   "text": "only 1 stories in the last 48 h"
   },
   {
    "sev": "medium",
@@ -51,6 +33,15 @@
    "level": "medium",
    "key": "news:official",
    "text": "only 1 stories in the last 168 h"
+  },
+  {
+   "sev": "medium",
+   "where": "news:markets",
+   "what": "only 1 stories in the last 48 h",
+   "fix": "widen the section's queries in config.json",
+   "level": "medium",
+   "key": "news:markets",
+   "text": "only 1 stories in the last 48 h"
   },
   {
    "sev": "medium",

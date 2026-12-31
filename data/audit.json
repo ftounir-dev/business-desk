@@ -1,6 +1,60 @@
 {
  "runs": [
   {
+   "at": "2026-12-31T07:22:08.322Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "pet_cn",
+     "rule": "no cause confirmed by reliable sources",
+     "action": "flagged",
+     "text": "Up 6.02% on the day to 1075 USD/t"
+    },
+    {
+     "id": "pet_fea",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.5% and MEG futures +3.6% in China, adding about 338 RMB to the raw-material cost of a tonne of PET (+5.0%)."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned for now; US crude stocks rose 828,000 barrels and the dollar held near a 21-month high."
+    },
+    {
+     "id": "pet_eu",
+     "rule": "procurement advice does not match the 3-month outlook (up)",
+     "action": "flagged",
+     "text": "Buy 4 weeks cover now; wait for dips toward 1,430 before locking longer-term volumes."
+    },
+    {
+     "id": "meg_cn",
+     "rule": "the analyst view only says there is no trigger",
+     "action": "not used",
+     "text": "Prices rose steadily over the past month, reaching a 3-month high of 660 USD/t, but the provided headlines lack a specific fresh news trigger to explain the exact daily move."
+    },
+    {
+     "id": "ojuice",
+     "rule": "not verified: only Howl.Link (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Futures faced broad selling pressure alongside other agricultural commodities."
+    },
+    {
+     "id": "ojuice",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: -3.8% is inside this market's usual range of about ±9.1% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "ojuice",
+     "rule": "procurement advice does not match the 3-month outlook (up)",
+     "action": "flagged",
+     "text": "Buy 4-6 weeks of cover now; wait for dips toward 2,650 before adding further volumes."
+    }
+   ]
+  },
+  {
    "at": "2026-12-31T01:22:54.953Z",
    "mode": "rules",
    "findings": [
@@ -4825,96 +4879,6 @@
      "rule": "not verified: only no source (needs a tier-1 source or two different outlets)",
      "action": "set aside as unconfirmed",
      "text": "Resin buyers adopted a cautious stance, flattening demand as they assessed ongoing supply chain risks."
-    }
-   ]
-  },
-  {
-   "at": "2026-12-26T11:48:20.048Z",
-   "mode": "rules+ai",
-   "findings": [
-    {
-     "id": "brent",
-     "rule": "correlation explanation rested on an unverified source",
-     "action": "replaced by the computed figures",
-     "text": "Over 90 days it moves closely with Crude Oil WTI (0.85), largely independently of EUR/USD (0.16)."
-    },
-    {
-     "id": "brent",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Middle East producers kept shipping crude even as tankers were hit near Hormuz, and Gulf exports rose in late November; Brent lost just under 19% in November after peaking above $110 in October."
-    },
-    {
-     "id": "wti",
-     "rule": "correlation explanation rested on an unverified source",
-     "action": "replaced by the computed figures",
-     "text": "Over 90 days it moves closely with Brent (0.85)."
-    },
-    {
-     "id": "wti",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Middle East producers kept shipping crude even as tankers were hit near Hormuz, and Gulf exports rose in late November; WTI lost just shy of 21% in November after peaking above $110 in October."
-    },
-    {
-     "id": "silver",
-     "rule": "the wording contradicts the direction (confusing for a reader)",
-     "action": "removed",
-     "text": "Energy-driven inflation fears lifted yields and strengthened the dollar, pressuring dollar-priced metals."
-    },
-    {
-     "id": "silver",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Market analysts are actively debating whether gold or silver will outperform in 2027, as macroeconomic rate paths remain the primary driver for both metals."
-    },
-    {
-     "id": "silver",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Sticky inflation fears drove persistent US rate-hike bets, pushing up yields and weighing heavily on precious metals."
-    },
-    {
-     "id": "cocoa",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Historical adjustments in West African farmgate pricing mechanisms continue to influence farmer incentives and upcoming mid-crop arrivals."
-    },
-    {
-     "id": "cocoa",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Retail consumers face soaring chocolate prices for upcoming shopping seasons as high raw bean costs pass down the supply chain."
-    },
-    {
-     "id": "pet_cn",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A small move (-1.2%): no market-moving news was reported for this period."
-    },
-    {
-     "id": "pet_fea",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Indian buyers eye summer demand as contract requirements support regional sentiment, keeping Far East Asia markers stable."
-    },
-    {
-     "id": "pet_eu",
-     "rule": "not verified: only no source (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Resin buyers weighed risks heading into 2027, flattening overall demand."
-    },
-    {
-     "id": "pet_eu",
-     "rule": "sources are older than the move (over 14 days)",
-     "action": "moved to background",
-     "text": "The European Union opened a safeguard investigation into PET-chain imports."
-    },
-    {
-     "id": "pet_eu",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "EU member states pressed for swift PFAS restriction, which could impact chemical formulations and packaging components for converters."
     }
    ]
   }
