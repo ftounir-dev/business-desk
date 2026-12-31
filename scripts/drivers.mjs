@@ -309,6 +309,10 @@ Return ONLY JSON: {"<id>": {"en": {"title": "", "what": "", "key": [{"label": ""
       const ok = o => o && o.title && o.what && Array.isArray(o.why) && o.why.length >= 2;
       if (!ok(x && x.en)) { log(`explain ${id}: no usable answer (${!t ? "empty reply" : !J || typeof J !== "object" ? "reply is not JSON, " + String(t).length + " chars" : !x ? "item missing, keys: " + Object.keys(J).slice(0, 4).join(",") : "missing " + ["title", "what", "why"].filter(k => !(x.en || {})[k] || (k === "why" && !((x.en || {}).why || []).length >= 2)).join("/")})`); continue; }
       const fix = o => ok(o) ? { ...o, why: o.why.map(w => ({ text: String(w.text || w), who: String(w.who || "").slice(0, 40), dir: /up/i.test(w.dir) ? "up" : /down/i.test(w.dir) ? "down" : "", src: (Array.isArray(w.src) ? w.src : []).map(Number).filter(k => k >= 1 && k <= n) })), key: (Array.isArray(o.key) ? o.key : []).filter(k => k && k.label && k.value).slice(0, 3).map(k => ({ label: String(k.label).slice(0, 60), value: String(k.value).slice(0, 24) })), link: /^direct/i.test(o.link) ? "direct" : "indirect", users: String(o.users || "").slice(0, 80), watch: (o.watch || []).slice(0, 3).map(String) } : null;
+      // quality gate: a text that names a company, talks to "you", is vague about currencies or hedges with "not reported" is refused, not shown
+      const DUMB = /\bITE\b|the company\b|your (company|business|beverages|snacks|imports|products|juice)|\b(US )?dollars? or euros?\b|\bUSD or EUR\b|purchasing power remains|if (shipping|logistics)[^.]{0,40}remain stable|not (been )?reported|financial advice/i;
+      const bad = [x.en.title, x.en.what, x.en.means, ...(x.en.watch || []), ...(x.en.why || []).map(w => w.text || w)].filter(t => DUMB.test(String(t || "")));
+      if (bad.length) { log(`explain ${id}: refused by the quality gate («${String(bad[0]).slice(0, 80)}»)`); continue; }
       d.explain = { en: fix(x.en), fr: fix(x.fr), ar: fix(x.ar), sig: sigOf(d), v: 5, at: new Date().toISOString() }; log(`explain ${id}: written`); }
   } catch (e) { log("explain: " + e.message.slice(0, 120)); }
 }
