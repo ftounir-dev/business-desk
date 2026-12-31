@@ -2953,6 +2953,16 @@ html.nrd-open{overflow:hidden}
   #sixty a.nh.nd-x .nh-go{display:inline-block;margin-top:4px;font-size:.86rem;font-weight:700;color:var(--cc,#d9a441)}
   #sixty .nd-row>a.nh.nd-x{background:color-mix(in srgb,var(--text) 5%,transparent)!important;padding-left:12px!important;padding-right:12px!important;margin:0 -12px!important;border-radius:12px!important}
 }
+
+.dayline{margin:14px 0 6px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.dayline .dl-k{display:block;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.dayline .dl-p{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;font-size:.98rem;line-height:1.4}
+.dayline .dl-m{white-space:nowrap}.dayline .dl-m b{font-weight:700}
+.dayline .dl-m em{font-style:normal;font-weight:800;font-family:var(--mono)}
+.dayline .dl-m em.up{color:var(--relief)}.dayline .dl-m em.dn{color:var(--pressure)}.dayline .dl-m em.fl{color:var(--muted)}
+.dayline .dl-s{font-style:normal;color:var(--muted)}
+.dayline .dl-t{display:block;width:100%;margin:10px 0 0;padding:10px 0 0;border:0;border-top:1px solid var(--line);background:none;color:var(--text);font:inherit;font-size:1rem;font-weight:700;line-height:1.35;text-align:start;cursor:pointer}
+.dayline .dl-t::after{content:" ›";color:var(--muted)}
 </style>
 </head>
 <body>
@@ -2976,6 +2986,7 @@ if(f>1.04){f=Math.min(f,1.6);var px=((innerWidth<720?15:16)/f).toFixed(2)+"px",s
 <!-- TODAY -->
 <div class="view" id="v-today">
   <div class="banner quiet" id="banner"><span class="dot"></span><div id="banner-text">Loading today's brief…</div></div>
+  <div class="dayline" id="dayline" hidden></div>
   <div class="since" id="since" hidden></div>
   <div class="hero" id="hero" hidden></div>
   <div class="movers" id="movers" data-h="Key prices"></div>
@@ -3766,7 +3777,7 @@ function renderHero(){
       <a class="h-go" href="#stories">${lang==="ar"?"اقرأ الأخبار":fr?"Lire l'édition":"Read the edition"} <span>↓</span></a>
     </div>`;
   const hg=$("#hero .h-go");if(hg)hg.onclick=e=>{e.preventDefault();const t=$("#sixty");if(t)t.scrollIntoView({behavior:"smooth",block:"start"});};
-  renderSince();
+  renderSince();try{renderDayline();}catch(e){console.log(e)}
   const ids=["usdxaf","eurusd","brent","gold","sunoil"],ms=ids.map(id=>B.markets.find(m=>m.id===id)).filter(Boolean);
   const big=ms.reduce((a,m)=>Math.abs(m.change_pct||0)>Math.abs(a.change_pct||0)?m:a,ms[0]||{});
   $("#movers").innerHTML=ms.map(m=>{const ch=m.change_pct||0,e=dirEff(ch);
@@ -3864,6 +3875,18 @@ function openNewsList(list,head){
   v.querySelectorAll("[data-x]").forEach(b=>b.onclick=close);document.addEventListener("keydown",kd);
   BK.push(close);requestAnimationFrame(()=>{v.classList.add("on");H0.classList.add("nrd-open");});
 }
+/* Today in one line: the biggest market moves (our own prices) and the top story (first of the briefing, ranked by impact). Nothing written by AI. */
+function renderDayline(){const el=$("#dayline");if(!el||!B)return;const L=(e,f,a)=>lang==="fr"?f:lang==="ar"?a:e;
+  const M=id=>B.markets.find(m=>m.id===id),pc=v=>(v>0?"+":v<0?"−":"")+fmt(Math.abs(v),1)+"%";
+  const nm=m=>({usdxaf:"USD/XAF",eurusd:"EUR/USD",sunoil:L("Sunflower oil","Tournesol","زيت دوار الشمس"),palmoil:L("Palm oil","Huile de palme","زيت النخيل"),natgas:L("Gas","Gaz","الغاز"),gold:L("Gold","Or","الذهب")}[m.id]||mkName(m));
+  const fx=M("usdxaf"),pool=["brent","gold","eurusd","sunoil","palmoil","sugar","wheat","natgas"].map(M).filter(m=>m&&isFinite(m.change_pct)&&Math.abs(m.change_pct)>=0.1).sort((a,b)=>Math.abs(b.change_pct)-Math.abs(a.change_pct)).slice(0,2);
+  const chip=(m,withV)=>{const c=m.change_pct||0,cl=c>=.05?"up":c<=-.05?"dn":"fl";return `<span class="dl-m"><b>${esc(nm(m))}</b>${withV?` ${fmt(m.value,m.dp)}`:""} <em class="${cl}">${pc(c)}</em></span>`;};
+  const mk=[fx&&chip(fx,true),...pool.map(m=>chip(m,false))].filter(Boolean).join('<i class="dl-s">·</i>');
+  const items=(B.summary&&(B.summary[lang]||B.summary.en))||[],top=items[0];
+  const nt=top&&top.url&&(B.news||[]).find(h=>h.url===top.url),tt=top?((nt&&nt.t&&nt.t[lang])||top.title):"";
+  if(!mk&&!tt){el.hidden=true;return;}
+  el.hidden=false;el.innerHTML=`<span class="dl-k">${L("Today in one line","La journée en une ligne","اليوم في سطر")}</span><p class="dl-p">${mk}</p>${tt?`<button type="button" class="dl-t">${esc(tt)}</button>`:""}`;
+  const b=el.querySelector(".dl-t");if(b)b.onclick=()=>{const t=document.querySelector('#sixty [data-tc="0"]')||document.querySelector("#sixty [data-tc]");if(t){t.scrollIntoView({block:"center",behavior:"smooth"});setTimeout(()=>t.click(),350);}};}
 function renderSince(){
   const el=$("#since");if(!el)return;const fr=lang==="fr",ar=lang==="ar";
   if(!VISIT.prev){el.hidden=true;visitSave();return;}

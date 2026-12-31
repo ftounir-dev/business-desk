@@ -75,7 +75,7 @@ for (const m of M) { const d = m.drivers; if (!d) continue;
 }
 
 // ---- 5. News: relevance, junk, age, duplicates; the top five follow his order of interests ----
-const bad = h => (["congo", "official"].includes(h.cat) && CG_SOFT.test(`${h.title} ${(h.t && h.t.en) || ""}`)) || (h.cat === "cfo" && !sectionOk("cfo", h.title || "", "")) || JUNK.test(h.title || "") || PERSONAL_TRADES.test(h.title || "") || JUNK_SOURCES.test(String(h.source || "").trim()) || FLUFF.test(h.title || "");
+const bad = h => ["bev", "freight"].includes(h.cat) || (["congo", "official"].includes(h.cat) && CG_SOFT.test(`${h.title} ${(h.t && h.t.en) || ""}`)) || (h.cat === "cfo" && !sectionOk("cfo", h.title || "", "")) || JUNK.test(h.title || "") || PERSONAL_TRADES.test(h.title || "") || JUNK_SOURCES.test(String(h.source || "").trim()) || FLUFF.test(h.title || "");
 const N0 = (B.news || []).length;
 B.news = (B.news || []).filter(h => { if (bad(h)) { note("news", `junk: «${(h.title || "").slice(0, 70)}» (${h.source})`, "removed"); return false; }
   if (h.date && days(h.date) > 4 && h.cat !== "official") { note("news", `old: «${(h.title || "").slice(0, 70)}» from ${String(h.date).slice(0, 10)}`, "removed"); return false; } return true; });
@@ -111,7 +111,7 @@ if (B.summary && Array.isArray(B.summary.en)) B.summary.en.forEach((x, i) => {
 // the briefing is ranked by impact on prices, costs, financing and rules (not by how official the source is), keeping the Congo and Lebanon picks in the top five
 if (B.summary && Array.isArray(B.summary.en) && B.summary.en.length > 1) {
   const MOVE = /\b(oil|brent|crude|opec|gas|lng|gold|copper|cocoa|sugar|wheat|palm|prices?|prix|inflation|currenc\w*|devises?|dollar|euro|franc|xaf|fcfa|exchange rate|taux|interest rates?|rates? (cuts?|hikes?|rises?)|fed|federal reserve|central banks?|treasur\w*|ecb|bce|beac|cobac|bvmac|bonds?|obligat\w*|eurobond\w*|debt|dette|imf|fmi|world bank|budget|tax\w*|impôts?|tva|vat|tariffs?|customs|douanes?|subsid\w*|fuel|carburant|strikes?|grèves?|sanctions?|war|guerre|attacks?|blockade|shortages?|pénurie|supply|exports?|imports?|bank\w*|banque\w*|credit|crédit|liquidit\w*|recession|growth|croissance|gdp|pib|markets?|marchés?|stocks?|yields?)\b/gi;
-  const SOFT = /\b(greetings?|vœux|voeux|message (of|to) (the )?nation|organi[sz]ing (the )?ministry|portant organisation|condolences?|congratulat\w*|anniversar\w*|celebrat\w*|festivit\w*|awards?|toys?|jouets?|appoint\w*|nomm\w*|ceremony|cérémonie)\b/i;
+  const SOFT = /\b(greetings?|vœux|voeux|message (of|to) (the )?nation|organi[sz]ing (the )?ministry|portant organisation|condolences?|congratulat\w*|anniversar\w*|celebrat\w*|festivit\w*|awards?|toys?|jouets?|appoint\w*|nomm\w*|ceremony|cérémonie|(said to )?picks?|to (lead|head|run|chair)|names? (new )?(ceo|cfo|chair\w*|head|chief)|steps? down|resigns?|successor|promot\w*|share issue|third-party allotment)\b/i;
   const score = x => { const t = `${x.title} ${x.detail || ""}`; const hits = new Set((t.match(MOVE) || []).map(w => w.toLowerCase())).size;
     return Math.min(hits, 4) * 2 + (x.level === "high" ? 2 : 0) + (TOP_WORTHY.test(t) ? 1 : 0) - (SOFT.test(x.title) ? 4 : 0) - (x.date && days(x.date) > 1 ? 1 : 0); };
   for (const lg of Object.keys(B.summary)) if (Array.isArray(B.summary[lg])) B.summary[lg].forEach(x => { const e = B.summary.en.find(z => z.url === x.url) || x; if (SOFT.test(e.title)) { if (x.level === "high") x.level = "med"; if (+x.score >= 5) x.score = 3; } });   // a ceremony is not "high impact"
