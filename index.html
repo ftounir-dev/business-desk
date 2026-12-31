@@ -2503,23 +2503,75 @@ html.nrd-open{overflow:hidden}
 #mkv .mkv-h{grid-template-columns:48px 1fr auto auto}.mkv-pdf{flex:none;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:44px;height:44px;padding:0;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;cursor:pointer}
 .mkv-pdf svg{width:17px;height:17px}.mkv-pdf b{font-weight:800;font-size:.6rem;letter-spacing:.04em;line-height:1}.mkv-pdf:disabled{opacity:.6}
 .rp-wrap{position:fixed;left:-10000px;top:0;width:794px;pointer-events:none}
-.rp{width:794px;box-sizing:border-box;padding:28px 34px;background:#fff;color:#10181c;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;line-height:1.5;
-  --bg:#ffffff;--surface:#ffffff;--sunk:#f1f4f5;--line:#dde3e5;--text:#10181c;--muted:#5d6b71}
-.rp *{animation:none!important;transition:none!important}
-.rp-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:2px solid #10181c;font-size:11px;color:#5d6b71}
-.rp-brand{font-weight:900;font-size:14px;color:#10181c;letter-spacing:-.01em}
-.rp-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:18px 0 12px}.rp-hd small{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#5d6b71}
-.rp-hd h1{margin:2px 0;font-size:26px;line-height:1.15;letter-spacing:-.01em}.rp-hd span{color:#5d6b71;font-size:12px}
-.rp-px{text-align:end}.rp-px>b{display:block;font-size:28px;font-variant-numeric:tabular-nums}
-.rp b.up{color:#1f9d55}.rp b.dn{color:#d64545}
-.rp-z{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:14px}.rp-z div{border:1px solid #dde3e5;border-radius:10px;padding:8px;text-align:center}.rp-z small{display:block;font-size:10px;color:#5d6b71;text-transform:uppercase;font-weight:700}.rp-z b{font-size:15px;font-variant-numeric:tabular-nums}
-.rp-ch{border:1px solid #dde3e5;border-radius:14px;padding:12px 14px;margin-bottom:16px}.rp-cht{display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px}.rp-cht span{font-weight:800}.rp-chx{display:flex;justify-content:space-between;font-size:10px;color:#7b878c}
-.rp-sec{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#5d6b71;margin:6px 0 10px}
-.rp-ai{border:1px solid #dde3e5;border-radius:16px;padding:14px 16px;margin-bottom:16px}.rp-ai h2{font-size:18px;margin:0 0 10px}
-.rp .aix-ch svg{height:120px}.rp .aix-src a,.rp .xs a{color:#10181c}
-.rp-det .xpl{display:block!important}.rp-det h4{margin-top:18px!important}
-.rp-rec .rec-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}.rp-rec{margin-bottom:14px}.rp-rec .rec-h{margin-top:4px!important}
-.rp-foot{margin-top:18px;padding-top:10px;border-top:1px solid #dde3e5;font-size:10px;color:#7b878c}
+.rp{width:794px;box-sizing:border-box;padding:0 34px 20px;border:0;outline:0;box-shadow:none;background:#fff;color:#16202a;font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:12.5px;line-height:1.55}
+.rp *{animation:none!important;transition:none!important;box-sizing:border-box}
+.rp .gd{color:#178a4c}.rp .bd{color:#c93c3c}.rp .fl{color:#64748b}
+.rp-mast{margin:0 -34px 18px}
+.rp-band{display:flex;justify-content:space-between;align-items:center;background:#0f2742;color:#fff;padding:16px 34px}
+.rp-band b{font-size:15px;font-weight:900;letter-spacing:.14em}.rp-band span{margin-inline-start:12px;padding-inline-start:12px;border-inline-start:1px solid rgba(255,255,255,.35);font-size:12px;opacity:.85}
+.rp-dt{font-size:11.5px;opacity:.85}
+.rp-id{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding:20px 34px 18px;border-bottom:1px solid #e6eaee;background:linear-gradient(#f5f8fb,#fff)}
+.rp-id small{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#0ea5a4}
+.rp-id h1{margin:3px 0 4px;font-size:34px;line-height:1.05;font-weight:850;letter-spacing:-.02em;color:#0f2742}
+.rp-id span{font-size:11.5px;color:#6b7785}
+.rp-px{text-align:end}.rp-px b{display:block;font-size:36px;font-weight:850;letter-spacing:-.02em;color:#0f2742;font-variant-numeric:tabular-nums;line-height:1.05}
+.rp-px em{display:inline-block;margin-top:6px;font-style:normal;font-weight:800;font-size:12px;padding:4px 10px;border-radius:999px;background:#eef2f5}
+.rp-px em.gd{background:#e3f4ea}.rp-px em.bd{background:#fbe7e7}
+.rp-kpi{display:grid;grid-template-columns:repeat(4,1fr) 1.7fr;border:1px solid #e6eaee;border-radius:14px;overflow:hidden;margin-bottom:18px}
+.rp-kpi>div{padding:12px 14px;border-inline-end:1px solid #e6eaee}.rp-kpi>div:last-child{border:0}
+.rp-kpi small{display:block;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#8a96a3}
+.rp-kpi b{font-size:19px;font-weight:850;font-variant-numeric:tabular-nums}
+.rp-rb{position:relative;height:8px;border-radius:8px;margin:10px 0 6px;background:linear-gradient(90deg,#178a4c,#e0b43a,#c93c3c)}
+.rp-rb i{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;border:3px solid #0f2742}
+.rp-rl{display:flex;justify-content:space-between;font-size:10.5px;color:#6b7785;font-variant-numeric:tabular-nums}
+.rp-sum{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;margin-bottom:20px}
+.rp-sl{background:#0f2742;color:#e8eef5;border-radius:16px;padding:16px 18px}.rp-sl p{margin:6px 0 10px;font-size:14.5px;line-height:1.5;font-weight:600;color:#fff}
+.rp-sl .rp-k{color:#7fd3d1}.rp-mv{font-size:11.5px;color:#a9b8c8;margin-bottom:10px}
+.rp-tags{display:flex;flex-wrap:wrap;gap:6px}.rp-tags span{font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff}
+.rp-sr{display:flex;flex-direction:column;gap:8px}.rp-sr .rp-k{margin-bottom:0}
+.rp-rc{flex:1;border-radius:14px;padding:11px 14px;border:1px solid #e6eaee;border-inline-start:4px solid #0ea5a4;background:#f4fbfb}.rp-rc.fi{border-inline-start-color:#c9962b;background:#fdf8ee}
+.rp-rc small{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#0e8c8b}.rp-rc.fi small{color:#a37616}.rp-rc p{margin:3px 0 0;font-size:12.5px;line-height:1.45;font-weight:600}
+.rp-k{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#8a96a3;margin-bottom:6px}
+.rp-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:22px 0 10px;padding-bottom:7px;border-bottom:2px solid #0f2742}
+.rp-h h2{margin:0;font-size:15px;font-weight:850;color:#0f2742;letter-spacing:-.005em}.rp-h>span{font-size:11px;font-weight:700;color:#8a96a3}
+.rp-chart .rp-h{margin-top:0}.rp-chart svg{display:block}
+.rp-bb{display:flex;height:26px;border-radius:8px;overflow:hidden;margin:4px 0 12px;font-size:11px;font-weight:800;color:#fff}
+.rp-bb div{display:flex;align-items:center;padding:0 10px;white-space:nowrap}.rp-bb .dn{background:#c93c3c}.rp-bb .up{background:#178a4c;justify-content:flex-end}
+.rp-cz{display:grid;grid-template-columns:112px 1fr;gap:14px;padding:12px 0;border-bottom:1px solid #eef1f4}
+.rp-cw b{display:block;font-size:20px;font-weight:850;font-variant-numeric:tabular-nums;color:#0f2742}
+.rp-cw div{height:6px;border-radius:6px;background:#eef1f4;margin:4px 0 6px;overflow:hidden}.rp-cw i{display:block;height:100%;border-radius:6px;background:#c93c3c}.rp-cz.up .rp-cw i{background:#178a4c}
+.rp-cw span{font-size:10.5px;font-weight:800;color:#c93c3c;text-transform:uppercase;letter-spacing:.04em}.rp-cz.up .rp-cw span{color:#178a4c}
+.rp-ct h3{margin:0 0 2px;font-size:13px;font-weight:800;color:#0f2742}.rp-ct p{margin:0}
+.rp-how{margin-top:6px!important;padding:7px 10px;border-radius:8px;background:#f4f6f8;color:#4b5866;font-size:11.5px}.rp-how b{color:#0f2742;margin-inline-end:4px}
+.rp-ver{display:inline-block;margin-top:6px;font-size:10px;font-weight:800;color:#178a4c;background:#e3f4ea;padding:2px 8px;border-radius:999px}
+.rp-ref{font-size:8.5px;font-weight:800;color:#0e8c8b;margin-inline-start:2px}
+.rp-ai{display:inline-block;font-size:10px;font-weight:800;padding:3px 9px;border-radius:999px;background:linear-gradient(135deg,#6d4aff,#2f7cf6);color:#fff;vertical-align:2px;margin-inline-end:4px}
+.rp-keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}.rp-keys div{border:1px solid #e6eaee;border-radius:12px;padding:10px 12px;background:#f8fafc}.rp-keys b{display:block;font-size:18px;font-weight:850;color:#0f2742}.rp-keys small{font-size:10.5px;color:#6b7785}
+.rp-step{display:grid;grid-template-columns:30px 1fr;gap:12px;padding:8px 0;position:relative}
+.rp-sn{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:850;font-size:12px;background:#0f2742;color:#fff}
+.rp-step.gd .rp-sn{background:#178a4c}.rp-step.bd .rp-sn{background:#c93c3c}
+.rp-step small{display:block;font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#6b7785}.rp-step p{margin:1px 0 0}
+.rp-ite{margin-top:10px;border-radius:14px;padding:12px 16px;background:#eef4ff;border-inline-start:4px solid #2f7cf6}.rp-ite.direct{background:#fff6e5;border-inline-start-color:#d68a00}.rp-ite p{margin:0}.rp-ite span{color:#2f7cf6}.rp-ite.direct span{color:#b37300}
+.rp-two{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;margin-top:22px;padding-top:14px;border-top:2px solid #0f2742}
+.rp-ctx{margin:0;padding-inline-start:16px}.rp-ctx li{margin-bottom:6px}
+.rp-cp{margin:0 0 8px;font-size:11.5px;color:#4b5866}
+.rp-co{width:100%;border-collapse:collapse;font-size:11.5px}.rp-co td{padding:5px 4px;border-top:1px solid #eef1f4;font-variant-numeric:tabular-nums}.rp-co td:first-child{font-weight:700}
+.rp-cb{width:70px;height:6px;border-radius:6px;background:#eef1f4;overflow:hidden}.rp-cb i{display:block;height:100%;background:#0ea5a4}
+.rp-ols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rp-ol{border:1px solid #e6eaee;border-radius:16px;padding:14px 16px;border-top:5px solid #64748b}.rp-ol.down{border-top-color:#c93c3c}.rp-ol.up{border-top-color:#178a4c}
+.rp-ol>small{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8a96a3}
+.rp-od{display:flex;align-items:center;gap:8px;margin:4px 0 8px}.rp-od span{font-size:22px;font-weight:900}.rp-od b{font-size:17px;font-weight:850}.rp-od em{margin-inline-start:auto;font-style:normal;font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px;background:#f1f4f7;color:#4b5866}
+.rp-ol.down .rp-od{color:#c93c3c}.rp-ol.up .rp-od{color:#178a4c}
+.rp-ob small{font-size:10.5px;color:#6b7785;margin-inline-end:6px}.rp-ob b{font-size:18px;font-weight:850;color:#0f2742}.rp-ob span{font-size:11px;color:#6b7785}
+.rp-orb{position:relative;height:10px;border-radius:10px;background:#eef1f4;margin:12px 0 6px}.rp-orb i{position:absolute;top:0;height:100%}
+.rp-orb .rg{border-radius:10px;background:rgba(15,39,66,.22)}.rp-orb .bs{width:3px;margin-inline-start:-1.5px;top:-3px;height:16px;background:#0f2742;border-radius:2px}.rp-orb .nw{width:12px;height:12px;top:-1px;margin-inline-start:-6px;border-radius:50%;background:#e0b43a;border:2px solid #fff;box-shadow:0 0 0 1px #c9962b}
+.rp-orl{display:flex;justify-content:space-between;font-size:10px;color:#6b7785;font-variant-numeric:tabular-nums}
+.rp-ol p{margin:8px 0 0;font-size:11.5px;color:#4b5866}
+.rp-w{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}.rp-w li{position:relative;padding:9px 12px 9px 32px;border:1px solid #e6eaee;border-radius:10px;font-size:12px}
+.rp-w li::before{content:"";position:absolute;inset-inline-start:12px;top:13px;width:10px;height:10px;border:2px solid #0ea5a4;border-radius:3px}
+.rp[dir=rtl] .rp-w li{padding:9px 32px 9px 12px}
+.rp-src{margin:0;padding-inline-start:20px;columns:2;column-gap:22px;font-size:10px;color:#4b5866;line-height:1.45}.rp-src li{break-inside:avoid;margin-bottom:5px}.rp-src b{color:#16202a}
+
 </style>
 </head>
 <body>
@@ -4038,7 +4090,7 @@ function loadH2P(){return H2P||=Promise.all(["vendor/html2canvas-pro.min.js","ve
 async function toPdf(root,name,avoidSel,note){
   const {h2c,jsPDF}=await loadH2P(),SC=2;root.id="rp-root";let boxes=[],total=0,W0=root.offsetWidth;
   // measure in html2canvas's own copy of the page, so the cuts match what is drawn
-  const measure=r=>{const R=r.getBoundingClientRect();total=R.height;W0=R.width;boxes=[...r.querySelectorAll(avoidSel)].map(e=>{const q=e.getBoundingClientRect();let b=q.bottom;if(/^H\d$/.test(e.tagName)||e.matches(".xg-h,.rp-sec,.rec-h")){const nx=e.nextElementSibling;if(nx){const n=nx.getBoundingClientRect();b=Math.min(n.bottom,n.top+90);}const o=[q.top-R.top,b-R.top];o.h=1;return o;}return[q.top-R.top,b-R.top];}).filter(b=>b[1]-b[0]>2);};
+  const measure=r=>{const R=r.getBoundingClientRect();total=R.height;W0=R.width;boxes=[...r.querySelectorAll(avoidSel)].map(e=>{const q=e.getBoundingClientRect();let b=q.bottom;if(/^H\d$/.test(e.tagName)||e.matches(".xg-h,.rp-sec,.rec-h,.rp-h,.rp-bal")){const nx=e.nextElementSibling;if(nx){const n=nx.getBoundingClientRect();b=Math.min(n.bottom,n.top+140);}const o=[q.top-R.top,b-R.top];o.h=1;return o;}return[q.top-R.top,b-R.top];}).filter(b=>b[1]-b[0]>2);};
   const canvas=await h2c(root,{scale:SC,backgroundColor:"#ffffff",useCORS:true,logging:false,windowWidth:794,onclone:doc=>{const r=doc.getElementById("rp-root");if(r)measure(r);}});
   if(!total)measure(root);
   const k=canvas.height/SC/total;boxes=boxes.map(b=>{const o=[b[0]*k,b[1]*k];o.h=b.h;return o;});total=canvas.height/SC;
@@ -4058,39 +4110,90 @@ async function mkReport(m,btn){
   const L=(e,f,a)=>lang==="ar"?a:lang==="fr"?f:e;if(btn&&btn.disabled)return;
   const lab=btn&&btn.querySelector("b"),old=lab&&lab.textContent;if(btn){btn.disabled=true;if(lab)lab.textContent="…";}
   try{
-    const d=m.drivers||{},hist=m.hist||{},now=new Date();
-    const dl=x=>new Date(x).toLocaleDateString(lang==="fr"?"fr-FR":lang==="ar"?"ar":"en-GB",{day:"numeric",month:"short",year:"numeric"});
-    const pc=v=>isFinite(v)?`<b class="${!v?"":(v>0)===!(m.cost>0)?"up":"dn"}">${v>0?"+":""}${(+v).toFixed(1)}%</b>`:"<b>—</b>";
-    // 6-month chart
-    const S=(m.long||[]).filter(p=>p&&isFinite(p[1])&&+new Date(p[0])>=Date.now()-183*864e5);let chart="";
-    if(S.length>8){const W=700,H=190,P=10,ys=S.map(p=>p[1]),lo=Math.min(...ys),hi=Math.max(...ys),r=(hi-lo)||1,X0=i=>P+i*(W-2*P)/(S.length-1),Y0=v=>P+(hi-v)*(H-2*P)/r;
-      const line=S.map((p,i)=>`${i?"L":"M"}${X0(i).toFixed(1)} ${Y0(p[1]).toFixed(1)}`).join(" "),ch=(S[S.length-1][1]/S[0][1]-1)*100,col=(m.cost>0?ch<0:ch>0)?"#1f9d55":"#d64545";
-      const grid=[0,.25,.5,.75,1].map(f=>{const v=hi-f*r,y=Y0(v);return`<line x1="${P}" x2="${W-P}" y1="${y}" y2="${y}" stroke="#e3e8ea"/><text x="${W-P}" y="${y-3}" text-anchor="end" font-size="10" fill="#7b878c">${fmt(v,m.dp)}</text>`;}).join("");
-      chart=`<div class="rp-ch"><div class="rp-cht"><b>${L("Last 6 months","6 derniers mois","آخر 6 أشهر")}</b><span style="color:${col}">${ch>0?"▲":"▼"} ${Math.abs(ch).toFixed(1)}%</span></div><svg viewBox="0 0 ${W} ${H}" width="100%">${grid}<path d="${line} L${X0(S.length-1)} ${H-P} L${X0(0)} ${H-P} Z" fill="${col}" fill-opacity=".1"/><path d="${line}" fill="none" stroke="${col}" stroke-width="2.2"/></svg><div class="rp-chx"><span>${dl(S[0][0])}</span><span>${L("High","Haut","الأعلى")} ${fmt(hi,m.dp)} · ${L("Low","Bas","الأدنى")} ${fmt(lo,m.dp)}</span><span>${dl(S[S.length-1][0])}</span></div></div>`;}
-    // the explanation as shown in the viewer, without its buttons and interactive parts
-    const src=document.querySelector("#mkv-b .xpl");const det=src?src.cloneNode(true):document.createElement("div");
-    det.querySelectorAll(".aix-b,button,.xm,.cc,[data-alert],.mk-tabs,.xpl-n a").forEach(e=>e.remove());det.querySelectorAll("details").forEach(e=>e.open=true);
-    const ai=aiExplain(m,true);
-    const rec=det.querySelector(".rec");if(rec)rec.remove();
-    const root=document.createElement("div");root.className="rp";root.dir=lang==="ar"?"rtl":"ltr";
-    root.innerHTML=`<div class="rp-top"><span class="rp-brand">Business Desk</span><span>${L("Market report","Rapport de marché","تقرير السوق")} · ${dl(now)} ${now.toLocaleTimeString(lang==="fr"?"fr-FR":"en-GB",{hour:"2-digit",minute:"2-digit"})}</span></div>
-      <div class="rp-hd"><div><small>${esc(t("g_"+(m.group||"commod")))}</small><h1>${esc(mkName(m))}</h1><span>${esc(m.unit||"")} · ${m.period?esc(m.period):fdate(m.date)}</span></div><div class="rp-px"><b>${fmt(m.value,m.dp)}</b>${!m.static&&isFinite(m.change_pct)?pc(m.change_pct):""}</div></div>
-      <div class="rp-z">${[["Day","Jour","يوم",m.change_pct],["1W","1S","أسبوع",hist.w1],["1M","1M","شهر",hist.m1],["3M","3M","3 أشهر",hist.m3],["1Y","1A","سنة",hist.y1]].map(z=>`<div><small>${L(z[0],z[1],z[2])}</small>${pc(z[3])}</div>`).join("")}</div>
-      ${chart}
-      ${rec?`<section class="rp-rec">${rec.outerHTML}</section>`:""}
-      ${ai?`<section class="rp-ai"><div class="rp-sec"><span class="aix-tag">✨ AI</span> ${L("Explanation of the move","Explication du mouvement","شرح الحركة")}</div>${ai}</section>`:""}
-      <section class="rp-det">${det.innerHTML}</section>
-`;
-    root.querySelectorAll(".rp-ai .aix-ch,.rp-ai .aix-s").forEach(e=>e.remove());root.querySelectorAll("details").forEach(e=>e.open=true);
-    const host=document.getElementById("mkv")||document.body,wrap=document.createElement("div");wrap.className="rp-wrap";wrap.appendChild(root);host.appendChild(wrap);
-    const name=`${mkName(m).replace(/[^\w\u00C0-\u024F\u0600-\u06FF]+/g,"-")}-${now.toISOString().slice(0,10)}.pdf`;
-    const blob=await toPdf(root,name,".rp-hd,.rp-z,.rp-ch,.aix-ch,.aix-k,.aix-st,.aix-m,.aix-wt>div,.rec-i,.xnet,.xw-p li,.xbl,.ol-b,.xwt div,.rp-sec,.rp-ai h2,.aix-w,h4,.xg-h,.xc,.rec-h",lang==="fr"?"Sources citées ; texte IA issu de ces sources. Pas un conseil financier.":"Cited sources; AI text written from them only. Not financial advice.");
+    const root=document.createElement("div");root.className="rp";root.dir=lang==="ar"?"rtl":"ltr";root.innerHTML=rpHtml(m);
+    const wrap=document.createElement("div");wrap.className="rp-wrap";wrap.appendChild(root);document.body.appendChild(wrap);
+    const now=new Date(),name=`${mkName(m).replace(/[^\w\u00C0-\u024F\u0600-\u06FF]+/g,"-")}-${now.toISOString().slice(0,10)}.pdf`;
+    const blob=await toPdf(root,name,".rp-mast,.rp-kpi,.rp-sum,.rp-chart,.rp-bal,.rp-cz,.rp-step,.rp-ite,.rp-keys,.rp-ol,.rp-two,.rp-w li,.rp-src,.rp-h,.rp-ctx li",
+      L("Prices from public market data; causes checked against the cited sources; AI text written from them only. Not financial advice.","Prix issus de données publiques ; causes vérifiées auprès des sources citées ; texte IA rédigé à partir de ces sources. Pas un conseil financier.","الأسعار من بيانات عامة؛ الأسباب موثقة بالمصادر؛ نص الذكاء الاصطناعي من هذه المصادر فقط. ليست نصيحة مالية."));
     wrap.remove();
     const file=new File([blob],name,{type:"application/pdf"});
     if(navigator.canShare&&navigator.canShare({files:[file]})&&matchMedia("(pointer:coarse)").matches){try{await navigator.share({files:[file],title:mkName(m)});}catch(e){}}
     else{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},4000);}
   }catch(e){console.log("pdf",e);toast(L("The PDF could not be made. Check the connection and try again.","Le PDF n'a pas pu être créé. Vérifiez la connexion et réessayez.","تعذر إنشاء ملف PDF. تحقق من الاتصال وحاول مجدداً."));}
   finally{if(btn){btn.disabled=false;if(lab)lab.textContent=old;}document.querySelectorAll(".rp-wrap").forEach(e=>e.remove());}
+}
+// The report itself: an editorial A4 layout built from the market's data (not a copy of the screen)
+function rpHtml(m){
+  const L=(e,f,a)=>lang==="ar"?a:lang==="fr"?f:e,loc=lang==="fr"?"fr-FR":lang==="ar"?"ar":"en-GB";
+  const d=locD(m.drivers||{})||{},o=d.outlook||{},hist=m.hist||{},cost=m.cost>0,now=new Date(),heads=d.heads||[];
+  const good=v=>cost?v<0:v>0,cls=v=>!isFinite(v)||Math.abs(v)<.05?"fl":good(v)?"gd":"bd";
+  const pct=v=>isFinite(v)?`${v>0?"+":v<0?"−":""}${Math.abs(v).toFixed(1)}%`:"—";
+  const F=v=>fmt(v,m.dp),dl=x=>new Date(x).toLocaleDateString(loc,{day:"numeric",month:"short",year:"numeric"});
+  const ref=a=>(a||[]).filter(n=>heads[n-1]).length?`<sup class="rp-ref">${(a||[]).filter(n=>heads[n-1]).join(",")}</sup>`:"";
+  const dirW=x=>x==="down"?L("Down","Baisse","هبوط"):x==="up"?L("Up","Hausse","صعود"):L("Sideways","Stable","مستقر");
+  const arrow=x=>x==="down"?"↘":x==="up"?"↗":"→";
+  // series
+  const all=(m.long||[]).filter(p=>p&&isFinite(p[1])),S=all.filter(p=>+new Date(p[0])>=Date.now()-183*864e5),S3=all.filter(p=>+new Date(p[0])>=Date.now()-92*864e5);
+  const lo3=S3.length?Math.min(...S3.map(p=>p[1])):null,hi3=S3.length?Math.max(...S3.map(p=>p[1])):null;
+  // ---- masthead
+  let h=`<header class="rp-mast"><div class="rp-band"><div><b>BUSINESS DESK</b><span>${L("Market report","Rapport de marché","تقرير السوق")}</span></div><div class="rp-dt">${dl(now)} · ${now.toLocaleTimeString(loc,{hour:"2-digit",minute:"2-digit"})}</div></div>
+    <div class="rp-id"><div><small>${esc(t("g_"+(m.group||"commod")))}</small><h1>${esc(mkName(m))}</h1><span>${esc(m.unit||"")} · ${L("price of","cours du","سعر")} ${m.period?esc(m.period):fdate(m.date)}${m.source?" · "+esc(m.source):""}</span></div>
+    <div class="rp-px"><b>${F(m.value)}</b>${!m.static&&isFinite(m.change_pct)?`<em class="${cls(m.change_pct)}">${pct(m.change_pct)} ${L("today","aujourd'hui","اليوم")}</em>`:""}</div></div></header>`;
+  // ---- KPI strip + 3-month range
+  const pos=lo3!=null&&hi3>lo3?Math.max(0,Math.min(100,(m.value-lo3)/(hi3-lo3)*100)):null;
+  h+=`<section class="rp-kpi">${[[L("1 week","1 semaine","أسبوع"),hist.w1],[L("1 month","1 mois","شهر"),hist.m1],[L("3 months","3 mois","3 أشهر"),hist.m3],[L("1 year","1 an","سنة"),hist.y1]].map(z=>`<div class="${cls(z[1])}"><small>${z[0]}</small><b>${pct(z[1])}</b></div>`).join("")}
+    ${pos!=null?`<div class="rp-rng"><small>${L("3-month range","Fourchette 3 mois","نطاق 3 أشهر")}</small><div class="rp-rb"><i style="inset-inline-start:${pos}%"></i></div><div class="rp-rl"><span>${F(lo3)}</span><span>${F(hi3)}</span></div></div>`:""}</section>`;
+  // ---- executive summary
+  const rc=o.reco||{},tags=d.tags||[],bl=d.en||"";
+  if(bl||rc.procurement||rc.finance){
+    h+=`<section class="rp-sum"><div class="rp-sl"><div class="rp-k">${L("In one line","En une phrase","باختصار")}</div><p>${esc(bl||d.move||"")}</p>${d.move?`<div class="rp-mv">${esc(d.move)}</div>`:""}${tags.length?`<div class="rp-tags">${tags.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:""}</div>
+      ${rc.procurement||rc.finance?`<div class="rp-sr"><div class="rp-k">${L("Recommendation","Recommandation","التوصية")}</div>${rc.procurement?`<div class="rp-rc pr"><small>${L("Procurement","Achats","المشتريات")}</small><p>${esc(rc.procurement)}</p></div>`:""}${rc.finance?`<div class="rp-rc fi"><small>${L("Finance & management","Finance & gestion","المالية والإدارة")}</small><p>${esc(rc.finance)}</p></div>`:""}</div>`:""}</section>`;}
+  // ---- chart
+  if(S.length>8){const W=726,H=230,PL=8,PR=58,PT=16,PB=26,ys=S.map(p=>p[1]),lo=Math.min(...ys),hi=Math.max(...ys),pad=(hi-lo)*.08||1,a=lo-pad,b=hi+pad;
+    const X=i=>PL+i*(W-PL-PR)/(S.length-1),Y=v=>PT+(b-v)*(H-PT-PB)/(b-a),ch=(S[S.length-1][1]/S[0][1]-1)*100,col=Math.abs(ch)<.3?"#64748b":good(ch)?"#178a4c":"#c93c3c";
+    const line=S.map((p,i)=>`${i?"L":"M"}${X(i).toFixed(1)} ${Y(p[1]).toFixed(1)}`).join(" ");
+    const yL=Y(S[S.length-1][1]),grid=[0,1,2,3,4].map(k=>{const v=a+(b-a)*k/4,y=Y(v);return`<line x1="${PL}" x2="${W-PR}" y1="${y}" y2="${y}" stroke="#e6eaee" stroke-width="1"/>${Math.abs(y-yL)>16?`<text x="${W-PR+8}" y="${y+4}" font-size="11" fill="#8a96a3">${F(v)}</text>`:""}`;}).join("");
+    let ticks="",lastM=-1;S.forEach((p,i)=>{const dt=new Date(p[0]);if(dt.getMonth()!==lastM){lastM=dt.getMonth();if(i>3)ticks+=`<line x1="${X(i)}" x2="${X(i)}" y1="${H-PB}" y2="${H-PB+4}" stroke="#b8c2cc"/><text x="${X(i)}" y="${H-6}" font-size="11" text-anchor="middle" fill="#8a96a3">${dt.toLocaleDateString(loc,{month:"short"})}</text>`;}});
+    const iH=ys.indexOf(hi),iL=ys.indexOf(lo),lx=X(S.length-1),ly=Y(S[S.length-1][1]);
+    const mark=(i,v,up)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="3.5" fill="#fff" stroke="#334155" stroke-width="1.5"/><text x="${Math.min(Math.max(X(i),40),W-PR-40)}" y="${Y(v)+(up?-9:17)}" font-size="10.5" font-weight="700" text-anchor="middle" fill="#334155">${up?L("High","Haut","أعلى"):L("Low","Bas","أدنى")} ${F(v)}</text>`;
+    h+=`<section class="rp-chart"><div class="rp-h"><h2>${L("Price over the last 6 months","Évolution du prix sur 6 mois","السعر خلال آخر 6 أشهر")}</h2><span class="${cls(ch)}">${pct(ch)} ${L("over 6 months","sur 6 mois","خلال 6 أشهر")}</span></div>
+      <svg viewBox="0 0 ${W} ${H}" width="100%"><defs><linearGradient id="rpg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".22"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>${grid}${ticks}
+      <path d="${line} L${lx} ${H-PB} L${X(0)} ${H-PB} Z" fill="url(#rpg)"/><path d="${line}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linejoin="round"/>
+      ${iH!==S.length-1?mark(iH,hi,true):""}${iL!==S.length-1?mark(iL,lo,false):""}
+      <circle cx="${lx}" cy="${ly}" r="5" fill="${col}" stroke="#fff" stroke-width="2"/><rect x="${W-PR+2}" y="${ly-11}" width="${PR-2}" height="22" rx="6" fill="${col}"/><text x="${W-PR/2+1}" y="${ly+4}" font-size="11" font-weight="800" text-anchor="middle" fill="#fff">${F(S[S.length-1][1])}</text></svg></section>`;}
+  // ---- causes
+  const pts=d.points||[],dn=pts.filter(p=>p.dir==="down"),up=pts.filter(p=>p.dir==="up"),sw=a=>a.reduce((t,p)=>t+(+p.w||0),0),wd=sw(dn),wu=sw(up),wt=wd+wu||1;
+  if(pts.length){
+    h+=`<section class="rp-bal"><div class="rp-h"><h2>${L("What moved the price","Ce qui a fait bouger le prix","ما الذي حرّك السعر")}</h2><span>${L("share of all the pressure, estimated","part de la pression totale, estimée","حصة من إجمالي الضغط، تقديرية")}</span></div>
+      <div class="rp-bb"><div class="dn" style="width:${wd/wt*100}%">${wd?`${L("Down","Baisse","هبوط")} ${Math.round(wd/wt*100)}%`:""}</div><div class="up" style="width:${wu/wt*100}%">${wu>8?`${L("Up","Hausse","صعود")} ${Math.round(wu/wt*100)}%`:""}</div></div></section>`;
+    const row=(p,k)=>{const first=(p.text||"").split(/:\s/),ttl=first.length>1&&first[0].length<60?first[0]:"",body0=ttl?first.slice(1).join(": "):p.text,body=body0.charAt(0).toUpperCase()+body0.slice(1);
+      return`<div class="rp-cz ${p.dir}"><div class="rp-cw"><b>${p.w?`${Math.round(p.w)}%`:""}</b><div><i style="width:${Math.min(100,(+p.w||0)/Math.max(...pts.map(x=>+x.w||1))*100)}%"></i></div><span>${p.dir==="down"?"▼":"▲"} ${dirW(p.dir)}</span></div>
+        <div class="rp-ct">${ttl?`<h3>${esc(ttl)}</h3>`:""}<p>${esc(body)}${ref(p.src)}</p>${p.how?`<p class="rp-how"><b>${L("How it works","Mécanisme","كيف يؤثر")}</b> ${esc(p.how)}</p>`:""}${p.verify&&p.verify.by&&p.verify.by.length?`<span class="rp-ver">✓ ${L("Verified","Vérifié","موثّق")} · ${esc(p.verify.by.join(", "))}</span>`:""}</div></div>`;};
+    h+=[...dn,...up].map(row).join("");}
+  // ---- AI explanation
+  const X0=m.drivers&&m.drivers.explain,x=X0&&((lang!=="en"&&X0[lang])||X0.en);
+  if(x){h+=`<div class="rp-h rp-aih"><h2><span class="rp-ai">✨ AI</span> ${L("How it happened, step by step","Comment c'est arrivé, étape par étape","كيف حدث ذلك خطوة بخطوة")}</h2></div>`;
+    if((x.key||[]).length)h+=`<div class="rp-keys">${x.key.map(k=>`<div><b>${esc(k.value)}</b><small>${esc(k.label)}</small></div>`).join("")}</div>`;
+    h+=(x.why||[]).map((w,k)=>`<div class="rp-step ${w.dir?(w.dir==="down")===cost?"gd":"bd":""}"><div class="rp-sn">${k+1}</div><div>${w.who?`<small>${esc(w.who)}${w.dir?` · ${dirW(w.dir)}`:""}</small>`:""}<p>${esc(w.text)}${ref(w.src)}</p></div></div>`).join("");
+    if(x.means)h+=`<div class="rp-ite ${x.link||""}"><div class="rp-k">${L("What it means for ITE","Ce que cela signifie pour ITE","ماذا يعني ذلك لـ ITE")}${x.link?` · <span>${x.link==="direct"?L("Direct input","Intrant direct","مدخل مباشر"):L("Indirect signal","Signal indirect","مؤشر غير مباشر")}</span>`:""}</div><p>${esc(x.means)}</p></div>`;}
+  // ---- context & correlation
+  const ctx=d.context||[],cd=d.corr_data||[];
+  if(ctx.length||d.corr){h+=`<section class="rp-two"><div><div class="rp-k">${L("Background","Contexte","الخلفية")}</div><ul class="rp-ctx">${ctx.map(c=>`<li>${esc(c.text)}${ref(c.src)}</li>`).join("")||`<li>${esc(d.data_facts||"")}</li>`}</ul></div>
+    <div><div class="rp-k">${L("Moves with","Évolue avec","يتحرك مع")}</div>${d.corr?`<p class="rp-cp">${esc(d.corr)}</p>`:""}${cd.length?`<table class="rp-co">${cd.map(c=>`<tr><td>${esc(c.name)}</td><td><div class="rp-cb"><i style="width:${Math.abs(c.r)*100}%;${c.r<0?"background:#c93c3c":""}"></i></div></td><td>${c.r>0?"+":""}${(+c.r).toFixed(2)}</td><td class="${cls(c.m1b)}">${pct(c.m1b)} <small>${L("1M","1M","شهر")}</small></td></tr>`).join("")}</table>`:""}</div></section>`;}
+  // ---- outlook
+  const olb=(k,lb)=>{const z=o[k];if(!z)return"";const r=String(z.range||"").split(/[-–]/).map(v=>parseFloat(String(v).replace(/[^\d.]/g,""))),bs=parseFloat(String(z.base||"").replace(/[^\d.]/g,""));
+    const lo=Math.min(r[0]||bs,m.value),hi=Math.max(r[1]||bs,m.value),sp=(hi-lo)||1,P=v=>((v-lo)/sp*100).toFixed(1);
+    return`<div class="rp-ol ${z.dir}"><small>${lb}</small><div class="rp-od"><span>${arrow(z.dir)}</span><b>${dirW(z.dir)}</b>${z.conf?`<em>${L("Confidence","Confiance","الثقة")}: ${esc({high:L("high","élevée","عالية"),medium:L("medium","moyenne","متوسطة"),low:L("low","faible","منخفضة")}[z.conf]||z.conf)}</em>`:""}</div>
+      ${z.base?`<div class="rp-ob"><small>${L("Most likely","Le plus probable","الأرجح")}</small><b>${esc(z.base)}</b> <span>${esc(m.unit||"")}</span></div>`:""}
+      ${isFinite(r[0])&&isFinite(r[1])?`<div class="rp-or"><div class="rp-orb"><i class="rg" style="inset-inline-start:${P(r[0])}%;width:${(P(r[1])-P(r[0])).toFixed(1)}%"></i>${isFinite(bs)?`<i class="bs" style="inset-inline-start:${P(bs)}%"></i>`:""}<i class="nw" style="inset-inline-start:${P(m.value)}%"></i></div><div class="rp-orl"><span>${F(r[0])}</span><span>${L("today","aujourd'hui","اليوم")} ${F(m.value)}</span><span>${F(r[1])}</span></div></div>`:""}
+      ${z.why?`<p>${esc(z.why)}</p>`:""}</div>`;};
+  if(o.short||o.medium)h+=`<div class="rp-h"><h2>${L("Where it may go","Perspectives","إلى أين قد يتجه")}</h2></div><section class="rp-ols">${olb("short",L("Next 2 weeks","2 prochaines semaines","الأسبوعان القادمان"))}${olb("medium",L("Next 3 months","3 prochains mois","الأشهر الثلاثة القادمة"))}</section>`;
+  const wl=[...(o.watch||[]),...((x&&x.watch)||[])].filter((v,i,a)=>a.indexOf(v)===i).slice(0,6);
+  if(wl.length)h+=`<div class="rp-h"><h2>${L("What to watch","À surveiller","ما يجب مراقبته")}</h2></div><ul class="rp-w">${wl.map(w=>`<li>${esc(w)}</li>`).join("")}</ul>`;
+  // ---- sources
+  const used=[...new Set([...pts.flatMap(p=>p.src||[]),...ctx.flatMap(c=>c.src||[]),...((x&&x.why)||[]).flatMap(w=>w.src||[])])].filter(n=>heads[n-1]).sort((a,b)=>a-b);
+  if(used.length)h+=`<div class="rp-h"><h2>${L("Sources","Sources","المصادر")}</h2></div><ol class="rp-src">${used.map(n=>{const s0=heads[n-1];return`<li value="${n}"><b>${esc(s0.source||"")}</b>${s0.date?` · ${dl(s0.date)}`:""} — ${esc(s0.title)}</li>`;}).join("")}</ol>`;
+  return h;
 }
 function mkViewer(){
   const L=(e,f,a)=>lang==="ar"?a:lang==="fr"?f:e;
