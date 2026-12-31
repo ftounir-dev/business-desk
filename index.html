@@ -5243,7 +5243,9 @@ setInterval(()=>{if(document.visibilityState==="visible"&&Date.now()-lastLoad>4.
   addEventListener("touchmove",e=>{if(y0===null)return;dy=Math.max(0,e.touches[0].clientY-y0);if(scrollY>2){y0=null;dy=0;}p.style.transform=`translate(-50%,${Math.min(dy*.6,70)-70}px) rotate(${dy*2}deg)`;},{passive:true});
   addEventListener("touchend",async()=>{if(y0===null)return;y0=null;if(dy>90){p.classList.add("go");p.style.transform="translate(-50%,0)";await load(true);}p.classList.remove("go");p.style.transform="";dy=0;});
 })();
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;let reloaded=false;
+  navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(reg=>{const up=()=>reg.update().catch(()=>{});document.addEventListener("visibilitychange",()=>{if(!document.hidden)up();});setInterval(up,15*6e4);}).catch(()=>{});
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!had||reloaded)return;reloaded=true;location.reload();});}   // a new version of the app takes over at once
 </script>
 <script>
 /* ===== Visual polish (Dec 2026): interactive charts, shrinking header, loading placeholders, price flash,
