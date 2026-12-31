@@ -1,30 +1,12 @@
 {
- "at": "2026-12-31T13:57:04.493Z",
- "ok": false,
+ "at": "2026-12-31T15:17:40.823Z",
+ "ok": true,
  "counts": {
-  "high": 1,
-  "medium": 4,
+  "high": 0,
+  "medium": 2,
   "low": 0
  },
  "issues": [
-  {
-   "sev": "high",
-   "where": "silver",
-   "what": "explanation describes a fall but the price rose 4.8%",
-   "fix": "drivers rerun / analyst desk",
-   "level": "high",
-   "key": "silver",
-   "text": "explanation describes a fall but the price rose 4.8%"
-  },
-  {
-   "sev": "medium",
-   "where": "news:congo",
-   "what": "only 2 stories in the last 48 h",
-   "fix": "widen the section's queries in config.json",
-   "level": "medium",
-   "key": "news:congo",
-   "text": "only 2 stories in the last 48 h"
-  },
   {
    "sev": "medium",
    "where": "news:official",
@@ -41,15 +23,6 @@
    "fix": "widen the section's queries in config.json",
    "level": "medium",
    "key": "news:markets",
-   "text": "only 2 stories in the last 48 h"
-  },
-  {
-   "sev": "medium",
-   "where": "news:tech",
-   "what": "only 2 stories in the last 48 h",
-   "fix": "widen the section's queries in config.json",
-   "level": "medium",
-   "key": "news:tech",
    "text": "only 2 stories in the last 48 h"
   }
  ]
