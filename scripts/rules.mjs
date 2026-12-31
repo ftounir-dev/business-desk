@@ -141,3 +141,6 @@ export function summaryFits(text, ...titles) {
   const s = stems(text); if (!s.size) return false;
   return titles.some(t => { const k = stems(t); let n = 0; for (const w of k) if (s.has(w)) n++; return k.size > 0 && n >= 1; });
 }
+
+// Congo news is for business: leisure, culture, sport, charity and society pages are left out
+export const CG_SOFT = /\b(humou?r|spectacles?|concerts?|festivals?|musique|music|chanteu\w*|singer|artistes?|films?|cin[ée]ma|th[ée][aâ]tre|theat(er|re)|fashion|d[ée]fil[ée] de mode|miss (congo|brazzaville)|beaut[ée]|football|basket\w*|handball|athl[ée]tisme|sports?|diables rouges|jouets?|toys?|caritati\w*|charit\w*|offre des|offrent des|dons? de|f[êe]tes? de fin d'ann[ée]e|end[- ]of[- ]year celebrations?|r[ée]veillon|no[ëe]l|christmas|messe|[ée]glise|church|culte|obs[èe]ques|fun[ée]railles|n[ée]crolog\w*|mariage|wedding|anniversaire|birthday|litt[ée]rat\w*|po[ée]sie|danse|dance|carnaval|gastronom\w*|recettes? de cuisine|horoscope|exposition d'art)\b/i;

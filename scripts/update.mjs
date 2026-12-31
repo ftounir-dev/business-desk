@@ -4,6 +4,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { verdict as srcVerdict, tierOf, isJunkSource } from "./sources.mjs";
+import { summaryFits, CG_SOFT } from "./rules.mjs";
 import { TOP_WORTHY, PERSONAL_TRADES, JUNK_SOURCES, JUNK, FLUFF, staleYear, BOILER, assetHeadlineOk, sectionOk, isRepCongo, isDRC, readScore, sameStory, actorSwap, SECTION, dedupeTitles, dedupeGroup, LOCAL_ABROAD } from "./rules.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
@@ -370,7 +371,7 @@ async function news(n) {
   if (n.cat === "congo") { try { all.push(...await adiacNews()); } catch (e) { log.push("adiac: " + e.message); } }
   if (n.cat === "congo" || n.cat === "official") { for (const oc of ["congo", "cemac"]) { try { all.push(...(await officialNews(oc)).map(h => ({ ...h, cat: n.cat }))); } catch (e) { log.push("official: " + e.message); } } }
   const strict = !!SECTION[n.cat];
-  const fresh = all.filter(h => (["congo", "official", "lebanon"].includes(n.cat) || !LOCAL_ABROAD.test(h.title || "")) && !JUNK.test(h.title || "") && !PERSONAL_TRADES.test(h.title || "") && !JUNK_SOURCES.test(String(h.source || "").trim()) && !FLUFF.test(h.title || "") && !staleYear(h.title || "") && !/https?:\/\//i.test(h.title || "") && !/^facebook$|^instagram$|^x\.com$|^tiktok$/i.test(String(h.source || "").trim()) && !isJunkSource(h.source) && !/\+\w+\+/.test(h.title || "") && !/\bundefined\b/i.test(h.title || "") && String(h.title || "").trim().split(/\s+/).length >= 5 && (Date.now() - new Date(h.date)) / 36e5 <= (h.official ? 24 * 7 : ["lebanon", "bev", "cfo", "freight"].includes(n.cat) ? 96 : n.cat === "official" ? 24 * 7 : 48) && !isDRC(h.title + " " + (h.desc || "")));   // official notices stay a week   // nothing older than 48 hours; no DRC news
+  const fresh = all.filter(h => (["congo", "official", "lebanon"].includes(n.cat) || !LOCAL_ABROAD.test(h.title || "")) && !JUNK.test(h.title || "") && !PERSONAL_TRADES.test(h.title || "") && !(["congo", "official"].includes(n.cat) && CG_SOFT.test(h.title || "")) && !JUNK_SOURCES.test(String(h.source || "").trim()) && !FLUFF.test(h.title || "") && !staleYear(h.title || "") && !/https?:\/\//i.test(h.title || "") && !/^facebook$|^instagram$|^x\.com$|^tiktok$/i.test(String(h.source || "").trim()) && !isJunkSource(h.source) && !/\+\w+\+/.test(h.title || "") && !/\bundefined\b/i.test(h.title || "") && String(h.title || "").trim().split(/\s+/).length >= 5 && (Date.now() - new Date(h.date)) / 36e5 <= (h.official ? 24 * 7 : ["lebanon", "bev", "cfo", "freight"].includes(n.cat) ? 96 : n.cat === "official" ? 24 * 7 : 48) && !isDRC(h.title + " " + (h.desc || "")));   // official notices stay a week   // nothing older than 48 hours; no DRC news
   const rel = strict ? fresh.filter(h => sectionOk(n.cat, h.title) || (n.cat === "congo" && isAdiac(h)) || (h.official && /Ministère des Finances|Impôts|BEAC|Dépêches/.test(h.source) && sectionOk(n.cat, "Congo " + h.title))) : fresh;   // v37: on-topic only; an official Congolese source counts as Congo news even when its title omits "Congo" (Beverages & packaging, CFO & treasury)
   if (strict) log.push(`${n.cat}: ${rel.length}/${all.length} on topic`);
   if (strict && !rel.length) log.push(`${n.cat} sample: ${all.slice(0, 3).map(h => Math.round((Date.now() - new Date(h.date)) / 36e5) + "h " + (h.title || "").slice(0, 60)).join(" | ")}`);
@@ -629,10 +630,30 @@ async function photoFor(h) {
   if (alt) bump("sameStoryOtherOutlet");
   return alt;
 }
+/* Summaries: a story with no description gets the article's own summary (its description tag, else its first real paragraph),
+   kept only when it is about the headline. Cached per link, so each article is read once. */
+async function addDescs(list) {
+  const queue = [...list], end = Date.now() + 90e3; let n = 0, tried = 0;
+  const firstPara = html => { for (const m of html.replace(/<(script|style|nav|header|footer|aside)[\s\S]*?<\/\1>/gi, " ").matchAll(/<p[^>]*>([\s\S]{60,900}?)<\/p>/gi)) {
+    const t = decode(m[1].replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim(); if (t.length >= 80 && !/cookie|subscribe|abonn|newsletter|javascript|copyright|©|all rights/i.test(t)) return t; } return null; };
+  await Promise.all(Array.from({ length: 4 }, async () => {
+    while (queue.length && Date.now() < end) { const h = queue.shift(); const c = GN[h.url] || {};
+      if (c.desc !== undefined) { if (c.desc) { h.desc = c.desc; n++; } continue; }
+      tried++;
+      try { const art = /news\.google\.com\/rss\/articles\//.test(h.url || "") ? await gnDecode(h.url) : h.url; if (!art) continue;
+        const html = await fetchText(art, 6000);
+        const od = (html.match(/<meta[^>]+(?:property|name)=["'](?:og:description|description|twitter:description)["'][^>]*>/i) || [""])[0].match(/content=["']([^"']+)/i);
+        let d = od && cleanDesc(od[1], h.title); if (!d) { const fp = firstPara(html); d = fp && cleanDesc(fp, h.title); }
+        if (d && !summaryFits(d, h.title)) d = null;
+        if (d) { d = d.length > 260 ? d.slice(0, 257).replace(/\s+\S*$/, "") + "…" : d; h.desc = d; n++; }
+        GN[h.url] = { ...c, desc: d || "", at: c.at || Date.now() };
+      } catch (e) {} } }));
+  log.push(`summaries: ${n}/${list.length} (${tried} articles read)`);
+}
 async function addPhotos(list) {
   const queue = [...list]; let n = 0;
   await Promise.all(Array.from({ length: 4 }, async () => {
-    while (queue.length) { const h = queue.shift(); try { const img = await photoFor(h); if (img) { h.img = img; n++; } if (h.url) GN[h.url] = { v: 2, img: img || null, at: img && GN[h.url] && GN[h.url].img === img ? GN[h.url].at : Date.now() }; } catch (e) {} }
+    while (queue.length) { const h = queue.shift(); try { const img = await photoFor(h); if (img) { h.img = img; n++; } if (h.url) GN[h.url] = { ...(GN[h.url] || {}), v: 2, img: img || null, at: img && GN[h.url] && GN[h.url].img === img ? GN[h.url].at : Date.now() }; } catch (e) {} }
   }));
   log.push(`photos: ${n}/${list.length} ${JSON.stringify(why)}`);
 }
@@ -853,6 +874,7 @@ if (!SEEN.length) { try { SEEN = (prevBrief.news || []).map(h => ({ k: seenKey(h
 }
 GN = prevBrief.gn_cache || {}; photoDeadline = Date.now() + 150e3;
 if (!MOCK) await addPhotos(headlines.filter(h => !h.img));
+if (!MOCK) await addDescs(headlines.filter(h => !h.desc));
 
 /* ---------- Both languages: every headline and summary in English and French ---------- */
 let gBlocked = false, mmLeft = 30;

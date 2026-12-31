@@ -2942,6 +2942,7 @@ html.nrd-open{overflow:hidden}
   /* filtered view (one section): the same rows, no placeholder maps */
   #sixty .nc-map,#sixty .nc-thm{display:none!important}
 }
+#movers .mv,.gl-c,.tx-c.tx-num{cursor:default;-webkit-tap-highlight-color:transparent}
 </style>
 </head>
 <body>
@@ -3080,7 +3081,8 @@ const fdate=(iso,o)=>new Date(iso).toLocaleDateString(loc(),o||{day:"numeric",mo
 function ago(iso){const m=Math.round((Date.now()-new Date(iso))/6e4);if(m<2)return t("now");if(m<60)return m+" "+t("ago_m");const h=Math.round(m/60);if(h<24)return h+" "+t("ago_h");const d=Math.round(h/24);return d<8?d+" "+t("ago_d"):fdate(iso);}
 function toast(m){const e=$("#toast");e.textContent=m;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),1800);}
 const M=id=>B&&B.markets.find(m=>m.id===id);
-const catLabel=id=>id==="cemac"?(lang==="ar"?"سيماك":"CEMAC"):((B.categories.find(c=>c.id===id)||{})[lang])||id;
+const CAT_NAME={congo:{en:"Congo",fr:"Congo",ar:"الكونغو"},official:{en:"Official",fr:"Officiel",ar:"رسمي"}};
+const catLabel=id=>id==="cemac"?(lang==="ar"?"سيماك":"CEMAC"):CAT_NAME[id]?CAT_NAME[id][lang]||CAT_NAME[id].en:((B.categories.find(c=>c.id===id)||{})[lang])||id;
 const BM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 4h10v16l-5-3.5L7 20z" stroke-linejoin="round"/></svg>';
 const BMF='<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8"><path d="M7 4h10v16l-5-3.5L7 20z" stroke-linejoin="round"/></svg>';
 
@@ -3756,7 +3758,7 @@ function renderHero(){
   const ids=["usdxaf","eurusd","brent","gold","sunoil"],ms=ids.map(id=>B.markets.find(m=>m.id===id)).filter(Boolean);
   const big=ms.reduce((a,m)=>Math.abs(m.change_pct||0)>Math.abs(a.change_pct||0)?m:a,ms[0]||{});
   $("#movers").innerHTML=ms.map(m=>{const ch=m.change_pct||0,e=dirEff(ch);
-    return `<a class="mv${m===big&&Math.abs(ch)>=0.5?" big":""}" href="#markets"><span class="n">${esc({usdxaf:"USD/XAF",eurusd:"EUR/USD",sunoil:lang==="fr"?"Tournesol":lang==="ar"?"دوار الشمس":"Sunflower"}[m.id]||mkName(m))}</span><span class="v">${fmt(m.value,m.dp)}</span><span class="c ${e==="relief"?"up":e==="pressure"?"down":""}">${ch>0?"▲":ch<0?"▼":"•"} ${fmt(Math.abs(ch),2)}%</span></a>`;}).join("");
+    return `<div class="mv${m===big&&Math.abs(ch)>=0.5?" big":""}"><span class="n">${esc({usdxaf:"USD/XAF",eurusd:"EUR/USD",sunoil:lang==="fr"?"Tournesol":lang==="ar"?"دوار الشمس":"Sunflower"}[m.id]||mkName(m))}</span><span class="v">${fmt(m.value,m.dp)}</span><span class="c ${e==="relief"?"up":e==="pressure"?"down":""}">${ch>0?"▲":ch<0?"▼":"•"} ${fmt(Math.abs(ch),2)}%</span></div>`;}).join("");
   $("#movers").querySelectorAll(".v").forEach((v,i)=>{const m=ms[i];if(!m||matchMedia("(prefers-reduced-motion: reduce)").matches)return;const end=m.value,t0=performance.now(),f=now=>{const k=Math.min(1,(now-t0)/900),e=1-Math.pow(1-k,3);v.textContent=fmt(end*(0.985+0.015*e),m.dp);if(k<1)requestAnimationFrame(f);};requestAnimationFrame(f);});
   try{renderGlance();}catch(e){console.log(e)}
   const unseen=(typeof NX!=="undefined")?B.news.filter(n=>!NX.read[nxId(n)]&&new Date(n.date).getTime()>NX.prev).length:0;
@@ -3794,7 +3796,7 @@ function renderGlance(){if(!document.getElementById("glance"))return;
   $("#glance").innerHTML=`
   <div class="gl-row">
     <a class="gl-c gl-prog" href="#stories"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" class="bg"/><circle cx="20" cy="20" r="16" class="fg" style="stroke-dasharray:${C};stroke-dashoffset:${C*(1-pc)}"/></svg><b>${read}/${n}</b><span>${L("stories read","sujets lus","أخبار مقروءة")}</span></a>
-    <a class="gl-c gl-${sig[2]}" href="#markets"><i>${sig[0]}</i><b>${sig[1]}</b><span>${dr.map(m=>`${m.id==="usdxaf"?"USD/XAF":m.name} ${m.change_pct>0?"+":"−"}${fmt(Math.abs(m.change_pct),1)}%`).join(" · ")}</span></a>
+    <div class="gl-c gl-${sig[2]}"><i>${sig[0]}</i><b>${sig[1]}</b><span>${dr.map(m=>`${m.id==="usdxaf"?"USD/XAF":m.name} ${m.change_pct>0?"+":"−"}${fmt(Math.abs(m.change_pct),1)}%`).join(" · ")}</span></div>
     ${ev?`<a class="gl-c" href="#events"><i>⏳</i><b>${evD===0?L("Today","Aujourd'hui","اليوم"):evD===1?L("Tomorrow","Demain","غدًا"):(ar?"بعد "+evD+" أيام":fr?"J-"+evD:evD+" "+"days")}</b><span>${esc(short(ev[lang]||ev.en))}</span></a>`:""}
     <a class="gl-c" href="#news"><i>🔥</i><b>${st} ${L(st===1?"day":"days",st>1?"jours":"jour","يوم")}</b><span>${L("news streak","série news","سلسلة الأخبار")}</span></a>
   </div>`;
@@ -3804,9 +3806,9 @@ function renderTX(){
   const fr=lang==="fr",ar=lang==="ar",L=(e,f,a)=>ar?a:fr?f:e,out=[];
   // Number of the day: biggest market move
   const live=(B.markets||[]).filter(m=>typeof m.change_pct==="number"&&m.change_pct!==0&&mkShown(m)),big=live.sort((a,b)=>Math.abs(b.change_pct)-Math.abs(a.change_pct))[0];
-  if(big)out.push(`<a class="tx-c tx-num" href="#markets"><span class="tx-k">🔢 ${L("Number of the day","Le chiffre du jour","رقم اليوم")}</span>
+  if(big)out.push(`<div class="tx-c tx-num"><span class="tx-k">🔢 ${L("Number of the day","Le chiffre du jour","رقم اليوم")}</span>
     <div class="tx-big ${big.change_pct>0?"up":"dn"}">${big.change_pct>0?"+":"−"}${fmt(Math.abs(big.change_pct),2)}%</div>
-    <p>${esc(big.id==="usdxaf"?"USD/XAF":(typeof mkName==="function"?mkName(big):big.name))} ${L("moved the most today, now at","a le plus bougé aujourd'hui, à","الأكثر تحركًا اليوم، عند")} <b>${fmt(big.value,big.dp)}</b> ${esc(big.unit||"")}</p></a>`);
+    <p>${esc(big.id==="usdxaf"?"USD/XAF":(typeof mkName==="function"?mkName(big):big.name))} ${L("moved the most today, now at","a le plus bougé aujourd'hui, à","الأكثر تحركًا اليوم، عند")} <b>${fmt(big.value,big.dp)}</b> ${esc(big.unit||"")}</p></div>`);
   // On this day teaser
   const O=B.on_this_day&&(B.on_this_day[lang]||B.on_this_day.en),g=Array.isArray(O)?{world:O}:(O||{}),e=(g.world||g.congo||g.lebanon||[])[0];
   if(e){const y=+String(e.year).match(/\d{3,4}/)?.[0];const ago=y?new Date().getFullYear()-y:0;
