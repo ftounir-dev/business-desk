@@ -2888,6 +2888,9 @@ function renderTop(){
   const tk=["usdxaf","eurusd","brent","wti","gold","silver"].map(M).filter(m=>m&&mkShown(m));
   const tkHtml=tk.map(m=>{const e=effect(m);return`<span class="tk" data-id="${m.id}"><b>${esc(mkName(m))}</b><span class="v">${fmt(m.value,m.dp)}</span><span class="${e}">${m.change_pct>0?"▲":m.change_pct<0?"▼":"·"}${fmt(Math.abs(m.change_pct),1)}%</span></span>`;}).join("");
   $("#ticker").innerHTML=`<div class="tk-run">${tkHtml}<span class="tk-gap"></span>${tkHtml}<span class="tk-gap"></span></div>`;
+  { // wide screens: repeat the strip until it is long enough to keep scrolling (one copy can be narrower than the window)
+    const tk=$("#ticker"),run=tk&&tk.querySelector(".tk-run");if(run){const one=run.scrollWidth/2;tk._period=one;
+      if(one>0){const need=Math.ceil(tk.clientWidth/one)+2;let html="";for(let i=0;i<need;i++)html+=tkHtml+'<span class="tk-gap"></span>';run.innerHTML=html;}}}
   tkDrive();
   const bn=$("#banner");bn.className="banner";
   const hits=[];const old=(Date.now()-g)>26*3600e3;
@@ -3563,7 +3566,7 @@ const BK={stack:[],skip:0,
 addEventListener("popstate",()=>{if(BK.skip){BK.skip--;return;}const f=BK.stack.pop();if(f)f(true);});
 /* the ticker moves by itself, and a finger (or mouse drag / wheel) takes over: scroll it left or right, it carries on 3 s after you let go */
 function tkDrive(){const t=$("#ticker");if(!t||t._drv)return;t._drv=1;
-  let hold=0,last=0,x=0,drag=null;const half=()=>{const r=t.querySelector(".tk-run");return r?r.scrollWidth/2:0;};
+  let hold=0,last=0,x=0,drag=null;const half=()=>{if(t._period)return t._period;const r=t.querySelector(".tk-run");return r?r.scrollWidth/2:0;};
   const wrap=()=>{const h=half();if(h>0){if(t.scrollLeft>=h)t.scrollLeft-=h;else if(t.scrollLeft<=0)t.scrollLeft+=h;}};
   const pause=()=>{hold=Date.now()+3000;};
   const step=ts=>{const dt=last?Math.min(64,ts-last):16;last=ts;
