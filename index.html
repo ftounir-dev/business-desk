@@ -2856,6 +2856,15 @@ html.nrd-open{overflow:hidden}
 .nc-s .xs{display:flex;flex-wrap:wrap;gap:6px}
 .nc-s a{font-size:.72rem;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 9px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .xs-why .xnet{margin:0 0 10px}
+/* cost in francs CFA */
+.xc{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:12px 14px;margin:0 0 10px}
+.xc-h{font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.xc-n{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-bottom:6px}.xc-n b{font-family:var(--mono);font-size:1.35rem}.xc-n span{font-size:.8rem;color:var(--muted)}
+.xc-r{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:baseline;padding:6px 0;border-top:1px dashed var(--line)}
+.xc-r span{font-size:.82rem;color:var(--muted)}.xc-r b{font-family:var(--mono);font-size:.95rem}.xc-r em{font-style:normal;font-family:var(--mono);font-weight:700;font-size:.9rem}
+.xc-r em.up{color:color-mix(in srgb,#2f9e68 78%,var(--text))}.xc-r em.dn{color:color-mix(in srgb,#d1603d 82%,var(--text))}
+.xc-r small{grid-column:1 / -1;font-size:.76rem;color:var(--muted)}
+.xc-k{margin:6px 0 0;font-size:.76rem;color:var(--muted);line-height:1.45}
 </style>
 </head>
 <body>
@@ -4144,6 +4153,15 @@ function coneChart(m){
   </svg><div class="cc-k"><span><i class="cc-l"></i>${L("Price","Prix","السعر")}</span>${S?`<span><i style="background:${col(o.short.dir)};opacity:.7;clip-path:polygon(0 50%,100% 0,100% 100%)"></i>${L("2-week range","Fourchette 2 sem.","نطاق أسبوعين")} ${F(S[0])}–${F(S[1])}</span>`:""}${Mx?`<span><i style="background:#60a5fa;width:4px;height:12px"></i>${L("3-month range","Fourchette 3 mois","نطاق 3 أشهر")} ${F(Mx[0])}–${F(Mx[1])}</span>`:""}</div></div>`;
 }
 /* Expanded item: the move that matters, why, outlook (2 weeks / 3 months), signposts, what it means for the company */
+/* What a dollar-priced item costs in francs CFA, now and a month / three months ago, and how much of the change came
+   from the price and how much from the dollar (XAF is fixed to the euro, so it moves only with EUR/USD). Computed, never estimated. */
+function xafCost(m){const fx=(B&&B.markets||[]).find(x=>x.id==="usdxaf");if(!fx||!isFinite(fx.value)||!isFinite(m.value)||m.id==="usdxaf"||!/^USD\//.test(m.unit||""))return null;
+  const h=m.hist||{},fh=fx.hist||{},now=m.value*fx.value,unit=(m.unit||"").replace(/^USD\//,"");
+  const back=k=>{const p=h[k],f=fh[k];if(!isFinite(p)||!isFinite(f))return null;const then=now/(1+p/100)/(1+f/100);return{then,ch:(now/then-1)*100,p,f};};
+  return{unit,now,fx:fx.value,m1:back("m1"),m3:back("m3")};}
+function xafBox(m,L){const c=xafCost(m);if(!c)return"";const r=v=>Math.round(v).toLocaleString(lang==="fr"?"fr-FR":"en-US"),pc=v=>`${v>0?"+":v<0?"−":""}${Math.abs(v).toFixed(1)}%`;
+  const row=(lb,z)=>z?`<div class="xc-r"><span>${lb}</span><b>${r(z.then)} XAF</b><em class="${z.ch>0?"up":z.ch<0?"dn":""}">${pc(z.ch)}</em><small>${L("price","prix","السعر")} ${pc(z.p)} ${L("in USD","en USD","بالدولار")} · ${L("dollar","dollar","الدولار")} ${pc(z.f)}</small></div>`:"";
+  return`<div class="xc"><div class="xc-h">${L("Cost in francs CFA","Coût en francs CFA","التكلفة بالفرنك الإفريقي")}</div><div class="xc-n"><b>${r(c.now)} XAF</b><span>${L("per","par","لكل")} ${esc(c.unit)} ${L("today","aujourd'hui","اليوم")} · ${fmt(m.value,m.dp)} USD × ${c.fx.toFixed(1)}</span></div>${row(L("1 month ago","Il y a 1 mois","قبل شهر"),c.m1)}${row(L("3 months ago","Il y a 3 mois","قبل 3 أشهر"),c.m3)}<p class="xc-k">${L("The franc CFA is fixed to the euro, so the cost moves with the price in dollars and with the dollar itself.","Le franc CFA est arrimé à l'euro : le coût bouge avec le prix en dollars et avec le dollar lui-même.","الفرنك الإفريقي مربوط باليورو، لذا تتغير التكلفة مع السعر بالدولار ومع الدولار نفسه.")}</p></div>`;}
 /* The market analysis, told in one order everywhere (app, web, PDF):
    1 What happened · 2 Why it moved · 3 Behind the causes · 4 What it means for us · 5 What next · 6 What to do · sources.
    The pieces come from the analysis blocks below; nothing is shown twice. */
@@ -4182,7 +4200,7 @@ function mkExplain(m){
   const s3="";
   // 4 · what it means for us
   const link=x&&(x.link||(/indirect|not a direct|indirecte|غير مباشر/i.test(x.means||"")?"indirect":""));
-  const s4=x&&x.means?`<section class="xsec xs-means">${H(4,L("What it means for businesses using it","Ce que cela signifie pour les entreprises qui l'utilisent","ماذا يعني ذلك للشركات التي تستخدمه"),x.users?L("Used by: ","Utilisé par : ","يستخدمه: ")+esc(x.users):"")}<div class="aix-m ${link||""}">${link?`<div class="aix-mh"><span>${link==="direct"?L("Direct input","Intrant direct","مدخل مباشر"):L("Indirect signal","Signal indirect","مؤشر غير مباشر")}</span></div>`:""}<p>${hl(x.means)}</p></div></section>`:"";
+  const s4=(x&&x.means)||xafCost(m)?`<section class="xsec xs-means">${H(4,L("What it means for businesses using it","Ce que cela signifie pour les entreprises qui l'utilisent","ماذا يعني ذلك للشركات التي تستخدمه"),x.users?L("Used by: ","Utilisé par : ","يستخدمه: ")+esc(x.users):"")}${xafBox(m,L)}${x&&x.means&&!((X.v||0)<5&&xafCost(m))?`<div class="aix-m ${link||""}">${link?`<div class="aix-mh"><span>${link==="direct"?L("Direct input","Intrant direct","مدخل مباشر"):L("Indirect signal","Signal indirect","مؤشر غير مباشر")}</span></div>`:""}<p>${hl(x.means)}</p></div>`:""}</section>`:"";
   // 5 · what next
   const next=take(".xo",[":scope > h4"]);
   const cone=take(".cc");
@@ -4678,7 +4696,7 @@ function rpHtml(m){
     else{p1+=pN;pN="";}}
   // ================= PAGE 2 =================  3 what it means · 4 what next | 5 what to do · sources
   let p2=pN;
-  if(x&&x.means)p2+=`<h2 class="rn-h"><b>3</b>${L("What it means for businesses using it","Ce que cela signifie pour les entreprises qui l'utilisent","ماذا يعني ذلك للشركات التي تستخدمه")}${x.users?`<span>${L("used by: ","utilisé par : ","يستخدمه: ")}${esc(x.users)}</span>`:x.link?`<span>${x.link==="direct"?L("direct input","intrant direct","مدخل مباشر"):L("indirect signal","signal indirect","مؤشر غير مباشر")}</span>`:""}</h2><blockquote class="rn-q">${esc(x.means)}</blockquote>`;
+  if(x&&x.means)p2+=`<h2 class="rn-h"><b>3</b>${L("What it means for businesses using it","Ce que cela signifie pour les entreprises qui l'utilisent","ماذا يعني ذلك للشركات التي تستخدمه")}${x.users?`<span>${L("used by: ","utilisé par : ","يستخدمه: ")}${esc(x.users)}</span>`:x.link?`<span>${x.link==="direct"?L("direct input","intrant direct","مدخل مباشر"):L("indirect signal","signal indirect","مؤشر غير مباشر")}</span>`:""}</h2>${(c=>c?`<table class="rn-tb rn-sm"><thead><tr><th>${L("Cost in francs CFA","Coût en francs CFA","التكلفة بالفرنك الإفريقي")}</th><th>XAF / ${esc(c.unit)}</th><th>${L("Change","Variation","التغير")}</th><th>${L("of which price (USD)","dont prix (USD)","منها السعر (دولار)")}</th><th>${L("of which dollar","dont dollar","منها الدولار")}</th></tr></thead><tbody><tr><td>${L("Today","Aujourd'hui","اليوم")}</td><td><b>${Math.round(c.now).toLocaleString(loc)}</b></td><td>—</td><td>—</td><td>—</td></tr>${[[L("1 month ago","Il y a 1 mois","قبل شهر"),c.m1],[L("3 months ago","Il y a 3 mois","قبل 3 أشهر"),c.m3]].filter(z=>z[1]).map(([lb,z])=>`<tr><td>${lb}</td><td>${Math.round(z.then).toLocaleString(loc)}</td><td>${pct(z.ch)}</td><td>${pct(z.p)}</td><td>${pct(z.f)}</td></tr>`).join("")}</tbody></table>`:"")(xafCost(m))}${((m.drivers.explain||{}).v||0)<5&&xafCost(m)?"":`<blockquote class="rn-q">${esc(x.means)}</blockquote>`}`;
   let colA="",colB="";
   if(o.short||o.medium){const num=v=>parseFloat(String(v||"").replace(/[^\d.]/g,""));
     colA+=`<h2 class="rn-h"><b>4</b>${L("What next","Perspectives","ماذا بعد")}</h2><table class="rn-tb rn-ot"><thead><tr><th>${L("Horizon","Horizon","الأفق")}</th><th>${L("View","Vue","التوقع")}</th><th>${L("Most likely","Probable","الأرجح")}</th><th>${L("Range","Fourchette","النطاق")}</th></tr></thead><tbody>

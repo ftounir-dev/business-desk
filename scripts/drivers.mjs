@@ -131,6 +131,17 @@ const movesOf = (id) => {
 const SUBS = { sunoil: ["palmoil", "soyoil"], palmoil: ["soyoil", "sunoil"], soyoil: ["palmoil", "sunoil"], brent: ["wti"], wti: ["brent"],  pet_fea: ["pet_cn"], pet_cn: ["pet_fea"] };
 const valAgo = (id, days) => { const S = seriesOf(id), keys = [...S.keys()].sort(); if (!keys.length) return null; const t = new Date(keys[keys.length - 1]); t.setDate(t.getDate() - days); const k = keys.filter(x => x <= t.toISOString().slice(0, 10)).pop(); return k ? S.get(k) : null; };
 const fmtN = x => Math.round(x).toLocaleString("en-US");
+// The cost in francs CFA, computed (never estimated by the AI): XAF is fixed to the euro (655.957), so a dollar price in XAF
+// moves with the price AND with the dollar. Gives the XAF price now and a month / three months ago, and how much of the change came from each.
+function xafFacts(id) {
+  const m = item(B, id), fx = item(B, "usdxaf"); if (!m || !fx || !isFinite(m.value) || !isFinite(fx.value) || !/^USD\//.test(m.unit || "") || id === "usdxaf") return "";
+  const h = m.hist || {}, fh = fx.hist || {}, unit = (m.unit || "").replace(/^USD\//, ""), r = v => Math.round(v).toLocaleString("en-US");
+  const now = m.value * fx.value, line = [`Cost in francs CFA (computed): 1 ${unit} costs ${r(now)} XAF today (${m.value} USD at ${fx.value.toFixed(1)} XAF per USD).`];
+  for (const [k, lb] of [["m1", "a month ago"], ["m3", "three months ago"]]) { const p = h[k], f = fh[k]; if (!isFinite(p) || !isFinite(f)) continue;
+    const then = now / (1 + p / 100) / (1 + f / 100), ch = (now / then - 1) * 100;
+    line.push(`${lb}: ${r(then)} XAF, so ${ch >= 0 ? "+" : ""}${ch.toFixed(1)}% in XAF = price ${p >= 0 ? "+" : ""}${p.toFixed(1)}% in USD and the dollar ${f >= 0 ? "+" : ""}${f.toFixed(1)}% against the XAF.`); }
+  return line.join(" ");
+}
 function dataFacts(id) {
   const m = item(B, id); if (!m || !isFinite(m.value)) return "";
   const out = [];
@@ -264,8 +275,8 @@ if (gIds.length && left() > 90e3) {
 // what it means for a Brazzaville drinks and snacks maker, what to watch. Built ONLY from the verified causes and their
 // sources above; refreshed when the causes change or after 36 hours, a few markets per run.
 const sigOf = d => (d.points || []).map(p => p.text).join("|").slice(0, 3000);
-for (const id of ids) { const d = item(B, id).drivers, p = prev[id]; if (d && !d.explain && p && p.explain && (p.explain.v !== 4 || p.explain.sig === sigOf(d) || Date.now() - new Date(p.explain.at) < 12 * 36e5)) d.explain = p.explain; }
-const exIds = ids.filter(id => { const d = item(B, id).drivers; return d && (d.points || []).length && (!d.explain || d.explain.v !== 4 || (d.explain.sig !== sigOf(d) && Date.now() - new Date(d.explain.at) > 6 * 36e5) || Date.now() - new Date(d.explain.at) > 36 * 36e5); })
+for (const id of ids) { const d = item(B, id).drivers, p = prev[id]; if (d && !d.explain && p && p.explain && (p.explain.v !== 5 || p.explain.sig === sigOf(d) || Date.now() - new Date(p.explain.at) < 12 * 36e5)) d.explain = p.explain; }
+const exIds = ids.filter(id => { const d = item(B, id).drivers; return d && (d.points || []).length && (!d.explain || d.explain.v !== 5 || (d.explain.sig !== sigOf(d) && Date.now() - new Date(d.explain.at) > 6 * 36e5) || Date.now() - new Date(d.explain.at) > 36 * 36e5); })
   .sort((a, b) => { const P = ["sunoil", "palmoil", "soyoil", "sugar", "pet_cn", "brent", "eurusd", "usdxaf"], pa = P.indexOf(a), pb = P.indexOf(b);   // the company's key costs first, then the biggest moves
     return (pa < 0 ? 99 : pa) - (pb < 0 ? 99 : pb) || Math.abs((item(B, b).hist || {}).m1 || 0) - Math.abs((item(B, a).hist || {}).m1 || 0); }).slice(0, 4);
 for (const ch of exIds.map(id => [id])) {   // one market per call: two at once in three languages was often cut short
@@ -274,6 +285,7 @@ for (const ch of exIds.map(id => [id])) {   // one market per call: two at once 
     const facts = ch.map(id => { const m = item(B, id), d = m.drivers || {};
       return `\n[${id}] ${m.name} (${m.unit}), now ${m.value}. ${d.move || movesOf(id)}
 ${dataFacts(id) ? "Verified price data: " + dataFacts(id) : ""}
+${xafFacts(id)}
 Verified causes: ${(d.points || []).map(p => `(${p.dir}) ${p.text}${p.how ? " — how: " + p.how : ""} [sources ${(p.src || []).join(",")}]`).join(" | ")}
 ${d.analysis ? "Analysis: " + d.analysis : ""}
 Sources: ${(d.heads || []).slice(0, 24).map((h, i) => `[${i + 1}] ${h.title} (${h.source})`).join(" | ")}
@@ -287,7 +299,7 @@ For each item write:
 - "key": 2 or 3 key figures taken word for word from the sources, each {"label": "India sunflower imports, Nov", "value": "−48.7%"} (short label, value with its unit);
 - "users": the kinds of businesses that use this item directly, max 8 words (e.g. "Mayonnaise, sauce and snack makers; food frying");
 - "link": "direct" if it is a direct input for drinks, snacks or condiment makers, otherwise "indirect";
-- "means": 2-3 sentences on what the move means for the businesses that use or depend on it (name them: e.g. mayonnaise and sauce makers, snack makers, drinks bottlers, bakeries, transport...), especially those in Central Africa who buy in USD or EUR and sell in XAF: whether it is a direct input or only an indirect signal (sugar for drinks and ketchup, PET for bottles, edible oils — sunflower, soybean, palm — for mayonnaise and snacks, tomato paste, vinegar, CO2, diesel, packaging...), and the likely effect on their costs, buying and budgets;
+- "means": 2-3 sentences on what the move means for the businesses that use or depend on it (name them: e.g. mayonnaise and sauce makers, snack makers, drinks bottlers, bakeries, transport...), especially those in Central Africa who sell in francs CFA: whether it is a direct input or only an indirect signal (sugar for drinks and ketchup, PET for bottles, edible oils — sunflower, soybean, palm — for mayonnaise and snacks, tomato paste, vinegar, CO2, diesel, packaging...), and the effect on their costs, buying and budgets. When "Cost in francs CFA (computed)" is given, the first sentence must state those figures exactly: what one unit costs in XAF today, the change in XAF over the month, and how much of it came from the price and how much from the dollar (e.g. "A tonne now costs about 836,000 XAF, 8.0% less than a month ago: the price fell 10.6% in dollars, but the stronger dollar (+2.9%) took back part of the saving."). Be concrete: no vague lines such as "pay in USD or EUR", "purchasing power remains tied to the peg" or "if logistics remain stable"; this item is priced in the currency of its unit, so name that currency only;
 - "watch": 2-3 short signposts.
 Give the same in French ("fr", CEMAC/SYSCOHADA financial French) and Modern Standard Arabic ("ar"), fully translated, numbers and names unchanged.
 ${facts}
@@ -297,7 +309,7 @@ Return ONLY JSON: {"<id>": {"en": {"title": "", "what": "", "key": [{"label": ""
       const ok = o => o && o.title && o.what && Array.isArray(o.why) && o.why.length >= 2;
       if (!ok(x && x.en)) { log(`explain ${id}: no usable answer (${!t ? "empty reply" : !J || typeof J !== "object" ? "reply is not JSON, " + String(t).length + " chars" : !x ? "item missing, keys: " + Object.keys(J).slice(0, 4).join(",") : "missing " + ["title", "what", "why"].filter(k => !(x.en || {})[k] || (k === "why" && !((x.en || {}).why || []).length >= 2)).join("/")})`); continue; }
       const fix = o => ok(o) ? { ...o, why: o.why.map(w => ({ text: String(w.text || w), who: String(w.who || "").slice(0, 40), dir: /up/i.test(w.dir) ? "up" : /down/i.test(w.dir) ? "down" : "", src: (Array.isArray(w.src) ? w.src : []).map(Number).filter(k => k >= 1 && k <= n) })), key: (Array.isArray(o.key) ? o.key : []).filter(k => k && k.label && k.value).slice(0, 3).map(k => ({ label: String(k.label).slice(0, 60), value: String(k.value).slice(0, 24) })), link: /^direct/i.test(o.link) ? "direct" : "indirect", users: String(o.users || "").slice(0, 80), watch: (o.watch || []).slice(0, 3).map(String) } : null;
-      d.explain = { en: fix(x.en), fr: fix(x.fr), ar: fix(x.ar), sig: sigOf(d), v: 4, at: new Date().toISOString() }; log(`explain ${id}: written`); }
+      d.explain = { en: fix(x.en), fr: fix(x.fr), ar: fix(x.ar), sig: sigOf(d), v: 5, at: new Date().toISOString() }; log(`explain ${id}: written`); }
   } catch (e) { log("explain: " + e.message.slice(0, 120)); }
 }
 
