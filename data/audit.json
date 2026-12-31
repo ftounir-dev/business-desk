@@ -1,7 +1,7 @@
 {
  "runs": [
   {
-   "at": "2026-12-31T00:15:04.848Z",
+   "at": "2026-12-31T00:38:25.792Z",
    "mode": "rules",
    "findings": [
     {
@@ -29,34 +29,22 @@
      "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned for now; US crude stocks rose 828,000 barrels and the dollar held near a 21-month high."
     },
     {
-     "id": "maize",
-     "rule": "not verified: only CMB News (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Corn prices rose following increased feed demand from destinations like Tunisia."
-    },
-    {
-     "id": "maize",
-     "rule": "not verified: only AgroLatam (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Chinese buying stepped in to support Chicago futures, offsetting the downward pressure from a stronger US dollar."
-    },
-    {
-     "id": "maize",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Earlier USDA export slashes had previously driven prices near six-month lows, highlighting sensitivity to official supply-demand reports."
-    },
-    {
-     "id": "maize",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A normal fluctuation: +0.7% is inside this market's usual range of about ±5.9% over this period, so no specific event is needed to explain it."
+     "id": "pet_eu",
+     "rule": "procurement advice does not match the 3-month outlook (up)",
+     "action": "flagged",
+     "text": "Buy 4 weeks cover now; wait for dips toward 1,430 before locking longer-term volumes."
     },
     {
      "id": "ojuice",
      "rule": "not verified: only Howl.Link (needs a tier-1 source or two different outlets)",
      "action": "set aside as unconfirmed",
-     "text": "Orange juice futures remained under pressure towards year-end."
+     "text": "Futures under pressure as soft commodities face selling pressure."
+    },
+    {
+     "id": "ojuice",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Analysts assess soft commodity price directions for 2027, highlighting structural supply and demand shifts across global agricultural markets."
     },
     {
      "id": "ojuice",
@@ -67,7 +55,7 @@
    ]
   },
   {
-   "at": "2026-12-30T23:41:48.063Z",
+   "at": "2026-12-30T23:58:41.310Z",
    "mode": "rules",
    "findings": [
     {
