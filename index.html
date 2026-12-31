@@ -2802,8 +2802,8 @@ html.nrd-open{overflow:hidden}
 /* web markets: the column headings stay in view while scrolling (under the price strip). "clip" keeps the rounded corners without making the table its own scroll box, which stopped the sticky row */
 @media (min-width:1100px){
   .mkw{overflow:clip!important;border:0!important;box-shadow:inset 0 0 0 1px var(--line)}   /* the frame is drawn under the cells, so the pinned headings can cover it in the gap */
-  .mkw-t thead th{position:sticky!important;top:calc(var(--mk-top,0px) + 8px)!important;z-index:5!important;background:#3b4a59!important;color:#f1f5f9!important;box-shadow:none}   /* a slate heading row with light text, the same in light and dark mode */
-  .mkw-t thead th.so:hover{background:#465769!important}.mkw-t thead th.so.on{color:#fff!important}
+  .mkw-t thead th{position:sticky!important;top:calc(var(--mk-top,0px) + 8px)!important;z-index:5!important;background:#334150!important;color:#f1f5f9!important;box-shadow:none}   /* a slate heading row with light text, the same in light and dark mode */
+  .mkw-t thead th.so:hover{background:#3e4e60!important}.mkw-t thead th.so.on{color:#fff!important}
   /* an 8px band of page colour between the price strip and the pinned headings, so rows scrolling under them don't show in the gap */
   .mkw-t thead th::before{content:"";position:absolute;left:-1px;right:-1px;top:-9px;height:9px;background:var(--bg);pointer-events:none}
   /* a thin light line under the price strip, on every page, so it reads where the strip ends */
