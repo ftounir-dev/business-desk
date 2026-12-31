@@ -1,7 +1,37 @@
 {
  "runs": [
   {
-   "at": "2026-12-31T23:46:01.151Z",
+   "at": "2026-12-31T23:51:34.199Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "ojuice",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: -8.4% is inside this market's usual range of about ±9.2% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "diesel",
+     "rule": "not verified: only no source (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Part of a wider move: Brent fell 4.8% over a month too; the two move together (correlation 0.71). Main verified driver: Projections of growing oil supply and a looming market surplus in 2027 weighed on prices despite slo"
+    },
+    {
+     "id": "diesel",
+     "rule": "no news cause: part of a wider move in a closely linked market",
+     "action": "added",
+     "text": "Part of a wider move: Brent fell 4.8% over a month too; the two move together (correlation 0.71). Main verified driver: Projections of growing oil supply and a looming market surplus in 2027 weighed on prices despite slo"
+    },
+    {
+     "id": "diesel",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Part of a wider move: Brent fell 4.8% over a month too; the two move together (correlation 0.71). Main verified driver: Projections of growing oil supply and a looming market surplus in 2027 weighed on prices despite slo"
+    }
+   ]
+  },
+  {
+   "at": "2026-12-31T23:27:43.823Z",
    "mode": "rules",
    "findings": [
     {
@@ -4845,186 +4875,6 @@
      "rule": "summary replaced: no reliable cause for the move",
      "action": "updated",
      "text": "Up 2.8% over 1 month, from about 1,357 to 1,395 NGN per USD"
-    }
-   ]
-  },
-  {
-   "at": "2026-12-27T18:39:15.747Z",
-   "mode": "rules+ai",
-   "findings": [
-    {
-     "id": "gold",
-     "rule": "the wording contradicts the direction (confusing for a reader)",
-     "action": "removed",
-     "text": "Persistent US rate-hike bets and energy-driven inflation fears lifted yields, capping gains."
-    },
-    {
-     "id": "gold",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Slips in oil prices and the US dollar provided occasional relief, allowing gold to settle higher and hold gains."
-    },
-    {
-     "id": "silver",
-     "rule": "not verified: only www.stonex.com (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "An ongoing eight-week dollar run made dollar-priced silver more expensive for international buyers, reducing demand."
-    },
-    {
-     "id": "silver",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Solar demand for silver is expected to weaken, which may consolidate prices in early 2027 and limit aggressive buying from industrial users."
-    },
-    {
-     "id": "silver",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Persistent US rate-hike bets despite soft inflation data raised opportunity costs for holding non-yielding metals."
-    },
-    {
-     "id": "sunoil",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Black Sea and Moldovan regional seed prices remain stable, anchoring baseline production costs for crushers."
-    },
-    {
-     "id": "palmoil",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "The 2027 market enters a phase of balancing overflowing storage tanks in producing nations with ongoing supply tightness."
-    },
-    {
-     "id": "cocoa",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Ivory Coast plans to adjust farmer prices with an earlier start to the mid-crop, altering local commercial flows."
-    },
-    {
-     "id": "sugar",
-     "rule": "not verified: only Nasdaq (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Thin holiday trade caused sugar prices to settle lower as market participation dropped."
-    },
-    {
-     "id": "sugar",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A normal fluctuation: -1.6% is inside this market's usual range of about ±4.8% over this period, so no specific event is needed to explain it."
-    },
-    {
-     "id": "maize",
-     "rule": "not verified: only CMB News (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Strong ethanol demand provided continuous industrial buying support for corn."
-    },
-    {
-     "id": "maize",
-     "rule": "not verified: only Farm Progress (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "The extended U.S.-China trade truce caused corn sales to surge."
-    },
-    {
-     "id": "maize",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "The U.S.-China trade truce extension provides a stable export channel for American corn, supporting global price floors."
-    },
-    {
-     "id": "maize",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A normal fluctuation: +2.7% is inside this market's usual range of about ±5.7% over this period, so no specific event is needed to explain it."
-    },
-    {
-     "id": "coffee",
-     "rule": "not verified: only www.stonex.com (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Speculators drove prices up sharply with aggressive buying positions."
-    },
-    {
-     "id": "coffee",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Heavy rains damaged arabica coffee crop prospects in Brazil's heartland."
-    },
-    {
-     "id": "ojuice",
-     "rule": "not verified: only Valor International (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Sugar and wheat led declines in agricultural commodities in November, dragging down sector sentiment."
-    },
-    {
-     "id": "ojuice",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A normal fluctuation: -3.7% is inside this market's usual range of about ±19.3% over this period, so no specific event is needed to explain it."
-    },
-    {
-     "id": "copper",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Long-term forecasts highlight a persistent multi-billion dollar mining investment gap, suggesting structural deficits could continue to support prices despite demand cycles."
-    },
-    {
-     "id": "usdcny",
-     "rule": "not verified: only TradingPedia (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "The PBOC marginally raised the daily yuan fix against the dollar."
-    },
-    {
-     "id": "usdcny",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "US-China trade truce was extended, boosting emerging market currencies including the yuan."
-    },
-    {
-     "id": "gbpusd",
-     "rule": "not a cause (describes the price or its consequence)",
-     "action": "removed",
-     "text": "The Bank of England unexpectedly held interest rates steady, disappointing rate-hiking expectations."
-    },
-    {
-     "id": "gbpusd",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Market analysts debate the peak for UK interest rates in 2027, focusing on whether rates will stabilize around 4.25%."
-    },
-    {
-     "id": "gbpusd",
-     "rule": "correlation explanation rested on an unverified source",
-     "action": "replaced by the computed figures",
-     "text": "Over 90 days it moves closely with EUR/USD (0.85)."
-    },
-    {
-     "id": "gbpusd",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "The US dollar headed for its best year since 2022 on the Federal Reserve's rate outlook."
-    },
-    {
-     "id": "usdngn",
-     "rule": "not verified: only Legit.ng (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Official window rates neared N1,400 per dollar amid ongoing currency adjustments."
-    },
-    {
-     "id": "usdngn",
-     "rule": "not verified: only LEADERSHIP Newspapers (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Year-end and election demand raised pressure on foreign exchange, overwhelming multi-billion dollar central bank sales."
-    },
-    {
-     "id": "usdngn",
-     "rule": "no cause confirmed by reliable sources",
-     "action": "flagged",
-     "text": "Up 2.8% over 1 month, from ~1,357 to 1,395"
-    },
-    {
-     "id": "usdngn",
-     "rule": "summary replaced: no reliable cause for the move",
-     "action": "updated",
-     "text": "Up 2.8% over 1 month, from ~1,357 to 1,395"
     }
    ]
   }

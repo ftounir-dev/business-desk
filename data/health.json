@@ -1,8 +1,8 @@
 {
- "at": "2026-12-31T23:46:06.148Z",
+ "at": "2026-12-31T23:51:37.985Z",
  "ok": false,
  "counts": {
-  "high": 1,
+  "high": 2,
   "medium": 6,
   "low": 2
  },
@@ -15,6 +15,15 @@
    "level": "high",
    "key": "news:markets",
    "text": "only 0 stories in the last 48 h"
+  },
+  {
+   "sev": "high",
+   "where": "arabic:edition",
+   "what": "3 of 7 edition stories have no Arabic text",
+   "fix": "i18n.mjs translation pass",
+   "level": "high",
+   "key": "arabic:edition",
+   "text": "3 of 7 edition stories have no Arabic text"
   },
   {
    "sev": "medium",
@@ -33,15 +42,6 @@
    "level": "medium",
    "key": "news:africa",
    "text": "only 1 stories in the last 48 h"
-  },
-  {
-   "sev": "medium",
-   "where": "news:congo",
-   "what": "only 2 stories in the last 48 h",
-   "fix": "widen the section's queries in config.json",
-   "level": "medium",
-   "key": "news:congo",
-   "text": "only 2 stories in the last 48 h"
   },
   {
    "sev": "medium",
@@ -69,6 +69,15 @@
    "level": "medium",
    "key": "news:tech",
    "text": "only 1 stories in the last 48 h"
+  },
+  {
+   "sev": "medium",
+   "where": "edition",
+   "what": "ar edition has 4 stories vs 7 in English",
+   "fix": "translation pass",
+   "level": "medium",
+   "key": "edition",
+   "text": "ar edition has 4 stories vs 7 in English"
   },
   {
    "sev": "low",
