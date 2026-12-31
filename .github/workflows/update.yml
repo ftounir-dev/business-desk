@@ -83,6 +83,9 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GROQ_MODEL: ${{ vars.GROQ_MODEL }}
         run: node scripts/i18n.mjs
+      - name: Audit and correct the brief (prices, histories, outlooks, texts, news, briefing)
+        continue-on-error: true
+        run: node scripts/qa.mjs
       - name: Check the new brief (relevance, events, packaging, summaries)
         continue-on-error: true
         run: node scripts/checks.mjs --brief
@@ -149,7 +152,7 @@ jobs:
           git config user.name "business-desk-bot"
           git config user.email "business-desk-bot@users.noreply.github.com"
           git add data/brief.json data/widget.json
-          git add data/history.json data/shown.json data/seen.json data/audit.json data/health.json data/i18n-cache.json 2>/dev/null || true
+          git add data/history.json data/shown.json data/seen.json data/audit.json data/health.json data/i18n-cache.json data/qa.json 2>/dev/null || true
           git add data/*.mp3 data/*.id 2>/dev/null || true
           if [ -s /tmp/bd-run.log ]; then { date -u; cat /tmp/bd-run.log; } > data/run-log.txt; git add data/run-log.txt; fi
           if [ -f data/push.enc ]; then git add data/push.enc; fi

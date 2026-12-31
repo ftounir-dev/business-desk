@@ -4,7 +4,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { verdict as srcVerdict, tierOf, isJunkSource } from "./sources.mjs";
-import { PERSONAL_TRADES, JUNK_SOURCES, JUNK, FLUFF, staleYear, BOILER, assetHeadlineOk, sectionOk, isRepCongo, isDRC, readScore, sameStory, actorSwap, SECTION, dedupeTitles, dedupeGroup, LOCAL_ABROAD } from "./rules.mjs";
+import { TOP_WORTHY, PERSONAL_TRADES, JUNK_SOURCES, JUNK, FLUFF, staleYear, BOILER, assetHeadlineOk, sectionOk, isRepCongo, isDRC, readScore, sameStory, actorSwap, SECTION, dedupeTitles, dedupeGroup, LOCAL_ABROAD } from "./rules.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const cfg = JSON.parse(await fs.readFile(path.join(ROOT, "config.json"), "utf8"));
@@ -528,7 +528,7 @@ ${JSON.stringify(pool)}`;
     for (const lang of ["en", "fr"]) json[lang] = json[lang].filter((x, k) => keep[k]); }
   // the first five follow his order of interests: at least two Congo/CEMAC and one Lebanon when there are such stories from the last 48 hours
   { const used = new Set(json.en.map(x => x.url)), fresh = h => (Date.now() - new Date(h.date)) / 36e5 <= 48;
-    const cand = cat => headlines.filter(h => (cat === "congo" ? ["congo", "official"].includes(h.cat) : h.cat === cat) && fresh(h) && !used.has(h.url) && !offTopic(h)).sort((a, b) => (b.score || 0) - (a.score || 0));
+    const cand = cat => headlines.filter(h => (cat === "congo" ? ["congo", "official"].includes(h.cat) : h.cat === cat) && fresh(h) && !used.has(h.url) && !offTopic(h) && TOP_WORTHY.test(((h.t && h.t.en) || "") + " " + h.title)).sort((a, b) => (b.score || 0) - (a.score || 0));   // economy, money, state, energy... never a charity or culture item
     const mk = (h, lang) => ({ level: "med", score: h.score || null, cat: h.cat, source: h.source, date: h.date, img: h.img || null, owner: (labels[h.cat] || {})[lang] || "", title: (h.t && h.t[lang]) || h.title, kind: "news", detail: (h.d && h.d[lang]) || h.desc || "", impact: "", gist: "", short: "", url: h.url });
     const need = [["congo", 2], ["lebanon", 1]];
     for (const [cat, n] of need) { const have = json.en.slice(0, 5).filter(x => cat === "congo" ? ["congo", "official"].includes(x.cat) : x.cat === cat).length;

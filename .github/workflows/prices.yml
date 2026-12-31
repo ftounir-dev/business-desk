@@ -31,7 +31,8 @@ jobs:
             git pull -q --rebase --autostash -X theirs || true
             timeout 300 node scripts/update.mjs || echo "price refresh failed, retrying next round"
             timeout 120 node scripts/i18n.mjs --memo-only || true   # a new Playbook memo gets its Arabic within 10 minutes
-            git add data/brief.json data/widget.json; git add data/i18n-cache.json 2>/dev/null || true
+            timeout 60 node scripts/qa.mjs || echo "audit failed, retrying next round"   # every 10 minutes: re-audit and correct the brief before it is published
+            git add data/brief.json data/widget.json data/qa.json 2>/dev/null; git add data/i18n-cache.json 2>/dev/null || true
             if ! git diff --cached --quiet; then
               git commit -qm "Prices $(date -u +'%H:%M') UTC"
               for i in 1 2 3 4; do git pull -q --rebase --autostash -X theirs && git push -q && break; sleep $((i*5)); done
