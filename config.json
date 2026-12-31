@@ -1102,6 +1102,21 @@
           "q": "(site:reuters.com OR site:bloomberg.com) \"markets wrap\" OR \"global markets\" OR \"dollar\" first trading day 2027",
           "hl": "en",
           "gl": "GB"
+        },
+        {
+          "q": "(site:theguardian.com OR site:upi.com OR site:aljazeera.com) \"oil price\" OR \"gold price\" OR \"dollar\" OR \"stock markets\"",
+          "hl": "en",
+          "gl": "GB"
+        },
+        {
+          "q": "(site:apnews.com OR site:nytimes.com OR site:wsj.com) \"Wall Street\" OR \"oil prices\" OR \"Treasury yields\" OR \"dollar\" today",
+          "hl": "en",
+          "gl": "US"
+        },
+        {
+          "q": "(site:reuters.com OR site:cnbc.com) \"Fed rate hike\" OR \"rate-hike bets\" OR \"dollar index\" OR \"euro\" 2027",
+          "hl": "en",
+          "gl": "US"
         }
       ]
     },
@@ -1319,6 +1334,21 @@
           "q": "(site:cnbc.com OR site:marketwatch.com OR site:fortune.com) beverage OR \"soft drinks\" OR Coca-Cola OR PepsiCo 2027",
           "hl": "en",
           "gl": "US"
+        },
+        {
+          "q": "(site:reuters.com OR site:apnews.com) \"Coca-Cola\" OR \"PepsiCo\" OR \"Keurig Dr Pepper\" OR \"Monster Beverage\" OR \"bottled water\"",
+          "hl": "en",
+          "gl": "US"
+        },
+        {
+          "q": "(site:foodnavigator-usa.com OR site:beveragedaily.com OR site:packagingdive.com) \"soft drinks\" OR \"sugar tax\" OR \"PET bottles\" OR \"aluminum cans\"",
+          "hl": "en",
+          "gl": "US"
+        },
+        {
+          "q": "(site:agenceecofin.com OR site:jeuneafrique.com OR site:businessday.ng) brasseries OR boissons OR \"soft drinks\" OR bottler 2027",
+          "hl": "fr",
+          "gl": "CM"
         }
       ]
     },
