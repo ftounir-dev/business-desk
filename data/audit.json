@@ -1,6 +1,72 @@
 {
  "runs": [
   {
+   "at": "2026-12-31T20:30:31.701Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "pet_cn",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.5% and MEG futures +3.6% in China, adding about 338 RMB to the raw-material cost of a tonne of PET (+5.0%)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent rose 6.1% to $89.46 and WTI 6.2% to $81.12 on 31 December after The New York Times reported Trump is weighing new Iran strikes; Houthis said they hit four Saudi sites."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.5% and MEG futures +3.6% in China, adding about 338 RMB to the raw-material cost of a tonne of PET (+5.0%)."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned for now; US crude stocks rose 828,000 barrels and the dollar held near a 21-month high."
+    },
+    {
+     "id": "wheat",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Lower global futures do not always immediately reach regional mills due to local currency and logistics costs."
+    },
+    {
+     "id": "ojuice",
+     "rule": "sources are older than the move (over 14 days)",
+     "action": "moved to background",
+     "text": "The same Fundecitrus update raised expected fruit losses from greening, leprosis and canker to 36.5% from 31.7%, and the crop is still forecast nearly 9% below the previous season's 292.94 million boxes."
+    },
+    {
+     "id": "ojuice",
+     "rule": "sources are older than the move (over 14 days)",
+     "action": "moved to background",
+     "text": "Itaú BBA reported high US juice stocks and weaker world consumption limiting new purchases; Brazil’s July–December juice exports rose 2% to 353,000 t while their average price fell 40% to $2,230.90/t."
+    },
+    {
+     "id": "ojuice",
+     "rule": "sources are older than the move (over 14 days)",
+     "action": "moved to background",
+     "text": "Fundecitrus raised Brazil's 2026/27 orange crop (São Paulo–Minas belt) to 267.45 million boxes on 10 December, up 1.6% from September's 263.15 million, as rain 64% above average made fruit heavier."
+    },
+    {
+     "id": "ojuice",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: -8.4% is inside this market's usual range of about ±9.2% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "ojuice",
+     "rule": "procurement advice does not match the 3-month outlook (up)",
+     "action": "flagged",
+     "text": "Buy 4-6 weeks of cover now; wait for dips toward 2,550 before adding further."
+    }
+   ]
+  },
+  {
    "at": "2026-12-31T19:16:25.301Z",
    "mode": "rules",
    "findings": [
@@ -5012,18 +5078,6 @@
   },
   {
    "at": "2026-12-27T14:28:56.582Z",
-   "mode": "rules+ai",
-   "findings": [
-    {
-     "id": "pet_fea",
-     "rule": "procurement advice does not match the 3-month outlook (up)",
-     "action": "flagged",
-     "text": "Delay large FOB bulk bookings until export premiums show clear signs of softening."
-    }
-   ]
-  },
-  {
-   "at": "2026-12-27T11:48:33.622Z",
    "mode": "rules+ai",
    "findings": [
     {
