@@ -2868,6 +2868,39 @@ html.nrd-open{overflow:hidden}
 .xc-k{margin:6px 0 0;font-size:.76rem;color:var(--muted);line-height:1.45}
 #vid.vid:not(.open){padding-top:0}
 @media (max-width:760px){.movers .mv{padding:9px 7px 8px}.movers .mv .n{font-size:.66rem;letter-spacing:0;text-transform:none}.movers .mv .v{font-size:clamp(.86rem,3.9vw,1.05rem);white-space:nowrap}.movers .mv .c{font-size:.64rem;padding:2px 5px;white-space:nowrap}.movers .mv.big::after{display:none}}
+
+/* ---- Today news on phones and folds: vertical lists, readable rows ---- */
+.nd-all,.nd-tag{display:none}
+@media (max-width:1099px){
+  #sixty .nd-hd .dk-nav{display:none!important}
+  #sixty .nd-sec::after{display:none!important}
+  #sixty .nd-sec{margin:0 0 26px!important}
+  #sixty .nd-row{display:flex!important;flex-direction:column!important;gap:0!important;overflow:visible!important;padding:0!important;margin:0!important;mask-image:none!important;-webkit-mask-image:none!important;scroll-snap-type:none!important;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+  #sixty .nd-row>*{width:auto!important;min-width:0!important;max-width:none!important;flex:none!important;margin:0!important;opacity:1!important;transform:none!important;scroll-snap-align:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important}
+  #sixty .nd-sec:is(.nd-sec,.nd-brief) .nd-row>:is(a.nh,.nb,.nh)+:is(a.nh,.nb,.nh){border-top:1px solid var(--line)!important}
+  #sixty .nd-sec:not(.nd-open):not(.nd-brief) .nd-row>:nth-child(n+4),#sixty .nd-brief:not(.nd-open) .nd-row>:nth-child(n+6){display:none!important}
+  #sixty .nb-b,#sixty a.nh{box-sizing:border-box!important;display:flex!important;flex-direction:row-reverse!important;align-items:flex-start!important;gap:12px!important;padding:14px 16px!important;width:100%;text-align:start;background:none!important;border:0!important;color:inherit;text-decoration:none;min-height:0!important;height:auto!important}
+  #sixty :is(.nb-im,.nh-im){flex:0 0 76px!important;width:76px!important;height:76px!important;aspect-ratio:1/1!important;border-radius:12px!important;overflow:hidden;margin:2px 0 0!important;position:relative}
+  #sixty :is(.nb-im,.nh-im) img{width:100%!important;height:100%!important;object-fit:cover!important}
+  #sixty :is(.nb-im,.nh-im).map{display:none!important}
+  #sixty .nb-im :is(em,.nb-top,.nb-hot){display:none!important}
+  #sixty :is(.nb-tx,.nh-tx){flex:1 1 auto;min-width:0;display:flex!important;flex-direction:column;gap:5px;padding:0!important;position:static!important;background:none!important}
+  #sixty :is(.nb-tx strong,.nh-tx>b){display:block!important;font-size:1.02rem!important;line-height:1.32!important;font-weight:700!important;color:var(--text)!important;-webkit-line-clamp:unset!important;line-clamp:unset!important;overflow:visible!important;max-height:none!important;white-space:normal!important;text-overflow:clip!important}
+  #sixty :is(.nb-tx small,.nh-d){display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:.88rem!important;line-height:1.4!important;color:var(--muted)!important;font-weight:400!important}
+  #sixty :is(.nb-tx small,.nh-d) b{display:inline!important;font-size:inherit!important;line-height:inherit!important;color:var(--text)!important;font-weight:700!important;margin:0!important}
+  #sixty :is(.nc-k,.nh-k){display:flex!important;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:.74rem!important;line-height:1.3;color:var(--muted)!important;white-space:normal!important}
+  #sixty .nd-tag{display:inline-block;align-self:flex-start;font-size:.66rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;line-height:1.2}
+  #sixty .nd-tag.top{background:#d9a441;color:#1a1305}
+  #sixty .nd-tag.hot{background:#ea6a1f;color:#fff}
+  #sixty .nd-lg{font-style:normal;font-size:.64rem;font-weight:800;padding:1px 5px;border-radius:4px;border:1px solid var(--line);color:var(--muted)}
+  /* the top story leads with its photo when it has one */
+  #sixty .nd-brief .nd-row>.nb:first-child .nb-b{flex-direction:column!important}
+  #sixty .nd-brief .nd-row>.nb:first-child .nb-im:not(.map){flex:none!important;width:100%!important;height:auto!important;aspect-ratio:16/9!important;margin:0!important}
+  #sixty .nd-brief .nd-row>.nb:first-child .nb-tx strong{font-size:1.2rem!important;line-height:1.3!important}
+  #sixty .nd-brief .nd-row>.nb:first-child .nb-tx small{-webkit-line-clamp:3}
+  #sixty .nd-all{display:block;width:100%;margin:10px 0 0;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:none;color:var(--text);font:inherit;font-size:.88rem;font-weight:700;cursor:pointer}
+  #sixty .nd-all:active{background:var(--sunk)}
+}
 </style>
 </head>
 <body>
@@ -3160,17 +3193,19 @@ function renderSixty(){
       </button>${body(x)}</article>`;};
   const seenT=new Set(),seenU=new Set(),moreU=more.filter(h=>{const k=tl((h.t&&h.t.en)||h.title);if(seenT.has(k)||(h.url&&seenU.has(h.url)))return false;seenT.add(k);if(h.url)seenU.add(h.url);return true;});   // one story, one place   // the same headline once
   const agoS=d=>{const h=Math.round((Date.now()-new Date(d))/36e5);return h<1?L("now","maintenant","الآن"):h<24?`${h} h`:`${Math.round(h/24)} ${L("d","j","ي")}`;};
-  const bcard=({x,k})=>{const c=catOf(x),g=geoOf(x,c),mp=coverOf(g),img=x.img?esc(x.img):"",gs=gist(x);
+  const nhl=t=>esc(t).replace(/([+−\-–]?\$?\d(?:[\d,.\u202f]*\d)?(?:\s?%|\s?(?:USD|EUR|XAF|FCFA)\b|\s(?:million|billion|bn|milliards?|millions?)\b)?)/g,'<b>$1</b>');
+  const ndAll=(n,cap)=>n>cap?`<button type="button" class="nd-all" aria-expanded="false" data-n="${n-cap}">${L("See all","Tout voir","عرض الكل")} (${n})</button>`:"";
+  const bcard=({x,k})=>{const c=catOf(x),g=geoOf(x,c),mp=coverOf(g),img=x.img?esc(x.img):"",nt=x.url&&(B.news||[]).find(h=>h.url===x.url),bt=(nt&&nt.t&&nt.t[lang])||x.title,btr=nt&&nt.lang&&nt.lang!==lang&&bt!==x.title,nd=nt&&nt.d&&nt.d[lang],gs=btr?(nd&&tl(nd)!==tl(bt)?String(nd).slice(0,220):""):gist(x);
     return `<article class="nb${isR(x)?" rd":""}" style="--cc:${catColor(c)}"><button type="button" class="nb-b" data-tc="${k}">
       <span class="nb-im${img?"":" map"}"><img src="${img||mp}" alt="" decoding="async" loading="${k<4?"eager":"lazy"}" data-map="${img?mp:""}" onerror="if(this.dataset.map){this.src=this.dataset.map;this.dataset.map='';this.parentElement.classList.add('map')}">${img?"":`<em>${esc(geoName(g))}</em>`}${k===0?`<b class="nb-top">${L("Top story","À la une","الأبرز")}</b>`:hot(x)?`<b class="nb-hot">${L("High impact","Fort impact","تأثير كبير")}</b>`:""}</span>
-      <span class="nb-tx">${meta(x,false)}<strong>${esc(x.title)}</strong>${gs&&gs!==x.title?`<small>${esc(gs)}</small>`:""}</span></button></article>`;};
-  const hcard=(h,ix)=>{const c=moreOf(h),g=geoOf(h,c),mp=coverOf(g),img=h.img?esc(h.img):"",ttl=(lang!=="en"&&h.t&&h.t[lang])||h.title;
-    return `<a class="nh" href="${esc(h.url)}" target="_blank" rel="noopener" style="--cc:${catColor(c)}"><span class="nh-im${img?"":" map"}"><img src="${img||mp}" alt="" decoding="async" loading="${ix<4?"eager":"lazy"}" data-map="${img?mp:""}" onerror="if(this.dataset.map){this.src=this.dataset.map;this.dataset.map=''}"></span>
-      <span class="nh-tx"><span class="nh-k">${esc(h.source||"")} · ${agoS(h.date)} ${vb(h)}</span><b>${esc(ttl)}</b></span></a>`;};
+      <span class="nb-tx">${k===0?`<b class="nd-tag top">${L("Top story","À la une","الأبرز")}</b>`:hot(x)?`<b class="nd-tag hot">${L("High impact","Fort impact","تأثير كبير")}</b>`:""}${meta(x,false).replace(/<\/span>$/,btr?` <i class="nd-lg">${esc(String(nt.lang).toUpperCase())}</i></span>`:"</span>")}<strong>${esc(bt)}</strong>${gs&&gs!==bt&&gs!==x.title?`<small>${nhl(gs)}</small>`:""}</span></button></article>`;};
+  const hcard=(h,ix)=>{const c=moreOf(h),g=geoOf(h,c),mp=coverOf(g),img=h.img?esc(h.img):"",ttl=(h.t&&h.t[lang])||h.title,tr=h.lang&&h.lang!==lang&&ttl!==h.title,ds=(h.d&&(h.d[lang]||h.d.en))||h.desc||"",dsc=ds&&tl(ds)!==tl(ttl)?String(ds).replace(/\s+/g," ").slice(0,220):"";
+    return `<a class="nh" href="${esc(h.url)}" target="_blank" rel="noopener" style="--cc:${catColor(c)}"><span class="nh-im${img?"":" map"}"><img src="${img||mp}" alt="" decoding="async" loading="${ix<4?"eager":"lazy"}" data-map="${img?mp:""}" onerror="if(this.dataset.map){this.src=this.dataset.map;this.dataset.map='';this.parentElement.classList.add('map')}"></span>
+      <span class="nh-tx"><span class="nh-k">${esc(h.source||"")} · ${agoS(h.date)}${tr?` <i class="nd-lg">${esc(String(h.lang).toUpperCase())}</i>`:""} ${vb(h)}</span><b>${esc(ttl)}</b>${dsc?`<small class="nh-d">${nhl(dsc)}</small>`:""}</span></a>`;};
   if(tcFilter==="all"){
-    if(list.length)html+=`<section class="nd-sec nd-brief" style="--cc:#d9a441"><div class="nd-hd"><h4><span>⭐</span>${L("Today's briefing","Le briefing du jour","موجز اليوم")}<em>${list.length}</em></h4>${list.length>1?dkNav():""}</div><div class="nd-row" tabindex="0">${list.map(bcard).join("")}</div></section>`;
+    if(list.length)html+=`<section class="nd-sec nd-brief" style="--cc:#d9a441"><div class="nd-hd"><h4><span>⭐</span>${L("Today's briefing","Le briefing du jour","موجز اليوم")}<em>${list.length}</em></h4>${list.length>1?dkNav():""}</div><div class="nd-row" tabindex="0">${list.map(bcard).join("")}</div>${ndAll(list.length,5)}</section>`;
     const secs=cats.map(c=>[c,moreU.filter(h=>moreOf(h)===c).sort((a,b)=>c==="congo"?adiac(b)-adiac(a):0).slice(0,15)]).filter(([,l])=>l.length);
-    html+=secs.map(([c,l])=>`<section class="nd-sec" style="--cc:${catColor(c)}"><div class="nd-hd"><h4><span>${em(c)}</span>${esc(c==="congo"?L("Congo","Congo","الكونغو"):catLabel(c))}<em>${l.length}</em></h4>${l.length>1?dkNav():""}</div><div class="nd-row" tabindex="0">${l.map((h,ix)=>hcard(h,ix)).join("")}</div></section>`).join("");
+    html+=secs.map(([c,l])=>`<section class="nd-sec" style="--cc:${catColor(c)}"><div class="nd-hd"><h4><span>${em(c)}</span>${esc(c==="congo"?L("Congo","Congo","الكونغو"):catLabel(c))}<em>${l.length}</em></h4>${l.length>1?dkNav():""}</div><div class="nd-row" tabindex="0">${l.map((h,ix)=>hcard(h,ix)).join("")}</div>${ndAll(l.length,3)}</section>`).join("");
   } else html+=(top?card(top,true):"")+(rest.length?`<div class="nc-grid">${rest.map(o=>card(o,false)).join("")}</div>`:"");
   if(tcFilter!=="all"){ const ml=moreU.filter(h=>moreOf(h)===tcFilter), show=store.get("tc_more",false)?ml.length:Math.min(ml.length,12);
     const ago=d=>{const h=Math.round((Date.now()-new Date(d))/36e5);return h<1?L("now","maintenant","الآن"):h<24?`${h} h`:`${Math.round(h/24)} ${L("d","j","ي")}`;};
@@ -3185,6 +3220,7 @@ function renderSixty(){
   $("#sixty").querySelectorAll("[data-sh]").forEach(b=>b.onclick=async e=>{e.stopPropagation();const u=b.dataset.sh,t=b.dataset.st;
     try{if(navigator.share)await navigator.share({title:t,text:t,url:u});else{await navigator.clipboard.writeText(t+"\n"+u);b.textContent="✓";}}catch(err){}});
   $("#sixty").querySelectorAll(".nd-sec").forEach(sec=>deck(sec,sec.querySelector(".nd-row"),".nb,.nh"));
+  $("#sixty").querySelectorAll(".nd-all").forEach(b=>b.onclick=()=>{const sec=b.closest(".nd-sec"),o=sec.classList.toggle("nd-open");b.setAttribute("aria-expanded",o);b.textContent=o?L("Show less","Réduire","عرض أقل"):`${L("See all","Tout voir","عرض الكل")} (${sec.querySelectorAll(".nd-row>*").length})`;if(!o)sec.scrollIntoView({block:"start",behavior:"smooth"});packSixty();});
   packSixty();
   dkNudge($("#sixty .nd-row"),"nd_nudge");
   const readOne=k=>{const x=items[k];if(!x)return;NX.read[nxId(x)]=Date.now();store.set("nx_read",NX.read);const ed=edState();ed.seen[k]=1;if(Object.keys(ed.seen).length>=n){ed.done=true;const D=store.get("ed_days",{});D[dayKey(new Date())]=1;store.set("ed_days",D);}edSave(ed);};
