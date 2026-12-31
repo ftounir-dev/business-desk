@@ -2669,6 +2669,9 @@ html.nrd-open{overflow:hidden}
   #otd>.otl-g:first-child .otl li:not(.ft) .otl-y{grid-column:1;grid-row:1 / span 3;flex-direction:column;align-items:flex-start;gap:2px}
   #otd>.otl-g:first-child .otl li:not(.ft) .otl-y b{font-family:var(--display);font-size:1.7rem;line-height:1}
   #otd>.otl-g:first-child .otl li:not(.ft)>:not(.otl-y){grid-column:2}
+  #otd>.otl-g:first-child .otl li.has-im:not(.ft){grid-template-columns:96px minmax(0,1fr) 96px!important}
+  #otd>.otl-g:first-child .otl li.has-im:not(.ft)>:not(.otl-y):not(.otl-im){grid-column:2!important}
+  #otd>.otl-g:first-child .otl li.has-im:not(.ft) .otl-im{grid-column:3!important;grid-row:1 / span 4!important;width:96px!important;height:96px!important;border-radius:12px!important}
   #otd>.otl-g:first-child .otl li:not(.ft) p{font-size:1rem;line-height:1.55;margin:4px 0 0}
   /* the featured event: a wide hero */
   #otd .otl li.ft{display:grid;grid-template-columns:1fr;padding:22px 24px 20px;min-height:180px}
