@@ -4152,7 +4152,7 @@ function mkExplain(m){
   const L=(e,f,a)=>lang==="ar"?a:lang==="fr"?f:e,d=m.drivers||{},X=d.explain||{},x=(lang!=="en"&&X[lang])||X.en||null,heads=d.heads||[],o=d.outlook||{};
   const T=document.createElement("template");T.innerHTML=old;const q=sel=>T.content.querySelector(sel);
   const take=(sel,drop)=>{const e=q(sel);if(!e)return"";(drop||[]).forEach(z=>e.querySelectorAll(z).forEach(n=>n.remove()));return e.outerHTML;};
-  const hl=t=>esc(t).replace(/([+−\-–]?\$?\d[\d,.\s]*\d*(?:\s?%|\s?(?:USD|EUR|XAF|FCFA)\/?t?|\s?(?:Mt|t|million t|bn|billion|milliards?|millions?))?)/g,'<b class="aix-n1">$1</b>');
+  const hl=t=>esc(t).replace(/([+−\-–]?\$?\d(?:[\d,.]*\d)?(?:\s?%|\s?(?:USD|EUR|XAF|FCFA)(?:\/t)?\b|\s(?:million|billion|bn|milliards?|millions?)(?:\s(?:t|tons|tonnes|barrels))?\b|\s?(?:Mt|t)\b)?)/g,'<b class="aix-n1">$1</b>');   // a number with its unit, never part of a word
   const sup=a=>(a||[]).filter(n=>heads[n-1]).map(n=>`<a href="${esc(heads[n-1].url||"#")}" target="_blank" rel="noopener" title="${esc(heads[n-1].title+" — "+(heads[n-1].source||""))}">${n}</a>`).join("");
   const SH=[null,L("What happened","Les faits","ما حدث"),L("The news","Les nouvelles","الأخبار"),"",L("Who it affects","Qui est concerné","من يتأثر"),L("Next","La suite","ماذا بعد"),L("To do","À faire","ماذا نفعل")];
   const H=(n,t,sub)=>`<h3 class="xs-h" data-s="${esc(SH[n])}"><b>${n}</b><span>${t}</span>${sub?`<small>${sub}</small>`:""}</h3>`;
@@ -4479,7 +4479,7 @@ function normMoves(B){
 function aiExplain(m,bodyOnly){
   const L=(e,f,a)=>lang==="ar"?a:lang==="fr"?f:e,d=m.drivers||{},X=d.explain||{},x=(lang!=="en"&&X[lang])||X.en;if(!x)return"";
   const heads=d.heads||[],cost=m.cost>0;
-  const hl=t=>esc(t).replace(/([+−\-–]?\$?\d[\d,.\s]*\d*(?:\s?%|\s?(?:USD|EUR|XAF|FCFA)\/?t?|\s?(?:Mt|t|million t|bn|billion|milliards?|millions?))?)/g,'<b class="aix-n1">$1</b>');
+  const hl=t=>esc(t).replace(/([+−\-–]?\$?\d(?:[\d,.]*\d)?(?:\s?%|\s?(?:USD|EUR|XAF|FCFA)(?:\/t)?\b|\s(?:million|billion|bn|milliards?|millions?)(?:\s(?:t|tons|tonnes|barrels))?\b|\s?(?:Mt|t)\b)?)/g,'<b class="aix-n1">$1</b>');   // a number with its unit, never part of a word
   const sup=a=>(a||[]).filter(n=>heads[n-1]).map(n=>`<a href="${esc(heads[n-1].url||"#")}" target="_blank" rel="noopener" title="${esc(heads[n-1].title+" — "+(heads[n-1].source||""))}">${n}</a>`).join("");
   // chart: last 3 months of daily prices
   const pts=(m.long||[]).filter(p=>p&&isFinite(p[1])),cut=Date.now()-92*864e5,S=pts.filter(p=>+new Date(p[0])>=cut);
