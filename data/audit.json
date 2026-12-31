@@ -1,33 +1,9 @@
 {
  "runs": [
   {
-   "at": "2026-12-31T23:27:43.823Z",
+   "at": "2026-12-31T23:46:01.151Z",
    "mode": "rules",
    "findings": [
-    {
-     "id": "sugar",
-     "rule": "correlation explanation rested on an unverified source",
-     "action": "replaced by the computed figures",
-     "text": "Over 90 days it moves largely independently of Maize / corn (CBOT) (0.08), largely independently of Brent (0.1)."
-    },
-    {
-     "id": "sugar",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Brazil produced 1.86 million t of sugar in the second half of November, up 74% year on year, as mills extended crushing after rain-delayed harvesting; a weaker real on 28 December spurred more export sales."
-    },
-    {
-     "id": "wheat",
-     "rule": "correlation explanation rested on an unverified source",
-     "action": "replaced by the computed figures",
-     "text": "Over 90 days it moves closely with Maize / corn (CBOT) (0.68)."
-    },
-    {
-     "id": "wheat",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Plentiful global supply and a strong dollar pushed Chicago wheat toward a 10-month low on 16 December; US export shipments in the week to 24 December were 48% below the prior week, showing weak demand."
-    },
     {
      "id": "ojuice",
      "rule": "move inside the usual range",
@@ -35,22 +11,10 @@
      "text": "A normal fluctuation: -8.4% is inside this market's usual range of about ±9.2% over this period, so no specific event is needed to explain it."
     },
     {
-     "id": "diesel",
-     "rule": "not verified: only no source (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Part of a wider move: Brent fell 4.8% over a month too; the two move together (correlation 0.71). Main verified driver: The EIA said US crude stocks rose almost 5 million barrels last week, the biggest build since early "
-    },
-    {
-     "id": "diesel",
-     "rule": "no news cause: part of a wider move in a closely linked market",
-     "action": "added",
-     "text": "Part of a wider move: Brent fell 4.8% over a month too; the two move together (correlation 0.71). Main verified driver: Projections of growing oil supply and a looming market surplus in 2027 weighed on prices despite slo"
-    },
-    {
-     "id": "diesel",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Part of a wider move: Brent fell 4.8% over a month too; the two move together (correlation 0.71). Main verified driver: Projections of growing oil supply and a looming market surplus in 2027 weighed on prices despite slo"
+     "id": "ojuice",
+     "rule": "procurement advice does not match the 3-month outlook (up)",
+     "action": "flagged",
+     "text": "Buy 4-6 weeks of cover now; wait for dips toward 2,550 before adding further."
     }
    ]
   },
