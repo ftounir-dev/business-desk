@@ -56,11 +56,11 @@ for (const m of M) { const o = m.drivers && m.drivers.outlook; if (!o) continue;
   } }
 
 // ---- 4. Texts: no company, no "you", no vague currency talk, no empty hedges ----
-const DUMB = /\bITE\b|the company\b|your (company|business|beverages|snacks|imports|products|juice|drinks)|\b(US )?dollars? or euros?\b|\bUSD or EUR\b|purchasing power remains|if (shipping|logistics)[^.]{0,40}remain stable|financial advice|conseil financier/i;
+const DUMB = /\bITE\b|the company\b|your (company|business|beverages|snacks|imports|products|juice|drinks)|l'entreprise\b|(notre|votre) entreprise|vos (boissons|importations|produits|en-cas|fournisseurs)|\b(US )?dollars? or euros?\b|\bUSD or EUR\b|purchasing power remains|if (shipping|logistics)[^.]{0,40}remain stable|financial advice|conseil financier/i;
 const EMPTY = /not (?:been )?reported|do(?:es)? not (?:say|give|explain|state)|ne (?:précisent|disent|sont) pas|غير مذكور|لم تذكر/i;
 const textOf = o => JSON.stringify(o || "");
 for (const m of M) { const d = m.drivers; if (!d) continue;
-  if (d.explain && DUMB.test(textOf(d.explain.en))) { note("texts", `${m.id}: explanation breaks the writing rules («${(textOf(d.explain.en).match(DUMB) || [""])[0]}»)`, `${m.id}: explanation removed, rewritten next update`); delete d.explain; }
+  if (d.explain && (DUMB.test(textOf(d.explain.en)) || DUMB.test(textOf(d.explain.fr)))) { note("texts", `${m.id}: explanation breaks the writing rules («${(textOf(d.explain.en).match(DUMB) || [""])[0]}»)`, `${m.id}: explanation removed, rewritten next update`); delete d.explain; }
   if (d.roots) for (const lg of ["en", "fr", "ar"]) for (const r of d.roots[lg] || []) {
     if (r.next && EMPTY.test(r.next.a || "")) { if (lg === "en") note("texts", `${m.id}: empty follow-up «${r.next.q}»`, `${m.id}: follow-up removed`); r.next = null; }
     if (EMPTY.test(r.a || "") && (r.a || "").length < 140) { if (lg === "en") note("texts", `${m.id}: "why it happened" says nothing («${r.a.slice(0, 60)}»)`, `${m.id}: answer removed`); r.a = ""; } }
