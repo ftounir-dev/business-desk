@@ -1,6 +1,60 @@
 {
  "runs": [
   {
+   "at": "2026-12-31T15:56:39.230Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "sunoil",
+     "rule": "correlation explanation rested on an unverified source",
+     "action": "replaced by the computed figures",
+     "text": "Over 90 days it moves largely independently of Palm oil (0.16), largely independently of Soybean oil (-0.1), largely independently of Brent (0.08)."
+    },
+    {
+     "id": "sunoil",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Weaker demand: India's November sunflower oil imports dropped 48.7% to 114,855 t (SEA) as refiners switched to cheaper palm oil, which reached a 15-month high of 965,528 t."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.5% and MEG futures +3.6% in China, adding about 338 RMB to the raw-material cost of a tonne of PET (+5.0%)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent rose 6.1% to $89.46 and WTI 6.2% to $81.12 on 31 December after The New York Times reported Trump is weighing new Iran strikes; Houthis said they hit four Saudi sites."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.5% and MEG futures +3.6% in China, adding about 338 RMB to the raw-material cost of a tonne of PET (+5.0%)."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned for now; US crude stocks rose 828,000 barrels and the dollar held near a 21-month high."
+    },
+    {
+     "id": "ojuice",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Soft commodity analysts monitor structural production challenges heading into 2027, focusing on crop recovery and weather risks that could impact supply availability for buyers."
+    },
+    {
+     "id": "ojuice",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: -7.6% is inside this market's usual range of about ±18.7% over this period, so no specific event is needed to explain it."
+    }
+   ]
+  },
+  {
    "at": "2026-12-31T15:36:13.033Z",
    "mode": "rules",
    "findings": [
@@ -4887,66 +4941,6 @@
      "rule": "move inside the usual range",
      "action": "explained as a normal fluctuation",
      "text": "A normal fluctuation: -0.8% is inside this market's usual range of about ±1.0% over this period, so no specific event is needed to explain it."
-    },
-    {
-     "id": "px_cn",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A small move (-0.2%): no market-moving news was reported for this period."
-    }
-   ]
-  },
-  {
-   "at": "2026-12-27T10:08:14.025Z",
-   "mode": "rules+ai",
-   "findings": [
-    {
-     "id": "sunoil",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Black Sea and Ukrainian prices remain stable at EUR 0.39/kg FCA, while Moldovan sunflower seed trades at EUR 0.586/kg FCA."
-    },
-    {
-     "id": "soyoil",
-     "rule": "sources are older than the move (over 14 days)",
-     "action": "moved to background",
-     "text": "Crude oil pressure and pre-holiday profit-taking in the soy complex caused slight pullbacks."
-    },
-    {
-     "id": "soyoil",
-     "rule": "sources are older than the move (over 14 days)",
-     "action": "moved to background",
-     "text": "Strong structural demand for US soybean oil as a biofuel feedstock supported baseline prices."
-    },
-    {
-     "id": "soyoil",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Soybean oil pricing increasingly follows crude energy markets rather than traditional grain fundamentals due to biofuel integration."
-    },
-    {
-     "id": "soyoil",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A normal fluctuation: +1.2% is inside this market's usual range of about ±3.3% over this period, so no specific event is needed to explain it."
-    },
-    {
-     "id": "cocoa",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Chocolate makers like Barry Callebaut report profits below forecasts due to pricey cocoa, while shoppers face soaring prices ahead of Valentine's Day."
-    },
-    {
-     "id": "pta_cn",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A normal fluctuation: -0.4% is inside this market's usual range of about ±3.0% over this period, so no specific event is needed to explain it."
-    },
-    {
-     "id": "meg_cn",
-     "rule": "no cause confirmed by reliable sources",
-     "action": "flagged",
-     "text": "Up 9.2% in a month from ~592 to 646.9 USD/t"
     },
     {
      "id": "px_cn",
