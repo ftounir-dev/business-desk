@@ -203,7 +203,7 @@ section{padding-top:26px}
 .h-play:active{transform:scale(.99)}.h-play[disabled]{opacity:.55;cursor:default}
 .h-btn{flex:none;width:34px;height:34px;border-radius:50%;background:#14110a;color:#d9a441;display:grid;place-items:center;font-size:.8rem;padding-left:3px}
 .h-play b{display:block;font-size:.98rem}.h-play span.s{display:block;font-size:.76rem;opacity:.75;margin-top:1px}
-.movers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.movers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:12px}
 .mv{border:1px solid var(--line);border-radius:16px;padding:11px 11px 8px;background:var(--surface);text-decoration:none;color:inherit;display:grid;gap:3px;min-width:0;position:relative;overflow:hidden}
 .mv .n{font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mv .v{font-family:var(--mono);font-size:1.12rem;font-weight:700}
@@ -2048,7 +2048,7 @@ html:not(.ready) main.wrap{display:block!important}
 @media (min-width:1024px) and (max-width:1099px){
   #v-today:not([hidden]):has(#vid:not(.open)){display:block!important}
   #v-today:has(#vid:not(.open))>#vid{margin:0 0 14px}
-  #v-today:has(#vid:not(.open))>#movers{grid-column:1/-1!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 6px}
+  #v-today:has(#vid:not(.open))>#movers{grid-column:1/-1!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 0 6px}
 }
 @media (min-width:1100px) and (min-height:1400px){html.duo main.wrap{grid-template-columns:minmax(0,1fr)}html.duo main.wrap>*{min-width:0}}
 
@@ -2866,6 +2866,8 @@ html.nrd-open{overflow:hidden}
 .xc-r em.up{color:color-mix(in srgb,#2f9e68 78%,var(--text))}.xc-r em.dn{color:color-mix(in srgb,#d1603d 82%,var(--text))}
 .xc-r small{grid-column:1 / -1;font-size:.76rem;color:var(--muted)}
 .xc-k{margin:6px 0 0;font-size:.76rem;color:var(--muted);line-height:1.45}
+#vid.vid:not(.open){padding-top:0}
+@media (max-width:760px){.movers .mv{padding:9px 7px 8px}.movers .mv .n{font-size:.66rem;letter-spacing:0;text-transform:none}.movers .mv .v{font-size:clamp(.86rem,3.9vw,1.05rem);white-space:nowrap}.movers .mv .c{font-size:.64rem;padding:2px 5px;white-space:nowrap}.movers .mv.big::after{display:none}}
 </style>
 </head>
 <body>
@@ -3663,10 +3665,10 @@ function renderHero(){
     </div>`;
   const hg=$("#hero .h-go");if(hg)hg.onclick=e=>{e.preventDefault();const t=$("#sixty");if(t)t.scrollIntoView({behavior:"smooth",block:"start"});};
   renderSince();
-  const ids=["usdxaf","brent","gold","sunoil"],ms=ids.map(id=>B.markets.find(m=>m.id===id)).filter(Boolean);
+  const ids=["usdxaf","eurusd","brent","gold","sunoil"],ms=ids.map(id=>B.markets.find(m=>m.id===id)).filter(Boolean);
   const big=ms.reduce((a,m)=>Math.abs(m.change_pct||0)>Math.abs(a.change_pct||0)?m:a,ms[0]||{});
   $("#movers").innerHTML=ms.map(m=>{const ch=m.change_pct||0,e=dirEff(ch);
-    return `<a class="mv${m===big&&Math.abs(ch)>=0.5?" big":""}" href="#markets"><span class="n">${esc({usdxaf:"USD/XAF",sunoil:lang==="fr"?"Tournesol":lang==="ar"?"دوار الشمس":"Sunflower"}[m.id]||mkName(m))}</span><span class="v">${fmt(m.value,m.dp)}</span><span class="c ${e==="relief"?"up":e==="pressure"?"down":""}">${ch>0?"▲":ch<0?"▼":"•"} ${fmt(Math.abs(ch),2)}%</span>${spark(((m.series||[]).length>1?m.series:(m.long||[])).slice(-20),e)}</a>`;}).join("");
+    return `<a class="mv${m===big&&Math.abs(ch)>=0.5?" big":""}" href="#markets"><span class="n">${esc({usdxaf:"USD/XAF",eurusd:"EUR/USD",sunoil:lang==="fr"?"Tournesol":lang==="ar"?"دوار الشمس":"Sunflower"}[m.id]||mkName(m))}</span><span class="v">${fmt(m.value,m.dp)}</span><span class="c ${e==="relief"?"up":e==="pressure"?"down":""}">${ch>0?"▲":ch<0?"▼":"•"} ${fmt(Math.abs(ch),2)}%</span></a>`;}).join("");
   $("#movers").querySelectorAll(".v").forEach((v,i)=>{const m=ms[i];if(!m||matchMedia("(prefers-reduced-motion: reduce)").matches)return;const end=m.value,t0=performance.now(),f=now=>{const k=Math.min(1,(now-t0)/900),e=1-Math.pow(1-k,3);v.textContent=fmt(end*(0.985+0.015*e),m.dp);if(k<1)requestAnimationFrame(f);};requestAnimationFrame(f);});
   try{renderGlance();}catch(e){console.log(e)}
   const unseen=(typeof NX!=="undefined")?B.news.filter(n=>!NX.read[nxId(n)]&&new Date(n.date).getTime()>NX.prev).length:0;
