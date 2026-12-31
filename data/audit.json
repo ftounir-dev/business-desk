@@ -1,38 +1,44 @@
 {
  "runs": [
   {
-   "at": "2026-12-31T20:30:31.701Z",
+   "at": "2026-12-31T20:56:27.242Z",
    "mode": "rules",
    "findings": [
     {
-     "id": "pet_cn",
-     "rule": "feedstock cost change measured from PTA and MEG futures",
-     "action": "added as price data",
-     "text": "Feedstock costs rose over the week: PTA futures +5.5% and MEG futures +3.6% in China, adding about 338 RMB to the raw-material cost of a tonne of PET (+5.0%)."
+     "id": "wti",
+     "rule": "wrong direction: more supply pushes the price down",
+     "action": "relabelled up -> down",
+     "text": "U.S. inventory build‑out is offset by geopolitical risk, keeping WTI up."
     },
     {
-     "id": "pet_cn",
+     "id": "wti",
      "rule": "summary rewritten from the audited main cause",
      "action": "updated",
-     "text": "Brent rose 6.1% to $89.46 and WTI 6.2% to $81.12 on 31 December after The New York Times reported Trump is weighing new Iran strikes; Houthis said they hit four Saudi sites."
-    },
-    {
-     "id": "pet_fea",
-     "rule": "feedstock cost change measured from PTA and MEG futures",
-     "action": "added as price data",
-     "text": "Feedstock costs rose over the week: PTA futures +5.5% and MEG futures +3.6% in China, adding about 338 RMB to the raw-material cost of a tonne of PET (+5.0%)."
-    },
-    {
-     "id": "pet_fea",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned for now; US crude stocks rose 828,000 barrels and the dollar held near a 21-month high."
+     "text": "Trump weighing new Iran strikes lifts WTI on supply‑risk fears."
     },
     {
      "id": "wheat",
      "rule": "background not verified",
      "action": "removed",
-     "text": "Lower global futures do not always immediately reach regional mills due to local currency and logistics costs."
+     "text": "Lower futures do not always immediately reach importing mills due to local logistics and currency transmission delays."
+    },
+    {
+     "id": "coffee",
+     "rule": "not verified: only Nasdaq (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Brazilian Real weakness weighed on arabica coffee prices by encouraging local producers to sell."
+    },
+    {
+     "id": "coffee",
+     "rule": "sources are older than the move (over 40 days)",
+     "action": "moved to background",
+     "text": "Adverse weather fueled supply fears, while speculative buying intensified upward price momentum."
+    },
+    {
+     "id": "coffee",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: +5.3% is inside this market's usual range of about ±8.8% over this period, so no specific event is needed to explain it."
     },
     {
      "id": "ojuice",
@@ -63,6 +69,30 @@
      "rule": "procurement advice does not match the 3-month outlook (up)",
      "action": "flagged",
      "text": "Buy 4-6 weeks of cover now; wait for dips toward 2,550 before adding further."
+    },
+    {
+     "id": "diesel",
+     "rule": "not verified: only Newsquawk (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "US heating oil stocks fell by 0.785 million barrels, tightening refined product availability."
+    },
+    {
+     "id": "diesel",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Refined product markets experienced significant volatility over the past year, with diesel prices registering wide net gains across 2026 for transport and generator operators."
+    },
+    {
+     "id": "diesel",
+     "rule": "no news cause: part of a wider move in a closely linked market",
+     "action": "added",
+     "text": "Part of a wider move: Brent fell 4.9% over a month too; the two move together (correlation 0.71). Main verified driver: Trump weighing Iran strikes raises supply‑risk premium (Reuters, Bloomberg.com)."
+    },
+    {
+     "id": "diesel",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Part of a wider move: Brent fell 4.9% over a month too; the two move together (correlation 0.71). Main verified driver: Trump weighing Iran strikes raises supply‑risk premium (Reuters, Bloomberg.com)."
     }
    ]
   },
