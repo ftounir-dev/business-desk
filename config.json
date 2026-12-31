@@ -492,6 +492,21 @@
           "q": "(site:bloomberg.com OR site:wsj.com) economy OR \"central bank\" OR Fed OR ECB OR tariffs",
           "hl": "en",
           "gl": "US"
+        },
+        {
+          "q": "(site:economist.com OR site:asia.nikkei.com OR site:bbc.com) economy OR markets OR \"central bank\" OR tariffs",
+          "hl": "en",
+          "gl": "US"
+        },
+        {
+          "q": "\"2027 outlook\" OR \"year ahead\" economy OR inflation OR \"interest rates\" (site:reuters.com OR site:cnbc.com OR site:apnews.com)",
+          "hl": "en",
+          "gl": "US"
+        },
+        {
+          "q": "(site:lesechos.fr OR site:latribune.fr OR site:rfi.fr) \"perspectives 2027\" OR \"économie mondiale\" OR \"guerre commerciale\"",
+          "hl": "fr",
+          "gl": "FR"
         }
       ]
     },
@@ -554,6 +569,21 @@
           "q": "(site:agenceecofin.com OR site:jeuneafrique.com) Afrique FMI OR \"Banque mondiale\" OR dette OR budget 2027",
           "hl": "fr",
           "gl": "CM"
+        },
+        {
+          "q": "(site:reuters.com OR site:bloomberg.com OR site:semafor.com) Africa economy OR inflation OR budget OR currency OR debt",
+          "hl": "en",
+          "gl": "KE"
+        },
+        {
+          "q": "(site:businessday.ng OR site:nairametrics.com OR site:businesslive.co.za) economy OR \"central bank\" OR inflation OR budget",
+          "hl": "en",
+          "gl": "NG"
+        },
+        {
+          "q": "(site:agenceecofin.com OR site:financialafrik.com OR site:sikafinance.com) Afrique économie OR BCEAO OR \"loi de finances 2027\"",
+          "hl": "fr",
+          "gl": "SN"
         }
       ]
     },
@@ -686,6 +716,21 @@
           "q": "(site:reuters.com OR site:bloomberg.com) \"Republic of Congo\" oil OR IMF OR debt OR budget",
           "hl": "en",
           "gl": "GB"
+        },
+        {
+          "q": "(site:tribune-eco.cg OR site:vox.cg OR site:lasemaineafricaine.net) Congo économie OR pétrole OR budget OR BEAC",
+          "hl": "fr",
+          "gl": "CG"
+        },
+        {
+          "q": "Congo Brazzaville Trésor OR \"bons du Trésor\" OR BVMAC OR \"marché des titres publics\" 2027",
+          "hl": "fr",
+          "gl": "CG"
+        },
+        {
+          "q": "(site:africanews.com OR site:apanews.net OR site:aa.com.tr) \"Republic of Congo\" OR Brazzaville economy OR oil OR government",
+          "hl": "en",
+          "gl": "GB"
         }
       ]
     },
@@ -787,6 +832,21 @@
         },
         {
           "q": "Congo Brazzaville \"loi de finances 2027\" OR \"Conseil des ministres\" OR décret (site:adiac-congo.com OR site:agenceecofin.com)",
+          "hl": "fr",
+          "gl": "CG"
+        },
+        {
+          "q": "Sassou Nguesso \"message à la nation\" OR vœux OR \"discours\" 2027 économie OR budget",
+          "hl": "fr",
+          "gl": "CG"
+        },
+        {
+          "q": "\"loi de finances 2027\" CEMAC OR Cameroun OR Gabon OR Congo \"mesures fiscales\" OR promulgation OR TVA",
+          "hl": "fr",
+          "gl": "CM"
+        },
+        {
+          "q": "Congo Brazzaville douanes OR DGDDI OR ARPCE OR \"Agence de régulation\" décision OR communiqué 2027",
           "hl": "fr",
           "gl": "CG"
         }
@@ -921,6 +981,21 @@
           "q": "(site:ft.com OR site:wsj.com OR site:cnbc.com) markets OR \"oil prices\" OR \"Treasury yields\" OR dollar 2027",
           "hl": "en",
           "gl": "GB"
+        },
+        {
+          "q": "(site:reuters.com OR site:cnbc.com) year-end 2026 oil OR gold OR dollar OR stocks annual gain OR loss",
+          "hl": "en",
+          "gl": "US"
+        },
+        {
+          "q": "(site:fxstreet.com OR site:kitco.com OR site:fxempire.com) EUR/USD OR gold OR \"crude oil\" forecast",
+          "hl": "en",
+          "gl": "GB"
+        },
+        {
+          "q": "(site:nasdaq.com OR site:barchart.com) \"crude prices\" OR \"gold prices\" OR \"sugar prices\" OR \"palm oil\"",
+          "hl": "en",
+          "gl": "US"
         }
       ]
     },
@@ -1098,6 +1173,21 @@
           "q": "(site:icis.com OR site:argusmedia.com OR site:plasticsnews.com) PET OR rPET OR \"bottle grade\" prices 2027",
           "hl": "en",
           "gl": "US"
+        },
+        {
+          "q": "(site:reuters.com OR site:just-drinks.com) beverage OR bottler OR brewer Nigeria OR Kenya OR Cameroon OR \"South Africa\"",
+          "hl": "en",
+          "gl": "NG"
+        },
+        {
+          "q": "(site:chemanalyst.com OR site:sunsirs.com OR site:ccfgroup.com) PET OR \"bottle chip\" OR PTA OR MEG price",
+          "hl": "en",
+          "gl": "US"
+        },
+        {
+          "q": "(site:agenceecofin.com OR site:commodafrica.com OR site:financialafrik.com) boissons OR brasseries OR sucre OR Castel 2027",
+          "hl": "fr",
+          "gl": "CI"
         }
       ]
     },
@@ -1194,6 +1284,21 @@
           "q": "(site:lorientlejour.com OR site:rfi.fr OR site:france24.com) Liban économie OR gouvernement OR FMI OR banques",
           "hl": "fr",
           "gl": "LB"
+        },
+        {
+          "q": "(site:naharnet.com OR site:lbcgroup.tv OR site:the961.com) Lebanon government OR economy OR banks",
+          "hl": "en",
+          "gl": "LB"
+        },
+        {
+          "q": "Liban (site:lorientlejour.com OR site:libnanews.com OR site:icibeyrouth.com) économie OR gouvernement OR banques OR FMI",
+          "hl": "fr",
+          "gl": "LB"
+        },
+        {
+          "q": "Lebanon \"Banque du Liban\" OR \"Lebanese pound\" OR Eurobonds OR \"gap law\" OR depositors",
+          "hl": "en",
+          "gl": "LB"
         }
       ]
     },
@@ -1257,6 +1362,21 @@
           "q": "(site:techcabal.com OR site:agenceecofin.com OR site:techpoint.africa) fintech OR \"mobile money\" OR telecoms OR AI Afrique OR Africa",
           "hl": "en",
           "gl": "NG"
+        },
+        {
+          "q": "(site:reuters.com OR site:cnbc.com OR site:theverge.com) technology OR AI OR Apple OR Nvidia OR Microsoft",
+          "hl": "en",
+          "gl": "GB"
+        },
+        {
+          "q": "(site:techcabal.com OR site:disrupt-africa.com OR site:techcentral.co.za) Africa tech OR fintech OR telecoms OR startups",
+          "hl": "en",
+          "gl": "ZA"
+        },
+        {
+          "q": "(site:lemondeinformatique.fr OR site:01net.com OR site:usine-digitale.fr) \"intelligence artificielle\" OR télécoms OR cybersécurité",
+          "hl": "fr",
+          "gl": "FR"
         }
       ]
     },
