@@ -2943,6 +2943,16 @@ html.nrd-open{overflow:hidden}
   #sixty .nc-map,#sixty .nc-thm{display:none!important}
 }
 #movers .mv,.gl-c,.tx-c.tx-num{cursor:default;-webkit-tap-highlight-color:transparent}
+
+/* phone and fold: headlines only; a tap shows more */
+.nh-go{display:none}
+@media (max-width:1099px){
+  #sixty .nd-row a.nh .nh-tx .nh-d{display:none!important}
+  #sixty .nd-row .nb .nb-tx small{display:none!important}
+  #sixty .nd-row a.nh.nd-x .nh-tx .nh-d{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important}
+  #sixty a.nh.nd-x .nh-go{display:inline-block;margin-top:4px;font-size:.86rem;font-weight:700;color:var(--cc,#d9a441)}
+  #sixty .nd-row>a.nh.nd-x{background:color-mix(in srgb,var(--text) 5%,transparent)!important;padding-left:12px!important;padding-right:12px!important;margin:0 -12px!important;border-radius:12px!important}
+}
 </style>
 </head>
 <body>
@@ -3252,7 +3262,7 @@ function renderSixty(){
       <span class="nb-tx">${k===0?`<b class="nd-tag top">${L("Top story","À la une","الأبرز")}</b>`:hot(x)?`<b class="nd-tag hot">${L("High impact","Fort impact","تأثير كبير")}</b>`:""}${meta(x,false).replace(/<\/span>$/,btr?` <i class="nd-lg">${esc(String(nt.lang).toUpperCase())}</i></span>`:"</span>")}<strong>${newDot(x.date)}${esc(bt)}</strong>${gs&&gs!==bt&&gs!==x.title?`<small>${nhl(gs)}</small>`:""}</span></button></article>`;};
   const hcard=(h,ix)=>{const c=moreOf(h),g=geoOf(h,c),mp=coverOf(g),img=h.img?esc(h.img):"",ttl=(h.t&&h.t[lang])||h.title,tr=h.lang&&h.lang!==lang&&ttl!==h.title,ds=(h.d&&(h.d[lang]||h.d.en))||h.desc||"",dsc=ds&&tl(ds)!==tl(ttl)&&fits(ds,ttl,h.title)&&inLang(ds)?String(ds).replace(BYL,"").replace(/\s+/g," ").slice(0,220):"";
     return `<a class="nh" href="${esc(h.url)}" target="_blank" rel="noopener" style="--cc:${catColor(c)}"><span class="nh-im${img?"":" map"}"><img src="${img||mp}" alt="" decoding="async" loading="${ix<4?"eager":"lazy"}" data-map="${img?mp:""}" onerror="if(this.dataset.map){this.src=this.dataset.map;this.dataset.map='';this.parentElement.classList.add('map')}"></span>
-      <span class="nh-tx"><span class="nh-k">${esc(h.source||"")} · ${agoS(h.date)}${tr?` <i class="nd-lg">${esc(String(h.lang).toUpperCase())}</i>`:""} ${vb(h)}</span><b>${newDot(h.date)}${esc(ttl)}</b>${dsc?`<small class="nh-d">${nhl(dsc)}</small>`:""}</span></a>`;};
+      <span class="nh-tx"><span class="nh-k">${esc(h.source||"")} · ${agoS(h.date)}${tr?` <i class="nd-lg">${esc(String(h.lang).toUpperCase())}</i>`:""} ${vb(h)}</span><b>${newDot(h.date)}${esc(ttl)}</b>${dsc?`<small class="nh-d">${nhl(dsc)}</small><span class="nh-go">${L("Read the article","Lire l'article","اقرأ المقال")} ↗</span>`:""}</span></a>`;};
   if(tcFilter==="all"){
     if(list.length)html+=`<section class="nd-sec nd-brief" style="--cc:#d9a441"><div class="nd-hd"><h4><span>⭐</span>${L("Top news","À la une","أهم الأخبار")}<em>${list.length}</em></h4>${list.length>1?dkNav():""}</div><div class="nd-row" tabindex="0">${list.map(bcard).join("")}</div>${ndAll(list.length,5)}</section>`;
     const secs=cats.map(c=>[c,moreU.filter(h=>moreOf(h)===c).sort((a,b)=>c==="congo"?adiac(b)-adiac(a):0).slice(0,15)]).filter(([,l])=>l.length);
@@ -3275,6 +3285,7 @@ function renderSixty(){
   $("#sixty").querySelectorAll("[data-sh]").forEach(b=>b.onclick=async e=>{e.stopPropagation();const u=b.dataset.sh,t=b.dataset.st;
     try{if(navigator.share)await navigator.share({title:t,text:t,url:u});else{await navigator.clipboard.writeText(t+"\n"+u);b.textContent="✓";}}catch(err){}});
   $("#sixty").querySelectorAll(".nd-sec").forEach(sec=>deck(sec,sec.querySelector(".nd-row"),".nb,.nh"));
+  if(matchMedia("(max-width:1099px)").matches)$("#sixty").querySelectorAll("a.nh").forEach(a=>{if(!a.querySelector(".nh-d"))return;a.addEventListener("click",e=>{if(e.target.closest(".nh-go"))return;e.preventDefault();a.classList.toggle("nd-x");});});   // phone: a tap shows the summary; "Read the article" opens it
   $("#sixty").querySelectorAll(".nd-all").forEach(b=>b.onclick=()=>{const sec=b.closest(".nd-sec"),o=sec.classList.toggle("nd-open");b.setAttribute("aria-expanded",o);b.textContent=o?L("Show less","Réduire","عرض أقل"):L("See all","Tout voir","عرض الكل");if(!o)sec.scrollIntoView({block:"start",behavior:"smooth"});packSixty();});
   packSixty();
   dkNudge($("#sixty .nd-row"),"nd_nudge");
