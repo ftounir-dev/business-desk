@@ -446,7 +446,7 @@
   "news": [
     {
       "cat": "worldwide",
-      "label_en": "Worldwide",
+      "label_en": "World news",
       "label_fr": "Monde",
       "queries": [
         "global economy OR world economy OR central bank OR interest rates OR inflation OR recession",
@@ -509,12 +509,13 @@
           "hl": "fr",
           "gl": "FR"
         }
-      ]
+      ],
+      "label_ar": "أخبار العالم"
     },
     {
       "cat": "africa",
-      "label_en": "Africa",
-      "label_fr": "Afrique",
+      "label_en": "Africa & CEMAC",
+      "label_fr": "Afrique & CEMAC",
       "queries": [
         {
           "q": "(Nigeria OR Ghana OR Senegal OR \"Ivory Coast\" OR Cameroon OR Gabon OR DRC) economy",
@@ -596,7 +597,8 @@
           "hl": "fr",
           "gl": "CM"
         }
-      ]
+      ],
+      "label_ar": "أفريقيا وسيماك"
     },
     {
       "cat": "congo",
@@ -931,8 +933,8 @@
     },
     {
       "cat": "markets",
-      "label_en": "Markets",
-      "label_fr": "Marchés",
+      "label_en": "Finance & Economy",
+      "label_fr": "Finance & économie",
       "queries": [
         {
           "q": "dollar euro Fed oil prices",
@@ -1119,244 +1121,13 @@
           "hl": "en",
           "gl": "US"
         }
-      ]
-    },
-    {
-      "cat": "bev",
-      "label_en": "Beverages & packaging",
-      "label_fr": "Boissons & emballage",
-      "queries": [
-        {
-          "q": "beverage industry OR bottler OR \"soft drinks\" OR brewery OR \"bottled water\" Africa",
-          "hl": "en",
-          "gl": "NG"
-        },
-        {
-          "q": "PET OR rPET OR preforms OR \"plastic packaging\" OR \"beverage cans\" bottles",
-          "hl": "en",
-          "gl": "GB"
-        },
-        {
-          "q": "Coca-Cola OR PepsiCo OR Heineken OR Diageo OR \"AB InBev\" OR Castel bottling",
-          "hl": "en",
-          "gl": "US"
-        },
-        {
-          "q": "\"raw sugar\" OR \"sugar futures\" OR \"white sugar\" market",
-          "hl": "en",
-          "gl": "GB"
-        },
-        {
-          "q": "boissons OR brasserie OR embouteillage OR emballage plastique Afrique",
-          "hl": "fr",
-          "gl": "CI"
-        },
-        {
-          "q": "FMCG OR \"consumer goods\" OR Nestlé OR Unilever OR Danone OR Diageo Africa",
-          "hl": "en",
-          "gl": "NG"
-        },
-        {
-          "q": "Brasco OR \"Brasseries du Congo\" OR Castel OR SABC OR Bralima OR \"boissons gazeuses\" OR \"eau minérale\"",
-          "hl": "fr",
-          "gl": "CG"
-        },
-        {
-          "q": "\"beverage industry\" OR \"soft drink\" OR brewer OR bottler OR \"PET bottles\" OR \"aluminium cans\" news",
-          "hl": "en",
-          "gl": "US"
-        },
-        {
-          "q": "\"PET resin\" OR \"PET prices\" OR \"polyethylene terephthalate\" OR \"bottle-grade PET\" price",
-          "hl": "en",
-          "gl": "GB"
-        },
-        {
-          "q": "\"PET resin\" OR \"PET bottle\" OR preform price Asia OR China OR Europe OR Africa",
-          "hl": "en",
-          "gl": "US"
-        },
-        {
-          "q": "\"prix du PET\" OR \"résine PET\" OR préformes OR \"bouteilles plastique\" prix",
-          "hl": "fr",
-          "gl": "FR"
-        },
-        {
-          "q": "Reuters beverages OR \"soft drinks\" OR brewer OR bottler OR \"bottled water\"",
-          "hl": "en",
-          "gl": "US"
-        },
-        {
-          "q": "\"Plastics News\" OR ICIS OR \"Packaging Europe\" PET bottles OR rPET OR preforms",
-          "hl": "en",
-          "gl": "GB"
-        },
-        {
-          "q": "\"Agence Ecofin\" boissons OR brasserie OR embouteillage OR emballage",
-          "hl": "fr",
-          "gl": "CM"
-        },
-        {
-          "q": "site:just-drinks.com OR site:beveragedaily.com beverages OR \"soft drinks\" OR bottling OR packaging",
-          "hl": "en",
-          "gl": "GB"
-        },
-        {
-          "q": "site:reuters.com OR site:bloomberg.com Coca-Cola OR PepsiCo OR Heineken OR \"AB InBev\" OR Diageo OR bottler",
-          "hl": "en",
-          "gl": "US"
-        },
-        {
-          "q": "site:packagingeurope.com OR site:plasticsnews.com PET OR rPET OR \"beverage packaging\" OR preforms",
-          "hl": "en",
-          "gl": "GB"
-        },
-        {
-          "q": "site:bevindustry.com OR site:fooddive.com beverage OR \"soft drinks\" OR bottled water OR packaging",
-          "hl": "en",
-          "gl": "US"
-        },
-        {
-          "q": "site:businessday.ng OR site:businesslive.co.za OR site:theeastafrican.co.ke brewer OR bottler OR beverages OR \"soft drinks\"",
-          "hl": "en",
-          "gl": "NG"
-        },
-        {
-          "q": "site:commodafrica.com OR site:agenceecofin.com sucre OR boissons OR brasserie OR emballage",
-          "hl": "fr",
-          "gl": "CM"
-        },
-        {
-          "q": "site:icis.com OR site:argusmedia.com OR site:fastmarkets.com \"bottle grade\" OR PET OR rPET OR \"beverage packaging\"",
-          "hl": "en",
-          "gl": "GB"
-        },
-        {
-          "q": "site:jeuneafrique.com OR site:financialafrik.com OR site:rfi.fr brasserie OR boissons OR \"eau minérale\" OR embouteillage",
-          "hl": "fr",
-          "gl": "CG"
-        },
-        {
-          "q": "site:reuters.com beverages OR \"soft drinks\" OR \"sugar tax\" OR bottling Africa",
-          "hl": "en",
-          "gl": "GB"
-        },
-        {
-          "q": "(site:nasdaq.com OR site:barchart.com) \"sugar prices\" OR \"sugar futures\" OR \"raw sugar\"",
-          "hl": "en",
-          "gl": "US"
-        },
-        {
-          "q": "(site:foodnavigator.com OR site:beveragedaily.com OR site:packaging-gateway.com) beverage OR \"soft drinks\" OR \"PET bottles\" OR packaging",
-          "hl": "en",
-          "gl": "GB"
-        },
-        {
-          "q": "(site:plasticsnews.com OR site:chemanalyst.com OR site:icis.com) \"bottle grade\" OR \"PET resin\" OR rPET price",
-          "hl": "en",
-          "gl": "US"
-        },
-        {
-          "q": "(site:thedrinksbusiness.com OR site:bevnet.com OR site:drinksint.com) beverage OR brewer OR \"soft drinks\" OR bottler",
-          "hl": "en",
-          "gl": "GB"
-        },
-        {
-          "q": "(site:sustainableplastics.com OR site:recycling-magazine.com OR site:letsrecycle.com) PET OR rPET OR \"plastic bottles\"",
-          "hl": "en",
-          "gl": "GB"
-        },
-        {
-          "q": "(site:lsa-conso.fr OR site:lesechos.fr) boissons OR sodas OR embouteillage OR \"bouteilles plastique\"",
-          "hl": "fr",
-          "gl": "FR"
-        },
-        {
-          "q": "(site:foodbusinessafrica.com OR site:food-business-africa.com) beverage OR brewery OR bottling OR juice OR \"bottled water\"",
-          "hl": "en",
-          "gl": "KE"
-        },
-        {
-          "q": "(site:packaginginsights.com OR site:plasticstoday.com OR site:packagingdive.com) PET OR rPET OR bottles OR \"beverage packaging\"",
-          "hl": "en",
-          "gl": "US"
-        },
-        {
-          "q": "(site:beveragedaily.com OR site:just-drinks.com OR site:drinksbusinessreview.com) 2027 outlook OR prices OR bottlers OR \"soft drinks\"",
-          "hl": "en",
-          "gl": "GB"
-        },
-        {
-          "q": "(site:reuters.com OR site:bloomberg.com) Coca-Cola OR PepsiCo OR Heineken OR Diageo OR bottler 2027",
-          "hl": "en",
-          "gl": "GB"
-        },
-        {
-          "q": "(site:icis.com OR site:argusmedia.com OR site:plasticsnews.com) PET OR rPET OR \"bottle grade\" prices 2027",
-          "hl": "en",
-          "gl": "US"
-        },
-        {
-          "q": "(site:reuters.com OR site:just-drinks.com) beverage OR bottler OR brewer Nigeria OR Kenya OR Cameroon OR \"South Africa\"",
-          "hl": "en",
-          "gl": "NG"
-        },
-        {
-          "q": "(site:chemanalyst.com OR site:sunsirs.com OR site:ccfgroup.com) PET OR \"bottle chip\" OR PTA OR MEG price",
-          "hl": "en",
-          "gl": "US"
-        },
-        {
-          "q": "(site:agenceecofin.com OR site:commodafrica.com OR site:financialafrik.com) boissons OR brasseries OR sucre OR Castel 2027",
-          "hl": "fr",
-          "gl": "CI"
-        },
-        {
-          "q": "(site:reuters.com OR site:bloomberg.com) sugar OR \"soft drinks\" OR beverage OR \"PET bottles\" prices",
-          "hl": "en",
-          "gl": "US"
-        },
-        {
-          "q": "(site:packaging-gateway.com OR site:petplanet.de OR site:plasticsinsight.com) PET OR preforms OR \"bottle grade\"",
-          "hl": "en",
-          "gl": "DE"
-        },
-        {
-          "q": "(site:ofimagazine.com OR site:ukragroconsult.com OR site:commodity-board.com) \"sugar\" OR \"palm oil\" OR \"sunflower oil\" prices",
-          "hl": "en",
-          "gl": "GB"
-        },
-        {
-          "q": "(site:fruitnet.com OR site:freshplaza.com OR site:juicenews.com) juice OR \"orange juice\" OR concentrate prices",
-          "hl": "en",
-          "gl": "GB"
-        },
-        {
-          "q": "(site:cnbc.com OR site:marketwatch.com OR site:fortune.com) beverage OR \"soft drinks\" OR Coca-Cola OR PepsiCo 2027",
-          "hl": "en",
-          "gl": "US"
-        },
-        {
-          "q": "(site:reuters.com OR site:apnews.com) \"Coca-Cola\" OR \"PepsiCo\" OR \"Keurig Dr Pepper\" OR \"Monster Beverage\" OR \"bottled water\"",
-          "hl": "en",
-          "gl": "US"
-        },
-        {
-          "q": "(site:foodnavigator-usa.com OR site:beveragedaily.com OR site:packagingdive.com) \"soft drinks\" OR \"sugar tax\" OR \"PET bottles\" OR \"aluminum cans\"",
-          "hl": "en",
-          "gl": "US"
-        },
-        {
-          "q": "(site:agenceecofin.com OR site:jeuneafrique.com OR site:businessday.ng) brasseries OR boissons OR \"soft drinks\" OR bottler 2027",
-          "hl": "fr",
-          "gl": "CM"
-        }
-      ]
+      ],
+      "label_ar": "المال والاقتصاد"
     },
     {
       "cat": "cfo",
-      "label_en": "CFO & treasury",
-      "label_fr": "DAF & trésorerie",
+      "label_en": "CFO",
+      "label_fr": "CFO",
       "queries": [
         {
           "q": "BEAC taux OR COBAC OR \"marché monétaire\" CEMAC",
@@ -1378,7 +1149,8 @@
           "hl": "fr",
           "gl": "CG"
         }
-      ]
+      ],
+      "label_ar": "المدير المالي"
     },
     {
       "cat": "lebanon",
@@ -1466,8 +1238,8 @@
     },
     {
       "cat": "tech",
-      "label_en": "Technology",
-      "label_fr": "Technologie",
+      "label_en": "Tech",
+      "label_fr": "Tech",
       "label_ar": "التكنولوجيا",
       "queries": [
         {

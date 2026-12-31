@@ -140,10 +140,11 @@ const fmtN = x => Math.round(x).toLocaleString("en-US");
 // the computed costs, the source headlines or articles). A rounded figure counts if it is within 1% of a given one.
 function numsOf(t) { return (String(t || "").match(/\d{1,3}(?:[,\u202f\u00a0 ]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)?/g) || []).map(n => { n = n.replace(/[\u202f\u00a0 ]/g, ""); if (/^\d+,\d{1,2}$/.test(n)) n = n.replace(",", "."); n = n.replace(/,(?=\d{3}\b)/g, ""); return n.replace(/^(\d+)\.0+$/, "$1"); }); }
 function unsupportedNums(t, src) {
+  t = String(t || "").replace(/\b\d{1,3}\s?(hours?|h|days?|weeks?|months?|years?|heures?|jours?|semaines?|mois|ans?)\b|\b24\/7\b|\bG(7|20)\b|\bQ[1-4]\b/gi, " ");
   const have = numsOf(src).map(parseFloat).filter(isFinite);
   return [...new Set(numsOf(t))].filter(n => { const v = parseFloat(n); if (!isFinite(v) || (v < 10 && !/\./.test(n))) return false;   // small whole numbers are often words
     if (v >= 1990 && v <= 2035 && !/\./.test(n)) return false;   // years
-    return !have.some(h => h === v || (Math.abs(v) >= 100 && Math.abs(h - v) / Math.abs(v) <= 0.01)); });
+    return !have.some(h => h === v || (Math.abs(v) >= 1 && Math.abs(h - v) / Math.abs(v) <= (Math.abs(v) >= 100 ? 0.01 : 0.005))); });
 }
 // The cost in francs CFA, computed (never estimated by the AI): XAF is fixed to the euro (655.957), so a dollar price in XAF
 // moves with the price AND with the dollar. Gives the XAF price now and a month / three months ago, and how much of the change came from each.
@@ -319,12 +320,14 @@ Give the same in French ("fr", CEMAC/SYSCOHADA financial French) and Modern Stan
 ${facts}
 Return ONLY JSON: {"<id>": {"en": {"title": "", "what": "", "key": [{"label": "", "value": ""}], "why": [{"who": "", "dir": "down", "text": "", "src": [1]}], "users": "", "link": "indirect", "means": "", "watch": [""]}, "fr": {...same...}, "ar": {...same...}}}`, 9000);
     const J = loose(t);
+    if (ch.length === 1 && J && !J[ch[0]]) { const ks = Object.keys(J).filter(k => J[k] && J[k].en); if (ks.length === 1) J[ch[0]] = J[ks[0]]; else if (J.en) J[ch[0]] = { en: J.en, fr: J.fr, ar: J.ar }; }
     for (const id of ch) { const x = J[id], d = item(B, id).drivers, n = (d.heads || []).length;
       const ok = o => o && o.title && o.what && Array.isArray(o.why) && o.why.length >= 2;
       if (!ok(x && x.en)) { log(`explain ${id}: no usable answer (${!t ? "empty reply" : !J || typeof J !== "object" ? "reply is not JSON, " + String(t).length + " chars" : !x ? "item missing, keys: " + Object.keys(J).slice(0, 4).join(",") : "missing " + ["title", "what", "why"].filter(k => !(x.en || {})[k] || (k === "why" && !((x.en || {}).why || []).length >= 2)).join("/")})`); continue; }
       const fix = o => ok(o) ? { ...o, why: o.why.map(w => ({ text: String(w.text || w), who: String(w.who || "").slice(0, 40), dir: /up/i.test(w.dir) ? "up" : /down/i.test(w.dir) ? "down" : "", src: (Array.isArray(w.src) ? w.src : []).map(Number).filter(k => k >= 1 && k <= n) })), key: (Array.isArray(o.key) ? o.key : []).filter(k => k && k.label && k.value).slice(0, 3).map(k => ({ label: String(k.label).slice(0, 60), value: String(k.value).slice(0, 24) })), link: /^direct/i.test(o.link) ? "direct" : "indirect", users: String(o.users || "").slice(0, 80), watch: (o.watch || []).slice(0, 3).map(String) } : null;
       // fact check: figures must come from the facts given to the AI
-      { const given = facts + " " + xafFacts(id) + " " + dataFacts(id) + " " + (item(B, id).value || "") + " " + JSON.stringify(item(B, id).hist || {});
+      { const fx = /^usd|eur|gbp|cny|xaf/.test(id) ? " 655.957 " + xafFacts("usdxaf") + " " + dataFacts("usdxaf") + " " + (item(B, "usdxaf").value || "") + " " + JSON.stringify(item(B, "usdxaf").hist || {}) + " " + JSON.stringify((item(B, "usdxaf").long || []).slice(-70)) : "";
+        const given = facts + fx + " " + xafFacts(id) + " " + dataFacts(id) + " " + (item(B, id).value || "") + " " + JSON.stringify(item(B, id).hist || {}) + " " + JSON.stringify((item(B, id).long || []).slice(-70));
         const said = [x.en.title, x.en.what, x.en.means, ...(x.en.why || []).map(w => w.text || w), ...(x.en.key || []).map(k => k.value)].join(" ");
         const un = unsupportedNums(said, given); if (un.length) { log(`explain ${id}: refused by the fact check (figures not in the sources: ${un.slice(0, 5).join(", ")})`); continue; } }
       // quality gate: a text that names a company, talks to "you", is vague about currencies or hedges with "not reported" is refused, not shown

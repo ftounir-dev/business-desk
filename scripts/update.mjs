@@ -850,9 +850,11 @@ let SEEN = []; try { SEEN = JSON.parse(await fs.readFile(path.join(ROOT, "data/s
 if (!SEEN.length) { try { SEEN = (prevBrief.news || []).map(h => ({ k: seenKey(h), u: h.url || "", t: h.title, at: new Date(Math.min(Date.now(), +new Date(h.date) || Date.now())).toISOString() })); } catch {} }
 {
   const nowL = new Date(Date.now() + 36e5), mid = Date.UTC(nowL.getUTCFullYear(), nowL.getUTCMonth(), nowL.getUTCDate()) - 36e5;
-  const cutoff = nowL.getUTCHours() < 9 ? mid - 3 * 36e5 : mid;
+  const cutoff = Math.min(nowL.getUTCHours() < 9 ? mid - 3 * 36e5 : mid, Date.now() - 12 * 36e5);   // never fewer than the last 12 hours, so the news is not empty overnight
   const toks = t => new Set(String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter(w => w.length > 3));
-  const old = SEEN.filter(x => +new Date(x.at) < cutoff), oldK = new Set(old.map(x => x.k)), oldU = new Set(old.map(x => x.u).filter(Boolean)), oldT = old.map(x => toks(x.t));
+  // Lebanon has few stories, often none overnight: there its stories stay for 24 hours from when they were first seen
+  const LB = new Set(headlines.filter(h => h.cat === "lebanon").map(seenKey));
+  const old = SEEN.filter(x => +new Date(x.at) < (LB.has(x.k) ? Date.now() - 864e5 : cutoff)), oldK = new Set(old.map(x => x.k)), oldU = new Set(old.map(x => x.u).filter(Boolean)), oldT = old.map(x => toks(x.t));
   const known = new Set(SEEN.map(x => x.k)), nowIso = new Date().toISOString();
   const before = headlines.length;
   headlines = headlines.filter(h => {

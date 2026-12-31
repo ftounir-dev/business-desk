@@ -3081,7 +3081,7 @@ const fdate=(iso,o)=>new Date(iso).toLocaleDateString(loc(),o||{day:"numeric",mo
 function ago(iso){const m=Math.round((Date.now()-new Date(iso))/6e4);if(m<2)return t("now");if(m<60)return m+" "+t("ago_m");const h=Math.round(m/60);if(h<24)return h+" "+t("ago_h");const d=Math.round(h/24);return d<8?d+" "+t("ago_d"):fdate(iso);}
 function toast(m){const e=$("#toast");e.textContent=m;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),1800);}
 const M=id=>B&&B.markets.find(m=>m.id===id);
-const CAT_NAME={congo:{en:"Congo",fr:"Congo",ar:"الكونغو"},official:{en:"Official",fr:"Officiel",ar:"رسمي"}};
+const CAT_NAME={congo:{en:"Congo",fr:"Congo",ar:"الكونغو"},official:{en:"Official",fr:"Officiel",ar:"رسمي"},africa:{en:"Africa & CEMAC",fr:"Afrique & CEMAC",ar:"أفريقيا وسيماك"},worldwide:{en:"World news",fr:"Monde",ar:"أخبار العالم"},markets:{en:"Finance & Economy",fr:"Finance & économie",ar:"المال والاقتصاد"},tech:{en:"Tech",fr:"Tech",ar:"التكنولوجيا"},cfo:{en:"CFO",fr:"CFO",ar:"المدير المالي"},lebanon:{en:"Lebanon",fr:"Liban",ar:"لبنان"}};
 const catLabel=id=>id==="cemac"?(lang==="ar"?"سيماك":"CEMAC"):CAT_NAME[id]?CAT_NAME[id][lang]||CAT_NAME[id].en:((B.categories.find(c=>c.id===id)||{})[lang])||id;
 const BM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 4h10v16l-5-3.5L7 20z" stroke-linejoin="round"/></svg>';
 const BMF='<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8"><path d="M7 4h10v16l-5-3.5L7 20z" stroke-linejoin="round"/></svg>';
@@ -3204,11 +3204,12 @@ function renderSixty(){
   const isCG=h=>/\b(congo|congolais|congolaise|brazzaville|pointe[- ]noire|sassou|makosso|dolisie|oyo)\b/i.test(((h.title||"")+" "+((h.t&&h.t.en)||"")).normalize("NFD").replace(/[\u0300-\u036f]/g,""))&&!/\b(rdc|kinshasa|drc|democratic republic)\b/i.test(h.title||"");
   const adiac=h=>/adiac-congo|d[ée]p[êe]ches de brazzaville/i.test((h.source||"")+" "+(h.url||""));
   const otherCemac=h=>/\b(cameroun|cameroon|gabon|tchad|chad|centrafri|guinee equatoriale|equatorial guinea)\b/i.test(((h.title||"")+" "+((h.t&&h.t.en)||"")).normalize("NFD").replace(/[\u0300-\u036f]/g,""));
-  const moreOf=h=>h.cat==="markets"?"worldwide":h.cat==="congo"&&!isCG(h)&&!(adiac(h)&&!otherCemac(h))?"cemac":h.cat;   // a Dépêches de Brazzaville story is Congo unless it names another CEMAC country   // Congo and CEMAC are two sections
-  const T_ORDER=["congo","lebanon","cemac","worldwide","official","africa","cfo","bev","tech","freight"],tOrd=c=>{const i=T_ORDER.indexOf(c);return i<0?99:i;};
-  const cats=[...new Set([...items.map(catOf),...more.map(moreOf)])].sort((a,b)=>tOrd(a)-tOrd(b));   // Today: briefing, Congo, Lebanon, CEMAC, World, then the rest
+  const secC=c=>({official:"congo",cemac:"africa"})[c]||c;   // sections: Congo (with official notices), Lebanon, Africa & CEMAC, World, Finance & Economy, Tech, CFO
+  const moreOf=h=>secC(h.cat==="congo"&&!isCG(h)&&!(adiac(h)&&!otherCemac(h))?"cemac":h.cat);   // a Dépêches de Brazzaville story is Congo unless it names another CEMAC country   // Congo and CEMAC are two sections
+  const T_ORDER=["congo","lebanon","africa","worldwide","markets","tech","cfo"],tOrd=c=>{const i=T_ORDER.indexOf(c);return i<0?99:i;};
+  const cats=[...new Set([...items.map(x=>secC(catOf(x))),...more.map(moreOf)])].sort((a,b)=>tOrd(a)-tOrd(b));   // Today: briefing, Congo, Lebanon, CEMAC, World, then the rest
   if(tcFilter!=="all"&&!cats.includes(tcFilter))tcFilter="all";
-  const chips=`<div class="tc-chips">${[["all","✨",L("All","Tout","الكل"),n+more.length],...cats.map(c=>[c,em(c),catLabel(c),items.filter(x=>catOf(x)===c).length+more.filter(h=>moreOf(h)===c).length])].map(([id,e,lb,k])=>`<button type="button" class="tc-chip${tcFilter===id?" on":""}" data-tf="${id}" style="--cc:${id==="all"?"#d9a441":catColor(id)}"><span>${e}</span>${esc(lb)}<em>${k}</em></button>`).join("")}</div>`;
+  const chips=`<div class="tc-chips">${[["all","✨",L("All","Tout","الكل"),n+more.length],...cats.map(c=>[c,em(c),catLabel(c),items.filter(x=>secC(catOf(x))===c).length+more.filter(h=>moreOf(h)===c).length])].map(([id,e,lb,k])=>`<button type="button" class="tc-chip${tcFilter===id?" on":""}" data-tf="${id}" style="--cc:${id==="all"?"#d9a441":catColor(id)}"><span>${e}</span>${esc(lb)}<em>${k}</em></button>`).join("")}</div>`;
   const dots=`<div class="tc-dots">${items.map(x=>`<i class="${isR(x)?"on":""}" style="--cc:${catColor(catOf(x))}"></i>`).join("")}</div>`;
   const fresh=x=>x.date&&Date.now()-new Date(x.date)<4*36e5,hot=x=>x.level==="high"||+x.score>=5;
   const mins=x=>Math.max(1,Math.round(String(x.detail||"").split(/\s+/).length/200+0.6));
@@ -3220,7 +3221,7 @@ function renderSixty(){
         ${x.impact?`<p class="tc-w"><b>💡 ${L("Why it matters","Pourquoi c'est important","لماذا يهم")}</b> ${esc(String(x.impact).replace(/^\s*(?:impact[^:]{0,30}|الأثر|التأثير)\s*[:：]\s*/i,""))}</p>`:""}
         <div class="tc-acts">${x.url?`<a class="tc-src" href="${esc(x.url)}" target="_blank" rel="noopener">${L("Read the source","Lire la source","اقرأ المصدر")} ↗</a>`:""}<button type="button" class="tc-sh" data-sh="${esc(x.url||"")}" data-st="${esc(x.title)}">${L("Share","Partager","مشاركة")} ⤴</button></div>
       </div></div>`;
-  const list=items.map((x,k)=>({x,k})).filter(o=>tcFilter==="all"||catOf(o.x)===tcFilter);
+  const list=items.map((x,k)=>({x,k})).filter(o=>tcFilter==="all"||({official:"congo",cemac:"africa"}[catOf(o.x)]||catOf(o.x))===tcFilter);
   let html=chips;
   const ago2=d=>{if(!d)return"";const m=Math.round((Date.now()-new Date(d))/6e4);return m<60?L(`${Math.max(1,m)} min ago`,`il y a ${Math.max(1,m)} min`,`منذ ${Math.max(1,m)} د`):m<1440?L(`${Math.round(m/60)} h ago`,`il y a ${Math.round(m/60)} h`,`منذ ${Math.round(m/60)} س`):L(`${Math.round(m/1440)} d ago`,`il y a ${Math.round(m/1440)} j`,`منذ ${Math.round(m/1440)} ي`);};
   const meta=(x,hi)=>{const c=catOf(x);return `<span class="nc-k"><i></i><b>${esc(catLabel(c))}</b>${x.source?`<span>${esc(x.source)}</span>`:""}${x.date?`<span>${ago2(x.date)}</span>`:""}${hi?`<em class="nc-hi">${L("High impact","Fort impact","تأثير كبير")}</em>`:""}${vb(x)}</span>`;};
@@ -3253,7 +3254,7 @@ function renderSixty(){
     return `<a class="nh" href="${esc(h.url)}" target="_blank" rel="noopener" style="--cc:${catColor(c)}"><span class="nh-im${img?"":" map"}"><img src="${img||mp}" alt="" decoding="async" loading="${ix<4?"eager":"lazy"}" data-map="${img?mp:""}" onerror="if(this.dataset.map){this.src=this.dataset.map;this.dataset.map='';this.parentElement.classList.add('map')}"></span>
       <span class="nh-tx"><span class="nh-k">${esc(h.source||"")} · ${agoS(h.date)}${tr?` <i class="nd-lg">${esc(String(h.lang).toUpperCase())}</i>`:""} ${vb(h)}</span><b>${newDot(h.date)}${esc(ttl)}</b>${dsc?`<small class="nh-d">${nhl(dsc)}</small>`:""}</span></a>`;};
   if(tcFilter==="all"){
-    if(list.length)html+=`<section class="nd-sec nd-brief" style="--cc:#d9a441"><div class="nd-hd"><h4><span>⭐</span>${L("Today's briefing","Le briefing du jour","موجز اليوم")}<em>${list.length}</em></h4>${list.length>1?dkNav():""}</div><div class="nd-row" tabindex="0">${list.map(bcard).join("")}</div>${ndAll(list.length,5)}</section>`;
+    if(list.length)html+=`<section class="nd-sec nd-brief" style="--cc:#d9a441"><div class="nd-hd"><h4><span>⭐</span>${L("Top news","À la une","أهم الأخبار")}<em>${list.length}</em></h4>${list.length>1?dkNav():""}</div><div class="nd-row" tabindex="0">${list.map(bcard).join("")}</div>${ndAll(list.length,5)}</section>`;
     const secs=cats.map(c=>[c,moreU.filter(h=>moreOf(h)===c).sort((a,b)=>c==="congo"?adiac(b)-adiac(a):0).slice(0,15)]).filter(([,l])=>l.length);
     html+=secs.map(([c,l])=>`<section class="nd-sec" style="--cc:${catColor(c)}"><div class="nd-hd"><h4><span>${em(c)}</span>${esc(c==="congo"?L("Congo","Congo","الكونغو"):catLabel(c))}<em>${l.length}</em></h4>${l.length>1?dkNav():""}</div><div class="nd-row" tabindex="0">${l.map((h,ix)=>hcard(h,ix)).join("")}</div>${ndAll(l.length,3)}</section>`).join("");
   } else if(matchMedia("(max-width:1099px)").matches){   // phone and fold: one section, the same rows as the main view
@@ -4826,7 +4827,7 @@ function noCompany(b){const ar=/[\u0600-\u06ff]/,fr=/[éèàùâêîôûç]|\b(l
       .replace(/(لـ|ل)\s*ITE(?: Congo)?/g,"للشركات التي تستخدمه").replace(/\bITE(?: Congo)?\b/g,co).replace(/^businesses/,"Businesses").replace(/([.!?]\s+)businesses/g,"$1Businesses");};
   const walk=(o,k)=>{if(Array.isArray(o))return o.map(v=>walk(v,k));if(o&&typeof o==="object"){for(const kk in o){if(kk==="title"&&o.url||kk==="url"||kk==="source")continue;o[kk]=walk(o[kk],kk);}return o;}return fix(o);};
   try{walk(b);}catch(e){}return b;}
-function fixB(b){noCompany(b);try{const GONE=["freight"],keep=x=>!x||!GONE.includes(x.cat);if(Array.isArray(b.news))b.news=b.news.filter(keep);if(Array.isArray(b.categories))b.categories=b.categories.filter(c=>!GONE.includes(c.id));if(b.summary)for(const k in b.summary)if(Array.isArray(b.summary[k]))b.summary[k]=b.summary[k].filter(keep);}catch(e){}try{const all=[];(function w(x){if(!x||typeof x!=="object")return;if(Array.isArray(x)){x.forEach(w);return;}if(x.id&&"value" in x)all.push(x);else for(const k in x)w(x[k]);})(b.markets||b);
+function fixB(b){noCompany(b);try{const GONE=["freight","bev"],keep=x=>!x||!GONE.includes(x.cat);if(Array.isArray(b.news))b.news=b.news.filter(keep);if(Array.isArray(b.categories))b.categories=b.categories.filter(c=>!GONE.includes(c.id));if(b.summary)for(const k in b.summary)if(Array.isArray(b.summary[k]))b.summary[k]=b.summary[k].filter(keep);}catch(e){}try{const all=[];(function w(x){if(!x||typeof x!=="object")return;if(Array.isArray(x)){x.forEach(w);return;}if(x.id&&"value" in x)all.push(x);else for(const k in x)w(x[k]);})(b.markets||b);
   const eu=all.find(m=>m.id==="eurusd"),PEG=655.957;if(!eu||!(eu.long||[]).length)return;
   all.filter(m=>m.id==="usdxaf"&&(!(m.long||[]).length||m.long.length<eu.long.length*.8)).forEach(m=>{m.long=eu.long.map(([d,v])=>[d,+(PEG/v).toFixed(3)]);
     const ago=n=>{const t=Date.now()-n*864e5,p=m.long.filter(q=>+new Date(q[0])<=t).pop();return p?(m.value/p[1]-1)*100:null;};
