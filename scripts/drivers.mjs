@@ -300,6 +300,67 @@ Return ONLY JSON: {"<id>": {"en": {"title": "", "what": "", "key": [{"label": ""
   } catch (e) { log("explain: " + e.message.slice(0, 120)); }
 }
 
+// ---- "Behind the move": one level deeper than the chain of causes. Not "why sunflower oil fell" but WHY its causes happened:
+// why Indian demand fell, why refiners shifted to palm oil (price gap, import duties, crops, stocks, freight, policy...).
+// Researched with Google Search (Gemini); when Gemini is out of quota, read from the source articles themselves (any AI).
+// Every answer keeps the links it came from. Key costs first, 2 markets per run, refreshed when the explanation changes or after a day.
+const rtIds = ids.filter(id => { const d = item(B, id).drivers || {}; const e = d.explain && d.explain.en; if (!e || !(e.why || []).length) return false;
+  const p = prev[id] && prev[id].roots; if (!d.roots && p) d.roots = p;
+  return !d.roots || d.roots.sig !== e.title || Date.now() - new Date(d.roots.at) > 24 * 36e5; })
+  .sort((a, b) => { const P = ["sunoil", "palmoil", "sugar", "pet_cn", "brent", "eurusd", "usdxaf"], pa = P.indexOf(a), pb = P.indexOf(b); return (pa < 0 ? 99 : pa) - (pb < 0 ? 99 : pb); }).slice(0, 2);
+const dom = u => String(u || "").toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").split("/")[0];
+const rootsAsk = (m, e) => `Market: ${m.name} (${m.unit}). The move and its chain of causes, already verified:
+${e.title}. ${e.what}
+${(e.why || []).map((w, i) => `${i + 1}. ${w.who ? w.who + ": " : ""}${w.text}`).join("\n")}
+The CFO of a Brazzaville drinks and snacks maker wants to understand what is BEHIND these causes, one level deeper. Pick the 2 or 3 most important causes and, for each, answer the question "why did that happen?" (e.g. not "why did sunflower oil fall" but "why did Indian demand for sunflower oil drop?" and "why did buyers shift to palm oil?": the price gap between the oils, import duties or taxes, crop sizes, stocks, freight, currency, policy, weather...).
+Each answer: 3 to 5 short, plain sentences, concrete facts with figures and dates when the sources give them, the actors named (who, where); explain any jargon in a few words. Never guess: if the sources do not say, write that it is not reported.`;
+const rootsJson = `Return ONLY JSON: {"items": [{"q": "the question, max 14 words", "a": "the answer", "sites": ["domain names of the sources used"]}], "fr": [{"q": "", "a": ""}], "ar": [{"q": "", "a": ""}]} with "fr" in financial French and "ar" in Modern Standard Arabic, same items in the same order, fully translated, numbers and names unchanged.`;
+async function rootsGrounded(m, e) {
+  const key = process.env.GEMINI_API_KEY; if (!key) return null;
+  for (const model of ["gemini-flash-latest", "gemini-flash-lite-latest"]) {
+    try {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`, { method: "POST", signal: AbortSignal.timeout(Math.min(90e3, left())), headers: { "content-type": "application/json" },
+        body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: `Today is ${new Date().toISOString().slice(0, 10)}. Use Google Search; prefer Reuters, Bloomberg, Fastmarkets, Argus, S&P Global, ICIS, USDA, FAO, government and trade-body reports from the last 8 weeks.\n` + rootsAsk(m, e) + "\n" + rootsJson }] }], tools: [{ google_search: {} }] }) });
+      if (!r.ok) { log(`behind ${m.id} ${model}: HTTP ${r.status}`); continue; }
+      const J = await r.json(), c = (J.candidates || [])[0] || {}, txt = (c.content?.parts || []).map(x => x.text || "").join("");
+      const chunks = (c.groundingMetadata?.groundingChunks || []).map(x => x.web).filter(Boolean);
+      const out = loose(txt); if (out && Array.isArray(out.items) && chunks.length) return { out, links: chunks.map(w => ({ title: w.title || dom(w.uri), url: w.uri })) };
+    } catch (err) { log(`behind ${m.id}: ${err.message.slice(0, 80)}`); }
+  }
+  return null;
+}
+async function rootsFromArticles(m, e, d) {
+  // the articles behind the causes, read in full (as far as the site allows): the AI may use only their text
+  const heads = d.heads || [], nums = [...new Set((e.why || []).flatMap(w => w.src || []))].filter(n => heads[n - 1] && heads[n - 1].url).slice(0, 5);
+  const docs = [];
+  for (const n of nums) { if (left() < 200e3) break; const h = heads[n - 1];
+    try { const r = await fetch(h.url, { signal: AbortSignal.timeout(12e3), headers: { "user-agent": "Mozilla/5.0 (BusinessDesk research)", accept: "text/html" }, redirect: "follow" }); if (!r.ok) continue;
+      const html = (await r.text()).slice(0, 600e3), body = (html.match(/<article[\s\S]*?<\/article>/i) || [html])[0];
+      const text = body.replace(/<(script|style|nav|header|footer|aside)[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&#\d+;|&\w+;/g, " ").replace(/\s+/g, " ").trim();
+      if (text.length > 600) docs.push({ title: h.title, url: h.url, site: dom(h.url), text: text.slice(0, 3500) }); } catch {}
+  }
+  if (!docs.length) return null;
+  const t = await llm(`Use ONLY the article texts below; never add a fact, number, date or name that is not in them.\n` + rootsAsk(m, e) + "\n\n" + docs.map((x, i) => `[${x.site}] ${x.title}\n${x.text}`).join("\n\n") + "\n\n" + rootsJson, 5000);
+  const out = loose(t); if (!out || !Array.isArray(out.items)) return null;
+  return { out, links: docs.map(x => ({ title: x.title, url: x.url })) };
+}
+for (const id of rtIds) {
+  if (left() < 300e3) break;   // the outlook and the translations come first
+  const m = item(B, id), d = m.drivers, e = d.explain.en;
+  let g = await rootsGrounded(m, e), via = "search";
+  if (!g) { g = await rootsFromArticles(m, e, d).catch(err => (log(`behind ${id}: ${err.message.slice(0, 80)}`), null)); via = "articles"; }
+  if (!g) { log(`behind ${id}: no sourced answer`); continue; }
+  const pick = (sites) => { const S = (sites || []).map(dom); const L2 = g.links.filter(l => S.some(s => s && (dom(l.url).includes(s.split(".")[0]) || dom(l.title).includes(s.split(".")[0])))); return (L2.length ? L2 : []).slice(0, 4); };
+  const items = g.out.items.filter(x => x && x.q && x.a).slice(0, 3).map(x => ({ q: String(x.q).slice(0, 140), a: String(x.a).slice(0, 900), src: pick(x.sites) })).filter(x => x.src.length || via === "articles");
+  if (via === "articles") items.forEach(x => { if (!x.src.length) x.src = g.links.slice(0, 3); });
+  if (!items.length) { log(`behind ${id}: answers without sources dropped`); continue; }
+  const tr = arr => Array.isArray(arr) && arr.length === g.out.items.length ? arr : null, fr = tr(g.out.fr), ar = tr(g.out.ar);
+  const keep = g.out.items.map((x, i) => items.some(y => y.q === String(x.q).slice(0, 140)) ? i : -1).filter(i => i >= 0);
+  const loc = arr => arr ? keep.map((i, k) => ({ q: String(arr[i]?.q || items[k].q).slice(0, 160), a: String(arr[i]?.a || items[k].a).slice(0, 1000), src: items[k].src })) : null;
+  d.roots = { en: items, fr: loc(fr), ar: loc(ar), via, sig: e.title, at: new Date().toISOString() };
+  log(`behind ${id}: ${items.length} answers (${via})`);
+}
+
 const OUT = {};
 for (const ch of chunks) {
   try {

@@ -2810,6 +2810,19 @@ html.nrd-open{overflow:hidden}
   header.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:color-mix(in srgb,var(--text) 16%,transparent);pointer-events:none}
 
 }
+/* AI sheet: "Behind the causes", one level deeper, as questions that open */
+.aix-bh{display:flex;flex-direction:column;gap:8px;margin:4px 0 14px}
+.aix-q{border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+.aix-q>summary{list-style:none;display:flex;gap:10px;align-items:flex-start;padding:11px 13px;cursor:pointer;font-size:.95rem;line-height:1.35}
+.aix-q>summary::-webkit-details-marker{display:none}
+.aix-q>summary::after{content:"+";margin-inline-start:auto;color:var(--muted);font-weight:700;font-size:1.1rem;line-height:1}
+.aix-q[open]>summary::after{content:"−"}
+.aix-qm{flex:0 0 22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.78rem;font-weight:800;background:color-mix(in srgb,var(--text) 10%,transparent);color:var(--text)}
+.aix-q>p{margin:0;padding:0 13px 10px 45px;font-size:.92rem;line-height:1.55;color:var(--text)}
+[dir="rtl"] .aix-q>p{padding:0 45px 10px 13px}
+.aix-ql{display:flex;flex-wrap:wrap;gap:6px;padding:0 13px 12px 45px}
+[dir="rtl"] .aix-ql{padding:0 45px 12px 13px}
+.aix-ql a{font-size:.74rem;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 9px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -4116,7 +4129,7 @@ function mkExplain(m){
       bar=`<div class="olb"><div class="olb-t"><span class="olb-r" style="left:${P(r[0])}%;width:${(P(r[1])-P(r[0])).toFixed(1)}%"></span>${base!=null?`<span class="olb-b" style="left:${P(base)}%"></span>`:""}<span class="olb-n" style="left:${P(m.value)}%"></span></div><div class="olb-l"><span>${F(r[0])}</span><span>${F(r[1])}</span></div></div>`;}
     const cf=String(x.conf||"").toLowerCase();
     return`<div class="ol-b ${cls}"><div class="ol-top"><small>${lab}</small><span class="ol-cf ${cf}">${L("Confidence","Confiance","الثقة")}: ${esc(({high:L("high","élevée","عالية"),medium:L("medium","moyenne","متوسطة"),low:L("low","faible","منخفضة")})[String(x.conf||"").toLowerCase()]||x.conf||"–")}</span></div><div class="ol-d"><i>${arrow(x.dir)}</i><b>${dl(x.dir)}</b></div>${base!=null?`<div class="ol-base"><span>${L("Most likely price","Prix le plus probable","السعر الأرجح")}</span><b>${F(base)} <small>${esc(m.unit||"")}</small>${isFinite(m.value)&&m.value?` <em class="${base>=m.value?"up":"dn"}">${base>=m.value?"+":""}${((base/m.value-1)*100).toFixed(1)}% ${L("vs today","vs aujourd'hui","مقارنة باليوم")}</em>`:""}</b></div>`:""}${bar}<p>${esc(x.why||"")}</p></div>`;};
-  return`<div class="xpl">${d.explain&&d.explain.en?(()=>{const xx=(lang!=="en"&&d.explain[lang])||d.explain.en;return`<button type="button" class="aix-b" data-aix="${esc(m.key||m.id)}"><i class="aix-bi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5l1.9 5.6 5.6 1.9-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></i><span class="aix-bt"><b>${L("Explain this move","Expliquer ce mouvement","اشرح هذه الحركة")}</b><small>${esc(xx.title||"")}</small></span><i class="aix-bc" aria-hidden="true">${lang==="ar"?"‹":"›"}</i></button>`;})():""}
+  return`<div class="xpl">${d.explain&&d.explain.en?(()=>{const xx=(lang!=="en"&&d.explain[lang])||d.explain.en;return`<button type="button" class="aix-b" data-aix="${esc(m.key||m.id)}"><i class="aix-bi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5l1.9 5.6 5.6 1.9-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></i><span class="aix-bt"><b>${L("What's really behind this move","Ce qui se cache derrière ce mouvement","ما الذي يقف فعلاً وراء هذه الحركة")}</b><small>${esc(xx.title||"")}</small></span><i class="aix-bc" aria-hidden="true">${lang==="ar"?"‹":"›"}</i></button>`;})():""}
     <div class="xm ${/^\s*(up|rose|higher|en hausse|hausse)/i.test(mv||"")?"up":/^\s*(down|fell|lower|en baisse|baisse)/i.test(mv||"")?"dn":big>0.05?"up":big<-0.05?"dn":"fl"}">
       ${mv?`<div class="xm-h">${/^\s*(up|rose|higher|en hausse|hausse)/i.test(mv)?"▲":/^\s*(down|fell|lower|en baisse|baisse)/i.test(mv)?"▼":big>0.05?"▲":big<-0.05?"▼":"●"} ${esc(mv)}</div>`:""}
       ${hz.length?`<div class="xm-z">${hz.map(([k,x])=>`<div><small>${k}</small>${pc(x)}</div>`).join("")}</div>`:""}
@@ -4387,7 +4400,7 @@ function aiExplain(m,bodyOnly){
   let chart="";
   if(S.length>8){const W=340,H=120,P=6,ys=S.map(p=>p[1]),lo=Math.min(...ys),hi=Math.max(...ys),r=(hi-lo)||1,X0=i=>P+i*(W-2*P)/(S.length-1),Y0=v=>P+8+(hi-v)*(H-2*P-16)/r;
     const line=S.map((p,i)=>`${i?"L":"M"}${X0(i).toFixed(1)} ${Y0(p[1]).toFixed(1)}`).join(" "),a0=S[0][1],a1=S[S.length-1][1],ch=(a1/a0-1)*100;
-    const good=cost?ch<0:ch>0,col=Math.abs(ch)<0.5?"var(--muted,#888)":good?"#1f9d55":"#d64545";
+    const col=Math.abs(ch)<0.5?"var(--muted,#888)":ch>0?"#1f9d55":"#d64545";   // green up, red down, as everywhere
     const iH=ys.indexOf(hi),iL=ys.indexOf(lo),m1=S.findIndex(p=>+new Date(p[0])>=Date.now()-31*864e5);
     const dp=m.value<10?3:m.value<100?2:0,F=v=>Number(v).toLocaleString(lang==="fr"?"fr-FR":"en-US",{maximumFractionDigits:dp,minimumFractionDigits:dp});
     const dt=s=>new Date(s).toLocaleDateString(lang==="fr"?"fr-FR":lang==="ar"?"ar":"en-GB",{day:"numeric",month:"short"});
@@ -4403,11 +4416,15 @@ function aiExplain(m,bodyOnly){
   const dirTxt=dir=>dir==="down"?L("pushes the price down","fait baisser le prix","يخفض السعر"):dir==="up"?L("pushes the price up","fait monter le prix","يرفع السعر"):"";
   const steps=(x.why||[]).map((w,i,a)=>`<li class="aix-st ${eff(w.dir)}"><div class="aix-dot">${w.dir==="down"?"↓":w.dir==="up"?"↑":i+1}</div><div class="aix-sc">${w.who?`<span class="aix-who">${esc(w.who)}</span>`:""}${w.dir?`<span class="aix-dir">${dirTxt(w.dir)}</span>`:""}<p>${hl(w.text)}</p>${(w.src||[]).length?`<div class="aix-src">${sup(w.src)}</div>`:""}</div></li>`).join("");
   const link=x.link||(/indirect|not a direct|indirecte|غير مباشر/i.test(x.means||"")?"indirect":"");
+  // one level deeper: why the causes themselves happened (researched with sources)
+  const R=d.roots||{},rq=(lang!=="en"&&R[lang])||R.en||[];
+  const behind=rq.length?`<h4>${L("Behind the causes","Derrière les causes","ما وراء الأسباب")}</h4><div class="aix-bh">${rq.map((q,i)=>`<details class="aix-q"${i===0?" open":""}><summary><span class="aix-qm">?</span><b>${esc(q.q)}</b></summary><p>${hl(q.a)}</p>${(q.src||[]).length?`<div class="aix-ql">${q.src.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(String(l.title||"").replace(/^www\./,"").slice(0,60))}</a>`).join("")}</div>`:""}</details>`).join("")}</div>`:"";
   const BODY=`<h2>${esc(x.title)}</h2>
     ${chart}
     <p class="aix-w">${hl(x.what)}</p>
     ${(x.key||[]).length?`<div class="aix-k">${x.key.map(k=>`<div><b>${esc(k.value)}</b><small>${esc(k.label)}</small></div>`).join("")}</div>`:""}
     <h4>${L("How it happened","Comment c'est arrivé","كيف حدث ذلك")}</h4><ol class="aix-c">${steps}</ol>
+    ${behind}
     ${x.means?`<div class="aix-m ${link}"><div class="aix-mh"><h4>${L("What it means for ITE","Ce que cela signifie pour ITE","ماذا يعني ذلك لـ ITE")}</h4>${link?`<span>${link==="direct"?L("Direct input","Intrant direct","مدخل مباشر"):L("Indirect signal","Signal indirect","مؤشر غير مباشر")}</span>`:""}</div><p>${hl(x.means)}</p></div>`:""}
     ${(x.watch||[]).length?`<h4>${L("What to watch","À surveiller","ما يجب مراقبته")}</h4><div class="aix-wt">${x.watch.map(w=>`<div><span>👁</span><p>${esc(w)}</p></div>`).join("")}</div>`:""}
     ${used.length?`<details class="aix-s"><summary>${L("Sources","Sources","المصادر")} · ${used.length}</summary>${used.map(n=>`<a href="${esc(heads[n-1].url||"#")}" target="_blank" rel="noopener"><b>${n}</b><span>${esc(heads[n-1].title)} <small>${esc(heads[n-1].source||"")}</small></span></a>`).join("")}</details>`:""}
