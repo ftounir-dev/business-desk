@@ -2544,6 +2544,7 @@ html.nrd-open{overflow:hidden}
 .rn-tb tr:has(+ .rn-why) td{border-bottom:0}
 .rn-keys{width:100%;border-collapse:collapse;margin:.2em 0 .8em}.rn-keys td{border-top:3px solid #1a1714;padding:.55em .9em .3em 0;vertical-align:top;width:33%}
 .rn-keys b{display:block;font-size:1.7em;font-weight:400;line-height:1.1;color:#7a1f2b}.rn-keys span{display:block;margin-top:.2em;font-family:Arial,Helvetica,sans-serif;font-size:.72em;line-height:1.3;color:#4a443b}
+.rn-bq{margin:0 0 9px}.rn-bq p{margin:0 0 3px}.rn-bqq{font-weight:700}.rn-bqn{padding-inline-start:14px;border-inline-start:2px solid #d9d4cc;color:#3b352e}
 .rn-chain{margin:0 0 .8em;padding-inline-start:1.6em}.rn-chain li{margin-bottom:.45em;padding-inline-start:.3em;text-align:justify}.rn-chain li::marker{font-family:Arial,Helvetica,sans-serif;font-weight:700;color:#7a1f2b}
 .rn-chain li b{font-family:Arial,Helvetica,sans-serif;font-size:.86em;color:#2e2822}
 .rn-q{margin:.4em 0 0;padding:.8em 1.2em;border-inline-start:4px solid #7a1f2b;background:#f3ede4;font-size:1em;font-style:italic;line-height:1.5;text-align:justify}
@@ -2789,13 +2790,6 @@ html.nrd-open{overflow:hidden}
 @media (min-width:1800px){
   .mkv{width:min(58vw,1100px)!important}
   html.mkv-lock #v-markets{padding-inline-end:min(58vw,1100px)!important}
-  .mkv-in .xpl{display:grid!important;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)!important;grid-template-areas:none!important;grid-template-rows:none!important;column-gap:24px;align-items:start;grid-auto-flow:row dense}
-  .mkv-in .xpl>*{min-width:0;grid-area:auto!important}
-  .mkv-in .xpl>.aix-b{grid-row:1!important;order:-1}
-  .mkv-in .xpl>.xpl-n{grid-row:auto!important}
-  .mkv-in .xpl>.aix-b,.mkv-in .xpl>.xpl-n{grid-column:1 / -1!important}
-  .mkv-in .xpl>.xw{grid-column:1!important;grid-row:2 / span 6!important}
-  .mkv-in .xpl>:not(.xw):not(.aix-b):not(.xpl-n){grid-column:2!important}
 }
 /* the 3-month / 52-week range bar in the market detail: a plain track, no cost colours (same rule as the tables) */
 .xm-bar{background:color-mix(in srgb,currentColor 22%,transparent)!important}
@@ -2828,6 +2822,21 @@ html.nrd-open{overflow:hidden}
 .aix-nx>p{margin:0 0 8px;font-size:.9rem;line-height:1.55}
 .aix-nx .aix-ql{padding:0 0 8px}
 .aix-ql a{font-size:.74rem;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 9px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* market analysis: six numbered parts, same order as the PDF */
+.xs-story .xs{margin:0 0 22px}
+.xs-h{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:1.02rem;font-weight:800;letter-spacing:.01em}
+.xs-h>b{flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;background:var(--text);color:var(--bg)}
+.xs-h>small{font-weight:500;color:var(--muted);font-size:.78rem}
+.xs-sub{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 8px}
+.xs-more{margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:0 12px}
+.xs-more>summary{cursor:pointer;padding:11px 0;font-weight:700;font-size:.9rem;color:var(--muted);list-style:none}
+.xs-more>summary::-webkit-details-marker{display:none}.xs-more>summary::before{content:"+ ";}.xs-more[open]>summary::before{content:"− ";}
+.xs-more[open]{padding-bottom:10px}
+.xs-story .xm,.xs-story .xo,.xs-story .rec,.xs-story .xw{margin-top:0}
+@media (min-width:1800px){.mkv-in .xpl.xs-story{display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)!important;grid-template-areas:none!important;column-gap:26px;align-items:start}
+  .mkv-in .xpl.xs-story>*{grid-area:auto!important;grid-row:auto!important;min-width:0}
+  .mkv-in .xpl.xs-story>.xs-c1{grid-column:1!important}.mkv-in .xpl.xs-story>.xs-c2{grid-column:2!important}
+  .mkv-in .xpl.xs-story>.xs-src,.mkv-in .xpl.xs-story>.xpl-n{grid-column:1 / -1!important}}
 </style>
 </head>
 <body>
@@ -4116,7 +4125,50 @@ function coneChart(m){
   </svg><div class="cc-k"><span><i class="cc-l"></i>${L("Price","Prix","السعر")}</span>${S?`<span><i style="background:${col(o.short.dir)};opacity:.7;clip-path:polygon(0 50%,100% 0,100% 100%)"></i>${L("2-week range","Fourchette 2 sem.","نطاق أسبوعين")} ${F(S[0])}–${F(S[1])}</span>`:""}${Mx?`<span><i style="background:#60a5fa;width:4px;height:12px"></i>${L("3-month range","Fourchette 3 mois","نطاق 3 أشهر")} ${F(Mx[0])}–${F(Mx[1])}</span>`:""}</div></div>`;
 }
 /* Expanded item: the move that matters, why, outlook (2 weeks / 3 months), signposts, what it means for ITE */
+/* The market analysis, told in one order everywhere (app, web, PDF):
+   1 What happened · 2 Why it moved · 3 Behind the causes · 4 What it means for us · 5 What next · 6 What to do · sources.
+   The pieces come from the analysis blocks below; nothing is shown twice. */
 function mkExplain(m){
+  const old=mkExplainOld(m);if(!old)return"";
+  const L=(e,f,a)=>lang==="ar"?a:lang==="fr"?f:e,d=m.drivers||{},X=d.explain||{},x=(lang!=="en"&&X[lang])||X.en||null,heads=d.heads||[],o=d.outlook||{};
+  const T=document.createElement("template");T.innerHTML=old;const q=sel=>T.content.querySelector(sel);
+  const take=(sel,drop)=>{const e=q(sel);if(!e)return"";(drop||[]).forEach(z=>e.querySelectorAll(z).forEach(n=>n.remove()));return e.outerHTML;};
+  const hl=t=>esc(t).replace(/([+−\-–]?\$?\d[\d,.\s]*\d*(?:\s?%|\s?(?:USD|EUR|XAF|FCFA)\/?t?|\s?(?:Mt|t|million t|bn|billion|milliards?|millions?))?)/g,'<b class="aix-n1">$1</b>');
+  const sup=a=>(a||[]).filter(n=>heads[n-1]).map(n=>`<a href="${esc(heads[n-1].url||"#")}" target="_blank" rel="noopener" title="${esc(heads[n-1].title+" — "+(heads[n-1].source||""))}">${n}</a>`).join("");
+  const SH=[null,L("What happened","Les faits","ما حدث"),L("Why","Pourquoi","لماذا"),L("Behind","Derrière","ما وراءها"),L("For us","Pour nous","لنا"),L("Next","La suite","ماذا بعد"),L("To do","À faire","ماذا نفعل")];
+  const H=(n,t,sub)=>`<h3 class="xs-h" data-s="${esc(SH[n])}"><b>${n}</b><span>${t}</span>${sub?`<small>${sub}</small>`:""}</h3>`;
+  // 1 · what happened
+  const s1=`<section class="xs xs-what">${H(1,L("What happened","Ce qui s'est passé","ما الذي حدث"))}${take(".xm")}
+    ${x&&x.what?`<p class="aix-w">${hl(x.what)}</p>`:""}
+    ${x&&(x.key||[]).length?`<div class="aix-k">${x.key.map(k=>`<div><b>${esc(k.value)}</b><small>${esc(k.label)}</small></div>`).join("")}</div>`:""}
+    </section>`;
+  // 2 · why it moved: the chain of events first; every force with its weight, background and unconfirmed reports folded underneath
+  const dirTxt=dir=>dir==="down"?L("pushes the price down","fait baisser le prix","يخفض السعر"):dir==="up"?L("pushes the price up","fait monter le prix","يرفع السعر"):"";
+  const chain=x&&(x.why||[]).length?`<ol class="aix-c">${x.why.map((w,i)=>`<li class="aix-st ${w.dir==="up"?"rel":w.dir==="down"?"prs":""}"><div class="aix-dot">${w.dir==="down"?"↓":w.dir==="up"?"↑":i+1}</div><div class="aix-sc">${w.who?`<span class="aix-who">${esc(w.who)}</span>`:""}${w.dir?`<span class="aix-dir">${dirTxt(w.dir)}</span>`:""}<p>${hl(w.text)}</p>${(w.src||[]).length?`<div class="aix-src">${sup(w.src)}</div>`:""}</div></li>`).join("")}</ol>`:"";
+  const forces=take(".xw",[":scope > h4",":scope > details.xw-s"]);
+  const s2=chain||forces?`<section class="xs xs-why">${H(2,L("Why it moved","Pourquoi ça a bougé","لماذا تحرك"))}${chain?chain+(forces?`<details class="xs-more"><summary>${L("All the forces in detail","Toutes les forces en détail","كل العوامل بالتفصيل")}</summary>${forces}</details>`:""):forces}</section>`:"";
+  // 3 · behind the causes: why the causes themselves happened, and one level further
+  const R=d.roots||{},rq=(lang!=="en"&&R[lang])||R.en||[];
+  const lk=a=>(a||[]).length?`<div class="aix-ql">${a.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(String(l.title||"").replace(/^www\./,"").slice(0,60))}</a>`).join("")}</div>`:"";
+  const s3=rq.length?`<section class="xs xs-behind">${H(3,L("Behind the causes","Derrière les causes","ما وراء الأسباب"))}<div class="aix-bh">${rq.map((r,i)=>`<details class="aix-q"${i===0?" open":""}><summary><span class="aix-qm">?</span><b>${esc(r.q)}</b></summary><p>${hl(r.a)}</p>${lk(r.src)}${r.next&&r.next.q?`<div class="aix-nx"><div class="aix-nq"><span>↳</span><b>${esc(r.next.q)}</b></div><p>${hl(r.next.a)}</p>${lk(r.next.src)}</div>`:""}</details>`).join("")}</div></section>`:"";
+  // 4 · what it means for us
+  const link=x&&(x.link||(/indirect|not a direct|indirecte|غير مباشر/i.test(x.means||"")?"indirect":""));
+  const s4=x&&x.means?`<section class="xs xs-means">${H(4,L("What it means for us","Ce que cela signifie pour nous","ماذا يعني ذلك لنا"))}<div class="aix-m ${link||""}">${link?`<div class="aix-mh"><span>${link==="direct"?L("Direct input","Intrant direct","مدخل مباشر"):L("Indirect signal","Signal indirect","مؤشر غير مباشر")}</span></div>`:""}<p>${hl(x.means)}</p></div></section>`:"";
+  // 5 · what next
+  const next=take(".xo",[":scope > h4"]);
+  const cone=take(".cc");
+  const s5=next||cone?`<section class="xs xs-next">${H(5,L("What next","Et maintenant","ماذا بعد"))}${cone}${next}</section>`:"";
+  // 6 · what to do: the recommendation, then what to watch
+  const rec=take(".rec",[".rec-h"]);
+  const wl=[...(o.watch||[]),...((x&&x.watch)||[])].map(String).filter((v,i,a)=>v&&a.findIndex(z=>z.toLowerCase()===v.toLowerCase())===i).slice(0,5);
+  const s6=rec||wl.length?`<section class="xs xs-do">${H(6,L("What to do","Que faire","ماذا نفعل"))}${rec}${wl.length?`<div class="xs-sub">${L("Watch for","À surveiller","راقب")}</div><div class="aix-wt">${wl.map(w=>`<div><span>👁</span><p>${esc(w)}</p></div>`).join("")}</div>`:""}</section>`:"";
+  // sources: everything used, once
+  const src=take(".xw-s");
+  const foot=`${src?`<section class="xs xs-src">${src}</section>`:""}${take(".xpl-n")}`;
+  let k=0;const num=h=>h.replace(/(<h3 class="xs-h"[^>]*><b>)\d+(<\/b>)/g,(z,a,b)=>a+(++k)+b);   // parts that have nothing to show are left out, the others stay numbered 1, 2, 3...
+  return num(`<div class="xpl xs-story"><div class="xs-c1">${s1}${s2}${s3}</div><div class="xs-c2">${s4}${s5}${s6}</div>${foot}</div>`);
+}
+function mkExplainOld(m){
   const d=m.drivers;if(!d)return"";const o=d.outlook,fr=lang==="fr",L=(e,f,a)=>lang==="ar"?a:fr?f:e,h=m.hist||{};
   const dp=m.value<10?3:m.value<100?2:0,F=v=>Number(v).toLocaleString(lang==="fr"?"fr-FR":"en-US",{maximumFractionDigits:dp,minimumFractionDigits:dp});
   const pc=x=>x==null?"":`<span class="${x>0.05?"up":x<-0.05?"dn":"fl"}">${x>0?"+":""}${fmt(x,1)}%</span>`;
@@ -4559,10 +4611,14 @@ function rpHtml(m){
     ${row(L("Last price","Dernier cours","آخر سعر"),`<b>${F(m.value)}</b>`)}${!m.static&&isFinite(m.change_pct)?row(L("Today","Jour","اليوم"),pct(m.change_pct),cls(m.change_pct)):""}
     ${row(L("1 week","1 semaine","أسبوع"),pct(hist.w1),cls(hist.w1))}${row(L("1 month","1 mois","شهر"),pct(hist.m1),cls(hist.m1))}${row(L("3 months","3 mois","3 أشهر"),pct(hist.m3),cls(hist.m3))}${row(L("1 year","1 an","سنة"),pct(hist.y1),cls(hist.y1))}
     </table>${lo3!=null&&hi3>lo3?`<div class="rn-rng"><div class="rn-sc">${L("3-month range","Fourchette 3 mois","نطاق 3 أشهر")}</div><div class="rn-rb"><i style="left:${Math.max(4,Math.min(96,(m.value-lo3)/(hi3-lo3)*100)).toFixed(1)}%"></i></div><div class="rn-rl"><span>${F(lo3)}</span><span>${F(hi3)}</span></div></div>`:""}`;
-  if(rc.procurement||rc.finance)side+=`<div class="rn-rec"><div class="rn-sc">${L("Recommendation","Recommandation","التوصية")}</div>${rc.procurement?`<p><b>${L("Procurement.","Achats.","المشتريات.")}</b> ${esc(rc.procurement)}</p>`:""}${rc.finance?`<p><b>${L("Finance.","Finance.","المالية.")}</b> ${esc(rc.finance)}</p>`:""}</div>`;
-  let main=`<h2 class="rn-h2">${L("Summary","Synthèse","الملخص")}</h2>`;
+  { // the bottom line, first: what it means for us and what to do, in one sentence each (the full detail is in parts 4 and 6)
+    const first=t0=>{const z=String(t0||"").match(/^.*?[.!?](\s|$)/);return z?z[0].trim():String(t0||"");};
+    const lk=x&&x.link?(x.link==="direct"?L("Direct input","Intrant direct","مدخل مباشر"):L("Indirect signal","Signal indirect","مؤشر غير مباشر")):"";
+    if((x&&x.means)||rc.procurement)side+=`<div class="rn-rec"><div class="rn-sc">${L("Bottom line","L'essentiel","الخلاصة")}${lk?" · "+lk:""}</div>${x&&x.means?`<p>${esc(first(x.means))}</p>`:""}${rc.procurement?`<p><b>${L("To do.","À faire.","المطلوب.")}</b> ${esc(first(rc.procurement))}</p>`:""}</div>`;}
+  let main=`<h2 class="rn-h"><b>1</b>${L("What happened","Ce qui s'est passé","ما الذي حدث")}</h2>`;
   const summ=[d.en,x&&x.what?x.what:d.move].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i);
   main+=summ.map((q,k)=>k||lang==="ar"?`<p class="${k?"":"rn-lead"}">${esc(q)}</p>`:`<p class="rn-lead"><span class="rn-dc">${esc(q.charAt(0))}</span>${esc(q.slice(1))}</p>`).join("");
+  if(d.corr)main+=`<p>${esc(d.corr)}</p>`;
   if(S.length>8){const W=490,H=200,PL=2,PR=56,PT=8,PB=22,ys=S.map(q=>q[1]),lo=Math.min(...ys),hi=Math.max(...ys),pad=(hi-lo)*.06||1,a=lo-pad,b=hi+pad;
     const X=i=>PL+i*(W-PL-PR)/(S.length-1),Y=v=>PT+(b-v)*(H-PT-PB)/(b-a),line=S.map((q,i)=>`${i?"L":"M"}${X(i).toFixed(1)} ${Y(q[1]).toFixed(1)}`).join(" ");
     let ticks="",lastM=-1;S.forEach((q,i)=>{const dt=new Date(q[0]);if(dt.getMonth()!==lastM){lastM=dt.getMonth();if(i>3)ticks+=`<line x1="${X(i)}" x2="${X(i)}" y1="${H-PB}" y2="${H-PB+4}" stroke="#6d6559"/><text x="${X(i)+3}" y="${H-6}" font-size="11.5" fill="#6d6559" font-family="Georgia,serif">${dt.toLocaleDateString(loc,{month:"short"})}</text>`;}});
@@ -4572,23 +4628,27 @@ function rpHtml(m){
       <path d="${line} L${lx} ${H-PB} L${X(0)} ${H-PB} Z" fill="#7a1f2b" fill-opacity=".07"/><path d="${line}" fill="none" stroke="#7a1f2b" stroke-width="2.2" stroke-linejoin="round"/>${(()=>{const iH=ys.indexOf(hi);return iH<S.length-3?`<circle cx="${X(iH)}" cy="${Y(hi)}" r="3" fill="#fffdf9" stroke="#1a1714" stroke-width="1.3"/><text x="${Math.min(Math.max(X(iH),30),W-PR-40)}" y="${Y(hi)-8}" font-size="11" text-anchor="middle" fill="#1a1714" font-family="Arial">${L("High","Haut","أعلى")} ${F(hi)}</text>`:"";})()}<circle cx="${lx}" cy="${ly}" r="3.5" fill="#7a1f2b"/><text x="${W-PR+6}" y="${ly+4}" font-size="12" font-weight="700" fill="#7a1f2b" font-family="Georgia,serif">${F(S[S.length-1][1])}</text></svg>
       <div class="rn-src">${L("Source","Source","المصدر")}: ${esc(m.source||L("market data","données de marché","بيانات السوق"))}; Business Desk.</div></figure>`;}
   p1+=`<div class="rn-cols"><aside>${side}</aside><main>${main}</main></div>`;
-  if(pts.length){const wt=pts.reduce((t0,q)=>t0+(+q.w||0),0)||1,dn=Math.round(pts.filter(q=>q.dir==="down").reduce((t0,q)=>t0+(+q.w||0),0)/wt*100);
-    p1+=`<h2 class="rn-h"><b>1</b>${L("What moved the price","Ce qui a fait bouger le prix","ما الذي حرّك السعر")}<span>${L(`${dn}% of the pressure pushed it lower, ${100-dn}% higher`,`${dn} % de la pression à la baisse, ${100-dn} % à la hausse`,`${dn}% من الضغط نحو الانخفاض و${100-dn}% نحو الارتفاع`)}</span></h2>
+  const wt0=pts.reduce((t0,q)=>t0+(+q.w||0),0),dn0=wt0?Math.round(pts.filter(q=>q.dir==="down").reduce((t0,q)=>t0+(+q.w||0),0)/wt0*100):null;
+  const share=dn0!=null?L(`${dn0}% of the pressure pushed it lower, ${100-dn0}% higher`,`${dn0} % de la pression à la baisse, ${100-dn0} % à la hausse`,`${dn0}% من الضغط نحو الانخفاض و${100-dn0}% نحو الارتفاع`):"";
+  if(x&&(x.why||[]).length){p1+=`<h2 class="rn-h"><b>2</b>${L("Why it moved","Pourquoi le prix a bougé","لماذا تحرك السعر")}${share?`<span>${share}</span>`:""}</h2>`;
+    if((x.key||[]).length)p1+=`<table class="rn-keys"><tr>${x.key.map(k=>`<td><b>${esc(k.value)}</b><span>${esc(k.label)}</span></td>`).join("")}</tr></table>`;
+    p1+=`<ol class="rn-chain">${x.why.map((w,k)=>`<li><span class="rn-mk">${k+1}</span>${w.who?`<b>${esc(w.who)}.</b> `:""}${esc(w.text)}${ref(w.src)}</li>`).join("")}</ol>`;}
+  else if(pts.length){const wt=pts.reduce((t0,q)=>t0+(+q.w||0),0)||1,dn=Math.round(pts.filter(q=>q.dir==="down").reduce((t0,q)=>t0+(+q.w||0),0)/wt*100);
+    p1+=`<h2 class="rn-h"><b>2</b>${L("Why it moved","Pourquoi le prix a bougé","لماذا تحرك السعر")}<span>${L(`${dn}% of the pressure pushed it lower, ${100-dn}% higher`,`${dn} % de la pression à la baisse, ${100-dn} % à la hausse`,`${dn}% من الضغط نحو الانخفاض و${100-dn}% نحو الارتفاع`)}</span></h2>
       <table class="rn-tb"><thead><tr><th>#</th><th>${L("Driver and how it works","Facteur et mécanisme","العامل وكيف يؤثر")}</th><th>${L("Effect","Effet","الأثر")}</th><th>${L("Weight","Poids","الوزن")}</th></tr></thead><tbody>
       ${[...pts].sort((a,b)=>(+b.w||0)-(+a.w||0)).map((q,k)=>`<tr><td class="rn-n">${k+1}</td><td><p>${esc(q.text)}${ref(q.src)}</p>${q.how?`<p class="rn-how">${esc(q.how)}</p>`:""}</td><td class="rn-ef ${q.dir}"><span class="rn-gl">${q.dir==="down"?"▼":"▲"}</span> ${dirW(q.dir)}${q.verify&&q.verify.by&&q.verify.by.length?`<small>${L("Confirmed:","Confirmé :","مؤكَّد:")} ${esc(q.verify.by.slice(0,2).join(", "))}</small>`:""}</td><td class="rn-w"><b>${q.w?Math.round(q.w)+"%":"—"}</b><span><i style="width:${Math.min(100,(+q.w||0)/Math.max(...pts.map(z=>+z.w||1))*100)}%"></i></span></td></tr>`).join("")}</tbody></table>`;}
-  // ================= PAGE 2 =================
+  // ================= PAGE 2 =================  3 behind the causes · 4 what it means · 5 what next | 6 what to do · sources
   let p2="";
-  if(x&&(x.why||[]).length){p2+=`<h2 class="rn-h"><b>2</b>${L("The chain of events","L'enchaînement des faits","تسلسل الأحداث")}<span>${L("written by AI from the sourced drivers","rédigé par l'IA à partir des facteurs sourcés","كتبه الذكاء الاصطناعي من العوامل الموثقة")}</span></h2>`;
-    if((x.key||[]).length)p2+=`<table class="rn-keys"><tr>${x.key.map(k=>`<td><b>${esc(k.value)}</b><span>${esc(k.label)}</span></td>`).join("")}</tr></table>`;
-    p2+=`<ol class="rn-chain">${x.why.map((w,k)=>`<li><span class="rn-mk">${k+1}</span>${w.who?`<b>${esc(w.who)}.</b> `:""}${esc(w.text)}${ref(w.src)}</li>`).join("")}</ol>`;
-    if(x.means)p2+=`<blockquote class="rn-q"><div class="rn-sc">${L("Implication for the business","Implication pour l'entreprise","الأثر على الأعمال")}${x.link?` · ${x.link==="direct"?L("direct input","intrant direct","مدخل مباشر"):L("indirect signal","signal indirect","مؤشر غير مباشر")}`:""}</div>${esc(x.means)}</blockquote>`;}
-  // two columns: outlook | background
+  const R0=(m.drivers&&m.drivers.roots)||{},RQ=noCo((lang!=="en"&&R0[lang])||R0.en||[]),RL=[];
+  const rl=a=>{const ns=(a||[]).filter(l=>l&&l.url).map(l=>{let k=RL.findIndex(z=>z.url===l.url);if(k<0){RL.push(l);k=RL.length-1;}return "R"+(k+1);});return ns.length?`<sup>${ns.join(",")}</sup>`:"";};
+  if(RQ.length)p2+=`<h2 class="rn-h"><b>3</b>${L("Behind the causes","Derrière les causes","ما وراء الأسباب")}<span>${L("why the causes themselves happened","pourquoi les causes elles-mêmes sont apparues","لماذا حدثت الأسباب نفسها")}</span></h2>`+RQ.map(r=>`<div class="rn-bq"><p class="rn-bqq">${esc(r.q)}</p><p>${esc(r.a)}${rl(r.src)}</p>${r.next&&r.next.q?`<p class="rn-bqn"><b>${esc(r.next.q)}</b> ${esc(r.next.a)}${rl(r.next.src)}</p>`:""}</div>`).join("");
+  if(x&&x.means)p2+=`<h2 class="rn-h"><b>4</b>${L("What it means for the business","Ce que cela signifie pour l'entreprise","ماذا يعني ذلك للشركة")}${x.link?`<span>${x.link==="direct"?L("direct input","intrant direct","مدخل مباشر"):L("indirect signal","signal indirect","مؤشر غير مباشر")}</span>`:""}</h2><blockquote class="rn-q">${esc(x.means)}</blockquote>`;
   let colA="",colB="";
   if(o.short||o.medium){const num=v=>parseFloat(String(v||"").replace(/[^\d.]/g,""));
-    colA+=`<h2 class="rn-h"><b>3</b>${L("Outlook","Perspectives","التوقعات")}</h2><table class="rn-tb rn-ot"><thead><tr><th>${L("Horizon","Horizon","الأفق")}</th><th>${L("View","Vue","التوقع")}</th><th>${L("Most likely","Probable","الأرجح")}</th><th>${L("Range","Fourchette","النطاق")}</th></tr></thead><tbody>
+    colA+=`<h2 class="rn-h"><b>5</b>${L("What next","Perspectives","ماذا بعد")}</h2><table class="rn-tb rn-ot"><thead><tr><th>${L("Horizon","Horizon","الأفق")}</th><th>${L("View","Vue","التوقع")}</th><th>${L("Most likely","Probable","الأرجح")}</th><th>${L("Range","Fourchette","النطاق")}</th></tr></thead><tbody>
       ${[["short",L("2 weeks","2 semaines","أسبوعان")],["medium",L("3 months","3 mois","3 أشهر")]].filter(z=>o[z[0]]).map(([k,lb])=>{const z=o[k];return`<tr><td><b>${lb}</b><small>${L("Confidence","Confiance","الثقة")}: ${conf(z.conf)}</small></td><td class="rn-ef ${z.dir}"><span class="rn-gl">${z.dir==="down"?"▼":z.dir==="up"?"▲":"►"}</span> ${dirW(z.dir)}</td><td>${esc(z.base||"—")}</td><td>${esc(z.range||"—")}</td></tr>${z.why?`<tr class="rn-why"><td colspan="4">${esc(z.why)}</td></tr>`:""}`;}).join("")}</tbody></table>`;
     const r1=String((o.short||{}).range||"").split(/[-–]/).map(num),r2=String((o.medium||{}).range||"").split(/[-–]/).map(num),b1=num((o.short||{}).base),b2=num((o.medium||{}).base);
-    if(S3.length>8&&isFinite(r1[0])&&isFinite(r2[0])){const W=340,H=170,PL=2,PR=52,PT=8,PB=20,N=S3.length,tot=N+90;
+    if(S3.length>8&&isFinite(r1[0])&&isFinite(r2[0])){const W=340,H=150,PL=2,PR=52,PT=8,PB=20,N=S3.length,tot=N+90;
       const vals=[...S3.map(q=>q[1]),r1[0],r1[1],r2[0],r2[1]].filter(isFinite),lo=Math.min(...vals),hi=Math.max(...vals),pad=(hi-lo)*.08||1,a=lo-pad,b=hi+pad;
       const X=i=>PL+i*(W-PL-PR)/(tot-1),Y=v=>PT+(b-v)*(H-PT-PB)/(b-a),line=S3.map((q,i)=>`${i?"L":"M"}${X(i).toFixed(1)} ${Y(q[1]).toFixed(1)}`).join(" "),x0=X(N-1),y0=Y(m.value),x1=X(N-1+14),x2=X(tot-1);
       colA+=`<figure class="rn-fig"><figcaption><b>${L("Figure 2.","Figure 2.","الشكل 2.")}</b> ${L("Three months and the expected range","Trois mois et fourchette attendue","ثلاثة أشهر والنطاق المتوقع")}</figcaption>
@@ -4598,14 +4658,14 @@ function rpHtml(m){
         <path d="${line}" fill="none" stroke="#2b2620" stroke-width="1.8"/><line x1="${x0}" x2="${x0}" y1="${PT}" y2="${H-PB}" stroke="#6d6559" stroke-dasharray="1 2"/>
         <text x="${x0-4}" y="${H-5}" font-size="11" text-anchor="end" fill="#6d6559" font-family="Georgia,serif">${L("today","auj.","اليوم")}</text><text x="${x2}" y="${H-5}" font-size="11" text-anchor="end" fill="#6d6559" font-family="Georgia,serif">+3 ${L("mo","mois","أشهر")}</text></svg>
         <div class="rn-src">${L("Shaded: expected range; dashed: most likely path.","Ombré : fourchette attendue ; pointillés : trajectoire probable.","المظلل: النطاق المتوقع؛ المتقطع: المسار الأرجح.")}</div></figure>`;}}
-  const wl=[...(o.watch||[]),...((x&&x.watch)||[])].filter((v,i,a)=>a.indexOf(v)===i).slice(0,5);
-  if(ctx.length||d.corr||cd.length){colB+=`<h2 class="rn-h"><b>4</b>${L("Background","Contexte","الخلفية")}</h2>${ctx.slice(0,2).map(c=>`<p>${esc(c.text)}${ref(c.src)}</p>`).join("")}${d.corr?`<p>${esc(d.corr)}</p>`:""}`;
-    if(cd.length)colB+=`<table class="rn-tb rn-sm"><thead><tr><th>${L("Related market","Marché lié","سوق مرتبط")}</th><th>${L("Correl.","Corrél.","الارتباط")}</th><th>${L("1 month","1 mois","شهر")}</th></tr></thead><tbody>${cd.map(c=>`<tr><td>${esc(c.name)}</td><td>${c.r>0?"+":""}${(+c.r).toFixed(2)}</td><td>${pct(c.m1b)}</td></tr>`).join("")}</tbody></table>`;}
-  if(wl.length)colB+=`<h2 class="rn-h"><b>5</b>${L("What to watch","À surveiller","ما يجب مراقبته")}</h2><ul class="rn-ul">${wl.map(w=>`<li><span class="rn-mk">•</span>${esc(w)}</li>`).join("")}</ul>`;
+  const wl=[...(o.watch||[]),...((x&&x.watch)||[])].filter((v,i,a)=>v&&a.findIndex(z=>String(z).toLowerCase()===String(v).toLowerCase())===i).slice(0,5);
+  if(rc.procurement||rc.finance||wl.length){colB+=`<h2 class="rn-h"><b>6</b>${L("What to do","Que faire","ماذا نفعل")}</h2>`;
+    if(rc.procurement)colB+=`<p><b>${L("Procurement.","Achats.","المشتريات.")}</b> ${esc(rc.procurement)}</p>`;
+    if(rc.finance)colB+=`<p><b>${L("Finance.","Finance.","المالية.")}</b> ${esc(rc.finance)}</p>`;
+    if(wl.length)colB+=`<div class="rn-sc">${L("What to watch","À surveiller","ما يجب مراقبته")}</div><ul class="rn-ul">${wl.map(w=>`<li><span class="rn-mk">•</span>${esc(w)}</li>`).join("")}</ul>`;}
   if(colA||colB)p2+=`<div class="rn-2c"><div>${colA}</div><div>${colB}</div></div>`;
-  const used=[...new Set([...pts.flatMap(q=>q.src||[]),...ctx.slice(0,2).flatMap(c=>c.src||[]),...((x&&x.why)||[]).flatMap(w=>w.src||[])])].filter(n=>heads[n-1]).sort((a,b)=>a-b);
-  if(used.length)p2+=`<div class="rn-notes"><div class="rn-sc">${L("Notes and sources","Notes et sources","الملاحظات والمصادر")}</div><ol>${used.map(n=>{const s0=heads[n-1];return`<li value="${n}"><span class="rn-mk">${n}.</span>${esc(s0.source||"")}, “${esc(s0.title)}”${s0.date?", "+ds(s0.date):""}.</li>`;}).join("")}</ol>
-</div>`;
+  const used=[...new Set([...(x&&(x.why||[]).length?[]:pts.flatMap(q=>q.src||[])),...((x&&x.why)||[]).flatMap(w=>w.src||[])])].filter(n=>heads[n-1]).sort((a,b)=>a-b);
+  if(used.length||RL.length)p2+=`<div class="rn-notes"><div class="rn-sc">${L("Notes and sources","Notes et sources","الملاحظات والمصادر")}</div><ol>${used.map(n=>{const s0=heads[n-1];return`<li value="${n}"><span class="rn-mk">${n}.</span>${esc(s0.source||"")}, “${esc(s0.title)}”${s0.date?", "+ds(s0.date):""}.</li>`;}).join("")}${RL.map((l,k)=>`<li><span class="rn-mk">R${k+1}.</span>${esc(String(l.title||"").replace(/^www\./,""))}.</li>`).join("")}</ol></div>`;
   return `<section class="rn-pg"><div class="rn-body">${p1}</div>${foot(1)}</section><section class="rn-pg"><div class="rn-body">${p2}</div>${foot(2)}</section>`;
 }
 // USD/XAF is 655.957 ÷ EUR/USD (XAF is fixed to the euro): give it EUR/USD's full year of history, so it has 1M, 3M, 6M and 1Y like the others
@@ -4641,10 +4701,10 @@ function mkViewer(){
   v.querySelectorAll("[data-aix]").forEach(b=>b.onclick=ev=>{ev.stopPropagation();aiExplain(m);});
   v.querySelectorAll("[data-pdf]").forEach(b=>b.onclick=ev=>{ev.stopPropagation();mkReport(m,b);});
   // section shortcuts from the explanation's own headings
-  const body=v.querySelector("#mkv-b"),hs=[...body.querySelectorAll(".rec-h,.xpl h4,.xg-h,.xwh")].filter(h=>h.offsetParent!==null&&h.textContent.trim());
+  const body=v.querySelector("#mkv-b"),hs0=[...body.querySelectorAll(".xs-h")],hs=(hs0.length?hs0:[...body.querySelectorAll(".rec-h,.xpl h4,.xg-h,.xwh")]).filter(h=>h.offsetParent!==null&&h.textContent.trim());   // the six parts, when the analysis has them
   const short=s0=>s0.replace(/[:：].*$/,"").split(/ · |\s~|\s\(|\s—/)[0].replace(/\s+/g," ").trim().slice(0,26);
-  hs.sort((a,b)=>a.getBoundingClientRect().top-b.getBoundingClientRect().top);
-  v.querySelector("#mkv-s").innerHTML=hs.length>1?hs.map((h,k)=>{h.id="mkv-h"+k;return`<button type="button" data-sec="${k}">${esc(short(h.textContent))}</button>`;}).join(""):"";
+  if(!hs0.length)hs.sort((a,b)=>a.getBoundingClientRect().top-b.getBoundingClientRect().top);   // the six parts keep their reading order, even in two columns
+  v.querySelector("#mkv-s").innerHTML=hs.length>1?hs.map((h,k)=>{h.id="mkv-h"+k;return`<button type="button" data-sec="${k}">${esc(h.dataset.s||short(h.textContent))}</button>`;}).join(""):"";
   v.querySelectorAll("[data-sec]").forEach(b=>b.onclick=()=>{const h=document.getElementById("mkv-h"+b.dataset.sec);if(h)body.scrollTo({top:h.offsetTop-12,behavior:"smooth"});});
   if(hs.length>1){const chips=[...v.querySelectorAll("[data-sec]")];body.onscroll=()=>{let k=0;hs.forEach((h,j)=>{if(h.offsetTop-40<=body.scrollTop)k=j;});chips.forEach((c,j)=>c.classList.toggle("on",j===k));};body.onscroll();}
   // swipe between markets
