@@ -2729,6 +2729,18 @@ html.nrd-open{overflow:hidden}
 @media (min-width:1600px){.mkw-t .wx{display:table-cell}}
 @media (min-width:1800px){.tm-list{grid-template-columns:repeat(3,minmax(0,1fr))!important}.tm-sum{grid-template-columns:1fr 1fr}}
 @media (min-width:1100px){.mkw-t tr[data-m]:focus-visible{outline:2px solid #d9a441;outline-offset:-2px}}
+@media (min-width:1100px){
+  /* rail: tighter spacing, the "biggest mover" light sits after the name instead of over the price */
+  #v-today>#movers{padding:0!important}
+  #v-today>#movers::before{padding:12px 16px 10px!important}
+  #v-today>#movers .mv{padding:9px 16px 10px!important;row-gap:2px;align-content:start!important}
+  #v-today>#movers .mv.big::after{display:none!important}
+  #v-today>#movers .mv.big .n::after{content:"";display:inline-block;width:7px;height:7px;margin-inline-start:7px;border-radius:50%;background:var(--accent);vertical-align:2px;animation:live 2s ease-out infinite}
+  #v-today>#vid{padding:0!important}
+  #v-today>#vid:not(.open) .vid-mini{padding:14px 16px!important}
+  #v-today>#rail-x,#v-today>#vid{margin-top:14px!important}
+  #v-today>#rail-x{gap:14px!important}
+}
 </style>
 </head>
 <body>
