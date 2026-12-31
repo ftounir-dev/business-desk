@@ -1,12 +1,12 @@
 {
- "at": "2026-12-31T21:04:27.247Z",
+ "at": "2026-12-31T21:14:39.392Z",
  "checked": {
   "markets": 29,
-  "news": 41,
+  "news": 51,
   "briefing": 7
  },
- "found": 2,
- "fixed": 2,
+ "found": 25,
+ "fixed": 25,
  "issues": [
   {
    "area": "history",
@@ -15,6 +15,98 @@
   {
    "area": "history",
    "what": "meg_cn: series jumps 897 days (old data glued to today)"
+  },
+  {
+   "area": "texts",
+   "what": "usdxaf: explanation breaks the writing rules («ITE»)"
+  },
+  {
+   "area": "texts",
+   "what": "brent: explanation breaks the writing rules («ITE»)"
+  },
+  {
+   "area": "texts",
+   "what": "wti: explanation breaks the writing rules («ITE»)"
+  },
+  {
+   "area": "texts",
+   "what": "silver: explanation breaks the writing rules («ITE»)"
+  },
+  {
+   "area": "texts",
+   "what": "palmoil: explanation breaks the writing rules («US dollars or euros»)"
+  },
+  {
+   "area": "texts",
+   "what": "palmoil: empty follow-up «Why does the low season cause production to drop?»"
+  },
+  {
+   "area": "texts",
+   "what": "palmoil: empty follow-up «Why did sunflower oil supplies from Ukraine and Russia drop?»"
+  },
+  {
+   "area": "texts",
+   "what": "palmoil: empty follow-up «Why did November exports drop significantly to 1.43 million t?»"
+  },
+  {
+   "area": "texts",
+   "what": "palmoil: empty follow-up «Why is Indonesia raising its biodiesel allocation estimate for 2027?»"
+  },
+  {
+   "area": "texts",
+   "what": "cocoa: explanation breaks the writing rules («ITE»)"
+  },
+  {
+   "area": "texts",
+   "what": "pet_fea: explanation breaks the writing rules («ITE»)"
+  },
+  {
+   "area": "texts",
+   "what": "pet_eu: explanation breaks the writing rules («ITE»)"
+  },
+  {
+   "area": "texts",
+   "what": "pta_cn: explanation breaks the writing rules («ITE»)"
+  },
+  {
+   "area": "texts",
+   "what": "px_cn: explanation breaks the writing rules («ITE»)"
+  },
+  {
+   "area": "texts",
+   "what": "wheat: explanation breaks the writing rules («ITE»)"
+  },
+  {
+   "area": "texts",
+   "what": "maize: explanation breaks the writing rules («ITE»)"
+  },
+  {
+   "area": "texts",
+   "what": "coffee: explanation breaks the writing rules («ITE»)"
+  },
+  {
+   "area": "texts",
+   "what": "ojuice: explanation breaks the writing rules («your juice»)"
+  },
+  {
+   "area": "texts",
+   "what": "diesel: explanation breaks the writing rules («your beverages»)"
+  },
+  {
+   "area": "texts",
+   "what": "alu: explanation breaks the writing rules («ITE»)"
+  },
+  {
+   "area": "texts",
+   "what": "copper: explanation breaks the writing rules («ITE»)"
+  },
+  {
+   "area": "texts",
+   "what": "gbpusd: explanation breaks the writing rules («ITE»)"
+  },
+  {
+   "area": "texts",
+   "what": "usdngn: explanation breaks the writing rules («ITE»)"
   }
  ],
  "corrections": [
@@ -25,6 +117,98 @@
   {
    "area": "history",
    "what": "meg_cn: history and its % changes removed"
+  },
+  {
+   "area": "texts",
+   "what": "usdxaf: explanation removed, rewritten next update"
+  },
+  {
+   "area": "texts",
+   "what": "brent: explanation removed, rewritten next update"
+  },
+  {
+   "area": "texts",
+   "what": "wti: explanation removed, rewritten next update"
+  },
+  {
+   "area": "texts",
+   "what": "silver: explanation removed, rewritten next update"
+  },
+  {
+   "area": "texts",
+   "what": "palmoil: explanation removed, rewritten next update"
+  },
+  {
+   "area": "texts",
+   "what": "palmoil: follow-up removed"
+  },
+  {
+   "area": "texts",
+   "what": "palmoil: follow-up removed"
+  },
+  {
+   "area": "texts",
+   "what": "palmoil: follow-up removed"
+  },
+  {
+   "area": "texts",
+   "what": "palmoil: follow-up removed"
+  },
+  {
+   "area": "texts",
+   "what": "cocoa: explanation removed, rewritten next update"
+  },
+  {
+   "area": "texts",
+   "what": "pet_fea: explanation removed, rewritten next update"
+  },
+  {
+   "area": "texts",
+   "what": "pet_eu: explanation removed, rewritten next update"
+  },
+  {
+   "area": "texts",
+   "what": "pta_cn: explanation removed, rewritten next update"
+  },
+  {
+   "area": "texts",
+   "what": "px_cn: explanation removed, rewritten next update"
+  },
+  {
+   "area": "texts",
+   "what": "wheat: explanation removed, rewritten next update"
+  },
+  {
+   "area": "texts",
+   "what": "maize: explanation removed, rewritten next update"
+  },
+  {
+   "area": "texts",
+   "what": "coffee: explanation removed, rewritten next update"
+  },
+  {
+   "area": "texts",
+   "what": "ojuice: explanation removed, rewritten next update"
+  },
+  {
+   "area": "texts",
+   "what": "diesel: explanation removed, rewritten next update"
+  },
+  {
+   "area": "texts",
+   "what": "alu: explanation removed, rewritten next update"
+  },
+  {
+   "area": "texts",
+   "what": "copper: explanation removed, rewritten next update"
+  },
+  {
+   "area": "texts",
+   "what": "gbpusd: explanation removed, rewritten next update"
+  },
+  {
+   "area": "texts",
+   "what": "usdngn: explanation removed, rewritten next update"
   }
  ],
  "history": [
@@ -42,6 +226,11 @@
    "at": "2026-12-31T21:04:27.247Z",
    "found": 2,
    "fixed": 2
+  },
+  {
+   "at": "2026-12-31T21:14:39.392Z",
+   "found": 25,
+   "fixed": 25
   }
  ]
 }
