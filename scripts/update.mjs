@@ -416,8 +416,15 @@ function aiProvider() {
   if (process.env.OPENAI_API_KEY && process.env.OPENAI_MODEL) return "openai";
   return null;
 }
+// Gemini first; when it is out of quota (429) or down, Groq takes over if its key is set
 async function llm(prompt, maxTokens = 3000) {
-  const p = aiProvider(); if (!p) return null;
+  const p0 = aiProvider(); if (!p0) return null;
+  const ps = [p0]; if (p0 !== "groq" && process.env.GROQ_API_KEY) ps.push("groq");
+  let err;
+  for (const p of ps) { try { return await llmOne(p, prompt, maxTokens); } catch (e) { err = e; if (/time budget/.test(e.message)) break; if (ps.length > 1 && p !== ps[ps.length - 1]) log.push(`ai: ${p} failed (${e.message.slice(0, 80)}), trying ${ps[ps.indexOf(p) + 1]}`); } }
+  throw err;
+}
+async function llmOne(p, prompt, maxTokens) {
   const left = () => AI_BUDGET_MS - (Date.now() - T0);
   if (left() < 20e3) throw new Error("AI time budget used up");
   if (p === "anthropic") {

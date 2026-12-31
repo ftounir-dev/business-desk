@@ -271,16 +271,16 @@ function ruleAudit(m) {
 
 // ---------- independent AI reviewer ----------
 async function llm(prompt) {
-  const C = process.env.ANTHROPIC_API_KEY ? null : process.env.GEMINI_API_KEY ? { url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", key: process.env.GEMINI_API_KEY, models: [process.env.GEMINI_MODEL, "gemini-flash-latest", "gemini-flash-lite-latest"] }
-    : process.env.GROQ_API_KEY ? { url: "https://api.groq.com/openai/v1/chat/completions", key: process.env.GROQ_API_KEY, models: [process.env.GROQ_MODEL, "openai/gpt-oss-120b"] } : null;
+  const CS = process.env.ANTHROPIC_API_KEY ? [] : [process.env.GEMINI_API_KEY && { url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", key: process.env.GEMINI_API_KEY, models: [process.env.GEMINI_MODEL, "gemini-flash-latest", "gemini-flash-lite-latest"] },
+    process.env.GROQ_API_KEY && { url: "https://api.groq.com/openai/v1/chat/completions", key: process.env.GROQ_API_KEY, models: [process.env.GROQ_MODEL, "openai/gpt-oss-120b"] }].filter(Boolean);   // Gemini first, Groq if Gemini is out of quota
   if (process.env.ANTHROPIC_API_KEY) {
     const r = await fetch("https://api.anthropic.com/v1/messages", { method: "POST", signal: AbortSignal.timeout(120e3), headers: { "x-api-key": process.env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
       body: JSON.stringify({ model: process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5", max_tokens: 3000, messages: [{ role: "user", content: prompt }] }) });
     if (!r.ok) throw new Error("Anthropic " + r.status); return (await r.json()).content?.map(c => c.text || "").join("");
   }
-  if (!C) throw new Error("no AI key");
+  if (!CS.length) throw new Error("no AI key");
   let last = "";
-  for (const model of C.models.filter(Boolean)) {
+  for (const C of CS) for (const model of C.models.filter(Boolean)) {
     try { const r = await fetch(C.url, { method: "POST", signal: AbortSignal.timeout(120e3), headers: { authorization: "Bearer " + C.key, "content-type": "application/json" },
       body: JSON.stringify({ model, max_tokens: 3000, messages: [{ role: "user", content: prompt }] }) });
       if (r.ok) { const t = (await r.json()).choices?.[0]?.message?.content || ""; if (t) return t; } last = model + " " + r.status; } catch (e) { last = model + " " + e.message; }

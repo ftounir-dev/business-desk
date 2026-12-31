@@ -89,11 +89,12 @@ async function llm(prompt, maxTokens) {
     if (!r.ok) throw new Error("Anthropic " + r.status);
     return (await r.json()).content?.map(c => c.text || "").join("");
   }
-  const C = process.env.GEMINI_API_KEY ? { url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", key: process.env.GEMINI_API_KEY, models: [process.env.GEMINI_MODEL, "gemini-flash-latest", "gemini-flash-lite-latest"] }
-    : process.env.GROQ_API_KEY ? { url: "https://api.groq.com/openai/v1/chat/completions", key: process.env.GROQ_API_KEY, models: [process.env.GROQ_MODEL, "openai/gpt-oss-120b", "llama-3.3-70b-versatile"] } : null;
-  if (!C) throw new Error("no AI key");
+  // Gemini first, then Groq (when its key is set) if Gemini is out of quota
+  const CS = [process.env.GEMINI_API_KEY && { url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", key: process.env.GEMINI_API_KEY, models: [process.env.GEMINI_MODEL, "gemini-flash-latest", "gemini-flash-lite-latest"] },
+    process.env.GROQ_API_KEY && { url: "https://api.groq.com/openai/v1/chat/completions", key: process.env.GROQ_API_KEY, models: [process.env.GROQ_MODEL, "openai/gpt-oss-120b", "llama-3.3-70b-versatile"] }].filter(Boolean);
+  if (!CS.length) throw new Error("no AI key");
   let last = "";
-  for (let round = 0; round < 3; round++) for (const model of C.models.filter(Boolean)) {
+  for (let round = 0; round < 3; round++) for (const C of CS) for (const model of C.models.filter(Boolean)) {
     if (left() < 25e3) throw new Error("time budget used up");
     try {
       const r = await fetch(C.url, { method: "POST", signal: AbortSignal.timeout(Math.min(150e3, left())), headers: { authorization: "Bearer " + C.key, "content-type": "application/json" },
