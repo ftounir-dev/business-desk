@@ -1,6 +1,132 @@
 {
  "runs": [
   {
+   "at": "2026-12-31T10:48:25.230Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "sunoil",
+     "rule": "correlation explanation rested on an unverified source",
+     "action": "replaced by the computed figures",
+     "text": "Over 90 days it moves largely independently of Palm oil (0.16), largely independently of Soybean oil (-0.1), largely independently of Brent (0.08)."
+    },
+    {
+     "id": "sunoil",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Weaker demand: India's November sunflower oil imports dropped 48.7% to 114,855 t (SEA) as refiners switched to cheaper palm oil, which reached a 15-month high of 965,528 t."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Tariffs on resin imports are being debated to see if they might backfire on US resin producers, altering trade flows."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.5% and MEG futures +3.6% in China, adding about 338 RMB to the raw-material cost of a tonne of PET (+5.0%)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Feedstock costs rose over the week: PTA futures +5.5% and MEG futures +3.6% in China, adding about 338 RMB to the raw-material cost of a tonne of PET (+5.0%)."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.5% and MEG futures +3.6% in China, adding about 338 RMB to the raw-material cost of a tonne of PET (+5.0%)."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned for now; US crude stocks rose 828,000 barrels and the dollar held near a 21-month high."
+    },
+    {
+     "id": "wheat",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Global wheat markets face downward pressure from comfortable supply projections, though regional milling costs diverge from global futures."
+    },
+    {
+     "id": "coffee",
+     "rule": "not verified: only Barchart.com (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Arabica rebounded slightly at times due to lower pending Brazil coffee gradings and index rebalance buying expectations."
+    },
+    {
+     "id": "coffee",
+     "rule": "not verified: only no source (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Coffee prices slip on Brazilian real weakness and ample supplies."
+    },
+    {
+     "id": "coffee",
+     "rule": "no cause confirmed by reliable sources",
+     "action": "flagged",
+     "text": "Down 7.2% over a week, from ~6,515 to 6,046 USD/t"
+    },
+    {
+     "id": "coffee",
+     "rule": "summary replaced: no reliable cause for the move",
+     "action": "updated",
+     "text": "Down 7.2% over a week, from ~6,515 to 6,046 USD/t"
+    },
+    {
+     "id": "ojuice",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Soft commodity futures including coffee, sugar, and orange juice face broader sector-wide selling pressure heading into late 2026."
+    },
+    {
+     "id": "ojuice",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: +4.4% is inside this market's usual range of about ±18.7% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "diesel",
+     "rule": "not verified: only Newsquawk (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "US weekly EIA heating oil inventories posted a decline of 0.785 million barrels against a previous build of 0.438 million barrels."
+    },
+    {
+     "id": "diesel",
+     "rule": "not verified: only Quantum Commodity Intelligence (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Refining cracks for gasoil slid to six-month lows below $40/b as crude prices extended losses West of Suez."
+    },
+    {
+     "id": "diesel",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Despite sharp fourth-quarter drops, US diesel ends 2026 roughly $1.50 per gallon higher year-on-year following earlier supply shocks."
+    },
+    {
+     "id": "diesel",
+     "rule": "no news cause: part of a wider move in a closely linked market",
+     "action": "added",
+     "text": "Part of a wider move: Brent fell 6.2% over a month too; the two move together (correlation 0.71). Main verified driver: Houthis said they attacked Saudi energy sites in Najran, Jazan and an Aramco pumping station near Ya"
+    },
+    {
+     "id": "diesel",
+     "rule": "correlation explanation rested on an unverified source",
+     "action": "replaced by the computed figures",
+     "text": "Over 90 days it moves closely with Brent (0.71), closely with Crude Oil WTI (0.74)."
+    },
+    {
+     "id": "diesel",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Part of a wider move: Brent fell 6.2% over a month too; the two move together (correlation 0.71). Main verified driver: Houthis said they attacked Saudi energy sites in Najran, Jazan and an Aramco pumping station near Ya"
+    }
+   ]
+  },
+  {
    "at": "2026-12-31T09:45:16.567Z",
    "mode": "rules",
    "findings": [
@@ -4777,114 +4903,6 @@
      "rule": "summary rewritten from the audited main cause",
      "action": "updated",
      "text": "Middle East producers kept shipping crude even as tankers were hit near Hormuz, and Gulf exports rose in late November; WTI lost just shy of 21% in November after peaking above $110 in October."
-    }
-   ]
-  },
-  {
-   "at": "2026-12-26T14:32:01.841Z",
-   "mode": "rules+ai",
-   "findings": [
-    {
-     "id": "silver",
-     "rule": "wrong direction: weak data, lower rates or a weaker dollar support precious metals",
-     "action": "relabelled down -> up",
-     "text": "Persistent US inflation expectations kept interest rate cut bets low, lifting Treasury yields."
-    },
-    {
-     "id": "silver",
-     "rule": "causes pulling against the fall outweighed those behind it",
-     "action": "re-weighted 60/40",
-     "text": "Down 34% over 3 months, from ~64 to 42.42"
-    },
-    {
-     "id": "silver",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "A slipping US dollar supported gold and silver slightly on the day, but broader rate fears dominated."
-    },
-    {
-     "id": "sunoil",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Global trade flows are shifting as Argentina steps in to capture greater market share in key importing nations like India."
-    },
-    {
-     "id": "palmoil",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Broader energy markets saw surges due to vessel attacks endangering supplies, which indirectly supports vegetable oils used in biofuels."
-    },
-    {
-     "id": "cocoa",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Chocolate makers like Barry Callebaut continue to report profit pressures from pricey cocoa, leading brands to lean on shrinkflation and reduced cocoa content."
-    },
-    {
-     "id": "pet_cn",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A small move (-1.2%): no market-moving news was reported for this period."
-    },
-    {
-     "id": "usdxaf",
-     "rule": "AI reviewer: The text says 'Dollar dips as improving risk appetite lifts stocks', which contradicts a dollar-positive move.",
-     "action": "relabelled up -> down",
-     "text": "Improving risk appetite lifted equity markets while driving broad dollar demand toward its best year since 2015/2022."
-    },
-    {
-     "id": "silver",
-     "rule": "AI reviewer: Higher Treasury yields and persistent rate-hike expectations push silver down.",
-     "action": "relabelled up -> down",
-     "text": "Persistent US inflation expectations kept interest rate cut bets low, lifting Treasury yields."
-    },
-    {
-     "id": "silver",
-     "rule": "AI reviewer: A slipping US dollar supports and pushes silver up.",
-     "action": "relabelled down -> up",
-     "text": "A slipping US dollar supported gold and silver slightly on the day, but broader rate fears dominated."
-    },
-    {
-     "id": "usdxaf",
-     "rule": "the wording contradicts the direction (confusing for a reader)",
-     "action": "removed",
-     "text": "Improving risk appetite lifted equity markets while driving broad dollar demand toward its best year since 2015/2022."
-    },
-    {
-     "id": "usdxaf",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Stronger US inflation and growth data led investors to price in further Federal Reserve interest rate hikes."
-    },
-    {
-     "id": "silver",
-     "rule": "wrong direction: weak data, lower rates or a weaker dollar support precious metals",
-     "action": "relabelled down -> up",
-     "text": "Persistent US inflation expectations kept interest rate cut bets low, lifting Treasury yields."
-    },
-    {
-     "id": "silver",
-     "rule": "no news cause: part of a wider move in a closely linked market",
-     "action": "added",
-     "text": "Part of a wider move: Gold fell 15.6% over 3 months too; the two move together (correlation 0.89). Main verified driver: Energy-driven US inflation fuelled Fed rate-hike bets (95% odds by mid-November); the Fed raised ra"
-    },
-    {
-     "id": "silver",
-     "rule": "causes pulling against the fall outweighed those behind it",
-     "action": "re-weighted 60/40",
-     "text": "Down 34% over 3 months, from ~64 to 42.42"
-    },
-    {
-     "id": "silver",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Part of a wider move: Gold fell 15.6% over 3 months too; the two move together (correlation 0.89). Main verified driver: Energy-driven US inflation fuelled Fed rate-hike bets (95% odds by mid-November); the Fed raised ra"
-    },
-    {
-     "id": "pet_cn",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A small move (-1.2%): no market-moving news was reported for this period."
     }
    ]
   }
