@@ -2417,7 +2417,7 @@ html.nrd-open{overflow:hidden}
 #aix.on .aix-p{transform:none}
 .aix-grip{width:40px;height:4px;border-radius:4px;background:var(--line);margin:4px auto 10px}
 .aix-p header{display:flex;align-items:center;gap:10px;margin-bottom:10px}.aix-p header small{flex:1;color:var(--muted,#888);font-weight:700;font-size:.84rem}
-.aix-tag,.aix-b span{display:inline-flex;align-items:center;gap:4px;font-size:.72rem;font-weight:800;padding:4px 10px;border-radius:999px;background:linear-gradient(135deg,#6d4aff,#2f7cf6);color:#fff;box-shadow:0 2px 8px rgba(80,70,255,.3)}
+.aix-tag{display:inline-flex;align-items:center;gap:4px;font-size:.72rem;font-weight:800;padding:4px 10px;border-radius:999px;background:linear-gradient(135deg,#6d4aff,#2f7cf6);color:#fff;box-shadow:0 2px 8px rgba(80,70,255,.3)}
 .aix-x{border:0;background:var(--surface);color:var(--text);width:36px;height:36px;border-radius:50%;font-size:1rem;cursor:pointer}
 .aix-p h2{font-size:1.28rem;line-height:1.28;margin:2px 0 14px;letter-spacing:-.01em}
 .aix-ch{background:var(--surface);border-radius:18px;padding:14px 14px 10px;margin:0 0 14px}
@@ -2444,7 +2444,13 @@ html.nrd-open{overflow:hidden}
 .aix-wt{display:grid;gap:8px}.aix-wt div{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:10px 12px}.aix-wt span{flex:none}.aix-wt p{margin:0;line-height:1.45;font-size:.92rem}
 .aix-s{margin-top:16px;border-top:1px solid var(--line);padding-top:10px}.aix-s summary{cursor:pointer;font-weight:800;font-size:.88rem;padding:6px 0}.aix-s a{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);color:var(--text);text-decoration:none;font-size:.86rem;line-height:1.35}.aix-s a b{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;background:var(--surface);font-size:.7rem}.aix-s a small{color:var(--muted,#888)}
 .aix-n{font-size:.74rem;color:var(--muted,#888);margin:16px 0 0}
-.aix-b{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 12px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-weight:800;font-size:.95rem;cursor:pointer;text-align:start}
+.aix-b{position:relative;display:flex;align-items:center;gap:12px;width:100%;margin:0 0 14px;padding:12px 14px;border-radius:18px;border:1.5px solid transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(135deg,#8b5cf6,#3b82f6 55%,#06b6d4) border-box;color:var(--text);font:inherit;cursor:pointer;text-align:start;box-shadow:0 6px 18px -8px rgba(91,80,255,.45);transition:transform .12s ease,box-shadow .2s}
+.aix-b:active{transform:scale(.985)}.aix-b:hover{box-shadow:0 10px 24px -8px rgba(91,80,255,.55)}
+.aix-bi{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#8b5cf6,#3b82f6 60%,#06b6d4);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.aix-bi svg{width:22px;height:22px;fill:#fff}
+.aix-bt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.aix-bt b{font-size:.98rem;font-weight:800;letter-spacing:-.005em}
+.aix-bt small{font-size:.8rem;color:var(--muted,#888);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.aix-bc{flex:none;font-style:normal;font-size:1.5rem;line-height:1;font-weight:300;background:linear-gradient(135deg,#8b5cf6,#3b82f6);-webkit-background-clip:text;background-clip:text;color:transparent}
 </style>
 </head>
 <body>
@@ -3702,7 +3708,7 @@ function mkExplain(m){
       bar=`<div class="olb"><div class="olb-t"><span class="olb-r" style="left:${P(r[0])}%;width:${(P(r[1])-P(r[0])).toFixed(1)}%"></span>${base!=null?`<span class="olb-b" style="left:${P(base)}%"></span>`:""}<span class="olb-n" style="left:${P(m.value)}%"></span></div><div class="olb-l"><span>${F(r[0])}</span><span>${F(r[1])}</span></div></div>`;}
     const cf=String(x.conf||"").toLowerCase();
     return`<div class="ol-b ${cls}"><div class="ol-top"><small>${lab}</small><span class="ol-cf ${cf}">${L("Confidence","Confiance","الثقة")}: ${esc(({high:L("high","élevée","عالية"),medium:L("medium","moyenne","متوسطة"),low:L("low","faible","منخفضة")})[String(x.conf||"").toLowerCase()]||x.conf||"–")}</span></div><div class="ol-d"><i>${arrow(x.dir)}</i><b>${dl(x.dir)}</b></div>${base!=null?`<div class="ol-base"><span>${L("Most likely price","Prix le plus probable","السعر الأرجح")}</span><b>${F(base)} <small>${esc(m.unit||"")}</small>${isFinite(m.value)&&m.value?` <em class="${base>=m.value?"up":"dn"}">${base>=m.value?"+":""}${((base/m.value-1)*100).toFixed(1)}% ${L("vs today","vs aujourd'hui","مقارنة باليوم")}</em>`:""}</b></div>`:""}${bar}<p>${esc(x.why||"")}</p></div>`;};
-  return`<div class="xpl">${d.explain&&d.explain.en?`<button type="button" class="aix-b" data-aix="${esc(m.key||m.id)}"><span>✨ AI</span>${L("Explain this move","Expliquer ce mouvement","اشرح هذه الحركة")}</button>`:""}
+  return`<div class="xpl">${d.explain&&d.explain.en?(()=>{const xx=(lang!=="en"&&d.explain[lang])||d.explain.en;return`<button type="button" class="aix-b" data-aix="${esc(m.key||m.id)}"><i class="aix-bi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5l1.9 5.6 5.6 1.9-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></i><span class="aix-bt"><b>${L("Explain this move","Expliquer ce mouvement","اشرح هذه الحركة")}</b><small>${esc(xx.title||"")}</small></span><i class="aix-bc" aria-hidden="true">${lang==="ar"?"‹":"›"}</i></button>`;})():""}
     <div class="xm ${/^\s*(up|rose|higher|en hausse|hausse)/i.test(mv||"")?"up":/^\s*(down|fell|lower|en baisse|baisse)/i.test(mv||"")?"dn":big>0.05?"up":big<-0.05?"dn":"fl"}">
       ${mv?`<div class="xm-h">${/^\s*(up|rose|higher|en hausse|hausse)/i.test(mv)?"▲":/^\s*(down|fell|lower|en baisse|baisse)/i.test(mv)?"▼":big>0.05?"▲":big<-0.05?"▼":"●"} ${esc(mv)}</div>`:""}
       ${hz.length?`<div class="xm-z">${hz.map(([k,x])=>`<div><small>${k}</small>${pc(x)}</div>`).join("")}</div>`:""}
