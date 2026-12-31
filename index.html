@@ -2963,6 +2963,37 @@ html.nrd-open{overflow:hidden}
 .dayline .dl-s{font-style:normal;color:var(--muted)}
 .dayline .dl-t{display:block;width:100%;margin:10px 0 0;padding:10px 0 0;border:0;border-top:1px solid var(--line);background:none;color:var(--text);font:inherit;font-size:1rem;font-weight:700;line-height:1.35;text-align:start;cursor:pointer}
 .dayline .dl-t::after{content:" ›";color:var(--muted)}
+
+/* ---- section stories (phone and fold) ---- */
+.st-row{display:none}
+#stv{display:none}
+@media (max-width:1099px){
+  #sixty .tc-chips{display:none!important}
+  #sixty .st-row{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;padding:4px 2px 14px;margin:0 0 18px;-webkit-overflow-scrolling:touch}
+  #sixty .st-row::-webkit-scrollbar{display:none}
+  #sixty .st-b{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:6px;width:72px;padding:0;border:0;background:none;color:var(--text);font:inherit;cursor:pointer}
+  #sixty .st-o{width:66px;height:66px;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,var(--cc),color-mix(in srgb,var(--cc) 45%,#fff),var(--cc));display:flex}
+  #sixty .st-i{flex:1;border-radius:50%;background:var(--surface);border:3px solid var(--bg);display:flex;align-items:center;justify-content:center;font-size:1.65rem;line-height:1}
+  #sixty .st-l{font-size:.74rem;font-weight:600;line-height:1.2;text-align:center;max-width:76px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #sixty .st-b:active .st-o{transform:scale(.95)}
+}
+html.stv-lock,html.stv-lock body{overflow:hidden}
+#stv.on{display:block;position:fixed;inset:0;z-index:9999;background:#05080d;color:#fff;overflow:hidden}
+#stv .stv-bg{position:absolute;inset:0;background:linear-gradient(160deg,color-mix(in srgb,var(--cc) 70%,#0b1220),#05080d 75%);background-size:cover;background-position:center}
+#stv .stv-sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.15) 30%,rgba(0,0,0,.72) 60%,rgba(0,0,0,.92) 100%)}
+#stv .stv-top{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px 0}
+#stv .stv-g{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.95rem}
+#stv .stv-e{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.14);box-shadow:0 0 0 2px var(--cc)}
+#stv .stv-x{width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:1.1rem;cursor:pointer}
+#stv .stv-body{pointer-events:none;position:absolute;left:0;right:0;bottom:0;z-index:3;padding:0 22px calc(env(safe-area-inset-bottom,0px) + 34px);display:flex;flex-direction:column;gap:12px;max-width:760px;margin:0 auto}
+#stv .stv-tag{align-self:flex-start;font-size:.7rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--cc)}
+#stv .stv-k{font-size:.8rem;color:rgba(255,255,255,.75)}
+#stv .stv-t{margin:0;font-family:var(--display);font-size:1.75rem;line-height:1.22;font-weight:700;letter-spacing:-.01em}
+#stv .stv-s{margin:0;font-size:1.02rem;line-height:1.5;color:rgba(255,255,255,.86)}
+#stv .stv-s b{color:#fff}
+#stv .stv-go{pointer-events:auto;position:relative;z-index:4;align-self:flex-start;margin-top:4px;padding:12px 18px;border-radius:999px;background:#fff;color:#0b1220;font-weight:800;font-size:.92rem;text-decoration:none}
+#stv .stv-p,#stv .stv-n{position:absolute;top:70px;bottom:0;z-index:2;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#stv .stv-p{left:0;width:34%}#stv .stv-n{right:0;width:66%}
 </style>
 </head>
 <body>
@@ -3207,7 +3238,32 @@ function packSixty(){const g=$("#sixty");if(!g)return;const kids=[...g.children]
   if(g._ro){g._ro.disconnect();g._ro.observe(g);kids.forEach(k=>g._ro.observe(k));}}
 addEventListener("resize",()=>{clearTimeout(_pk);_pk=setTimeout(packSixty,150);});
 document.addEventListener("load",e=>{if(e.target.tagName==="IMG"&&e.target.closest("#sixty")){clearTimeout(_pk);_pk=setTimeout(packSixty,120);}},true);
-function renderSixty(){
+/* Stories viewer: full screen, one story per screen. Tap right: next; tap left: back; swipe down or ✕: close. At the end of a section it moves to the next one. */
+function storyOpen(si,ii){const S=window.__ST||[];if(!S[si])return;const L=(e,f,a)=>lang==="fr"?f:lang==="ar"?a:e;
+  let v=document.getElementById("stv");if(!v){v=document.createElement("div");v.id="stv";v.setAttribute("role","dialog");v.setAttribute("aria-modal","true");document.body.appendChild(v);}
+  const ago=d=>{if(!d)return"";const m=Math.round((Date.now()-new Date(d))/6e4);return m<60?L(`${Math.max(1,m)} min ago`,`il y a ${Math.max(1,m)} min`,`منذ ${Math.max(1,m)} د`):m<1440?L(`${Math.round(m/60)} h ago`,`il y a ${Math.round(m/60)} h`,`منذ ${Math.round(m/60)} س`):L(`${Math.round(m/1440)} d ago`,`il y a ${Math.round(m/1440)} j`,`منذ ${Math.round(m/1440)} ي`);};
+  const nhl=t=>esc(t).replace(/([+−\-–]?\$?\d(?:[\d,.\u202f]*\d)?(?:\s?%|\s?(?:USD|EUR|XAF|FCFA)\b|\s(?:million|billion|bn|milliards?|millions?)\b)?)/g,"<b>$1</b>");
+  const show=()=>{const g=S[si],x=g.it[ii];if(!x){close();return;}
+    v.style.setProperty("--cc",g.cc);
+    v.innerHTML=`<div class="stv-bg"${x.img?` style="background-image:url('${esc(x.img).replace(/'/g,"%27")}')"`:""}></div><div class="stv-sh"></div>
+      <div class="stv-top"><span class="stv-g"><span class="stv-e">${g.e}</span>${esc(g.lb)}</span><button type="button" class="stv-x" aria-label="${L("Close","Fermer","إغلاق")}">✕</button></div>
+      <div class="stv-body">${x.tag?`<span class="stv-tag">${esc(x.tag)}</span>`:""}<span class="stv-k">${esc(x.src)}${x.d?` · ${ago(x.d)}`:""}${x.tr?` · ${x.tr}`:""}</span>
+        <h2 class="stv-t">${esc(x.t)}</h2>${x.sum?`<p class="stv-s">${nhl(x.sum)}</p>`:""}
+        ${x.url?`<a class="stv-go" href="${esc(x.url)}" target="_blank" rel="noopener">${L("Read the article","Lire l'article","اقرأ المقال")} ↗</a>`:""}</div>
+      <button type="button" class="stv-p" aria-label="${L("Previous","Précédent","السابق")}"></button><button type="button" class="stv-n" aria-label="${L("Next","Suivant","التالي")}"></button>`;
+    v.querySelector(".stv-x").onclick=e=>{e.stopPropagation();close();};
+    const rtl=document.documentElement.dir==="rtl";
+    v.querySelector(".stv-n").onclick=()=>rtl?back():next();v.querySelector(".stv-p").onclick=()=>rtl?next():back();
+    if(typeof x.k==="number"){try{NX.read[nxId((B.summary[lang]||B.summary.en)[x.k])]=Date.now();store.set("nx_read",NX.read);}catch(e){}}};
+  const next=()=>{if(ii<S[si].it.length-1)ii++;else if(si<S.length-1){si++;ii=0;}else return close();show();};
+  const back=()=>{if(ii>0)ii--;else if(si>0){si--;ii=S[si].it.length-1;}show();};
+  const close=()=>{v.classList.remove("on");document.documentElement.classList.remove("stv-lock");document.removeEventListener("keydown",kd);if(history.state&&history.state.stv)history.back();};
+  const kd=e=>{if(e.key==="Escape")close();else if(e.key==="ArrowRight")next();else if(e.key==="ArrowLeft")back();};
+  let y0=null;v.ontouchstart=e=>{y0=e.touches[0].clientY;};v.ontouchend=e=>{if(y0!=null&&e.changedTouches[0].clientY-y0>90)close();y0=null;};
+  window.addEventListener("popstate",function ps(){if(v.classList.contains("on")){v.classList.remove("on");document.documentElement.classList.remove("stv-lock");document.removeEventListener("keydown",kd);}window.removeEventListener("popstate",ps);});
+  history.pushState({stv:1},"");document.addEventListener("keydown",kd);document.documentElement.classList.add("stv-lock");v.classList.add("on");show();}
+function renderSixty(){if(matchMedia("(max-width:1099px)").matches)tcFilter="all";   // phone and fold: sections open as stories, not filters
+
   const FLUFF=/\b(time to (buy|sell)|prediction:|investment in [\w .&-]+ (made )?today|worth this much|if you invested|could make you|here'?s what i think|what i think it'?s worth|could (rise|soar|jump|surge|double) \d|beat the s&p|is it a buy|should you buy|stocks? to buy|millionaire|(\d+|three|two|five) reasons why|playoffs?|touchdown|quarterback|head coach|tupelo|varsity|defen[cs]e (led|held)|season opener)\b/i;
   const yy=new Date().getFullYear(),old=t=>{const ys=(String(t).match(/\b(19|20)\d{2}\b/g)||[]).map(Number);return ys.length>0&&ys.every(v=>v<yy-1);};
   const junk=h=>FLUFF.test(h.title||"")||old(h.title||"")||/https?:\/\//.test(h.title||"")||/^(facebook|instagram|tiktok|x\.com)$/i.test(String(h.source||"").trim());
@@ -3274,6 +3330,13 @@ function renderSixty(){
   const hcard=(h,ix)=>{const c=moreOf(h),g=geoOf(h,c),mp=coverOf(g),img=h.img?esc(h.img):"",ttl=(h.t&&h.t[lang])||h.title,tr=h.lang&&h.lang!==lang&&ttl!==h.title,ds=(h.d&&(h.d[lang]||h.d.en))||h.desc||"",dsc=ds&&tl(ds)!==tl(ttl)&&fits(ds,ttl,h.title)&&inLang(ds)?String(ds).replace(BYL,"").replace(/\s+/g," ").slice(0,220):"";
     return `<a class="nh" href="${esc(h.url)}" target="_blank" rel="noopener" style="--cc:${catColor(c)}"><span class="nh-im${img?"":" map"}"><img src="${img||mp}" alt="" decoding="async" loading="${ix<4?"eager":"lazy"}" data-map="${img?mp:""}" onerror="if(this.dataset.map){this.src=this.dataset.map;this.dataset.map='';this.parentElement.classList.add('map')}"></span>
       <span class="nh-tx"><span class="nh-k">${esc(h.source||"")} · ${agoS(h.date)}${tr?` <i class="nd-lg">${esc(String(h.lang).toUpperCase())}</i>`:""} ${vb(h)}</span><b>${newDot(h.date)}${esc(ttl)}</b>${dsc?`<small class="nh-d">${nhl(dsc)}</small><span class="nh-go">${L("Read the article","Lire l'article","اقرأ المقال")} ↗</span>`:""}</span></a>`;};
+  // ---- stories (phone and fold): one circle per section; a tap opens its stories full screen, one per screen ----
+  {const sOfB=({x,k})=>{const nt=x.url&&(B.news||[]).find(h=>h.url===x.url),t=(nt&&nt.t&&nt.t[lang])||x.title,nd=nt&&nt.d&&nt.d[lang],g0=nd||gist(x),g=g0&&fits(g0,t,x.title,nt&&nt.title)&&inLang(g0)?String(g0).replace(BYL,""):"";return {t,src:x.source||"",d:x.date,img:x.img||(nt&&nt.img)||"",sum:g,url:x.url||"",k,c:catOf(x),tag:k===0?L("Top story","À la une","الأبرز"):hot(x)?L("High impact","Fort impact","تأثير كبير"):""};};
+   const sOfH=h=>{const t=(h.t&&h.t[lang])||h.title,ds=(h.d&&(h.d[lang]||h.d.en))||h.desc||"",g=ds&&fits(ds,t,h.title)&&inLang(ds)?String(ds).replace(BYL,""):"";return {t,src:h.source||"",d:h.date,img:h.img||"",sum:g,url:h.url||"",c:h.cat,tr:h.lang&&h.lang!==lang&&t!==h.title?String(h.lang).toUpperCase():""};};
+   const S=[];if(list.length)S.push({id:"top",lb:L("Top news","À la une","أهم الأخبار"),e:"⭐",cc:"#d9a441",it:list.map(sOfB)});
+   cats.forEach(c=>{const it=[...list.filter(o=>secC(catOf(o.x))===c).map(sOfB),...moreU.filter(h=>moreOf(h)===c).sort((a,b)=>c==="congo"?adiac(b)-adiac(a):0).map(sOfH)];if(it.length)S.push({id:c,lb:catLabel(c),e:em(c),cc:catColor(c),it});});
+   window.__ST=S;
+   html+=`<div class="st-row" role="list">${S.map((g,i)=>`<button type="button" class="st-b" role="listitem" data-st="${i}" style="--cc:${g.cc}"><span class="st-o"><span class="st-i">${g.e}</span></span><span class="st-l">${esc(g.lb)}</span></button>`).join("")}</div>`;}
   if(tcFilter==="all"){
     if(list.length)html+=`<section class="nd-sec nd-brief" style="--cc:#d9a441"><div class="nd-hd"><h4><span>⭐</span>${L("Top news","À la une","أهم الأخبار")}<em>${list.length}</em></h4>${list.length>1?dkNav():""}</div><div class="nd-row" tabindex="0">${list.map(bcard).join("")}</div>${ndAll(list.length,5)}</section>`;
     const secs=cats.map(c=>[c,moreU.filter(h=>moreOf(h)===c).sort((a,b)=>c==="congo"?adiac(b)-adiac(a):0).slice(0,15)]).filter(([,l])=>l.length);
@@ -3297,6 +3360,7 @@ function renderSixty(){
     try{if(navigator.share)await navigator.share({title:t,text:t,url:u});else{await navigator.clipboard.writeText(t+"\n"+u);b.textContent="✓";}}catch(err){}});
   $("#sixty").querySelectorAll(".nd-sec").forEach(sec=>deck(sec,sec.querySelector(".nd-row"),".nb,.nh"));
   if(matchMedia("(max-width:1099px)").matches)$("#sixty").querySelectorAll("a.nh").forEach(a=>{if(!a.querySelector(".nh-d"))return;a.addEventListener("click",e=>{if(e.target.closest(".nh-go"))return;e.preventDefault();a.classList.toggle("nd-x");});});   // phone: a tap shows the summary; "Read the article" opens it
+  $("#sixty").querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>storyOpen(+b.dataset.st,0));
   $("#sixty").querySelectorAll(".nd-all").forEach(b=>b.onclick=()=>{const sec=b.closest(".nd-sec"),o=sec.classList.toggle("nd-open");b.setAttribute("aria-expanded",o);b.textContent=o?L("Show less","Réduire","عرض أقل"):L("See all","Tout voir","عرض الكل");if(!o)sec.scrollIntoView({block:"start",behavior:"smooth"});packSixty();});
   packSixty();
   dkNudge($("#sixty .nd-row"),"nd_nudge");
