@@ -449,6 +449,14 @@ async function llm(prompt, maxTokens = 3000) {
   }
   throw new Error(p + " " + last);
 }
+// News fact check: numbers in AI-written text that the article does not contain
+const NEWS_AUDIT = { checked: 0, fixed: 0 };
+function numsOf(t) { return (String(t || "").match(/\d{1,3}(?:[,\u202f\u00a0 ]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)?/g) || []).map(n => { n = n.replace(/[\u202f\u00a0 ]/g, ""); if (/^\d+,\d{1,2}$/.test(n)) n = n.replace(",", "."); n = n.replace(/,(?=\d{3}\b)/g, ""); return n.replace(/^(\d+)\.0+$/, "$1"); }); }
+function unsupportedNums(t, src) {
+  const have = new Set(numsOf(src).flatMap(n => [n, n.replace(/\./g, ""), String(parseFloat(n))]));
+  return [...new Set(numsOf(t))].filter(n => { const v = parseFloat(n); if (!isFinite(v) || (v < 10 && !/\./.test(n))) return false;   // small whole numbers are often words in the article
+    return !have.has(n) && !have.has(n.replace(/\./g, "")) && !have.has(String(v)); });
+}
 async function aiSummary(markets, fx, headlines) {
   const pool = headlines.map((h, i) => ({ i, cat: h.cat, title: (h.t && h.t.en) || h.title, description: String((h.d && h.d.en) || h.desc || "").slice(0, 400), source: h.source, date: h.date.slice(0, 10), hours_ago: Math.round((Date.now() - new Date(h.date)) / 36e5) }))
                         .filter(h => h.cat in SIXTY_PICK && h.hours_ago <= 48);
@@ -490,6 +498,13 @@ ${JSON.stringify(pool)}`;
     if (!sameStory(x.title, src)) { log.push("ai: dropped mismatched summary " + x.title); return false; }
     if (actorSwap(src + " " + x.title + " " + x.detail, x.impact)) { log.push("ai: removed actor-swapping implication on " + x.title); x.impact = ""; if (json.fr[k]) json.fr[k].impact = ""; }
     if (x.detail.trim().toLowerCase() === x.title.trim().toLowerCase()) { x.detail = ((h.d && h.d.en) || h.desc || ""); }
+    // fact check: every figure the AI writes must be in the article itself (title or description), or it is taken out
+    const srcAll = src + " " + h.title + " " + (h.desc || "") + " " + ((h.d && h.d.fr) || "") + " " + ((h.t && h.t.fr) || "");
+    const bad = t => unsupportedNums(t, srcAll);
+    if (bad(x.title).length) { NEWS_AUDIT.fixed++; log.push(`fact-check: title figures ${bad(x.title).join(",")} not in the article → source title used (${h.source})`); x.title = (h.t && h.t.en) || h.title; if (json.fr[k]) json.fr[k].title = (h.t && h.t.fr) || h.title; }
+    if (bad(x.detail).length) { NEWS_AUDIT.fixed++; log.push(`fact-check: detail figures ${bad(x.detail).join(",")} not in the article → article description used (${h.source})`); x.detail = (h.d && h.d.en) || h.desc || ""; if (json.fr[k]) json.fr[k].detail = (h.d && h.d.fr) || h.desc || ""; }
+    if (bad(x.impact).length) { NEWS_AUDIT.fixed++; log.push(`fact-check: implication figures ${bad(x.impact).join(",")} not in the article → implication removed`); x.impact = ""; if (json.fr[k]) json.fr[k].impact = ""; }
+    NEWS_AUDIT.checked++;
     return true; });
   for (const lang of ["en", "fr"]) json[lang] = json[lang].filter((x, k) => keepIdx[k]).map(({ _h, ...x }) => x);
   if (json.en.length < 3) throw new Error("too few matching summaries");
@@ -1199,7 +1214,7 @@ if ((isFriEve || (forced && !weekly)) && !(weekly && weekly.week === weekKey && 
 const brief = {
   health: (() => { health.markets_total = markets.length; health.markets_ok = markets.filter(m => m.date && (Date.now() - new Date(m.date)) / 864e5 < 5).length;
     health.translate = !gBlocked ? "google" : mmLeft < 30 ? "fallback" : "off"; health.static_days = Math.max(...(cfg.static_rates || []).filter(r => !r.historical).map(r => r.date ? (Date.now() - new Date(r.date)) / 864e5 : 0), 0) | 0; return health; })(),
-  generated_at: new Date().toISOString(), follow: cfg.follow || [], push: cfg.push || null, alerts: cfg.ntfy_topic ? "https://ntfy.sh/" + cfg.ntfy_topic : null, summary_at: summaryAt, edition: keepBrief ? (old.edition || edition) : edition, summary_mode: summaryMode, peg: cfg.eur_xaf_peg, fx,
+  generated_at: new Date().toISOString(), follow: cfg.follow || [], push: cfg.push || null, alerts: cfg.ntfy_topic ? "https://ntfy.sh/" + cfg.ntfy_topic : null, summary_at: summaryAt, edition: keepBrief ? (old.edition || edition) : edition, news_audit: { ...NEWS_AUDIT, at: new Date().toISOString() }, summary_mode: summaryMode, peg: cfg.eur_xaf_peg, fx,
   markets, static_rates: cfg.static_rates, agenda: cfg.agenda,
   categories: cfg.news.map(n => ({ id: n.cat, en: n.label_en, fr: n.label_fr, ar: n.label_ar || { worldwide: "العالم", africa: "أفريقيا", congo: "الكونغو وCEMAC", markets: "الأسواق", bev: "المشروبات والتغليف", cfo: "المالية والخزينة", lebanon: "لبنان", tech: "التكنولوجيا" }[n.cat] || n.label_en })),
   summary, takeaway, podcast, week_log: weekLog, weekly, on_this_day: otd, read, news: headlines.map((h, i) => ({ id: "n" + i + "-" + h.date.slice(0, 10), ...h })), log,
