@@ -2966,11 +2966,16 @@ const coverOf=g=>"assets/covers/"+g+".webp";
 const MUTE={get(){return store.get("mute",{t:[],s:[]});},hid(x){const m=this.get(),t=String((x&&x.title)||"").toLowerCase().slice(0,60),s=String((x&&x.source)||"").toLowerCase().trim();return(!!s&&m.s.includes(s))||m.t.includes(t)||m.t.includes(String((x&&x.url)||""));},
   add(kind,v){const m=this.get();if(!m[kind].includes(v)){m[kind].push(v);if(m[kind].length>300)m[kind].shift();store.set("mute",m);}}};
 /* web edition: the section columns pack like a newspaper, each section goes under the shortest column, no empty bands */
-const webMQ=matchMedia("(min-width:1100px)");
+const webMQ=matchMedia("(min-width:1100px)");let _pk;
 function packSixty(){const g=$("#sixty");if(!g)return;const kids=[...g.children];
-  if(!webMQ.matches){kids.forEach(k=>k.style.gridRowEnd="");g.classList.remove("packed");return;}
-  g.classList.add("packed");requestAnimationFrame(()=>kids.forEach(k=>{const cs=getComputedStyle(k),h=k.getBoundingClientRect().height+parseFloat(cs.marginTop)+parseFloat(cs.marginBottom);k.style.gridRowEnd="span "+Math.max(1,Math.ceil(h/4));}));}
-let _pk;addEventListener("resize",()=>{clearTimeout(_pk);_pk=setTimeout(packSixty,150);});
+  if(window.ResizeObserver&&!g._ro){g._ro=new ResizeObserver(()=>{clearTimeout(_pk);_pk=setTimeout(packSixty,80);});g._ro.observe(g);}
+  // hidden (another tab open) or narrow: plain layout, nothing measured; it packs again when shown
+  if(!webMQ.matches||!g.offsetParent||!g.clientWidth){kids.forEach(k=>k.style.gridRowEnd="");g.classList.remove("packed");return;}
+  const hs=kids.map(k=>{const cs=getComputedStyle(k);return k.getBoundingClientRect().height+parseFloat(cs.marginTop)+parseFloat(cs.marginBottom);});
+  if(hs.some((h,i)=>h<2&&kids[i].textContent.trim())){kids.forEach(k=>k.style.gridRowEnd="");g.classList.remove("packed");return;}
+  kids.forEach((k,i)=>k.style.gridRowEnd="span "+Math.max(1,Math.ceil(hs[i]/4)));g.classList.add("packed");
+  if(g._ro){g._ro.disconnect();g._ro.observe(g);kids.forEach(k=>g._ro.observe(k));}}
+addEventListener("resize",()=>{clearTimeout(_pk);_pk=setTimeout(packSixty,150);});
 document.addEventListener("load",e=>{if(e.target.tagName==="IMG"&&e.target.closest("#sixty")){clearTimeout(_pk);_pk=setTimeout(packSixty,120);}},true);
 function renderSixty(){
   const FLUFF=/\b(time to (buy|sell)|prediction:|investment in [\w .&-]+ (made )?today|worth this much|if you invested|could make you|here'?s what i think|what i think it'?s worth|could (rise|soar|jump|surge|double) \d|beat the s&p|is it a buy|should you buy|stocks? to buy|millionaire|(\d+|three|two|five) reasons why|playoffs?|touchdown|quarterback|head coach|tupelo|varsity|defen[cs]e (led|held)|season opener)\b/i;
