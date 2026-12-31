@@ -443,7 +443,7 @@ async function llmOne(p, prompt, maxTokens) {
   }
   const C = {
     gemini: { url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", key: process.env.GEMINI_API_KEY, models: [process.env.GEMINI_MODEL, "gemini-flash-latest", "gemini-flash-lite-latest"] },
-    groq: { url: "https://api.groq.com/openai/v1/chat/completions", key: process.env.GROQ_API_KEY, models: [process.env.GROQ_MODEL, "openai/gpt-oss-120b", "llama-3.3-70b-versatile"] },
+    groq: { url: "https://api.groq.com/openai/v1/chat/completions", key: process.env.GROQ_API_KEY, models: [process.env.GROQ_MODEL, "openai/gpt-oss-120b", "openai/gpt-oss-20b", "moonshotai/kimi-k2-instruct", "qwen/qwen3-32b"] },
     openai: { url: "https://api.openai.com/v1/chat/completions", key: process.env.OPENAI_API_KEY, models: [process.env.OPENAI_MODEL] }
   }[p];
   let last = "";

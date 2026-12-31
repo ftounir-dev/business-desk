@@ -91,21 +91,26 @@ async function llm(prompt, maxTokens) {
   }
   // Gemini first, then Groq (when its key is set) if Gemini is out of quota
   const CS = [process.env.GEMINI_API_KEY && { url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", key: process.env.GEMINI_API_KEY, models: [process.env.GEMINI_MODEL, "gemini-flash-latest", "gemini-flash-lite-latest"] },
-    process.env.GROQ_API_KEY && { url: "https://api.groq.com/openai/v1/chat/completions", key: process.env.GROQ_API_KEY, models: [process.env.GROQ_MODEL, "openai/gpt-oss-120b", "llama-3.3-70b-versatile"] }].filter(Boolean);
+    process.env.GROQ_API_KEY && { url: "https://api.groq.com/openai/v1/chat/completions", key: process.env.GROQ_API_KEY, models: [process.env.GROQ_MODEL, "openai/gpt-oss-120b", "openai/gpt-oss-20b", "moonshotai/kimi-k2-instruct", "qwen/qwen3-32b"] }].filter(Boolean);
   if (!CS.length) throw new Error("no AI key");
   let last = "";
   for (let round = 0; round < 3; round++) for (const C of CS) for (const model of C.models.filter(Boolean)) {
     if (left() < 25e3) throw new Error("time budget used up");
+    if (DEAD.has(model)) continue;   // a model that does not exist, or is out of quota for the day, is not asked again in this run
     try {
       const r = await fetch(C.url, { method: "POST", signal: AbortSignal.timeout(Math.min(150e3, left())), headers: { authorization: "Bearer " + C.key, "content-type": "application/json" },
         body: JSON.stringify({ model, max_tokens: maxTokens, messages: [{ role: "user", content: prompt }], ...(C.models[1] === "gemini-flash-latest" ? { reasoning_effort: "low" } : {}) }) });
       if (r.ok) { const t = (await r.json()).choices?.[0]?.message?.content || ""; if (t) return t; }
+      const body = r.ok ? "" : await r.text().catch(() => "");
       last = model + " " + r.status;
+      if (r.status === 404 || r.status === 400 && /does not exist|not found|decommission/i.test(body) || r.status === 429 && /quota|per day|RPD|TPD/i.test(body)) { DEAD.add(model); log(`ai: ${model} skipped for this run (${r.status}${/quota|per day/i.test(body) ? ", daily quota" : ""})`); continue; }
+      if (r.status === 429) { const m = body.match(/try again in ([\d.]+)(m?s)/i), ra = +r.headers.get("retry-after"); const w = Math.min(30e3, ra ? ra * 1e3 : m ? +m[1] * (m[2] === "ms" ? 1 : 1e3) : 8e3); await new Promise(res => setTimeout(res, w)); }
     } catch (e) { last = model + " " + e.message; }
     await new Promise(res => setTimeout(res, 4000 * (round + 1)));
   }
   throw new Error(last);
 }
+const DEAD = new Set();
 // JSON that may be cut short: keep every complete "<id>": {...} entry
 function loose(t) {
   const s = t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1);
