@@ -1,9 +1,9 @@
 {
- "at": "2026-12-31T10:48:40.255Z",
+ "at": "2026-12-31T11:44:11.337Z",
  "ok": true,
  "counts": {
   "high": 0,
-  "medium": 4,
+  "medium": 2,
   "low": 0
  },
  "issues": [
@@ -18,30 +18,12 @@
   },
   {
    "sev": "medium",
-   "where": "news:markets",
-   "what": "only 2 stories in the last 48 h",
-   "fix": "widen the section's queries in config.json",
-   "level": "medium",
-   "key": "news:markets",
-   "text": "only 2 stories in the last 48 h"
-  },
-  {
-   "sev": "medium",
    "where": "news:tech",
    "what": "only 2 stories in the last 48 h",
    "fix": "widen the section's queries in config.json",
    "level": "medium",
    "key": "news:tech",
    "text": "only 2 stories in the last 48 h"
-  },
-  {
-   "sev": "medium",
-   "where": "news:freight",
-   "what": "only 2 stories in the last 96 h",
-   "fix": "widen the section's queries in config.json",
-   "level": "medium",
-   "key": "news:freight",
-   "text": "only 2 stories in the last 96 h"
   }
  ]
 }

@@ -1,6 +1,72 @@
 {
  "runs": [
   {
+   "at": "2026-12-31T11:43:26.905Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "silver",
+     "rule": "not verified: only FXEmpire (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "A weak 7-year Treasury auction signaled lower investor appetite for fixed-income assets, spilling over into broader precious metals weakness."
+    },
+    {
+     "id": "silver",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Fed hawkish tilt and tightening expectations strengthened the U.S. dollar and increased yields, raising the opportunity cost of holding silver."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.5% and MEG futures +3.6% in China, adding about 338 RMB to the raw-material cost of a tonne of PET (+5.0%)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent rose 3.7% to $87.43 and WTI 3.8% on 31 December after The New York Times reported Trump is weighing fresh strikes on Iran; Houthi strikes on Saudi Arabia and Hormuz disruption added to the premium."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.5% and MEG futures +3.6% in China, adding about 338 RMB to the raw-material cost of a tonne of PET (+5.0%)."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned for now; US crude stocks rose 828,000 barrels and the dollar held near a 21-month high."
+    },
+    {
+     "id": "px_cn",
+     "rule": "sources are older than the move (over 100 days)",
+     "action": "moved to background",
+     "text": "Large-scale Chinese paraxylene capacities and integration expand domestic output."
+    },
+    {
+     "id": "px_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: -7.8% is inside this market's usual range of about ±16.1% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "ojuice",
+     "rule": "not verified: only Howl.Link (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Futures under pressure as soft commodities faced broad selling."
+    },
+    {
+     "id": "ojuice",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: -3.8% is inside this market's usual range of about ±9.1% over this period, so no specific event is needed to explain it."
+    }
+   ]
+  },
+  {
    "at": "2026-12-31T10:48:25.230Z",
    "mode": "rules",
    "findings": [
@@ -4843,66 +4909,6 @@
      "rule": "background not verified",
      "action": "removed",
      "text": "High cocoa costs continue to squeeze chocolate makers' profit margins and push up retail prices for shoppers ahead of Valentine's Day."
-    }
-   ]
-  },
-  {
-   "at": "2026-12-26T17:51:39.060Z",
-   "mode": "rules+ai",
-   "findings": [
-    {
-     "id": "sunoil",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Argentina has increasingly replaced the Black Sea as a top supplier to key importing nations like India."
-    },
-    {
-     "id": "soyoil",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Soybean oil prices increasingly track crude oil energy markets rather than traditional grain fundamentals."
-    },
-    {
-     "id": "cocoa",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Chocolate makers report profits below forecasts due to pricey cocoa, leading to soaring retail prices for shoppers."
-    },
-    {
-     "id": "brent",
-     "rule": "AI reviewer: A reduced surplus forecast still represents a supply surplus, pushing prices down.",
-     "action": "relabelled up -> down",
-     "text": "The IEA cut its 2027 oil surplus forecast to 2.5 million barrels a day from 3.8 million, lowering expected supply by 1.3 million barrels a day, mainly in Saudi Arabia and Russia."
-    },
-    {
-     "id": "wti",
-     "rule": "AI reviewer: A projected surplus still increases supply, pushing prices down.",
-     "action": "relabelled up -> down",
-     "text": "The IEA cut its 2027 oil surplus forecast to 2.5 million barrels a day from 3.8 million, lowering expected supply by 1.3 million barrels a day, mainly in Saudi Arabia and Russia."
-    },
-    {
-     "id": "brent",
-     "rule": "wrong direction: less supply pushes the price up",
-     "action": "relabelled down -> up",
-     "text": "The IEA cut its 2027 oil surplus forecast to 2.5 million barrels a day from 3.8 million, lowering expected supply by 1.3 million barrels a day, mainly in Saudi Arabia and Russia."
-    },
-    {
-     "id": "brent",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Middle East producers kept shipping crude even as tankers were hit near Hormuz, and Gulf exports rose in late November; Brent lost just under 19% in November after peaking above $110 in October."
-    },
-    {
-     "id": "wti",
-     "rule": "wrong direction: less supply pushes the price up",
-     "action": "relabelled down -> up",
-     "text": "The IEA cut its 2027 oil surplus forecast to 2.5 million barrels a day from 3.8 million, lowering expected supply by 1.3 million barrels a day, mainly in Saudi Arabia and Russia."
-    },
-    {
-     "id": "wti",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Middle East producers kept shipping crude even as tankers were hit near Hormuz, and Gulf exports rose in late November; WTI lost just shy of 21% in November after peaking above $110 in October."
     }
    ]
   }
