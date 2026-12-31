@@ -1,9 +1,33 @@
 {
  "runs": [
   {
-   "at": "2026-12-31T15:16:49.964Z",
+   "at": "2026-12-31T15:36:13.033Z",
    "mode": "rules",
    "findings": [
+    {
+     "id": "usdxaf",
+     "rule": "correlation explanation rested on an unverified source",
+     "action": "replaced by the computed figures",
+     "text": "Over 90 days it moves closely with EUR/USD (-1)."
+    },
+    {
+     "id": "usdxaf",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "The Fed raised its rate by 0.25 point to 4.00–4.25% on 9 December (vote 12-0) and signalled more hikes in 2027; the dollar index reached 106.62 on 16 December, a 21-month high."
+    },
+    {
+     "id": "gold",
+     "rule": "correlation explanation rested on an unverified source",
+     "action": "replaced by the computed figures",
+     "text": "Over 90 days it moves largely independently of EUR/USD (0.05), closely with Silver (0.89)."
+    },
+    {
+     "id": "gold",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "The Fed raised rates to 4.00–4.25% on 9 December; core PCE inflation reached 3.4% in November, its highest since November 2023, and markets price an 85% chance of another hike in January."
+    },
     {
      "id": "pet_cn",
      "rule": "feedstock cost change measured from PTA and MEG futures",
@@ -29,16 +53,28 @@
      "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned for now; US crude stocks rose 828,000 barrels and the dollar held near a 21-month high."
     },
     {
-     "id": "ojuice",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Soft commodity markets look toward 2027 fundamentals, monitoring supply recovery after historic weather-driven deficits in previous seasons."
+     "id": "pet_eu",
+     "rule": "the analyst view only says there is no trigger",
+     "action": "not used",
+     "text": "No clear news trigger in the sources."
     },
     {
      "id": "ojuice",
      "rule": "move inside the usual range",
      "action": "explained as a normal fluctuation",
-     "text": "A normal fluctuation: -5.8% is inside this market's usual range of about ±9.1% over this period, so no specific event is needed to explain it."
+     "text": "A normal fluctuation: -12.8% is inside this market's usual range of about ±32.3% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "natgas",
+     "rule": "correlation explanation rested on an unverified source",
+     "action": "replaced by the computed figures",
+     "text": "Over 90 days it moves largely independently of Brent (-0.02)."
+    },
+    {
+     "id": "natgas",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Forecasts turned warmer: LSEG's two-week heating-degree-day forecast fell from 396 to 347 on 28 December and to 342 on 29 December, and the US weather service sees well-above-normal temperatures through mid-January."
     }
    ]
   },
