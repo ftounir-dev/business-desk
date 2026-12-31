@@ -4774,7 +4774,7 @@ function noCompany(b){const ar=/[\u0600-\u06ff]/,fr=/[éèàùâêîôûç]|\b(l
       .replace(/(لـ|ل)\s*ITE(?: Congo)?/g,"للشركات التي تستخدمه").replace(/\bITE(?: Congo)?\b/g,co).replace(/^businesses/,"Businesses").replace(/([.!?]\s+)businesses/g,"$1Businesses");};
   const walk=(o,k)=>{if(Array.isArray(o))return o.map(v=>walk(v,k));if(o&&typeof o==="object"){for(const kk in o){if(kk==="title"&&o.url||kk==="url"||kk==="source")continue;o[kk]=walk(o[kk],kk);}return o;}return fix(o);};
   try{walk(b);}catch(e){}return b;}
-function fixB(b){noCompany(b);try{const all=[];(function w(x){if(!x||typeof x!=="object")return;if(Array.isArray(x)){x.forEach(w);return;}if(x.id&&"value" in x)all.push(x);else for(const k in x)w(x[k]);})(b.markets||b);
+function fixB(b){noCompany(b);try{const GONE=["freight"],keep=x=>!x||!GONE.includes(x.cat);if(Array.isArray(b.news))b.news=b.news.filter(keep);if(Array.isArray(b.categories))b.categories=b.categories.filter(c=>!GONE.includes(c.id));if(b.summary)for(const k in b.summary)if(Array.isArray(b.summary[k]))b.summary[k]=b.summary[k].filter(keep);}catch(e){}try{const all=[];(function w(x){if(!x||typeof x!=="object")return;if(Array.isArray(x)){x.forEach(w);return;}if(x.id&&"value" in x)all.push(x);else for(const k in x)w(x[k]);})(b.markets||b);
   const eu=all.find(m=>m.id==="eurusd"),PEG=655.957;if(!eu||!(eu.long||[]).length)return;
   all.filter(m=>m.id==="usdxaf"&&(!(m.long||[]).length||m.long.length<eu.long.length*.8)).forEach(m=>{m.long=eu.long.map(([d,v])=>[d,+(PEG/v).toFixed(3)]);
     const ago=n=>{const t=Date.now()-n*864e5,p=m.long.filter(q=>+new Date(q[0])<=t).pop();return p?(m.value/p[1]-1)*100:null;};
