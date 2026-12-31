@@ -2579,7 +2579,7 @@ html.nrd-open{overflow:hidden}
 .rn-foot span:first-child::before{content:"";display:inline-block;width:8px;height:8px;background:#7a1f2b;margin-inline-end:6px;vertical-align:0}
 .rn-2c>div:first-child{padding-inline-end:4px}
 .rn-ot td:first-child b{font-family:Arial,Helvetica,sans-serif;font-size:.95em}
-.mkw{display:none}
+.mkw,.mkw-top{display:none}
 @media (min-width:1100px){
   #mk>.mgroup:not(.mk-quotes){display:none!important}
   .mkw{display:block;margin:6px 0 22px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
@@ -2606,7 +2606,7 @@ html.nrd-open{overflow:hidden}
   .mkv-p{border-inline-start:1px solid var(--line);box-shadow:-18px 0 40px -20px rgba(0,0,0,.35)}
   html.mkv-lock{overflow:auto!important}html.mkv-lock body{overflow:auto!important}
   html.mkv-lock #v-markets{padding-inline-end:min(48vw,700px)}
-  html.mkv-lock .mkw-t :is(td,th):is(:nth-child(4),:nth-child(6),:nth-child(7),.wx,:nth-child(10),:nth-child(11)){display:none}
+  html.mkv-lock .mkw-t :is(td,th):is(:nth-child(4),:nth-child(6),:nth-child(8),.wx,:nth-child(10),:nth-child(11)){display:none}
   html.mkv-lock .mkw-t tr.gh th{display:table-cell!important}
   .mkw{overflow-x:auto}
 }
@@ -2754,6 +2754,36 @@ html.nrd-open{overflow:hidden}
 .vid:not(.open) .vid-mini small,#v-today>#vid:not(.open) .vid-mini small,.vid:not(.open) .vm-d{color:var(--muted)!important}
 /* the price strip follows the same rule as the markets table: green up, red down */
 .tk .tku{color:color-mix(in srgb,#2f9e68 78%,var(--text))}.tk .tkd{color:color-mix(in srgb,#d1603d 82%,var(--text))}.tk .tkf{color:var(--muted)}
+/* web markets: the month's cost moves on top, a USD/XAF switch, sortable columns, a wide detail */
+@media (min-width:1100px){
+  .mkw-top{display:flex;align-items:stretch;gap:14px;margin:4px 0 14px}
+  .mkw-band{flex:1;display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;min-width:0}
+  .mkw-bh{flex:0 0 100%;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .mkw-bi{flex:1 1 210px;display:flex;flex-direction:column;gap:3px;text-align:start;padding:10px 14px;border:1px solid var(--line);border-inline-start:4px solid var(--c);border-radius:12px;background:var(--surface);color:var(--text);cursor:pointer;font:inherit}
+  .mkw-bi.pr{--c:#d1603d}.mkw-bi.rl{--c:#2f9e68}
+  .mkw-bi:hover{background:color-mix(in srgb,var(--text) 4%,var(--surface))}
+  .mkw-bn{font-weight:700;font-size:.95rem}.mkw-bn em{font-style:normal;font-family:var(--mono);font-size:.85rem;margin-inline-start:6px}
+  .mkw-bn em.up{color:color-mix(in srgb,#2f9e68 78%,var(--text))}.mkw-bn em.dn{color:color-mix(in srgb,#d1603d 82%,var(--text))}
+  .mkw-bt{font-size:.8rem;color:var(--muted)}
+  .mkw-bq{font-size:.9rem;color:var(--muted);padding:8px 0}
+  .mkw-sw{align-self:flex-end;display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface)}
+  .mkw-sw button{border:0;background:none;color:var(--muted);font:inherit;font-size:.78rem;font-weight:800;padding:6px 14px;border-radius:999px;cursor:pointer}
+  .mkw-sw button.on{background:#d9a441;color:#1b1406}
+  .mkw-t thead th.so{cursor:pointer;user-select:none}.mkw-t thead th.so:hover,.mkw-t thead th.so.on{color:var(--text)}
+  .mkw-t thead th.so:focus-visible{outline:2px solid #d9a441;outline-offset:-2px}
+}
+@media (min-width:1100px){html.mkv-lock .mkw-top{display:none!important}.mkv .mkv-p{left:0!important;width:auto!important}}
+@media (min-width:1800px){
+  .mkv{width:min(58vw,1100px)!important}
+  html.mkv-lock #v-markets{padding-inline-end:min(58vw,1100px)!important}
+  .mkv-in .xpl{display:grid!important;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)!important;grid-template-areas:none!important;grid-template-rows:none!important;column-gap:24px;align-items:start;grid-auto-flow:row dense}
+  .mkv-in .xpl>*{min-width:0;grid-area:auto!important}
+  .mkv-in .xpl>.aix-b{grid-row:1!important;order:-1}
+  .mkv-in .xpl>.xpl-n{grid-row:auto!important}
+  .mkv-in .xpl>.aix-b,.mkv-in .xpl>.xpl-n{grid-column:1 / -1!important}
+  .mkv-in .xpl>.xw{grid-column:1!important;grid-row:2 / span 6!important}
+  .mkv-in .xpl>:not(.xw):not(.aix-b):not(.xpl-n){grid-column:2!important}
+}
 </style>
 </head>
 <body>
@@ -4196,22 +4226,49 @@ function mkEditor(){
   requestAnimationFrame(()=>{v.classList.add("on");document.documentElement.classList.add("mked-open");});
 }
 // Web (laptop/desktop): Markets as a dense watchlist table, one section per group, the detail docked on the right
+const MK_KEY=["sunoil","palmoil","sugar","pet_cn","brent","usdxaf"];   // our key costs: first on the web table
 function mkWebTable(rows){
   const L=(e,f,a)=>lang==="ar"?a:lang==="fr"?f:e;
+  let X=false;try{X=localStorage.getItem("mkwx")==="1";}catch(e){}
+  const S=window.__mkwS||null;   // {c: column, d: 1|-1}
+  const fxm=rows.find(m=>m.id==="usdxaf"),FX=fxm&&isFinite(fxm.value)?fxm.value:null,fh=(fxm&&fxm.hist)||{};
+  const inX=m=>X&&FX&&!m.static&&/^USD\//.test(m.unit||"");   // a dollar price shown in francs CFA
+  const fxCh=k=>k==="d"?fxm&&fxm.change_pct:fh[k];
+  const xp=(v,k)=>{const f=fxCh(k);return isFinite(v)&&isFinite(f)?((1+v/100)*(1+f/100)-1)*100:NaN;};   // the move in XAF = the move in USD and the move of the dollar together
+  const val=(m,k)=>{const h=m.hist||{};const v=k==="d"?(m.static?m.mchg:m.change_pct):h[k];return inX(m)&&k?xp(v,k):v;};
   // one rule for every number in the table: green = went up, red = went down, grey = flat. What it means for our costs is in the "For us" column.
   const dirC=v=>!isFinite(v)||Math.abs(v)<.05?"fl":v>0?"up":"dn";
   const pcs=(v,dp)=>`${v>0?"+":v<0?"−":""}${Math.abs(v).toFixed(dp)}%`;
-  const pc=(v,m,dp=1)=>{if(!isFinite(v))return`<td class="n mu">—</td>`;return`<td class="n ${dirC(v)}">${pcs(v,dp)}</td>`;};
-  const sp=m=>{const S=(m.long&&m.long.length>5?m.long:(m.series||[])).filter(q=>isFinite(q[1])).slice(-66);if(S.length<4)return"";const ys=S.map(q=>q[1]),lo=Math.min(...ys),hi=Math.max(...ys),r=(hi-lo)||1,W=120,H=30;
+  const pc=(v,dp=1,cl="")=>{if(!isFinite(v))return`<td class="n mu ${cl}">—</td>`;return`<td class="n ${dirC(v)} ${cl}">${pcs(v,dp)}</td>`;};
+  const sp=m=>{const S2=(m.long&&m.long.length>5?m.long:(m.series||[])).filter(q=>isFinite(q[1])).slice(-66);if(S2.length<4)return"";const ys=S2.map(q=>q[1]),lo=Math.min(...ys),hi=Math.max(...ys),r=(hi-lo)||1,W=120,H=30;
     const ch=ys[ys.length-1]/ys[0]-1,col=Math.abs(ch)<.0005?"var(--muted)":ch>0?"#2f9e68":"#d1603d";
-    return`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><path d="${S.map((q,i)=>`${i?"L":"M"}${(i*W/(S.length-1)).toFixed(1)} ${(2+(hi-q[1])*(H-4)/r).toFixed(1)}`).join(" ")}" fill="none" stroke="${col}" stroke-width="1.6" stroke-linejoin="round"/></svg>`;};
+    return`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><path d="${S2.map((q,i)=>`${i?"L":"M"}${(i*W/(S2.length-1)).toFixed(1)} ${(2+(hi-q[1])*(H-4)/r).toFixed(1)}`).join(" ")}" fill="none" stroke="${col}" stroke-width="1.6" stroke-linejoin="round"/></svg>`;};
   const imp=m=>{const v=m.hist&&isFinite(m.hist.m1)?m.hist.m1:m.change_pct;if(!m.cost||!isFinite(v)||Math.abs(v)<.3)return`<td class="im"></td>`;const up=Math.sign(v)*m.cost>0;return`<td class="im"><span class="${up?"pr":"rl"}">${up?L("Cost ↑","Coût ↑","تكلفة ↑"):L("Cost ↓","Coût ↓","تكلفة ↓")}</span></td>`;};
-  const body=GROUPS.map(g=>{const list=mkSort(rows.filter(m=>(m.group||"commod")===g&&mkShown(m)));if(!list.length)return"";
-    return`<tbody><tr class="gh"><th colspan="12"><span>${MK_IC[g]||"•"}</span>${t("g_"+g)}</th></tr>${list.map(m=>{const k=m.key||m.id,h=m.hist||{},st=m.static;
-      return`<tr data-m="${esc(k)}" class="${open===k?"on":""}" tabindex="0"><td class="nm"><b>${esc(mkName(m))}</b><small>${esc(m.unit||"")}${m.period?" · "+esc(m.period):""}</small></td>
-        <td class="n px">${fmt(m.value,m.dp)}</td>${st?pc(m.mchg,m,2)+`<td class="n mu">—</td><td class="n mu">—</td><td class="n mu">—</td><td class="n mu">—</td>`:pc(m.change_pct,m,2)+pc(h.w1,m)+pc(h.m1,m)+pc(h.m3,m)+pc(h.y1,m)}
-        <td class="n wx">${st?"—":(isFinite(h.m6)?`<span class="${dirC(h.m6)}">${pcs(h.m6,1)}</span>`:"—")}</td><td class="wx rg">${!st&&isFinite(h.lo52)&&isFinite(h.hi52)&&h.hi52>h.lo52?`<div class="rg-b"><i style="left:${Math.max(0,Math.min(100,(m.value-h.lo52)/(h.hi52-h.lo52)*100)).toFixed(1)}%"></i></div><div class="rg-l"><span>${fmt(h.lo52,m.dp)}</span><span>${fmt(h.hi52,m.dp)}</span></div>`:""}</td><td class="sp">${sp(m)}</td>${imp(m)}<td class="ar">›</td></tr>`;}).join("")}</tbody>`;}).join("");
-  return`<div class="mkw"><table class="mkw-t"><thead><tr><th>${L("Market","Marché","السوق")}</th><th class="n">${L("Last","Dernier","آخر")}</th><th class="n">${L("Day","Jour","يوم")}</th><th class="n">1W</th><th class="n">1M</th><th class="n">3M</th><th class="n">1Y</th><th class="n wx">6M</th><th class="wx">${L("52-week range","Fourchette 52 sem.","نطاق 52 أسبوعاً")}</th><th>${L("3 months","3 mois","3 أشهر")}</th><th>${L("For us","Pour nous","بالنسبة لنا")}</th><th></th></tr></thead>${body}</table></div>`;
+  const srt=list=>{if(!S)return list;return[...list].sort((a,b)=>{const x=val(a,S.c),y=val(b,S.c);if(!isFinite(x))return 1;if(!isFinite(y))return -1;return S.d*(x-y);});};
+  const KN={pet_cn:L("PET resin (China)","Résine PET (Chine)","راتنج PET (الصين)")};   // in the key-costs group a name must stand on its own
+  const row=(m,kg)=>{const k=m.key||m.id,h=m.hist||{},st=m.static,cx=inX(m);
+    const last=cx?fmt(m.value*FX,0):fmt(m.value,m.dp),unit=cx?(m.unit||"").replace(/^USD/,"XAF"):(m.unit||"");
+    return`<tr data-m="${esc(k)}" class="${open===k?"on":""}" tabindex="0"><td class="nm"><b>${esc(kg&&KN[m.id]||mkName(m))}</b><small>${esc(unit)}${m.period?" · "+esc(m.period):""}</small></td>
+      <td class="n px">${last}</td>${st?pc(m.mchg,2)+`<td class="n mu">—</td><td class="n mu">—</td><td class="n mu">—</td><td class="n mu wx">—</td><td class="n mu">—</td>`:pc(val(m,"d"),2)+pc(val(m,"w1"))+pc(val(m,"m1"))+pc(val(m,"m3"))+pc(val(m,"m6"),1,"wx")+pc(val(m,"y1"))}
+      <td class="wx rg">${!st&&isFinite(h.lo52)&&isFinite(h.hi52)&&h.hi52>h.lo52?`<div class="rg-b"><i style="left:${Math.max(0,Math.min(100,(m.value-h.lo52)/(h.hi52-h.lo52)*100)).toFixed(1)}%"></i></div><div class="rg-l"><span>${fmt(h.lo52,m.dp)}</span><span>${fmt(h.hi52,m.dp)}</span></div>`:""}</td><td class="sp">${sp(m)}</td>${imp(m)}<td class="ar">›</td></tr>`;};
+  const shown=rows.filter(m=>mkShown(m)),hid=store.get("mk_hide",[]),key=MK_KEY.map(id=>rows.find(m=>m.id===id&&!hid.includes(mkKey(m)))).filter(Boolean);   // key costs show unless hidden on purpose
+  const grp=(label,ic,list,kg)=>list.length?`<tbody><tr class="gh"><th colspan="12"><span>${ic}</span>${label}</th></tr>${srt(list).map(m=>row(m,kg)).join("")}</tbody>`:"";
+  const body=grp(L("Our key costs","Nos coûts clés","تكاليفنا الرئيسية"),"◆",key,true)+GROUPS.map(g=>grp(t("g_"+g),MK_IC[g]||"•",mkSort(shown.filter(m=>(m.group||"commod")===g&&!MK_KEY.includes(m.id))))).join("");
+  // the band: the moves of this month that change our costs, said in one line each
+  const mv=rows.filter(m=>m.cost&&!m.static&&m.hist&&isFinite(m.hist.m1)&&Math.abs(m.hist.m1)>=3).sort((a,b)=>Math.abs(b.hist.m1)-Math.abs(a.hist.m1)).slice(0,4);
+  const band=`<div class="mkw-band"><b class="mkw-bh">${L("This month, for us","Ce mois-ci, pour nous","هذا الشهر، بالنسبة لنا")}</b>${mv.length?mv.map(m=>{const v=m.hist.m1,up=Math.sign(v)*m.cost>0;
+      const px=m.id==="usdxaf"?`1 USD = ${fmt(m.value,1)} XAF`:FX&&/^USD\//.test(m.unit||"")?`${fmt(m.value*FX,0)} ${(m.unit||"").replace(/^USD/,"XAF").replace(/ · .*/,"")}`:`${fmt(m.value,m.dp)} ${esc(m.unit||"")}`;
+      return`<button type="button" class="mkw-bi ${up?"pr":"rl"}" data-m="${esc(m.key||m.id)}"><span class="mkw-bn">${esc(KN[m.id]||mkName(m))} <em class="${v>0?"up":"dn"}">${pcs(v,1)}</em></span><span class="mkw-bt">${up?L("costs up","coûts en hausse","التكاليف ترتفع"):L("costs down","coûts en baisse","التكاليف تنخفض")} · ${px}</span></button>`;}).join("")
+    :`<span class="mkw-bq">${L("No cost moved more than 3% this month.","Aucun coût n'a bougé de plus de 3 % ce mois-ci.","لم تتحرك أي تكلفة بأكثر من 3% هذا الشهر.")}</span>`}</div>`;
+  const th=(c,lbl,cl="")=>`<th class="n so ${cl}${S&&S.c===c?" on":""}" data-sort="${c}" tabindex="0" aria-sort="${S&&S.c===c?(S.d<0?"descending":"ascending"):"none"}">${lbl}${S&&S.c===c?(S.d<0?" ▼":" ▲"):""}</th>`;
+  const usd=X?" (USD)":"";
+  const sw=`<div class="mkw-sw" role="group" aria-label="${L("Currency","Devise","العملة")}"><button type="button" data-x="0" class="${X?"":"on"}">USD</button><button type="button" data-x="1" class="${X?"on":""}">XAF</button></div>`;
+  return`<div class="mkw-top">${band}${sw}</div><div class="mkw"><table class="mkw-t"><thead><tr><th>${L("Market","Marché","السوق")}</th><th class="n">${L("Last","Dernier","آخر")}</th>${th("d",L("Day","Jour","يوم"))}${th("w1","1W")}${th("m1","1M")}${th("m3","3M")}${th("m6","6M","wx")}${th("y1","1Y")}<th class="wx">${L("52-week range","Fourchette 52 sem.","نطاق 52 أسبوعاً")}${usd}</th><th>${L("3 months","3 mois","3 أشهر")}${usd}</th><th>${L("For us","Pour nous","بالنسبة لنا")}</th><th></th></tr></thead>${body}</table></div>`;
+}
+function bindWebTable(){
+  document.querySelectorAll(".mkw-t th[data-sort]").forEach(h=>{const go=()=>{const c=h.dataset.sort,S=window.__mkwS;window.__mkwS=!S||S.c!==c?{c,d:-1}:S.d<0?{c,d:1}:null;renderMarkets();};h.onclick=go;h.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}};});
+  document.querySelectorAll(".mkw-sw [data-x]").forEach(b=>b.onclick=()=>{try{localStorage.setItem("mkwx",b.dataset.x);}catch(e){}renderMarkets();});
+  document.querySelectorAll(".mkw-band [data-m]").forEach(b=>b.onclick=()=>{open=b.dataset.m;window.__mkDir=0;renderMarkets();});
 }
 function renderMarkets(){
   const st=(B.static_rates||[]).map(r=>({...r,...((lang!=="en"&&r.i18n&&r.i18n[lang])||{}),key:"ref:"+r.id,dp:r.dp??2,cost:0,mchg:r.change_pct,change_pct:0,static:true}));
@@ -4231,6 +4288,7 @@ function renderMarkets(){
     if(false)$("#mk").insertAdjacentHTML("afterbegin",`<div class="mk-jump" id="mk-jump">${G2.map(g=>{const l=rows.filter(m=>(m.group||"commod")===g&&!m.static&&isFinite(m.change_pct));const av=l.length?l.reduce((a,m)=>a+m.change_pct,0)/l.length:0;return`<button type="button" data-jump="${g}" class="${av>0.05?"up":av<-0.05?"dn":"fl"}"><span>${MK_IC[g]||"•"}</span>${t("g_"+g)}</button>`;}).join("")}</div>`); }
   $("#mk").insertAdjacentHTML("beforeend",quotesHTML());
   { const ed=document.querySelector("#mk .mk-key"); if(ed) ed.insertAdjacentHTML("afterend",mkWebTable(rows)); }
+  bindWebTable();
   document.querySelectorAll("#mk [data-m]").forEach(b=>b.onclick=()=>{open=b.dataset.m;window.__mkDir=0;renderMarkets();});
   // web table: Enter opens a row, the up and down arrows move between rows
   document.querySelectorAll(".mkw-t tr[data-m]").forEach((tr,i,all)=>tr.onkeydown=e=>{if(e.key==="Enter"){tr.click();}else if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();const n=all[i+(e.key==="ArrowDown"?1:-1)];if(n)n.focus();}});
