@@ -63,11 +63,18 @@ async function price0(m) {
       // Trading Economics gives today's price; when its history is short, take the year of daily closes from Yahoo (same contract),
       // scaled to today's price, so the chart has 1M, 3M, 6M and 1Y like the other markets
       if (m.ticker && !(q.long && q.long.length > 120)) { try {
-        const j = await get(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(m.ticker)}?range=2y&interval=1d`), res = j?.chart?.result?.[0];
-        const ser = (res?.timestamp || []).map((t, i) => [new Date(t * 1000).toISOString().slice(0, 10), res.indicators?.quote?.[0]?.close?.[i]]).filter(p => typeof p[1] === "number");
+        // Yahoo sometimes answers with a single day: try the other Yahoo host with explicit dates, then Stooq (daily CSV of the same futures)
+        const yser = j => { const res = j?.chart?.result?.[0]; return (res?.timestamp || []).map((t, i) => [new Date(t * 1000).toISOString().slice(0, 10), res.indicators?.quote?.[0]?.close?.[i]]).filter(p => typeof p[1] === "number"); };
+        const p2 = Math.floor(Date.now() / 1000), p1 = p2 - 2 * 366 * 864e2;
+        let ser = [], via = "Yahoo " + m.ticker;
+        for (const u of [`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(m.ticker)}?range=2y&interval=1d`, `https://query2.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(m.ticker)}?period1=${p1}&period2=${p2}&interval=1d`]) {
+          try { ser = yser(await get(u)); } catch {} if (ser.length > 120) break; }
+        if (ser.length <= 120 && m.stooq) { try { const csv = await get(`https://stooq.com/q/d/l/?s=${encodeURIComponent(m.stooq)}&i=d`, "text");
+            const S = String(csv).trim().split("\n").slice(1).map(l => l.split(",")).filter(c => /^\d{4}-\d\d-\d\d$/.test(c[0]) && isFinite(+c[4])).map(c => [c[0], +c[4]]);
+            if (S.length > ser.length) { ser = S.slice(-520); via = "Stooq " + m.stooq; } } catch (e) { log.push(`history ${m.id}: Stooq ${e.message}`); } }
         const k = ser.length ? q.value / ser[ser.length - 1][1] : 0;
-        if (ser.length > 120 && k > .8 && k < 1.25) { const S = ser.map(([d, v]) => [d, +(v * k).toPrecision(6)]); q.long = S.slice(-260); q.hist = { ...histStats(S), ...(q.hist || {}) }; log.push(`history ${m.id}: ${S.length} days from Yahoo ${m.ticker}`); }
-        else log.push(`history ${m.id}: Yahoo ${m.ticker} not used (${ser.length} days, last ${ser.length ? ser[ser.length - 1][1] : "-"} vs ${q.value}, ratio ${k ? k.toFixed(2) : "-"})`);
+        if (ser.length > 120 && k > .8 && k < 1.25) { const S = ser.map(([d, v]) => [d, +(v * k).toPrecision(6)]); q.long = S.slice(-260); q.hist = { ...histStats(S), ...(q.hist || {}) }; log.push(`history ${m.id}: ${S.length} days from ${via}`); }
+        else log.push(`history ${m.id}: ${via} not used (${ser.length} days, last ${ser.length ? ser[ser.length - 1][1] : "-"} vs ${q.value}, ratio ${k ? k.toFixed(2) : "-"})`);
       } catch (e) { log.push(`history ${m.id}: ${e.message}`); } }
       return q; } catch (e) { log.push(`te ${m.id}: ${e.message} (using fallback)`); } }
   if (m.fred) return fredPrice(m);
