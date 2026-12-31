@@ -2581,7 +2581,7 @@ html.nrd-open{overflow:hidden}
 .rn-ot td:first-child b{font-family:Arial,Helvetica,sans-serif;font-size:.95em}
 .mkw{display:none}
 @media (min-width:1100px){
-  #mk>.mgroup:not(.dk-end){display:none!important}
+  #mk>.mgroup:not(.mk-quotes){display:none!important}
   .mkw{display:block;margin:6px 0 22px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
   .mkw-t{width:100%;border-collapse:collapse;font-size:.88rem}
   .mkw-t thead th{position:sticky;top:0;z-index:2;background:var(--surface);text-align:start;font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line)}
@@ -4477,7 +4477,7 @@ function quotesHTML(){
       <input id="qv" type="number" inputmode="decimal" placeholder="${L3("Price USD/t","Prix USD/t","السعر دولار/طن")}">
       <input id="qn" type="text" placeholder="${L3("Supplier · origin · incoterm","Fournisseur · origine · incoterm","المورد · المنشأ · شروط التسليم")}">
       <button class="btn" type="button" id="qsave">${L3("Save","Enregistrer","حفظ")}</button></div>`:"";
-  return`<div class="mgroup"><h3>${L3("My quotes","Mes cotations","عروض الأسعار")}</h3><div class="mlist">${rows||`<p class="empty" style="margin:6px 0">${L3("Add a supplier quote to compare it with the market.","Ajoutez une cotation fournisseur pour la comparer au marché.","أضف عرض سعر من مورد لمقارنته بالسوق.")}</p>`}${form}
+  return`<div class="mgroup mk-quotes"><h3>${L3("My quotes","Mes cotations","عروض الأسعار")}</h3><div class="mlist">${rows||`<p class="empty" style="margin:6px 0">${L3("Add a supplier quote to compare it with the market.","Ajoutez une cotation fournisseur pour la comparer au marché.","أضف عرض سعر من مورد لمقارنته بالسوق.")}</p>`}${form}
     <button class="btn" type="button" id="qadd" style="margin-top:8px">${qForm?L3("Cancel","Annuler","إلغاء"):"+ "+L3("Add a quote","Ajouter une cotation","أضف عرضًا")}</button></div></div>`;
 }
 function bindQuotes(){
