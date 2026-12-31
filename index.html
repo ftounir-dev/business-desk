@@ -2708,6 +2708,8 @@ html.nrd-open{overflow:hidden}
 }
 @media (min-width:1700px){#sixty{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:1100px){#sixty.packed{grid-auto-rows:4px;row-gap:0;align-items:start}#sixty.packed>*{align-self:start}}
+/* air between the briefing cards and the section columns under them */
+@media (min-width:1100px){#sixty>.nd-brief{margin-bottom:34px!important}}
 /* a light rule between the sections, so each one reads as its own block */
 @media (min-width:1100px){#sixty>.nd-sec:not(.nd-brief){border-top:1px solid color-mix(in srgb,var(--text) 38%,transparent)!important;padding-top:16px!important;margin:0 0 22px!important}}
 .rail-x{display:none}
@@ -2789,6 +2791,8 @@ html.nrd-open{overflow:hidden}
   .mkv-in .xpl>.xw{grid-column:1!important;grid-row:2 / span 6!important}
   .mkv-in .xpl>:not(.xw):not(.aix-b):not(.xpl-n){grid-column:2!important}
 }
+/* the 3-month / 52-week range bar in the market detail: a plain track, no cost colours (same rule as the tables) */
+.xm-bar{background:color-mix(in srgb,currentColor 22%,transparent)!important}
 </style>
 </head>
 <body>
@@ -2956,9 +2960,11 @@ function renderTop(){
   const tk=["usdxaf","eurusd","brent","wti","gold","silver"].map(M).filter(m=>m&&mkShown(m));
   const tkHtml=tk.map(m=>{const e=effect(m);return`<span class="tk" data-id="${m.id}"><b>${esc(mkName(m))}</b><span class="v">${fmt(m.value,m.dp)}</span><span class="${m.change_pct>=.05?"tku":m.change_pct<=-.05?"tkd":"tkf"}">${m.change_pct>0?"▲":m.change_pct<0?"▼":"·"}${fmt(Math.abs(m.change_pct),1)}%</span></span>`;}).join("");
   $("#ticker").innerHTML=`<div class="tk-run">${tkHtml}<span class="tk-gap"></span>${tkHtml}<span class="tk-gap"></span></div>`;
-  { // wide screens: repeat the strip until it is long enough to keep scrolling (one copy can be narrower than the window)
-    const tk=$("#ticker"),run=tk&&tk.querySelector(".tk-run");if(run){const one=run.scrollWidth/2;tk._period=one;
-      if(one>0){const need=Math.ceil(tk.clientWidth/one)+2;let html="";for(let i=0;i<need;i++)html+=tkHtml+'<span class="tk-gap"></span>';run.innerHTML=html;}}}
+  { // wide screens: repeat the strip until it is long enough to keep scrolling (one copy can be narrower than the window); again when the window gets wider
+    const fill=()=>{const tk=$("#ticker"),run=tk&&tk.querySelector(".tk-run");if(!run)return;run.innerHTML=tkHtml+'<span class="tk-gap"></span>';const one=run.scrollWidth;tk._period=one;
+      if(one>0){const need=Math.ceil(tk.clientWidth/one)+2;let html="";for(let i=0;i<need;i++)html+=tkHtml+'<span class="tk-gap"></span>';run.innerHTML=html;tk._fillW=tk.clientWidth;}};
+    fill();window.__tkFill=fill;
+    if(!window.__tkRs){window.__tkRs=1;let tt;addEventListener("resize",()=>{clearTimeout(tt);tt=setTimeout(()=>{const tk=$("#ticker");if(tk&&window.__tkFill&&Math.abs(tk.clientWidth-(tk._fillW||0))>40)window.__tkFill();},200);});}}
   tkDrive();
   const bn=$("#banner");bn.className="banner";
   const hits=[];const old=(Date.now()-g)>26*3600e3;
@@ -3013,13 +3019,19 @@ const MUTE={get(){return store.get("mute",{t:[],s:[]});},hid(x){const m=this.get
   add(kind,v){const m=this.get();if(!m[kind].includes(v)){m[kind].push(v);if(m[kind].length>300)m[kind].shift();store.set("mute",m);}}};
 /* web edition: the section columns pack like a newspaper, each section goes under the shortest column, no empty bands */
 const webMQ=matchMedia("(min-width:1100px)");let _pk;
+/* web: Today's briefing is a grid with a 2x2 lead story; when the last row is not full, the last story widens to close it */
+function fillBriefRow(){const row=document.querySelector("#sixty .nd-brief .nd-row");if(!row)return;const it=[...row.children].filter(x=>x.offsetParent!==null);it.forEach(x=>x.style.gridColumn="");
+  if(!webMQ.matches||it.length<2)return;const cols=getComputedStyle(row).gridTemplateColumns.split(" ").filter(Boolean).length;if(cols<2)return;
+  const lead=it[0].matches(".nb:first-child")?Math.min(2,cols):1,cells=lead*lead+(it.length-1),rest=cells%cols;
+  if(rest)it[it.length-1].style.gridColumn="span "+(cols-rest+1);}
 function packSixty(){const g=$("#sixty");if(!g)return;const kids=[...g.children];
   if(window.ResizeObserver&&!g._ro){g._ro=new ResizeObserver(()=>{clearTimeout(_pk);_pk=setTimeout(packSixty,80);});g._ro.observe(g);}
   // hidden (another tab open) or narrow: plain layout, nothing measured; it packs again when shown
   if(!webMQ.matches||!g.offsetParent||!g.clientWidth){kids.forEach(k=>k.style.gridRowEnd="");g.classList.remove("packed");return;}
   const hs=kids.map(k=>{const cs=getComputedStyle(k);return k.getBoundingClientRect().height+parseFloat(cs.marginTop)+parseFloat(cs.marginBottom);});
   if(hs.some((h,i)=>h<2&&kids[i].textContent.trim())){kids.forEach(k=>k.style.gridRowEnd="");g.classList.remove("packed");return;}
-  kids.forEach((k,i)=>k.style.gridRowEnd="span "+Math.max(1,Math.ceil(hs[i]/4)));g.classList.add("packed");
+  fillBriefRow();
+  kids.forEach((k,i)=>k.style.gridRowEnd="span "+Math.max(1,Math.ceil(((k.getBoundingClientRect().height+parseFloat(getComputedStyle(k).marginTop)+parseFloat(getComputedStyle(k).marginBottom))||hs[i])/4)));g.classList.add("packed");
   if(g._ro){g._ro.disconnect();g._ro.observe(g);kids.forEach(k=>g._ro.observe(k));}}
 addEventListener("resize",()=>{clearTimeout(_pk);_pk=setTimeout(packSixty,150);});
 document.addEventListener("load",e=>{if(e.target.tagName==="IMG"&&e.target.closest("#sixty")){clearTimeout(_pk);_pk=setTimeout(packSixty,120);}},true);
