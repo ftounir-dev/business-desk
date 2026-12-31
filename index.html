@@ -913,6 +913,7 @@ footer{color:var(--muted);font-size:.76rem;padding:30px 0 0}
 .hero{background:linear-gradient(135deg,#0d1830,#16305a,#1d2c52,#0f1b33);background-size:300% 300%;animation:heroBg 16s ease infinite}
 @keyframes heroBg{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 .h-orb{position:absolute;border-radius:50%;filter:blur(28px);pointer-events:none;z-index:0!important;opacity:.55}
+:has(>.h-orb){overflow:hidden}   /* the glow stays inside its card (it pushed the page wider on phones) */
 .h-orb.a{width:160px;height:160px;right:-40px;top:-50px;background:#d9a441;opacity:.28;animation:orbA 9s ease-in-out infinite}
 .h-orb.b{width:120px;height:120px;left:30%;bottom:-60px;background:#3b82f6;opacity:.3;animation:orbB 11s ease-in-out infinite}
 @keyframes orbA{50%{transform:translate(-30px,20px) scale(1.15)}}@keyframes orbB{50%{transform:translate(40px,-15px) scale(.9)}}
@@ -4200,14 +4201,14 @@ function mkExplain(m){
   const s3="";
   // 4 · what it means for us
   const link=x&&(x.link||(/indirect|not a direct|indirecte|غير مباشر/i.test(x.means||"")?"indirect":""));
-  const s4=(x&&x.means)||xafCost(m)?`<section class="xsec xs-means">${H(4,L("What it means for businesses using it","Ce que cela signifie pour les entreprises qui l'utilisent","ماذا يعني ذلك للشركات التي تستخدمه"),x.users?L("Used by: ","Utilisé par : ","يستخدمه: ")+esc(x.users):"")}${xafBox(m,L)}${x&&x.means&&!((X.v||0)<5&&xafCost(m))?`<div class="aix-m ${link||""}">${link?`<div class="aix-mh"><span>${link==="direct"?L("Direct input","Intrant direct","مدخل مباشر"):L("Indirect signal","Signal indirect","مؤشر غير مباشر")}</span></div>`:""}<p>${hl(x.means)}</p></div>`:""}</section>`:"";
+  const s4=(x&&x.means&&(X.v||0)>=5)||xafCost(m)?`<section class="xsec xs-means">${H(4,L("What it means for businesses using it","Ce que cela signifie pour les entreprises qui l'utilisent","ماذا يعني ذلك للشركات التي تستخدمه"),x&&x.users&&(X.v||0)>=5?L("Used by: ","Utilisé par : ","يستخدمه: ")+esc(x.users):"")}${xafBox(m,L)}${x&&x.means&&(X.v||0)>=5?`<div class="aix-m ${link||""}">${link?`<div class="aix-mh"><span>${link==="direct"?L("Direct input","Intrant direct","مدخل مباشر"):L("Indirect signal","Signal indirect","مؤشر غير مباشر")}</span></div>`:""}<p>${hl(x.means)}</p></div>`:""}</section>`:"";
   // 5 · what next
   const next=take(".xo",[":scope > h4"]);
   const cone=take(".cc");
   const s5=next||cone?`<section class="xsec xs-next">${H(5,L("What next","Et maintenant","ماذا بعد"))}${cone}${next}</section>`:"";
   // 6 · what to do: the recommendation, then what to watch
   const rec=take(".rec",[".rec-h"]);
-  const wl=[...(o.watch||[]),...((x&&x.watch)||[])].map(String).filter((v,i,a)=>v&&a.findIndex(z=>z.toLowerCase()===v.toLowerCase())===i).slice(0,5);
+  const wl=[...(o.watch||[]),...((x&&(X.v||0)>=5&&x.watch)||[])].map(String).filter((v,i,a)=>v&&a.findIndex(z=>z.toLowerCase()===v.toLowerCase())===i).slice(0,5);
   const s6=rec||wl.length?`<section class="xsec xs-do">${H(6,L("What to do","Que faire","ماذا نفعل"))}${rec}${wl.length?`<div class="xs-sub">${L("Watch for","À surveiller","راقب")}</div><div class="aix-wt">${wl.map(w=>`<div><span>👁</span><p>${esc(w)}</p></div>`).join("")}</div>`:""}</section>`:"";
   // sources: everything used, once
   const src=take(".xw-s");
@@ -4644,7 +4645,7 @@ function rpHtml(m){
   const all=(m.long||[]).filter(p=>p&&isFinite(p[1])),S=all.filter(p=>+new Date(p[0])>=Date.now()-183*864e5),S3=all.filter(p=>+new Date(p[0])>=Date.now()-92*864e5);
   const lo3=S3.length?Math.min(...S3.map(p=>p[1])):null,hi3=S3.length?Math.max(...S3.map(p=>p[1])):null;
   const X1=m.drivers&&m.drivers.explain,x0=X1&&((lang!=="en"&&X1[lang])||X1.en);
-  const x=x0&&noCo(x0);
+  const x=x0&&noCo(x0),xv=((X1||{}).v||0)>=5;   // texts written before the current rules (company named, vague currencies) are not printed
   const pts=noCo(d.points||[]),rc=noCo(o.reco||{}),ctx=noCo(d.context||[]),cd=d.corr_data||[];
   const ax=(a,b,PL,PR,W,Y,n)=>[...Array(n+1).keys()].map(k=>{const v=a+(b-a)*k/n,y=Y(v);return`<line x1="${PL}" x2="${W-PR}" y1="${y}" y2="${y}" stroke="#d9d4cc" stroke-dasharray="${k?"2 3":"0"}"/>`;}).join("");
   const lbl=(a,b,W,PR,Y,n,skip)=>[...Array(n+1).keys()].map(k=>{const v=a+(b-a)*k/n,y=Y(v);return skip&&Math.abs(y-skip)<13?"":`<text x="${W-PR+6}" y="${y+4}" font-size="11.5" fill="#6d6559" font-family="Georgia,serif">${F(v)}</text>`;}).join("");
@@ -4661,7 +4662,7 @@ function rpHtml(m){
   { // the bottom line, first: what it means for us and what to do, in one sentence each (the full detail is in parts 4 and 6)
     const first=t0=>{const z=String(t0||"").match(/^.*?[.!?](\s|$)/);return z?z[0].trim():String(t0||"");};
     const lk=x&&x.link?(x.link==="direct"?L("Direct input","Intrant direct","مدخل مباشر"):L("Indirect signal","Signal indirect","مؤشر غير مباشر")):"";   // for the businesses that use it
-    if((x&&x.means)||rc.procurement)side+=`<div class="rn-rec"><div class="rn-sc">${L("Bottom line","L'essentiel","الخلاصة")}${lk?" · "+lk:""}</div>${x&&x.means?`<p>${esc(first(x.means))}</p>`:""}${rc.procurement?`<p><b>${L("To do.","À faire.","المطلوب.")}</b> ${esc(first(rc.procurement))}</p>`:""}</div>`;}
+    if((x&&x.means&&xv)||rc.procurement)side+=`<div class="rn-rec"><div class="rn-sc">${L("Bottom line","L'essentiel","الخلاصة")}${lk&&xv?" · "+lk:""}</div>${x&&x.means&&xv?`<p>${esc(first(x.means))}</p>`:""}${rc.procurement?`<p><b>${L("To do.","À faire.","المطلوب.")}</b> ${esc(first(rc.procurement))}</p>`:""}</div>`;}
   let main=`<h2 class="rn-h"><b>1</b>${L("What happened","Ce qui s'est passé","ما الذي حدث")}</h2>`;
   const summ=[d.en,x&&x.what?x.what:d.move].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i);
   main+=summ.map((q,k)=>k||lang==="ar"?`<p class="${k?"":"rn-lead"}">${esc(q)}</p>`:`<p class="rn-lead"><span class="rn-dc">${esc(q.charAt(0))}</span>${esc(q.slice(1))}</p>`).join("");
@@ -4696,7 +4697,7 @@ function rpHtml(m){
     else{p1+=pN;pN="";}}
   // ================= PAGE 2 =================  3 what it means · 4 what next | 5 what to do · sources
   let p2=pN;
-  if(x&&x.means)p2+=`<h2 class="rn-h"><b>3</b>${L("What it means for businesses using it","Ce que cela signifie pour les entreprises qui l'utilisent","ماذا يعني ذلك للشركات التي تستخدمه")}${x.users?`<span>${L("used by: ","utilisé par : ","يستخدمه: ")}${esc(x.users)}</span>`:x.link?`<span>${x.link==="direct"?L("direct input","intrant direct","مدخل مباشر"):L("indirect signal","signal indirect","مؤشر غير مباشر")}</span>`:""}</h2>${(c=>c?`<table class="rn-tb rn-sm"><thead><tr><th>${L("Cost in francs CFA","Coût en francs CFA","التكلفة بالفرنك الإفريقي")}</th><th>XAF / ${esc(c.unit)}</th><th>${L("Change","Variation","التغير")}</th><th>${L("of which price (USD)","dont prix (USD)","منها السعر (دولار)")}</th><th>${L("of which dollar","dont dollar","منها الدولار")}</th></tr></thead><tbody><tr><td>${L("Today","Aujourd'hui","اليوم")}</td><td><b>${Math.round(c.now).toLocaleString(loc)}</b></td><td>—</td><td>—</td><td>—</td></tr>${[[L("1 month ago","Il y a 1 mois","قبل شهر"),c.m1],[L("3 months ago","Il y a 3 mois","قبل 3 أشهر"),c.m3]].filter(z=>z[1]).map(([lb,z])=>`<tr><td>${lb}</td><td>${Math.round(z.then).toLocaleString(loc)}</td><td>${pct(z.ch)}</td><td>${pct(z.p)}</td><td>${pct(z.f)}</td></tr>`).join("")}</tbody></table>`:"")(xafCost(m))}${((m.drivers.explain||{}).v||0)<5&&xafCost(m)?"":`<blockquote class="rn-q">${esc(x.means)}</blockquote>`}`;
+  if((x&&x.means&&xv)||xafCost(m))p2+=`<h2 class="rn-h"><b>3</b>${L("What it means for businesses using it","Ce que cela signifie pour les entreprises qui l'utilisent","ماذا يعني ذلك للشركات التي تستخدمه")}${x&&xv&&x.users?`<span>${L("used by: ","utilisé par : ","يستخدمه: ")}${esc(x.users)}</span>`:x&&xv&&x.link?`<span>${x.link==="direct"?L("direct input","intrant direct","مدخل مباشر"):L("indirect signal","signal indirect","مؤشر غير مباشر")}</span>`:""}</h2>${(c=>c?`<table class="rn-tb rn-sm"><thead><tr><th>${L("Cost in francs CFA","Coût en francs CFA","التكلفة بالفرنك الإفريقي")}</th><th>XAF / ${esc(c.unit)}</th><th>${L("Change","Variation","التغير")}</th><th>${L("of which price (USD)","dont prix (USD)","منها السعر (دولار)")}</th><th>${L("of which dollar","dont dollar","منها الدولار")}</th></tr></thead><tbody><tr><td>${L("Today","Aujourd'hui","اليوم")}</td><td><b>${Math.round(c.now).toLocaleString(loc)}</b></td><td>—</td><td>—</td><td>—</td></tr>${[[L("1 month ago","Il y a 1 mois","قبل شهر"),c.m1],[L("3 months ago","Il y a 3 mois","قبل 3 أشهر"),c.m3]].filter(z=>z[1]).map(([lb,z])=>`<tr><td>${lb}</td><td>${Math.round(z.then).toLocaleString(loc)}</td><td>${pct(z.ch)}</td><td>${pct(z.p)}</td><td>${pct(z.f)}</td></tr>`).join("")}</tbody></table>`:"")(xafCost(m))}${((m.drivers.explain||{}).v||0)<5?"":`<blockquote class="rn-q">${esc(x.means)}</blockquote>`}`;
   let colA="",colB="";
   if(o.short||o.medium){const num=v=>parseFloat(String(v||"").replace(/[^\d.]/g,""));
     colA+=`<h2 class="rn-h"><b>4</b>${L("What next","Perspectives","ماذا بعد")}</h2><table class="rn-tb rn-ot"><thead><tr><th>${L("Horizon","Horizon","الأفق")}</th><th>${L("View","Vue","التوقع")}</th><th>${L("Most likely","Probable","الأرجح")}</th><th>${L("Range","Fourchette","النطاق")}</th></tr></thead><tbody>
@@ -4712,7 +4713,7 @@ function rpHtml(m){
         <path d="${line}" fill="none" stroke="#2b2620" stroke-width="1.8"/><line x1="${x0}" x2="${x0}" y1="${PT}" y2="${H-PB}" stroke="#6d6559" stroke-dasharray="1 2"/>
         <text x="${x0-4}" y="${H-5}" font-size="11" text-anchor="end" fill="#6d6559" font-family="Georgia,serif">${L("today","auj.","اليوم")}</text><text x="${x2}" y="${H-5}" font-size="11" text-anchor="end" fill="#6d6559" font-family="Georgia,serif">+3 ${L("mo","mois","أشهر")}</text></svg>
         <div class="rn-src">${L("Shaded: expected range; dashed: most likely path.","Ombré : fourchette attendue ; pointillés : trajectoire probable.","المظلل: النطاق المتوقع؛ المتقطع: المسار الأرجح.")}</div></figure>`;}}
-  const wl=[...(o.watch||[]),...((x&&x.watch)||[])].filter((v,i,a)=>v&&a.findIndex(z=>String(z).toLowerCase()===String(v).toLowerCase())===i).slice(0,5);
+  const wl=[...(o.watch||[]),...((x&&xv&&x.watch)||[])].filter((v,i,a)=>v&&a.findIndex(z=>String(z).toLowerCase()===String(v).toLowerCase())===i).slice(0,5);
   if(rc.procurement||rc.finance||wl.length){colB+=`<h2 class="rn-h"><b>5</b>${L("What to do","Que faire","ماذا نفعل")}</h2>`;
     if(rc.procurement)colB+=`<p><b>${L("Procurement.","Achats.","المشتريات.")}</b> ${esc(rc.procurement)}</p>`;
     if(rc.finance)colB+=`<p><b>${L("Finance.","Finance.","المالية.")}</b> ${esc(rc.finance)}</p>`;

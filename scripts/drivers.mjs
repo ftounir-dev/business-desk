@@ -278,7 +278,7 @@ const sigOf = d => (d.points || []).map(p => p.text).join("|").slice(0, 3000);
 for (const id of ids) { const d = item(B, id).drivers, p = prev[id]; if (d && !d.explain && p && p.explain && (p.explain.v !== 5 || p.explain.sig === sigOf(d) || Date.now() - new Date(p.explain.at) < 12 * 36e5)) d.explain = p.explain; }
 const exIds = ids.filter(id => { const d = item(B, id).drivers; return d && (d.points || []).length && (!d.explain || d.explain.v !== 5 || (d.explain.sig !== sigOf(d) && Date.now() - new Date(d.explain.at) > 6 * 36e5) || Date.now() - new Date(d.explain.at) > 36 * 36e5); })
   .sort((a, b) => { const P = ["sunoil", "palmoil", "soyoil", "sugar", "pet_cn", "brent", "eurusd", "usdxaf"], pa = P.indexOf(a), pb = P.indexOf(b);   // the company's key costs first, then the biggest moves
-    return (pa < 0 ? 99 : pa) - (pb < 0 ? 99 : pb) || Math.abs((item(B, b).hist || {}).m1 || 0) - Math.abs((item(B, a).hist || {}).m1 || 0); }).slice(0, 4);
+    return (pa < 0 ? 99 : pa) - (pb < 0 ? 99 : pb) || Math.abs((item(B, b).hist || {}).m1 || 0) - Math.abs((item(B, a).hist || {}).m1 || 0); }).slice(0, 12);   // up to 12 a run (one call each), time permitting
 for (const ch of exIds.map(id => [id])) {   // one market per call: two at once in three languages was often cut short
   if (left() < 330e3) break;   // leave time for the outlook and the translations
   try {

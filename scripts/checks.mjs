@@ -146,5 +146,10 @@ if (process.argv.includes("--brief")) {
     ok(!/lacks a direct/.test(g("pet_cn").en), "audit: a 'no news trigger' hedge never stands as the explanation");
   } catch (e) { ok(false, "audit tests ran: " + e.message.slice(0, 80)); }
 }
+{ const { PERSONAL_TRADES, JUNK_SOURCES } = await import("./rules.mjs");
+  ok(PERSONAL_TRADES.test("BlackBerry Executives Propose $1.6M Share Sales Amid Stock Gains"), "news: executives' share sales are not news");
+  ok(PERSONAL_TRADES.test("Boeing CFO Options Require Stock Price Above $280.73"), "news: option strike levels are not news");
+  ok(!PERSONAL_TRADES.test("BEAC raises its policy rate to 4.5%"), "news: a central-bank move is kept");
+  ok(JUNK_SOURCES.test("FourWeekMBA"), "news: FourWeekMBA is not a news source"); }
 console.log(`checks: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

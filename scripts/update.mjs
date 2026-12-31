@@ -4,7 +4,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { verdict as srcVerdict, tierOf, isJunkSource } from "./sources.mjs";
-import { JUNK, FLUFF, staleYear, BOILER, assetHeadlineOk, sectionOk, isRepCongo, isDRC, readScore, sameStory, actorSwap, SECTION, dedupeTitles, dedupeGroup, LOCAL_ABROAD } from "./rules.mjs";
+import { PERSONAL_TRADES, JUNK_SOURCES, JUNK, FLUFF, staleYear, BOILER, assetHeadlineOk, sectionOk, isRepCongo, isDRC, readScore, sameStory, actorSwap, SECTION, dedupeTitles, dedupeGroup, LOCAL_ABROAD } from "./rules.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const cfg = JSON.parse(await fs.readFile(path.join(ROOT, "config.json"), "utf8"));
@@ -370,7 +370,7 @@ async function news(n) {
   if (n.cat === "congo") { try { all.push(...await adiacNews()); } catch (e) { log.push("adiac: " + e.message); } }
   if (n.cat === "congo" || n.cat === "official") { for (const oc of ["congo", "cemac"]) { try { all.push(...(await officialNews(oc)).map(h => ({ ...h, cat: n.cat }))); } catch (e) { log.push("official: " + e.message); } } }
   const strict = !!SECTION[n.cat];
-  const fresh = all.filter(h => (["congo", "official", "lebanon"].includes(n.cat) || !LOCAL_ABROAD.test(h.title || "")) && !JUNK.test(h.title || "") && !FLUFF.test(h.title || "") && !staleYear(h.title || "") && !/https?:\/\//i.test(h.title || "") && !/^facebook$|^instagram$|^x\.com$|^tiktok$/i.test(String(h.source || "").trim()) && !isJunkSource(h.source) && !/\+\w+\+/.test(h.title || "") && !/\bundefined\b/i.test(h.title || "") && String(h.title || "").trim().split(/\s+/).length >= 5 && (Date.now() - new Date(h.date)) / 36e5 <= (h.official ? 24 * 7 : ["lebanon", "bev", "cfo", "freight"].includes(n.cat) ? 96 : n.cat === "official" ? 24 * 7 : 48) && !isDRC(h.title + " " + (h.desc || "")));   // official notices stay a week   // nothing older than 48 hours; no DRC news
+  const fresh = all.filter(h => (["congo", "official", "lebanon"].includes(n.cat) || !LOCAL_ABROAD.test(h.title || "")) && !JUNK.test(h.title || "") && !PERSONAL_TRADES.test(h.title || "") && !JUNK_SOURCES.test(String(h.source || "").trim()) && !FLUFF.test(h.title || "") && !staleYear(h.title || "") && !/https?:\/\//i.test(h.title || "") && !/^facebook$|^instagram$|^x\.com$|^tiktok$/i.test(String(h.source || "").trim()) && !isJunkSource(h.source) && !/\+\w+\+/.test(h.title || "") && !/\bundefined\b/i.test(h.title || "") && String(h.title || "").trim().split(/\s+/).length >= 5 && (Date.now() - new Date(h.date)) / 36e5 <= (h.official ? 24 * 7 : ["lebanon", "bev", "cfo", "freight"].includes(n.cat) ? 96 : n.cat === "official" ? 24 * 7 : 48) && !isDRC(h.title + " " + (h.desc || "")));   // official notices stay a week   // nothing older than 48 hours; no DRC news
   const rel = strict ? fresh.filter(h => sectionOk(n.cat, h.title) || (n.cat === "congo" && isAdiac(h)) || (h.official && /Ministère des Finances|Impôts|BEAC|Dépêches/.test(h.source) && sectionOk(n.cat, "Congo " + h.title))) : fresh;   // v37: on-topic only; an official Congolese source counts as Congo news even when its title omits "Congo" (Beverages & packaging, CFO & treasury)
   if (strict) log.push(`${n.cat}: ${rel.length}/${all.length} on topic`);
   if (strict && !rel.length) log.push(`${n.cat} sample: ${all.slice(0, 3).map(h => Math.round((Date.now() - new Date(h.date)) / 36e5) + "h " + (h.title || "").slice(0, 60)).join(" | ")}`);
@@ -522,6 +522,18 @@ ${JSON.stringify(pool)}`;
     NEWS_AUDIT.checked++;
     return true; });
   for (const lang of ["en", "fr"]) json[lang] = json[lang].filter((x, k) => keepIdx[k]).map(({ _h, ...x }) => x);
+  // drop what is not his news even if the AI picked it (a foreign company's executives' share sales, option strikes...)
+  const offTopic = x => PERSONAL_TRADES.test(x.title || "") || JUNK_SOURCES.test(String(x.source || "").trim());
+  { const keep = json.en.map(x => !offTopic(x)); if (keep.some(k => !k)) log.push("ai: dropped off-topic picks " + json.en.filter((x, k) => !keep[k]).map(x => x.title).join(" | "));
+    for (const lang of ["en", "fr"]) json[lang] = json[lang].filter((x, k) => keep[k]); }
+  // the first five follow his order of interests: at least two Congo/CEMAC and one Lebanon when there are such stories from the last 48 hours
+  { const used = new Set(json.en.map(x => x.url)), fresh = h => (Date.now() - new Date(h.date)) / 36e5 <= 48;
+    const cand = cat => headlines.filter(h => (cat === "congo" ? ["congo", "official"].includes(h.cat) : h.cat === cat) && fresh(h) && !used.has(h.url) && !offTopic(h)).sort((a, b) => (b.score || 0) - (a.score || 0));
+    const mk = (h, lang) => ({ level: "med", score: h.score || null, cat: h.cat, source: h.source, date: h.date, img: h.img || null, owner: (labels[h.cat] || {})[lang] || "", title: (h.t && h.t[lang]) || h.title, kind: "news", detail: (h.d && h.d[lang]) || h.desc || "", impact: "", gist: "", short: "", url: h.url });
+    const need = [["congo", 2], ["lebanon", 1]];
+    for (const [cat, n] of need) { const have = json.en.slice(0, 5).filter(x => cat === "congo" ? ["congo", "official"].includes(x.cat) : x.cat === cat).length;
+      const add = cand(cat).slice(0, Math.max(0, n - have));
+      add.forEach(h => { used.add(h.url); const at = Math.min(json.en.length, cat === "congo" ? 0 : 2); json.en.splice(at, 0, mk(h, "en")); json.fr.splice(at, 0, mk(h, "fr")); log.push(`briefing: added ${cat} story to the top five: ${h.title}`); }); } }
   if (json.en.length < 3) throw new Error("too few matching summaries");
   if (!json.takeaway || !json.takeaway.en) json.takeaway = null;
   return json;
@@ -1238,6 +1250,11 @@ const brief = {
 await fs.mkdir(path.join(ROOT, "data"), { recursive: true });
 /* Price log (data/history.json): one value per item per day, kept 400 days. Gives the week / month / 3-month moves,
    and the recent high and low, for items whose source has no history (Trading Economics, Chemportal, Sina...) */
+// A source's history must reach today: a series whose previous point is more than 10 days before its last one is an old contract
+// glued to today's price (Sina's PTA and MEG returned data ending in July 2024). Its 1W/1M/3M/1Y figures would be false: drop them.
+for (const m of brief.markets) { const L = m.long || []; if (L.length < 3) continue;
+  const gap = (new Date(L[L.length - 1][0]) - new Date(L[L.length - 2][0])) / 864e5;
+  if (gap > 10) { log.push(`history ${m.id}: dropped, the source's series stops on ${L[L.length - 2][0]} (${Math.round(gap)} days before today)`); delete m.long; m.hist = {}; m.series = (m.series || []).filter(p => (Date.now() - new Date(p[0])) / 864e5 <= 10); } }
 try {
   const HF = path.join(ROOT, "data", "history.json");
   let HJ = {}; try { HJ = JSON.parse(await fs.readFile(HF, "utf8")); } catch {}
