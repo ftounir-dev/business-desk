@@ -66,6 +66,10 @@ for (const m of M) { const d = m.drivers; if (!d) continue;
     if (EMPTY.test(r.a || "") && (r.a || "").length < 140) { if (lg === "en") note("texts", `${m.id}: "why it happened" says nothing («${r.a.slice(0, 60)}»)`, `${m.id}: answer removed`); r.a = ""; } }
   if (d.roots) for (const lg of ["en", "fr", "ar"]) if (d.roots[lg]) d.roots[lg] = d.roots[lg].filter(r => r.a);
   for (const p of d.points || []) if (/\bITE\b/.test(p.text || "") || /\bITE\b/.test(p.how || "")) { p.text = String(p.text).replace(/\bITE(?: Congo)?\b/g, "buyers"); p.how = String(p.how || "").replace(/\bITE(?: Congo)?\b/g, "buyers"); note("texts", `${m.id}: a cause named the company`, `${m.id}: name removed`); }
+  // a cause in the analysis must be confirmed (tier-1 outlet, two outlets, or our own price data): any other goes to "unconfirmed"
+  const unv = (d.points || []).filter(p => p.verify && p.verify.ok === false);
+  if (unv.length) { d.points = d.points.filter(p => !unv.includes(p)); d.unconfirmed = [...(d.unconfirmed || []), ...unv.map(p => ({ text: p.text, by: (p.verify && p.verify.by) || [] }))];
+    note("analysis", `${m.id}: ${unv.length} unconfirmed cause(s) were in the analysis`, `${m.id}: moved to "unconfirmed reports"`); }
   const W = (d.points || []).reduce((t, p) => t + (+p.w || 0), 0);
   if ((d.points || []).length && W && Math.abs(W - 100) > 2) { (d.points || []).forEach(p => { if (p.w) p.w = Math.round(p.w / W * 100); }); note("texts", `${m.id}: weights added up to ${W}%`, `${m.id}: weights rescaled to 100%`); }
 }

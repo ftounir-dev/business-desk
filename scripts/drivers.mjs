@@ -131,6 +131,15 @@ const movesOf = (id) => {
 const SUBS = { sunoil: ["palmoil", "soyoil"], palmoil: ["soyoil", "sunoil"], soyoil: ["palmoil", "sunoil"], brent: ["wti"], wti: ["brent"],  pet_fea: ["pet_cn"], pet_cn: ["pet_fea"] };
 const valAgo = (id, days) => { const S = seriesOf(id), keys = [...S.keys()].sort(); if (!keys.length) return null; const t = new Date(keys[keys.length - 1]); t.setDate(t.getDate() - days); const k = keys.filter(x => x <= t.toISOString().slice(0, 10)).pop(); return k ? S.get(k) : null; };
 const fmtN = x => Math.round(x).toLocaleString("en-US");
+// ---- Fact check of AI text: every figure it writes must come from what it was given (the verified causes, our price data,
+// the computed costs, the source headlines or articles). A rounded figure counts if it is within 1% of a given one.
+function numsOf(t) { return (String(t || "").match(/\d{1,3}(?:[,\u202f\u00a0 ]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)?/g) || []).map(n => { n = n.replace(/[\u202f\u00a0 ]/g, ""); if (/^\d+,\d{1,2}$/.test(n)) n = n.replace(",", "."); n = n.replace(/,(?=\d{3}\b)/g, ""); return n.replace(/^(\d+)\.0+$/, "$1"); }); }
+function unsupportedNums(t, src) {
+  const have = numsOf(src).map(parseFloat).filter(isFinite);
+  return [...new Set(numsOf(t))].filter(n => { const v = parseFloat(n); if (!isFinite(v) || (v < 10 && !/\./.test(n))) return false;   // small whole numbers are often words
+    if (v >= 1990 && v <= 2035 && !/\./.test(n)) return false;   // years
+    return !have.some(h => h === v || (Math.abs(v) >= 100 && Math.abs(h - v) / Math.abs(v) <= 0.01)); });
+}
 // The cost in francs CFA, computed (never estimated by the AI): XAF is fixed to the euro (655.957), so a dollar price in XAF
 // moves with the price AND with the dollar. Gives the XAF price now and a month / three months ago, and how much of the change came from each.
 function xafFacts(id) {
@@ -299,7 +308,7 @@ For each item write:
 - "key": 2 or 3 key figures taken word for word from the sources, each {"label": "India sunflower imports, Nov", "value": "−48.7%"} (short label, value with its unit);
 - "users": the kinds of businesses that use this item directly, max 8 words (e.g. "Mayonnaise, sauce and snack makers; food frying");
 - "link": "direct" if it is a direct input for drinks, snacks or condiment makers, otherwise "indirect";
-- "means": 2-3 sentences on what the move means for the businesses that use or depend on it (name them: e.g. mayonnaise and sauce makers, snack makers, drinks bottlers, bakeries, transport...), especially those in Central Africa who sell in francs CFA: whether it is a direct input or only an indirect signal (sugar for drinks and ketchup, PET for bottles, edible oils — sunflower, soybean, palm — for mayonnaise and snacks, tomato paste, vinegar, CO2, diesel, packaging...), and the effect on their costs, buying and budgets. When "Cost in francs CFA (computed)" is given, the first sentence must state those figures exactly: what one unit costs in XAF today, the change in XAF over the month, and how much of it came from the price and how much from the dollar (e.g. "A tonne now costs about 836,000 XAF, 8.0% less than a month ago: the price fell 10.6% in dollars, but the stronger dollar (+2.9%) took back part of the saving."). Be concrete: no vague lines such as "pay in USD or EUR", "purchasing power remains tied to the peg" or "if logistics remain stable"; this item is priced in the currency of its unit, so name that currency only;
+- "means": 2-3 sentences on what the move means for the businesses that use or depend on it (name them: e.g. mayonnaise and sauce makers, snack makers, drinks bottlers, bakeries, transport...), especially those in Central Africa who sell in francs CFA: whether it is a direct input or only an indirect signal (sugar for drinks and ketchup, PET for bottles, edible oils — sunflower, soybean, palm — for mayonnaise and snacks, tomato paste, vinegar, CO2, diesel, packaging...), and the effect on their costs, buying and budgets. When "Cost in francs CFA (computed)" is given, the first sentence must state those figures exactly: what one unit costs in XAF today, the change in XAF over the month, and how much of it came from the price and how much from the dollar (write the figures exactly as given, e.g. "A tonne now costs 838,712 XAF, 7.7% less than a month ago: the price fell 10.6% in dollars, but the stronger dollar (+2.9%) took back part of the saving."). Be concrete: no vague lines such as "pay in USD or EUR", "purchasing power remains tied to the peg" or "if logistics remain stable"; this item is priced in the currency of its unit, so name that currency only;
 - "watch": 2-3 short signposts.
 Give the same in French ("fr", CEMAC/SYSCOHADA financial French) and Modern Standard Arabic ("ar"), fully translated, numbers and names unchanged.
 ${facts}
@@ -309,6 +318,10 @@ Return ONLY JSON: {"<id>": {"en": {"title": "", "what": "", "key": [{"label": ""
       const ok = o => o && o.title && o.what && Array.isArray(o.why) && o.why.length >= 2;
       if (!ok(x && x.en)) { log(`explain ${id}: no usable answer (${!t ? "empty reply" : !J || typeof J !== "object" ? "reply is not JSON, " + String(t).length + " chars" : !x ? "item missing, keys: " + Object.keys(J).slice(0, 4).join(",") : "missing " + ["title", "what", "why"].filter(k => !(x.en || {})[k] || (k === "why" && !((x.en || {}).why || []).length >= 2)).join("/")})`); continue; }
       const fix = o => ok(o) ? { ...o, why: o.why.map(w => ({ text: String(w.text || w), who: String(w.who || "").slice(0, 40), dir: /up/i.test(w.dir) ? "up" : /down/i.test(w.dir) ? "down" : "", src: (Array.isArray(w.src) ? w.src : []).map(Number).filter(k => k >= 1 && k <= n) })), key: (Array.isArray(o.key) ? o.key : []).filter(k => k && k.label && k.value).slice(0, 3).map(k => ({ label: String(k.label).slice(0, 60), value: String(k.value).slice(0, 24) })), link: /^direct/i.test(o.link) ? "direct" : "indirect", users: String(o.users || "").slice(0, 80), watch: (o.watch || []).slice(0, 3).map(String) } : null;
+      // fact check: figures must come from the facts given to the AI
+      { const given = facts + " " + xafFacts(id) + " " + dataFacts(id) + " " + (item(B, id).value || "") + " " + JSON.stringify(item(B, id).hist || {});
+        const said = [x.en.title, x.en.what, x.en.means, ...(x.en.why || []).map(w => w.text || w), ...(x.en.key || []).map(k => k.value)].join(" ");
+        const un = unsupportedNums(said, given); if (un.length) { log(`explain ${id}: refused by the fact check (figures not in the sources: ${un.slice(0, 5).join(", ")})`); continue; } }
       // quality gate: a text that names a company, talks to "you", is vague about currencies or hedges with "not reported" is refused, not shown
       const DUMB = /\bITE\b|the company\b|your (company|business|beverages|snacks|imports|products|juice)|l'entreprise\b|(notre|votre) entreprise|vos (boissons|importations|produits|en-cas|fournisseurs)|\b(US )?dollars? or euros?\b|\bUSD or EUR\b|purchasing power remains|if (shipping|logistics)[^.]{0,40}remain stable|not (been )?reported|financial advice/i;
       const bad = [x.en.title, x.en.what, x.en.means, ...(x.en.watch || []), ...(x.en.why || []).map(w => w.text || w)].filter(t => DUMB.test(String(t || "")));
@@ -381,6 +394,8 @@ async function rootsFromArticles(m, d) {
   if (!docs.length) { log(`behind ${m.id}: no article could be read`); return null; }
   const t = await llm(`Use ONLY the article texts below; never add a fact, number, date or name that is not in them.\n` + rootsAsk(m, d) + "\n\n" + docs.map((x, i) => `[${x.site}] ${x.title}\n${x.text}`).join("\n\n") + "\n\n" + rootsJson, 5000);
   const out = loose(t); if (!out || !Array.isArray(out.items)) { log(`behind ${m.id}: ${docs.length} articles read, but the answer was not usable (${String(t || "").length} chars)`); return null; }
+  { const given = docs.map(x => x.title + " " + x.text).join(" ") + " " + topPts(d).map(p => p.text + " " + (p.how || "")).join(" ");
+    out.items = out.items.filter(x => { const un = unsupportedNums((x.a || "") + " " + ((x.next && x.next.a) || ""), given); if (un.length) { log(`behind ${m.id}: answer dropped by the fact check («${String(x.q || "").slice(0, 50)}»: ${un.slice(0, 4).join(", ")} not in the articles)`); return false; } return true; }); }
   return { out, links: docs.map(x => ({ title: x.title, url: x.url })) };
 }
 for (const id of rtIds) {
@@ -393,6 +408,7 @@ for (const id of rtIds) {
   const EMPTY = /not (?:been )?reported|no (?:further )?(?:reason|detail|explanation)|do(?:es)? not (?:say|give|explain|state)|ne (?:précisent|disent|sont) pas|non précisé|غير مذكور|لم تذكر/i;
   const nx = (n, srcFallback) => n && n.q && n.a && !EMPTY.test(n.a) ? { q: String(n.q).slice(0, 140), a: String(n.a).slice(0, 700), src: pick(n.sites).length ? pick(n.sites) : srcFallback } : null;
   // each answer is tied to its news item: "pt" is the item's own text, so the app can put them in the same card
+  if (via === "search") g.out.items = g.out.items.filter(x => { const ok = (x.sites || []).some(st => tierOf(st) <= 2 || /\.(gov|gouv)\b|reuters|bloomberg|fastmarkets|argus|spglobal|icis|usda|fao\.org/i.test(st)); if (!ok) log(`behind ${m.id}: answer dropped, no trusted source («${String(x.q || "").slice(0, 50)}»)`); return ok; });
   const items = g.out.items.filter(x => x && x.q && x.a).slice(0, 4).map((x, k) => { const src = pick(x.sites), P = tp[(+x.point || k + 1) - 1] || tp[k]; return { pt: P ? P.text : "", q: String(x.q).slice(0, 140), a: String(x.a).slice(0, 900), src, next: nx(x.next, src) }; }).filter(x => x.pt && (x.src.length || via === "articles"));
   if (via === "articles") items.forEach(x => { if (!x.src.length) x.src = g.links.slice(0, 3); if (x.next && !x.next.src.length) x.next.src = x.src; });
   if (!items.length) { log(`behind ${id}: answers without sources dropped`); continue; }
