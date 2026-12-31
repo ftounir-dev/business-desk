@@ -2579,7 +2579,11 @@ html.nrd-open{overflow:hidden}
 .rn-foot span:first-child::before{content:"";display:inline-block;width:8px;height:8px;background:#7a1f2b;margin-inline-end:6px;vertical-align:0}
 .rn-2c>div:first-child{padding-inline-end:4px}
 .rn-ot td:first-child b{font-family:Arial,Helvetica,sans-serif;font-size:.95em}
-.mkw,.mkw-top,.mkw-sw{display:none}
+.mkw,.mkw-top{display:none}
+.mkw-sw{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface)}
+.mkw-sw button{border:0;background:none;color:var(--muted);font:inherit;font-size:.78rem;font-weight:800;padding:6px 14px;border-radius:999px;cursor:pointer;min-height:32px}
+.mkw-sw button.on{background:#d9a441;color:#1b1406}
+#mk .mk-key-only{gap:10px;align-items:center}
 @media (min-width:1100px){
   #mk>.mgroup:not(.mk-quotes){display:none!important}
   .mkw{display:block;margin:6px 0 22px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
@@ -2927,6 +2931,14 @@ const catLabel=id=>id==="cemac"?(lang==="ar"?"سيماك":"CEMAC"):((B.categorie
 const BM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 4h10v16l-5-3.5L7 20z" stroke-linejoin="round"/></svg>';
 const BMF='<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8"><path d="M7 4h10v16l-5-3.5L7 20z" stroke-linejoin="round"/></svg>';
 
+/* one colour rule across the app: a price that went up is green ("relief" style), down is red ("pressure" style), flat is neutral.
+   What a move means for our costs is said in words, in the "Your cost ↑/↓" badge only. */
+/* USD/XAF switch (Markets, web and app): a dollar price shown in francs CFA; its % moves include the dollar's own move */
+function mkXon(){try{return localStorage.getItem("mkwx")==="1";}catch(e){return false;}}
+function mkXv(m){const fx=(B&&B.markets||[]).find(x=>x.id==="usdxaf");if(!mkXon()||!fx||!isFinite(fx.value)||m.static||!/^USD\//.test(m.unit||""))return null;
+  const fh=fx.hist||{},f=k=>k==="d"?fx.change_pct:fh[k];
+  return{v:m.value*fx.value,unit:(m.unit||"").replace(/^USD/,"XAF"),pc:(x,k)=>{const y=f(k);return isFinite(x)&&isFinite(y)?((1+x/100)*(1+y/100)-1)*100:NaN;}};}
+function dirEff(x){return !isFinite(x)||Math.abs(x)<1e-9?"neutral":x>0?"relief":"pressure";}
 function effect(m){if(!m.cost||!m.change_pct)return"neutral";return Math.sign(m.change_pct)*m.cost>0?"pressure":"relief";}
 function tripped(m){const a=alerts[m.id];return a&&typeof m.value==="number"&&(a.dir==="above"?m.value>a.v:m.value<a.v);}
 function spark(series,cls,W=88,H=30){
@@ -3568,7 +3580,7 @@ function renderHero(){
   renderSince();
   const ids=["usdxaf","brent","gold","sunoil"],ms=ids.map(id=>B.markets.find(m=>m.id===id)).filter(Boolean);
   const big=ms.reduce((a,m)=>Math.abs(m.change_pct||0)>Math.abs(a.change_pct||0)?m:a,ms[0]||{});
-  $("#movers").innerHTML=ms.map(m=>{const ch=m.change_pct||0,e=effect(m);
+  $("#movers").innerHTML=ms.map(m=>{const ch=m.change_pct||0,e=dirEff(ch);
     return `<a class="mv${m===big&&Math.abs(ch)>=0.5?" big":""}" href="#markets"><span class="n">${esc({usdxaf:"USD/XAF",sunoil:lang==="fr"?"Tournesol":lang==="ar"?"دوار الشمس":"Sunflower"}[m.id]||mkName(m))}</span><span class="v">${fmt(m.value,m.dp)}</span><span class="c ${e==="relief"?"up":e==="pressure"?"down":""}">${ch>0?"▲":ch<0?"▼":"•"} ${fmt(Math.abs(ch),2)}%</span>${spark(((m.series||[]).length>1?m.series:(m.long||[])).slice(-20),e)}</a>`;}).join("");
   $("#movers").querySelectorAll(".v").forEach((v,i)=>{const m=ms[i];if(!m||matchMedia("(prefers-reduced-motion: reduce)").matches)return;const end=m.value,t0=performance.now(),f=now=>{const k=Math.min(1,(now-t0)/900),e=1-Math.pow(1-k,3);v.textContent=fmt(end*(0.985+0.015*e),m.dp);if(k<1)requestAnimationFrame(f);};requestAnimationFrame(f);});
   try{renderGlance();}catch(e){console.log(e)}
@@ -3811,7 +3823,7 @@ function renderDecide(){
     .sort((a,b)=>Math.abs(b.m1||0)-Math.abs(a.m1||0));
   const big=acts.filter(o=>Math.abs(o.m1||0)>=1),small=acts.filter(o=>Math.abs(o.m1||0)<1);
   const eff=(m,x)=>!m.cost||!x?"neutral":Math.sign(x)*m.cost>0?"pressure":"relief";
-  const item=(o,k)=>o.r[k]?`<a class="dc-i" href="#markets" data-dcm="${o.m.id}"><div class="dc-t"><b>${esc(mkName(o.m))}</b><span class="dc-c ${eff(o.m,o.m1)}">${L("1M","1M","شهر")} ${pc(o.m1)}</span></div><p>${esc(o.r[k])}</p></a>`:"";
+  const item=(o,k)=>o.r[k]?`<a class="dc-i" href="#markets" data-dcm="${o.m.id}"><div class="dc-t"><b>${esc(mkName(o.m))}</b><span class="dc-c ${dirEff(o.m1)}">${L("1M","1M","شهر")} ${pc(o.m1)}</span></div><p>${esc(o.r[k])}</p></a>`:"";
   // 2. what the moves cost you
   const V=store.get("dc_vol",{});
   const rows=[["pet_cn","t"],["pet_fea","t"],["pet_eu","t"],["palmoil","t"],["soyoil","t"],["sunoil","t"]].map(([id])=>M(id)).filter(m=>m&&isFinite(m.value)&&/USD\/t/i.test(m.unit));
@@ -4160,17 +4172,18 @@ function tile(m,e){
   const ago=dd=>{if(LS.length<3||!isFinite(m.value))return null;const t0=new Date(LS[LS.length-1][0]);t0.setDate(t0.getDate()-dd);const k=LS.filter(x=>String(x[0]).slice(0,10)<=t0.toISOString().slice(0,10)).pop();return k?(m.value/+k[1]-1)*100:null;};
   if(h.w1==null)h.w1=ago(7);if(h.m1==null)h.m1=ago(30);if(h.m3==null)h.m3=ago(91);
   const m1=isFinite(h.m1)?h.m1:null;
+  const XV=mkXv(m);   // francs CFA view
   const stale=!m.historical&&m.date&&(Date.now()-new Date(m.date))/864e5>(m.static?(/^(beac|beac_fpm|beac_fd|pet_\w+)$/.test(m.id)?120:45):/week/i.test((m.period||"")+m.unit)?14:/month|\d{4}/i.test((m.period||"")+m.unit)?45:5);
   const why=d&&((lang==="fr"&&d.fr)||d.en)||"";
   const okWhy=why&&!/no (clear )?(news|market-moving|trigger)/i.test(why);
-  const hz=m.static?(isFinite(m.mchg)&&m.mchg?`<span class="hz ${m.mchg>0?"pressure":"relief"}"><em>${m.freq==="weekly"?L("vs prev. week","vs sem. préc.","مقابل الأسبوع السابق"):m.freq==="avg"?L("vs prev. month avg","vs moy. mois préc.","مقابل متوسط الشهر السابق"):L("vs prev. month","vs mois préc.","مقابل الشهر السابق")}</em><b>${pc(m.mchg)}</b></span>`:""):[[L("1D","1J","يوم"),m.change_pct],[L("1W","1S","أسبوع"),h.w1],[L("1M","1M","شهر"),h.m1],[L("3M","3M","3 أشهر"),h.m3]].filter(([,x])=>x!=null&&isFinite(x)).map(([k,x])=>`<span class="hz ${eff(x)}"><em>${k}</em><b>${pc(x)}</b></span>`).join("");
+  const hz=m.static?(isFinite(m.mchg)&&m.mchg?`<span class="hz ${dirEff(m.mchg)}"><em>${m.freq==="weekly"?L("vs prev. week","vs sem. préc.","مقابل الأسبوع السابق"):m.freq==="avg"?L("vs prev. month avg","vs moy. mois préc.","مقابل متوسط الشهر السابق"):L("vs prev. month","vs mois préc.","مقابل الشهر السابق")}</em><b>${pc(m.mchg)}</b></span>`:""):[[L("1D","1J","يوم"),m.change_pct,"d"],[L("1W","1S","أسبوع"),h.w1,"w1"],[L("1M","1M","شهر"),h.m1,"m1"],[L("3M","3M","3 أشهر"),h.m3,"m3"]].map(([k,x,c])=>[k,XV?XV.pc(x,c):x]).filter(([,x])=>x!=null&&isFinite(x)).map(([k,x])=>`<span class="hz ${dirEff(x)}"><em>${k}</em><b>${pc(x)}</b></span>`).join("");
   const cost=m.cost&&m1!=null&&Math.abs(m1)>=2?`<span class="tc ${eff(m1)}">${m1*m.cost>0?L("Your cost ↑","Votre coût ↑","تكلفتك ↑"):L("Your cost ↓","Votre coût ↓","تكلفتك ↓")}</span>`:"";
   const ver=d&&(d.desk||(d.points||[]).some(p=>p.verify&&p.verify.level&&p.verify.level!=="single"))?`<i class="tv" title="${L("Researched and verified","Recherché et vérifié","مبحوث وموثّق")}">✓</i>`:"";
   const K=m.key||m.id;
   return`<button class="mrow mt2${tripped(m)?" tripped":""}${open===K?" isopen":""}${m.static?" static":""}" type="button" data-m="${K}" aria-expanded="${open===K}">
-    <div class="t-hd"><div class="t-id"><div class="nm">${esc(mkName(m))}</div><div class="un">${esc(m.unit)} · ${m.period?esc(m.period):fdate(m.date)}${m.historical?((Date.now()-new Date(m.date))/864e5<75?` · <span class="mon">${m.freq==="weekly"?L("latest weekly","dernier hebdo","آخر رقم أسبوعي"):m.freq==="avg"?L("monthly average","moyenne mensuelle","متوسط شهري"):L("latest monthly","dernier mensuel","آخر رقم شهري")}</span>`:` · <span class="hist">${L("latest public figure","dernier chiffre public","آخر رقم منشور")}</span>`):""}${stale?` <span class="stale">⚠ ${L("may be out of date","peut-être pas à jour","قد لا يكون محدّثًا")}</span>`:""}</div></div>
-      <div class="t-px"><div class="v">${fmt(m.value,m.dp)}</div>${m.static?`<div class="t-ref">${esc(t("ref"))}</div>`:cost}</div></div>
-    ${!m.static&&ser.length>1?`<div class="t-sp">${spark(ser,eff(ser[ser.length-1][1]-ser[0][1]),320,46).replace('<svg','<svg preserveAspectRatio="none"').replace(/<circle[^>]*\/>/,'').replace(/stroke-width="1.6"/,'stroke-width="1.8" vector-effect="non-scaling-stroke"')}</div>`:""}
+    <div class="t-hd"><div class="t-id"><div class="nm">${esc(mkName(m))}</div><div class="un">${esc(XV?XV.unit:m.unit)} · ${m.period?esc(m.period):fdate(m.date)}${m.historical?((Date.now()-new Date(m.date))/864e5<75?` · <span class="mon">${m.freq==="weekly"?L("latest weekly","dernier hebdo","آخر رقم أسبوعي"):m.freq==="avg"?L("monthly average","moyenne mensuelle","متوسط شهري"):L("latest monthly","dernier mensuel","آخر رقم شهري")}</span>`:` · <span class="hist">${L("latest public figure","dernier chiffre public","آخر رقم منشور")}</span>`):""}${stale?` <span class="stale">⚠ ${L("may be out of date","peut-être pas à jour","قد لا يكون محدّثًا")}</span>`:""}</div></div>
+      <div class="t-px"><div class="v">${XV?fmt(XV.v,0):fmt(m.value,m.dp)}</div>${m.static?`<div class="t-ref">${esc(t("ref"))}</div>`:cost}</div></div>
+    ${!m.static&&ser.length>1?`<div class="t-sp">${spark(ser,dirEff(ser[ser.length-1][1]-ser[0][1]),320,46).replace('<svg','<svg preserveAspectRatio="none"').replace(/<circle[^>]*\/>/,'').replace(/stroke-width="1.6"/,'stroke-width="1.8" vector-effect="non-scaling-stroke"')}</div>`:""}
     ${m.static?`<div class="t-note">${esc((m.i18n&&m.i18n[lang]&&m.i18n[lang].note)||m.note||"")}</div>`:!(ser.length>1)&&okWhy?`<div class="t-note">${esc(why)}</div>`:""}
     ${hz?`<div class="t-hz">${hz}</div>`:""}
   </button>`;
@@ -4278,7 +4291,7 @@ function renderMarkets(){
   window.__mkDet="";
   window.__mkAll=rows;
   $("#mk").innerHTML=GROUPS.map(g=>{const list=mkSort(rows.filter(m=>(m.group||"commod")===g&&mkShown(m)));if(!list.length)return"";
-    return`<div class="mgroup" id="mkg-${g}" style="--gi:${GROUPS.indexOf(g)}"><div class="mg-hd"><h3><span class="gic">${MK_IC[g]||"•"}</span>${t("g_"+g)}</h3>${list.length>1?dkNav():""}</div><div class="mlist" tabindex="0">${list.map(m=>{const e=effect(m);
+    return`<div class="mgroup" id="mkg-${g}" style="--gi:${GROUPS.indexOf(g)}"><div class="mg-hd"><h3><span class="gic">${MK_IC[g]||"•"}</span>${t("g_"+g)}</h3>${list.length>1?dkNav():""}</div><div class="mlist" tabindex="0">${list.map(m=>{const e=dirEff(m.change_pct);
       const nosp=m.static||!(m.series&&m.series.length>1);const row=tile(m,e);
       const det=open===(m.key||m.id)?`<div class="detail">${m.computed&&m.local?`<p class="mkv-mg">${esc(marginTxt(m))}</p>`:""}${mkExplain(m)}${m.static?(m.grade?`<dl class="mdl"><dt>${lang==="fr"?"Produit":lang==="ar"?"المنتج":"Product"}</dt><dd>${esc(m.grade)}</dd><dt>${lang==="fr"?"Région":lang==="ar"?"المنطقة":"Region"}</dt><dd>${esc(m.region||"")}</dd><dt>${lang==="fr"?"Prix":lang==="ar"?"السعر":"Price"}</dt><dd>${m.low?fmt(m.low,0)+"–"+fmt(m.high,0)+" ":""}${esc(m.unit)}${m.currency?" ("+esc(m.currency)+")":""}</dd><dt>${lang==="fr"?"Base":lang==="ar"?"الأساس":"Basis"}</dt><dd>${esc(m.basis||"")}</dd><dt>${lang==="fr"?"Période":lang==="ar"?"الفترة":"Period"}</dt><dd>${esc(m.period||"")}</dd></dl>`:"")+esc(m.note||"")+(m.url?` · <a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.source)} ↗</a>`:""):(!m.drivers&&m.why&&m.why.url?`<div class="mnews">${lang==="fr"?"Dans l'actualité":lang==="ar"?"في الأخبار":"In the news"}: <a href="${esc(m.why.url)}" target="_blank" rel="noopener">${esc(m.why[lang]||m.why.en)} ↗</a></div>`:"")+(!m.drivers&&m.series&&m.series.length>1?`<div>${t("chart")}</div>${spark(m.series,e,600,90).replace("<svg",'<svg style="width:100%;height:90px"')}`:"")+`
         <div class="share" style="padding:0"><button class="btn" type="button" data-alert="${m.id}">${alerts[m.id]?`${t("alert")} ${alerts[m.id].dir==="above"?">":"<"} ${fmt(alerts[m.id].v,m.dp)}`:t("setalert")}</button>${m.url?`<a class="btn" href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.source)} ↗</a>`:""}</div>`}</div>`:"";
@@ -4354,7 +4367,7 @@ function aiExplain(m,bodyOnly){
       <div class="aix-chx"><span>${dt(S[0][0])}</span>${m1>0?`<span>${L("1 month ago","Il y a 1 mois","قبل شهر")}</span>`:""}<span>${L("Today","Aujourd'hui","اليوم")}</span></div>
       <div class="aix-chr"><span>${L("High","Haut","الأعلى")} <b>${F(hi)}</b> · ${dt(S[iH][0])}</span><span>${L("Low","Bas","الأدنى")} <b>${F(lo)}</b> · ${dt(S[iL][0])}</span></div></div>`;}
   const used=[...new Set((x.why||[]).flatMap(w=>w.src||[]))].filter(n=>heads[n-1]).sort((a,b)=>a-b);
-  const eff=dir=>!dir?"":(dir==="down")===cost?"rel":"prs";   // for a cost: down is relief
+  const eff=dir=>!dir?"":dir==="up"?"rel":"prs";   // same rule as the rest of the app: up green, down red
   const dirTxt=dir=>dir==="down"?L("pushes the price down","fait baisser le prix","يخفض السعر"):dir==="up"?L("pushes the price up","fait monter le prix","يرفع السعر"):"";
   const steps=(x.why||[]).map((w,i,a)=>`<li class="aix-st ${eff(w.dir)}"><div class="aix-dot">${w.dir==="down"?"↓":w.dir==="up"?"↑":i+1}</div><div class="aix-sc">${w.who?`<span class="aix-who">${esc(w.who)}</span>`:""}${w.dir?`<span class="aix-dir">${dirTxt(w.dir)}</span>`:""}<p>${hl(w.text)}</p>${(w.src||[]).length?`<div class="aix-src">${sup(w.src)}</div>`:""}</div></li>`).join("");
   const link=x.link||(/indirect|not a direct|indirecte|غير مباشر/i.test(x.means||"")?"indirect":"");
@@ -4409,14 +4422,21 @@ function textRuns(pg){
     push();}
   return runs;
 }
+const RTL_L="\u0621-\u063a\u0640-\u065f\u066e-\u06d3\u06d5-\u06ff\u0750-\u077f\ufb50-\ufdff\ufe70-\ufeff";   // Arabic letters and marks (not its punctuation)
+const RTL_RX=new RegExp("["+RTL_L+"]+(?:\\s+["+RTL_L+"]+)*|[A-Za-z0-9\u00c0-\u024f$€]+(?:[.,\\/:\\-\u2013+&']?[A-Za-z0-9\u00c0-\u024f]+|[,&]?\\s+(?=[A-Za-z]))*%?|\\s+|.","g");
+const RTL_MIR={"(":")",")":"(","[":"]","]":"[","{":"}","}":"{","«":"»","»":"«","<":">",">":"<"};   // a bracket drawn alone in a right-to-left line takes its mirror image
 function drawRuns(pdf,runs,visible){
   const k=210/794,PT=k/0.3528;
   const rgb=c=>{const m=String(c).match(/\d+(\.\d+)?/g);if(String(c)[0]==="#"){const h=c.slice(1);const v=h.length===3?h.split("").map(x=>parseInt(x+x,16)):[0,2,4].map(i=>parseInt(h.slice(i,i+2),16));return v;}return m?m.slice(0,3).map(Number):[26,23,20];};
   const AR=/[\u0600-\u06ff\u0750-\u077f\ufb50-\ufdff\ufe70-\ufeff]/;
   const fix=(t,ar)=>t.replace(/\u2212/g,"\u2013").replace(/[\u2011\u2012]/g,"-").replace(/\u202f|\u00a0/g," ").replace(/[\u200e\u200f\u061c]/g,"").replace(ar?/[^\x20-\x7e\u00a0-\u00ff\u2013\u2014\u2018\u2019\u201c\u201d\u2026\u2022\u20ac\u0600-\u06ff\u0750-\u077f\ufb50-\ufdff\ufe70-\ufeff]/g:/[^\x20-\x7e\u00a0-\u00ff\u2013\u2014\u2018\u2019\u201c\u201d\u2026\u2022\u20ac]/g,"");
-  for(const r of runs){const ar=AR.test(r.text)&&pdf.__amiri;let t=fix(r.text,ar).trim();if(!t)continue;if(ar)t=t.replace(/\s*\(\s*/g," – ").replace(/\s*\)\s*/g," ").replace(/^ – /,"").trim();   // brackets come out mirrored in Arabic PDF text: use a dash instead
+  for(const r of runs){const ar=AR.test(r.text)&&pdf.__amiri;let t=fix(r.text,ar).trim();if(!t)continue;
     if(ar){pdf.setFont("amiri",r.bold?"bold":"normal");pdf.setFontSize(r.fs*PT);const [R1,G1,B1]=rgb(r.col);pdf.setTextColor(R1,G1,B1);
-      pdf.text(t,r.right*k,(r.bottom-r.fs*.3)*k,{align:"right",renderingMode:visible?"fill":"invisible"});continue;}
+      // jsPDF orders a pure Arabic phrase right to left correctly, but not a line that mixes Arabic with numbers, Latin words or brackets.
+      // So the line is cut into pieces (Arabic phrases, numbers and Latin words, punctuation), placed from the right edge leftwards in reading order.
+      const toks=t.match(RTL_RX)||[];let x=r.right*k;const y=(r.bottom-r.fs*.3)*k;
+      for(const t0 of toks){const tok=RTL_MIR[t0]||t0,w=pdf.getTextWidth(tok);if(tok.trim())pdf.text(tok,x,y,{align:"right",renderingMode:visible?"fill":"invisible"});x-=w;}
+      continue;}
     pdf.setFont(r.ff,r.bold&&r.it?"bolditalic":r.bold?"bold":r.it?"italic":"normal");pdf.setFontSize(r.fs*PT);
     const want=(r.right-r.left)*k,have=pdf.getTextWidth(t),cs=t.length>1?(want-have)/(t.length-1):0;
     const [R0,G0,B0]=rgb(r.col);pdf.setTextColor(R0,G0,B0);
@@ -4546,9 +4566,9 @@ function mkViewer(){
     document.addEventListener("keydown",e=>{if(!v.classList.contains("on"))return;if(e.key==="Escape")mkClose();else if(e.key==="ArrowRight")mkGo(lang==="ar"?-1:1);else if(e.key==="ArrowLeft")mkGo(lang==="ar"?1:-1);});}
   const rows=window.__mkRows||[],m=open&&(rows.find(x=>(x.key||x.id)===open)||(window.__mkAll||[]).find(x=>(x.key||x.id)===open));
   if(!m||!window.__mkDet){v.classList.remove("on");document.documentElement.classList.remove("mkv-lock");return;}
-  const i=rows.indexOf(m),pv=rows[i-1],nx=rows[i+1],e=effect(m);
+  const i=rows.indexOf(m),pv=rows[i-1],nx=rows[i+1],e=dirEff(m.change_pct);
   const eff=x=>!m.cost||!x?"neutral":Math.sign(x)*m.cost>0?"pressure":"relief";
-  const chg=!m.static&&isFinite(m.change_pct)?`<span class="mkv-c ${eff(m.change_pct)}">${m.change_pct>0?"▲":m.change_pct<0?"▼":"■"} ${Math.abs(m.change_pct).toFixed(2)}%</span>`:(m.static?`<span class="mkv-c neutral">${esc(t("ref"))}</span>`:"");
+  const chg=!m.static&&isFinite(m.change_pct)?`<span class="mkv-c ${dirEff(m.change_pct)}">${m.change_pct>0?"▲":m.change_pct<0?"▼":"■"} ${Math.abs(m.change_pct).toFixed(2)}%</span>`:(m.static?`<span class="mkv-c neutral">${esc(t("ref"))}</span>`:"");
   const nb=(x,d)=>x?`<button type="button" class="mkv-nb ${d<0?"pv":"nx"}" data-go="${d}"><small>${d<0?L("Previous","Précédent","السابق"):L("Next","Suivant","التالي")}</small><b>${esc(mkName(x))}</b></button>`:`<span class="mkv-nb off"></span>`;
   v.innerHTML=`<div class="mkv-bg" data-x></div><section class="mkv-p" role="dialog" aria-modal="true" aria-label="${esc(mkName(m))}">
     <header class="mkv-h"><button type="button" class="mkv-x" data-x aria-label="${L("Close","Fermer","إغلاق")}">✕</button>
@@ -5007,7 +5027,7 @@ function icMount(){
   const draw=()=>{
     const [lab,n]=R[sel],D=S.slice(-n),vals=D.map(p=>+p[1]),lo=Math.min(...vals),hi=Math.max(...vals),pad=(hi-lo)*.08||hi*.01,y0=lo-pad,y1=hi+pad;
     const X=i=>P.l+i*(W-P.l-P.r)/Math.max(1,D.length-1),Y=v=>P.t+(1-(v-y0)/(y1-y0))*(Hh-P.t-P.b);
-    const ch=(vals[vals.length-1]/vals[0]-1)*100,eff=!m.cost||Math.abs(ch)<.05?"neutral":Math.sign(ch)*m.cost>0?"pressure":"relief";
+    const ch=(vals[vals.length-1]/vals[0]-1)*100,eff=Math.abs(ch)<.05?"neutral":dirEff(ch);
     const pts=D.map((p,i)=>`${X(i).toFixed(1)},${Y(+p[1]).toFixed(1)}`).join(" ");
     const grid=[0.25,0.5,0.75].map(f=>`<line x1="0" x2="${W}" y1="${(P.t+f*(Hh-P.t-P.b)).toFixed(1)}" y2="${(P.t+f*(Hh-P.t-P.b)).toFixed(1)}"/>`).join("");
     box.innerHTML=`<div class="ic-h"><div class="ic-r" role="tablist">${R.map(([l],i)=>`<button type="button" role="tab" aria-selected="${i===sel}" data-r="${i}">${l==="1M"?LL("1M","1M","شهر"):l==="3M"?LL("3M","3M","3 أشهر"):l==="6M"?LL("6M","6M","6 أشهر"):LL("1Y","1A","سنة")}</button>`).join("")}</div>

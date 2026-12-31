@@ -59,12 +59,14 @@ for (const m of MEMO_ONLY ? [] : B.markets || []) {
   arr(d.context).forEach((c, k) => { T.context = arr(T.context); need("ar", c.text, T.context[k], v => T.context[k] = v); });
   arr(d.tags).forEach((t, k) => { T.tags = arr(T.tags); need("ar", t, T.tags[k], v => T.tags[k] = v); });
   const o = d.outlook;
-  if (o) {
-    if (o.short) { need("ar", o.short.why, T.short_why, v => T.short_why = v); }
-    if (o.medium) { need("ar", o.medium.why, T.medium_why, v => T.medium_why = v); }
-    arr(o.watch).forEach((w, k) => { T.watch = arr(T.watch); need("ar", w, T.watch[k], v => T.watch[k] = v); });
-    if (o.reco) { need("ar", o.reco.procurement, T.reco_procurement, v => T.reco_procurement = v); need("ar", o.reco.finance, T.reco_finance, v => T.reco_finance = v); }
-    need("ar", o.action, T.action, v => T.action = v);
+  // the outlook, the recommendation and what to watch: Arabic AND French (the drivers step can run out of time before its French pass)
+  if (o) for (const lg of ["ar", "fr"]) {
+    const X = d.i18n[lg] = d.i18n[lg] || {};
+    if (o.short) { need(lg, o.short.base, X.short_base, v => X.short_base = v); need(lg, o.short.why, X.short_why, v => X.short_why = v); }
+    if (o.medium) { need(lg, o.medium.base, X.medium_base, v => X.medium_base = v); need(lg, o.medium.why, X.medium_why, v => X.medium_why = v); }
+    arr(o.watch).forEach((w, k) => { X.watch = arr(X.watch); need(lg, w, X.watch[k], v => X.watch[k] = v); });
+    if (o.reco) { need(lg, o.reco.procurement, X.reco_procurement, v => X.reco_procurement = v); need(lg, o.reco.finance, X.reco_finance, v => X.reco_finance = v); }
+    need(lg, o.action, X.action, v => X.action = v);
   }
 }
 // 4. Headlines
