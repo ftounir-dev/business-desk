@@ -1,20 +1,20 @@
 {
- "at": "2026-12-31T21:02:40.441Z",
+ "at": "2026-12-31T21:29:33.721Z",
  "ok": true,
  "counts": {
   "high": 0,
-  "medium": 7,
+  "medium": 3,
   "low": 2
  },
  "issues": [
   {
-   "sev": "high",
-   "where": "edition",
-   "what": "edition has 4 stories",
-   "fix": "update.mjs summary",
-   "level": "high",
-   "key": "edition",
-   "text": "edition has 4 stories"
+   "sev": "medium",
+   "where": "news:africa",
+   "what": "only 2 stories in the last 48 h",
+   "fix": "widen the section's queries in config.json",
+   "level": "medium",
+   "key": "news:africa",
+   "text": "only 2 stories in the last 48 h"
   },
   {
    "sev": "medium",
@@ -51,33 +51,6 @@
    "level": "medium",
    "key": "news:bev",
    "text": "only 2 stories in the last 96 h"
-  },
-  {
-   "sev": "medium",
-   "where": "arabic:edition",
-   "what": "1 of 7 edition stories have no Arabic text",
-   "fix": "i18n.mjs translation pass",
-   "level": "medium",
-   "key": "arabic:edition",
-   "text": "1 of 7 edition stories have no Arabic text"
-  },
-  {
-   "sev": "medium",
-   "where": "arabic:takeaway",
-   "what": "the day's takeaway has no Arabic text",
-   "fix": "i18n.mjs",
-   "level": "medium",
-   "key": "arabic:takeaway",
-   "text": "the day's takeaway has no Arabic text"
-  },
-  {
-   "sev": "medium",
-   "where": "arabic:playbook",
-   "what": "the Playbook memo has no Arabic version yet",
-   "fix": "i18n.mjs",
-   "level": "medium",
-   "key": "arabic:playbook",
-   "text": "the Playbook memo has no Arabic version yet"
   },
   {
    "sev": "low",
