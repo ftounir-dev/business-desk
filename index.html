@@ -4143,7 +4143,7 @@ function coneChart(m){
     ${S?`<text x="${W-8}" y="${H-6}" class="cc-t" text-anchor="end">+2 ${L("weeks","sem.","أسابيع")}</text>`:""}
   </svg><div class="cc-k"><span><i class="cc-l"></i>${L("Price","Prix","السعر")}</span>${S?`<span><i style="background:${col(o.short.dir)};opacity:.7;clip-path:polygon(0 50%,100% 0,100% 100%)"></i>${L("2-week range","Fourchette 2 sem.","نطاق أسبوعين")} ${F(S[0])}–${F(S[1])}</span>`:""}${Mx?`<span><i style="background:#60a5fa;width:4px;height:12px"></i>${L("3-month range","Fourchette 3 mois","نطاق 3 أشهر")} ${F(Mx[0])}–${F(Mx[1])}</span>`:""}</div></div>`;
 }
-/* Expanded item: the move that matters, why, outlook (2 weeks / 3 months), signposts, what it means for ITE */
+/* Expanded item: the move that matters, why, outlook (2 weeks / 3 months), signposts, what it means for the company */
 /* The market analysis, told in one order everywhere (app, web, PDF):
    1 What happened · 2 Why it moved · 3 Behind the causes · 4 What it means for us · 5 What next · 6 What to do · sources.
    The pieces come from the analysis blocks below; nothing is shown twice. */
@@ -4475,7 +4475,7 @@ function normMoves(B){
 /* market viewer: one market at a time in a panel (full screen on phones, a side drawer on laptops),
    with previous / next, swipe, arrow keys, and shortcuts to each section of the explanation */
 // ✨ AI explanation of a market move: a price chart, the key figures, the chain of causes (who, which way, sources),
-// what it means for ITE, what to watch
+// what it means for the company, what to watch
 function aiExplain(m,bodyOnly){
   const L=(e,f,a)=>lang==="ar"?a:lang==="fr"?f:e,d=m.drivers||{},X=d.explain||{},x=(lang!=="en"&&X[lang])||X.en;if(!x)return"";
   const heads=d.heads||[],cost=m.cost>0;
@@ -4512,7 +4512,7 @@ function aiExplain(m,bodyOnly){
     ${(x.key||[]).length?`<div class="aix-k">${x.key.map(k=>`<div><b>${esc(k.value)}</b><small>${esc(k.label)}</small></div>`).join("")}</div>`:""}
     <h4>${L("How it happened","Comment c'est arrivé","كيف حدث ذلك")}</h4><ol class="aix-c">${steps}</ol>
     ${behind}
-    ${x.means?`<div class="aix-m ${link}"><div class="aix-mh"><h4>${L("What it means for ITE","Ce que cela signifie pour ITE","ماذا يعني ذلك لـ ITE")}</h4>${link?`<span>${link==="direct"?L("Direct input","Intrant direct","مدخل مباشر"):L("Indirect signal","Signal indirect","مؤشر غير مباشر")}</span>`:""}</div><p>${hl(x.means)}</p></div>`:""}
+    ${x.means?`<div class="aix-m ${link}"><div class="aix-mh"><h4>${L("What it means for us","Ce que cela signifie pour nous","ماذا يعني ذلك لنا")}</h4>${link?`<span>${link==="direct"?L("Direct input","Intrant direct","مدخل مباشر"):L("Indirect signal","Signal indirect","مؤشر غير مباشر")}</span>`:""}</div><p>${hl(x.means)}</p></div>`:""}
     ${(x.watch||[]).length?`<h4>${L("What to watch","À surveiller","ما يجب مراقبته")}</h4><div class="aix-wt">${x.watch.map(w=>`<div><span>👁</span><p>${esc(w)}</p></div>`).join("")}</div>`:""}
     ${used.length?`<details class="aix-s"><summary>${L("Sources","Sources","المصادر")} · ${used.length}</summary>${used.map(n=>`<a href="${esc(heads[n-1].url||"#")}" target="_blank" rel="noopener"><b>${n}</b><span>${esc(heads[n-1].title)} <small>${esc(heads[n-1].source||"")}</small></span></a>`).join("")}</details>`:""}
     <p class="aix-n">${L("Written by AI from the sourced causes; check the sources before acting.","Rédigé par l'IA à partir des causes sourcées ; vérifiez les sources avant d'agir.","كتبه الذكاء الاصطناعي من الأسباب الموثقة؛ تحقق من المصادر قبل اتخاذ القرار.")} · ${fdate(X.at)}</p>`;
@@ -4705,7 +4705,17 @@ function rpHtml(m){
   return `<section class="rn-pg"><div class="rn-body">${p1}</div>${foot(1)}</section><section class="rn-pg"><div class="rn-body">${p2}</div>${foot(2)}</section>`;
 }
 // USD/XAF is 655.957 ÷ EUR/USD (XAF is fixed to the euro): give it EUR/USD's full year of history, so it has 1M, 3M, 6M and 1Y like the others
-function fixB(b){try{const all=[];(function w(x){if(!x||typeof x!=="object")return;if(Array.isArray(x)){x.forEach(w);return;}if(x.id&&"value" in x)all.push(x);else for(const k in x)w(x[k]);})(b.markets||b);
+/* The company is never named on screen: "ITE Congo" / "ITE" in the AI texts become "the company" (in the text's own language).
+   News titles, sources and links are left as published. */
+function noCompany(b){const ar=/[\u0600-\u06ff]/,fr=/[éèàùâêîôûç]|\b(le|la|les|des|du|pour|est|une)\b/i;
+  const AR_CO=/(ل)?(?:شركتي|شركة)?\s*إي\s*تي\s*إي(?:\s*كونغو)?/g;   // the name written out in Arabic letters
+  const fix=t=>{if(typeof t!=="string")return t;if(AR_CO.test(t)){AR_CO.lastIndex=0;t=t.replace(AR_CO,(z,l)=>l?"للشركة":"الشركة");}if(!/\bITE\b/.test(t))return t;const A=ar.test(t),F=!A&&fr.test(t);
+    const co=A?"الشركة":F?"l'entreprise":"the company";
+    return t.replace(/\bITE Congo['’]s\b/g,A?"الشركة":F?"de l'entreprise":"the company's").replace(/\b(for|pour)\s+ITE(?: Congo)?\b/g,(z,w)=>w+" "+(F?"l'entreprise":co))
+      .replace(/(لـ|ل)\s*ITE(?: Congo)?/g,"للشركة").replace(/\bITE(?: Congo)?\b/g,co).replace(/^the company/,"The company").replace(/([.!?]\s+)the company/g,"$1The company");};
+  const walk=(o,k)=>{if(Array.isArray(o))return o.map(v=>walk(v,k));if(o&&typeof o==="object"){for(const kk in o){if(kk==="title"&&o.url||kk==="url"||kk==="source")continue;o[kk]=walk(o[kk],kk);}return o;}return fix(o);};
+  try{walk(b);}catch(e){}return b;}
+function fixB(b){noCompany(b);try{const all=[];(function w(x){if(!x||typeof x!=="object")return;if(Array.isArray(x)){x.forEach(w);return;}if(x.id&&"value" in x)all.push(x);else for(const k in x)w(x[k]);})(b.markets||b);
   const eu=all.find(m=>m.id==="eurusd"),PEG=655.957;if(!eu||!(eu.long||[]).length)return;
   all.filter(m=>m.id==="usdxaf"&&(!(m.long||[]).length||m.long.length<eu.long.length*.8)).forEach(m=>{m.long=eu.long.map(([d,v])=>[d,+(PEG/v).toFixed(3)]);
     const ago=n=>{const t=Date.now()-n*864e5,p=m.long.filter(q=>+new Date(q[0])<=t).pop();return p?(m.value/p[1]-1)*100:null;};
