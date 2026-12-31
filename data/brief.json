@@ -17,8 +17,8 @@
     "ok": true
    },
    "official": {
-    "fresh": 7,
-    "total": 7,
+    "fresh": 10,
+    "total": 10,
     "ok": true
    },
    "markets": {
@@ -57,7 +57,7 @@
   "translate": "google",
   "static_days": 17
  },
- "generated_at": "2026-12-31T07:08:30.646Z",
+ "generated_at": "2026-12-31T07:36:53.524Z",
  "follow": [
   "BEAC",
   "CEMAC",
@@ -77,13 +77,13 @@
   "sub_topic": "bd-rayan-push-8dc2b9425e0b"
  },
  "alerts": "https://ntfy.sh/bd-rayan-fc9d86a0e5",
- "summary_at": "2026-12-31T07:08:29.562Z",
+ "summary_at": "2026-12-31T07:36:52.617Z",
  "edition": "morning",
  "summary_mode": "rules",
  "peg": 655.957,
  "fx": {
-  "eurusd": 1.0590976476669312,
-  "usdxaf": 619.3546000644953,
+  "eurusd": 1.0586491823196411,
+  "usdxaf": 619.6169712828862,
   "usdxaf_prev": 617.1243860912546,
   "date": "2026-12-31"
  },
@@ -95,10 +95,10 @@
    "unit": "XAF per USD",
    "dp": 1,
    "cost": 1,
-   "value": 620.2728940064717,
+   "value": 619.6169712828862,
    "prev": 617.1243860912546,
    "date": "2026-12-31",
-   "change_pct": 0.5101901636328288,
+   "change_pct": 0.4039032078150706,
    "series": [
     [
      "2026-12-01",
@@ -186,7 +186,7 @@
     ],
     [
      "2026-12-31",
-     620.2728940064717
+     619.6169712828862
     ]
    ],
    "source": "655.957 ÷ EUR/USD",
@@ -248,13 +248,13 @@
     ],
     [
      "2026-12-31",
-     619.3546000644953
+     619.6169712828862
     ]
    ],
    "drivers": {
     "at": "2026-12-31T01:13:57.919Z",
     "chg": 0.286977303992475,
-    "move": "Up 2.8% over a month, to 619.4 XAF per USD (mirror of EUR/USD)",
+    "move": "Up 2.8% over a month, to 619.6 XAF per USD (mirror of EUR/USD)",
     "move_fr": "Hausse de 2,7 % en un mois, de ~603 à 619 XAF par USD",
     "points": [
      {
@@ -703,7 +703,7 @@
     "desk": "2026-12-30T21:38:27Z",
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-31T07:22:08.322Z",
+     "at": "2026-12-31T07:50:31.498Z",
      "mode": "rules",
      "issues": 0
     }
@@ -716,10 +716,10 @@
    "unit": "USD per EUR",
    "dp": 4,
    "cost": -1,
-   "value": 1.0575296878814697,
+   "value": 1.0586491823196411,
    "prev": 1.062925100326538,
    "date": "2026-12-31",
-   "change_pct": -0.5076004361371123,
+   "change_pct": -0.4022783924834794,
    "series": [
     [
      "2026-12-01",
@@ -807,7 +807,7 @@
     ],
     [
      "2026-12-31",
-     1.0575296878814697
+     1.0586491823196411
     ]
    ],
    "long": [
@@ -1849,7 +1849,7 @@
     ],
     [
      "2026-12-31",
-     1.05753
+     1.05865
     ]
    ],
    "hist": {
@@ -1859,18 +1859,18 @@
     "m6": -7.6,
     "y1": -9,
     "hi52": 1.2017642259597778,
-    "lo52": 1.0575296878814697,
+    "lo52": 1.0586491823196411,
     "hi52_date": "2026-01-28",
     "lo52_date": "2026-12-31",
-    "ma20": 1.07452,
-    "ma50": 1.09468,
-    "ma200": 1.13852,
+    "ma20": 1.07458,
+    "ma50": 1.0947,
+    "ma200": 1.13853,
     "vol_ann": 5.6,
-    "y2": 1.6,
+    "y2": 1.7,
     "since": "2024-12-31",
     "hi3m": 1.12545,
     "hi3m_date": "2026-10-04",
-    "lo3m": 1.0591,
+    "lo3m": 1.05865,
     "lo3m_date": "2026-12-31"
    },
    "source": "Yahoo Finance",
@@ -2104,7 +2104,7 @@
       "r": 0.06,
       "n": 90,
       "m1a": -2.5,
-      "m1b": -2.8
+      "m1b": -2.7
      },
      {
       "peer": "brent",
@@ -2112,7 +2112,7 @@
       "r": 0.18,
       "n": 90,
       "m1a": -2.5,
-      "m1b": -8.2
+      "m1b": -7.8
      }
     ],
     "analysis": "",
@@ -2433,7 +2433,7 @@
     "desk": "2026-12-30T21:38:27Z",
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-31T07:22:08.322Z",
+     "at": "2026-12-31T07:50:31.498Z",
      "mode": "rules",
      "issues": 0
     }
@@ -3786,15 +3786,15 @@
       "name": "Crude Oil WTI",
       "r": 0.86,
       "n": 90,
-      "m1a": -8.2,
-      "m1b": -8.7
+      "m1a": -7.8,
+      "m1b": -8.4
      },
      {
       "peer": "eurusd",
       "name": "EUR/USD",
       "r": 0.18,
       "n": 90,
-      "m1a": -8.2,
+      "m1a": -7.8,
       "m1b": -2.5
      }
     ],
@@ -4095,7 +4095,7 @@
     "desk": "2026-12-30T21:38:27Z",
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-31T07:22:08.322Z",
+     "at": "2026-12-31T07:50:31.498Z",
      "mode": "rules",
      "issues": 0
     }
@@ -5448,8 +5448,8 @@
       "name": "Brent",
       "r": 0.86,
       "n": 90,
-      "m1a": -8.7,
-      "m1b": -8.2
+      "m1a": -8.4,
+      "m1b": -7.8
      }
     ],
     "analysis": "",
@@ -5792,7 +5792,7 @@
     "desk": "2026-12-30T21:38:27Z",
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-31T07:22:08.322Z",
+     "at": "2026-12-31T07:50:31.498Z",
      "mode": "rules",
      "issues": 0
     }
@@ -6965,9 +6965,9 @@
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/GC%3DF",
    "why": {
-    "en": "Up 1.2%, moving with Silver (+4.7%): a broad rally rather than one-off news.",
-    "fr": "En hausse de 1,2%, comme l'argent (+4,7%) : un mouvement d'ensemble plutôt qu'une nouvelle isolée.",
-    "ar": "ارتفاع 1.2% بالتوازي مع Silver (+4.7%): حركة عامة وليست خبرًا منفردًا."
+    "en": "Up 1.4%, moving with Silver (+5.5%): a broad rally rather than one-off news.",
+    "fr": "En hausse de 1,4%, comme l'argent (+5,5%) : un mouvement d'ensemble plutôt qu'une nouvelle isolée.",
+    "ar": "ارتفاع 1.4% بالتوازي مع Silver (+5.5%): حركة عامة وليست خبرًا منفردًا."
    },
    "drivers": {
     "at": "2026-12-31T01:13:57.923Z",
@@ -7165,7 +7165,7 @@
       "name": "EUR/USD",
       "r": 0.06,
       "n": 90,
-      "m1a": -2.8,
+      "m1a": -2.7,
       "m1b": -2.5
      },
      {
@@ -7173,8 +7173,8 @@
       "name": "Silver",
       "r": 0.89,
       "n": 90,
-      "m1a": -2.8,
-      "m1b": -4.7
+      "m1a": -2.7,
+      "m1b": -3.9
      }
     ],
     "analysis": "",
@@ -7379,7 +7379,7 @@
     "desk": "2026-12-30T21:38:27Z",
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-31T07:22:08.322Z",
+     "at": "2026-12-31T07:50:31.498Z",
      "mode": "rules",
      "issues": 0
     }
@@ -8552,9 +8552,9 @@
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/SI%3DF",
    "why": {
-    "en": "Up 4.7%, moving with Gold (+1.2%): a broad rally rather than one-off news.",
-    "fr": "En hausse de 4,7%, comme l'or (+1,2%) : un mouvement d'ensemble plutôt qu'une nouvelle isolée.",
-    "ar": "ارتفاع 4.7% بالتوازي مع Gold (+1.2%): حركة عامة وليست خبرًا منفردًا."
+    "en": "Up 5.5%, moving with Gold (+1.4%): a broad rally rather than one-off news.",
+    "fr": "En hausse de 5,5%, comme l'or (+1,4%) : un mouvement d'ensemble plutôt qu'une nouvelle isolée.",
+    "ar": "ارتفاع 5.5% بالتوازي مع Gold (+1.4%): حركة عامة وليست خبرًا منفردًا."
    },
    "drivers": {
     "at": "2026-12-31T01:13:57.923Z",
@@ -8727,8 +8727,8 @@
       "name": "Gold",
       "r": 0.89,
       "n": 90,
-      "m1a": -4.7,
-      "m1b": -2.8
+      "m1a": -3.9,
+      "m1b": -2.7
      }
     ],
     "analysis": "",
@@ -8883,7 +8883,7 @@
     "desk": "2026-12-30T17:26:26Z",
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-31T07:22:08.322Z",
+     "at": "2026-12-31T07:50:31.498Z",
      "mode": "rules",
      "issues": 0
     }
@@ -8919,6 +8919,7 @@
     "ma50": 1497.84,
     "ma200": 1573.35,
     "vol_ann": 9.6,
+    "y2": null,
     "since": "2025-12-26"
    },
    "source": "Trading Economics",
@@ -10400,7 +10401,7 @@
     "desk": "2026-12-30T17:26:26Z",
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-31T07:22:08.322Z",
+     "at": "2026-12-31T07:50:31.498Z",
      "mode": "rules",
      "issues": 0
     }
@@ -10413,8 +10414,8 @@
    "unit": "USD/t",
    "dp": 0,
    "cost": 1,
-   "value": 1144.361969742702,
-   "prev": 1142.6479977460826,
+   "value": 1144.6359829119654,
+   "prev": 1142.9216005111984,
    "change_pct": 0.15,
    "date": "2026-12-30",
    "series": [],
@@ -10436,6 +10437,7 @@
     "ma50": 1083.98,
     "ma200": 1133.75,
     "vol_ann": 25.6,
+    "y2": null,
     "since": "2025-12-25"
    },
    "source": "Trading Economics",
@@ -11915,7 +11917,7 @@
     "desk": "2026-12-30T17:26:26Z",
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-31T07:22:08.322Z",
+     "at": "2026-12-31T07:50:31.498Z",
      "mode": "rules",
      "issues": 0
     }
@@ -13191,7 +13193,7 @@
       "r": 0.38,
       "n": 90,
       "m1a": -0.7,
-      "m1b": -7.6
+      "m1b": -7.3
      }
     ],
     "analysis": "",
@@ -13298,7 +13300,7 @@
     "desk": "2026-12-30T17:26:26Z",
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-31T07:22:08.322Z",
+     "at": "2026-12-31T07:50:31.498Z",
      "mode": "rules",
      "issues": 0
     }
@@ -13563,7 +13565,7 @@
     "desk": "2026-12-30T17:26:26Z",
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-31T07:22:08.322Z",
+     "at": "2026-12-31T07:50:31.498Z",
      "mode": "rules",
      "issues": 0
     }
@@ -13576,8 +13578,8 @@
    "unit": "USD/t",
    "dp": 0,
    "cost": 1,
-   "value": 1075.1438759369812,
-   "prev": 1014.0712428262118,
+   "value": 1074.902036633624,
+   "prev": 1013.8431409987182,
    "change_pct": 6.022518984027236,
    "date": "2026-12-31",
    "series": [],
@@ -13634,14 +13636,152 @@
     ]
    ],
    "drivers": {
-    "at": "2026-12-31T07:13:38.527Z",
-    "chg": 6.022518984027236,
-    "move": "Up 6.02% on the day to 1075 USD/t",
-    "move_fr": "En hausse de 6,02 % sur la journée à 1075 USD/t",
-    "points": [],
-    "points_fr": [],
-    "en": "PET bottle grade futures in China jumped 6.02% to 1075 USD/t, tracking broader feedstock cost pressures, though specific daily triggers are unreferenced in the headlines.",
-    "fr": "Les contrats à terme sur le PET de qualité bouteille en Chine ont bondi de 6,02 % à 1075 USD/t, suivant les pressions plus larges sur les coûts des matières premières, bien que les déclencheurs journaliers spécifiques ne soient pas mentionnés dans les titres.",
+    "at": "2026-12-31T01:14:05.181Z",
+    "chg": 0.7593610892904001,
+    "move": "Down 1.2% in a week, from about 1,033 to 1,021 USD/t",
+    "move_fr": "En baisse de 0,9 % sur la semaine dernière, d'environ 1 025 à 1 015,72 USD/t",
+    "points": [
+     {
+      "dir": "down",
+      "w": 32,
+      "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned and US crude stocks rose; Zhengzhou February PET then fell 1.77% to 7,750 yuan/t on 24 December.",
+      "how": "PET is made from PTA and MEG, both derived from oil; when crude falls, feedstock costs drop and bottle-chip futures and offers follow.",
+      "src": [
+       2,
+       1
+      ],
+      "desk": true,
+      "verify": {
+       "level": "tier1",
+       "by": [
+        "Reuters"
+       ]
+      }
+     },
+     {
+      "dir": "down",
+      "w": 21,
+      "text": "Brent settled 0.7% lower at $90.15 on 28 December and 0.9% lower at $89.37 on 29 December, then fell 2.2% to $87.43 on 30 December on an 8.5-million-barrel US stock build.",
+      "how": "Each further drop in crude lowers the cost of paraxylene, PTA and MEG, so chip makers keep trimming offers.",
+      "src": [
+       5,
+       4,
+       3,
+       6
+      ],
+      "desk": true,
+      "verify": {
+       "level": "tier1",
+       "by": [
+        "Reuters",
+        "Bloomberg"
+       ]
+      }
+     },
+     {
+      "dir": "up",
+      "w": 29,
+      "data": true,
+      "feed": true,
+      "src": [],
+      "text": "Feedstock costs rose over the week: PTA futures +5.5% and MEG futures +3.6% in China, adding about 338 RMB to the raw-material cost of a tonne of PET (+5.0%).",
+      "how": "PTA and MEG are about 85–90% of the cost of making PET, so producers move their bottle-grade offers with them; dearer feedstock pushes PET up.",
+      "verify": {
+       "level": "data",
+       "by": [
+        "Zhengzhou & Dalian futures"
+       ]
+      }
+     },
+     {
+      "dir": "up",
+      "w": 11,
+      "text": "Two tankers were struck near Oman on 28 December and Iran refused talks without sanctions relief; Brent rose 1.2% to $91.21 early on 29 December and February PET closed 0.03% higher at 7,672 yuan/t.",
+      "how": "Attacks on Gulf shipping raise crude and feedstock costs, which briefly halted the slide in bottle-chip prices.",
+      "src": [
+       7,
+       8
+      ],
+      "desk": true,
+      "verify": {
+       "level": "tier1",
+       "by": [
+        "Reuters"
+       ]
+      }
+     },
+     {
+      "dir": "up",
+      "w": 7,
+      "text": "Reuters reported on 30 December that Trump's security aides met with military action against Iran on the table, and Iran claimed six more tankers ablaze near Hormuz; PET futures recovered part of the week's loss on 31 December.",
+      "how": "A bigger Gulf supply risk lifts crude and the PTA and MEG it makes, so PET producers' costs and offers rise.",
+      "src": [
+       10,
+       9
+      ],
+      "desk": true,
+      "verify": {
+       "level": "tier1",
+       "by": [
+        "Reuters"
+       ]
+      }
+     }
+    ],
+    "points_fr": [
+     {
+      "dir": "down",
+      "w": 45,
+      "src": [
+       1,
+       2
+      ],
+      "text": "Le Brent a perdu 3,46 % à 90,65 $ le 23 décembre après que Trump a déclaré qu'aucune action militaire contre l'Iran n'était prévue et que les stocks américains ont augmenté ; le PET de février à Zhengzhou a cédé 1,77 % à 7 750 yuans/t le 24 décembre.",
+      "how": "Le PET est fabriqué à partir de PTA et de MEG, tous deux issus du pétrole ; quand le brut baisse, les coûts des matières premières reculent et les prix du PET suivent."
+     },
+     {
+      "dir": "down",
+      "w": 30,
+      "src": [
+       3,
+       4,
+       5,
+       6
+      ],
+      "text": "Le Brent a clôturé en baisse de 0,7 % à 90,15 $ le 28 décembre, de 0,9 % à 89,37 $ le 29, puis a perdu 2,2 % à 87,43 $ le 30 après une hausse de 8,5 millions de barils des stocks américains.",
+      "how": "Chaque nouvelle baisse du brut réduit le coût du paraxylène, du PTA et du MEG, et les producteurs continuent de baisser leurs offres."
+     },
+     {
+      "dir": "up",
+      "w": 15,
+      "src": [
+       7,
+       8
+      ],
+      "text": "Deux pétroliers ont été touchés près d'Oman le 28 décembre et l'Iran a refusé de négocier sans levée des sanctions ; le Brent a gagné 1,2 % à 91,21 $ tôt le 29 décembre et le PET de février a clôturé en hausse de 0,03 % à 7 672 yuans/t.",
+      "how": "Les attaques contre le transport maritime dans le Golfe renchérissent le brut et les matières premières, ce qui a brièvement stoppé la baisse du PET."
+     },
+     {
+      "dir": "up",
+      "w": 10,
+      "src": [
+       9,
+       10
+      ],
+      "text": "Reuters a rapporté le 30 décembre que les conseillers de sécurité de Trump se sont réunis avec une action militaire contre l'Iran sur la table, et l'Iran a revendiqué six nouveaux pétroliers en feu près d'Ormuz ; le PET a regagné une partie de la perte hebdomadaire le 31 décembre.",
+      "how": "Un risque accru sur l'offre du Golfe renchérit le brut et donc le PTA et le MEG, ce qui relève les coûts et les offres des producteurs de PET."
+     },
+     {
+      "dir": "up",
+      "w": 40,
+      "data": true,
+      "src": [],
+      "text": "Les coûts des matières premières ont augmenté sur la période : contrats PTA +5.5% et MEG +3.6% en Chine, soit environ 338 RMB de plus par tonne de PET (+5.0%).",
+      "how": "Le PTA et le MEG représentent 85 à 90 % du coût du PET : les producteurs alignent leurs prix sur eux."
+     }
+    ],
+    "en": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned and US crude stocks rose; Zhengzhou February PET then fell 1.77% to 7,750 yuan/t on 24 December.",
+    "fr": "Le Brent a perdu 3,46 % à 90,65 $ le 23 décembre après que Trump a déclaré qu'aucune action militaire contre l'Iran n'était prévue et que les stocks américains ont augmenté ; le PET de février à Zhengzhou a cédé 1,77 % à 7 750 yuans/t le 24 décembre.",
     "tags": [
      "Feedstock pressure",
      "Resin rally"
@@ -13659,7 +13799,79 @@
     "data_facts": "",
     "heads": [
      {
-      "title": "PET prices, resin market & spot price index",
+      "title": "Oil prices settle 3% lower after Trump rules out immediate military action against Iran",
+      "source": "Reuters",
+      "url": "https://www.investing.com/news/commodities-news/oil-prices-fall-slightly-after-trump-says-no-iran-attack-plan-5101838",
+      "date": "2026-12-23T00:00:00Z"
+     },
+     {
+      "title": "ZCE Feb PET bottle chip contract closes 1.77% lower",
+      "source": "CCFGroup",
+      "url": "https://www.ccfgroup.com/newscenter/newsview.php?Class_ID=500000&Info_ID=2026122430102",
+      "date": "2026-12-24T00:00:00Z"
+     },
+     {
+      "title": "Oil prices settle lower, shaking off US strike on Cuba",
+      "source": "Reuters",
+      "url": "https://www.investing.com/news/commodities-news/oil-falls-as-us-push-for-direct-talks-with-iran-reduces-middle-east-tensions-5104234",
+      "date": "2026-12-28T00:00:00Z"
+     },
+     {
+      "title": "Oil Falls as Middle East Crude Flows Hold",
+      "source": "Bloomberg",
+      "url": "https://www.rigzone.com/news/wire/oil_falls_as_middle_east_crude_flows_hold-29-dec-2026-185427-article/",
+      "date": "2026-12-29T00:00:00Z"
+     },
+     {
+      "title": "Oil falls more than 2% on rising US inventories",
+      "source": "Reuters",
+      "url": "https://live.euronext.com/en/financial-news/oil-falls-more-2-rising-us-inventories",
+      "date": "2026-12-30T00:00:00Z"
+     },
+     {
+      "title": "ZCE Feb PET bottle chip contract closes 0.49% lower",
+      "source": "CCFGroup",
+      "url": "https://www.ccfgroup.com/newscenter/newsview.php?Class_ID=500000&Info_ID=2026122830104",
+      "date": "2026-12-28T00:00:00Z"
+     },
+     {
+      "title": "Oil prices rise as Hormuz tanker attacks revive supply concern",
+      "source": "Reuters",
+      "url": "https://www.businessday.co.za/markets/2026-12-29-oil-prices-rise-as-hormuz-tanker-attacks-revive-supply-concern/",
+      "date": "2026-12-29T00:00:00Z"
+     },
+     {
+      "title": "ZCE Feb PET bottle chip contract closes 0.03% higher",
+      "source": "CCFGroup",
+      "url": "https://www.ccfgroup.com/newscenter/newsview.php?Class_ID=500000&Info_ID=2026122930082",
+      "date": "2026-12-29T00:00:00Z"
+     },
+     {
+      "title": "Trump aides meet on Iran next steps, possibly Cuba, sources say",
+      "source": "Reuters",
+      "url": "https://kelo.com/2026/12/30/trump-aides-meet-on-iran-next-steps-possibly-cuba-sources-say/",
+      "date": "2026-12-30T00:00:00Z"
+     },
+     {
+      "title": "[Crude oil] Oil prices dragged down by rising US inventory",
+      "source": "CCFGroup",
+      "url": "https://www.ccfgroup.com/newscenter/newsview.php?Class_ID=500000&Info_ID=2026123130033",
+      "date": "2026-12-31T00:00:00Z"
+     },
+     {
+      "title": "Oil falls more than 2% on rising US inventories",
+      "source": "Reuters",
+      "url": "https://live.euronext.com/en/financial-news/oil-falls-more-2-rising-us-inventories",
+      "date": "2026-12-30T00:00:00Z"
+     },
+     {
+      "title": "ZCE Feb PET bottle chip contract closes 0.05% lower",
+      "source": "CCFGroup",
+      "url": "https://www.ccfgroup.com/newscenter/newsview.php?Class_ID=500000&Info_ID=2026123030085",
+      "date": "2026-12-30T00:00:00Z"
+     },
+     {
+      "title": "EU launches safeguard investigation into PET, rPET, TA, MEG and PIA imports",
       "source": "ICIS",
       "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNZUhLWDVEbnM5ejYxS0Q1RzlwQk1JSWdnZVNqUHVIXzYtR1FRNXVlWGlkQUNtZV9YT2l1amlJSmR1TjBWOWFNMHVoNzJ0U3dEV0pFdU81enRuNGZiV3lPWE5GN1pOUjRLVFJGM0dWZzk0S2NmTHNwdjBXRDZ0aFRfX01HaGk?oc=5",
       "date": "2018-11-08T11:20:58.000Z"
@@ -13765,17 +13977,118 @@
      {
       "text": "The European PET market turns bullish following an Asia price spike, meaning higher import costs for buyers who rely on Asian shipments.",
       "src": [
-       2
+       11,
+       12
       ],
       "verify": {
        "level": "tier1",
        "by": [
-        "ICIS"
+        "Reuters"
+       ]
+      }
+     },
+     {
+      "text": "The EU opened a safeguard probe on 6 November into PET, rPET, PTA and MEG imports; PET Europe says provisional measures could come around end-Q1 2027, on top of 6.6–24.2% anti-dumping duties on Chinese PET.",
+      "src": [
+       13,
+       14
+      ],
+      "verify": {
+       "level": "tier1",
+       "by": [
+        "ICIS",
+        "Argus"
        ]
       }
      }
     ],
     "srcv": 6,
+    "i18n": {
+     "fr": {
+      "move": "En baisse de 2 % sur une semaine, passant d'environ 1 026 à 1 005 USD/t",
+      "en": "Le Brent a perdu 3,46 % à 90,65 $ le 23 décembre après que Trump a déclaré qu'aucune action militaire contre l'Iran n'était prévue et que les stocks américains ont augmenté ; le PET de février à Zhengzhou a cédé 1,77 % à 7 750 yuans/t le 24 décembre.",
+      "points": [
+       "Le Brent a perdu 3,46 % à 90,65 $ le 23 décembre après que Trump a déclaré qu'aucune action militaire contre l'Iran n'était prévue et que les stocks américains ont augmenté ; le PET de février à Zhengzhou a cédé 1,77 % à 7 750 yuans/t le 24 décembre.",
+       "Le Brent a clôturé en baisse de 0,7 % à 90,15 $ le 28 décembre, de 0,9 % à 89,37 $ le 29, puis a perdu 2,2 % à 87,43 $ le 30 après une hausse de 8,5 millions de barils des stocks américains.",
+       "Deux pétroliers ont été touchés près d'Oman le 28 décembre et l'Iran a refusé de négocier sans levée des sanctions ; le Brent a gagné 1,2 % à 91,21 $ tôt le 29 décembre et le PET de février a clôturé en hausse de 0,03 % à 7 672 yuans/t.",
+       "Reuters a rapporté le 30 décembre que les conseillers de sécurité de Trump se sont réunis avec une action militaire contre l'Iran sur la table, et l'Iran a revendiqué six nouveaux pétroliers en feu près d'Ormuz ; le PET a regagné une partie de la perte hebdomadaire le 31 décembre.",
+       "Les coûts des matières premières ont augmenté sur la période : contrats PTA +5.5% et MEG +3.6% en Chine, soit environ 338 RMB de plus par tonne de PET (+5.0%)."
+      ],
+      "analysis": "Les prix ont légèrement dérivé à la baisse au cours de la semaine sans catalyseur de premier plan dans les titres fournis. Les acheteurs de résine ont globalement évalué les risques et maintenu des achats prudents à l'approche de la nouvelle année.",
+      "context": [
+       "Les producteurs de résine américains font face à d'éventuels retours de bâton tarifaires, modifiant la dynamique des exportations et les structures de coûts que les acheteurs doivent surveiller face aux mutations du marché nord-américain.",
+       "L'Inde constate des hausses de prix producteurs soutenant le sentiment de marché tandis que les prix au comptant restent stables, et la Chine enregistre de nouvelles substances destinées au contact alimentaire, affectant la conformité régionale."
+      ],
+      "hows": [
+       "Le PET est fabriqué à partir de PTA et de MEG, tous deux issus du pétrole ; quand le brut baisse, les coûts des matières premières reculent et les prix du PET suivent.",
+       "Chaque nouvelle baisse du brut réduit le coût du paraxylène, du PTA et du MEG, et les producteurs continuent de baisser leurs offres.",
+       "Les attaques contre le transport maritime dans le Golfe renchérissent le brut et les matières premières, ce qui a brièvement stoppé la baisse du PET.",
+       "Un risque accru sur l'offre du Golfe renchérit le brut et donc le PTA et le MEG, ce qui relève les coûts et les offres des producteurs de PET.",
+       "Le PTA et le MEG représentent 85 à 90 % du coût du PET : les producteurs alignent leurs prix sur eux."
+      ],
+      "corr": "",
+      "tags": [
+       "Résine PET",
+       "Marché Chine",
+       "Achats prudents"
+      ],
+      "short_base": "995",
+      "short_why": "Poussé à la baisse par la chute du Brent et la faiblesse du sentiment sur les futures suite à la détente des primes de risque géopolitique.",
+      "medium_base": "1005",
+      "medium_why": "Des fondamentaux équilibrés entre l'adoucissement des coûts de matières premières et la demande régulière d'emballage ancrent les prix près des niveaux actuels.",
+      "watch": [
+       "Tendances des futures à Zhengzhou",
+       "Développements géopolitiques urgents au Moyen-Orient",
+       "Prévisions de demande pour la saison d'embouteillage"
+      ],
+      "reco_procurement": "Acheter 4 semaines de couverture en résine PET dès maintenant ; étager des volumes supplémentaires sur les faiblesses.",
+      "reco_finance": "Maintenir les modèles de tarification actuels stables ; aucun ajustement immédiat des prix de détail requis en XAF.",
+      "action": ""
+     },
+     "ar": {
+      "move": "انخفض بنسبة 2% خلال أسبوع، متراجعاً من حوالي 1,026 إلى 1,005 دولار/طن",
+      "en": "هبط خام برنت 3.46% إلى 90.65 دولاراً في 23 ديسمبر بعد أن قال ترامب إنه لا توجد خطة لعمل عسكري ضد إيران وارتفعت مخزونات الخام الأمريكية، ثم تراجع عقد PET لشهر فبراير في تشنغتشو 1.77% إلى 7750 يواناً للطن في 24 ديسمبر.",
+      "points": [
+       "هبط خام برنت 3.46% إلى 90.65 دولاراً في 23 ديسمبر بعد أن قال ترامب إنه لا توجد خطة لعمل عسكري ضد إيران وارتفعت مخزونات الخام الأمريكية، ثم تراجع عقد PET لشهر فبراير في تشنغتشو 1.77% إلى 7750 يواناً للطن في 24 ديسمبر.",
+       "أغلق برنت منخفضاً 0.7% عند 90.15 دولاراً في 28 ديسمبر، و0.9% عند 89.37 دولاراً في 29 ديسمبر، ثم خسر 2.2% إلى 87.43 دولاراً في 30 ديسمبر بعد زيادة المخزونات الأمريكية 8.5 مليون برميل.",
+       "تعرضت ناقلتان لهجوم قرب عُمان في 28 ديسمبر ورفضت إيران التفاوض دون رفع العقوبات، فارتفع برنت 1.2% إلى 91.21 دولاراً صباح 29 ديسمبر وأغلق عقد PET لشهر فبراير مرتفعاً 0.03% عند 7672 يواناً للطن.",
+       "أفادت رويترز في 30 ديسمبر بأن مستشاري ترامب الأمنيين اجتمعوا مع طرح خيار العمل العسكري ضد إيران، وأعلنت إيران اشتعال ست ناقلات أخرى قرب هرمز، فاستعادت عقود PET جزءاً من خسارة الأسبوع في 31 ديسمبر.",
+       "ارتفعت كلفة المواد الخام: عقود PTA +5.5% وMEG +3.6% في الصين، أي نحو 338 يوان للطن من PET (+5.0%)."
+      ],
+      "analysis": "مالت الأسعار للتراجع بشكل طفيف خلال الأسبوع لعدم وجود محفزات أساسية في العناوين المقدمة. قام مشترو الراتنج عموماً بوزن المخاطر والحفاظ على حذر المشتريات متوجهين نحو العام الجديد.",
+      "context": [
+       "يواجه منتجو الراتنج في الولايات المتحدة رسوماً جمركية عكسية محتملة، وديناميكيات تصدير متغيرة وهياكل تكلفة يجب على المشترين مراقبتها لتحولات سوق أمريكا الشمالية.",
+       "تشهد الهند زيادات في أسعار المنتجين لتعزيز المعنوية بينما تظل الأسعار الفورية ثابتة، وتُسجل الصين مواد جديدة تلامس الأغذية، مما يؤثر على الامتثال الإقليمي."
+      ],
+      "hows": [
+       "يُصنع PET من حمض PTA وجلايكول MEG المشتقين من النفط، فعندما ينخفض الخام تنخفض تكلفة المواد الأولية وتتبعها أسعار رقائق العبوات.",
+       "كل تراجع إضافي في الخام يخفض تكلفة البارازايلين وPTA وMEG، فيواصل المنتجون خفض عروضهم.",
+       "الهجمات على الملاحة في الخليج ترفع تكلفة الخام والمواد الأولية، مما أوقف مؤقتاً تراجع أسعار رقائق العبوات.",
+       "يرفع تزايد خطر الإمداد من الخليج سعر الخام ومعه PTA وMEG، فترتفع تكاليف منتجي PET وعروضهم.",
+       "يمثل PTA وMEG نحو 85–90% من كلفة إنتاج PET، فيحرّك المنتجون أسعارهم معهما."
+      ],
+      "corr": "",
+      "tags": [
+       "راتنج PET",
+       "السوق الصيني",
+       "شراء حذر"
+      ],
+      "short_base": "995",
+      "short_why": "دُفعت للتراجع بفعل هبوط برنت وضعف معنويات العقود الآجلة إثر انحسار علاوات المخاطر الجيوسياسية.",
+      "medium_base": "1005",
+      "medium_why": "الأساسيات المتوازنة بين تكاليف اللقيم اللينة والطلب المستقر على التعبئة ترسخ الأسعار بالقرب من المستويات الحالية.",
+      "watch": [
+       "اتجاهات العقود الآجلة في تشنغتشو",
+       "تطورات العناوين العاجلة في الشرق الأوسط",
+       "توقعات الطلب لموسم التعبئة"
+      ],
+      "reco_procurement": "شراء 4 أسابيع من تغطية راتنج الـ PET الآن؛ وبناء أحجام إضافية تدريجياً عند الضعف.",
+      "reco_finance": "الحفاظ على نماذج التسعير الحالية ثابتة؛ ولا حاجة لتعديل فوري لسعر التجزئة بالفرنك الإفريقي (XAF).",
+      "action": ""
+     },
+     "at": "2026-12-31T00:12:31.172Z"
+    },
+    "carried_at": "2026-12-30T16:29:01.173Z",
     "explain": {
      "en": {
       "title": "Chinese PET bottle resin prices fell because crude oil and chemical feedstock costs dropped.",
@@ -13941,36 +14254,14 @@
      },
      "at": "2026-12-31T00:11:32.124Z"
     },
+    "desk": "2026-12-31T02:34:41Z",
     "unconfirmed": [],
     "unexplained": true,
     "analyst": true,
     "audit": {
-     "at": "2026-12-31T07:22:08.322Z",
+     "at": "2026-12-31T07:50:31.498Z",
      "mode": "rules",
-     "issues": 1
-    },
-    "i18n": {
-     "ar": {
-      "context": [
-       "يشهد سوق البولي إيثيلين تيريفثالات الأوروبي ارتفاعًا بعد ارتفاع الأسعار في آسيا، مما يعني ارتفاع تكاليف الاستيراد للمشترين الذين يعتمدون على الشحنات الآسيوية."
-      ],
-      "tags": [
-       "ضغط المواد الأولية",
-       "عرض الراتنج"
-      ],
-      "watch": [
-       "اتجاهات العقود الآجلة في تشنغتشو",
-       "التطورات العاجلة في عناوين الأخبار المتعلقة بالشرق الأوسط",
-       "توقعات الطلب لموسم التعبئة في الزجاجات"
-      ],
-      "move": "بارتفاع 6.02% خلال اليوم إلى 1075 دولارًا أمريكيًا/طن",
-      "en": "قفزت العقود الآجلة لبولي إثيلين تيريفثالات بدرجة زجاجات في الصين بنسبة 6.02% إلى 1075 دولارًا أمريكيًا للطن، مسجلةً ضغوطًا أوسع على تكلفة المواد الأولية، على الرغم من عدم الإشارة إلى المحفزات اليومية المحددة في العناوين الرئيسية.",
-      "analysis": "قفزت العقود الآجلة لبولي إثيلين تيريفثالات بدرجة زجاجات في الصين بنسبة 6.02% إلى 1075 دولارًا أمريكيًا للطن، مسجلةً ضغوطًا أوسع على تكلفة المواد الأولية، على الرغم من عدم الإشارة إلى المحفزات اليومية المحددة في العناوين الرئيسية.",
-      "short_why": "انخفضت الأسعار بسبب انخفاض خام برنت وضعف معنويات العقود الآجلة بعد تخفيف أقساط المخاطر الجيوسياسية.",
-      "medium_why": "تؤدي العوامل الأساسية المتوازنة بين انخفاض تكاليف المواد الأولية والطلب الثابت على مواد التغليف إلى تثبيت الأسعار بالقرب من مستوياتها الحالية.",
-      "reco_procurement": "اشترِ الآن تغطية راتنج البولي إيثيلين تيريفثالات لمدة 4 أسابيع؛ وأضف كميات إضافية في حالة الضعف.",
-      "reco_finance": "الحفاظ على استقرار نماذج التسعير الحالية؛ لا يلزم إجراء تعديل فوري على سعر التجزئة بالفرنك الأفريقي."
-     }
+     "issues": 2
     }
    }
   },
@@ -14198,6 +14489,55 @@
      }
     ],
     "srcv": 6,
+    "i18n": {
+     "fr": {
+      "points": [
+       "Le Brent a perdu 3,46 % à 90,65 $ le 23 décembre après que Trump a déclaré qu'aucune action militaire contre l'Iran n'était prévue pour l'instant ; les stocks américains ont augmenté de 828 000 barils et le dollar est resté proche d'un plus haut de 21 mois.",
+       "L'Iran a indiqué que quatre pétroliers avaient pris feu dans le détroit d'Ormuz le 16 décembre, ce qui a porté les contrats PX, PTA, MEG et PET à la hausse maximale autorisée le 17 décembre ; les attaques se sont ensuite étendues à Fujaïrah, Bassorah et la mer Rouge.",
+       "Les coûts des matières premières ont augmenté sur la période : contrats PTA +5.5% et MEG +3.6% en Chine, soit environ 338 RMB de plus par tonne de PET (+5.0%)."
+      ],
+      "hows": [
+       "Un brut moins cher réduit le coût du PTA et du MEG ; les producteurs asiatiques baissent donc leurs offres de PET à l'export pour écouler leurs cargaisons.",
+       "Les attaques sur les routes d'exportation du Golfe renchérissent le brut et les matières premières, ce qui a limité la baisse des offres asiatiques de PET.",
+       "Le PTA et le MEG représentent 85 à 90 % du coût du PET : les producteurs alignent leurs prix sur eux."
+      ],
+      "en": "Le Brent a perdu 3,46 % à 90,65 $ le 23 décembre après que Trump a déclaré qu'aucune action militaire contre l'Iran n'était prévue pour l'instant ; les stocks américains ont augmenté de 828 000 barils et le dollar est resté proche d'un plus haut de 21 mois."
+     },
+     "ar": {
+      "points": [
+       "هبط برنت 3.46% إلى 90.65 دولاراً في 23 ديسمبر بعد أن قال ترامب إنه لا توجد خطة حالية لعمل عسكري ضد إيران، وارتفعت مخزونات الخام الأمريكية 828 ألف برميل وبقي الدولار قرب أعلى مستوى في 21 شهراً.",
+       "قالت إيران إن أربع ناقلات اشتعلت فيها النيران في مضيق هرمز في 16 ديسمبر، فبلغت العقود الآجلة لـPX وPTA وMEG وPET الحد الأعلى للارتفاع في 17 ديسمبر، ثم امتدت الهجمات إلى الفجيرة والبصرة والبحر الأحمر.",
+       "ارتفعت كلفة المواد الخام: عقود PTA +5.5% وMEG +3.6% في الصين، أي نحو 338 يوان للطن من PET (+5.0%)."
+      ],
+      "hows": [
+       "رخص الخام يخفض تكلفة PTA وMEG، فيخفض المنتجون الآسيويون عروض تصدير PET لتصريف شحناتهم.",
+       "الهجمات على طرق التصدير في الخليج ترفع تكلفة الخام والمواد الأولية، مما حدّ من تراجع عروض تصدير PET الآسيوية.",
+       "يمثل PTA وMEG نحو 85–90% من كلفة إنتاج PET، فيحرّك المنتجون أسعارهم معهما."
+      ],
+      "en": "هبط برنت 3.46% إلى 90.65 دولاراً في 23 ديسمبر بعد أن قال ترامب إنه لا توجد خطة حالية لعمل عسكري ضد إيران، وارتفعت مخزونات الخام الأمريكية 828 ألف برميل وبقي الدولار قرب أعلى مستوى في 21 شهراً.",
+      "context": [
+       "بعد هذه التحركات، انخفض برنت بأكثر من 2% ليسجل 87.43 دولاراً في 30 ديسمبر على خلفية بناء مخزونات الخام الأمريكي بمقدار 8.5 مليون برميل؛ وأغلق عقد فبراير لـ PET في تشنغتشو منخفضاً بنسبة 0.05% عند 7,658 يوان/طن.",
+       "ذكرت وكالة إيسيس (ICIS) أن تكلفة الشحن من الصين إلى جبل علي بلغت 400–500 دولار/طن في نوفمبر وديسمبر مع فترة عبور لا تقل عن شهرين؛ حيث يؤدي تعطل الملاحة في الخليج والبحر الأحمر إلى بقاء التكاليف الواصلة لبوليمرات التيرثالات (PET) الآسيوية مرتفعة خارج آسيا."
+      ],
+      "tags": [
+       "فوب آسيا",
+       "تصدير الحيوانات الأليفة",
+       "التسعير"
+      ],
+      "watch": [
+       "تكافؤ الصادرات الآسيوية وأسعار الشحن",
+       "سحب الطلب الأمريكي",
+       "أسعار الراتنجات الأمريكية/الأوروبية المنافسة"
+      ],
+      "move": "بانخفاض قدره 1.3% في الأسبوع المنتهي في 23 ديسمبر، من 1,140 إلى 1,125 USD/t",
+      "analysis": "ظلت الأسعار القياسية لشرق آسيا FOB ثابتة خلال فترة التقييم الأسبوعية قبل أن تصحح قليلاً، مع عدم ذكر أي أخبار جديدة محددة.",
+      "short_why": "عوضت الأسواق الضعيفة خلال العطلات وأسعار FOB الثابتة الانخفاضات الأخيرة في المنبع.",
+      "medium_why": "إن انخفاض تكاليف المواد الخام في آسيا سوف يؤدي في النهاية إلى انخفاض عروض التصدير على ظهر السفينة (FOB).",
+      "reco_procurement": "تأمين الشحنات الأساسية فقط؛ تأجيل الطلبات الكبيرة للتسليم في وقت متأخر من الربع الأول.",
+      "reco_finance": "تأكد من أن سيولة الدولار الأمريكي تتوافق مع جداول الاستيراد القادمة نظرًا لقوة الدولار."
+     }
+    },
+    "carried_at": "2026-12-31T00:30:02.628Z",
     "outlook": {
      "short": {
       "dir": "sideways",
@@ -14274,7 +14614,7 @@
     "desk": "2026-12-30T17:26:26Z",
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-31T07:22:08.322Z",
+     "at": "2026-12-31T07:50:31.498Z",
      "mode": "rules",
      "issues": 2
     }
@@ -14287,12 +14627,12 @@
    "unit": "USD/t · weekly",
    "dp": 0,
    "cost": 1,
-   "value": 1459.3909692764282,
-   "prev": 1459.3909692764282,
+   "value": 1460.9358716011047,
+   "prev": 1460.9358716011047,
    "change_pct": 0,
    "date": "2026-12-23",
-   "low": 1454.1033208370209,
-   "high": 1464.6786177158356,
+   "low": 1455.6426256895065,
+   "high": 1466.229117512703,
    "series": [],
    "source": "Chemportal weekly polymer report",
    "url": "https://www.chemportal.com.tr/markets/polymers.html",
@@ -14310,7 +14650,7 @@
     ],
     [
      "2026-12-23",
-     1461.554753780365
+     1460.9358716011047
     ]
    ],
    "drivers": {
@@ -14572,7 +14912,7 @@
     "desk": "2026-12-30T17:26:26Z",
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-31T07:22:08.322Z",
+     "at": "2026-12-31T07:50:31.498Z",
      "mode": "rules",
      "issues": 1
     }
@@ -14585,1140 +14925,1140 @@
    "unit": "USD/t",
    "dp": 0,
    "cost": 1,
-   "value": 829.5256775567126,
-   "prev": 782.526303380164,
+   "value": 829.3390867975899,
+   "prev": 782.3502845046407,
    "change_pct": 6.006107906345437,
    "date": "2026-12-31",
    "series": [
     [
      "2024-06-19",
-     788.9
+     788.7
     ],
     [
      "2024-06-20",
-     789.4
+     789.3
     ],
     [
      "2024-06-21",
-     786.2
+     786.1
     ],
     [
      "2024-06-24",
-     788.9
+     788.7
     ],
     [
      "2024-06-25",
-     795
+     794.8
     ],
     [
      "2024-06-26",
-     791.8
+     791.6
     ],
     [
      "2024-06-27",
-     790.8
+     790.6
     ],
     [
      "2024-06-28",
-     796.3
+     796.2
     ],
     [
      "2024-07-01",
-     794.2
+     794
     ],
     [
      "2024-07-02",
-     796.6
+     796.4
     ],
     [
      "2024-07-03",
-     809.3
+     809.2
     ],
     [
      "2024-07-04",
-     798.7
+     798.5
     ],
     [
      "2024-07-05",
-     792.9
+     792.7
     ],
     [
      "2024-07-08",
-     789.2
+     789
     ],
     [
      "2024-07-09",
-     785.7
+     785.5
     ],
     [
      "2024-07-10",
-     782.5
+     782.4
     ],
     [
      "2024-07-11",
-     786.5
+     786.3
     ],
     [
      "2024-07-12",
-     785.7
+     785.5
     ],
     [
      "2024-07-15",
-     777.7
+     777.6
     ],
     [
      "2024-07-16",
-     773.8
+     773.6
     ],
     [
      "2024-07-17",
-     774.6
+     774.4
     ],
     [
      "2026-12-31",
-     829.5
+     829.3
     ]
    ],
    "long": [
     [
      "2023-06-26",
-     728.9
+     728.7
     ],
     [
      "2023-06-27",
-     733.1
+     733
     ],
     [
      "2023-06-28",
-     727.8
+     727.7
     ],
     [
      "2023-06-29",
-     729.2
+     729
     ],
     [
      "2023-06-30",
-     738.4
+     738.3
     ],
     [
      "2023-07-03",
-     744.3
+     744.1
     ],
     [
      "2023-07-04",
-     742.2
+     742
     ],
     [
      "2023-07-05",
-     741.4
+     741.2
     ],
     [
      "2023-07-06",
-     745.9
+     745.7
     ],
     [
      "2023-07-07",
-     762.6
+     762.4
     ],
     [
      "2023-07-10",
-     764.5
+     764.3
     ],
     [
      "2023-07-11",
-     776.4
+     776.2
     ],
     [
      "2023-07-12",
-     782.5
+     782.4
     ],
     [
      "2023-07-13",
-     781.7
+     781.6
     ],
     [
      "2023-07-14",
-     790.8
+     790.6
     ],
     [
      "2023-07-17",
-     770.6
+     770.4
     ],
     [
      "2023-07-18",
-     773.2
+     773.1
     ],
     [
      "2023-07-19",
-     776.4
+     776.2
     ],
     [
      "2023-07-20",
-     781.2
+     781
     ],
     [
      "2023-07-21",
-     784.1
+     783.9
     ],
     [
      "2023-07-24",
-     774
+     773.9
     ],
     [
      "2023-07-25",
-     781.7
+     781.6
     ],
     [
      "2023-07-26",
-     783.1
+     782.9
     ],
     [
      "2023-07-27",
-     784.9
+     784.7
     ],
     [
      "2023-07-28",
-     809.6
+     809.4
     ],
     [
      "2023-07-31",
-     798.7
+     798.5
     ],
     [
      "2023-08-01",
-     800.1
+     799.9
     ],
     [
      "2023-08-02",
-     792.1
+     791.9
     ],
     [
      "2023-08-03",
-     770.6
+     770.4
     ],
     [
      "2023-08-04",
-     774.3
+     774.1
     ],
     [
      "2023-08-07",
-     768.2
+     768
     ],
     [
      "2023-08-08",
-     770.3
+     770.1
     ],
     [
      "2023-08-09",
-     766.3
+     766.2
     ],
     [
      "2023-08-10",
-     768.2
+     768
     ],
     [
      "2023-08-11",
-     778.8
+     778.6
     ],
     [
      "2023-08-14",
-     763.9
+     763.8
     ],
     [
      "2023-08-15",
-     767.1
+     767
     ],
     [
      "2023-08-16",
-     760.5
+     760.3
     ],
     [
      "2023-08-17",
-     760
+     759.8
     ],
     [
      "2023-08-18",
-     776.2
+     776
     ],
     [
      "2023-08-21",
-     794.7
+     794.6
     ],
     [
      "2023-08-22",
-     797.4
+     797.2
     ],
     [
      "2023-08-23",
-     794.2
+     794
     ],
     [
      "2023-08-24",
-     793.9
+     793.8
     ],
     [
      "2023-08-25",
-     805.1
+     804.9
     ],
     [
      "2023-08-28",
-     797.7
+     797.5
     ],
     [
      "2023-08-29",
-     791.6
+     791.4
     ],
     [
      "2023-08-30",
-     815.2
+     815
     ],
     [
      "2023-08-31",
-     811.7
+     811.6
     ],
     [
      "2023-09-01",
-     818.4
+     818.2
     ],
     [
      "2023-09-04",
-     806.2
+     806
     ],
     [
      "2023-09-05",
-     804
+     803.9
     ],
     [
      "2023-09-06",
-     816.5
+     816.3
     ],
     [
      "2023-09-07",
-     807.5
+     807.3
     ],
     [
      "2023-09-08",
-     799.8
+     799.6
     ],
     [
      "2023-09-11",
-     811.7
+     811.6
     ],
     [
      "2023-09-12",
-     838.3
+     838.1
     ],
     [
      "2023-09-13",
-     834
+     833.9
     ],
     [
      "2023-09-14",
-     843.6
+     843.4
     ],
     [
      "2023-09-15",
-     848.1
+     847.9
     ],
     [
      "2023-09-18",
-     839.1
+     838.9
     ],
     [
      "2023-09-19",
-     839.4
+     839.2
     ],
     [
      "2023-09-20",
-     835.6
+     835.4
     ],
     [
      "2023-09-21",
-     824.5
+     824.3
     ],
     [
      "2023-09-22",
-     830.3
+     830.1
     ],
     [
      "2023-09-25",
-     825.5
+     825.4
     ],
     [
      "2023-09-26",
-     811.7
+     811.6
     ],
     [
      "2023-09-27",
-     816
+     815.8
     ],
     [
      "2023-09-28",
-     822.4
+     822.2
     ],
     [
      "2023-10-09",
-     788.4
+     788.2
     ],
     [
      "2023-10-10",
-     781.2
+     781
     ],
     [
      "2023-10-11",
-     778.8
+     778.6
     ],
     [
      "2023-10-12",
-     768.7
-    ],
-    [
-     "2023-10-13",
-     767.1
-    ],
-    [
-     "2023-10-16",
-     774.3
-    ],
-    [
-     "2023-10-17",
-     770.3
-    ],
-    [
-     "2023-10-18",
-     770
-    ],
-    [
-     "2023-10-19",
-     767.1
-    ],
-    [
-     "2023-10-20",
-     766.3
-    ],
-    [
-     "2023-10-23",
-     756
-    ],
-    [
-     "2023-10-24",
-     767.7
-    ],
-    [
-     "2023-10-25",
-     770
-    ],
-    [
-     "2023-10-26",
-     774.3
-    ],
-    [
-     "2023-10-27",
-     774
-    ],
-    [
-     "2023-10-30",
-     782.8
-    ],
-    [
-     "2023-10-31",
-     784.4
-    ],
-    [
-     "2023-11-01",
-     780.9
-    ],
-    [
-     "2023-11-02",
-     777.5
-    ],
-    [
-     "2023-11-03",
-     786.8
-    ],
-    [
-     "2023-11-06",
-     778.5
-    ],
-    [
-     "2023-11-07",
-     772.7
-    ],
-    [
-     "2023-11-08",
-     773.2
-    ],
-    [
-     "2023-11-09",
-     770.3
-    ],
-    [
-     "2023-11-10",
-     774.3
-    ],
-    [
-     "2023-11-13",
-     770.3
-    ],
-    [
-     "2023-11-14",
-     779.6
-    ],
-    [
-     "2023-11-15",
-     786.5
-    ],
-    [
-     "2023-11-16",
-     802.4
-    ],
-    [
-     "2023-11-17",
-     800.1
-    ],
-    [
-     "2023-11-20",
-     800.6
-    ],
-    [
-     "2023-11-21",
-     773
-    ],
-    [
-     "2023-11-22",
-     767.1
-    ],
-    [
-     "2023-11-23",
-     766.6
-    ],
-    [
-     "2023-11-24",
-     765.3
-    ],
-    [
-     "2023-11-27",
-     753.6
-    ],
-    [
-     "2023-11-28",
-     748
-    ],
-    [
-     "2023-11-29",
-     744.3
-    ],
-    [
-     "2023-11-30",
-     763.7
-    ],
-    [
-     "2023-12-01",
-     751.7
-    ],
-    [
-     "2023-12-04",
-     749.3
-    ],
-    [
-     "2023-12-05",
-     751.5
-    ],
-    [
-     "2023-12-06",
-     760.8
-    ],
-    [
-     "2023-12-07",
-     756.5
-    ],
-    [
-     "2023-12-08",
-     763.9
-    ],
-    [
-     "2023-12-11",
-     762.6
-    ],
-    [
-     "2023-12-12",
-     765.3
-    ],
-    [
-     "2023-12-13",
-     742.2
-    ],
-    [
-     "2023-12-14",
-     738.2
-    ],
-    [
-     "2023-12-15",
-     753.8
-    ],
-    [
-     "2023-12-18",
-     760.5
-    ],
-    [
-     "2023-12-19",
-     760.8
-    ],
-    [
-     "2023-12-20",
-     777
-    ],
-    [
-     "2023-12-21",
-     784.4
-    ],
-    [
-     "2023-12-22",
-     786.8
-    ],
-    [
-     "2023-12-25",
-     783.9
-    ],
-    [
-     "2023-12-26",
-     782.5
-    ],
-    [
-     "2023-12-27",
-     792.9
-    ],
-    [
-     "2023-12-28",
-     795.3
-    ],
-    [
-     "2023-12-29",
-     788.1
-    ],
-    [
-     "2024-01-02",
-     788.9
-    ],
-    [
-     "2024-01-03",
-     780.4
-    ],
-    [
-     "2024-01-04",
-     782.8
-    ],
-    [
-     "2024-01-05",
-     783.3
-    ],
-    [
-     "2024-01-08",
-     766.9
-    ],
-    [
-     "2024-01-09",
-     758.6
-    ],
-    [
-     "2024-01-10",
-     762.6
-    ],
-    [
-     "2024-01-11",
-     761.3
-    ],
-    [
-     "2024-01-12",
-     767.1
-    ],
-    [
-     "2024-01-15",
-     765.3
-    ],
-    [
-     "2024-01-16",
-     773.8
-    ],
-    [
-     "2024-01-17",
-     771.9
-    ],
-    [
-     "2024-01-18",
-     775.9
-    ],
-    [
-     "2024-01-19",
-     783.1
-    ],
-    [
-     "2024-01-22",
-     787
-    ],
-    [
-     "2024-01-23",
-     794.2
-    ],
-    [
-     "2024-01-24",
-     800.3
-    ],
-    [
-     "2024-01-25",
-     798.5
-    ],
-    [
-     "2024-01-26",
-     801.9
-    ],
-    [
-     "2024-01-29",
-     800.3
-    ],
-    [
-     "2024-01-30",
-     798.5
-    ],
-    [
-     "2024-01-31",
-     792.4
-    ],
-    [
-     "2024-02-01",
-     780.4
-    ],
-    [
-     "2024-02-02",
-     776.2
-    ],
-    [
-     "2024-02-05",
-     777
-    ],
-    [
-     "2024-02-06",
-     780.9
-    ],
-    [
-     "2024-02-07",
-     783.3
-    ],
-    [
-     "2024-02-08",
-     784.9
-    ],
-    [
-     "2024-02-19",
-     793.9
-    ],
-    [
-     "2024-02-20",
-     785.2
-    ],
-    [
-     "2024-02-21",
-     785.2
-    ],
-    [
-     "2024-02-22",
-     791.8
-    ],
-    [
-     "2024-02-23",
-     786.2
-    ],
-    [
-     "2024-02-26",
-     778.8
-    ],
-    [
-     "2024-02-27",
-     789.2
-    ],
-    [
-     "2024-02-28",
-     788.6
-    ],
-    [
-     "2024-02-29",
-     788.6
-    ],
-    [
-     "2024-03-01",
-     784.4
-    ],
-    [
-     "2024-03-04",
-     784.7
-    ],
-    [
-     "2024-03-05",
-     771.6
-    ],
-    [
-     "2024-03-06",
-     777.7
-    ],
-    [
-     "2024-03-07",
-     773.5
-    ],
-    [
-     "2024-03-08",
-     773.2
-    ],
-    [
-     "2024-03-11",
      768.5
     ],
     [
-     "2024-03-12",
-     768.7
+     "2023-10-13",
+     767
     ],
     [
-     "2024-03-13",
-     770.3
+     "2023-10-16",
+     774.1
     ],
     [
-     "2024-03-14",
+     "2023-10-17",
+     770.1
+    ],
+    [
+     "2023-10-18",
+     769.9
+    ],
+    [
+     "2023-10-19",
+     767
+    ],
+    [
+     "2023-10-20",
+     766.2
+    ],
+    [
+     "2023-10-23",
+     755.8
+    ],
+    [
+     "2023-10-24",
+     767.5
+    ],
+    [
+     "2023-10-25",
+     769.9
+    ],
+    [
+     "2023-10-26",
+     774.1
+    ],
+    [
+     "2023-10-27",
+     773.9
+    ],
+    [
+     "2023-10-30",
+     782.6
+    ],
+    [
+     "2023-10-31",
+     784.2
+    ],
+    [
+     "2023-11-01",
+     780.8
+    ],
+    [
+     "2023-11-02",
+     777.3
+    ],
+    [
+     "2023-11-03",
+     786.6
+    ],
+    [
+     "2023-11-06",
+     778.4
+    ],
+    [
+     "2023-11-07",
+     772.5
+    ],
+    [
+     "2023-11-08",
+     773.1
+    ],
+    [
+     "2023-11-09",
+     770.1
+    ],
+    [
+     "2023-11-10",
+     774.1
+    ],
+    [
+     "2023-11-13",
+     770.1
+    ],
+    [
+     "2023-11-14",
+     779.4
+    ],
+    [
+     "2023-11-15",
+     786.3
+    ],
+    [
+     "2023-11-16",
+     802.3
+    ],
+    [
+     "2023-11-17",
+     799.9
+    ],
+    [
+     "2023-11-20",
+     800.4
+    ],
+    [
+     "2023-11-21",
+     772.8
+    ],
+    [
+     "2023-11-22",
+     767
+    ],
+    [
+     "2023-11-23",
+     766.4
+    ],
+    [
+     "2023-11-24",
+     765.1
+    ],
+    [
+     "2023-11-27",
+     753.4
+    ],
+    [
+     "2023-11-28",
+     747.8
+    ],
+    [
+     "2023-11-29",
+     744.1
+    ],
+    [
+     "2023-11-30",
+     763.5
+    ],
+    [
+     "2023-12-01",
+     751.6
+    ],
+    [
+     "2023-12-04",
+     749.2
+    ],
+    [
+     "2023-12-05",
+     751.3
+    ],
+    [
+     "2023-12-06",
+     760.6
+    ],
+    [
+     "2023-12-07",
+     756.3
+    ],
+    [
+     "2023-12-08",
+     763.8
+    ],
+    [
+     "2023-12-11",
+     762.4
+    ],
+    [
+     "2023-12-12",
+     765.1
+    ],
+    [
+     "2023-12-13",
+     742
+    ],
+    [
+     "2023-12-14",
+     738
+    ],
+    [
+     "2023-12-15",
+     753.7
+    ],
+    [
+     "2023-12-18",
+     760.3
+    ],
+    [
+     "2023-12-19",
+     760.6
+    ],
+    [
+     "2023-12-20",
+     776.8
+    ],
+    [
+     "2023-12-21",
+     784.2
+    ],
+    [
+     "2023-12-22",
+     786.6
+    ],
+    [
+     "2023-12-25",
+     783.7
+    ],
+    [
+     "2023-12-26",
+     782.4
+    ],
+    [
+     "2023-12-27",
+     792.7
+    ],
+    [
+     "2023-12-28",
+     795.1
+    ],
+    [
+     "2023-12-29",
+     787.9
+    ],
+    [
+     "2024-01-02",
+     788.7
+    ],
+    [
+     "2024-01-03",
+     780.2
+    ],
+    [
+     "2024-01-04",
+     782.6
+    ],
+    [
+     "2024-01-05",
      783.1
     ],
     [
-     "2024-03-15",
-     788.6
+     "2024-01-08",
+     766.7
     ],
     [
-     "2024-03-18",
-     788.4
+     "2024-01-09",
+     758.5
     ],
     [
-     "2024-03-19",
-     791.3
+     "2024-01-10",
+     762.4
     ],
     [
-     "2024-03-20",
-     786.2
+     "2024-01-11",
+     761.1
     ],
     [
-     "2024-03-21",
-     773.2
+     "2024-01-12",
+     767
     ],
     [
-     "2024-03-22",
-     776.2
+     "2024-01-15",
+     765.1
     ],
     [
-     "2024-03-25",
-     777.5
+     "2024-01-16",
+     773.6
     ],
     [
-     "2024-03-26",
-     776.2
+     "2024-01-17",
+     771.7
     ],
     [
-     "2024-03-27",
-     783.9
+     "2024-01-18",
+     775.7
     ],
     [
-     "2024-03-28",
-     787.6
+     "2024-01-19",
+     782.9
     ],
     [
-     "2024-03-29",
-     787
+     "2024-01-22",
+     786.9
     ],
     [
-     "2024-04-01",
-     797.7
+     "2024-01-23",
+     794
     ],
     [
-     "2024-04-02",
-     801.6
+     "2024-01-24",
+     800.1
     ],
     [
-     "2024-04-03",
-     801.1
+     "2024-01-25",
+     798.3
     ],
     [
-     "2024-04-08",
-     796.1
+     "2024-01-26",
+     801.7
     ],
     [
-     "2024-04-09",
-     791.6
+     "2024-01-29",
+     800.1
     ],
     [
-     "2024-04-10",
-     800.8
+     "2024-01-30",
+     798.3
     ],
     [
-     "2024-04-11",
-     797.4
+     "2024-01-31",
+     792.2
     ],
     [
-     "2024-04-12",
-     793.4
+     "2024-02-01",
+     780.2
     ],
     [
-     "2024-04-15",
-     798.5
+     "2024-02-02",
+     776
     ],
     [
-     "2024-04-16",
-     804.8
+     "2024-02-05",
+     776.8
     ],
     [
-     "2024-04-17",
-     805.9
+     "2024-02-06",
+     780.8
     ],
     [
-     "2024-04-18",
-     793.9
+     "2024-02-07",
+     783.1
     ],
     [
-     "2024-04-19",
-     793.9
-    ],
-    [
-     "2024-04-22",
-     792.6
-    ],
-    [
-     "2024-04-23",
-     791.3
-    ],
-    [
-     "2024-04-24",
-     791.8
-    ],
-    [
-     "2024-04-25",
-     784.9
-    ],
-    [
-     "2024-04-26",
-     788.1
-    ],
-    [
-     "2024-04-29",
-     787.8
-    ],
-    [
-     "2024-04-30",
-     784.4
-    ],
-    [
-     "2024-05-06",
-     777.2
-    ],
-    [
-     "2024-05-07",
-     777.7
-    ],
-    [
-     "2024-05-08",
-     773.5
-    ],
-    [
-     "2024-05-09",
-     772.7
-    ],
-    [
-     "2024-05-10",
-     772.2
-    ],
-    [
-     "2024-05-13",
-     766.9
-    ],
-    [
-     "2024-05-14",
-     765.5
-    ],
-    [
-     "2024-05-15",
-     769
-    ],
-    [
-     "2024-05-16",
-     774.6
-    ],
-    [
-     "2024-05-17",
-     777.7
-    ],
-    [
-     "2024-05-20",
-     786.8
-    ],
-    [
-     "2024-05-21",
-     785.4
-    ],
-    [
-     "2024-05-22",
-     782.8
-    ],
-    [
-     "2024-05-23",
-     781.2
-    ],
-    [
-     "2024-05-24",
-     786.2
-    ],
-    [
-     "2024-05-27",
-     789.2
-    ],
-    [
-     "2024-05-28",
-     785.7
-    ],
-    [
-     "2024-05-29",
-     790.5
-    ],
-    [
-     "2024-05-30",
-     799.8
-    ],
-    [
-     "2024-05-31",
-     795.3
-    ],
-    [
-     "2024-06-03",
+     "2024-02-08",
      784.7
     ],
     [
-     "2024-06-04",
-     776.4
+     "2024-02-19",
+     793.8
     ],
     [
-     "2024-06-05",
-     778.8
+     "2024-02-20",
+     785
     ],
     [
-     "2024-06-06",
-     778.5
+     "2024-02-21",
+     785
     ],
     [
-     "2024-06-07",
-     781.7
-    ],
-    [
-     "2024-06-11",
-     786
-    ],
-    [
-     "2024-06-12",
+     "2024-02-22",
      791.6
     ],
     [
+     "2024-02-23",
+     786.1
+    ],
+    [
+     "2024-02-26",
+     778.6
+    ],
+    [
+     "2024-02-27",
+     789
+    ],
+    [
+     "2024-02-28",
+     788.5
+    ],
+    [
+     "2024-02-29",
+     788.5
+    ],
+    [
+     "2024-03-01",
+     784.2
+    ],
+    [
+     "2024-03-04",
+     784.5
+    ],
+    [
+     "2024-03-05",
+     771.5
+    ],
+    [
+     "2024-03-06",
+     777.6
+    ],
+    [
+     "2024-03-07",
+     773.3
+    ],
+    [
+     "2024-03-08",
+     773.1
+    ],
+    [
+     "2024-03-11",
+     768.3
+    ],
+    [
+     "2024-03-12",
+     768.5
+    ],
+    [
+     "2024-03-13",
+     770.1
+    ],
+    [
+     "2024-03-14",
+     782.9
+    ],
+    [
+     "2024-03-15",
+     788.5
+    ],
+    [
+     "2024-03-18",
+     788.2
+    ],
+    [
+     "2024-03-19",
+     791.1
+    ],
+    [
+     "2024-03-20",
+     786.1
+    ],
+    [
+     "2024-03-21",
+     773.1
+    ],
+    [
+     "2024-03-22",
+     776
+    ],
+    [
+     "2024-03-25",
+     777.3
+    ],
+    [
+     "2024-03-26",
+     776
+    ],
+    [
+     "2024-03-27",
+     783.7
+    ],
+    [
+     "2024-03-28",
+     787.4
+    ],
+    [
+     "2024-03-29",
+     786.9
+    ],
+    [
+     "2024-04-01",
+     797.5
+    ],
+    [
+     "2024-04-02",
+     801.5
+    ],
+    [
+     "2024-04-03",
+     800.9
+    ],
+    [
+     "2024-04-08",
+     795.9
+    ],
+    [
+     "2024-04-09",
+     791.4
+    ],
+    [
+     "2024-04-10",
+     800.7
+    ],
+    [
+     "2024-04-11",
+     797.2
+    ],
+    [
+     "2024-04-12",
+     793.2
+    ],
+    [
+     "2024-04-15",
+     798.3
+    ],
+    [
+     "2024-04-16",
+     804.7
+    ],
+    [
+     "2024-04-17",
+     805.7
+    ],
+    [
+     "2024-04-18",
+     793.8
+    ],
+    [
+     "2024-04-19",
+     793.8
+    ],
+    [
+     "2024-04-22",
+     792.4
+    ],
+    [
+     "2024-04-23",
+     791.1
+    ],
+    [
+     "2024-04-24",
+     791.6
+    ],
+    [
+     "2024-04-25",
+     784.7
+    ],
+    [
+     "2024-04-26",
+     787.9
+    ],
+    [
+     "2024-04-29",
+     787.7
+    ],
+    [
+     "2024-04-30",
+     784.2
+    ],
+    [
+     "2024-05-06",
+     777
+    ],
+    [
+     "2024-05-07",
+     777.6
+    ],
+    [
+     "2024-05-08",
+     773.3
+    ],
+    [
+     "2024-05-09",
+     772.5
+    ],
+    [
+     "2024-05-10",
+     772
+    ],
+    [
+     "2024-05-13",
+     766.7
+    ],
+    [
+     "2024-05-14",
+     765.4
+    ],
+    [
+     "2024-05-15",
+     768.8
+    ],
+    [
+     "2024-05-16",
+     774.4
+    ],
+    [
+     "2024-05-17",
+     777.6
+    ],
+    [
+     "2024-05-20",
+     786.6
+    ],
+    [
+     "2024-05-21",
+     785.3
+    ],
+    [
+     "2024-05-22",
+     782.6
+    ],
+    [
+     "2024-05-23",
+     781
+    ],
+    [
+     "2024-05-24",
+     786.1
+    ],
+    [
+     "2024-05-27",
+     789
+    ],
+    [
+     "2024-05-28",
+     785.5
+    ],
+    [
+     "2024-05-29",
+     790.3
+    ],
+    [
+     "2024-05-30",
+     799.6
+    ],
+    [
+     "2024-05-31",
+     795.1
+    ],
+    [
+     "2024-06-03",
+     784.5
+    ],
+    [
+     "2024-06-04",
+     776.2
+    ],
+    [
+     "2024-06-05",
+     778.6
+    ],
+    [
+     "2024-06-06",
+     778.4
+    ],
+    [
+     "2024-06-07",
+     781.6
+    ],
+    [
+     "2024-06-11",
+     785.8
+    ],
+    [
+     "2024-06-12",
+     791.4
+    ],
+    [
      "2024-06-13",
-     789.4
+     789.3
     ],
     [
      "2024-06-14",
-     788.4
+     788.2
     ],
     [
      "2024-06-17",
-     778.3
+     778.1
     ],
     [
      "2024-06-18",
-     780.7
+     780.5
     ],
     [
      "2024-06-19",
-     788.9
+     788.7
     ],
     [
      "2024-06-20",
-     789.4
+     789.3
     ],
     [
      "2024-06-21",
-     786.2
+     786.1
     ],
     [
      "2024-06-24",
-     788.9
+     788.7
     ],
     [
      "2024-06-25",
-     795
+     794.8
     ],
     [
      "2024-06-26",
-     791.8
+     791.6
     ],
     [
      "2024-06-27",
-     790.8
+     790.6
     ],
     [
      "2024-06-28",
-     796.3
+     796.2
     ],
     [
      "2024-07-01",
-     794.2
+     794
     ],
     [
      "2024-07-02",
-     796.6
+     796.4
     ],
     [
      "2024-07-03",
-     809.3
+     809.2
     ],
     [
      "2024-07-04",
-     798.7
+     798.5
     ],
     [
      "2024-07-05",
-     792.9
+     792.7
     ],
     [
      "2024-07-08",
-     789.2
+     789
     ],
     [
      "2024-07-09",
-     785.7
+     785.5
     ],
     [
      "2024-07-10",
-     782.5
+     782.4
     ],
     [
      "2024-07-11",
-     786.5
+     786.3
     ],
     [
      "2024-07-12",
-     785.7
+     785.5
     ],
     [
      "2024-07-15",
-     777.7
+     777.6
     ],
     [
      "2024-07-16",
-     773.8
+     773.6
     ],
     [
      "2024-07-17",
-     774.6
+     774.4
     ],
     [
      "2026-12-31",
-     829.5
+     829.3
     ]
    ],
    "hist": {
@@ -15727,15 +16067,15 @@
     "m3": 3.1,
     "m6": 8.2,
     "y1": 11.9,
-    "hi52": 848.1,
-    "lo52": 738.2,
+    "hi52": 847.9,
+    "lo52": 738,
     "hi52_date": "2023-09-15",
     "lo52_date": "2023-12-14",
-    "ma20": 791.295,
-    "ma50": 786.004,
-    "ma200": 782.962,
+    "ma20": 791.12,
+    "ma50": 785.83,
+    "ma200": 782.789,
     "vol_ann": 17.2,
-    "y2": -29.8,
+    "y2": -29.9,
     "since": "2006-12-19",
     "hi3m": 829.3,
     "hi3m_date": "2026-12-31",
@@ -15753,7 +16093,7 @@
     "at": "2026-12-31T07:12:49.250Z",
     "chg": 6.006107906345437,
     "move": "Up 0.85% today to 784 USD/t",
-    "move_fr": "En hausse de 5,5 % en une semaine, de ~786 à 829 USD/t",
+    "move_fr": "En hausse de 0,85 % aujourd'hui à 784 USD/t",
     "points": [
      {
       "dir": "up",
@@ -15815,19 +16155,21 @@
     "en": "PTA futures rose on 31 December because Reuters reported that Trump's security team met on 30 December with military action against Iran on the table, and Iran claimed six more tankers ablaze near Hormuz; a large US crude stock build limited the gain.",
     "fr": "Les contrats à terme sur le PTA ont progressé le 31 décembre parce que Reuters a rapporté que l'équipe de sécurité de Trump s'est réunie le 30 décembre avec une action militaire contre l'Iran sur la table, et que l'Iran a revendiqué six nouveaux pétroliers en feu près d'Ormuz ; une forte hausse des stocks de brut américains a limité la hausse.",
     "tags": [
-     "Funds buying",
-     "Petchem demand"
+     "PTA",
+     "China",
+     "Stable"
     ],
     "tags_fr": [
-     "Achats de fonds",
-     "Demande pétrochimique"
+     "PTA",
+     "Chine",
+     "Stable"
     ],
     "corr": "",
     "corr_fr": "",
     "corr_src": [],
     "corr_data": [],
-    "analysis": "",
-    "analysis_fr": "",
+    "analysis": "Prices have remained flat over the month around 784 USD/t with little intraday volatility. Without fresh fundamental catalysts in today's headlines, the minor daily increase reflects routine futures market noise.",
+    "analysis_fr": "Les prix sont restés stables sur le mois autour de 784 USD/t avec peu de volatilité intrajournalière. En l'absence de nouveaux catalyseurs fondamentaux dans les titres d'aujourd'hui, la légère hausse quotidienne reflète le bruit habituel du marché à terme.",
     "data_facts": "",
     "heads": [
      {
@@ -15883,6 +16225,12 @@
      },
      "at": "2026-12-31T00:11:32.124Z"
     },
+    "unconfirmed": [],
+    "audit": {
+     "at": "2026-12-31T07:50:31.498Z",
+     "mode": "rules",
+     "issues": 0
+    },
     "i18n": {
      "fr": {
       "points": [
@@ -15915,19 +16263,34 @@
        "PX ضيق إمدادات المواد الخام"
       ],
       "move": "ارتفع السعر اليوم بنسبة 0.85% ليصل إلى 784 دولارًا أمريكيًا/طن",
+      "en": "ارتفعت العقود الآجلة لحمض PTA في 31 ديسمبر لأن رويترز أفادت بأن فريق ترامب الأمني اجتمع في 30 ديسمبر مع طرح خيار العمل العسكري ضد إيران، وأعلنت إيران اشتعال ست ناقلات أخرى قرب هرمز، فيما حدّ ارتفاع كبير في مخزونات الخام الأمريكية من المكاسب.",
+      "analysis": "وظلت الأسعار ثابتة خلال الشهر عند حوالي 784 دولارًا أمريكيًا/طن مع تقلبات طفيفة خلال اليوم. وبدون محفزات أساسية جديدة في عناوين الأخبار اليوم، فإن الزيادة اليومية الطفيفة تعكس ضجيج سوق العقود الآجلة الروتينية.",
       "short_why": "يؤثر ضعف النفط الخام والطلب الضعيف على المدى القريب على الأسعار، مما يبقي منطقة التجارة التفضيلية أقل من متوسطاتها المتحركة.",
       "medium_why": "ويعوض نمو العرض المستمر في الصين ضغوط الهامش، مما يحيد تقلبات الطلب الموسمية خلال هذا الربع.",
       "reco_procurement": "قم بشراء تغطية لمدة 4-6 أسابيع عند الانخفاضات نحو 755؛ تجنب المواقف الطويلة العدوانية.",
-      "reco_finance": "الحفاظ على افتراضات رأس المال العامل القياسية؛ تظل تكاليف المدخلات مستقرة نسبيًا بالدولار الأمريكي."
+      "reco_finance": "الحفاظ على افتراضات رأس المال العامل القياسية؛ تظل تكاليف المدخلات مستقرة نسبيًا بالدولار الأمريكي.",
+      "points": [
+       "أفادت رويترز في 30 ديسمبر بأن كبار مستشاري ترامب الأمنيين اجتمعوا في مارالاغو مع طرح خيار العمل العسكري ضد إيران، فيما قالت إيران إن ست ناقلات اشتعلت فيها النيران شرق هرمز ووسّعت منطقة سيطرتها إلى خليج عُمان.",
+       "أظهرت البيانات الحكومية الأمريكية ارتفاع مخزونات الخام التجارية 4.96 مليون برميل إلى 428.27 مليون في الأسبوع المنتهي في 25 ديسمبر، وأغلق برنت منخفضاً 2.62% عند 87.03 دولاراً في 30 ديسمبر."
+      ],
+      "hows": [
+       "يصبح إمداد الخام والباراكسيلين من الخليج مهدداً، فيُدخل المتداولون الصينيون كلفة نفط أعلى في عقود PX وPTA وPET في الجلسة التالية.",
+       "يُصنع PX وPTA من النفط، وفائض أمريكي أكبر يخفض الخام وبالتالي كلفة المادة الأولية التي تحدد أسعار سلسلة البوليستر الصينية."
+      ]
+     },
+     "fr": {
+      "points": [
+       "Reuters a rapporté le 30 décembre que les principaux conseillers de sécurité de Trump se sont réunis à Mar-a-Lago, une action militaire contre l'Iran étant envisagée ; l'Iran a dit que six pétroliers ont pris feu à l'est d'Ormuz et a étendu sa zone de contrôle au golfe d'Oman.",
+       "Les données officielles américaines ont montré une hausse de 4,96 millions de barils des stocks commerciaux de brut, à 428,27 millions, la semaine au 25 décembre ; le Brent a clôturé en baisse de 2,62 % à 87,03 $ le 30 décembre."
+      ],
+      "hows": [
+       "L'offre de brut et de paraxylène du Golfe serait menacée : les opérateurs chinois intègrent un pétrole plus cher dans les contrats PX, PTA et PET dès la séance suivante.",
+       "Le PX et le PTA sont issus du pétrole ; un excédent américain plus large fait baisser le brut, donc le coût de la matière première qui fixe les prix de la chaîne polyester chinoise."
+      ],
+      "en": "Les contrats à terme sur le PTA ont progressé le 31 décembre parce que Reuters a rapporté que l'équipe de sécurité de Trump s'est réunie le 30 décembre avec une action militaire contre l'Iran sur la table, et que l'Iran a revendiqué six nouveaux pétroliers en feu près d'Ormuz ; une forte hausse des stocks de brut américains a limité la hausse."
      }
     },
-    "desk": "2026-12-31T02:34:41Z",
-    "unconfirmed": [],
-    "audit": {
-     "at": "2026-12-31T07:22:08.322Z",
-     "mode": "rules",
-     "issues": 0
-    }
+    "desk": "2026-12-31T02:34:41Z"
    }
   },
   {
@@ -15937,62 +16300,62 @@
    "unit": "USD/t",
    "dp": 0,
    "cost": 1,
-   "value": 660.381037158625,
-   "prev": 639.80221513217,
+   "value": 660.232493234829,
+   "prev": 639.6583001404586,
    "change_pct": 3.216434945009339,
    "date": "2026-12-31",
    "series": [
     [
      "2024-06-19",
-     594
+     593.9
     ],
     [
      "2024-06-20",
-     597.7
+     597.6
     ],
     [
      "2024-06-21",
-     601
+     600.9
     ],
     [
      "2024-06-24",
-     604.2
+     604.1
     ],
     [
      "2024-06-25",
-     609.9
+     609.8
     ],
     [
      "2024-06-26",
-     607.7
+     607.5
     ],
     [
      "2024-06-27",
-     614.3
+     614.2
     ],
     [
      "2024-06-28",
-     616
+     615.9
     ],
     [
      "2024-07-01",
-     623.3
+     623.2
     ],
     [
      "2024-07-02",
-     624
-    ],
-    [
-     "2024-07-03",
-     627.7
-    ],
-    [
-     "2024-07-04",
      623.9
     ],
     [
+     "2024-07-03",
+     627.6
+    ],
+    [
+     "2024-07-04",
+     623.7
+    ],
+    [
      "2024-07-05",
-     623.1
+     622.9
     ],
     [
      "2024-07-08",
@@ -16000,65 +16363,65 @@
     ],
     [
      "2024-07-09",
-     627.7
+     627.6
     ],
     [
      "2024-07-10",
-     627.1
+     626.9
     ],
     [
      "2024-07-11",
-     637.5
+     637.4
     ],
     [
      "2024-07-12",
-     632.9
+     632.8
     ],
     [
      "2024-07-15",
-     629.2
+     629
     ],
     [
      "2024-07-16",
-     620.9
+     620.8
     ],
     [
      "2024-07-17",
-     616.2
+     616
     ],
     [
      "2026-12-31",
-     660.4
+     660.2
     ]
    ],
    "long": [
     [
      "2023-06-21",
-     530.1
+     530
     ],
     [
      "2023-06-26",
-     515.7
+     515.5
     ],
     [
      "2023-06-27",
-     518.3
+     518.2
     ],
     [
      "2023-06-28",
-     519.1
+     519
     ],
     [
      "2023-06-29",
-     525.4
+     525.2
     ],
     [
      "2023-06-30",
-     524.6
+     524.4
     ],
     [
      "2023-07-03",
-     525.4
+     525.2
     ],
     [
      "2023-07-04",
@@ -16066,35 +16429,35 @@
     ],
     [
      "2023-07-05",
-     531.6
+     531.5
     ],
     [
      "2023-07-06",
-     528.9
+     528.8
     ],
     [
      "2023-07-07",
-     536.1
+     536
     ],
     [
      "2023-07-10",
-     536.2
+     536.1
     ],
     [
      "2023-07-11",
-     541.6
+     541.4
     ],
     [
      "2023-07-12",
-     540.2
+     540.1
     ],
     [
      "2023-07-13",
-     543.8
+     543.7
     ],
     [
      "2023-07-14",
-     553.1
+     553
     ],
     [
      "2023-07-17",
@@ -16102,23 +16465,23 @@
     ],
     [
      "2023-07-18",
-     548.1
+     547.9
     ],
     [
      "2023-07-19",
-     549.7
+     549.5
     ],
     [
      "2023-07-20",
-     549.3
+     549.1
     ],
     [
      "2023-07-21",
-     545.4
+     545.3
     ],
     [
      "2023-07-24",
-     538.9
+     538.8
     ],
     [
      "2023-07-25",
@@ -16126,11 +16489,11 @@
     ],
     [
      "2023-07-26",
-     553.1
+     553
     ],
     [
      "2023-07-27",
-     552.8
+     552.7
     ],
     [
      "2023-07-28",
@@ -16146,55 +16509,55 @@
     ],
     [
      "2023-08-02",
-     546.1
+     545.9
     ],
     [
      "2023-08-03",
-     531.6
+     531.5
     ],
     [
      "2023-08-04",
-     534.5
+     534.4
     ],
     [
      "2023-08-07",
-     532.5
+     532.4
     ],
     [
      "2023-08-08",
-     535.3
+     535.2
     ],
     [
      "2023-08-09",
-     537.7
+     537.6
     ],
     [
      "2023-08-10",
-     533.7
+     533.6
     ],
     [
      "2023-08-11",
-     535
+     534.9
     ],
     [
      "2023-08-14",
-     525.4
+     525.2
     ],
     [
      "2023-08-15",
-     526.8
+     526.7
     ],
     [
      "2023-08-16",
-     525
+     524.8
     ],
     [
      "2023-08-17",
-     538.1
+     538
     ],
     [
      "2023-08-18",
-     542
+     541.8
     ],
     [
      "2023-08-21",
@@ -16202,55 +16565,55 @@
     ],
     [
      "2023-08-22",
-     547.5
+     547.4
     ],
     [
      "2023-08-23",
-     554.6
+     554.4
     ],
     [
      "2023-08-24",
-     550.7
+     550.6
     ],
     [
      "2023-08-25",
-     554.6
+     554.4
     ],
     [
      "2023-08-28",
-     544.3
+     544.2
     ],
     [
      "2023-08-29",
-     543.8
+     543.7
     ],
     [
      "2023-08-30",
-     551.1
+     551
     ],
     [
      "2023-08-31",
-     546.7
+     546.6
     ],
     [
      "2023-09-01",
-     561.9
+     561.7
     ],
     [
      "2023-09-04",
-     562.7
+     562.5
     ],
     [
      "2023-09-05",
-     563.3
+     563.2
     ],
     [
      "2023-09-06",
-     563.9
+     563.7
     ],
     [
      "2023-09-07",
-     561.9
+     561.7
     ],
     [
      "2023-09-08",
@@ -16258,67 +16621,67 @@
     ],
     [
      "2023-09-11",
-     575.3
+     575.1
     ],
     [
      "2023-09-12",
-     577.7
+     577.5
     ],
     [
      "2023-09-13",
-     572
+     571.8
     ],
     [
      "2023-09-14",
-     577
+     576.9
     ],
     [
      "2023-09-15",
-     579.7
+     579.5
     ],
     [
      "2023-09-18",
-     583.6
+     583.5
     ],
     [
      "2023-09-19",
-     582.6
-    ],
-    [
-     "2023-09-20",
      582.4
     ],
     [
+     "2023-09-20",
+     582.3
+    ],
+    [
      "2023-09-21",
-     573.8
+     573.7
     ],
     [
      "2023-09-22",
-     574.6
+     574.5
     ],
     [
      "2023-09-25",
-     562.4
+     562.3
     ],
     [
      "2023-09-26",
-     556.8
+     556.7
     ],
     [
      "2023-09-27",
-     549.5
+     549.4
     ],
     [
      "2023-09-28",
-     548.9
+     548.7
     ],
     [
      "2023-10-09",
-     547.4
+     547.3
     ],
     [
      "2023-10-10",
-     541.2
+     541
     ],
     [
      "2023-10-11",
@@ -16326,47 +16689,47 @@
     ],
     [
      "2023-10-12",
-     543.5
+     543.4
     ],
     [
      "2023-10-13",
-     544.6
+     544.5
     ],
     [
      "2023-10-16",
-     546.3
+     546.2
     ],
     [
      "2023-10-17",
-     542.4
+     542.2
     ],
     [
      "2023-10-18",
-     541
+     540.9
     ],
     [
      "2023-10-19",
-     541.6
-    ],
-    [
-     "2023-10-20",
-     541.2
-    ],
-    [
-     "2023-10-23",
      541.4
     ],
     [
+     "2023-10-20",
+     541
+    ],
+    [
+     "2023-10-23",
+     541.3
+    ],
+    [
      "2023-10-24",
-     543.9
+     543.8
     ],
     [
      "2023-10-25",
-     547.8
+     547.7
     ],
     [
      "2023-10-26",
-     547.7
+     547.5
     ],
     [
      "2023-10-27",
@@ -16374,23 +16737,23 @@
     ],
     [
      "2023-10-30",
-     551.5
+     551.4
     ],
     [
      "2023-10-31",
-     546.5
+     546.3
     ],
     [
      "2023-11-01",
-     546.6
+     546.5
     ],
     [
      "2023-11-02",
-     541.8
+     541.7
     ],
     [
      "2023-11-03",
-     550.7
+     550.6
     ],
     [
      "2023-11-06",
@@ -16398,19 +16761,19 @@
     ],
     [
      "2023-11-07",
-     556.2
+     556
     ],
     [
      "2023-11-08",
-     559.2
+     559.1
     ],
     [
      "2023-11-09",
-     558.4
+     558.3
     ],
     [
      "2023-11-10",
-     558.9
+     558.8
     ],
     [
      "2023-11-13",
@@ -16418,23 +16781,23 @@
     ],
     [
      "2023-11-14",
-     554.6
+     554.4
     ],
     [
      "2023-11-15",
-     562.4
+     562.3
     ],
     [
      "2023-11-16",
-     565.3
+     565.2
     ],
     [
      "2023-11-17",
-     561.3
+     561.2
     ],
     [
      "2023-11-20",
-     559.3
+     559.2
     ],
     [
      "2023-11-21",
@@ -16446,7 +16809,7 @@
     ],
     [
      "2023-11-23",
-     541.8
+     541.7
     ],
     [
      "2023-11-24",
@@ -16454,15 +16817,15 @@
     ],
     [
      "2023-11-27",
-     538.9
+     538.8
     ],
     [
      "2023-11-28",
-     540
+     539.8
     ],
     [
      "2023-11-29",
-     543.1
+     543
     ],
     [
      "2023-11-30",
@@ -16470,31 +16833,31 @@
     ],
     [
      "2023-12-01",
-     545.5
+     545.4
     ],
     [
      "2023-12-04",
-     539.6
+     539.4
     ],
     [
      "2023-12-05",
-     534.7
+     534.5
     ],
     [
      "2023-12-06",
-     543.4
+     543.3
     ],
     [
      "2023-12-07",
-     541.4
+     541.3
     ],
     [
      "2023-12-08",
-     543.5
+     543.4
     ],
     [
      "2023-12-11",
-     545.5
+     545.4
     ],
     [
      "2023-12-12",
@@ -16502,51 +16865,51 @@
     ],
     [
      "2023-12-13",
-     544.2
+     544.1
     ],
     [
      "2023-12-14",
-     547
+     546.9
     ],
     [
      "2023-12-15",
-     571
+     570.9
     ],
     [
      "2023-12-18",
-     575.5
+     575.4
     ],
     [
      "2023-12-19",
-     577.3
+     577.1
     ],
     [
      "2023-12-20",
-     595.5
+     595.3
     ],
     [
      "2023-12-21",
-     600.8
+     600.6
     ],
     [
      "2023-12-22",
-     604.2
+     604.1
     ],
     [
      "2023-12-25",
-     602.2
+     602.1
     ],
     [
      "2023-12-26",
-     599.8
+     599.7
     ],
     [
      "2023-12-27",
-     600
+     599.8
     ],
     [
      "2023-12-28",
-     595.3
+     595.2
     ],
     [
      "2023-12-29",
@@ -16554,63 +16917,63 @@
     ],
     [
      "2024-01-02",
-     607.9
+     607.8
     ],
     [
      "2024-01-03",
-     608.2
+     608.1
     ],
     [
      "2024-01-04",
-     604.4
+     604.2
     ],
     [
      "2024-01-05",
-     621.6
+     621.5
     ],
     [
      "2024-01-08",
-     618.8
+     618.7
     ],
     [
      "2024-01-09",
-     607
+     606.9
     ],
     [
      "2024-01-10",
-     592
+     591.9
     ],
     [
      "2024-01-11",
-     601.6
+     601.4
     ],
     [
      "2024-01-12",
-     603.8
+     603.7
     ],
     [
      "2024-01-15",
-     614.7
+     614.6
     ],
     [
      "2024-01-16",
-     616.7
+     616.6
     ],
     [
      "2024-01-17",
-     617.5
+     617.4
     ],
     [
      "2024-01-18",
-     621.2
+     621.1
     ],
     [
      "2024-01-19",
-     609.4
+     609.3
     ],
     [
      "2024-01-22",
-     609.1
+     609
     ],
     [
      "2024-01-23",
@@ -16618,15 +16981,15 @@
     ],
     [
      "2024-01-24",
-     626.9
+     626.8
     ],
     [
      "2024-01-25",
-     622.7
+     622.5
     ],
     [
      "2024-01-26",
-     624.8
+     624.7
     ],
     [
      "2024-01-29",
@@ -16634,23 +16997,23 @@
     ],
     [
      "2024-01-30",
-     627.2
+     627
     ],
     [
      "2024-01-31",
-     633
+     632.9
     ],
     [
      "2024-02-01",
-     624.4
+     624.3
     ],
     [
      "2024-02-02",
-     611.7
+     611.5
     ],
     [
      "2024-02-05",
-     618.2
+     618
     ],
     [
      "2024-02-06",
@@ -16658,11 +17021,11 @@
     ],
     [
      "2024-02-07",
-     616.7
+     616.6
     ],
     [
      "2024-02-08",
-     617.6
+     617.5
     ],
     [
      "2024-02-19",
@@ -16670,15 +17033,15 @@
     ],
     [
      "2024-02-20",
-     615.2
+     615.1
     ],
     [
      "2024-02-21",
-     607
+     606.9
     ],
     [
      "2024-02-22",
-     621.6
+     621.5
     ],
     [
      "2024-02-23",
@@ -16686,7 +17049,7 @@
     ],
     [
      "2024-02-26",
-     616.4
+     616.3
     ],
     [
      "2024-02-27",
@@ -16694,19 +17057,19 @@
     ],
     [
      "2024-02-28",
-     612.6
+     612.4
     ],
     [
      "2024-02-29",
-     611.1
+     611
     ],
     [
      "2024-03-01",
-     613.6
+     613.5
     ],
     [
      "2024-03-04",
-     607.3
+     607.1
     ],
     [
      "2024-03-05",
@@ -16714,11 +17077,11 @@
     ],
     [
      "2024-03-06",
-     607.8
+     607.7
     ],
     [
      "2024-03-07",
-     607.4
+     607.3
     ],
     [
      "2024-03-08",
@@ -16726,67 +17089,67 @@
     ],
     [
      "2024-03-11",
-     612.7
+     612.6
     ],
     [
      "2024-03-12",
-     615.6
+     615.5
     ],
     [
      "2024-03-13",
-     608.2
+     608.1
     ],
     [
      "2024-03-14",
-     609.3
+     609.1
     ],
     [
      "2024-03-15",
-     613.9
+     613.8
     ],
     [
      "2024-03-18",
-     599
+     598.9
     ],
     [
      "2024-03-19",
-     602
+     601.8
     ],
     [
      "2024-03-20",
-     600.4
+     600.2
     ],
     [
      "2024-03-21",
-     596.5
+     596.4
     ],
     [
      "2024-03-22",
-     596.1
+     596
     ],
     [
      "2024-03-25",
-     597.8
+     597.7
     ],
     [
      "2024-03-26",
-     593.3
+     593.2
     ],
     [
      "2024-03-27",
-     593.7
+     593.6
     ],
     [
      "2024-03-28",
-     596.9
+     596.8
     ],
     [
      "2024-03-29",
-     592.1
+     592
     ],
     [
      "2024-04-01",
-     597.4
+     597.3
     ],
     [
      "2024-04-02",
@@ -16794,23 +17157,23 @@
     ],
     [
      "2024-04-03",
-     596.5
+     596.4
     ],
     [
      "2024-04-08",
-     589.2
+     589.1
     ],
     [
      "2024-04-09",
-     588.8
+     588.7
     ],
     [
      "2024-04-10",
-     590.1
+     590
     ],
     [
      "2024-04-11",
-     587
+     586.8
     ],
     [
      "2024-04-12",
@@ -16818,135 +17181,135 @@
     ],
     [
      "2024-04-15",
-     592.5
-    ],
-    [
-     "2024-04-16",
-     584.2
-    ],
-    [
-     "2024-04-17",
-     587
-    ],
-    [
-     "2024-04-18",
-     602.2
-    ],
-    [
-     "2024-04-19",
-     603.4
-    ],
-    [
-     "2024-04-22",
-     604.6
-    ],
-    [
-     "2024-04-23",
-     598.2
-    ],
-    [
-     "2024-04-24",
-     590
-    ],
-    [
-     "2024-04-25",
-     589.4
-    ],
-    [
-     "2024-04-26",
-     591.3
-    ],
-    [
-     "2024-04-29",
-     592.1
-    ],
-    [
-     "2024-04-30",
      592.4
     ],
     [
+     "2024-04-16",
+     584
+    ],
+    [
+     "2024-04-17",
+     586.8
+    ],
+    [
+     "2024-04-18",
+     602.1
+    ],
+    [
+     "2024-04-19",
+     603.3
+    ],
+    [
+     "2024-04-22",
+     604.5
+    ],
+    [
+     "2024-04-23",
+     598.1
+    ],
+    [
+     "2024-04-24",
+     589.9
+    ],
+    [
+     "2024-04-25",
+     589.2
+    ],
+    [
+     "2024-04-26",
+     591.2
+    ],
+    [
+     "2024-04-29",
+     592
+    ],
+    [
+     "2024-04-30",
+     592.3
+    ],
+    [
      "2024-05-06",
-     593.6
+     593.5
     ],
     [
      "2024-05-07",
-     595.5
+     595.3
     ],
     [
      "2024-05-08",
-     588.8
+     588.7
     ],
     [
      "2024-05-09",
-     584.2
+     584
     ],
     [
      "2024-05-10",
-     581.9
+     581.8
     ],
     [
      "2024-05-13",
-     585.4
+     585.2
     ],
     [
      "2024-05-14",
-     592.1
+     592
     ],
     [
      "2024-05-15",
-     591.3
+     591.2
     ],
     [
      "2024-05-16",
-     591.1
+     590.9
     ],
     [
      "2024-05-17",
-     599.8
+     599.7
     ],
     [
      "2024-05-20",
-     604.4
+     604.2
     ],
     [
      "2024-05-21",
-     600.9
+     600.8
     ],
     [
      "2024-05-22",
-     600.1
+     600
     ],
     [
      "2024-05-23",
-     598
+     597.8
     ],
     [
      "2024-05-24",
-     605.3
+     605.1
     ],
     [
      "2024-05-27",
-     606.3
-    ],
-    [
-     "2024-05-28",
      606.2
     ],
     [
+     "2024-05-28",
+     606.1
+    ],
+    [
      "2024-05-29",
-     610.3
+     610.2
     ],
     [
      "2024-05-30",
-     609.9
+     609.8
     ],
     [
      "2024-05-31",
-     615.4
+     615.2
     ],
     [
      "2024-06-03",
-     611.3
+     611.1
     ],
     [
      "2024-06-04",
@@ -16954,23 +17317,23 @@
     ],
     [
      "2024-06-05",
-     600.9
+     600.8
     ],
     [
      "2024-06-06",
-     604.6
+     604.5
     ],
     [
      "2024-06-07",
-     605
+     604.9
     ],
     [
      "2024-06-12",
-     606.3
+     606.2
     ],
     [
      "2024-06-13",
-     601.8
+     601.7
     ],
     [
      "2024-06-14",
@@ -16978,63 +17341,63 @@
     ],
     [
      "2024-06-17",
-     594
+     593.9
     ],
     [
      "2024-06-18",
-     592.3
+     592.1
     ],
     [
      "2024-06-19",
-     594
+     593.9
     ],
     [
      "2024-06-20",
-     597.7
+     597.6
     ],
     [
      "2024-06-21",
-     601
+     600.9
     ],
     [
      "2024-06-24",
-     604.2
+     604.1
     ],
     [
      "2024-06-25",
-     609.9
+     609.8
     ],
     [
      "2024-06-26",
-     607.7
+     607.5
     ],
     [
      "2024-06-27",
-     614.3
+     614.2
     ],
     [
      "2024-06-28",
-     616
+     615.9
     ],
     [
      "2024-07-01",
-     623.3
+     623.2
     ],
     [
      "2024-07-02",
-     624
-    ],
-    [
-     "2024-07-03",
-     627.7
-    ],
-    [
-     "2024-07-04",
      623.9
     ],
     [
+     "2024-07-03",
+     627.6
+    ],
+    [
+     "2024-07-04",
+     623.7
+    ],
+    [
      "2024-07-05",
-     623.1
+     622.9
     ],
     [
      "2024-07-08",
@@ -17042,35 +17405,35 @@
     ],
     [
      "2024-07-09",
-     627.7
+     627.6
     ],
     [
      "2024-07-10",
-     627.1
+     626.9
     ],
     [
      "2024-07-11",
-     637.5
+     637.4
     ],
     [
      "2024-07-12",
-     632.9
+     632.8
     ],
     [
      "2024-07-15",
-     629.2
+     629
     ],
     [
      "2024-07-16",
-     620.9
+     620.8
     ],
     [
      "2024-07-17",
-     616.2
+     616
     ],
     [
      "2026-12-31",
-     660.4
+     660.2
     ]
    ],
    "hist": {
@@ -17079,13 +17442,13 @@
     "m3": 11.5,
     "m6": 6.2,
     "y1": 24.5,
-    "hi52": 660.4,
-    "lo52": 525,
+    "hi52": 660.2,
+    "lo52": 524.8,
     "hi52_date": "2026-12-31",
     "lo52_date": "2023-08-16",
-    "ma20": 622.63,
-    "ma50": 608.762,
-    "ma200": 589.785,
+    "ma20": 622.495,
+    "ma50": 608.63,
+    "ma200": 589.66,
     "vol_ann": 17.9,
     "y2": -12.3,
     "since": "2018-12-10",
@@ -17315,7 +17678,7 @@
        "الهجمات على الملاحة في الخليج ترفع تكلفة الخام والمواد الأولية، مما أوقف مؤقتاً تراجع أسعار رقائق العبوات.",
        "الخام الأرخص يخفض تكلفة MEG المنتج من النفط ويقلص علاوة مخاطر الخليج، فيدفع المشترون أقل لعقود MEG."
       ],
-      "en": "ارتفعت العقود الآجلة لـMEG خلال الشهر أساساً لأن حرائق الناقلات في مضيق هرمز في 16 ديسمبر دفعتها إلى الحد الأعلى للارتفاع في اليوم التالي، وأبقت هجمات جديدة على ناقلات قرب عُمان في 28 ديسمبر المخاوف على إمدادات الخليج قائمة، ثم دفعها تراجع الخام في 30 ديسمبر إلى الانخفاض.",
+      "en": "ويأتي الانخفاض بنسبة 1.18% في أعقاب مكاسب شهرية قوية بنسبة 6.4% تصل إلى 628 دولارًا أمريكيًا/طن. نظرًا لعدم ظهور أي اضطراب تشغيلي أو تحول في السياسة في العناوين الرئيسية اليوم، فإن هذه الخطوة تبدو وكأنها جني أرباح بعد المكاسب الأخيرة.",
       "tags": [
        "ارتفاع مطرد",
        "اتجاه تصاعدي"
@@ -17335,10 +17698,11 @@
     "desk": "2026-12-30T17:26:26Z",
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-31T07:22:08.322Z",
+     "at": "2026-12-31T07:50:31.498Z",
      "mode": "rules",
-     "issues": 1
-    }
+     "issues": 0
+    },
+    "analyst": true
    }
   },
   {
@@ -17348,8 +17712,8 @@
    "unit": "USD/t",
    "dp": 0,
    "cost": 1,
-   "value": 1137.2786417975033,
-   "prev": 1076.4715418741719,
+   "value": 1137.0228261056586,
+   "prev": 1076.229403930035,
    "change_pct": 5.648741983226446,
    "date": "2026-12-31",
    "series": [],
@@ -17386,7 +17750,7 @@
     "at": "2026-12-31T07:12:49.250Z",
     "chg": 5.648741983226446,
     "move": "Up 0.79% today to 1,079 USD/t",
-    "move_fr": "En hausse de 5,65 % sur la journée, atteignant 1137 USD/t",
+    "move_fr": "En hausse de 0,79 % aujourd'hui à 1 079 USD/t",
     "points": [
      {
       "dir": "up",
@@ -17524,6 +17888,12 @@
      },
      "at": "2026-12-31T00:11:32.124Z"
     },
+    "unconfirmed": [],
+    "audit": {
+     "at": "2026-12-31T07:50:31.498Z",
+     "mode": "rules",
+     "issues": 0
+    },
     "i18n": {
      "fr": {
       "points": [
@@ -17556,22 +17926,35 @@
        "مواعيد صيانة مصنع البارازيلين"
       ],
       "move": "ارتفع السعر اليوم بنسبة 0.79% ليصل إلى 1,079 دولارًا أمريكيًا/طن",
+      "en": "ارتدت العقود الآجلة للباراكسيلين في 31 ديسمبر لأن رويترز أفادت بأن فريق ترامب الأمني اجتمع في 30 ديسمبر مع طرح خيار العمل العسكري ضد إيران، فيما أعلنت إيران اشتعال ست ناقلات أخرى قرب هرمز، وهو ما فاق أثر الارتفاع الكبير في مخزونات الخام الأمريكية الذي خفّض PX بنسبة 1.83% في اليوم السابق.",
+      "analysis": "يتم تداول البارازيلين بسعر 1,079 دولار أمريكي/طن. وبدون الكشف الأساسي الجديد في النصوص المصدرية اليوم، فإن الارتفاع الطفيف هو تقلب يومي روتيني.",
       "short_why": "تتبع انخفاض أسعار النفط الخام وضعف المعنويات في مجال المنبع عبر سلاسل البتروكيماويات الآسيوية.",
       "medium_why": "يتوازن الضيق الإقليمي مع الهوامش النهائية الضعيفة، مما يمنع حدوث اختراق اتجاهي حاسم.",
       "reco_procurement": "احتفظ بالتغطية المباشرة على المدخلات المرتبطة بـ PX حتى يظهر اتجاه أكثر وضوحًا.",
       "reco_finance": "حافظ على مخازن ميزانية الربع الأول سليمة لتقلبات المواد الأولية المتقلبة.",
-      "analysis": "ارتفعت أسعار البارا-زيلين بشكل حاد في ذلك اليوم إلى 1137 دولارًا أمريكيًا للطن، لكن العناوين الرئيسية المتاحة لا تقدم سببًا مباشرًا مؤكدًا للقفزة المحددة اليوم."
+      "points": [
+       "أفادت رويترز في 30 ديسمبر بأن كبار مستشاري ترامب الأمنيين اجتمعوا في مارالاغو مع طرح خيار العمل العسكري ضد إيران، فيما قالت إيران إن ست ناقلات اشتعلت فيها النيران شرق هرمز ووسّعت منطقة سيطرتها إلى خليج عُمان.",
+       "ارتفعت مخزونات الخام الأمريكية 4.96 مليون برميل إلى 428.27 مليون في الأسبوع المنتهي في 25 ديسمبر وأغلق برنت منخفضاً 2.62% عند 87.03 دولاراً في 30 ديسمبر، فأغلق عقد PX لشهر مارس منخفضاً 1.83% في اليوم نفسه."
+      ],
+      "hows": [
+       "يصبح إمداد الخام والباراكسيلين من الخليج مهدداً، فيُدخل المتداولون الصينيون كلفة نفط أعلى في عقود PX وPTA وPET في الجلسة التالية.",
+       "يُستخرج الباراكسيلين من النافثا المشتقة من النفط، فانخفاض الخام يخفض كلفة إنتاجه والسعر الذي يقبله المشترون."
+      ]
+     },
+     "fr": {
+      "points": [
+       "Reuters a rapporté le 30 décembre que les principaux conseillers de sécurité de Trump se sont réunis à Mar-a-Lago, une action militaire contre l'Iran étant envisagée ; l'Iran a dit que six pétroliers ont pris feu à l'est d'Ormuz et a étendu sa zone de contrôle au golfe d'Oman.",
+       "Les stocks de brut américains ont augmenté de 4,96 millions de barils à 428,27 millions la semaine au 25 décembre et le Brent a clôturé en baisse de 2,62 % à 87,03 $ le 30 décembre ; le PX de mars a fini en recul de 1,83 % ce jour-là."
+      ],
+      "hows": [
+       "L'offre de brut et de paraxylène du Golfe serait menacée : les opérateurs chinois intègrent un pétrole plus cher dans les contrats PX, PTA et PET dès la séance suivante.",
+       "Le paraxylène est tiré du naphta issu du pétrole ; un brut moins cher abaisse son coût de production et le prix que les acheteurs acceptent."
+      ],
+      "en": "Les contrats à terme sur le paraxylène ont rebondi le 31 décembre parce que Reuters a rapporté que l'équipe de sécurité de Trump s'est réunie le 30 décembre avec une action militaire contre l'Iran sur la table, et que l'Iran a revendiqué six nouveaux pétroliers en feu près d'Ormuz ; cela l'a emporté sur la forte hausse des stocks de brut américains qui avait fait reculer le PX de 1,83 % la veille."
      }
     },
-    "desk": "2026-12-31T02:34:41Z",
-    "unconfirmed": [],
-    "audit": {
-     "at": "2026-12-31T07:22:08.322Z",
-     "mode": "rules",
-     "issues": 0
-    }
-   },
-   "hist": {}
+    "desk": "2026-12-31T02:34:41Z"
+   }
   },
   {
    "id": "sugar",
@@ -19212,7 +19595,7 @@
     "desk": "2026-12-30T17:26:26Z",
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-31T07:22:08.322Z",
+     "at": "2026-12-31T07:50:31.498Z",
      "mode": "rules",
      "issues": 0
     }
@@ -20546,7 +20929,7 @@
       "name": "Maize / corn (CBOT)",
       "r": 0.68,
       "n": 90,
-      "m1a": -2.2,
+      "m1a": -2.5,
       "m1b": -0.4
      }
     ],
@@ -20618,6 +21001,92 @@
      }
     ],
     "srcv": 6,
+    "outlook": {
+     "short": {
+      "dir": "sideways",
+      "base": "203",
+      "range": "193-213",
+      "conf": "medium",
+      "why": "Prices stabilizing near MA20 after steep losses, balanced by ample supply and trade tensions."
+     },
+     "medium": {
+      "dir": "down",
+      "base": "195",
+      "range": "178-228",
+      "conf": "low",
+      "why": "Strong global supply outlooks outweigh geopolitical noise and keep downward pressure on grain complexes."
+     },
+     "watch": [
+      "US trade policy and tariffs on China",
+      "Global supply updates"
+     ],
+     "reco": {
+      "procurement": "Maintain hand-to-mouth cover at 3-4 weeks; no urgency to lock medium-term volumes.",
+      "finance": "Keep wheat costs unhedged for Q1; downside trends favor lower input cost baselines."
+     },
+     "at": "2026-12-30T23:54:45.977Z"
+    },
+    "i18n": {
+     "fr": {
+      "points": [
+       "Une offre mondiale abondante et un dollar fort ont ramené le blé de Chicago près d'un plus bas de 10 mois le 16 décembre ; les expéditions américaines de la semaine au 24 décembre ont été inférieures de 48 % à la semaine précédente, signe d'une demande faible.",
+       "L'estimation de la récolte australienne a augmenté d'environ 2 Mt à 32 Mt, et 57 % du blé d'hiver américain était jugé bon à excellent.",
+       "Trump a déclaré le 27 décembre qu'une loi américaine sur les exportations de puces avait fait échouer le projet chinois de doubler ses achats de soja, blé et maïs américains ; le blé de Chicago mars a perdu 2,23 % à 197,68 $/t le 28.",
+       "Forte demande d'importation : l'Arabie saoudite et l'Algérie ont fait de gros achats mi-décembre, et l'agence d'État pakistanaise a acheté 593 000 t lors d'un appel d'offres le week-end des 26–27 décembre.",
+       "Production attendue en baisse en Russie et en Inde, et expéditions de la mer Noire toujours freinées par la guerre Russie-Ukraine ; Argus prévoit une baisse de la production russe en 2027/28."
+      ],
+      "hows": [
+       "De gros volumes exportables offrent du choix aux importateurs, et un dollar fort renchérit le grain américain : les contrats américains doivent baisser pour vendre.",
+       "Une récolte plus grande chez un grand exportateur ajoute à l'offre mondiale, ce qui maintient la pression sur les prix.",
+       "La perte d'un gros acheteur attendu laisse plus de blé américain à vendre ailleurs : les contrats baissent pour trouver d'autres clients.",
+       "Les gros appels d'offres publics absorbent les volumes exportables et incitent les vendeurs à demander plus.",
+       "Moins de blé chez les grands exportateurs resserre l'offre mondiale, ce qui freine la baisse des prix."
+      ],
+      "en": "Le blé a baissé car l'offre mondiale est abondante, avec une récolte australienne plus grosse, et le 28 décembre Trump a déclaré qu'une loi sur les puces avait fait échouer le projet chinois de doubler ses achats de grains américains, tandis qu'un dollar fort renchérit le blé américain."
+     },
+     "ar": {
+      "points": [
+       "دفعت الإمدادات العالمية الوفيرة والدولار القوي قمح شيكاغو نحو أدنى مستوى في 10 أشهر في 16 ديسمبر؛ وجاءت شحنات التصدير الأمريكية في الأسبوع المنتهي في 24 ديسمبر أقل بنسبة 48% من الأسبوع السابق، ما يدل على ضعف الطلب.",
+       "ارتفع تقدير محصول أستراليا نحو مليوني طن إلى 32 مليون طن، وصُنّف 57% من القمح الشتوي الأمريكي بحالة جيدة إلى ممتازة.",
+       "قال ترامب في 27 ديسمبر إن مشروع قانون أمريكي لتصدير الرقائق أفشل خطة الصين لمضاعفة مشترياتها من فول الصويا والقمح والذرة الأمريكية؛ فهبط قمح شيكاغو لعقد مارس 2.23% إلى 197.68 دولاراً للطن في 28 ديسمبر.",
+       "طلب استيرادي قوي: نفذت السعودية والجزائر مشتريات كبيرة منتصف ديسمبر، واشترت الوكالة الحكومية الباكستانية 593 ألف طن في مناقصة خلال عطلة 26–27 ديسمبر.",
+       "يُتوقع تراجع الإنتاج في روسيا والهند، ولا تزال شحنات البحر الأسود مقيدة بالحرب الروسية الأوكرانية؛ وتتوقع Argus انخفاض إنتاج القمح الروسي في 2027/28."
+      ],
+      "hows": [
+       "الإمدادات التصديرية الكبيرة تمنح المستوردين خيارات كثيرة، والدولار القوي يجعل الحبوب الأمريكية أغلى، فيجب أن تنخفض العقود الأمريكية لكسب المبيعات.",
+       "المحصول الأكبر لدى مصدّر رئيسي يزيد المعروض العالمي، فيبقى الضغط على الأسعار.",
+       "خسارة مشترٍ كبير متوقَّع تترك مزيداً من القمح الأمريكي للبيع في أماكن أخرى، فتنخفض العقود لإيجاد زبائن آخرين.",
+       "المناقصات الحكومية الكبيرة تستوعب الإمدادات التصديرية وتمنح البائعين سبباً لطلب أسعار أعلى.",
+       "قلة القمح لدى كبار المصدّرين تضيّق المعروض العالمي، فيتباطأ هبوط الأسعار."
+      ],
+      "en": "تراجع القمح لأن الإمدادات العالمية وفيرة مع محصول أسترالي أكبر، وفي 28 ديسمبر قال ترامب إن قانون تصدير الرقائق أفشل خطة الصين لمضاعفة مشترياتها من الحبوب الأمريكية، بينما يجعل الدولار القوي القمح الأمريكي أغلى في الخارج.",
+      "context": [
+       "لا تصل العقود الآجلة للقمح في شيكاغو دائمًا على الفور إلى المطاحن البرازيلية بسبب الخدمات اللوجستية المحلية وتعريفات الاستيراد وأقساط التأمين الأساسية."
+      ],
+      "tags": [
+       "القمح",
+       "توقعات العرض",
+       "كبوت"
+      ],
+      "watch": [
+       "السياسة التجارية الأمريكية والتعريفات الجمركية على الصين",
+       "تحديثات العرض العالمية"
+      ],
+      "move": "بانخفاض قدره 3.5% خلال الشهر، متحركاً من نحو 209 إلى 202 USD/t",
+      "corr": "يتحرك بشكل وثيق مع الذرة (0.67) على مدى 90 يومًا؛ وانخفضت أسعار القمح الشهر الماضي بنسبة 1.5% بينما ارتفعت الذرة بنسبة 0.7% مع تباين عوامل العرض.",
+      "short_why": "استقرت الأسعار بالقرب من MA20 بعد خسائر حادة، وتوازنها وفرة العرض والتوترات التجارية.",
+      "medium_why": "وتتفوق توقعات الإمدادات العالمية القوية على الضوضاء الجيوسياسية وتحافظ على الضغط الهبوطي على مجمعات الحبوب.",
+      "reco_procurement": "الحفاظ على تغطية اليد والفم لمدة 3-4 أسابيع؛ ليس هناك حاجة ملحة لتأمين أحجام التداول على المدى المتوسط.",
+      "reco_finance": "إبقاء تكاليف القمح دون تغطية للربع الأول؛ وتفضل الاتجاهات الهبوطية انخفاض خطوط الأساس لتكاليف المدخلات."
+     }
+    },
+    "desk": "2026-12-30T17:26:26Z",
+    "unconfirmed": [],
+    "audit": {
+     "at": "2026-12-31T07:50:31.498Z",
+     "mode": "rules",
+     "issues": 0
+    },
     "explain": {
      "en": {
       "title": "Wheat (CBOT) Fell 3.5% Because Ample Global Supplies and Strong Dollar Outweighed Tender Demand",
@@ -22151,7 +22620,7 @@
       "r": 0.68,
       "n": 90,
       "m1a": -0.4,
-      "m1b": -2.2
+      "m1b": -2.5
      },
      {
       "peer": "soyoil",
@@ -22321,7 +22790,7 @@
     "desk": "2026-12-30T21:38:27Z",
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-31T07:22:08.322Z",
+     "at": "2026-12-31T07:50:31.498Z",
      "mode": "rules",
      "issues": 0
     }
@@ -23743,7 +24212,7 @@
     "desk": "2026-12-30T17:26:26Z",
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-31T07:22:08.322Z",
+     "at": "2026-12-31T07:50:31.498Z",
      "mode": "rules",
      "issues": 0
     }
@@ -25079,7 +25548,7 @@
     },
     "unexplained": false,
     "audit": {
-     "at": "2026-12-31T07:22:08.322Z",
+     "at": "2026-12-31T07:50:31.498Z",
      "mode": "rules",
      "issues": 3
     },
@@ -25096,13 +25565,13 @@
        "تقارير تقدم المحاصيل في فلوريدا وتقديرات الإمدادات الصادرة عن وزارة الزراعة الأمريكية",
        "عناوين الأخبار المتعلقة بالمبيدات الفطرية وتفشي الأمراض في المناطق المنتجة الرئيسية"
       ],
-      "move": "انخفاض بنسبة 3.8% على مدار الأسبوع، من حوالي 2,928 إلى 2,816",
-      "en": "تقلب طبيعي: -3.8% ضمن النطاق المعتاد لهذا السوق والذي يبلغ حوالي ±9.1% خلال هذه الفترة، لذلك لا يلزم وجود حدث معين لتفسيره.",
-      "corr": "يتحرك بشكل مستقل عن السكر الخام (ارتباط -0.16)، مع تباين على مدار الشهر.",
-      "short_why": "لا تزال الأسعار أقل من المتوسطات المتحركة قصيرة الأجل بعد جني الأرباح مؤخرًا، على الرغم من أن الانخفاضات الشديدة في إنتاج المحاصيل في الولايات المتحدة تحد من زخم الانخفاض.",
-      "medium_why": "ستؤدي عجزات العرض الهيكلية الناجمة عن انخفاض المحاصيل الأمريكية على مدى سنوات عديدة والضغوط الناجمة عن الأمراض في نهاية المطاف إلى عودة الأسعار نحو المتوسطات المتحركة.",
-      "reco_procurement": "اشترِ ما يكفي لمدة 4-6 أسابيع من التغطية الآن؛ وانتظر الانخفاضات نحو 2650 قبل إضافة المزيد من الأحجام.",
-      "reco_finance": "الحفاظ على احتياطيات ميزانية الربع الأول عند 2900 دولار أمريكي/طن نظرًا لارتفاع التقلبات؛ والاستعداد لتعديلات الأسعار المحتملة."
+      "move": "انخفاض بنسبة 3.5% خلال أسبوع، من حوالي 2,925 إلى 2,823",
+      "en": "تذبذب طبيعي: -3.8% ضمن النطاق المعتاد لهذه السوق (نحو ±9.1% خلال هذه الفترة)، فلا حاجة لحدث محدد لتفسيره.",
+      "corr": "يتحرك بشكل مستقل عن السكر الخام (-0.16 على مدار 90 يوماً)، دون وجود ارتباط واضح في الفترة الأخيرة.",
+      "short_why": "الأسعار تنحدر نحو الانخفاض وسط ضغوط بيعية واسعة في السلع الزراعية الخفيفة، على الرغم من العجز الهيكلي طويل الأجل في الإمدادات وانخفاض غلال المحاصيل في الولايات المتحدة.",
+      "medium_why": "التداول أدنى بكثير من المتوسطين المتحركين MA50 وMA200؛ ومن المرجح أن يؤدي تدمير الطلب عند مستويات الأسعار القياسية إلى دفع الأسعار نحو العودة للمتوسط هبوطياً على مدار شهر.",
+      "reco_procurement": "شراء تغطية لمدة 4-6 أسابيع عند الانורים الحالية دون 2,800 USD/t؛ وتجنب إبرام عقود طويلة الأجل في الوقت الحالي.",
+      "reco_finance": "إعداد ميزانية تكاليف عصير البرتقال للربع الأول بحذر بالقرب من 2,850 USD/t؛ ومراقبة التعرض للدولار على فواتير الموردين."
      }
     }
    }
@@ -26408,10 +26877,10 @@
      {
       "peer": "brent",
       "name": "Brent",
-      "r": 0,
+      "r": -0.01,
       "n": 90,
-      "m1a": -22.6,
-      "m1b": -8.2
+      "m1a": -23.2,
+      "m1b": -7.8
      }
     ],
     "analysis": "",
@@ -26695,7 +27164,7 @@
     "desk": "2026-12-30T17:26:26Z",
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-31T07:22:08.322Z",
+     "at": "2026-12-31T07:50:31.498Z",
      "mode": "rules",
      "issues": 0
     }
@@ -28004,16 +28473,16 @@
       "name": "Brent",
       "r": 0.71,
       "n": 90,
-      "m1a": -18,
-      "m1b": -8.2
+      "m1a": -17.9,
+      "m1b": -7.8
      },
      {
       "peer": "wti",
       "name": "Crude Oil WTI",
       "r": 0.74,
       "n": 90,
-      "m1a": -18,
-      "m1b": -8.7
+      "m1a": -17.9,
+      "m1b": -8.4
      }
     ],
     "analysis": "",
@@ -28333,7 +28802,7 @@
     "desk": "2026-12-30T21:38:27Z",
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-31T07:22:08.322Z",
+     "at": "2026-12-31T07:50:31.498Z",
      "mode": "rules",
      "issues": 0
     }
@@ -29964,7 +30433,7 @@
     "desk": "2026-12-30T17:26:26Z",
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-31T07:22:08.322Z",
+     "at": "2026-12-31T07:50:31.498Z",
      "mode": "rules",
      "issues": 0
     }
@@ -31500,7 +31969,7 @@
     "desk": "2026-12-30T17:26:26Z",
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-31T07:22:08.322Z",
+     "at": "2026-12-31T07:50:31.498Z",
      "mode": "rules",
      "issues": 0
     }
@@ -31513,10 +31982,10 @@
    "unit": "CNY per USD",
    "dp": 4,
    "cost": 0,
-   "value": 6.665500164031982,
+   "value": 6.666999816894531,
    "prev": 6.7052001953125,
    "date": "2026-12-31",
-   "change_pct": -0.5920782396366175,
+   "change_pct": -0.5697127200568031,
    "series": [
     [
      "2026-12-01",
@@ -31604,7 +32073,7 @@
     ],
     [
      "2026-12-31",
-     6.665500164031982
+     6.666999816894531
     ]
    ],
    "long": [
@@ -32646,7 +33115,7 @@
     ],
     [
      "2026-12-31",
-     6.6655
+     6.667
     ]
    ],
    "hist": {
@@ -32654,16 +33123,16 @@
     "m1": 0,
     "m3": -0.6,
     "m6": -1.9,
-    "y1": -4.5,
+    "y1": -4.4,
     "hi52": 6.977499961853027,
     "lo52": 6.6479997634887695,
     "hi52_date": "2026-01-14",
     "lo52_date": "2026-11-03",
-    "ma20": 6.68789,
-    "ma50": 6.67632,
-    "ma200": 6.74619,
+    "ma20": 6.68797,
+    "ma50": 6.67635,
+    "ma200": 6.7462,
     "vol_ann": 2,
-    "y2": -8.7,
+    "y2": -8.6,
     "since": "2024-12-31",
     "hi3m": 6.711,
     "hi3m_date": "2026-12-17",
@@ -33012,7 +33481,7 @@
     "desk": "2026-12-30T17:26:26Z",
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-31T07:22:08.322Z",
+     "at": "2026-12-31T07:50:31.498Z",
      "mode": "rules",
      "issues": 0
     }
@@ -33025,10 +33494,10 @@
    "unit": "USD per GBP",
    "dp": 4,
    "cost": 0,
-   "value": 1.2681503295898438,
+   "value": 1.2694543600082397,
    "prev": 1.273236632347107,
    "date": "2026-12-31",
-   "change_pct": -0.39947819816391616,
+   "change_pct": -0.29705965433109993,
    "series": [
     [
      "2026-12-01",
@@ -33116,7 +33585,7 @@
     ],
     [
      "2026-12-31",
-     1.2681503295898438
+     1.2694543600082397
     ]
    ],
    "long": [
@@ -34158,7 +34627,7 @@
     ],
     [
      "2026-12-31",
-     1.26815
+     1.26945
     ]
    ],
    "hist": {
@@ -34168,18 +34637,18 @@
     "m6": -5.3,
     "y1": -5.3,
     "hi52": 1.382533073425293,
-    "lo52": 1.2681503295898438,
+    "lo52": 1.2694543600082397,
     "hi52_date": "2026-01-29",
     "lo52_date": "2026-12-31",
-    "ma20": 1.28594,
-    "ma50": 1.31,
-    "ma200": 1.33323,
-    "vol_ann": 5.5,
-    "y2": 1.1,
+    "ma20": 1.286,
+    "ma50": 1.31002,
+    "ma200": 1.33324,
+    "vol_ann": 5.4,
+    "y2": 1.2,
     "since": "2024-12-31",
     "hi3m": 1.34771,
     "hi3m_date": "2026-11-05",
-    "lo3m": 1.26981,
+    "lo3m": 1.26945,
     "lo3m_date": "2026-12-31"
    },
    "source": "Yahoo Finance",
@@ -34346,7 +34815,7 @@
       "name": "EUR/USD",
       "r": 0.86,
       "n": 90,
-      "m1a": -2.4,
+      "m1a": -2.5,
       "m1b": -2.5
      }
     ],
@@ -34499,7 +34968,7 @@
     "desk": "2026-12-30T17:26:26Z",
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-31T07:22:08.322Z",
+     "at": "2026-12-31T07:50:31.498Z",
      "mode": "rules",
      "issues": 0
     }
@@ -35812,7 +36281,7 @@
       "r": -0.02,
       "n": 90,
       "m1a": 2,
-      "m1b": -8.2
+      "m1b": -7.8
      }
     ],
     "analysis": "",
@@ -35998,7 +36467,7 @@
     "desk": "2026-12-30T17:26:26Z",
     "unconfirmed": [],
     "audit": {
-     "at": "2026-12-31T07:22:08.322Z",
+     "at": "2026-12-31T07:50:31.498Z",
      "mode": "rules",
      "issues": 0
     },
@@ -36138,8 +36607,8 @@
    "unit": "USD/t",
    "dp": 0,
    "cost": 0,
-   "value": 141.3536714676257,
-   "prev": 127.54740615337401,
+   "value": 141.32187584082655,
+   "prev": 127.51871606217831,
    "change_pct": null,
    "date": "2026-12-31",
    "series": [],
@@ -36173,8 +36642,7 @@
      "2026-12-31",
      141.32187584082655
     ]
-   ],
-   "hist": {}
+   ]
   }
  ],
  "static_rates": [
@@ -37900,6 +38368,32 @@
    {
     "level": "high",
     "kind": "news",
+    "cat": "congo",
+    "owner": "Congo & CEMAC",
+    "title": "New Ebola health facility inaugurated in eastern Congo",
+    "detail": "December 30, 2026. A new Ebola health facility has been inaugurated on Tuesday (December 29) in Beni, in eastern De ...",
+    "source": "Reuters",
+    "date": "2026-12-30T18:26:00.000Z",
+    "impact": "",
+    "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5vV1pheFZ0ZzVGeDZyVU9tMllTbUtRamJtaHV2R09vUU1jNGRfYlpmQ2ZxMHdjU1M5ZWh4S2pYR21udEZaZzJuS2hYZ1ZBcEl4dTBnQXZHRGJSeVFqV25uZXAzeXdnNGI4em9lVFZXSmY5VFBCd2RV?oc=5",
+    "img": "https://www.bing.com/th?id=ONUT.CG7pFKyemTq-fAWBllkq-w&pid=News&w=900&h=1200&c=7&rs=1"
+   },
+   {
+    "level": "",
+    "kind": "news",
+    "cat": "congo",
+    "owner": "Congo & CEMAC",
+    "title": "VIDEO. Republic of Congo: two opponents released after presidential pardon",
+    "detail": "In Congo, Jean-Marie Michel Mokoko and André Okombi Salissa, candidates for the 2016 presidential election, were released after being sentenced to twenty years in prison. The majority present their grace as a gesture of appeasement,…",
+    "source": "tv5monde",
+    "date": "2026-12-31T05:48:00.000Z",
+    "impact": "",
+    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPZ2d3N2pPSmNsekdxc1hmS0Z5and1YllvSG0wX0NmSXVVUVZ1eTVKYTZMVkw0Ykk0YmszbE5tU3A5el93T0NQelNKYmdZckpOd3g0ZElPOGdRcWk5WndNcUlzWFVJRUMyZC1tZTA0VG5fU0tWN2dGYzNvWTQtU2RlbjRmOFlZVVdGX2RET1VnT1JDQ2M5TThNbmZMMU5Hb0hqX09QQ3FYMEdwanUwczhnMTRSR0prdVNVbm9tMDZJMnp3VVlQS3E4?oc=5",
+    "img": "https://information.tv5monde.com/sites/tv5-info/files/styles/seo_1200/public/2026-12/field_media_tv5_jwplayer_field-3080581-6711718.jpg?itok=0uigTcOn"
+   },
+   {
+    "level": "high",
+    "kind": "news",
     "cat": "worldwide",
     "owner": "Worldwide",
     "title": "Oil prices up nearly 4% following report that US is weighing new Iran strikes",
@@ -37909,7 +38403,7 @@
     "impact": "",
     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNMkF0elRIakw4V0NmeFFla2VLbmR5REJwSEl5RTVkem9jTDZvRUxRMUJaczZwNlE5TWhFUUFoNXpKam1hczNZQTlpS1JLWmg2NGgyU1JIcXUwRjJMeWNxTUN0bU5ld09UcERENTFmanNiRGM2TVljcTZCZ0cwUER3Y3h1SWFyOXRlYmlZclRxQUlSZC1jZks1NEJDQmU3dGdTNXBFb29ORUdaVmpjZGQxNDFKSQ?oc=5",
     "img": "https://www.bing.com/th?id=ONUT.HeJckhqFpOUJQ-b58vjHSQ&pid=News&w=900&h=1200&c=7&rs=1",
-    "ctx": "Brent +0.6% at the last close"
+    "ctx": "Brent +1.0% at the last close"
    },
    {
     "level": "high",
@@ -37917,7 +38411,7 @@
     "cat": "tech",
     "owner": "Technology",
     "title": "Stocks drift, dollar stands tall as AI worries loom over 2027",
-    "detail": "Global stocks eased on the final trading day of a volatile year during which investors became increasingly wary of the AI trade even as many major ...",
+    "detail": "Global stocks wobbled on the final trading day of a volatile year during which investors became more wary about the AI trade even as many major bourses ...",
     "source": "Reuters",
     "date": "2026-12-31T05:11:01.000Z",
     "impact": "",
@@ -37926,7 +38420,7 @@
     "ctx": "USD/XAF +0.4% at the last close"
    },
    {
-    "level": "high",
+    "level": "",
     "kind": "news",
     "cat": "lebanon",
     "owner": "Lebanon",
@@ -37944,12 +38438,12 @@
     "cat": "cfo",
     "owner": "CFO & treasury",
     "title": "BlackBerry Stock Nears 300% Gain In 2026 — CEO, CFO Propose $1.6M In Share Sales, But Retail Bulls Shrug It Off",
-    "detail": "",
+    "detail": "John Giamatteo and Tim Foote plan to sell a combined $1.6 million in shares, following earlier stock sales in December.",
     "source": "Yahoo Finance",
     "date": "2026-12-31T05:44:40.000Z",
     "impact": "",
     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOR2xOaTJmaHNVYmdoQ2VJQ3d4dXNrUFdBdDhxc013RjNwYk5IYklZMUZ4czlRU3dSREpBOTUySW9nNFN4UTNfSVhubnRveU85N1dIM2dpdmZ3UXZNSkt4TFN2eXl5Rk8zdzZSVnBLTlJSeUI2OVBmOXVpX3ZKaG1SQV9yZC1nZWd4RnZYMlo2Wk11V2VHLTlSLVBNNUE?oc=5",
-    "img": "https://www.bing.com/th?id=ONUT.sX-qr0ZrWWL5qJyT6T5DzA&pid=News&w=900&h=1200&c=7&rs=1"
+    "img": "https://www.bing.com/th?id=ONUT.wvgdryWewfyoO6wS1PHvVw&pid=News&w=900&h=1200&c=7&rs=1"
    },
    {
     "level": "",
@@ -38010,16 +38504,42 @@
    {
     "level": "high",
     "kind": "news",
+    "cat": "congo",
+    "owner": "Congo & CEMAC",
+    "title": "Un nouveau centre de santé Ebola inauguré dans l’est du Congo",
+    "detail": "30 décembre 2026. Un nouvel établissement de santé Ebola a été inauguré mardi 29 décembre à Beni, dans l'est de De...",
+    "source": "Reuters",
+    "date": "2026-12-30T18:26:00.000Z",
+    "impact": "",
+    "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5vV1pheFZ0ZzVGeDZyVU9tMllTbUtRamJtaHV2R09vUU1jNGRfYlpmQ2ZxMHdjU1M5ZWh4S2pYR21udEZaZzJuS2hYZ1ZBcEl4dTBnQXZHRGJSeVFqV25uZXAzeXdnNGI4em9lVFZXSmY5VFBCd2RV?oc=5",
+    "img": "https://www.bing.com/th?id=ONUT.CG7pFKyemTq-fAWBllkq-w&pid=News&w=900&h=1200&c=7&rs=1"
+   },
+   {
+    "level": "",
+    "kind": "news",
+    "cat": "congo",
+    "owner": "Congo & CEMAC",
+    "title": "VIDÉO. République du Congo : deux opposants libérés après une grâce présidentielle",
+    "detail": "Au Congo, Jean-Marie Michel Mokoko et André Okombi Salissa, candidats à la présidentielle de 2016, ont été libérés après avoir été condamnés à vingt ans de prison. La majorité présente leur grâce comme un geste d?apaisement,…",
+    "source": "tv5monde",
+    "date": "2026-12-31T05:48:00.000Z",
+    "impact": "",
+    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPZ2d3N2pPSmNsekdxc1hmS0Z5and1YllvSG0wX0NmSXVVUVZ1eTVKYTZMVkw0Ykk0YmszbE5tU3A5el93T0NQelNKYmdZckpOd3g0ZElPOGdRcWk5WndNcUlzWFVJRUMyZC1tZTA0VG5fU0tWN2dGYzNvWTQtU2RlbjRmOFlZVVdGX2RET1VnT1JDQ2M5TThNbmZMMU5Hb0hqX09QQ3FYMEdwanUwczhnMTRSR0prdVNVbm9tMDZJMnp3VVlQS3E4?oc=5",
+    "img": "https://information.tv5monde.com/sites/tv5-info/files/styles/seo_1200/public/2026-12/field_media_tv5_jwplayer_field-3080581-6711718.jpg?itok=0uigTcOn"
+   },
+   {
+    "level": "high",
+    "kind": "news",
     "cat": "worldwide",
     "owner": "Monde",
     "title": "Les prix du pétrole en hausse de près de 4 % après l'annonce selon laquelle les États-Unis envisagent de nouvelles frappes contre l'Iran",
-    "detail": "31 décembre (Reuters) - Les prix du pétrole ont augmenté de près de 4% jeudi après que le New York Times a rapporté que le président américain Donald Trump envisageait une nouvelle série d'attaques contre l'Iran, augmentant ainsi la pression sur les prix...",
+    "detail": "31 décembre (Reuters) - Les prix du pétrole ont augmenté de près de 4% jeudi après que le New York Times a rapporté que le président américain Donald Trump envisageait une nouvelle série d'attaques contre l'Iran, augmentant ainsi la pression sur les prix.",
     "source": "Reuters",
     "date": "2026-12-31T04:35:12.000Z",
     "impact": "",
     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNMkF0elRIakw4V0NmeFFla2VLbmR5REJwSEl5RTVkem9jTDZvRUxRMUJaczZwNlE5TWhFUUFoNXpKam1hczNZQTlpS1JLWmg2NGgyU1JIcXUwRjJMeWNxTUN0bU5ld09UcERENTFmanNiRGM2TVljcTZCZ0cwUER3Y3h1SWFyOXRlYmlZclRxQUlSZC1jZks1NEJDQmU3dGdTNXBFb29ORUdaVmpjZGQxNDFKSQ?oc=5",
     "img": "https://www.bing.com/th?id=ONUT.HeJckhqFpOUJQ-b58vjHSQ&pid=News&w=900&h=1200&c=7&rs=1",
-    "ctx": "Brent +0,6 % à la dernière clôture"
+    "ctx": "Brent +1,0 % à la dernière clôture"
    },
    {
     "level": "high",
@@ -38027,7 +38547,7 @@
     "cat": "tech",
     "owner": "Technologie",
     "title": "Les actions dérivent, le dollar reste haut alors que les inquiétudes liées à l’IA se profilent en 2027",
-    "detail": "Les actions mondiales ont reculé le dernier jour de bourse d'une année volatile au cours de laquelle les investisseurs se sont de plus en plus méfiés du commerce de l'IA, même si de nombreuses grandes...",
+    "detail": "Les actions mondiales ont vacillé lors du dernier jour de bourse d'une année volatile au cours de laquelle les investisseurs sont devenus plus méfiants à l'égard du commerce de l'IA, même si de nombreuses grandes bourses...",
     "source": "Reuters",
     "date": "2026-12-31T05:11:01.000Z",
     "impact": "",
@@ -38036,7 +38556,7 @@
     "ctx": "USD/XAF +0,4 % à la dernière clôture"
    },
    {
-    "level": "high",
+    "level": "",
     "kind": "news",
     "cat": "lebanon",
     "owner": "Liban",
@@ -38054,12 +38574,12 @@
     "cat": "cfo",
     "owner": "DAF & trésorerie",
     "title": "L'action BlackBerry approche un gain de 300 % en 2026 – le PDG et le directeur financier proposent 1,6 million de dollars de ventes d'actions, mais les acheteurs du commerce de détail l'ignorent",
-    "detail": "",
+    "detail": "John Giamatteo et Tim Foote prévoient de vendre pour un total de 1,6 million de dollars d'actions, après des ventes d'actions antérieures en décembre.",
     "source": "Yahoo Finance",
     "date": "2026-12-31T05:44:40.000Z",
     "impact": "",
     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOR2xOaTJmaHNVYmdoQ2VJQ3d4dXNrUFdBdDhxc013RjNwYk5IYklZMUZ4czlRU3dSREpBOTUySW9nNFN4UTNfSVhubnRveU85N1dIM2dpdmZ3UXZNSkt4TFN2eXl5Rk8zdzZSVnBLTlJSeUI2OVBmOXVpX3ZKaG1SQV9yZC1nZWd4RnZYMlo2Wk11V2VHLTlSLVBNNUE?oc=5",
-    "img": "https://www.bing.com/th?id=ONUT.sX-qr0ZrWWL5qJyT6T5DzA&pid=News&w=900&h=1200&c=7&rs=1"
+    "img": "https://www.bing.com/th?id=ONUT.wvgdryWewfyoO6wS1PHvVw&pid=News&w=900&h=1200&c=7&rs=1"
    },
    {
     "level": "",
@@ -38120,6 +38640,32 @@
    {
     "level": "high",
     "kind": "news",
+    "cat": "congo",
+    "owner": "Congo & CEMAC",
+    "title": "افتتاح مرفق صحي جديد لمكافحة الإيبولا في شرق الكونغو",
+    "detail": "30 ديسمبر 2026. تم افتتاح مرفق صحي جديد لمكافحة الإيبولا يوم الثلاثاء (29 ديسمبر) في بيني، شرق دي ...",
+    "source": "Reuters",
+    "date": "2026-12-30T18:26:00.000Z",
+    "impact": "",
+    "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5vV1pheFZ0ZzVGeDZyVU9tMllTbUtRamJtaHV2R09vUU1jNGRfYlpmQ2ZxMHdjU1M5ZWh4S2pYR21udEZaZzJuS2hYZ1ZBcEl4dTBnQXZHRGJSeVFqV25uZXAzeXdnNGI4em9lVFZXSmY5VFBCd2RV?oc=5",
+    "img": "https://www.bing.com/th?id=ONUT.CG7pFKyemTq-fAWBllkq-w&pid=News&w=900&h=1200&c=7&rs=1"
+   },
+   {
+    "level": "",
+    "kind": "news",
+    "cat": "congo",
+    "owner": "Congo & CEMAC",
+    "title": "فيديو. جمهورية الكونغو: إطلاق سراح اثنين من المعارضين بعد عفو رئاسي",
+    "detail": "وفي الكونغو، أُطلق سراح جان ماري ميشيل موكوكو وأندريه أوكومبي ساليسا، المرشحين للانتخابات الرئاسية لعام 2016، بعد الحكم عليهما بالسجن لمدة عشرين عامًا. الأغلبية تقدم نعمتها كبادرة استرضاء،…",
+    "source": "tv5monde",
+    "date": "2026-12-31T05:48:00.000Z",
+    "impact": "",
+    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPZ2d3N2pPSmNsekdxc1hmS0Z5and1YllvSG0wX0NmSXVVUVZ1eTVKYTZMVkw0Ykk0YmszbE5tU3A5el93T0NQelNKYmdZckpOd3g0ZElPOGdRcWk5WndNcUlzWFVJRUMyZC1tZTA0VG5fU0tWN2dGYzNvWTQtU2RlbjRmOFlZVVdGX2RET1VnT1JDQ2M5TThNbmZMMU5Hb0hqX09QQ3FYMEdwanUwczhnMTRSR0prdVNVbm9tMDZJMnp3VVlQS3E4?oc=5",
+    "img": "https://information.tv5monde.com/sites/tv5-info/files/styles/seo_1200/public/2026-12/field_media_tv5_jwplayer_field-3080581-6711718.jpg?itok=0uigTcOn"
+   },
+   {
+    "level": "high",
+    "kind": "news",
     "cat": "worldwide",
     "owner": "Worldwide",
     "title": "ارتفعت أسعار النفط بنسبة 4٪ تقريبًا بعد تقرير يفيد بأن الولايات المتحدة تدرس شن ضربات جديدة على إيران",
@@ -38129,7 +38675,7 @@
     "impact": "",
     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNMkF0elRIakw4V0NmeFFla2VLbmR5REJwSEl5RTVkem9jTDZvRUxRMUJaczZwNlE5TWhFUUFoNXpKam1hczNZQTlpS1JLWmg2NGgyU1JIcXUwRjJMeWNxTUN0bU5ld09UcERENTFmanNiRGM2TVljcTZCZ0cwUER3Y3h1SWFyOXRlYmlZclRxQUlSZC1jZks1NEJDQmU3dGdTNXBFb29ORUdaVmpjZGQxNDFKSQ?oc=5",
     "img": "https://www.bing.com/th?id=ONUT.HeJckhqFpOUJQ-b58vjHSQ&pid=News&w=900&h=1200&c=7&rs=1",
-    "ctx": "برنت +0.6% عند آخر إغلاق"
+    "ctx": "برنت +1.0% عند آخر إغلاق"
    },
    {
     "level": "high",
@@ -38137,7 +38683,7 @@
     "cat": "tech",
     "owner": "التكنولوجيا",
     "title": "تنجرف الأسهم، ويظل الدولار مرتفعًا مع ظهور مخاوف الذكاء الاصطناعي في عام 2027",
-    "detail": "تراجعت الأسهم العالمية في يوم التداول الأخير من عام متقلب أصبح خلاله المستثمرون حذرين بشكل متزايد من تجارة الذكاء الاصطناعي حتى مع قيام العديد من الشركات الكبرى...",
+    "detail": "تذبذبت الأسهم العالمية في يوم التداول الأخير من عام متقلب أصبح خلاله المستثمرون أكثر حذراً بشأن تجارة الذكاء الاصطناعي حتى مع قيام العديد من البورصات الكبرى...",
     "source": "Reuters",
     "date": "2026-12-31T05:11:01.000Z",
     "impact": "",
@@ -38146,7 +38692,7 @@
     "ctx": "الدولار/الفرنك +0.4% عند آخر إغلاق"
    },
    {
-    "level": "high",
+    "level": "",
     "kind": "news",
     "cat": "lebanon",
     "owner": "Lebanon",
@@ -38164,12 +38710,12 @@
     "cat": "cfo",
     "owner": "CFO & treasury",
     "title": "يقترب سهم BlackBerry من تحقيق مكاسب بنسبة 300٪ في عام 2026 - يقترح الرئيس التنفيذي والمدير المالي 1.6 مليون دولار في مبيعات الأسهم، لكن ثيران التجزئة يتجاهلون ذلك",
-    "detail": "",
+    "detail": "ويخطط جون جياماتيو وتيم فوت لبيع أسهم مجتمعة بقيمة 1.6 مليون دولار، بعد مبيعات الأسهم السابقة في ديسمبر.",
     "source": "Yahoo Finance",
     "date": "2026-12-31T05:44:40.000Z",
     "impact": "",
     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOR2xOaTJmaHNVYmdoQ2VJQ3d4dXNrUFdBdDhxc013RjNwYk5IYklZMUZ4czlRU3dSREpBOTUySW9nNFN4UTNfSVhubnRveU85N1dIM2dpdmZ3UXZNSkt4TFN2eXl5Rk8zdzZSVnBLTlJSeUI2OVBmOXVpX3ZKaG1SQV9yZC1nZWd4RnZYMlo2Wk11V2VHLTlSLVBNNUE?oc=5",
-    "img": "https://www.bing.com/th?id=ONUT.sX-qr0ZrWWL5qJyT6T5DzA&pid=News&w=900&h=1200&c=7&rs=1"
+    "img": "https://www.bing.com/th?id=ONUT.wvgdryWewfyoO6wS1PHvVw&pid=News&w=900&h=1200&c=7&rs=1"
    },
    {
     "level": "",
@@ -38228,12 +38774,12 @@
   ]
  },
  "takeaway": {
-  "en": "Markets: Brent +0.6%, USD/XAF +0.4%, gold +1.2%. Top story: Oil prices up nearly 4% following report that US is weighing new Iran strikes",
-  "fr": "Marchés : Brent +0,6%, USD/XAF +0,4%, or +1,2%. À la une : Les prix du pétrole en hausse de près de 4 % après l'annonce selon laquelle les États-Unis envisagent de nouvelles frappes contre l'Iran",
-  "ar": "الأسواق: خام برنت +0.6%، الدولار الأمريكي/الفرنك الإفريقي +0.4%، الذهب +1.2%. الخبر الرئيسي: ارتفاع أسعار النفط بنحو 4% بعد تقرير يفيد بأن الولايات المتحدة تدرس شن ضربات جديدة على إيران"
+  "en": "Markets: Brent +1.0%, USD/XAF +0.4%, gold +1.4%. Top story: New Ebola health facility inaugurated in eastern Congo",
+  "fr": "Marchés : Brent +1,0%, USD/XAF +0,4%, or +1,4%. À la une : Un nouveau centre de santé Ebola inauguré dans l’est du Congo",
+  "ar": "الأسواق: خام برنت +1.0%، الدولار الأمريكي/الفرنك الأفريقي +0.4%، الذهب +1.4%. الخبر الرئيسي: افتتاح مرفق صحي جديد لفيروس إيبولا في شرق الكونغو"
  },
  "podcast": {
-  "id": "myb82x4j",
+  "id": "myb93f2p",
   "edition": "morning",
   "en": [
    {
@@ -38242,7 +38788,7 @@
    },
    {
     "k": "markets",
-    "text": "First, the markets. Brent crude is up 0.6 percent. Gold is up 1.2 percent. The dollar is up 0.4 percent."
+    "text": "First, the markets. Brent crude is up 1.0 percent. Gold is up 1.4 percent. The dollar is up 0.4 percent."
    },
    {
     "k": "lead",
@@ -38274,9 +38820,9 @@
    },
    {
     "k": "point",
-    "cat": "lebanon",
-    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNMV81NXVNUFBtWnhGdXF4YzJad0dDNFJEZWVNbE1BRnhMbFA4Q1l2Zk1JUVlET0FKY0o3WVpSRlFDMjhIM2VwTEoyd3VVZVJqay1XNWFXN1ZvZjctTWt6QktwR2lud3pKOWRRQml0UU1lZWdkSjQxUHdHaFE2QXBwdHdHZ1pXSWl3NHpzRmRZMjI4MXIzMHJtU3J2SEUzUUR4dW5aOE5wanRWbXVlbnFwenl4Q2JJYUpPT29xMHZPd041RUd4XzE0QU53?oc=5",
-    "text": "Finally, Lebanon. New strike in Lebanon, “a continuation of Benjamin Netanyahu’s policy”."
+    "cat": "congo",
+    "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5vV1pheFZ0ZzVGeDZyVU9tMllTbUtRamJtaHV2R09vUU1jNGRfYlpmQ2ZxMHdjU1M5ZWh4S2pYR21udEZaZzJuS2hYZ1ZBcEl4dTBnQXZHRGJSeVFqV25uZXAzeXdnNGI4em9lVFZXSmY5VFBCd2RV?oc=5",
+    "text": "Finally, Congo & CEMAC. New Ebola health facility inaugurated in eastern Congo. December 30, 2026. A new Ebola health facility has been inaugurated on Tuesday (December 29) in Beni, in eastern De ..."
    },
    {
     "k": "number",
@@ -38299,7 +38845,7 @@
    },
    {
     "k": "markets",
-    "text": "D'abord, les marchés. Le Brent gagne 0,6 pour cent. L'or gagne 1,2 pour cent. Le dollar gagne 0,4 pour cent."
+    "text": "D'abord, les marchés. Le Brent gagne 1,0 pour cent. L'or gagne 1,4 pour cent. Le dollar gagne 0,4 pour cent."
    },
    {
     "k": "lead",
@@ -38331,9 +38877,9 @@
    },
    {
     "k": "point",
-    "cat": "lebanon",
-    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNMV81NXVNUFBtWnhGdXF4YzJad0dDNFJEZWVNbE1BRnhMbFA4Q1l2Zk1JUVlET0FKY0o3WVpSRlFDMjhIM2VwTEoyd3VVZVJqay1XNWFXN1ZvZjctTWt6QktwR2lud3pKOWRRQml0UU1lZWdkSjQxUHdHaFE2QXBwdHdHZ1pXSWl3NHpzRmRZMjI4MXIzMHJtU3J2SEUzUUR4dW5aOE5wanRWbXVlbnFwenl4Q2JJYUpPT29xMHZPd041RUd4XzE0QU53?oc=5",
-    "text": "Enfin, Liban. Nouvelle frappe au Liban, \"une continuité de la politique de Benjamin Netanyahu\"."
+    "cat": "congo",
+    "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5vV1pheFZ0ZzVGeDZyVU9tMllTbUtRamJtaHV2R09vUU1jNGRfYlpmQ2ZxMHdjU1M5ZWh4S2pYR21udEZaZzJuS2hYZ1ZBcEl4dTBnQXZHRGJSeVFqV25uZXAzeXdnNGI4em9lVFZXSmY5VFBCd2RV?oc=5",
+    "text": "Enfin, Congo & CEMAC. Un nouveau centre de santé Ebola inauguré dans l’est du Congo. 30 décembre 2026. Un nouvel établissement de santé Ebola a été inauguré mardi 29 décembre à Beni, dans l'est de De..."
    },
    {
     "k": "number",
@@ -38356,7 +38902,7 @@
    },
    {
     "k": "markets",
-    "text": "أولًا، الأسواق. خام برنت يرتفع 0.6 بالمئة. الذهب يرتفع 1.2 بالمئة. الدولار يرتفع 0.4 بالمئة."
+    "text": "أولًا، الأسواق. خام برنت يرتفع 1.0 بالمئة. الذهب يرتفع 1.4 بالمئة. الدولار يرتفع 0.4 بالمئة."
    },
    {
     "k": "lead",
@@ -38388,9 +38934,9 @@
    },
    {
     "k": "point",
-    "cat": "lebanon",
-    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNMV81NXVNUFBtWnhGdXF4YzJad0dDNFJEZWVNbE1BRnhMbFA4Q1l2Zk1JUVlET0FKY0o3WVpSRlFDMjhIM2VwTEoyd3VVZVJqay1XNWFXN1ZvZjctTWt6QktwR2lud3pKOWRRQml0UU1lZWdkSjQxUHdHaFE2QXBwdHdHZ1pXSWl3NHpzRmRZMjI4MXIzMHJtU3J2SEUzUUR4dW5aOE5wanRWbXVlbnFwenl4Q2JJYUpPT29xMHZPd041RUd4XzE0QU53?oc=5",
-    "text": "وأخيرًا، لبنان. إضراب جديد في لبنان “استمرار لسياسة بنيامين نتنياهو”."
+    "cat": "congo",
+    "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5vV1pheFZ0ZzVGeDZyVU9tMllTbUtRamJtaHV2R09vUU1jNGRfYlpmQ2ZxMHdjU1M5ZWh4S2pYR21udEZaZzJuS2hYZ1ZBcEl4dTBnQXZHRGJSeVFqV25uZXAzeXdnNGI4em9lVFZXSmY5VFBCd2RV?oc=5",
+    "text": "وأخيرًا، الكونغو وCEMAC. افتتاح مرفق صحي جديد لمكافحة الإيبولا في شرق الكونغو. 30 ديسمبر 2026. تم افتتاح مرفق صحي جديد لمكافحة الإيبولا يوم الثلاثاء (29 ديسمبر) في بيني، شرق دي ..."
    },
    {
     "k": "number",
@@ -38405,30 +38951,30 @@
     "text": "هذا هو موجزك. العدد الكامل في التطبيق. يومًا موفقًا."
    }
   ],
-  "mins_ar": 1,
+  "mins_ar": 2,
   "audio": {
-   "en": "data/brief-en.mp3?v=myb82x4j",
-   "fr": "data/brief-fr.mp3?v=myb82x4j",
-   "ar": "data/brief-ar.mp3?v=myb82x4j"
+   "en": "data/brief-en.mp3?v=myb93f2p",
+   "fr": "data/brief-fr.mp3?v=myb93f2p",
+   "ar": "data/brief-ar.mp3?v=myb93f2p"
   },
   "audio_secs": {
-   "en": 110,
-   "fr": 116,
-   "ar": 166
+   "en": 119,
+   "fr": 124,
+   "ar": 182
   },
   "marks": {
    "en": [
     0,
     7.9,
-    19.7,
-    22.3,
-    38.2,
-    49,
-    56.4,
-    76.6,
-    83.6,
-    92.3,
-    103.8
+    19,
+    21.6,
+    37.5,
+    48.2,
+    55.7,
+    75.9,
+    92.7,
+    101.4,
+    112.9
    ],
    "fr": [
     0,
@@ -38439,64 +38985,26 @@
     50.9,
     59.8,
     79.9,
-    87,
-    97,
-    109.1
+    95.5,
+    105.5,
+    117.6
    ],
    "ar": [
     0,
     11.1,
-    27,
-    31.9,
-    53.5,
-    68.9,
-    82.2,
-    115.1,
-    124.8,
-    139.6,
-    157.8
+    26.4,
+    31.3,
+    52.9,
+    68.2,
+    81.5,
+    114.5,
+    140.3,
+    155.1,
+    173.3
    ]
   }
  },
  "week_log": [
-  {
-   "at": "2026-12-29T18:08:44.414Z",
-   "date": "2026-12-29T11:05:10.000Z",
-   "cat": "congo",
-   "score": 5,
-   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPRXVkdU1WMHBpb1BVRmpiTWhsMXY5dDVSRzBqN0F1NGpHdjZXR3IyOTNiM1NVZ0x2ejgtSTFzMHRmS0NPLUxWTkd3QjhkNTlENjdpY2syRXdCXzJNQTB5Rm5oYVIwdGFzWVBwTGZxa2tNZU5EcVcyb0xTNUp2VG9QVXNObEh5Ym5IQklhZWNCR2pmVmh0QkU2RkJ3?oc=5",
-   "source": "Financial Afrik",
-   "img": "https://www.financialafrik.com/wp-content/uploads/2026/12/congo-e2c-parel-4-decembre-2026-1-1200x675.jpg",
-   "t": {
-    "en": "Five Congolese banks mobilize 60 billion FCFA to modernize the E2C network",
-    "fr": "Cinq banques congolaises mobilisent 60 milliards de FCFA pour moderniser le réseau E2C",
-    "ar": "قامت خمسة بنوك كونغولية بتعبئة 60 مليار فرنك أفريقي لتحديث شبكة E2C"
-   },
-   "d": {
-    "en": "Five Congolese banks are financing PAREL with 60 billion FCFA at 7% over ten years to modernize the electricity network in Brazzaville and Pointe-Noire.",
-    "fr": "Cinq banques congolaises financent le PAREL à hauteur de 60 milliards de FCFA, au taux de 7% sur dix ans, afin de moderniser le réseau électrique à Brazzaville et Pointe-Noire.",
-    "ar": "تقوم خمسة بنوك كونغولية بتمويل PAREL بمبلغ 60 مليار فرنك أفريقي بفائدة 7٪ على مدى عشر سنوات لتحديث شبكة الكهرباء في برازافيل وبوانت نوار."
-   }
-  },
-  {
-   "at": "2026-12-29T18:08:44.414Z",
-   "date": "2026-12-29T14:44:32.000Z",
-   "cat": "worldwide",
-   "score": 4,
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOLUpxcXQyY1N1MjQ4TURQYm1IUndMR1pUUF8yWHBMNmVvcU9ueXAxV1VnOElfYmtlRW5maUdabndsZUZ4ZGNWMUNtazZ3TS1hbWRzUGtSaW5sc0ZvbnBwMGVvSUJSME1ZNmpaTFZlM2RQMUNfUFhvcHZGX2lyNGZza3FJNlMzZUw4YW5sWFFSUHVKeGVEVTZXbzFZejVkSm1sbjBFYkZlMV9oNHlrZU0xNDBFZjVyQ3Uy?oc=5",
-   "source": "Reuters",
-   "img": "https://www.bing.com/th?id=ONUT.KrL--IJ_DTezoVbl-WCpaw&pid=News&w=900&h=1200&c=7&rs=1",
-   "t": {
-    "en": "Dollar slips in thin trading as markets await Fed minutes",
-    "fr": "Le dollar recule dans un marché calme en attendant le compte-rendu de la Fed",
-    "ar": "الدولار يتراجع وسط تداولات ضعيفة بينما تنتظر الأسواق محضر اجتماع الاحتياطي الفيدرالي"
-   },
-   "d": {
-    "en": "The US dollar edged lower in thin trading sessions as investors positioned themselves ahead of the release of the latest Federal Reserve policy meeting minutes.",
-    "fr": "Le dollar américain a légèrement baissé lors de séances d'échanges peu nourries, les investisseurs se positionnant avant la publication du dernier procès-verbal de la politique de la Réserve fédérale.",
-    "ar": "انخفض الدولار الأمريكي في جلسات تداول ضعيفة حيث وضع المستثمرون أنفسهم قبل صدور محضر اجتماع سياسة الاحتياطي الفيدرالي الأخير."
-   }
-  },
   {
    "at": "2026-12-29T18:08:44.414Z",
    "date": "2026-12-29T14:46:03.000Z",
@@ -39847,7 +40355,45 @@
    }
   },
   {
-   "at": "2026-12-31T07:08:29.562Z",
+   "at": "2026-12-31T07:36:52.617Z",
+   "date": "2026-12-30T18:26:00.000Z",
+   "cat": "congo",
+   "score": 5,
+   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5vV1pheFZ0ZzVGeDZyVU9tMllTbUtRamJtaHV2R09vUU1jNGRfYlpmQ2ZxMHdjU1M5ZWh4S2pYR21udEZaZzJuS2hYZ1ZBcEl4dTBnQXZHRGJSeVFqV25uZXAzeXdnNGI4em9lVFZXSmY5VFBCd2RV?oc=5",
+   "source": "Reuters",
+   "img": "https://www.bing.com/th?id=ONUT.CG7pFKyemTq-fAWBllkq-w&pid=News&w=900&h=1200&c=7&rs=1",
+   "t": {
+    "en": "New Ebola health facility inaugurated in eastern Congo",
+    "fr": "Un nouveau centre de santé Ebola inauguré dans l’est du Congo",
+    "ar": "افتتاح مرفق صحي جديد لمكافحة الإيبولا في شرق الكونغو"
+   },
+   "d": {
+    "en": "December 30, 2026. A new Ebola health facility has been inaugurated on Tuesday (December 29) in Beni, in eastern De ...",
+    "fr": "30 décembre 2026. Un nouvel établissement de santé Ebola a été inauguré mardi 29 décembre à Beni, dans l'est de De...",
+    "ar": "30 ديسمبر 2026. تم افتتاح مرفق صحي جديد لمكافحة الإيبولا يوم الثلاثاء (29 ديسمبر) في بيني، شرق دي ..."
+   }
+  },
+  {
+   "at": "2026-12-31T07:36:52.617Z",
+   "date": "2026-12-31T05:48:00.000Z",
+   "cat": "congo",
+   "score": 3,
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPZ2d3N2pPSmNsekdxc1hmS0Z5and1YllvSG0wX0NmSXVVUVZ1eTVKYTZMVkw0Ykk0YmszbE5tU3A5el93T0NQelNKYmdZckpOd3g0ZElPOGdRcWk5WndNcUlzWFVJRUMyZC1tZTA0VG5fU0tWN2dGYzNvWTQtU2RlbjRmOFlZVVdGX2RET1VnT1JDQ2M5TThNbmZMMU5Hb0hqX09QQ3FYMEdwanUwczhnMTRSR0prdVNVbm9tMDZJMnp3VVlQS3E4?oc=5",
+   "source": "tv5monde",
+   "img": "https://information.tv5monde.com/sites/tv5-info/files/styles/seo_1200/public/2026-12/field_media_tv5_jwplayer_field-3080581-6711718.jpg?itok=0uigTcOn",
+   "t": {
+    "en": "VIDEO. Republic of Congo: two opponents released after presidential pardon",
+    "fr": "VIDÉO. République du Congo : deux opposants libérés après une grâce présidentielle",
+    "ar": "فيديو. جمهورية الكونغو: إطلاق سراح اثنين من المعارضين بعد عفو رئاسي"
+   },
+   "d": {
+    "en": "In Congo, Jean-Marie Michel Mokoko and André Okombi Salissa, candidates for the 2016 presidential election, were released after being sentenced to twenty years in prison. The majority present their grace as a gesture of appeasement,…",
+    "fr": "Au Congo, Jean-Marie Michel Mokoko et André Okombi Salissa, candidats à la présidentielle de 2016, ont été libérés après avoir été condamnés à vingt ans de prison. La majorité présente leur grâce comme un geste d?apaisement,…",
+    "ar": "وفي الكونغو، أُطلق سراح جان ماري ميشيل موكوكو وأندريه أوكومبي ساليسا، المرشحين للانتخابات الرئاسية لعام 2016، بعد الحكم عليهما بالسجن لمدة عشرين عامًا. الأغلبية تقدم نعمتها كبادرة استرضاء،…"
+   }
+  },
+  {
+   "at": "2026-12-31T07:36:52.617Z",
    "date": "2026-12-31T04:35:12.000Z",
    "cat": "worldwide",
    "score": 5,
@@ -39861,12 +40407,12 @@
    },
    "d": {
     "en": "Dec 31 (Reuters) - Oil prices rose nearly 4% on Thursday after the New York Times reported that US President Donald Trump was weighing a fresh round of attacks on Iran, adding to pressure on prices ...",
-    "fr": "31 décembre (Reuters) - Les prix du pétrole ont augmenté de près de 4% jeudi après que le New York Times a rapporté que le président américain Donald Trump envisageait une nouvelle série d'attaques contre l'Iran, augmentant ainsi la pression sur les prix...",
+    "fr": "31 décembre (Reuters) - Les prix du pétrole ont augmenté de près de 4% jeudi après que le New York Times a rapporté que le président américain Donald Trump envisageait une nouvelle série d'attaques contre l'Iran, augmentant ainsi la pression sur les prix.",
     "ar": "31 ديسمبر (رويترز) - ارتفعت أسعار النفط نحو أربعة بالمئة يوم الخميس بعد أن ذكرت صحيفة نيويورك تايمز أن الرئيس الأمريكي دونالد ترامب يدرس شن جولة جديدة من الهجمات على إيران، مما يزيد الضغوط على الأسعار."
    }
   },
   {
-   "at": "2026-12-31T07:08:29.562Z",
+   "at": "2026-12-31T07:36:52.617Z",
    "date": "2026-12-31T05:11:01.000Z",
    "cat": "tech",
    "score": 5,
@@ -39879,16 +40425,16 @@
     "ar": "تنجرف الأسهم، ويظل الدولار مرتفعًا مع ظهور مخاوف الذكاء الاصطناعي في عام 2027"
    },
    "d": {
-    "en": "Global stocks eased on the final trading day of a volatile year during which investors became increasingly wary of the AI trade even as many major ...",
-    "fr": "Les actions mondiales ont reculé le dernier jour de bourse d'une année volatile au cours de laquelle les investisseurs se sont de plus en plus méfiés du commerce de l'IA, même si de nombreuses grandes...",
-    "ar": "تراجعت الأسهم العالمية في يوم التداول الأخير من عام متقلب أصبح خلاله المستثمرون حذرين بشكل متزايد من تجارة الذكاء الاصطناعي حتى مع قيام العديد من الشركات الكبرى..."
+    "en": "Global stocks wobbled on the final trading day of a volatile year during which investors became more wary about the AI trade even as many major bourses ...",
+    "fr": "Les actions mondiales ont vacillé lors du dernier jour de bourse d'une année volatile au cours de laquelle les investisseurs sont devenus plus méfiants à l'égard du commerce de l'IA, même si de nombreuses grandes bourses...",
+    "ar": "تذبذبت الأسهم العالمية في يوم التداول الأخير من عام متقلب أصبح خلاله المستثمرون أكثر حذراً بشأن تجارة الذكاء الاصطناعي حتى مع قيام العديد من البورصات الكبرى..."
    }
   },
   {
-   "at": "2026-12-31T07:08:29.562Z",
+   "at": "2026-12-31T07:36:52.617Z",
    "date": "2026-12-30T19:41:22.000Z",
    "cat": "lebanon",
-   "score": 5,
+   "score": 3,
    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNMV81NXVNUFBtWnhGdXF4YzJad0dDNFJEZWVNbE1BRnhMbFA4Q1l2Zk1JUVlET0FKY0o3WVpSRlFDMjhIM2VwTEoyd3VVZVJqay1XNWFXN1ZvZjctTWt6QktwR2lud3pKOWRRQml0UU1lZWdkSjQxUHdHaFE2QXBwdHdHZ1pXSWl3NHpzRmRZMjI4MXIzMHJtU3J2SEUzUUR4dW5aOE5wanRWbXVlbnFwenl4Q2JJYUpPT29xMHZPd041RUd4XzE0QU53?oc=5",
    "source": "France 24",
    "img": "https://s.france24.com/media/display/f5c382fc-0488-11f2-af7b-59ec80bf33d0/w:1280/p:16x9/NW330871-O-01-20261230-01.jpg",
@@ -39904,26 +40450,26 @@
    }
   },
   {
-   "at": "2026-12-31T07:08:29.562Z",
+   "at": "2026-12-31T07:36:52.617Z",
    "date": "2026-12-31T05:44:40.000Z",
    "cat": "cfo",
    "score": 3,
    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOR2xOaTJmaHNVYmdoQ2VJQ3d4dXNrUFdBdDhxc013RjNwYk5IYklZMUZ4czlRU3dSREpBOTUySW9nNFN4UTNfSVhubnRveU85N1dIM2dpdmZ3UXZNSkt4TFN2eXl5Rk8zdzZSVnBLTlJSeUI2OVBmOXVpX3ZKaG1SQV9yZC1nZWd4RnZYMlo2Wk11V2VHLTlSLVBNNUE?oc=5",
    "source": "Yahoo Finance",
-   "img": "https://www.bing.com/th?id=ONUT.sX-qr0ZrWWL5qJyT6T5DzA&pid=News&w=900&h=1200&c=7&rs=1",
+   "img": "https://www.bing.com/th?id=ONUT.wvgdryWewfyoO6wS1PHvVw&pid=News&w=900&h=1200&c=7&rs=1",
    "t": {
     "en": "BlackBerry Stock Nears 300% Gain In 2026 — CEO, CFO Propose $1.6M In Share Sales, But Retail Bulls Shrug It Off",
     "fr": "L'action BlackBerry approche un gain de 300 % en 2026 – le PDG et le directeur financier proposent 1,6 million de dollars de ventes d'actions, mais les acheteurs du commerce de détail l'ignorent",
     "ar": "يقترب سهم BlackBerry من تحقيق مكاسب بنسبة 300٪ في عام 2026 - يقترح الرئيس التنفيذي والمدير المالي 1.6 مليون دولار في مبيعات الأسهم، لكن ثيران التجزئة يتجاهلون ذلك"
    },
    "d": {
-    "en": "",
-    "fr": "",
-    "ar": ""
+    "en": "John Giamatteo and Tim Foote plan to sell a combined $1.6 million in shares, following earlier stock sales in December.",
+    "fr": "John Giamatteo et Tim Foote prévoient de vendre pour un total de 1,6 million de dollars d'actions, après des ventes d'actions antérieures en décembre.",
+    "ar": "ويخطط جون جياماتيو وتيم فوت لبيع أسهم مجتمعة بقيمة 1.6 مليون دولار، بعد مبيعات الأسهم السابقة في ديسمبر."
    }
   },
   {
-   "at": "2026-12-31T07:08:29.562Z",
+   "at": "2026-12-31T07:36:52.617Z",
    "date": "2026-12-31T06:30:22.000Z",
    "cat": "worldwide",
    "score": 3,
@@ -39942,7 +40488,7 @@
    }
   },
   {
-   "at": "2026-12-31T07:08:29.562Z",
+   "at": "2026-12-31T07:36:52.617Z",
    "date": "2026-12-31T02:43:00.000Z",
    "cat": "worldwide",
    "score": 3,
@@ -39961,7 +40507,7 @@
    }
   },
   {
-   "at": "2026-12-31T07:08:29.562Z",
+   "at": "2026-12-31T07:36:52.617Z",
    "date": "2026-12-31T05:00:27.000Z",
    "cat": "tech",
    "score": 3,
@@ -40288,7 +40834,7 @@
    "world": [
     {
      "year": 1999,
-     "text": "أصبح رئيس الوزراء الروسي فلاديمير بوتين رئيساً بالوكالة بعد الاستقالة غير المتوقعة للرئيس بوريس يلتسين.",
+     "text": "أصبح رئيس الوزراء الروسي فلاديمير بوتين رئيسا بالوكالة بعد الاستقالة غير المتوقعة للرئيس بوريس يلتسين.",
      "url": "https://en.wikipedia.org/wiki/Vladimir_Putin",
      "img": "https://upload.wikimedia.org/wikipedia/commons/5/50/Vladimir_Putin_%282026_02_23%29_%283x4_cropped%3B_Rule_of_thirds%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
      "place": {
@@ -40338,7 +40884,7 @@
    "congo": [
     {
      "year": 2001,
-     "text": "في برازافيل، حُكم على الرئيس الكونغولي القديم باسكال ليسوبا بالإدانة بعد 30 عامًا من العمل القسري، من أجل الحصول على أجر كبير وسحب الأموال.",
+     "text": "في برازافيل، أُدين الرئيس الكونغولي القديم باسكال ليسوبا بسبب تورطه في العمل القسري لمدة 30 عامًا من أجل الحصول على أجر كبير وسحب الأموال.",
      "kind": "event",
      "md": "12-28",
      "url": "https://fr.wikipedia.org/wiki/Brazzaville"
@@ -40379,15 +40925,6 @@
    "date": "2026-12-30T11:08:31.000Z",
    "desc": "To assess AI’ s productivity effects, The Economist looked beyond aggregate data for America, an enormous economy which is affected by many non- AI variables. We examined a number of AI productivity ...",
    "img": "https://www.bing.com/th?id=ONUT.TtxHOvfFqggvbrnLujmGeg&pid=News&w=900&h=1200&c=7&rs=1",
-   "ai": {
-    "en": {
-     "why": "The article looks beyond broad American aggregate data—which is influenced by many non-AI variables—to assess AI's true productivity effects. A CFO can take from this the value of examining targeted evidence rather than relying on macro-level assumptions when evaluating AI's impact."
-    },
-    "fr": {
-     "title": "L'IA ne semble pas avoir stimulé la productivité",
-     "why": "L'article examine les effets de l'IA sur la productivité en allant au-delà des données agrégées américaines, qui sont affectées par de nombreuses variables étrangères à l'IA. Un directeur financier peut en retenir l'importance d'analyser des données ciblées plutôt que de se fier à des tendances macroéconomiques globales."
-    }
-   },
    "t": {
     "en": "AI doesn’t seem to have lifted productivity",
     "fr": "L’IA ne semble pas avoir augmenté la productivité",
@@ -40406,6 +40943,19 @@
      "en": "The future of banking: Growth, risk, and the AI disruption dividend",
      "fr": "L’avenir du secteur bancaire : croissance, risque et dividende de la perturbation de l’IA",
      "ar": "مستقبل الخدمات المصرفية: النمو والمخاطر وأرباح تعطيل الذكاء الاصطناعي"
+    }
+   },
+   {
+    "title": "Choose any option to start the application process for Project - Illicit Finance Intelligence Analytics and Insights Lead II",
+    "source": "Deloitte Insights",
+    "lang": "en",
+    "paywall": false,
+    "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE83ZEIxMUFTT1Qxd01HSVhXNFBsOXJ6aUpNbzk2cDVwNE1zb3FwWjdQeF9uSmVjU0VVZ05NNkJBb2dENVc2M3U3TWE5eThycWVWRG5LeGZ4LUVEeXFpRXI5VDIwYjdHcjdrWHJLMnNqZm80dTlHbFl3aVhtc2I?oc=5",
+    "date": "2026-12-31T00:27:20.000Z",
+    "t": {
+     "en": "Choose any option to start the application process for Project - Illicit Finance Intelligence Analytics and Insights Lead II",
+     "fr": "Choisissez n’importe quelle option pour démarrer le processus de candidature pour Project - Illicit Finance Intelligence Analytics and Insights Lead II",
+     "ar": "اختر أي خيار لبدء عملية التقديم لمشروع - تحليلات الاستخبارات المالية غير المشروعة وInsights Lead II"
     }
    },
    {
@@ -40506,6 +41056,19 @@
     }
    },
    {
+    "title": "Carl Lonnberg - BCG Expert",
+    "source": "BCG",
+    "lang": "en",
+    "paywall": false,
+    "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE82VUVZdVc0S3pjXzE1WUlJaW9kbXpFV2hlSXlTempfV19hVHh3ZXFiQXFacEp4c3RsWjhNZFZvUkZ4N2hOb3pVWmw2RGFydTZQdWc0MnBlcXpkS0lRZGVwcFpDcW4?oc=5",
+    "date": "2026-12-31T05:38:15.000Z",
+    "t": {
+     "en": "Carl Lonnberg - BCG Expert",
+     "fr": "Carl Lonnberg - Expert BCG",
+     "ar": "كارل لونبيرج - خبير مجموعة BCG"
+    }
+   },
+   {
     "title": "AI is making recruiters return to old talent-hunting ways",
     "source": "The Economist",
     "lang": "en",
@@ -40531,36 +41094,6 @@
      "en": "Europe’s Fateful Year by Joschka Fischer",
      "fr": "L’année fatidique de l’Europe par Joschka Fischer",
      "ar": "عام أوروبا المشؤوم بقلم يوشكا فيشر"
-    }
-   },
-   {
-    "title": "Liberia President Boakai approves $5.7bn infrastructure deal",
-    "source": "The Africa Report",
-    "lang": "en",
-    "paywall": false,
-    "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOMjhZY3dRdzFtRXJpbDlwX3VYb2VlV0owTFJneFNDSldEQWNFOWZHWHlVN0VTN2dLOHRKN3A3dHlhaDRFZGRvekJyU19uTWdJZ1pNbWNEbEJrTURzQ2FIcHNmb1FBWUxLSXdvdXhvY2F5T3VJWGFXZGEyZ1BEZ3dyMDladUNJMlNIbGVuejhrNG0zVUFIQl9RaWFZcW8xak5f?oc=5",
-    "date": "2026-12-30T09:52:22.000Z",
-    "desc": "Liberia is betting billions on a gold miner to deliver the power plants and roads it needs. However, a deal promising industrial growth and jobs is already facing environmental opposition and US ...",
-    "img": "https://www.bing.com/th?id=ONUT.nOM7EhHYC76M9eM85fvyKQ&pid=News&w=900&h=1200&c=7&rs=1",
-    "t": {
-     "en": "Liberia President Boakai approves $5.7bn infrastructure deal",
-     "fr": "Le président du Libéria, Boakai, approuve un accord d'infrastructure de 5,7 milliards de dollars",
-     "ar": "الرئيس الليبيري بواكاي يوافق على صفقة للبنية التحتية بقيمة 5.7 مليار دولار"
-    }
-   },
-   {
-    "title": "CFOs to take ownership of value, strategy in 2027: EY",
-    "source": "CFO Dive",
-    "lang": "en",
-    "paywall": false,
-    "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNUVdldVRwYzRuajVZQ0dOVzFOX296TGdGRzNQck1fSkZ0TWFSY0VLOTViNXRWbWxtaVhJMnZtR3FtakJBVUg4bVJzWXNzOXVlbGxKMjdHa2IwT2k1WHlQbE5XYWZUNWVHMVVRZVRIY0tSN0E2SmJZS0FiUV9RYjAyMExac2piQQ?oc=5",
-    "date": "2026-12-23T18:01:12.000Z",
-    "desc": "Determining how to create clarity for uncertain investments will be key for CFOs shaping 2027 strategies, Big Four firm EY said.",
-    "img": "https://imgproxy.divecdn.com/OIBiCKIxHcdpIb-aax4O25UMEZS-aZhHdCVMR4PlUOo/g:ce/rs:fit:770:435/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy0yMTg3Nzg0ODQ4LmpwZw==.webp",
-    "t": {
-     "en": "CFOs to take ownership of value, strategy in 2027: EY",
-     "fr": "Les directeurs financiers s'approprieront la valeur et leur stratégie en 2027, selon EY",
-     "ar": "المديرون الماليون سيحصلون على ملكية القيمة والاستراتيجية في عام 2027: EY"
     }
    }
   ],
@@ -40709,7 +41242,7 @@
    },
    "d": {
     "en": "Dec 31 (Reuters) - Oil prices rose nearly 4% on Thursday after the New York Times reported that US President Donald Trump was weighing a fresh round of attacks on Iran, adding to pressure on prices ...",
-    "fr": "31 décembre (Reuters) - Les prix du pétrole ont augmenté de près de 4% jeudi après que le New York Times a rapporté que le président américain Donald Trump envisageait une nouvelle série d'attaques contre l'Iran, augmentant ainsi la pression sur les prix...",
+    "fr": "31 décembre (Reuters) - Les prix du pétrole ont augmenté de près de 4% jeudi après que le New York Times a rapporté que le président américain Donald Trump envisageait une nouvelle série d'attaques contre l'Iran, augmentant ainsi la pression sur les prix.",
     "ar": "31 ديسمبر (رويترز) - ارتفعت أسعار النفط نحو أربعة بالمئة يوم الخميس بعد أن ذكرت صحيفة نيويورك تايمز أن الرئيس الأمريكي دونالد ترامب يدرس شن جولة جديدة من الهجمات على إيران، مما يزيد الضغوط على الأسعار."
    },
    "verify": {
@@ -40806,7 +41339,63 @@
    }
   },
   {
-   "id": "n6-2026-12-30",
+   "id": "n6-2026-12-31",
+   "cat": "congo",
+   "lang": "fr",
+   "title": "VIDÉO. République du Congo : deux opposants libérés après une grâce présidentielle",
+   "source": "tv5monde",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPZ2d3N2pPSmNsekdxc1hmS0Z5and1YllvSG0wX0NmSXVVUVZ1eTVKYTZMVkw0Ykk0YmszbE5tU3A5el93T0NQelNKYmdZckpOd3g0ZElPOGdRcWk5WndNcUlzWFVJRUMyZC1tZTA0VG5fU0tWN2dGYzNvWTQtU2RlbjRmOFlZVVdGX2RET1VnT1JDQ2M5TThNbmZMMU5Hb0hqX09QQ3FYMEdwanUwczhnMTRSR0prdVNVbm9tMDZJMnp3VVlQS3E4?oc=5",
+   "date": "2026-12-31T05:48:00.000Z",
+   "score": 2.7,
+   "desc": "Au Congo, Jean-Marie Michel Mokoko et André Okombi Salissa, candidats à la présidentielle de 2016, ont été libérés après avoir été condamnés à vingt ans de prison. La majorité présente leur grâce comme un geste d?apaisement,…",
+   "img": "https://information.tv5monde.com/sites/tv5-info/files/styles/seo_1200/public/2026-12/field_media_tv5_jwplayer_field-3080581-6711718.jpg?itok=0uigTcOn",
+   "t": {
+    "fr": "VIDÉO. République du Congo : deux opposants libérés après une grâce présidentielle",
+    "en": "VIDEO. Republic of Congo: two opponents released after presidential pardon",
+    "ar": "فيديو. جمهورية الكونغو: إطلاق سراح اثنين من المعارضين بعد عفو رئاسي"
+   },
+   "d": {
+    "fr": "Au Congo, Jean-Marie Michel Mokoko et André Okombi Salissa, candidats à la présidentielle de 2016, ont été libérés après avoir été condamnés à vingt ans de prison. La majorité présente leur grâce comme un geste d?apaisement,…",
+    "en": "In Congo, Jean-Marie Michel Mokoko and André Okombi Salissa, candidates for the 2016 presidential election, were released after being sentenced to twenty years in prison. The majority present their grace as a gesture of appeasement,…",
+    "ar": "وفي الكونغو، أُطلق سراح جان ماري ميشيل موكوكو وأندريه أوكومبي ساليسا، المرشحين للانتخابات الرئاسية لعام 2016، بعد الحكم عليهما بالسجن لمدة عشرين عامًا. الأغلبية تقدم نعمتها كبادرة استرضاء،…"
+   },
+   "verify": {
+    "level": "single",
+    "by": [
+     "tv5monde"
+    ]
+   }
+  },
+  {
+   "id": "n7-2026-12-30",
+   "cat": "congo",
+   "lang": "en",
+   "title": "New Ebola health facility inaugurated in eastern Congo",
+   "source": "Reuters",
+   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5vV1pheFZ0ZzVGeDZyVU9tMllTbUtRamJtaHV2R09vUU1jNGRfYlpmQ2ZxMHdjU1M5ZWh4S2pYR21udEZaZzJuS2hYZ1ZBcEl4dTBnQXZHRGJSeVFqV25uZXAzeXdnNGI4em9lVFZXSmY5VFBCd2RV?oc=5",
+   "date": "2026-12-30T18:26:00.000Z",
+   "score": 4.1,
+   "desc": "December 30, 2026. A new Ebola health facility has been inaugurated on Tuesday (December 29) in Beni, in eastern De ...",
+   "img": "https://www.bing.com/th?id=ONUT.CG7pFKyemTq-fAWBllkq-w&pid=News&w=900&h=1200&c=7&rs=1",
+   "t": {
+    "en": "New Ebola health facility inaugurated in eastern Congo",
+    "fr": "Un nouveau centre de santé Ebola inauguré dans l’est du Congo",
+    "ar": "افتتاح مرفق صحي جديد لمكافحة الإيبولا في شرق الكونغو"
+   },
+   "d": {
+    "en": "December 30, 2026. A new Ebola health facility has been inaugurated on Tuesday (December 29) in Beni, in eastern De ...",
+    "fr": "30 décembre 2026. Un nouvel établissement de santé Ebola a été inauguré mardi 29 décembre à Beni, dans l'est de De...",
+    "ar": "30 ديسمبر 2026. تم افتتاح مرفق صحي جديد لمكافحة الإيبولا يوم الثلاثاء (29 ديسمبر) في بيني، شرق دي ..."
+   },
+   "verify": {
+    "level": "tier1",
+    "by": [
+     "Reuters"
+    ]
+   }
+  },
+  {
+   "id": "n8-2026-12-30",
    "cat": "official",
    "lang": "fr",
    "title": "SUNU : Gildas N’Zouba prend la direction de la zone CEMAC",
@@ -40833,7 +41422,57 @@
    }
   },
   {
-   "id": "n7-2026-12-31",
+   "id": "n9-2026-12-31",
+   "cat": "official",
+   "lang": "fr",
+   "title": "Cémac : 23 services bancaires gratuits dès le 1er janvier 2027",
+   "source": "Union Sonapresse",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNWmk1WEsxUDZaWFNvalY5bDNpWndualZNd0t1LUFHeUxTS3NqclpOUURwcVFZZmRTMFVoblFmX2gtVkJKRndFcVlOLXY1VFJQY0M1dEdZVUJwV0ViYnFWUEh4Y3UzTUl5N2tKMEgwU0ZCZ0d2UDNfMTF2YVZ4WFhmYVcwNVlrWDJ4enV5OGlqcEs4OEVuMF9zWEdkV0g?oc=5",
+   "date": "2026-12-31T02:51:48.000Z",
+   "score": 1.5999999999999999,
+   "img": "https://www.bing.com/th?id=ONUT.ug159mJLS2oLAzXG2nulBA&pid=News&w=900&h=1200&c=7&rs=1",
+   "t": {
+    "fr": "Cémac : 23 services bancaires gratuits dès le 1er janvier 2027",
+    "en": "Cémac: 23 free banking services from January 1, 2027",
+    "ar": "Cémac: 23 خدمة مصرفية مجانية ابتداء من 1 يناير 2027"
+   },
+   "verify": {
+    "level": "single",
+    "by": [
+     "Union Sonapresse"
+    ]
+   }
+  },
+  {
+   "id": "n10-2026-12-31",
+   "cat": "markets",
+   "lang": "en",
+   "title": "Oil prices rise more than 2% after fresh Houthi strikes on Riyadh",
+   "source": "CNBC",
+   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE90MUgyNnpMRHdLWHc5X1pJcWIyRl8tZHhEa1hjMWJ1aG55ZURHYkU3NnUzVG5Ia01ZSHUxd2VnSUtoU09YelhCTF9OZFJDWDdCeVh0MGhKblJ1TW1xX256X3JCZmFlanFSWVhSbF9talI2ZDk1dlFXedIBfkFVX3lxTE9mcVpuVjQwWHdEUHRPUE01TUcxdkdjaDFrMkl0el9uM0dvTHRuTjJzb3RkYkc1QzNjMWtHT2JoVjFWdHVXNmxyR3dscDItTjJzT0x5bWRkbWFvbTRIUG41QjF0RjNRR1k0dzgzSmluWGN6OS1OS0pVNkdYMHVRUQ?oc=5",
+   "date": "2026-12-31T04:02:00.000Z",
+   "score": 4.9,
+   "desc": "Oil rose more than 2% Thursday following fresh Houthi strikes on Riyadh, prompting Saudi authorities to issue an alert warning of potential danger in the city.",
+   "img": "https://image.cnbcfm.com/api/v1/image/108285632-1774986309800-cnbc_versant_share.png?v=1774986411&w=1920&h=1080",
+   "t": {
+    "en": "Oil prices rise more than 2% after fresh Houthi strikes on Riyadh",
+    "fr": "Les prix du pétrole augmentent de plus de 2% après de nouvelles frappes des Houthis à Riyad",
+    "ar": "أسعار النفط ترتفع أكثر من 2% بعد ضربات الحوثيين الجديدة على الرياض"
+   },
+   "d": {
+    "en": "Oil rose more than 2% Thursday following fresh Houthi strikes on Riyadh, prompting Saudi authorities to issue an alert warning of potential danger in the city.",
+    "fr": "Le pétrole a augmenté de plus de 2 % jeudi à la suite de nouvelles frappes des Houthis sur Riyad, incitant les autorités saoudiennes à émettre un avertissement concernant un danger potentiel dans la ville.",
+    "ar": "ارتفعت أسعار النفط بأكثر من 2% يوم الخميس بعد ضربات الحوثيين الجديدة على الرياض، مما دفع السلطات السعودية إلى إصدار تحذير من خطر محتمل في المدينة."
+   },
+   "verify": {
+    "level": "single",
+    "by": [
+     "CNBC"
+    ]
+   }
+  },
+  {
+   "id": "n11-2026-12-31",
    "cat": "markets",
    "lang": "en",
    "title": "Oil Prices Bounce Back on Worries About Fresh U.S. Strikes",
@@ -40855,7 +41494,7 @@
    }
   },
   {
-   "id": "n8-2026-12-31",
+   "id": "n12-2026-12-31",
    "cat": "bev",
    "lang": "en",
    "title": "Omaha brewer with ALS brews beer in Europe to raise funds for ALS non-profit",
@@ -40882,7 +41521,7 @@
    }
   },
   {
-   "id": "n9-2026-12-30",
+   "id": "n13-2026-12-30",
    "cat": "cfo",
    "lang": "en",
    "title": "Dangers of using working capital to fund growth",
@@ -40903,7 +41542,7 @@
    }
   },
   {
-   "id": "n10-2026-12-31",
+   "id": "n14-2026-12-31",
    "cat": "cfo",
    "lang": "en",
    "title": "BlackBerry Stock Nears 300% Gain In 2026 — CEO, CFO Propose $1.6M In Share Sales, But Retail Bulls Shrug It Off",
@@ -40911,11 +41550,17 @@
    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOR2xOaTJmaHNVYmdoQ2VJQ3d4dXNrUFdBdDhxc013RjNwYk5IYklZMUZ4czlRU3dSREpBOTUySW9nNFN4UTNfSVhubnRveU85N1dIM2dpdmZ3UXZNSkt4TFN2eXl5Rk8zdzZSVnBLTlJSeUI2OVBmOXVpX3ZKaG1SQV9yZC1nZWd4RnZYMlo2Wk11V2VHLTlSLVBNNUE?oc=5",
    "date": "2026-12-31T05:44:40.000Z",
    "score": 1.7,
-   "img": "https://www.bing.com/th?id=ONUT.sX-qr0ZrWWL5qJyT6T5DzA&pid=News&w=900&h=1200&c=7&rs=1",
+   "desc": "John Giamatteo and Tim Foote plan to sell a combined $1.6 million in shares, following earlier stock sales in December.",
+   "img": "https://www.bing.com/th?id=ONUT.wvgdryWewfyoO6wS1PHvVw&pid=News&w=900&h=1200&c=7&rs=1",
    "t": {
     "en": "BlackBerry Stock Nears 300% Gain In 2026 — CEO, CFO Propose $1.6M In Share Sales, But Retail Bulls Shrug It Off",
     "fr": "L'action BlackBerry approche un gain de 300 % en 2026 – le PDG et le directeur financier proposent 1,6 million de dollars de ventes d'actions, mais les acheteurs du commerce de détail l'ignorent",
     "ar": "يقترب سهم BlackBerry من تحقيق مكاسب بنسبة 300٪ في عام 2026 - يقترح الرئيس التنفيذي والمدير المالي 1.6 مليون دولار في مبيعات الأسهم، لكن ثيران التجزئة يتجاهلون ذلك"
+   },
+   "d": {
+    "en": "John Giamatteo and Tim Foote plan to sell a combined $1.6 million in shares, following earlier stock sales in December.",
+    "fr": "John Giamatteo et Tim Foote prévoient de vendre pour un total de 1,6 million de dollars d'actions, après des ventes d'actions antérieures en décembre.",
+    "ar": "ويخطط جون جياماتيو وتيم فوت لبيع أسهم مجتمعة بقيمة 1.6 مليون دولار، بعد مبيعات الأسهم السابقة في ديسمبر."
    },
    "verify": {
     "level": "single",
@@ -40925,7 +41570,7 @@
    }
   },
   {
-   "id": "n11-2026-12-30",
+   "id": "n15-2026-12-30",
    "cat": "cfo",
    "lang": "en",
    "title": "Vitesse Energy CFO buys $131,700 in common stock",
@@ -40946,7 +41591,7 @@
    }
   },
   {
-   "id": "n12-2026-12-30",
+   "id": "n16-2026-12-30",
    "cat": "cfo",
    "lang": "en",
    "title": "Blockchain Technology and a Shift in Corporate Treasury Functions",
@@ -40973,7 +41618,7 @@
    }
   },
   {
-   "id": "n13-2026-12-30",
+   "id": "n17-2026-12-30",
    "cat": "lebanon",
    "lang": "fr",
    "title": "Nouvelle frappe au Liban, \"une continuité de la politique de Benjamin Netanyahu\"",
@@ -41001,7 +41646,7 @@
    }
   },
   {
-   "id": "n14-2026-12-30",
+   "id": "n18-2026-12-30",
    "cat": "lebanon",
    "lang": "en",
    "title": "Israël frappe un car transportant des armes du Hezbollah dans le nord du Liban, le mouvement dément",
@@ -41029,7 +41674,7 @@
    }
   },
   {
-   "id": "n15-2026-12-31",
+   "id": "n19-2026-12-31",
    "cat": "tech",
    "lang": "en",
    "title": "Stocks drift, dollar stands tall as AI worries loom over 2027",
@@ -41037,7 +41682,7 @@
    "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPNWlWNlRCQmtCM2ZVcUh1UXFremZKQUFPVk5DUHBBOTVWVnp6QkR3TEpsdmFmc1JNR3N1UEZWV0hPcnRYQlhKVTYyTUI1ZXNFVEVETXdrZnhXcEpONWJtUVJrSnlnZ3FsaVB1eVR4YVJrUmNPSEhVU3BValJTOVB4ZlQ4bw?oc=5",
    "date": "2026-12-31T05:11:01.000Z",
    "score": 4.8,
-   "desc": "Global stocks eased on the final trading day of a volatile year during which investors became increasingly wary of the AI trade even as many major ...",
+   "desc": "Global stocks wobbled on the final trading day of a volatile year during which investors became more wary about the AI trade even as many major bourses ...",
    "img": "https://www.bing.com/th?id=ONUT.8SKSU2qWUnXRJ6PXZp4Y3Q&pid=News&w=900&h=1200&c=7&rs=1",
    "t": {
     "en": "Stocks drift, dollar stands tall as AI worries loom over 2027",
@@ -41045,9 +41690,9 @@
     "ar": "تنجرف الأسهم، ويظل الدولار مرتفعًا مع ظهور مخاوف الذكاء الاصطناعي في عام 2027"
    },
    "d": {
-    "en": "Global stocks eased on the final trading day of a volatile year during which investors became increasingly wary of the AI trade even as many major ...",
-    "fr": "Les actions mondiales ont reculé le dernier jour de bourse d'une année volatile au cours de laquelle les investisseurs se sont de plus en plus méfiés du commerce de l'IA, même si de nombreuses grandes...",
-    "ar": "تراجعت الأسهم العالمية في يوم التداول الأخير من عام متقلب أصبح خلاله المستثمرون حذرين بشكل متزايد من تجارة الذكاء الاصطناعي حتى مع قيام العديد من الشركات الكبرى..."
+    "en": "Global stocks wobbled on the final trading day of a volatile year during which investors became more wary about the AI trade even as many major bourses ...",
+    "fr": "Les actions mondiales ont vacillé lors du dernier jour de bourse d'une année volatile au cours de laquelle les investisseurs sont devenus plus méfiants à l'égard du commerce de l'IA, même si de nombreuses grandes bourses...",
+    "ar": "تذبذبت الأسهم العالمية في يوم التداول الأخير من عام متقلب أصبح خلاله المستثمرون أكثر حذراً بشأن تجارة الذكاء الاصطناعي حتى مع قيام العديد من البورصات الكبرى..."
    },
    "verify": {
     "level": "tier1",
@@ -41057,7 +41702,7 @@
    }
   },
   {
-   "id": "n16-2026-12-31",
+   "id": "n20-2026-12-31",
    "cat": "tech",
    "lang": "en",
    "title": "‘Beaten and exhausted’: hedge funds suffer in AI rout",
@@ -41084,7 +41729,7 @@
    }
   },
   {
-   "id": "n17-2026-12-30",
+   "id": "n21-2026-12-30",
    "cat": "freight",
    "lang": "en",
    "title": "Jazan danger alert ends but threats to Saudi oil and ports remain",
@@ -41105,7 +41750,7 @@
    }
   },
   {
-   "id": "n18-2026-12-28",
+   "id": "n22-2026-12-28",
    "cat": "freight",
    "lang": "en",
    "title": "COSCO Shipping Holdings Co Ltd (CICOF.PK) | Stock Price & Latest News",
@@ -41126,7 +41771,7 @@
    }
   },
   {
-   "id": "n19-2026-12-29",
+   "id": "n23-2026-12-29",
    "cat": "freight",
    "lang": "en",
    "title": "New satellite images reveal damage to Port of Havana",
@@ -41150,8 +41795,8 @@
  ],
  "log": [
   "te soyoil: price sentence not found (using fallback)",
-  "worldwide: 594/1194 on topic",
-  "africa: 378/1193 on topic",
+  "worldwide: 598/1195 on topic",
+  "africa: 373/1195 on topic",
   "adiac feed: 10 items, 0 articles",
   "adiac page /: 21 articles",
   "adiac page /rubrique/economie: 5 articles",
@@ -41162,29 +41807,29 @@
   "official Les Dépêches de Brazzaville: 10 items from https://www.adiac-congo.com/rss.xml",
   "official BEAC: no readable feed",
   "official: 10 found, 5 recent; e.g. 2026-12-30 Règlement COBAC R-2026/01 relatif au service banca | 2026-12-29 Convention d'exploitation minière relative au mine | 2026-12-29 Loi n°48-2021 du 27 décembre 2021 portant approbat",
-  "congo mix: 962 found (37 Dépêches), 408 recent, 408 on topic, 238 kept → 3 official + 10 Dépêches + 8 others",
-  "official: 22/288 on topic",
-  "bev: 120/615 on topic",
-  "cfo: 46/105 on topic",
-  "lebanon: 326/1118 on topic",
-  "tech: 461/1005 on topic",
-  "freight: 137/382 on topic",
-  "seen: 48 stories from earlier days left out; Congo left: 0",
-  "congo final: none",
-  "photos: 13/20 {\"gnsig\":13,\"gnpage\":\"<!doctype html><html lang=\\\"en-US\\\" dir=\\\"ltr\\\"><head><base href\",\"othersrc\":41,\"nomatch\":22,\"cached\":4,\"empty\":11,\"sameStoryOtherOutlet\":4}",
-  "translated 13 new, reused 7, of 20",
+  "congo mix: 956 found (38 Dépêches), 407 recent, 407 on topic, 234 kept → 3 official + 10 Dépêches + 8 others",
+  "official: 25/291 on topic",
+  "bev: 120/622 on topic",
+  "cfo: 48/105 on topic",
+  "lebanon: 330/1119 on topic",
+  "tech: 464/1005 on topic",
+  "freight: 133/381 on topic",
+  "seen: 50 stories from earlier days left out; Congo left: 2",
+  "congo final: 0 official + 0 Dépêches + 2 others",
+  "photos: 17/24 {\"gnsig\":20,\"gnpage\":\"<!doctype html><html lang=\\\"en-US\\\" dir=\\\"ltr\\\"><head><base href\",\"othersrc\":53,\"nomatch\":23,\"sameStoryOtherOutlet\":4,\"empty\":15,\"cached\":4}",
+  "translated 17 new, reused 7, of 24",
   "dedupe: 0 duplicates removed, 0 re-filed by region",
-  "on this day en 01/02: 429 https://en.wikipedia.org/api/rest_v1/feed/onthisday/all/01/02",
-  "photos: 7/13 {\"gnsig\":26,\"gnpage\":\"<!doctype html><html lang=\\\"en-US\\\" dir=\\\"ltr\\\"><head><base href\",\"othersrc\":48,\"nomatch\":30,\"cached\":4,\"empty\":23,\"sameStoryOtherOutlet\":4}",
+  "photos: 5/13 {\"gnsig\":20,\"gnpage\":\"<!doctype html><html lang=\\\"en-US\\\" dir=\\\"ltr\\\"><head><base href\",\"othersrc\":65,\"nomatch\":34,\"sameStoryOtherOutlet\":4,\"empty\":30,\"cached\":4}",
   "ai try gemini-flash-latest 429 [{ \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error",
-  "ai: gemini gemini-flash-lite-latest",
+  "ai try gemini-flash-lite-latest 429 [{ \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error",
+  "ai read: gemini gemini-flash-lite-latest 429 [{ \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error",
   "edition: 6 stories already in the evening edition left out",
   "ai try gemini-flash-latest 429 [{ \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error",
   "ai try gemini-flash-lite-latest 429 [{ \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error",
   "ai: gemini gemini-flash-lite-latest 429 [{ \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error",
   "edition: Congo & CEMAC put first (0 added)",
-  "photos: 0/2 {\"gnsig\":26,\"gnpage\":\"<!doctype html><html lang=\\\"en-US\\\" dir=\\\"ltr\\\"><head><base href\",\"othersrc\":55,\"nomatch\":36,\"cached\":4,\"empty\":23,\"sameStoryOtherOutlet\":4}",
-  "edition photos: 6/8",
+  "photos: 0/2 {\"gnsig\":20,\"gnpage\":\"<!doctype html><html lang=\\\"en-US\\\" dir=\\\"ltr\\\"><head><base href\",\"othersrc\":72,\"nomatch\":38,\"sameStoryOtherOutlet\":4,\"empty\":32,\"cached\":4}",
+  "edition photos: 8/10",
   "ai try gemini-flash-latest 429 [{ \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error",
   "ai try gemini-flash-lite-latest 429 [{ \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error",
   "podcast ai: gemini gemini-flash-lite-latest 429 [{ \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error",
@@ -41194,42 +41839,62 @@
   "https://news.google.com/rss/articles/CBMipwFBVV95cUxQTWNsTFhoeVpwdmp0NGNITjRzM2thOE9aUWtsTDdYREJsaW1yQm13NzlNX2JqTmVHMHkxVnB5RFdVV2cwQWUxNzVMTUFpMXlKa3JuSUVkWUVVUVo3cWFEcXhXaThpcWhUM04wdS1sZU5pVWVldk85MnNsLUdGUEMtb2xWMXlsNkZyQ01QUTlxc2ExRnl5UWRxUFZhdWRRR0FUaGZMN2RmZw?oc=5": {
    "v": 2,
    "img": "https://www.bing.com/th?id=ONUT.h9qbm8n-YDelvJmr9GwrDw&pid=News&w=900&h=1200&c=7&rs=1",
-   "at": 1798700745838
+   "at": 1798702391300
   },
   "https://news.google.com/rss/articles/CBMiswFBVV95cUxNMkF0elRIakw4V0NmeFFla2VLbmR5REJwSEl5RTVkem9jTDZvRUxRMUJaczZwNlE5TWhFUUFoNXpKam1hczNZQTlpS1JLWmg2NGgyU1JIcXUwRjJMeWNxTUN0bU5ld09UcERENTFmanNiRGM2TVljcTZCZ0cwUER3Y3h1SWFyOXRlYmlZclRxQUlSZC1jZks1NEJDQmU3dGdTNXBFb29ORUdaVmpjZGQxNDFKSQ?oc=5": {
    "v": 2,
    "img": "https://www.bing.com/th?id=ONUT.HeJckhqFpOUJQ-b58vjHSQ&pid=News&w=900&h=1200&c=7&rs=1",
-   "at": 1798700745829
+   "at": 1798702391324
   },
   "https://news.google.com/rss/articles/CBMinwFBVV95cUxPR2VtXzZNam1lYU1IT2U5MjR1ejhHMXd2X2ZnUlJaVExNYmUzd1Vwd1hvd2dHWHJUWWZDNGdzckdaRE1qM2tWRmVrZTdLdnhjYm5ueGVCZTF3MEpIU2Z6M2xwRnFaYnFmOE1MZHlvUG5wYVhnY2tmaWxIUjVnS09SUUVLdldMUjlSYU5telZzNUwtV1VISTJDMzVzQTNPVEk?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798700910291
+   "at": 1798702613345
   },
   "https://news.google.com/rss/articles/CBMivgFBVV95cUxOYUJRUXQtUVllaFJMYnFoR19WT3BBcGY3Q1pMVG52V3RuM3pWWGJiN1MyOHhCcU9HN1BNbU80STJyWHlYNWNoTWNTY1c4ZzRHNnNsV0VkelMzekNkMjFGZm9semdKOEpHQ3dTcVZNLTl1WmRzN2Z3a283dTd5ZWFOa2pISHBYamxYS2NNU0pIYWU5NXd0Q09FWVlkZzJXU2E4QklYTnlRU1VWOFY3bjdVTzB1Y3JPUVhEVklmQlpn?oc=5": {
    "v": 2,
    "img": "https://www.bing.com/th?id=ONUT.hQwSMjTnmkoJza1ZVhJZ8w&pid=News&w=900&h=1200&c=7&rs=1",
-   "at": 1798700746242
+   "at": 1798702391575
   },
   "https://news.google.com/rss/articles/CBMiWkFVX3lxTE4zWjBzVlhqTnprMGJhOTN0Sk9vYTV4dDRfRm9xNWNEd2pFeWVVQ0k1LVBhVWE3WU5KWW5KSDV5VTBTbXNMSXhfR2RsTDFKT1JHV1lMNFBzazRmdw?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798700746298
+   "at": 1798702391979
   },
   "https://news.google.com/rss/articles/CBMiWEFVX3lxTE40LUFjeGl2M1VKWTBiTEE0Rkg1Vk01WTktZ3hZM2dxajVvaFBYZUpoMVBHUVVYYzZTUmRIc2tqOGMxT0pGUzV4YjY1aEhuZ1p4UXozMFV5Z0s?oc=5": {
    "v": 2,
    "img": "https://www.bing.com/th?id=ONUT.skBByyrlU4wc2uk3dLtnyA&pid=News&w=900&h=1200&c=7&rs=1",
-   "at": 1798700746605
+   "at": 1798702391882
+  },
+  "https://news.google.com/rss/articles/CBMixwFBVV95cUxPZ2d3N2pPSmNsekdxc1hmS0Z5and1YllvSG0wX0NmSXVVUVZ1eTVKYTZMVkw0Ykk0YmszbE5tU3A5el93T0NQelNKYmdZckpOd3g0ZElPOGdRcWk5WndNcUlzWFVJRUMyZC1tZTA0VG5fU0tWN2dGYzNvWTQtU2RlbjRmOFlZVVdGX2RET1VnT1JDQ2M5TThNbmZMMU5Hb0hqX09QQ3FYMEdwanUwczhnMTRSR0prdVNVbm9tMDZJMnp3VVlQS3E4?oc=5": {
+   "v": 2,
+   "img": "https://information.tv5monde.com/sites/tv5-info/files/styles/seo_1200/public/2026-12/field_media_tv5_jwplayer_field-3080581-6711718.jpg?itok=0uigTcOn",
+   "at": 1798702392359
+  },
+  "https://news.google.com/rss/articles/CBMid0FVX3lxTE5vV1pheFZ0ZzVGeDZyVU9tMllTbUtRamJtaHV2R09vUU1jNGRfYlpmQ2ZxMHdjU1M5ZWh4S2pYR21udEZaZzJuS2hYZ1ZBcEl4dTBnQXZHRGJSeVFqV25uZXAzeXdnNGI4em9lVFZXSmY5VFBCd2RV?oc=5": {
+   "v": 2,
+   "img": "https://www.bing.com/th?id=ONUT.CG7pFKyemTq-fAWBllkq-w&pid=News&w=900&h=1200&c=7&rs=1",
+   "at": 1798702392102
   },
   "https://news.google.com/rss/articles/CBMiigFBVV95cUxOS0M4NWNLUkRkVnpLOXhBQjRSUjNLRXZWQW9ReF9XcXEtVVgzS3ZYdmV4QTVVZ01fcVhBakhmM3psaTJWU1prZ1IwSjFrcF9QWFo4a1NzX05xU2VXOUlIT2x0VEUyY201ZWJBTm43UG9reVFVQmdqemtDMF9IM1pLcndDNHNEbEhlVFE?oc=5": {
    "v": 2,
    "img": "https://www.financialafrik.com/wp-content/uploads/2026/12/gildas-nzouba-portrait-paysage.jpg",
    "at": 1798661755374
   },
+  "https://news.google.com/rss/articles/CBMinAFBVV95cUxNWmk1WEsxUDZaWFNvalY5bDNpWndualZNd0t1LUFHeUxTS3NqclpOUURwcVFZZmRTMFVoblFmX2gtVkJKRndFcVlOLXY1VFJQY0M1dEdZVUJwV0ViYnFWUEh4Y3UzTUl5N2tKMEgwU0ZCZ0d2UDNfMTF2YVZ4WFhmYVcwNVlrWDJ4enV5OGlqcEs4OEVuMF9zWEdkV0g?oc=5": {
+   "v": 2,
+   "img": "https://www.bing.com/th?id=ONUT.ug159mJLS2oLAzXG2nulBA&pid=News&w=900&h=1200&c=7&rs=1",
+   "at": 1798702392768
+  },
+  "https://news.google.com/rss/articles/CBMieEFVX3lxTE90MUgyNnpMRHdLWHc5X1pJcWIyRl8tZHhEa1hjMWJ1aG55ZURHYkU3NnUzVG5Ia01ZSHUxd2VnSUtoU09YelhCTF9OZFJDWDdCeVh0MGhKblJ1TW1xX256X3JCZmFlanFSWVhSbF9talI2ZDk1dlFXedIBfkFVX3lxTE9mcVpuVjQwWHdEUHRPUE01TUcxdkdjaDFrMkl0el9uM0dvTHRuTjJzb3RkYkc1QzNjMWtHT2JoVjFWdHVXNmxyR3dscDItTjJzT0x5bWRkbWFvbTRIUG41QjF0RjNRR1k0dzgzSmluWGN6OS1OS0pVNkdYMHVRUQ?oc=5": {
+   "v": 2,
+   "img": "https://image.cnbcfm.com/api/v1/image/108285632-1774986309800-cnbc_versant_share.png?v=1774986411&w=1920&h=1080",
+   "at": 1798702392959
+  },
   "https://news.google.com/rss/articles/CBMitAFBVV95cUxQOGV0anEtWWtjM0llQjBVQmYzNHR2SXI5eURocU9OYThrbk01c01BVFRzaV9nN2d2ckZtd2p2QzNVNnJxNGVVR3ppUHpTeUFaRGpYcW5Cd09NRlh2X2dJc3g2WXYxaE5EZzd3RzZraEFxWklzNDdaTFJwak9zT2ctOUVWRDc3UlYycnEzYXQ1a2hvb2p5RlMzcmlKMWZuYmViT3Raenh2dnpnQTJuTzlVTDVoMV8?oc=5": {
    "v": 2,
    "img": "https://www.bing.com/th?id=ONUT.QVE6dEm6TbRnbYM5eClIxQ&pid=News&w=900&h=1200&c=7&rs=1",
-   "at": 1798700746904
+   "at": 1798702392751
   },
   "https://news.google.com/rss/articles/CBMitgFBVV95cUxQbkNPWDdqMGVSem9SYl9reUdEZXlwOG1oRGFEak5mUnM5eXlucUo3WW14ckp3cEE4aEd4YUdoVHFmcmU2WXZUek82bmhGdUhtcFNzbEltVmZyczZ2V2ZlNmFHb2Nxb3MxNWprYWp1ODJvSkY4eV9QbGVyUm5aeHhCeHc2SkZFck1JNUw2WmNURFJsWjg3Z25lNGRxbnpEMjNmT0JucXNxcnRsbXdROHhmQXZWS3l3Zw?oc=5": {
    "v": 2,
@@ -41239,17 +41904,17 @@
   "https://news.google.com/rss/articles/CBMihgFBVV95cUxQRi1SdmI3by1XOGtZa0ZQRkdrcjUtWEg5NFhITFpCQ0dSUmEwdlA4czAtTGRSQmxKSVFOVGRucURibVZKY25ldHVUcjlCVDkxWG5iZ09iRUM3Y1R1VkptWUtMTkNFc2xGaTNyWTk2TVM1enVCa1dnSkh2dU5TdEhjZEtHNU1oZw?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798700746721
+   "at": 1798702392886
   },
   "https://news.google.com/rss/articles/CBMinAFBVV95cUxOR2xOaTJmaHNVYmdoQ2VJQ3d4dXNrUFdBdDhxc013RjNwYk5IYklZMUZ4czlRU3dSREpBOTUySW9nNFN4UTNfSVhubnRveU85N1dIM2dpdmZ3UXZNSkt4TFN2eXl5Rk8zdzZSVnBLTlJSeUI2OVBmOXVpX3ZKaG1SQV9yZC1nZWd4RnZYMlo2Wk11V2VHLTlSLVBNNUE?oc=5": {
    "v": 2,
-   "img": "https://www.bing.com/th?id=ONUT.sX-qr0ZrWWL5qJyT6T5DzA&pid=News&w=900&h=1200&c=7&rs=1",
-   "at": 1798700746749
+   "img": "https://www.bing.com/th?id=ONUT.wvgdryWewfyoO6wS1PHvVw&pid=News&w=900&h=1200&c=7&rs=1",
+   "at": 1798702393726
   },
   "https://news.google.com/rss/articles/CBMisAFBVV95cUxOcnQ5NURGMlVnQnhVRFFOVks5WExwN2VKdjZCY3RLcU93ZmtWdmhkVE9oMnF1TW9LblRYRVZHV1dpWWRpanpVb29tb2FZemV0TEtaZFVodEwwdWV1RGZad0d4Q2ppeWotU0dDR05DQzZjdlZKTnNmNWI5eElkVllhWG1ISVp4ckluSnpkMzJCN3p3Sm5Nc3ZQM2xGaG9SZTRUUlY3czNFcWxIQTd1eEJBSA?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798700747059
+   "at": 1798702393237
   },
   "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNQXQtWjBYLUNlbW91MWx2MHlqVVVFaUpQbW1kWGNkSmJlUUVkVXNhalRYRExMT3UzUDhtUkR5LWktbXdFWHJwdlk1MWdOVnl0WFVDRmI2azBKVFA0ekxzN1QtMG9yREVHZ0tLTjNrdWRtdUdEeWhtVi1GcmhjR3k0UFZOSVNOazZ6VGVzYkZYbjcwTTV6Y2d0MTJqejdTUE1jeU96cHBPU29xTGEybi1vaEZtWG9DemR4Tk5XcmMxaVNjY2tMU0tUUElDb3Q1UmN2UjdRdGV4OXI2V01Wdnc?oc=5": {
    "v": 2,
@@ -41259,32 +41924,32 @@
   "https://news.google.com/rss/articles/CBMiygFBVV95cUxNMV81NXVNUFBtWnhGdXF4YzJad0dDNFJEZWVNbE1BRnhMbFA4Q1l2Zk1JUVlET0FKY0o3WVpSRlFDMjhIM2VwTEoyd3VVZVJqay1XNWFXN1ZvZjctTWt6QktwR2lud3pKOWRRQml0UU1lZWdkSjQxUHdHaFE2QXBwdHdHZ1pXSWl3NHpzRmRZMjI4MXIzMHJtU3J2SEUzUUR4dW5aOE5wanRWbXVlbnFwenl4Q2JJYUpPT29xMHZPd041RUd4XzE0QU53?oc=5": {
    "v": 2,
    "img": "https://s.france24.com/media/display/f5c382fc-0488-11f2-af7b-59ec80bf33d0/w:1280/p:16x9/NW330871-O-01-20261230-01.jpg",
-   "at": 1798700747343
+   "at": 1798702393303
   },
   "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNRXNxMGtuaTMxdXZ2bmNXMnJwY1FwQ0ZLeHJuZGRXMWZVUzZTMHJtX0tIWmxJdXVVMHJTOTVwZF9CQTdkby04REhlNzNMV3JBYnlGbTlvQnlkWXZMN2JOd21CSlRkMTk5YzQyUkg4d1NNejEzNUpuTDY0Yk9FMkdHbnNBQUdMb0JwY2xtVVlBRkhvalNZUUkyVXBTUDFDTXNPc1Z1SDREZDEwTlJKUi1sVkFFaGZTV2hVMFl5NWlCcDhYVmpNVWowT0t2bkg0T0s1M2k0MExWbUZlSmpTR3M1SjlWVmJtZnM?oc=5": {
    "v": 2,
    "img": "https://www.bing.com/th?id=ONUT.cjneFovV0DOtkjoT7quA9A&pid=News&w=900&h=1200&c=7&rs=1",
-   "at": 1798700747231
+   "at": 1798702393335
   },
   "https://news.google.com/rss/articles/CBMigwFBVV95cUxPNWlWNlRCQmtCM2ZVcUh1UXFremZKQUFPVk5DUHBBOTVWVnp6QkR3TEpsdmFmc1JNR3N1UEZWV0hPcnRYQlhKVTYyTUI1ZXNFVEVETXdrZnhXcEpONWJtUVJrSnlnZ3FsaVB1eVR4YVJrUmNPSEhVU3BValJTOVB4ZlQ4bw?oc=5": {
    "v": 2,
    "img": "https://www.bing.com/th?id=ONUT.8SKSU2qWUnXRJ6PXZp4Y3Q&pid=News&w=900&h=1200&c=7&rs=1",
-   "at": 1798700747352
+   "at": 1798702393628
   },
   "https://news.google.com/rss/articles/CBMihAFBVV95cUxNWXYwYXlTeXFsUy1CcV9IUHFwQlROVDV2cVh3ZHVqdXJOOVgyOEs2RC1xcklvSGtyQWFJY2hvYi1wNXhKMFFPM1JDSzl6ZVRsd2lJbTUwOXJyUGpGRlR4WW8zWnQ0NmtUSmJ4Y2lGRTgxa3Rja0VZVlc5Z3VDT1B0M250N1I?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798700910459
+   "at": 1798702613362
   },
   "https://news.google.com/rss/articles/CBMipgFBVV95cUxPMVNQQm9CYWN6SHdJTmo0dEdOWXBOU1dTX2hTSVJyeE5STlZ4N1ppWFdMMUlnRlN6LWtSTTNzZllOQUNrTjhTYlRhcXJBYng4aktNSFA5a21tUGhWRGljaC1iN0RPUzNnTm93ZVhCaFVVb196R1dQRlc4Z1h3dmZMS2c5a1U5NnFvTE16ajRuTmI4TllGNFFiMENOaHpVeXZWY0NRLTN3?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798700747905
+   "at": 1798702393627
   },
   "https://news.google.com/rss/articles/CBMicEFVX3lxTE5yZENnQzhlWGc3ZGdKUWZKQjgwUDJETEV0aEFZVDJZQzN0bEg4N2w5SUJzSHRDWWtPSUtISW9xekJ3N2djV1l6ZkN2SW51dFBOcWQ1bm05dElwRWEtZ1lDcW1rUTVKT0hhZlB1WEFLVHU?oc=5": {
    "v": 2,
    "img": null,
-   "at": 1798700747823
+   "at": 1798702394308
   },
   "https://news.google.com/rss/articles/CBMilgFBVV95cUxQUkFjZTN4NDhVREJBbnFfQWprQU50MTQwV1hEN3diMFUxQmJZUWxtWEJtTjJuUGVIRkZFdzRyUDhBVENYT21EeGtCSVUtNHNCX1RWckJUQllaR1FMTXgtXzJibmxSY1ZSckEtOEVzSzVlcnktanJnRHpsOUpCelFMbzBvUDdyWVpKNVVNck9nZ21mQmpnN1E?oc=5": {
    "v": 2,
@@ -41293,10 +41958,10 @@
   }
  },
  "audit": {
-  "at": "2026-12-31T07:22:08.322Z",
+  "at": "2026-12-31T07:50:31.498Z",
   "mode": "rules",
-  "checked": 106,
-  "findings": 8
+  "checked": 111,
+  "findings": 7
  },
  "memo_i18n": {
   "at": "2026-12-31T06:37:13Z",
@@ -41457,6 +42122,5 @@
     }
    ]
   }
- },
- "prices_at": "2026-12-31T07:54:09.244Z"
+ }
 }

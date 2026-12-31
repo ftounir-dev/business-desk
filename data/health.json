@@ -1,20 +1,20 @@
 {
- "at": "2026-12-31T07:25:33.744Z",
+ "at": "2026-12-31T07:51:12.765Z",
  "ok": false,
  "counts": {
   "high": 1,
-  "medium": 6,
+  "medium": 7,
   "low": 2
  },
  "issues": [
   {
    "sev": "high",
-   "where": "news:congo",
-   "what": "only 0 stories in the last 48 h",
-   "fix": "widen the section's queries in config.json",
+   "where": "pet_cn",
+   "what": "explanation describes a fall but the price rose 4.8%",
+   "fix": "drivers rerun / analyst desk",
    "level": "high",
-   "key": "news:congo",
-   "text": "only 0 stories in the last 48 h"
+   "key": "pet_cn",
+   "text": "explanation describes a fall but the price rose 4.8%"
   },
   {
    "sev": "medium",
@@ -27,12 +27,30 @@
   },
   {
    "sev": "medium",
+   "where": "news:congo",
+   "what": "only 2 stories in the last 48 h",
+   "fix": "widen the section's queries in config.json",
+   "level": "medium",
+   "key": "news:congo",
+   "text": "only 2 stories in the last 48 h"
+  },
+  {
+   "sev": "medium",
    "where": "news:official",
-   "what": "only 1 stories in the last 168 h",
+   "what": "only 2 stories in the last 168 h",
    "fix": "widen the section's queries in config.json",
    "level": "medium",
    "key": "news:official",
-   "text": "only 1 stories in the last 168 h"
+   "text": "only 2 stories in the last 168 h"
+  },
+  {
+   "sev": "medium",
+   "where": "news:markets",
+   "what": "only 2 stories in the last 48 h",
+   "fix": "widen the section's queries in config.json",
+   "level": "medium",
+   "key": "news:markets",
+   "text": "only 2 stories in the last 48 h"
   },
   {
    "sev": "medium",

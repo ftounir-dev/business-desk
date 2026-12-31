@@ -1,14 +1,20 @@
 {
  "runs": [
   {
-   "at": "2026-12-31T07:22:08.322Z",
+   "at": "2026-12-31T07:50:31.498Z",
    "mode": "rules",
    "findings": [
     {
      "id": "pet_cn",
-     "rule": "no cause confirmed by reliable sources",
-     "action": "flagged",
-     "text": "Up 6.02% on the day to 1075 USD/t"
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.5% and MEG futures +3.6% in China, adding about 338 RMB to the raw-material cost of a tonne of PET (+5.0%)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned and US crude stocks rose; Zhengzhou February PET then fell 1.77% to 7,750 yuan/t on 24 December."
     },
     {
      "id": "pet_fea",
@@ -27,18 +33,6 @@
      "rule": "procurement advice does not match the 3-month outlook (up)",
      "action": "flagged",
      "text": "Buy 4 weeks cover now; wait for dips toward 1,430 before locking longer-term volumes."
-    },
-    {
-     "id": "meg_cn",
-     "rule": "the analyst view only says there is no trigger",
-     "action": "not used",
-     "text": "Prices rose steadily over the past month, reaching a 3-month high of 660 USD/t, but the provided headlines lack a specific fresh news trigger to explain the exact daily move."
-    },
-    {
-     "id": "ojuice",
-     "rule": "not verified: only Howl.Link (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Futures faced broad selling pressure alongside other agricultural commodities."
     },
     {
      "id": "ojuice",
