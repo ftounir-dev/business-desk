@@ -4070,10 +4070,27 @@ let H2P=null;
 function loadH2P(){return H2P||=Promise.all(["vendor/html2canvas-pro.min.js","vendor/jspdf.umd.min.js"].map(src=>new Promise((ok,no)=>{const sc=document.createElement("script");sc.src=src;sc.onload=ok;sc.onerror=()=>no(new Error("load "+src));document.head.appendChild(sc);})))
   .then(()=>{const h=window.html2canvas;return{h2c:typeof h==="function"?h:(h.default||h.html2canvas),jsPDF:window.jspdf.jsPDF};}).catch(e=>{H2P=null;throw e;});}
 // render fixed A4 pages (794×1123 px each) to a PDF, one image per page
+// an invisible text layer laid exactly over the page picture, so the PDF's text can be selected, searched and copied
+function textLayer(pdf,pg){
+  const R=pg.getBoundingClientRect(),k=210/794,PT=k/0.3528;
+  const fix=t=>t.replace(/[\u2212\u2011\u2012]/g,"-").replace(/[\u25bc\u25b2\u25ba\u2713\u2197\u2198]/g,"").replace(/\u202f|\u00a0/g," ").replace(/[^\x20-\x7e\u00a0-\u00ff\u2013\u2014\u2018\u2019\u201c\u201d\u2026\u2022\u20ac]/g,"");
+  const out=(ln,cs,fs)=>{if(!ln)return;const t=fix(ln.text).trim();if(!t)return;const same=t===ln.text.trim()&&cs.textTransform==="none";
+    const ff=/Arial|Helvetica|sans-serif/.test(cs.fontFamily.split(",")[0])||!/Georgia|Times|serif/.test(cs.fontFamily)?"helvetica":"times",bold=+cs.fontWeight>=600,it=cs.fontStyle==="italic";
+    pdf.setFont(ff,bold&&it?"bolditalic":bold?"bold":it?"italic":"normal");pdf.setFontSize(fs*PT);
+    const want=(ln.right-ln.left)*k,have=pdf.getTextWidth(t),cs2=same&&t.length>1?(want-have)/(t.length-1):0;
+    pdf.text(t,(ln.left-R.left)*k,(ln.bottom-R.top-fs*.24)*k,{renderingMode:"invisible",charSpace:Math.max(-1,Math.min(2,cs2))});};
+  const W=document.createTreeWalker(pg,NodeFilter.SHOW_TEXT);let n;
+  while((n=W.nextNode())){const t=n.nodeValue;if(!t||!t.trim())continue;const el=n.parentElement;if(!el)continue;const cs=getComputedStyle(el);if(cs.visibility==="hidden"||cs.display==="none")continue;
+    const fs=parseFloat(el.getAttribute&&el.getAttribute("font-size"))*(el.ownerSVGElement?el.ownerSVGElement.getBoundingClientRect().width/el.ownerSVGElement.viewBox.baseVal.width:1)||parseFloat(cs.fontSize);
+    let ln=null;for(const w of t.matchAll(/\S+/g)){const r=document.createRange();r.setStart(n,w.index);r.setEnd(n,w.index+w[0].length);const b=r.getBoundingClientRect();if(!b.width)continue;
+      if(ln&&Math.abs(b.top-ln.top)<fs*.5){ln.text+=" "+w[0];ln.right=b.right;ln.bottom=Math.max(ln.bottom,b.bottom);}else{out(ln,cs,fs);ln={text:w[0],left:b.left,right:b.right,top:b.top,bottom:b.bottom};}}
+    out(ln,cs,fs);}
+}
 async function pagesToPdf(pages,note){
   const {h2c,jsPDF}=await loadH2P(),pdf=new jsPDF({unit:"mm",format:"a4",orientation:"portrait",compress:true});
   for(let i=0;i<pages.length;i++){const c=await h2c(pages[i],{scale:2,backgroundColor:"#fffdf9",useCORS:true,logging:false,windowWidth:794,width:794,height:1123});
-    if(i)pdf.addPage();pdf.addImage(c.toDataURL("image/jpeg",.92),"JPEG",0,0,210,297);}
+    if(i)pdf.addPage();pdf.addImage(c.toDataURL("image/jpeg",.92),"JPEG",0,0,210,297);
+    if(lang!=="ar")textLayer(pdf,pages[i]);}
   return pdf.output("blob");
 }
 async function mkReport(m,btn){
@@ -4098,7 +4115,9 @@ async function mkReport(m,btn){
 // The report: a two-page printed research note — serif type, hairline rules, tables and figures, one burgundy accent
 function rpHtml(m){
   const L=(e,f,a)=>lang==="ar"?a:lang==="fr"?f:e,loc=lang==="fr"?"fr-FR":lang==="ar"?"ar":"en-GB";
-  const d=locD(m.drivers||{})||{},o=d.outlook||{},hist=m.hist||{},cost=m.cost>0,now=new Date(),heads=d.heads||[];
+  // the report never names the company: "ITE Congo" / "ITE" become a neutral phrase
+  const noCo=v=>typeof v==="string"?v.replace(/\bITE Congo's\b/g,L("the company's","de l'entreprise","الشركة")).replace(/\b(?:for|pour)\s+ITE(?: Congo)?\b/g,L("for the company","pour l'entreprise","للشركة")).replace(/\bITE(?: Congo)?\b/g,L("the company","l'entreprise","الشركة")):Array.isArray(v)?v.map(noCo):v&&typeof v==="object"?Object.fromEntries(Object.entries(v).map(([k,w])=>[k,noCo(w)])):v;
+  const d=noCo(locD(m.drivers||{})||{}),o=d.outlook||{},hist=m.hist||{},cost=m.cost>0,now=new Date(),heads=d.heads||[];
   const good=v=>cost?v<0:v>0,cls=v=>!isFinite(v)||Math.abs(v)<.05?"":good(v)?"gd":"bd";
   const pct=v=>isFinite(v)?`${v>0?"+":v<0?"−":""}${Math.abs(v).toFixed(1)}%`:"—";
   const F=v=>fmt(v,m.dp),dl=x=>new Date(x).toLocaleDateString(loc,{day:"numeric",month:"long",year:"numeric"}),ds=x=>new Date(x).toLocaleDateString(loc,{day:"numeric",month:"short"});
@@ -4107,15 +4126,16 @@ function rpHtml(m){
   const conf=c=>({high:L("High","Élevée","عالية"),medium:L("Medium","Moyenne","متوسطة"),low:L("Low","Faible","منخفضة")}[c]||c||"—");
   const all=(m.long||[]).filter(p=>p&&isFinite(p[1])),S=all.filter(p=>+new Date(p[0])>=Date.now()-183*864e5),S3=all.filter(p=>+new Date(p[0])>=Date.now()-92*864e5);
   const lo3=S3.length?Math.min(...S3.map(p=>p[1])):null,hi3=S3.length?Math.max(...S3.map(p=>p[1])):null;
-  const X0=m.drivers&&m.drivers.explain,x=X0&&((lang!=="en"&&X0[lang])||X0.en);
-  const pts=d.points||[],rc=o.reco||{},ctx=d.context||[],cd=d.corr_data||[];
+  const X1=m.drivers&&m.drivers.explain,x0=X1&&((lang!=="en"&&X1[lang])||X1.en);
+  const x=x0&&noCo(x0);
+  const pts=noCo(d.points||[]),rc=noCo(o.reco||{}),ctx=noCo(d.context||[]),cd=d.corr_data||[];
   const ax=(a,b,PL,PR,W,Y,n)=>[...Array(n+1).keys()].map(k=>{const v=a+(b-a)*k/n,y=Y(v);return`<line x1="${PL}" x2="${W-PR}" y1="${y}" y2="${y}" stroke="#d9d4cc" stroke-dasharray="${k?"2 3":"0"}"/>`;}).join("");
   const lbl=(a,b,W,PR,Y,n,skip)=>[...Array(n+1).keys()].map(k=>{const v=a+(b-a)*k/n,y=Y(v);return skip&&Math.abs(y-skip)<13?"":`<text x="${W-PR+6}" y="${y+4}" font-size="11.5" fill="#6d6559" font-family="Georgia,serif">${F(v)}</text>`;}).join("");
-  const foot=n=>`<div class="rn-foot"><span>Business Desk · ${esc(mkName(m))} · ${dl(now)}</span><span>${L("Not financial advice","Pas un conseil financier","ليست نصيحة مالية")} · ${n} / 2</span></div>`;
+  const foot=n=>`<div class="rn-foot"><span>Business Desk · ${esc(mkName(m))} · ${dl(now)}</span><span>${n} / 2</span></div>`;
   // ================= PAGE 1 =================
   let p1=`<div class="rn-top"><span>Business Desk · ${L("Research note","Note de recherche","مذكرة بحثية")}</span><span>${esc(t("g_"+(m.group||"commod")))}</span><span>${dl(now)}</span></div>
     <h1 class="rn-t">${esc(mkName(m))}</h1><p class="rn-deck">${esc((x&&x.title)||d.en||d.move||"")}</p>
-    <div class="rn-by">${L("Prepared for the CFO, ITE Congo","Préparé pour le Directeur financier, ITE Congo","أُعدّ للمدير المالي، ITE Congo")} · ${L("price as of","cours au","السعر بتاريخ")} ${m.period?esc(m.period):fdate(m.date)} · ${esc(m.unit||"")}${m.source?" · "+L("data","données","البيانات")+": "+esc(m.source):""}</div>`;
+    <div class="rn-by">${L("Price as of","Cours au","السعر بتاريخ")} ${m.period?esc(m.period):fdate(m.date)} · ${esc(m.unit||"")}${m.source?" · "+L("data","données","البيانات")+": "+esc(m.source):""}</div>`;
   const row=(k,v,c)=>`<tr><th>${k}</th><td class="${c||""}">${v}</td></tr>`;
   let side=`<table class="rn-kd"><caption>${L("Key data","Données clés","بيانات رئيسية")}</caption>
     ${row(L("Last price","Dernier cours","آخر سعر"),`<b>${F(m.value)}</b>`)}${!m.static&&isFinite(m.change_pct)?row(L("Today","Jour","اليوم"),pct(m.change_pct),cls(m.change_pct)):""}
@@ -4143,7 +4163,7 @@ function rpHtml(m){
   if(x&&(x.why||[]).length){p2+=`<h2 class="rn-h"><b>2</b>${L("The chain of events","L'enchaînement des faits","تسلسل الأحداث")}<span>${L("written by AI from the sourced drivers","rédigé par l'IA à partir des facteurs sourcés","كتبه الذكاء الاصطناعي من العوامل الموثقة")}</span></h2>`;
     if((x.key||[]).length)p2+=`<table class="rn-keys"><tr>${x.key.map(k=>`<td><b>${esc(k.value)}</b><span>${esc(k.label)}</span></td>`).join("")}</tr></table>`;
     p2+=`<ol class="rn-chain">${x.why.map(w=>`<li>${w.who?`<b>${esc(w.who)}.</b> `:""}${esc(w.text)}${ref(w.src)}</li>`).join("")}</ol>`;
-    if(x.means)p2+=`<blockquote class="rn-q"><div class="rn-sc">${L("Implication for ITE Congo","Implication pour ITE Congo","الأثر على ITE Congo")}${x.link?` · ${x.link==="direct"?L("direct input","intrant direct","مدخل مباشر"):L("indirect signal","signal indirect","مؤشر غير مباشر")}`:""}</div>${esc(x.means)}</blockquote>`;}
+    if(x.means)p2+=`<blockquote class="rn-q"><div class="rn-sc">${L("Implication for the business","Implication pour l'entreprise","الأثر على الأعمال")}${x.link?` · ${x.link==="direct"?L("direct input","intrant direct","مدخل مباشر"):L("indirect signal","signal indirect","مؤشر غير مباشر")}`:""}</div>${esc(x.means)}</blockquote>`;}
   // two columns: outlook | background
   let colA="",colB="";
   if(o.short||o.medium){const num=v=>parseFloat(String(v||"").replace(/[^\d.]/g,""));
@@ -4167,7 +4187,7 @@ function rpHtml(m){
   if(colA||colB)p2+=`<div class="rn-2c"><div>${colA}</div><div>${colB}</div></div>`;
   const used=[...new Set([...pts.flatMap(q=>q.src||[]),...ctx.slice(0,2).flatMap(c=>c.src||[]),...((x&&x.why)||[]).flatMap(w=>w.src||[])])].filter(n=>heads[n-1]).sort((a,b)=>a-b);
   if(used.length)p2+=`<div class="rn-notes"><div class="rn-sc">${L("Notes and sources","Notes et sources","الملاحظات والمصادر")}</div><ol>${used.map(n=>{const s0=heads[n-1];return`<li value="${n}">${esc(s0.source||"")}, “${esc(s0.title)}”${s0.date?", "+ds(s0.date):""}.</li>`;}).join("")}</ol>
-    <p class="rn-disc">${L("Produced automatically by Business Desk from public market data and the sources listed; drivers are checked against them and AI text is written only from them. Information for decision-making, not financial advice.","Produit automatiquement par Business Desk à partir de données de marché publiques et des sources listées ; facteurs vérifiés auprès d'elles, texte IA rédigé uniquement à partir d'elles. Aide à la décision, pas un conseil financier.","أُعدّ آلياً بواسطة Business Desk من بيانات سوق عامة والمصادر المذكورة؛ العوامل موثقة بها ونص الذكاء الاصطناعي مستمد منها فقط. معلومات لدعم القرار وليست نصيحة مالية.")}</p></div>`;
+</div>`;
   return `<section class="rn-pg"><div class="rn-body">${p1}</div>${foot(1)}</section><section class="rn-pg"><div class="rn-body">${p2}</div>${foot(2)}</section>`;
 }
 // USD/XAF is 655.957 ÷ EUR/USD (XAF is fixed to the euro): give it EUR/USD's full year of history, so it has 1M, 3M, 6M and 1Y like the others
