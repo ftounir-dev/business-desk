@@ -752,6 +752,21 @@
           "q": "(site:reuters.com OR site:bloomberg.com OR site:argusmedia.com) Congo oil OR \"Congo LNG\" OR Eni Brazzaville",
           "hl": "en",
           "gl": "GB"
+        },
+        {
+          "q": "(site:agenceecofin.com OR site:financialafrik.com) \"Congo\" vœux OR \"fin d'année\" OR \"loi de finances 2027\" OR Trésor",
+          "hl": "fr",
+          "gl": "CG"
+        },
+        {
+          "q": "\"Republic of Congo\" OR Brazzaville (site:reuters.com OR site:theafricareport.com OR site:semafor.com) 2027",
+          "hl": "en",
+          "gl": "US"
+        },
+        {
+          "q": "(site:lesdepechesdebrazzaville.fr OR site:adiac-congo.com) Brazzaville OR \"Pointe-Noire\" actualité",
+          "hl": "fr",
+          "gl": "CG"
         }
       ]
     },
@@ -878,6 +893,21 @@
         },
         {
           "q": "(site:agenceecofin.com OR site:ecofinances.net) CEMAC règlement OR UEAC OR COBAC 2027",
+          "hl": "fr",
+          "gl": "CM"
+        },
+        {
+          "q": "(site:financialafrik.com OR site:onlybenki.com OR site:waramina.com) BEAC liquidité OR \"taux interbancaire\" OR CPM",
+          "hl": "fr",
+          "gl": "CM"
+        },
+        {
+          "q": "\"Journal officiel de la République du Congo\" OR \"promulgue la loi\" Congo Brazzaville 2027",
+          "hl": "fr",
+          "gl": "CG"
+        },
+        {
+          "q": "(site:cemac.int OR site:gabonreview.com OR site:alwihdainfo.com) BEAC OR CEMAC communiqué OR décision OR règlement",
           "hl": "fr",
           "gl": "CM"
         }
@@ -1027,6 +1057,21 @@
           "q": "(site:nasdaq.com OR site:barchart.com) \"crude prices\" OR \"gold prices\" OR \"sugar prices\" OR \"palm oil\"",
           "hl": "en",
           "gl": "US"
+        },
+        {
+          "q": "(site:euronews.com OR site:arabnews.com OR site:gulfnews.com) \"oil prices\" OR \"gold\" OR \"dollar\" OR markets",
+          "hl": "en",
+          "gl": "GB"
+        },
+        {
+          "q": "(site:marketwatch.com OR site:fortune.com OR site:axios.com) \"oil prices\" OR \"Treasury yields\" OR dollar OR gold",
+          "hl": "en",
+          "gl": "US"
+        },
+        {
+          "q": "(site:swissinfo.ch OR site:japantimes.co.jp OR site:scmp.com) Bloomberg markets wrap OR oil OR dollar",
+          "hl": "en",
+          "gl": "GB"
         }
       ]
     },
@@ -1428,6 +1473,21 @@
           "q": "(site:jeuneafrique.com OR site:rfi.fr OR site:agenceecofin.com) télécoms OR \"mobile money\" OR MTN OR Airtel \"Afrique centrale\"",
           "hl": "fr",
           "gl": "CM"
+        },
+        {
+          "q": "(site:wired.com OR site:arstechnica.com OR site:semafor.com) AI OR chips OR OpenAI OR Nvidia OR Apple",
+          "hl": "en",
+          "gl": "US"
+        },
+        {
+          "q": "(site:nikkei.com OR site:scmp.com OR site:koreaherald.com) semiconductors OR AI OR chips OR Huawei OR TSMC",
+          "hl": "en",
+          "gl": "GB"
+        },
+        {
+          "q": "(site:wearetech.africa OR site:techafricanews.com OR site:benjamindada.com) Africa fintech OR telecoms OR AI OR startups",
+          "hl": "en",
+          "gl": "NG"
         }
       ]
     },
