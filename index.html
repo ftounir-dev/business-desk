@@ -2822,6 +2822,11 @@ html.nrd-open{overflow:hidden}
 [dir="rtl"] .aix-q>p{padding:0 45px 10px 13px}
 .aix-ql{display:flex;flex-wrap:wrap;gap:6px;padding:0 13px 12px 45px}
 [dir="rtl"] .aix-ql{padding:0 45px 12px 13px}
+.aix-nx{margin:0 13px 12px 45px;padding:10px 12px 2px;border-inline-start:2px solid color-mix(in srgb,var(--text) 22%,transparent);background:color-mix(in srgb,var(--text) 4%,transparent);border-radius:0 10px 10px 0}
+[dir="rtl"] .aix-nx{margin:0 45px 12px 13px;border-radius:10px 0 0 10px}
+.aix-nq{display:flex;gap:8px;font-size:.9rem;line-height:1.35;margin-bottom:4px}.aix-nq span{color:var(--muted);font-weight:700}
+.aix-nx>p{margin:0 0 8px;font-size:.9rem;line-height:1.55}
+.aix-nx .aix-ql{padding:0 0 8px}
 .aix-ql a{font-size:.74rem;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 9px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 </head>
@@ -4418,7 +4423,8 @@ function aiExplain(m,bodyOnly){
   const link=x.link||(/indirect|not a direct|indirecte|غير مباشر/i.test(x.means||"")?"indirect":"");
   // one level deeper: why the causes themselves happened (researched with sources)
   const R=d.roots||{},rq=(lang!=="en"&&R[lang])||R.en||[];
-  const behind=rq.length?`<h4>${L("Behind the causes","Derrière les causes","ما وراء الأسباب")}</h4><div class="aix-bh">${rq.map((q,i)=>`<details class="aix-q"${i===0?" open":""}><summary><span class="aix-qm">?</span><b>${esc(q.q)}</b></summary><p>${hl(q.a)}</p>${(q.src||[]).length?`<div class="aix-ql">${q.src.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(String(l.title||"").replace(/^www\./,"").slice(0,60))}</a>`).join("")}</div>`:""}</details>`).join("")}</div>`:"";
+  const lk=a=>(a||[]).length?`<div class="aix-ql">${a.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(String(l.title||"").replace(/^www\./,"").slice(0,60))}</a>`).join("")}</div>`:"";
+  const behind=rq.length?`<h4>${L("Behind the causes","Derrière les causes","ما وراء الأسباب")}</h4><div class="aix-bh">${rq.map((q,i)=>`<details class="aix-q"${i===0?" open":""}><summary><span class="aix-qm">?</span><b>${esc(q.q)}</b></summary><p>${hl(q.a)}</p>${lk(q.src)}${q.next&&q.next.q?`<div class="aix-nx"><div class="aix-nq"><span>↳</span><b>${esc(q.next.q)}</b></div><p>${hl(q.next.a)}</p>${lk(q.next.src)}</div>`:""}</details>`).join("")}</div>`:"";
   const BODY=`<h2>${esc(x.title)}</h2>
     ${chart}
     <p class="aix-w">${hl(x.what)}</p>

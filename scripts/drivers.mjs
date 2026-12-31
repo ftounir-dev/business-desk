@@ -313,8 +313,10 @@ const rootsAsk = (m, e) => `Market: ${m.name} (${m.unit}). The move and its chai
 ${e.title}. ${e.what}
 ${(e.why || []).map((w, i) => `${i + 1}. ${w.who ? w.who + ": " : ""}${w.text}`).join("\n")}
 The CFO of a Brazzaville drinks and snacks maker wants to understand what is BEHIND these causes, one level deeper. Pick the 2 or 3 most important causes and, for each, answer the question "why did that happen?" (e.g. not "why did sunflower oil fall" but "why did Indian demand for sunflower oil drop?" and "why did buyers shift to palm oil?": the price gap between the oils, import duties or taxes, crop sizes, stocks, freight, currency, policy, weather...).
-Each answer: 3 to 5 short, plain sentences, concrete facts with figures and dates when the sources give them, the actors named (who, where); explain any jargon in a few words. Never guess: if the sources do not say, write that it is not reported.`;
-const rootsJson = `Return ONLY JSON: {"items": [{"q": "the question, max 14 words", "a": "the answer", "sites": ["domain names of the sources used"]}], "fr": [{"q": "", "a": ""}], "ar": [{"q": "", "a": ""}]} with "fr" in financial French and "ar" in Modern Standard Arabic, same items in the same order, fully translated, numbers and names unchanged.`;
+Each answer: 3 to 5 short, plain sentences, concrete facts with figures and dates when the sources give them, the actors named (who, where); explain any jargon in a few words.
+Then go ONE MORE LEVEL down: for each answer, take its main reason and ask "and why is that?" in "next" (e.g. answer: "India switched to palm oil because it was cheaper" -> next: "Why does India go for the cheapest oil?" -> the structural reason: price-sensitive buyers, thin refining margins, the import-duty structure, food inflation, government policy...). "next" is answered the same way, 2 to 4 sentences.
+Never guess: if the sources do not say, write that it is not reported.`;
+const rootsJson = `Return ONLY JSON: {"items": [{"q": "the question, max 14 words", "a": "the answer", "sites": ["domain names of the sources used"], "next": {"q": "the follow-up question, max 14 words", "a": "its answer", "sites": [""]}}], "fr": [{"q": "", "a": "", "next": {"q": "", "a": ""}}], "ar": [{"q": "", "a": "", "next": {"q": "", "a": ""}}]} with "fr" in financial French and "ar" in Modern Standard Arabic, same items in the same order, fully translated, numbers and names unchanged.`;
 async function rootsGrounded(m, e) {
   const key = process.env.GEMINI_API_KEY; if (!key) return null;
   for (const model of ["gemini-flash-latest", "gemini-flash-lite-latest"]) {
@@ -351,12 +353,14 @@ for (const id of rtIds) {
   if (!g) { g = await rootsFromArticles(m, e, d).catch(err => (log(`behind ${id}: ${err.message.slice(0, 80)}`), null)); via = "articles"; }
   if (!g) { log(`behind ${id}: no sourced answer`); continue; }
   const pick = (sites) => { const S = (sites || []).map(dom); const L2 = g.links.filter(l => S.some(s => s && (dom(l.url).includes(s.split(".")[0]) || dom(l.title).includes(s.split(".")[0])))); return (L2.length ? L2 : []).slice(0, 4); };
-  const items = g.out.items.filter(x => x && x.q && x.a).slice(0, 3).map(x => ({ q: String(x.q).slice(0, 140), a: String(x.a).slice(0, 900), src: pick(x.sites) })).filter(x => x.src.length || via === "articles");
-  if (via === "articles") items.forEach(x => { if (!x.src.length) x.src = g.links.slice(0, 3); });
+  const nx = (n, srcFallback) => n && n.q && n.a ? { q: String(n.q).slice(0, 140), a: String(n.a).slice(0, 700), src: pick(n.sites).length ? pick(n.sites) : srcFallback } : null;
+  const items = g.out.items.filter(x => x && x.q && x.a).slice(0, 3).map(x => { const src = pick(x.sites); return { q: String(x.q).slice(0, 140), a: String(x.a).slice(0, 900), src, next: nx(x.next, src) }; }).filter(x => x.src.length || via === "articles");
+  if (via === "articles") items.forEach(x => { if (!x.src.length) x.src = g.links.slice(0, 3); if (x.next && !x.next.src.length) x.next.src = x.src; });
   if (!items.length) { log(`behind ${id}: answers without sources dropped`); continue; }
   const tr = arr => Array.isArray(arr) && arr.length === g.out.items.length ? arr : null, fr = tr(g.out.fr), ar = tr(g.out.ar);
   const keep = g.out.items.map((x, i) => items.some(y => y.q === String(x.q).slice(0, 140)) ? i : -1).filter(i => i >= 0);
-  const loc = arr => arr ? keep.map((i, k) => ({ q: String(arr[i]?.q || items[k].q).slice(0, 160), a: String(arr[i]?.a || items[k].a).slice(0, 1000), src: items[k].src })) : null;
+  const loc = arr => arr ? keep.map((i, k) => ({ q: String(arr[i]?.q || items[k].q).slice(0, 160), a: String(arr[i]?.a || items[k].a).slice(0, 1000), src: items[k].src,
+    next: items[k].next ? { q: String(arr[i]?.next?.q || items[k].next.q).slice(0, 160), a: String(arr[i]?.next?.a || items[k].next.a).slice(0, 800), src: items[k].next.src } : null })) : null;
   d.roots = { en: items, fr: loc(fr), ar: loc(ar), via, sig: e.title, at: new Date().toISOString() };
   log(`behind ${id}: ${items.length} answers (${via})`);
 }
