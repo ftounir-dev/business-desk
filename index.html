@@ -4154,7 +4154,7 @@ function mkExplain(m){
   const take=(sel,drop)=>{const e=q(sel);if(!e)return"";(drop||[]).forEach(z=>e.querySelectorAll(z).forEach(n=>n.remove()));return e.outerHTML;};
   const hl=t=>esc(t).replace(/([+−\-–]?\$?\d[\d,.\s]*\d*(?:\s?%|\s?(?:USD|EUR|XAF|FCFA)\/?t?|\s?(?:Mt|t|million t|bn|billion|milliards?|millions?))?)/g,'<b class="aix-n1">$1</b>');
   const sup=a=>(a||[]).filter(n=>heads[n-1]).map(n=>`<a href="${esc(heads[n-1].url||"#")}" target="_blank" rel="noopener" title="${esc(heads[n-1].title+" — "+(heads[n-1].source||""))}">${n}</a>`).join("");
-  const SH=[null,L("What happened","Les faits","ما حدث"),L("The news","Les nouvelles","الأخبار"),"",L("For us","Pour nous","لنا"),L("Next","La suite","ماذا بعد"),L("To do","À faire","ماذا نفعل")];
+  const SH=[null,L("What happened","Les faits","ما حدث"),L("The news","Les nouvelles","الأخبار"),"",L("Who it affects","Qui est concerné","من يتأثر"),L("Next","La suite","ماذا بعد"),L("To do","À faire","ماذا نفعل")];
   const H=(n,t,sub)=>`<h3 class="xs-h" data-s="${esc(SH[n])}"><b>${n}</b><span>${t}</span>${sub?`<small>${sub}</small>`:""}</h3>`;
   // 1 · what happened
   const s1=`<section class="xsec xs-what">${H(1,L("What happened","Ce qui s'est passé","ما الذي حدث"))}${take(".xm")}
@@ -4182,7 +4182,7 @@ function mkExplain(m){
   const s3="";
   // 4 · what it means for us
   const link=x&&(x.link||(/indirect|not a direct|indirecte|غير مباشر/i.test(x.means||"")?"indirect":""));
-  const s4=x&&x.means?`<section class="xsec xs-means">${H(4,L("What it means for us","Ce que cela signifie pour nous","ماذا يعني ذلك لنا"))}<div class="aix-m ${link||""}">${link?`<div class="aix-mh"><span>${link==="direct"?L("Direct input","Intrant direct","مدخل مباشر"):L("Indirect signal","Signal indirect","مؤشر غير مباشر")}</span></div>`:""}<p>${hl(x.means)}</p></div></section>`:"";
+  const s4=x&&x.means?`<section class="xsec xs-means">${H(4,L("What it means for businesses using it","Ce que cela signifie pour les entreprises qui l'utilisent","ماذا يعني ذلك للشركات التي تستخدمه"),x.users?L("Used by: ","Utilisé par : ","يستخدمه: ")+esc(x.users):"")}<div class="aix-m ${link||""}">${link?`<div class="aix-mh"><span>${link==="direct"?L("Direct input","Intrant direct","مدخل مباشر"):L("Indirect signal","Signal indirect","مؤشر غير مباشر")}</span></div>`:""}<p>${hl(x.means)}</p></div></section>`:"";
   // 5 · what next
   const next=take(".xo",[":scope > h4"]);
   const cone=take(".cc");
@@ -4512,7 +4512,7 @@ function aiExplain(m,bodyOnly){
     ${(x.key||[]).length?`<div class="aix-k">${x.key.map(k=>`<div><b>${esc(k.value)}</b><small>${esc(k.label)}</small></div>`).join("")}</div>`:""}
     <h4>${L("How it happened","Comment c'est arrivé","كيف حدث ذلك")}</h4><ol class="aix-c">${steps}</ol>
     ${behind}
-    ${x.means?`<div class="aix-m ${link}"><div class="aix-mh"><h4>${L("What it means for us","Ce que cela signifie pour nous","ماذا يعني ذلك لنا")}</h4>${link?`<span>${link==="direct"?L("Direct input","Intrant direct","مدخل مباشر"):L("Indirect signal","Signal indirect","مؤشر غير مباشر")}</span>`:""}</div><p>${hl(x.means)}</p></div>`:""}
+    ${x.means?`<div class="aix-m ${link}"><div class="aix-mh"><h4>${L("What it means for businesses using it","Ce que cela signifie pour les entreprises qui l'utilisent","ماذا يعني ذلك للشركات التي تستخدمه")}</h4>${link?`<span>${link==="direct"?L("Direct input","Intrant direct","مدخل مباشر"):L("Indirect signal","Signal indirect","مؤشر غير مباشر")}</span>`:""}</div><p>${hl(x.means)}</p></div>`:""}
     ${(x.watch||[]).length?`<h4>${L("What to watch","À surveiller","ما يجب مراقبته")}</h4><div class="aix-wt">${x.watch.map(w=>`<div><span>👁</span><p>${esc(w)}</p></div>`).join("")}</div>`:""}
     ${used.length?`<details class="aix-s"><summary>${L("Sources","Sources","المصادر")} · ${used.length}</summary>${used.map(n=>`<a href="${esc(heads[n-1].url||"#")}" target="_blank" rel="noopener"><b>${n}</b><span>${esc(heads[n-1].title)} <small>${esc(heads[n-1].source||"")}</small></span></a>`).join("")}</details>`:""}
     <p class="aix-n">${L("Written by AI from the sourced causes; check the sources before acting.","Rédigé par l'IA à partir des causes sourcées ; vérifiez les sources avant d'agir.","كتبه الذكاء الاصطناعي من الأسباب الموثقة؛ تحقق من المصادر قبل اتخاذ القرار.")} · ${fdate(X.at)}</p>`;
@@ -4615,7 +4615,7 @@ async function mkReport(m,btn){
 function rpHtml(m){
   const L=(e,f,a)=>lang==="ar"?a:lang==="fr"?f:e,loc=lang==="fr"?"fr-FR":lang==="ar"?"ar":"en-GB";
   // the report never names the company: "ITE Congo" / "ITE" become a neutral phrase
-  const noCo=v=>typeof v==="string"?v.replace(/\bITE Congo's\b/g,L("the company's","de l'entreprise","الشركة")).replace(/\b(?:for|pour)\s+ITE(?: Congo)?\b/g,L("for the company","pour l'entreprise","للشركة")).replace(/\bITE(?: Congo)?\b/g,L("the company","l'entreprise","الشركة")):Array.isArray(v)?v.map(noCo):v&&typeof v==="object"?Object.fromEntries(Object.entries(v).map(([k,w])=>[k,noCo(w)])):v;
+  const noCo=v=>typeof v==="string"?v.replace(/\bITE Congo's\b/g,L("its users'","des entreprises qui l'utilisent","الشركات التي تستخدمه")).replace(/\b(?:for|pour)\s+ITE(?: Congo)?\b/g,L("for businesses using it","pour les entreprises qui l'utilisent","للشركات التي تستخدمه")).replace(/\bITE(?: Congo)?\b/g,L("businesses using it","les entreprises qui l'utilisent","الشركات التي تستخدمه")):Array.isArray(v)?v.map(noCo):v&&typeof v==="object"?Object.fromEntries(Object.entries(v).map(([k,w])=>[k,noCo(w)])):v;
   const d=noCo(locD(m.drivers||{})||{}),o=d.outlook||{},hist=m.hist||{},cost=m.cost>0,now=new Date(),heads=d.heads||[];
   const good=v=>cost?v<0:v>0,cls=v=>!isFinite(v)||Math.abs(v)<.05?"":good(v)?"gd":"bd";
   const pct=v=>isFinite(v)?`${v>0?"+":v<0?"−":""}${Math.abs(v).toFixed(1)}%`:"—";
@@ -4642,7 +4642,7 @@ function rpHtml(m){
     </table>${lo3!=null&&hi3>lo3?`<div class="rn-rng"><div class="rn-sc">${L("3-month range","Fourchette 3 mois","نطاق 3 أشهر")}</div><div class="rn-rb"><i style="left:${Math.max(4,Math.min(96,(m.value-lo3)/(hi3-lo3)*100)).toFixed(1)}%"></i></div><div class="rn-rl"><span>${F(lo3)}</span><span>${F(hi3)}</span></div></div>`:""}`;
   { // the bottom line, first: what it means for us and what to do, in one sentence each (the full detail is in parts 4 and 6)
     const first=t0=>{const z=String(t0||"").match(/^.*?[.!?](\s|$)/);return z?z[0].trim():String(t0||"");};
-    const lk=x&&x.link?(x.link==="direct"?L("Direct input","Intrant direct","مدخل مباشر"):L("Indirect signal","Signal indirect","مؤشر غير مباشر")):"";
+    const lk=x&&x.link?(x.link==="direct"?L("Direct input","Intrant direct","مدخل مباشر"):L("Indirect signal","Signal indirect","مؤشر غير مباشر")):"";   // for the businesses that use it
     if((x&&x.means)||rc.procurement)side+=`<div class="rn-rec"><div class="rn-sc">${L("Bottom line","L'essentiel","الخلاصة")}${lk?" · "+lk:""}</div>${x&&x.means?`<p>${esc(first(x.means))}</p>`:""}${rc.procurement?`<p><b>${L("To do.","À faire.","المطلوب.")}</b> ${esc(first(rc.procurement))}</p>`:""}</div>`;}
   let main=`<h2 class="rn-h"><b>1</b>${L("What happened","Ce qui s'est passé","ما الذي حدث")}</h2>`;
   const summ=[d.en,x&&x.what?x.what:d.move].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i);
@@ -4678,7 +4678,7 @@ function rpHtml(m){
     else{p1+=pN;pN="";}}
   // ================= PAGE 2 =================  3 what it means · 4 what next | 5 what to do · sources
   let p2=pN;
-  if(x&&x.means)p2+=`<h2 class="rn-h"><b>3</b>${L("What it means for the business","Ce que cela signifie pour l'entreprise","ماذا يعني ذلك للشركة")}${x.link?`<span>${x.link==="direct"?L("direct input","intrant direct","مدخل مباشر"):L("indirect signal","signal indirect","مؤشر غير مباشر")}</span>`:""}</h2><blockquote class="rn-q">${esc(x.means)}</blockquote>`;
+  if(x&&x.means)p2+=`<h2 class="rn-h"><b>3</b>${L("What it means for businesses using it","Ce que cela signifie pour les entreprises qui l'utilisent","ماذا يعني ذلك للشركات التي تستخدمه")}${x.users?`<span>${L("used by: ","utilisé par : ","يستخدمه: ")}${esc(x.users)}</span>`:x.link?`<span>${x.link==="direct"?L("direct input","intrant direct","مدخل مباشر"):L("indirect signal","signal indirect","مؤشر غير مباشر")}</span>`:""}</h2><blockquote class="rn-q">${esc(x.means)}</blockquote>`;
   let colA="",colB="";
   if(o.short||o.medium){const num=v=>parseFloat(String(v||"").replace(/[^\d.]/g,""));
     colA+=`<h2 class="rn-h"><b>4</b>${L("What next","Perspectives","ماذا بعد")}</h2><table class="rn-tb rn-ot"><thead><tr><th>${L("Horizon","Horizon","الأفق")}</th><th>${L("View","Vue","التوقع")}</th><th>${L("Most likely","Probable","الأرجح")}</th><th>${L("Range","Fourchette","النطاق")}</th></tr></thead><tbody>
@@ -4705,14 +4705,14 @@ function rpHtml(m){
   return `<section class="rn-pg"><div class="rn-body">${p1}</div>${foot(1)}</section><section class="rn-pg"><div class="rn-body">${p2}</div>${foot(2)}</section>`;
 }
 // USD/XAF is 655.957 ÷ EUR/USD (XAF is fixed to the euro): give it EUR/USD's full year of history, so it has 1M, 3M, 6M and 1Y like the others
-/* The company is never named on screen: "ITE Congo" / "ITE" in the AI texts become "the company" (in the text's own language).
+/* No company is named on screen: "ITE Congo" / "ITE" in older AI texts become "businesses using it" (in the text's own language).
    News titles, sources and links are left as published. */
 function noCompany(b){const ar=/[\u0600-\u06ff]/,fr=/[éèàùâêîôûç]|\b(le|la|les|des|du|pour|est|une)\b/i;
   const AR_CO=/(ل)?(?:شركتي|شركة)?\s*إي\s*تي\s*إي(?:\s*كونغو)?/g;   // the name written out in Arabic letters
-  const fix=t=>{if(typeof t!=="string")return t;if(AR_CO.test(t)){AR_CO.lastIndex=0;t=t.replace(AR_CO,(z,l)=>l?"للشركة":"الشركة");}if(!/\bITE\b/.test(t))return t;const A=ar.test(t),F=!A&&fr.test(t);
-    const co=A?"الشركة":F?"l'entreprise":"the company";
-    return t.replace(/\bITE Congo['’]s\b/g,A?"الشركة":F?"de l'entreprise":"the company's").replace(/\b(for|pour)\s+ITE(?: Congo)?\b/g,(z,w)=>w+" "+(F?"l'entreprise":co))
-      .replace(/(لـ|ل)\s*ITE(?: Congo)?/g,"للشركة").replace(/\bITE(?: Congo)?\b/g,co).replace(/^the company/,"The company").replace(/([.!?]\s+)the company/g,"$1The company");};
+  const fix=t=>{if(typeof t!=="string")return t;if(AR_CO.test(t)){AR_CO.lastIndex=0;t=t.replace(AR_CO,(z,l)=>l?"للشركات التي تستخدمه":"الشركات التي تستخدمه");}if(!/\bITE\b/.test(t))return t;const A=ar.test(t),F=!A&&fr.test(t);
+    const co=A?"الشركات التي تستخدمه":F?"les entreprises qui l'utilisent":"businesses using it";
+    return t.replace(/\bITE Congo['’]s\b/g,A?"الشركات التي تستخدمه":F?"des entreprises qui l'utilisent":"its users'").replace(/\b(for|pour)\s+ITE(?: Congo)?\b/g,(z,w)=>w+" "+co)
+      .replace(/(لـ|ل)\s*ITE(?: Congo)?/g,"للشركات التي تستخدمه").replace(/\bITE(?: Congo)?\b/g,co).replace(/^businesses/,"Businesses").replace(/([.!?]\s+)businesses/g,"$1Businesses");};
   const walk=(o,k)=>{if(Array.isArray(o))return o.map(v=>walk(v,k));if(o&&typeof o==="object"){for(const kk in o){if(kk==="title"&&o.url||kk==="url"||kk==="source")continue;o[kk]=walk(o[kk],kk);}return o;}return fix(o);};
   try{walk(b);}catch(e){}return b;}
 function fixB(b){noCompany(b);try{const all=[];(function w(x){if(!x||typeof x!=="object")return;if(Array.isArray(x)){x.forEach(w);return;}if(x.id&&"value" in x)all.push(x);else for(const k in x)w(x[k]);})(b.markets||b);
