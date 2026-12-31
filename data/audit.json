@@ -1,21 +1,9 @@
 {
  "runs": [
   {
-   "at": "2026-12-31T18:13:20.206Z",
+   "at": "2026-12-31T18:43:58.455Z",
    "mode": "rules",
    "findings": [
-    {
-     "id": "silver",
-     "rule": "not verified: only pv magazine Global (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Solar demand weakened, softening industrial consumption for silver."
-    },
-    {
-     "id": "silver",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "A stronger U.S. dollar and rising yields increased the opportunity cost of holding non-yielding precious metals."
-    },
     {
      "id": "pet_cn",
      "rule": "feedstock cost change measured from PTA and MEG futures",
@@ -41,24 +29,6 @@
      "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned for now; US crude stocks rose 828,000 barrels and the dollar held near a 21-month high."
     },
     {
-     "id": "coffee",
-     "rule": "sources are older than the move (over 40 days)",
-     "action": "moved to background",
-     "text": "Prices rose as speculators covered short positions and increased bullish bets."
-    },
-    {
-     "id": "coffee",
-     "rule": "not verified: only Nasdaq (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Arabica coffee prices recovered as the US dollar weakened."
-    },
-    {
-     "id": "coffee",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A normal fluctuation: +5.3% is inside this market's usual range of about ±8.9% over this period, so no specific event is needed to explain it."
-    },
-    {
      "id": "ojuice",
      "rule": "sources are older than the move (over 14 days)",
      "action": "moved to background",
@@ -80,49 +50,7 @@
      "id": "ojuice",
      "rule": "move inside the usual range",
      "action": "explained as a normal fluctuation",
-     "text": "A normal fluctuation: -8.6% is inside this market's usual range of about ±9.2% over this period, so no specific event is needed to explain it."
-    },
-    {
-     "id": "diesel",
-     "rule": "wrong direction: less supply pushes the price up",
-     "action": "relabelled down -> up",
-     "text": "Slumping refining margins (cracks) and falling crude prices weighed heavily on refined fuel values over the month."
-    },
-    {
-     "id": "diesel",
-     "rule": "not verified: only Quantum Commodity Intelligence (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Slumping refining margins (cracks) and falling crude prices weighed heavily on refined fuel values over the month."
-    },
-    {
-     "id": "diesel",
-     "rule": "not verified: only Newsquawk (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "US heating oil and distillate stocks fell by 0.785 million barrels, tightening immediate market availability."
-    },
-    {
-     "id": "diesel",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Despite late-year corrections, diesel finished 2026 significantly higher, rising roughly $1.50 per gallon over the course of the year due to tight refining capacity."
-    },
-    {
-     "id": "diesel",
-     "rule": "no news cause: part of a wider move in a closely linked market",
-     "action": "added",
-     "text": "Part of a wider move: Brent fell 5.1% over a month too; the two move together (correlation 0.71). Main verified driver: Brent rose 6.1% to $89.46 and WTI 6.2% to $81.12 on 31 December after The New York Times reported Tr"
-    },
-    {
-     "id": "diesel",
-     "rule": "correlation explanation rested on an unverified source",
-     "action": "replaced by the computed figures",
-     "text": "Over 90 days it moves closely with Brent (0.71), closely with Crude Oil WTI (0.74)."
-    },
-    {
-     "id": "diesel",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Part of a wider move: Brent fell 5.1% over a month too; the two move together (correlation 0.71). Main verified driver: Brent rose 6.1% to $89.46 and WTI 6.2% to $81.12 on 31 December after The New York Times reported Tr"
+     "text": "A normal fluctuation: -8.4% is inside this market's usual range of about ±9.2% over this period, so no specific event is needed to explain it."
     }
    ]
   },
