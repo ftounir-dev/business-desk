@@ -1,22 +1,78 @@
 {
- "at": "2026-12-31T22:52:03.751Z",
+ "at": "2026-12-31T23:06:38.609Z",
  "checked": {
   "markets": 29,
   "news": 54,
   "briefing": 7
  },
- "found": 1,
- "fixed": 1,
+ "found": 8,
+ "fixed": 8,
  "issues": [
   {
+   "area": "history",
+   "what": "pta_cn: series jumps 897 days (old data glued to today)"
+  },
+  {
+   "area": "history",
+   "what": "meg_cn: series jumps 897 days (old data glued to today)"
+  },
+  {
+   "area": "news",
+   "what": "junk: «Surgery Partners CFO Doherty Sells 39,647 Shares at $27.65» (kalkine.com)"
+  },
+  {
+   "area": "news",
+   "what": "junk: «Cohen & (COHN) CFO Pooler received 16,000 shares» (Quantisnow)"
+  },
+  {
+   "area": "news",
+   "what": "junk: «FST (KBSX) CFO Tadla bought 15 shares for $14.28 at an average $0.95» (Quantisnow)"
+  },
+  {
+   "area": "news",
+   "what": "summary does not match its headline: «Small Businesses Scaling Too Fast Face Working Capital Crunc»"
+  },
+  {
+   "area": "news",
+   "what": "summary does not match its headline: «Small Businesses Scaling Too Fast Face Working Capital Crunc»"
+  },
+  {
    "area": "briefing",
-   "what": "the top five lacked Lebanon news"
+   "what": "briefing order was not by impact"
   }
  ],
  "corrections": [
   {
+   "area": "history",
+   "what": "pta_cn: history and its % changes removed"
+  },
+  {
+   "area": "history",
+   "what": "meg_cn: history and its % changes removed"
+  },
+  {
+   "area": "news",
+   "what": "removed"
+  },
+  {
+   "area": "news",
+   "what": "removed"
+  },
+  {
+   "area": "news",
+   "what": "removed"
+  },
+  {
+   "area": "news",
+   "what": "summary removed"
+  },
+  {
+   "area": "news",
+   "what": "summary removed"
+  },
+  {
    "area": "briefing",
-   "what": "added «UNIFIL in Lebanon (1978-2026): nearly fifty years of controversial pea»"
+   "what": "top story now «Stocks tumble as oil spikes and Treasury yields rise on Iran»"
   }
  ],
  "history": [
@@ -64,6 +120,11 @@
    "at": "2026-12-31T22:52:03.751Z",
    "found": 1,
    "fixed": 1
+  },
+  {
+   "at": "2026-12-31T23:06:38.609Z",
+   "found": 8,
+   "fixed": 8
   }
  ]
 }
