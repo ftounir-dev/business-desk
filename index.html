@@ -2605,7 +2605,7 @@ html.nrd-open{overflow:hidden}
   .mkv-p{border-inline-start:1px solid var(--line);box-shadow:-18px 0 40px -20px rgba(0,0,0,.35)}
   html.mkv-lock{overflow:auto!important}html.mkv-lock body{overflow:auto!important}
   html.mkv-lock #v-markets{padding-inline-end:min(48vw,700px)}
-  html.mkv-lock .mkw-t :is(td,th):is(:nth-child(4),:nth-child(6),:nth-child(7),:nth-child(8),:nth-child(9)){display:none}
+  html.mkv-lock .mkw-t :is(td,th):is(:nth-child(4),:nth-child(6),:nth-child(7),.wx,:nth-child(10),:nth-child(11)){display:none}
   html.mkv-lock .mkw-t tr.gh th{display:table-cell!important}
   .mkw{overflow-x:auto}
 }
@@ -2717,6 +2717,17 @@ html.nrd-open{overflow:hidden}
 .vid.open .vid-x{display:grid;place-items:center;margin-inline-start:auto;width:34px;height:34px;flex:none;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.12);color:#fff;font-size:.95rem;cursor:pointer}
 .vid.open .vid-x:hover{background:rgba(255,255,255,.22)}
 .vid-h{display:flex;align-items:center;gap:10px}
+@media (min-width:1100px){
+  .mkw-t .wx{display:none}
+  .mkw-t td.n span.pr{color:#d1603d}.mkw-t td.n span.rl{color:#2f9e68}
+  .mkw-t th:first-child{width:auto}.mkw-t th.n{width:84px}
+  .rg-b{position:relative;height:5px;border-radius:5px;background:linear-gradient(90deg,#2f9e68,#d9a441,#d1603d);margin:4px 0 4px}
+  .rg-b i{position:absolute;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--surface);border:2px solid var(--text)}
+  .rg-l{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.68rem;color:var(--muted)}
+  .mkw-t td.rg{width:180px;min-width:160px}
+}
+@media (min-width:1600px){.mkw-t .wx{display:table-cell}}
+@media (min-width:1800px){.tm-list{grid-template-columns:repeat(3,minmax(0,1fr))!important}.tm-sum{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -4151,11 +4162,11 @@ function mkWebTable(rows){
     return`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><path d="${S.map((q,i)=>`${i?"L":"M"}${(i*W/(S.length-1)).toFixed(1)} ${(2+(hi-q[1])*(H-4)/r).toFixed(1)}`).join(" ")}" fill="none" stroke="${col}" stroke-width="1.6" stroke-linejoin="round"/></svg>`;};
   const imp=m=>{const v=m.hist&&isFinite(m.hist.m1)?m.hist.m1:m.change_pct;if(!m.cost||!isFinite(v)||Math.abs(v)<.3)return`<td class="im"></td>`;const up=Math.sign(v)*m.cost>0;return`<td class="im"><span class="${up?"pr":"rl"}">${up?L("Cost ↑","Coût ↑","تكلفة ↑"):L("Cost ↓","Coût ↓","تكلفة ↓")}</span></td>`;};
   const body=GROUPS.map(g=>{const list=mkSort(rows.filter(m=>(m.group||"commod")===g&&mkShown(m)));if(!list.length)return"";
-    return`<tbody><tr class="gh"><th colspan="10"><span>${MK_IC[g]||"•"}</span>${t("g_"+g)}</th></tr>${list.map(m=>{const k=m.key||m.id,h=m.hist||{},st=m.static;
+    return`<tbody><tr class="gh"><th colspan="12"><span>${MK_IC[g]||"•"}</span>${t("g_"+g)}</th></tr>${list.map(m=>{const k=m.key||m.id,h=m.hist||{},st=m.static;
       return`<tr data-m="${esc(k)}" class="${open===k?"on":""}" tabindex="0"><td class="nm"><b>${esc(mkName(m))}</b><small>${esc(m.unit||"")}${m.period?" · "+esc(m.period):""}</small></td>
         <td class="n px">${fmt(m.value,m.dp)}</td>${st?pc(m.mchg,m)+`<td class="n mu">—</td><td class="n mu">—</td><td class="n mu">—</td><td class="n mu">—</td>`:pc(m.change_pct,m)+pc(h.w1,m)+pc(h.m1,m)+pc(h.m3,m)+pc(h.y1,m)}
-        <td class="sp">${sp(m)}</td>${imp(m)}<td class="ar">›</td></tr>`;}).join("")}</tbody>`;}).join("");
-  return`<div class="mkw"><table class="mkw-t"><thead><tr><th>${L("Market","Marché","السوق")}</th><th class="n">${L("Last","Dernier","آخر")}</th><th class="n">${L("Day","Jour","يوم")}</th><th class="n">1W</th><th class="n">1M</th><th class="n">3M</th><th class="n">1Y</th><th>${L("3 months","3 mois","3 أشهر")}</th><th>${L("For us","Pour nous","بالنسبة لنا")}</th><th></th></tr></thead>${body}</table></div>`;
+        <td class="n wx">${st?"—":(isFinite(h.m6)?`<span class="${!m.cost||Math.abs(h.m6)<.05?"":Math.sign(h.m6)*m.cost>0?"pr":"rl"}">${h.m6>0?"+":h.m6<0?"−":""}${Math.abs(h.m6).toFixed(1)}%</span>`:"—")}</td><td class="wx rg">${!st&&isFinite(h.lo52)&&isFinite(h.hi52)&&h.hi52>h.lo52?`<div class="rg-b"><i style="left:${Math.max(0,Math.min(100,(m.value-h.lo52)/(h.hi52-h.lo52)*100)).toFixed(1)}%"></i></div><div class="rg-l"><span>${fmt(h.lo52,m.dp)}</span><span>${fmt(h.hi52,m.dp)}</span></div>`:""}</td><td class="sp">${sp(m)}</td>${imp(m)}<td class="ar">›</td></tr>`;}).join("")}</tbody>`;}).join("");
+  return`<div class="mkw"><table class="mkw-t"><thead><tr><th>${L("Market","Marché","السوق")}</th><th class="n">${L("Last","Dernier","آخر")}</th><th class="n">${L("Day","Jour","يوم")}</th><th class="n">1W</th><th class="n">1M</th><th class="n">3M</th><th class="n">1Y</th><th class="n wx">6M</th><th class="wx">${L("52-week range","Fourchette 52 sem.","نطاق 52 أسبوعاً")}</th><th>${L("3 months","3 mois","3 أشهر")}</th><th>${L("For us","Pour nous","بالنسبة لنا")}</th><th></th></tr></thead>${body}</table></div>`;
 }
 function renderMarkets(){
   const st=(B.static_rates||[]).map(r=>({...r,...((lang!=="en"&&r.i18n&&r.i18n[lang])||{}),key:"ref:"+r.id,dp:r.dp??2,cost:0,mchg:r.change_pct,change_pct:0,static:true}));
@@ -4420,7 +4431,7 @@ function fixB(b){try{const all=[];(function w(x){if(!x||typeof x!=="object")retu
   const eu=all.find(m=>m.id==="eurusd"),PEG=655.957;if(!eu||!(eu.long||[]).length)return;
   all.filter(m=>m.id==="usdxaf"&&(!(m.long||[]).length||m.long.length<eu.long.length*.8)).forEach(m=>{m.long=eu.long.map(([d,v])=>[d,+(PEG/v).toFixed(3)]);
     const ago=n=>{const t=Date.now()-n*864e5,p=m.long.filter(q=>+new Date(q[0])<=t).pop();return p?(m.value/p[1]-1)*100:null;};
-    m.hist={...(m.hist||{}),w1:m.hist&&isFinite(m.hist.w1)?m.hist.w1:ago(7),m1:ago(30),m3:ago(91),y1:ago(365)};});}catch(e){}}
+    const yr=m.long.filter(q=>+new Date(q[0])>=Date.now()-365*864e5).map(q=>q[1]);m.hist={...(m.hist||{}),w1:m.hist&&isFinite(m.hist.w1)?m.hist.w1:ago(7),m1:ago(30),m3:ago(91),m6:ago(182),y1:ago(365),lo52:Math.min(...yr),hi52:Math.max(...yr)};});}catch(e){}}
 function mkViewer(){
   const L=(e,f,a)=>lang==="ar"?a:lang==="fr"?f:e;
   let v=document.getElementById("mkv");
@@ -4917,7 +4928,7 @@ function icMount(){
 }
 
 /* --- 8. Zenbook Duo spread over both screens: Today on the top screen, Markets on the bottom one --- */
-const duoMQ=matchMedia("(min-width:1100px) and (min-height:1400px)");
+const duoMQ=matchMedia("(min-width:1100px) and (min-height:1400px) and (max-aspect-ratio:1/1)");   // the Zenbook Duo spanned (portrait), not a wide 1440p monitor
 function duo(){const on=duoMQ.matches&&(!location.hash||location.hash==="#today"||location.hash==="#brief");H.classList.toggle("duo",on);
   const mk=document.getElementById("v-markets");if(mk){if(on){mk.hidden=false;mk.classList.add("duo-b");}else{mk.classList.remove("duo-b");if((location.hash||"#today").slice(1)!=="markets")mk.hidden=true;}}}
 duoMQ.addEventListener?duoMQ.addEventListener("change",duo):duoMQ.addListener(duo);
