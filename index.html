@@ -2701,6 +2701,8 @@ html.nrd-open{overflow:hidden}
 }
 @media (min-width:1700px){#sixty{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:1100px){#sixty.packed{grid-auto-rows:4px;row-gap:0;align-items:start}#sixty.packed>*{align-self:start}}
+/* a light rule between the sections, so each one reads as its own block */
+@media (min-width:1100px){#sixty>.nd-sec:not(.nd-brief){border-top:1px solid color-mix(in srgb,var(--text) 38%,transparent)!important;padding-top:16px!important;margin:0 0 22px!important}}
 .rail-x{display:none}
 @media (min-width:1100px){
   #v-today>#rail-x{display:flex;flex-direction:column;gap:14px;grid-column:2 / 3!important;grid-row:3 / span 4!important;align-self:start;position:sticky;top:calc(var(--mk-top,0px) + 14px);margin-top:14px}
