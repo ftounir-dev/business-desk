@@ -1,6 +1,108 @@
 {
  "runs": [
   {
+   "at": "2026-12-31T22:51:15.911Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "brent",
+     "rule": "not verified: only CNBC (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Brent rose 6.1% to $89.46 and WTI 6.2% to $81.12 on 31 December after The New York Times reported Trump is weighing new Iran strikes; Houthis said they hit four Saudi sites."
+    },
+    {
+     "id": "brent",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "The IEA sees world oil demand falling 2.7 million barrels a day in 2026 and says rebuilding crude stocks drawn down during the Iran war could take until 2028, even with a 2027 surplus."
+    },
+    {
+     "id": "brent",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "The EIA said US crude stocks rose almost 5 million barrels last week, the biggest build since early August; Brent February settled 2.6% lower at $87.03 on 30 December."
+    },
+    {
+     "id": "wti",
+     "rule": "not verified: only CNBC (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Brent rose 6.1% to $89.46 and WTI 6.2% to $81.12 on 31 December after The New York Times reported Trump is weighing new Iran strikes; Houthis said they hit four Saudi sites."
+    },
+    {
+     "id": "wti",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Despite the late-year slide, Brent and WTI are on track for 2026 gains of about 43% and 34%, the biggest since 2021, driven by supply disruption from the US-Israeli war against Iran."
+    },
+    {
+     "id": "wti",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "The IEA sees world oil demand falling 2.7 million barrels a day in 2026 and says rebuilding crude stocks drawn down during the Iran war could take until 2028, even with a 2027 surplus."
+    },
+    {
+     "id": "wti",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "The EIA said US crude stocks rose almost 5 million barrels last week, the biggest build since early August; WTI February settled 3.3% lower at $76.36 on 30 December."
+    },
+    {
+     "id": "coffee",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Coffee was exempted from the 25% US tariff on most Brazilian goods from 22 July 2026; green beans had been cleared of US duties in 2025, and instant coffee was added to the exemptions."
+    },
+    {
+     "id": "ojuice",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: -8.4% is inside this market's usual range of about ±9.2% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "ojuice",
+     "rule": "procurement advice does not match the 3-month outlook (up)",
+     "action": "flagged",
+     "text": "Buy 4-6 weeks of cover now; wait for dips toward 2,550 before adding further."
+    },
+    {
+     "id": "diesel",
+     "rule": "not verified: only Quantum Commodity Intelligence, Newsquawk, FreightWaves (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Brent rose 6.1% to $89.46 and WTI 6.2% to $81.12 on 31 December after The New York Times reported Trump is weighing new Iran strikes; Houthis said they hit four Saudi sites."
+    },
+    {
+     "id": "diesel",
+     "rule": "sources are older than the move (over 40 days)",
+     "action": "moved to background",
+     "text": "The IEA said on 11 December it still expects a world oil surplus of about 2.5 million barrels a day in 2027, though smaller than it forecast earlier."
+    },
+    {
+     "id": "diesel",
+     "rule": "sources are older than the move (over 40 days)",
+     "action": "moved to background",
+     "text": "US distillate stocks rose 1.7 million barrels to 115 million in the week to 18 December, the EIA said, as refinery utilisation climbed to 98.2% and crude runs rose 313,000 barrels a day."
+    },
+    {
+     "id": "diesel",
+     "rule": "sources are older than the move (over 40 days)",
+     "action": "moved to background",
+     "text": "Crude kept falling: the EIA reported a near 5-million-barrel US crude build, the largest since early August, and WTI settled 3.3% lower at $76.36 on 30 December, about 7% down in December."
+    },
+    {
+     "id": "diesel",
+     "rule": "no news cause: part of a wider move in a closely linked market",
+     "action": "added",
+     "text": "Part of a wider move: Brent fell 4.8% over a month too; the two move together (correlation 0.71). Main verified driver: The EIA said US crude stocks rose almost 5 million barrels last week, the biggest build since early "
+    },
+    {
+     "id": "diesel",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Part of a wider move: Brent fell 4.8% over a month too; the two move together (correlation 0.71). Main verified driver: The EIA said US crude stocks rose almost 5 million barrels last week, the biggest build since early "
+    }
+   ]
+  },
+  {
    "at": "2026-12-31T21:26:52.345Z",
    "mode": "rules",
    "findings": [
@@ -5139,18 +5241,6 @@
      "rule": "summary replaced: no reliable cause for the move",
      "action": "updated",
      "text": "Up 5.4% over 3 months, rising from 1,323 to 1,395 NGN per USD"
-    }
-   ]
-  },
-  {
-   "at": "2026-12-27T14:51:29.997Z",
-   "mode": "rules+ai",
-   "findings": [
-    {
-     "id": "pet_fea",
-     "rule": "procurement advice does not match the 3-month outlook (up)",
-     "action": "flagged",
-     "text": "Delay large FOB bulk bookings until export premiums show clear signs of softening."
     }
    ]
   }
