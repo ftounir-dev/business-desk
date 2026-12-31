@@ -2579,6 +2579,36 @@ html.nrd-open{overflow:hidden}
 .rn-foot span:first-child::before{content:"";display:inline-block;width:8px;height:8px;background:#7a1f2b;margin-inline-end:6px;vertical-align:0}
 .rn-2c>div:first-child{padding-inline-end:4px}
 .rn-ot td:first-child b{font-family:Arial,Helvetica,sans-serif;font-size:.95em}
+.mkw{display:none}
+@media (min-width:1100px){
+  #mk>.mgroup:not(.dk-end){display:none!important}
+  .mkw{display:block;margin:6px 0 22px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+  .mkw-t{width:100%;border-collapse:collapse;font-size:.88rem}
+  .mkw-t thead th{position:sticky;top:0;z-index:2;background:var(--surface);text-align:start;font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line)}
+  .mkw-t th.n,.mkw-t td.n{text-align:end;font-variant-numeric:tabular-nums;font-family:var(--mono);white-space:nowrap}
+  .mkw-t tr.gh th{text-align:start;padding:14px 12px 6px;font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--sunk);border-bottom:1px solid var(--line)}
+  .mkw-t tr.gh th span{margin-inline-end:8px}
+  .mkw-t tbody tr[data-m]{cursor:pointer;transition:background .12s}
+  .mkw-t tbody tr[data-m]:hover{background:color-mix(in srgb,var(--text) 4%,transparent)}
+  .mkw-t tbody tr[data-m].on{background:color-mix(in srgb,#d9a441 14%,transparent);box-shadow:inset 3px 0 0 #d9a441}
+  .mkw-t td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+  .mkw-t td.nm b{display:block;font-weight:700}.mkw-t td.nm small{color:var(--muted);font-size:.74rem}
+  .mkw-t td.px{font-weight:700;font-size:.95rem}
+  .mkw-t td.pr{color:#d1603d}.mkw-t td.rl{color:#2f9e68}.mkw-t td.fl{color:var(--text)}.mkw-t td.mu{color:var(--muted)}
+  .mkw-t td.sp{width:132px}.mkw-t td.sp svg{display:block}
+  .mkw-t td.im span{display:inline-block;font-size:.7rem;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap}
+  .mkw-t td.im .pr{background:color-mix(in srgb,#d1603d 15%,transparent);color:#d1603d}.mkw-t td.im .rl{background:color-mix(in srgb,#2f9e68 15%,transparent);color:#2f9e68}
+  .mkw-t td.ar{color:var(--muted);font-size:1.2rem;width:20px}
+  /* the detail docks on the right, the table stays in view */
+  .mkv{left:auto!important;width:min(48vw,700px)}
+  .mkv-bg{display:none!important}
+  .mkv-p{border-inline-start:1px solid var(--line);box-shadow:-18px 0 40px -20px rgba(0,0,0,.35)}
+  html.mkv-lock{overflow:auto!important}html.mkv-lock body{overflow:auto!important}
+  html.mkv-lock #v-markets{padding-inline-end:min(48vw,700px)}
+  html.mkv-lock .mkw-t :is(td,th):is(:nth-child(4),:nth-child(6),:nth-child(7),:nth-child(8),:nth-child(9)){display:none}
+  html.mkv-lock .mkw-t tr.gh th{display:table-cell!important}
+  .mkw{overflow-x:auto}
+}
 </style>
 </head>
 <body>
@@ -3987,6 +4017,21 @@ function mkEditor(){
   draw();document.addEventListener("keydown",esc1);
   requestAnimationFrame(()=>{v.classList.add("on");document.documentElement.classList.add("mked-open");});
 }
+// Web (laptop/desktop): Markets as a dense watchlist table, one section per group, the detail docked on the right
+function mkWebTable(rows){
+  const L=(e,f,a)=>lang==="ar"?a:lang==="fr"?f:e;
+  const pc=(v,m)=>{if(!isFinite(v))return`<td class="n mu">—</td>`;const c=!m.cost||Math.abs(v)<.05?"fl":Math.sign(v)*m.cost>0?"pr":"rl";return`<td class="n ${c}">${v>0?"+":v<0?"−":""}${Math.abs(v).toFixed(Math.abs(v)>=10?1:2)}%</td>`;};
+  const sp=m=>{const S=(m.long&&m.long.length>5?m.long:(m.series||[])).filter(q=>isFinite(q[1])).slice(-66);if(S.length<4)return"";const ys=S.map(q=>q[1]),lo=Math.min(...ys),hi=Math.max(...ys),r=(hi-lo)||1,W=120,H=30;
+    const ch=ys[ys.length-1]/ys[0]-1,col=!m.cost||Math.abs(ch)<.002?"var(--muted)":Math.sign(ch)*m.cost>0?"#d1603d":"#2f9e68";
+    return`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><path d="${S.map((q,i)=>`${i?"L":"M"}${(i*W/(S.length-1)).toFixed(1)} ${(2+(hi-q[1])*(H-4)/r).toFixed(1)}`).join(" ")}" fill="none" stroke="${col}" stroke-width="1.6" stroke-linejoin="round"/></svg>`;};
+  const imp=m=>{const v=m.hist&&isFinite(m.hist.m1)?m.hist.m1:m.change_pct;if(!m.cost||!isFinite(v)||Math.abs(v)<.3)return`<td class="im"></td>`;const up=Math.sign(v)*m.cost>0;return`<td class="im"><span class="${up?"pr":"rl"}">${up?L("Cost ↑","Coût ↑","تكلفة ↑"):L("Cost ↓","Coût ↓","تكلفة ↓")}</span></td>`;};
+  const body=GROUPS.map(g=>{const list=mkSort(rows.filter(m=>(m.group||"commod")===g&&mkShown(m)));if(!list.length)return"";
+    return`<tbody><tr class="gh"><th colspan="10"><span>${MK_IC[g]||"•"}</span>${t("g_"+g)}</th></tr>${list.map(m=>{const k=m.key||m.id,h=m.hist||{},st=m.static;
+      return`<tr data-m="${esc(k)}" class="${open===k?"on":""}" tabindex="0"><td class="nm"><b>${esc(mkName(m))}</b><small>${esc(m.unit||"")}${m.period?" · "+esc(m.period):""}</small></td>
+        <td class="n px">${fmt(m.value,m.dp)}</td>${st?pc(m.mchg,m)+`<td class="n mu">—</td><td class="n mu">—</td><td class="n mu">—</td><td class="n mu">—</td>`:pc(m.change_pct,m)+pc(h.w1,m)+pc(h.m1,m)+pc(h.m3,m)+pc(h.y1,m)}
+        <td class="sp">${sp(m)}</td>${imp(m)}<td class="ar">›</td></tr>`;}).join("")}</tbody>`;}).join("");
+  return`<div class="mkw"><table class="mkw-t"><thead><tr><th>${L("Market","Marché","السوق")}</th><th class="n">${L("Last","Dernier","آخر")}</th><th class="n">${L("Day","Jour","يوم")}</th><th class="n">1W</th><th class="n">1M</th><th class="n">3M</th><th class="n">1Y</th><th>${L("3 months","3 mois","3 أشهر")}</th><th>${L("For us","Pour nous","بالنسبة لنا")}</th><th></th></tr></thead>${body}</table></div>`;
+}
 function renderMarkets(){
   const st=(B.static_rates||[]).map(r=>({...r,...((lang!=="en"&&r.i18n&&r.i18n[lang])||{}),key:"ref:"+r.id,dp:r.dp??2,cost:0,mchg:r.change_pct,change_pct:0,static:true}));
   const rows=[...B.markets,...st].map(m=>m.drivers?{...m,drivers:locD(m.drivers)}:m);
@@ -4004,6 +4049,7 @@ function renderMarkets(){
     $("#mk").insertAdjacentHTML("afterbegin",`<div class="mk-key mk-key-only"><button type="button" class="mk-edit" id="mk-edit">✎ ${lang==="fr"?"Modifier":lang==="ar"?"تعديل":"Edit"}</button></div>`);
     if(false)$("#mk").insertAdjacentHTML("afterbegin",`<div class="mk-jump" id="mk-jump">${G2.map(g=>{const l=rows.filter(m=>(m.group||"commod")===g&&!m.static&&isFinite(m.change_pct));const av=l.length?l.reduce((a,m)=>a+m.change_pct,0)/l.length:0;return`<button type="button" data-jump="${g}" class="${av>0.05?"up":av<-0.05?"dn":"fl"}"><span>${MK_IC[g]||"•"}</span>${t("g_"+g)}</button>`;}).join("")}</div>`); }
   $("#mk").insertAdjacentHTML("beforeend",quotesHTML());
+  { const ed=document.querySelector("#mk .mk-key"); if(ed) ed.insertAdjacentHTML("afterend",mkWebTable(rows)); }
   document.querySelectorAll("#mk [data-m]").forEach(b=>b.onclick=()=>{open=b.dataset.m;window.__mkDir=0;renderMarkets();});
   mkCols();
   // section shortcuts (stick just under the header)
