@@ -1,43 +1,35 @@
 {
- "at": "2026-12-30T23:03:07.740Z",
+ "at": "2026-12-31T23:26:29.255Z",
  "counts": {
   "high": 0,
   "medium": 3,
   "low": 0
  },
- "checks": "72 passed, 0 failed",
+ "checks": "76 passed, 0 failed",
  "reliability": {
+  "Update Business Desk": {
+   "runs": 85,
+   "failed": 1,
+   "fail_pct": 1.2,
+   "median_min": 18.4,
+   "max_min": 44.3,
+   "longest_gap_h": 7.9
+  },
   "pages build and deployment": {
-   "runs": 884,
+   "runs": 878,
    "failed": 0,
    "fail_pct": 0,
    "median_min": 0.8,
    "max_min": 5.9,
-   "longest_gap_h": 0.2
+   "longest_gap_h": 0.3
   },
   "Market prices (continuous)": {
    "runs": 37,
    "failed": 0,
    "fail_pct": 0,
-   "median_min": 345.4,
+   "median_min": 334.7,
    "max_min": 468.4,
-   "longest_gap_h": 5.9
-  },
-  "Update Business Desk": {
-   "runs": 76,
-   "failed": 2,
-   "fail_pct": 2.6,
-   "median_min": 16.7,
-   "max_min": 44.3,
-   "longest_gap_h": 8.6
-  },
-  "Video trial": {
-   "runs": 3,
-   "failed": 0,
-   "fail_pct": 0,
-   "median_min": 2.7,
-   "max_min": 2.7,
-   "longest_gap_h": 3.9
+   "longest_gap_h": 5.8
   }
  },
  "findings": [
@@ -50,13 +42,13 @@
   {
    "sev": "medium",
    "area": "reliability",
-   "what": "Update Business Desk: 2 failed run(s) this week",
+   "what": "Update Business Desk: 1 failed run(s) this week",
    "fix": "read the failed runs' logs"
   },
   {
    "sev": "medium",
    "area": "reliability",
-   "what": "Update Business Desk: a 8.6 h gap without runs",
+   "what": "Update Business Desk: a 7.9 h gap without runs",
    "fix": "check the schedule and the on-time kick task"
   }
  ]
