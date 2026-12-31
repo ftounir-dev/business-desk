@@ -2903,6 +2903,12 @@ html.nrd-open{overflow:hidden}
   #sixty .nd-all{display:block;width:100%;margin:10px 0 0;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:none;color:var(--text);font:inherit;font-size:.88rem;font-weight:700;cursor:pointer}
   #sixty .nd-all:active{background:var(--sunk)}
 }
+
+.nd-new{display:none}
+@media (max-width:1099px){
+  #sixty .nd-new{display:inline-block;width:9px;height:9px;border-radius:50%;background:#3b82f6;box-shadow:0 0 0 3px color-mix(in srgb,#3b82f6 25%,transparent);vertical-align:.12em;margin-inline-end:8px}
+}
+@media (min-width:1100px){#sixty .nd-new{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3b82f6;margin-inline-end:6px;vertical-align:middle}}
 </style>
 </head>
 <body>
@@ -3196,14 +3202,20 @@ function renderSixty(){
   const seenT=new Set(),seenU=new Set(),moreU=more.filter(h=>{const k=tl((h.t&&h.t.en)||h.title);if(seenT.has(k)||(h.url&&seenU.has(h.url)))return false;seenT.add(k);if(h.url)seenU.add(h.url);return true;});   // one story, one place   // the same headline once
   const agoS=d=>{const h=Math.round((Date.now()-new Date(d))/36e5);return h<1?L("now","maintenant","الآن"):h<24?`${h} h`:`${Math.round(h/24)} ${L("d","j","ي")}`;};
   const nhl=t=>esc(t).replace(/([+−\-–]?\$?\d(?:[\d,.\u202f]*\d)?(?:\s?%|\s?(?:USD|EUR|XAF|FCFA)\b|\s(?:million|billion|bn|milliards?|millions?)\b)?)/g,'<b>$1</b>');
+  const SST=new Set("about after again against also amid been before being between both could data does down during each even every from have here into just last like made make many more most much news next only other over said says some still such than that their them then there these they this those through today under until very week were what when where which while will with would year years your dans pour avec sont plus leur cette entre selon depuis aussi tout tous mais nous vous elle ils elles être sous après avant comme jour fait".split(" "));
+  const stm=t=>new Set((String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").match(/[a-z]{4,}|\d{3,}/g)||[]).filter(w=>!SST.has(w)).map(w=>w.slice(0,5)));
+  const fits=(txt,...ts)=>{const a=stm(txt);if(!a.size)return false;return ts.some(t=>{const k=stm(t);for(const w of k)if(a.has(w))return true;return false;});};
+  const BYL=/^\s*(by [^()]{2,60}?\s+)?([A-Z][a-z]{2,8}\.? \d{1,2}(, \d{4})?\s*)?\((Reuters|AP|AFP|Bloomberg)\)\s*[-–—]\s*/i;
+  const isNew=d=>VISIT&&VISIT.prev&&d&&new Date(d).getTime()>VISIT.prev;
+  const newDot=d=>isNew(d)?`<i class="nd-new" role="img" aria-label="${L("New","Nouveau","جديد")}"></i>`:"";
   const ndAll=(n,cap)=>n>cap?`<button type="button" class="nd-all" aria-expanded="false" data-n="${n-cap}">${L("See all","Tout voir","عرض الكل")} (${n})</button>`:"";
-  const bcard=({x,k})=>{const c=catOf(x),g=geoOf(x,c),mp=coverOf(g),img=x.img?esc(x.img):"",nt=x.url&&(B.news||[]).find(h=>h.url===x.url),bt=(nt&&nt.t&&nt.t[lang])||x.title,btr=nt&&nt.lang&&nt.lang!==lang&&bt!==x.title,nd=nt&&nt.d&&nt.d[lang],gs=btr?(nd&&tl(nd)!==tl(bt)?String(nd).slice(0,220):""):gist(x);
+  const bcard=({x,k})=>{const c=catOf(x),g=geoOf(x,c),mp=coverOf(g),img=x.img?esc(x.img):"",nt=x.url&&(B.news||[]).find(h=>h.url===x.url),bt=(nt&&nt.t&&nt.t[lang])||x.title,btr=nt&&nt.lang&&nt.lang!==lang&&bt!==x.title,nd=nt&&nt.d&&nt.d[lang],gs0=btr?(nd&&tl(nd)!==tl(bt)?String(nd).slice(0,220):""):gist(x),gs=gs0&&fits(gs0,bt,x.title,nt&&nt.title)?gs0.replace(BYL,""):"";
     return `<article class="nb${isR(x)?" rd":""}" style="--cc:${catColor(c)}"><button type="button" class="nb-b" data-tc="${k}">
       <span class="nb-im${img?"":" map"}"><img src="${img||mp}" alt="" decoding="async" loading="${k<4?"eager":"lazy"}" data-map="${img?mp:""}" onerror="if(this.dataset.map){this.src=this.dataset.map;this.dataset.map='';this.parentElement.classList.add('map')}">${img?"":`<em>${esc(geoName(g))}</em>`}${k===0?`<b class="nb-top">${L("Top story","À la une","الأبرز")}</b>`:hot(x)?`<b class="nb-hot">${L("High impact","Fort impact","تأثير كبير")}</b>`:""}</span>
-      <span class="nb-tx">${k===0?`<b class="nd-tag top">${L("Top story","À la une","الأبرز")}</b>`:hot(x)?`<b class="nd-tag hot">${L("High impact","Fort impact","تأثير كبير")}</b>`:""}${meta(x,false).replace(/<\/span>$/,btr?` <i class="nd-lg">${esc(String(nt.lang).toUpperCase())}</i></span>`:"</span>")}<strong>${esc(bt)}</strong>${gs&&gs!==bt&&gs!==x.title?`<small>${nhl(gs)}</small>`:""}</span></button></article>`;};
-  const hcard=(h,ix)=>{const c=moreOf(h),g=geoOf(h,c),mp=coverOf(g),img=h.img?esc(h.img):"",ttl=(h.t&&h.t[lang])||h.title,tr=h.lang&&h.lang!==lang&&ttl!==h.title,ds=(h.d&&(h.d[lang]||h.d.en))||h.desc||"",dsc=ds&&tl(ds)!==tl(ttl)?String(ds).replace(/\s+/g," ").slice(0,220):"";
+      <span class="nb-tx">${k===0?`<b class="nd-tag top">${L("Top story","À la une","الأبرز")}</b>`:hot(x)?`<b class="nd-tag hot">${L("High impact","Fort impact","تأثير كبير")}</b>`:""}${meta(x,false).replace(/<\/span>$/,btr?` <i class="nd-lg">${esc(String(nt.lang).toUpperCase())}</i></span>`:"</span>")}<strong>${newDot(x.date)}${esc(bt)}</strong>${gs&&gs!==bt&&gs!==x.title?`<small>${nhl(gs)}</small>`:""}</span></button></article>`;};
+  const hcard=(h,ix)=>{const c=moreOf(h),g=geoOf(h,c),mp=coverOf(g),img=h.img?esc(h.img):"",ttl=(h.t&&h.t[lang])||h.title,tr=h.lang&&h.lang!==lang&&ttl!==h.title,ds=(h.d&&(h.d[lang]||h.d.en))||h.desc||"",dsc=ds&&tl(ds)!==tl(ttl)&&fits(ds,ttl,h.title)?String(ds).replace(BYL,"").replace(/\s+/g," ").slice(0,220):"";
     return `<a class="nh" href="${esc(h.url)}" target="_blank" rel="noopener" style="--cc:${catColor(c)}"><span class="nh-im${img?"":" map"}"><img src="${img||mp}" alt="" decoding="async" loading="${ix<4?"eager":"lazy"}" data-map="${img?mp:""}" onerror="if(this.dataset.map){this.src=this.dataset.map;this.dataset.map='';this.parentElement.classList.add('map')}"></span>
-      <span class="nh-tx"><span class="nh-k">${esc(h.source||"")} · ${agoS(h.date)}${tr?` <i class="nd-lg">${esc(String(h.lang).toUpperCase())}</i>`:""} ${vb(h)}</span><b>${esc(ttl)}</b>${dsc?`<small class="nh-d">${nhl(dsc)}</small>`:""}</span></a>`;};
+      <span class="nh-tx"><span class="nh-k">${esc(h.source||"")} · ${agoS(h.date)}${tr?` <i class="nd-lg">${esc(String(h.lang).toUpperCase())}</i>`:""} ${vb(h)}</span><b>${newDot(h.date)}${esc(ttl)}</b>${dsc?`<small class="nh-d">${nhl(dsc)}</small>`:""}</span></a>`;};
   if(tcFilter==="all"){
     if(list.length)html+=`<section class="nd-sec nd-brief" style="--cc:#d9a441"><div class="nd-hd"><h4><span>⭐</span>${L("Today's briefing","Le briefing du jour","موجز اليوم")}<em>${list.length}</em></h4>${list.length>1?dkNav():""}</div><div class="nd-row" tabindex="0">${list.map(bcard).join("")}</div>${ndAll(list.length,5)}</section>`;
     const secs=cats.map(c=>[c,moreU.filter(h=>moreOf(h)===c).sort((a,b)=>c==="congo"?adiac(b)-adiac(a):0).slice(0,15)]).filter(([,l])=>l.length);

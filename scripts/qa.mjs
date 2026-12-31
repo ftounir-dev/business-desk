@@ -4,7 +4,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { TOP_WORTHY, PERSONAL_TRADES, JUNK_SOURCES, JUNK, FLUFF } from "./rules.mjs";
+import { TOP_WORTHY, PERSONAL_TRADES, JUNK_SOURCES, JUNK, FLUFF, summaryFits, sectionOk } from "./rules.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const FILE = path.join(ROOT, "data", "brief.json");
@@ -75,7 +75,7 @@ for (const m of M) { const d = m.drivers; if (!d) continue;
 }
 
 // ---- 5. News: relevance, junk, age, duplicates; the top five follow his order of interests ----
-const bad = h => JUNK.test(h.title || "") || PERSONAL_TRADES.test(h.title || "") || JUNK_SOURCES.test(String(h.source || "").trim()) || FLUFF.test(h.title || "");
+const bad = h => (h.cat === "cfo" && !sectionOk("cfo", h.title || "", "")) || JUNK.test(h.title || "") || PERSONAL_TRADES.test(h.title || "") || JUNK_SOURCES.test(String(h.source || "").trim()) || FLUFF.test(h.title || "");
 const N0 = (B.news || []).length;
 B.news = (B.news || []).filter(h => { if (bad(h)) { note("news", `junk: «${(h.title || "").slice(0, 70)}» (${h.source})`, "removed"); return false; }
   if (h.date && days(h.date) > 4 && h.cat !== "official") { note("news", `old: «${(h.title || "").slice(0, 70)}» from ${String(h.date).slice(0, 10)}`, "removed"); return false; } return true; });
@@ -93,6 +93,38 @@ if (B.summary && Array.isArray(B.summary.en)) {
     if (!add.length) { note("briefing", `only ${have} ${name} story in the top five, and no fresh one about the economy or the state to add`); continue; }
     for (const h of add) { for (const lg of Object.keys(B.summary)) if (Array.isArray(B.summary[lg])) B.summary[lg].splice(Math.min(at, B.summary[lg].length), 0, mk(h, lg));
       note("briefing", `the top five lacked ${name} news`, `added «${((h.t && h.t.en) || h.title).slice(0, 70)}»`); } } }
+
+// wire bylines are not part of a summary ("By Ann Saphir Dec 31 (Reuters) - ")
+{ const BY = /^\s*(by [^()]{2,60}?\s+)?([A-Z][a-z]{2,8}\.? \d{1,2}(, \d{4})?\s*)?\((Reuters|AP|AFP|Bloomberg)\)\s*[-–—]\s*/i;
+  const cl = v => typeof v === "string" ? v.replace(BY, "").replace(/^\w/, c => c.toUpperCase()) : v;
+  for (const h of B.news || []) { if (h.d) for (const k in h.d) h.d[k] = cl(h.d[k]); if (h.desc) h.desc = cl(h.desc); }
+  if (B.summary) for (const lg in B.summary) if (Array.isArray(B.summary[lg])) B.summary[lg].forEach(x => { if (x.detail) x.detail = cl(x.detail); }); }
+// a summary line must be about its own headline (else it is dropped: no line is better than a wrong one)
+for (const h of B.news || []) { const T = [h.title, h.t && h.t.en, h.t && h.t.fr];
+  if (h.d && Object.values(h.d).some(v => v) && !Object.values(h.d).some(v => v && summaryFits(v, ...T))) { note("news", `summary does not match its headline: «${String(h.title).slice(0, 60)}»`, "summary removed"); delete h.d; }
+  if (h.desc && !summaryFits(h.desc, ...T)) { if (!h.d) note("news", `summary does not match its headline: «${String(h.title).slice(0, 60)}»`, "summary removed"); delete h.desc; } }
+if (B.summary && Array.isArray(B.summary.en)) B.summary.en.forEach((x, i) => {
+  const n = (B.news || []).find(h => h.url === x.url), T = [x.title, n && n.title, n && n.t && n.t.en, n && n.t && n.t.fr];
+  if (x.detail && !summaryFits(x.detail, ...T)) { note("briefing", `summary does not match its headline: «${String(x.title).slice(0, 60)}»`, "summary removed");
+    for (const lg of Object.keys(B.summary)) { const y = Array.isArray(B.summary[lg]) && B.summary[lg].find(z => z.url === x.url); if (y) y.detail = ""; } } });
+
+// the briefing is ranked by impact on prices, costs, financing and rules (not by how official the source is), keeping the Congo and Lebanon picks in the top five
+if (B.summary && Array.isArray(B.summary.en) && B.summary.en.length > 1) {
+  const MOVE = /\b(oil|brent|crude|opec|gas|lng|gold|copper|cocoa|sugar|wheat|palm|prices?|prix|inflation|currenc\w*|devises?|dollar|euro|franc|xaf|fcfa|exchange rate|taux|interest rates?|rates? (cuts?|hikes?|rises?)|fed|federal reserve|central banks?|treasur\w*|ecb|bce|beac|cobac|bvmac|bonds?|obligat\w*|eurobond\w*|debt|dette|imf|fmi|world bank|budget|tax\w*|impôts?|tva|vat|tariffs?|customs|douanes?|subsid\w*|fuel|carburant|strikes?|grèves?|sanctions?|war|guerre|attacks?|blockade|shortages?|pénurie|supply|exports?|imports?|bank\w*|banque\w*|credit|crédit|liquidit\w*|recession|growth|croissance|gdp|pib|markets?|marchés?|stocks?|yields?)\b/gi;
+  const SOFT = /\b(greetings?|vœux|voeux|message (of|to) (the )?nation|organi[sz]ing (the )?ministry|portant organisation|condolences?|congratulat\w*|anniversar\w*|celebrat\w*|festivit\w*|awards?|toys?|jouets?|appoint\w*|nomm\w*|ceremony|cérémonie)\b/i;
+  const score = x => { const t = `${x.title} ${x.detail || ""}`; const hits = new Set((t.match(MOVE) || []).map(w => w.toLowerCase())).size;
+    return Math.min(hits, 4) * 2 + (x.level === "high" ? 2 : 0) + (TOP_WORTHY.test(t) ? 1 : 0) - (SOFT.test(x.title) ? 4 : 0) - (x.date && days(x.date) > 1 ? 1 : 0); };
+  for (const lg of Object.keys(B.summary)) if (Array.isArray(B.summary[lg])) B.summary[lg].forEach(x => { const e = B.summary.en.find(z => z.url === x.url) || x; if (SOFT.test(e.title)) { if (x.level === "high") x.level = "med"; if (+x.score >= 5) x.score = 3; } });   // a ceremony is not "high impact"
+  const before = B.summary.en.map(x => x.url).join("|");
+  let order = B.summary.en.map((x, i) => ({ x, i, s: score(x) })).sort((a, b) => b.s - a.s || a.i - b.i).map(o => o.x);
+  { const req = [];   // the picks for his order of interests stay in the top five
+    for (const [cats, n] of [[["congo", "official"], 2], [["lebanon"], 1]]) req.push(...order.filter(x => cats.includes(x.cat)).slice(0, n));
+    const top = [...req, ...order.filter(x => !req.includes(x))].slice(0, 5); top.sort((a, b) => order.indexOf(a) - order.indexOf(b));
+    order = [...top, ...order.filter(x => !top.includes(x))]; }
+  const pos = new Map(order.map((x, i) => [x.url, i]));
+  if (order.map(x => x.url).join("|") !== before) { for (const lg of Object.keys(B.summary)) if (Array.isArray(B.summary[lg])) B.summary[lg].sort((a, b) => (pos.get(a.url) ?? 99) - (pos.get(b.url) ?? 99));
+    for (const lg of Object.keys(B.summary)) if (Array.isArray(B.summary[lg])) B.summary[lg].forEach((x, i) => { x.level = i === 0 ? "high" : x.level; });
+    note("briefing", "briefing order was not by impact", `top story now «${String(order[0].title).slice(0, 60)}»`); } }
 
 // ---- report ----
 const report = { at: new Date().toISOString(), checked: { markets: M.length, news: N0, briefing: (B.summary && B.summary.en || []).length }, found: found.length, fixed: fixed.length, issues: found.slice(0, 200), corrections: fixed.slice(0, 200) };
