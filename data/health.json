@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T09:55:38.290Z",
+ "at": "2027-01-01T10:46:32.888Z",
  "ok": false,
  "counts": {
   "high": 5,
@@ -27,15 +27,6 @@
   },
   {
    "sev": "high",
-   "where": "news:africa",
-   "what": "only 0 stories in the last 48 h",
-   "fix": "widen the section's queries in config.json",
-   "level": "high",
-   "key": "news:africa",
-   "text": "only 0 stories in the last 48 h"
-  },
-  {
-   "sev": "high",
    "where": "news:accounting",
    "what": "only 0 stories in the last 192 h",
    "fix": "widen the section's queries in config.json",
@@ -45,21 +36,30 @@
   },
   {
    "sev": "high",
+   "where": "edition",
+   "what": "edition has 4 stories",
+   "fix": "update.mjs summary",
+   "level": "high",
+   "key": "edition",
+   "text": "edition has 4 stories"
+  },
+  {
+   "sev": "high",
    "where": "arabic:edition",
-   "what": "8 of 8 edition stories have no Arabic text",
+   "what": "3 of 4 edition stories have no Arabic text",
    "fix": "i18n.mjs translation pass",
    "level": "high",
    "key": "arabic:edition",
-   "text": "8 of 8 edition stories have no Arabic text"
+   "text": "3 of 4 edition stories have no Arabic text"
   },
   {
    "sev": "medium",
    "where": "edition",
-   "what": "ar edition has 0 stories vs 8 in English",
+   "what": "ar edition has 1 stories vs 4 in English",
    "fix": "translation pass",
    "level": "medium",
    "key": "edition",
-   "text": "ar edition has 0 stories vs 8 in English"
+   "text": "ar edition has 1 stories vs 4 in English"
   },
   {
    "sev": "low",
