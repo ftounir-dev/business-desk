@@ -1,12 +1,21 @@
 {
- "at": "2027-01-01T06:52:17.367Z",
- "ok": true,
+ "at": "2027-01-01T07:09:24.643Z",
+ "ok": false,
  "counts": {
-  "high": 0,
-  "medium": 5,
+  "high": 1,
+  "medium": 4,
   "low": 2
  },
  "issues": [
+  {
+   "sev": "high",
+   "where": "arabic:edition",
+   "what": "3 of 5 edition stories have no Arabic text",
+   "fix": "i18n.mjs translation pass",
+   "level": "high",
+   "key": "arabic:edition",
+   "text": "3 of 5 edition stories have no Arabic text"
+  },
   {
    "sev": "medium",
    "where": "news:markets",
@@ -28,29 +37,20 @@
   {
    "sev": "medium",
    "where": "edition",
-   "what": "fr edition has 3 stories vs 5 in English",
+   "what": "fr edition has 4 stories vs 5 in English",
    "fix": "translation pass",
    "level": "medium",
    "key": "edition",
-   "text": "fr edition has 3 stories vs 5 in English"
+   "text": "fr edition has 4 stories vs 5 in English"
   },
   {
    "sev": "medium",
    "where": "edition",
-   "what": "ar edition has 3 stories vs 5 in English",
+   "what": "ar edition has 2 stories vs 5 in English",
    "fix": "translation pass",
    "level": "medium",
    "key": "edition",
-   "text": "ar edition has 3 stories vs 5 in English"
-  },
-  {
-   "sev": "medium",
-   "where": "arabic:edition",
-   "what": "2 of 5 edition stories have no Arabic text",
-   "fix": "i18n.mjs translation pass",
-   "level": "medium",
-   "key": "arabic:edition",
-   "text": "2 of 5 edition stories have no Arabic text"
+   "text": "ar edition has 2 stories vs 5 in English"
   },
   {
    "sev": "low",

@@ -1,6 +1,42 @@
 {
  "runs": [
   {
+   "at": "2027-01-01T07:09:20.386Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "pet_cn",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.7% and MEG futures +1.9% in China, adding about 320 RMB to the raw-material cost of a tonne of PET (+4.8%)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent rose $6.01, or 7.1%, to $90.33 and WTI 5.9% to $80.87 on 31 December after Trump's security officials met on next steps in the Iran war, Reuters reported; Iran said it was ready for all-out war."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.7% and MEG futures +1.9% in China, adding about 320 RMB to the raw-material cost of a tonne of PET (+4.8%)."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned for now; US crude stocks rose 828,000 barrels and the dollar held near a 21-month high."
+    },
+    {
+     "id": "ojuice",
+     "rule": "procurement advice does not match the 3-month outlook (up)",
+     "action": "flagged",
+     "text": "Buy 4-6 weeks of cover now; wait for dips toward 2,550 before adding further."
+    }
+   ]
+  },
+  {
    "at": "2027-01-01T06:52:12.611Z",
    "mode": "rules",
    "findings": [
@@ -4557,120 +4593,6 @@
      "rule": "summary rewritten from the audited main cause",
      "action": "updated",
      "text": "Bunge plans to exit sugar trading after a prolonged market slump."
-    }
-   ]
-  },
-  {
-   "at": "2026-12-28T13:53:01.623Z",
-   "mode": "rules",
-   "findings": [
-    {
-     "id": "sunoil",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Verified price data shows the sunflower-to-palm oil gap narrowed from +456 USD/t to +255 USD/t over the last month, eroding sunflower oil's premium appeal."
-    },
-    {
-     "id": "sunoil",
-     "rule": "correlation explanation rested on an unverified source",
-     "action": "replaced by the computed figures",
-     "text": "Over 90 days it moves largely independently of Palm oil (0.18), largely independently of Soybean oil (-0.1), largely independently of Brent (0.07)."
-    },
-    {
-     "id": "sunoil",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "More sunflower oil is available: Argentine stocks rose about 25% to ~150,000 t with a bigger 2026/27 crop forecast (7.8 Mt), and Ukrainian exports kept recovering (430,000 t in November)."
-    },
-    {
-     "id": "cocoa",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Chocolate makers like Barry Callebaut report profit pressures from pricey cocoa, while broader markets balance West African weather risks against larger global supplies."
-    },
-    {
-     "id": "pet_cn",
-     "rule": "feedstock cost change measured from PTA and MEG futures",
-     "action": "added as price data",
-     "text": "Feedstock costs rose over the week: PTA futures +0.2% and MEG futures +2.8% in China, adding about 55 RMB to the raw-material cost of a tonne of PET (+0.8%)."
-    },
-    {
-     "id": "pet_cn",
-     "rule": "causes pulling against the fall outweighed those behind it",
-     "action": "re-weighted 60/40",
-     "text": "Down 1.2% in a week, from about 1,033 to 1,021 USD/t"
-    },
-    {
-     "id": "pet_cn",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned, and US crude stocks unexpectedly rose 828,000 barrels; Zhengzhou PET futures then fell 1.77% on 24 December."
-    },
-    {
-     "id": "pet_fea",
-     "rule": "feedstock cost change measured from PTA and MEG futures",
-     "action": "added as price data",
-     "text": "Feedstock costs rose over the week: PTA futures +0.2% and MEG futures +2.8% in China, adding about 55 RMB to the raw-material cost of a tonne of PET (+0.8%)."
-    },
-    {
-     "id": "pet_fea",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Oil dropped about 7% in the week to 11 December and hit a four-month low on 15 December as forecasts of a 2027 supply surplus and weaker demand outweighed shipping threats."
-    },
-    {
-     "id": "pta_cn",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A normal fluctuation: -0.1% is inside this market's usual range of about ±3.1% over this period, so no specific event is needed to explain it."
-    },
-    {
-     "id": "px_cn",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A small move (+0.9%): no market-moving news was reported for this period."
-    },
-    {
-     "id": "sugar",
-     "rule": "not verified: only Nasdaq (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "India extended duty-free raw sugar imports, partially offsetting broader downward price pressures."
-    },
-    {
-     "id": "sugar",
-     "rule": "not verified: only Nasdaq (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Sugar prices settled lower as thin holiday trading reduced market liquidity and buyer participation."
-    },
-    {
-     "id": "sugar",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Bunge planned to exit sugar trading after a prolonged market slump, signaling reduced speculative backing."
-    },
-    {
-     "id": "maize",
-     "rule": "not verified: only Farm Progress (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "An extension of the U.S.-China trade truce caused U.S. corn sales to surge, providing a floor under prices."
-    },
-    {
-     "id": "maize",
-     "rule": "not verified: only CMB News (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Global demand for maize slipped, reducing export competition and sending futures lower."
-    },
-    {
-     "id": "maize",
-     "rule": "no news cause: part of a wider move in a closely linked market",
-     "action": "added",
-     "text": "Part of a wider move: Wheat (CBOT) fell 21.1% over 3 months too; the two move together (correlation 0.66). Main verified driver: Plentiful global supply and a strong dollar pushed Chicago wheat back toward a 10-month low"
-    },
-    {
-     "id": "maize",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Part of a wider move: Wheat (CBOT) fell 21.1% over 3 months too; the two move together (correlation 0.66). Main verified driver: Plentiful global supply and a strong dollar pushed Chicago wheat back toward a 10-month low"
     }
    ]
   }
