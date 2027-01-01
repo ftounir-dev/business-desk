@@ -1,6 +1,66 @@
 {
  "runs": [
   {
+   "at": "2027-01-01T21:28:03.571Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "pet_cn",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.9% and MEG futures +2.1% in China, adding about 333 RMB to the raw-material cost of a tonne of PET (+5.0%)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent rose $6.01, or 7.1%, to $90.33 and WTI 5.9% to $80.87 on 31 December after Trump's security officials met on next steps in the Iran war, Reuters reported; Iran said it was ready for all-out war."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.9% and MEG futures +2.1% in China, adding about 333 RMB to the raw-material cost of a tonne of PET (+5.0%)."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned for now; US crude stocks rose 828,000 barrels and the dollar held near a 21-month high."
+    },
+    {
+     "id": "coffee",
+     "rule": "sources are older than the move (over 14 days)",
+     "action": "moved to background",
+     "text": "Supply outlooks in Vietnam and Brazil improved, easing production concerns."
+    },
+    {
+     "id": "coffee",
+     "rule": "not verified: only Nasdaq (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Ample inventories reassured the market, reducing scarcity fears."
+    },
+    {
+     "id": "coffee",
+     "rule": "no cause confirmed by reliable sources",
+     "action": "flagged",
+     "text": "Down 4.6% over the past week, from about 6,517 to 6,217 USD/t"
+    },
+    {
+     "id": "coffee",
+     "rule": "summary replaced: no reliable cause for the move",
+     "action": "updated",
+     "text": "Down 4.6% over the past week, from about 6,517 to 6,217 USD/t"
+    },
+    {
+     "id": "gbpusd",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "The UK introduced new stablecoin regulations, establishing clearer rules for issuers in the digital asset market."
+    }
+   ]
+  },
+  {
    "at": "2027-01-01T20:54:48.486Z",
    "mode": "rules",
    "findings": [
@@ -3663,66 +3723,6 @@
      "rule": "summary rewritten from the audited main cause",
      "action": "updated",
      "text": "Chinese buying and steady feed demand from Tunisia supported Chicago corn futures, offsetting outside currency pressures."
-    }
-   ]
-  },
-  {
-   "at": "2026-12-30T07:21:03.161Z",
-   "mode": "rules",
-   "findings": [
-    {
-     "id": "wti",
-     "rule": "correlation explanation rested on an unverified source",
-     "action": "replaced by the computed figures",
-     "text": "Over 90 days it moves closely with Brent (0.86)."
-    },
-    {
-     "id": "wti",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Middle East producers kept shipping crude even as tankers were hit near Hormuz, and Gulf exports rose in late November; WTI lost just shy of 21% in November after peaking above $110 in October."
-    },
-    {
-     "id": "cocoa",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Ivory Coast's trade body entered a dispute with the cocoa regulator, while debates continue over the impact of European green regulations on African farmers."
-    },
-    {
-     "id": "pet_cn",
-     "rule": "feedstock cost change measured from PTA and MEG futures",
-     "action": "added as price data",
-     "text": "Feedstock costs fell over the week: PTA futures -1.0% and MEG futures -0.3% in China, taking about 56 RMB to the raw-material cost of a tonne of PET (-0.8%)."
-    },
-    {
-     "id": "pet_cn",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Brent dropped 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned and US crude stocks rose; Zhengzhou PET futures then dropped 1.77% to 7,750 yuan/t on 24 December."
-    },
-    {
-     "id": "pet_fea",
-     "rule": "feedstock cost change measured from PTA and MEG futures",
-     "action": "added as price data",
-     "text": "Feedstock costs fell over the week: PTA futures -1.0% and MEG futures -0.3% in China, taking about 56 RMB to the raw-material cost of a tonne of PET (-0.8%)."
-    },
-    {
-     "id": "pet_fea",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Crude fell more than 3% on 23 December after Trump ruled out immediate action on Iran; on 24 December Zhengzhou PET futures fell 1.75% to 7,752 yuan/t and PTA 1.92%."
-    },
-    {
-     "id": "coffee",
-     "rule": "not verified: only Nasdaq (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Coffee prices were boosted by index fund rebalancing and heavy speculative buying."
-    },
-    {
-     "id": "coffee",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A normal fluctuation: +0.7% is inside this market's usual range of about ±9.2% over this period, so no specific event is needed to explain it."
     }
    ]
   }

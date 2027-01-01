@@ -1,9 +1,9 @@
 {
- "at": "2027-01-01T20:55:18.358Z",
+ "at": "2027-01-01T21:29:52.298Z",
  "ok": false,
  "counts": {
   "high": 2,
-  "medium": 5,
+  "medium": 6,
   "low": 2
  },
  "issues": [
@@ -19,11 +19,11 @@
   {
    "sev": "high",
    "where": "arabic:edition",
-   "what": "3 of 5 edition stories have no Arabic text",
+   "what": "4 of 5 edition stories have no Arabic text",
    "fix": "i18n.mjs translation pass",
    "level": "high",
    "key": "arabic:edition",
-   "text": "3 of 5 edition stories have no Arabic text"
+   "text": "4 of 5 edition stories have no Arabic text"
   },
   {
    "sev": "medium",
@@ -32,6 +32,15 @@
    "fix": "widen the section's queries in config.json",
    "level": "medium",
    "key": "news:industry",
+   "text": "only 2 stories in the last 48 h"
+  },
+  {
+   "sev": "medium",
+   "where": "news:congo",
+   "what": "only 2 stories in the last 48 h",
+   "fix": "widen the section's queries in config.json",
+   "level": "medium",
+   "key": "news:congo",
    "text": "only 2 stories in the last 48 h"
   },
   {
@@ -64,11 +73,11 @@
   {
    "sev": "medium",
    "where": "edition",
-   "what": "ar edition has 2 stories vs 5 in English",
+   "what": "ar edition has 1 stories vs 5 in English",
    "fix": "translation pass",
    "level": "medium",
    "key": "edition",
-   "text": "ar edition has 2 stories vs 5 in English"
+   "text": "ar edition has 1 stories vs 5 in English"
   },
   {
    "sev": "low",
