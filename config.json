@@ -601,6 +601,21 @@
           "q": "(site:lemonde.fr OR site:rfi.fr OR site:agenceecofin.com) \"Afrique centrale\" OR CEMAC économie OR investissement 2027",
           "hl": "fr",
           "gl": "CM"
+        },
+        {
+          "q": "(site:reuters.com OR site:bloomberg.com) Nigeria OR Ghana OR Kenya OR Egypt OR Zambia naira OR cedi OR shilling OR Eurobond",
+          "hl": "en",
+          "gl": "NG"
+        },
+        {
+          "q": "(site:agenceecofin.com OR site:financialafrik.com OR site:jeuneafrique.com) BEAC OR CEMAC OR COBAC OR \"marché des titres publics\"",
+          "hl": "fr",
+          "gl": "CM"
+        },
+        {
+          "q": "(site:theafricareport.com OR site:african.business OR site:allafrica.com) Africa economy OR trade OR mining OR oil",
+          "hl": "en",
+          "gl": "ZA"
         }
       ],
       "label_ar": "أفريقيا وسيماك",
@@ -1312,6 +1327,21 @@
         },
         {
           "q": "(site:jeuneafrique.com OR site:agenceecofin.com OR site:lesafriques.com) OHADA OR \"normes IFRS\" OR audit OR \"expertise comptable\"",
+          "hl": "fr",
+          "gl": "FR"
+        },
+        {
+          "q": "(site:ft.com OR site:reuters.com OR site:wsj.com) auditors OR \"audit firm\" OR PCAOB OR \"Financial Reporting Council\" OR IFRS",
+          "hl": "en",
+          "gl": "GB"
+        },
+        {
+          "q": "(site:cfo.com OR site:accountancyage.com OR site:economia.icaew.com) accounting OR audit OR IFRS OR \"financial reporting\"",
+          "hl": "en",
+          "gl": "US"
+        },
+        {
+          "q": "(site:lesechos.fr OR site:agefi.fr OR site:optionfinance.fr) audit OR \"commissaires aux comptes\" OR CSRD OR \"normes comptables\"",
           "hl": "fr",
           "gl": "FR"
         }
