@@ -628,6 +628,49 @@
       ]
     },
     {
+      "cat": "industry",
+      "label_en": "FMCG & beverages",
+      "label_fr": "Agroalimentaire & boissons",
+      "label_ar": "الأغذية والمشروبات",
+      "max_age_days": 4,
+      "queries": [
+        {
+          "q": "(Castel OR Heineken OR Diageo OR \"Coca-Cola\" OR Brasco OR SABC OR \"Brasseries du Congo\" OR Nestlé OR Unilever OR Olam) Afrique OR Africa",
+          "hl": "fr",
+          "gl": "CM"
+        },
+        {
+          "q": "brasserie OR boissons OR \"eau minérale\" OR jus OR sucrerie OR huilerie OR agroalimentaire (Congo OR Cameroun OR Gabon OR CEMAC OR \"Afrique centrale\")",
+          "hl": "fr",
+          "gl": "CM"
+        },
+        {
+          "q": "(site:agenceecofin.com OR site:foodbusinessafrica.com OR site:just-drinks.com OR site:beveragedaily.com) Africa OR Afrique beverage OR drinks OR food OR packaging",
+          "hl": "en",
+          "gl": "US"
+        },
+        {
+          "q": "\"PET resin\" OR \"PET bottle\" OR preform OR \"packaging costs\" OR \"aluminium cans\" prices OR supply",
+          "hl": "en",
+          "gl": "US"
+        },
+        {
+          "q": "Africa FMCG OR \"consumer goods\" OR beverage market OR \"soft drinks\" OR brewer OR bottler investment OR plant OR prices",
+          "hl": "en",
+          "gl": "NG"
+        },
+        {
+          "q": "mayonnaise OR ketchup OR condiments OR \"tomato paste\" OR \"vegetable oil\" market Africa OR Afrique OR prices",
+          "hl": "en",
+          "gl": "US"
+        }
+      ],
+      "feeds": [
+        "https://www.foodbusinessafrica.com/feed/",
+        "https://www.just-drinks.com/feed/"
+      ]
+    },
+    {
       "cat": "congo",
       "label_en": "Congo",
       "label_fr": "Congo",
@@ -1365,6 +1408,30 @@
         "https://www.iasplus.com/en/news/rss",
         "https://www.accountancyage.com/feed/",
         "https://www.journalofaccountancy.com/news.xml"
+      ]
+    },
+    {
+      "cat": "diaspora",
+      "label_en": "Lebanese in Africa",
+      "label_fr": "Libanais d'Afrique",
+      "label_ar": "لبنانيو أفريقيا",
+      "max_age_days": 7,
+      "queries": [
+        {
+          "q": "\"homme d'affaires libanais\" OR \"groupe libanais\" OR \"communauté libanaise\" Afrique OR Congo OR Cameroun OR Gabon OR \"Côte d'Ivoire\" OR Sénégal",
+          "hl": "fr",
+          "gl": "FR"
+        },
+        {
+          "q": "\"Lebanese businessman\" OR \"Lebanese-owned\" OR \"Lebanese group\" OR \"Lebanese diaspora\" Africa OR Nigeria OR Ghana OR Congo OR Angola",
+          "hl": "en",
+          "gl": "US"
+        },
+        {
+          "q": "Libanais Afrique rachat OR acquisition OR investissement OR usine OR entreprise",
+          "hl": "fr",
+          "gl": "FR"
+        }
       ]
     },
     {

@@ -903,7 +903,7 @@ if (!SEEN.length) { try { SEEN = (prevBrief.news || []).map(h => ({ k: seenKey(h
   // Lebanon has few stories, often none overnight: there its stories stay for 24 hours from when they were first seen
   // major stories (economy, money, rules, energy, security, official notices) may stay up to 48 hours from when they were first seen
   const IMP = new Set(headlines.filter(h => h.official || TOP_WORTHY.test(`${h.title} ${(h.t && h.t.en) || ""}`)).map(seenKey));
-  const LB = new Set([...headlines.filter(h => h.cat === "lebanon").map(seenKey), ...IMP]), SLOW = new Set(headlines.filter(h => ["accounting", "ideas"].includes(h.cat)).map(seenKey));   // slow sections: Accounting and Ideas keep their stories 3 days
+  const LB = new Set([...headlines.filter(h => h.cat === "lebanon").map(seenKey), ...IMP]), SLOW = new Set(headlines.filter(h => ["accounting", "ideas", "diaspora"].includes(h.cat)).map(seenKey));   // slow sections: Accounting and Ideas keep their stories 3 days
   const old = SEEN.filter(x => +new Date(x.at) < (SLOW.has(x.k) ? Date.now() - 3 * 864e5 : LB.has(x.k) ? Date.now() - 2 * 864e5 : cutoff)), oldK = new Set(old.map(x => x.k)), oldU = new Set(old.map(x => x.u).filter(Boolean)), oldT = old.map(x => toks(x.t));
   const known = new Set(SEEN.map(x => x.k)), nowIso = new Date().toISOString();
   const before = headlines.length;
