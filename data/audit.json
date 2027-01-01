@@ -1,6 +1,36 @@
 {
  "runs": [
   {
+   "at": "2027-01-01T15:56:04.700Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "pet_cn",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.7% and MEG futures +1.9% in China, adding about 320 RMB to the raw-material cost of a tonne of PET (+4.8%)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent rose $6.01, or 7.1%, to $90.33 and WTI 5.9% to $80.87 on 31 December after Trump's security officials met on next steps in the Iran war, Reuters reported; Iran said it was ready for all-out war."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.7% and MEG futures +1.9% in China, adding about 320 RMB to the raw-material cost of a tonne of PET (+4.8%)."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned for now; US crude stocks rose 828,000 barrels and the dollar held near a 21-month high."
+    }
+   ]
+  },
+  {
    "at": "2027-01-01T15:43:25.223Z",
    "mode": "rules",
    "findings": [
@@ -3987,90 +4017,6 @@
      "rule": "background not verified",
      "action": "removed",
      "text": "Extended periods of consecutive price declines in diesel markets often approach cyclical inflection points as buyers reassess inventory needs."
-    }
-   ]
-  },
-  {
-   "at": "2026-12-29T13:42:55.643Z",
-   "mode": "rules",
-   "findings": [
-    {
-     "id": "cocoa",
-     "rule": "not verified: only Nasdaq (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Prices faced mixed sentiment due to larger global supplies and West African weather developments."
-    },
-    {
-     "id": "cocoa",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "A stronger US dollar undercut cocoa prices in international trade."
-    },
-    {
-     "id": "pta_cn",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Hormuz disruptions increase pressure on global synthetic fiber supply chains, threatening raw material transport."
-    },
-    {
-     "id": "pta_cn",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A normal fluctuation: -2.4% is inside this market's usual range of about ±5.2% over this period, so no specific event is needed to explain it."
-    },
-    {
-     "id": "px_cn",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A small move (-0.3%): no market-moving news was reported for this period."
-    },
-    {
-     "id": "wheat",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Agricultural markets in 2026 were heavily defined by changing supply forecasts and global trade policy friction."
-    },
-    {
-     "id": "maize",
-     "rule": "sources are older than the move (over 100 days)",
-     "action": "moved to background",
-     "text": "Chicago grain futures fell on an oil retreat and improved US weather outlook."
-    },
-    {
-     "id": "maize",
-     "rule": "not verified: only Farm Progress (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Corn sank near a 6-month low after the USDA slashed exports."
-    },
-    {
-     "id": "maize",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Ethanol output neared record levels, providing a key domestic demand floor for corn despite weak export figures."
-    },
-    {
-     "id": "maize",
-     "rule": "no news cause: part of a wider move in a closely linked market",
-     "action": "added",
-     "text": "Part of a wider move: Wheat (CBOT) fell 21.2% over 3 months too; the two move together (correlation 0.67). Main verified driver: Plentiful global supply and a strong dollar pushed Chicago wheat toward a 10-month low on 1"
-    },
-    {
-     "id": "maize",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Part of a wider move: Wheat (CBOT) fell 21.2% over 3 months too; the two move together (correlation 0.67). Main verified driver: Plentiful global supply and a strong dollar pushed Chicago wheat toward a 10-month low on 1"
-    },
-    {
-     "id": "diesel",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Market observers note that a prolonged eight-week streak of diesel price declines may be reaching its exhaustion point."
-    },
-    {
-     "id": "gbpusd",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Persistent rate-hike expectations from both the Federal Reserve and the Bank of England have kept sterling trading near multi-month lows as markets weigh relative monetary paths."
     }
    ]
   }
