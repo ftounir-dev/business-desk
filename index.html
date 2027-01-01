@@ -3157,6 +3157,11 @@ html.stv-lock,html.stv-lock body{overflow:hidden}
 .mk-sum p{margin:0;font-size:.95rem;line-height:1.55;color:var(--text)}
 .mk-sum b{font-weight:700}.mk-sum b.up{color:var(--relief)}.mk-sum b.dn{color:var(--pressure)}.mk-sum b.fl{color:var(--muted)}
 @media (min-width:1100px){.mk-sum{max-width:1100px}.mk-sum p{font-size:1rem}}
+
+.mk-sum ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.mk-sum li{position:relative;padding-inline-start:16px;font-size:.95rem;line-height:1.5;color:var(--text)}
+.mk-sum li::before{content:"";position:absolute;inset-inline-start:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--muted)}
+@media (min-width:1100px){.mk-sum li{font-size:1rem}}
 </style>
 </head>
 <body>
@@ -4852,7 +4857,7 @@ function mkSummary(rows){const L=(e,f,a)=>lang==="fr"?f:lang==="ar"?a:e;const hi
     out.push(L(`Over a month: ${esc(nm(up))} ${pc(up.hist.m1)} is the biggest rise, ${esc(nm(dn))} ${pc(dn.hist.m1)} the biggest fall.`,`Sur un mois : ${esc(nm(up))} ${pc(up.hist.m1)} est la plus forte hausse, ${esc(nm(dn))} ${pc(dn.hist.m1)} la plus forte baisse.`,`خلال شهر: ${esc(nm(up))} ${pc(up.hist.m1)} أكبر ارتفاع، و${esc(nm(dn))} ${pc(dn.hist.m1)} أكبر انخفاض.`));}
   const ex=F.map(m=>{const h=m.hist||{},v=m.value;if(isFinite(h.hi52)&&v>=h.hi52*.995)return[m,L("a 1-year high","un plus haut sur 1 an","أعلى مستوى في سنة")];if(isFinite(h.lo52)&&v<=h.lo52*1.005)return[m,L("a 1-year low","un plus bas sur 1 an","أدنى مستوى في سنة")];if(isFinite(h.lo3m)&&v<=h.lo3m*1.005)return[m,L("a 3-month low","un plus bas sur 3 mois","أدنى مستوى في 3 أشهر")];if(isFinite(h.hi3m)&&v>=h.hi3m*.995)return[m,L("a 3-month high","un plus haut sur 3 mois","أعلى مستوى في 3 أشهر")];return null;}).filter(Boolean).slice(0,4);
   if(ex.length)out.push(L(`At ${ex.map(([m,w])=>`${w}: ${esc(nm(m))}`).join("; ")}.`,`${ex.map(([m,w])=>`${esc(nm(m))} à ${w}`).join(" ; ")}.`,`${ex.map(([m,w])=>`${esc(nm(m))} عند ${w}`).join("؛ ")}.`));
-  return `<div class="mk-sum"><span class="mk-sum-k">${L("Your markets today","Vos marchés aujourd'hui","أسواقك اليوم")}</span><p>${out.join(" ")}</p></div>`;}
+  return `<div class="mk-sum"><span class="mk-sum-k">${L("Your markets today","Vos marchés aujourd'hui","أسواقك اليوم")}</span><ul>${out.map(x=>`<li>${x}</li>`).join("")}</ul></div>`;}
 function renderMarkets(){
   const st=(B.static_rates||[]).map(r=>({...r,...((lang!=="en"&&r.i18n&&r.i18n[lang])||{}),key:"ref:"+r.id,dp:r.dp??2,cost:0,mchg:r.change_pct,change_pct:0,static:true}));
   const rows=[...B.markets,...st].map(m=>m.drivers?{...m,drivers:locD(m.drivers)}:m);
