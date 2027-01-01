@@ -1172,6 +1172,21 @@
           "q": "(site:reuters.com OR site:cnbc.com) \"Fed rate hike\" OR \"rate-hike bets\" OR \"dollar index\" OR \"euro\" 2027",
           "hl": "en",
           "gl": "US"
+        },
+        {
+          "q": "(site:reuters.com OR site:ft.com OR site:bloomberg.com) \"euro zone\" OR ECB OR \"euro\" inflation OR \"bond yields\"",
+          "hl": "en",
+          "gl": "GB"
+        },
+        {
+          "q": "(site:agenceecofin.com OR site:financialafrik.com OR site:lesechos.fr) BEAC OR CEMAC OR \"zone franc\" OR \"franc CFA\" économie",
+          "hl": "fr",
+          "gl": "FR"
+        },
+        {
+          "q": "(site:imf.org OR site:worldbank.org OR site:oecd.org) \"global economy\" OR outlook OR \"press release\"",
+          "hl": "en",
+          "gl": "US"
         }
       ],
       "label_ar": "الاقتصاد",
@@ -1254,6 +1269,21 @@
           "q": "\"IFRS 16\" OR \"IFRS 15\" OR \"IFRS 9\" OR \"IAS 29\" OR hyperinflation accounting OR \"sustainability reporting\" OR audit reform",
           "hl": "en",
           "gl": "US"
+        },
+        {
+          "q": "\"IFRS 18\" 2027 OR \"presentation and disclosure\" OR \"first-time application\" (site:ifrs.org OR site:kpmg.com OR site:pwc.com OR site:ey.com OR site:deloitte.com)",
+          "hl": "en",
+          "gl": "GB"
+        },
+        {
+          "q": "(site:iasplus.com OR site:ifrs.org OR site:journalofaccountancy.com) IASB OR ISSB OR FASB amendments OR exposure draft OR standard",
+          "hl": "en",
+          "gl": "US"
+        },
+        {
+          "q": "OHADA OR SYSCOHADA OR \"états financiers\" OR \"clôture des comptes\" OR IFRS (site:agenceecofin.com OR site:financialafrik.com OR site:compta-online.com)",
+          "hl": "fr",
+          "gl": "FR"
         }
       ],
       "feeds": [
