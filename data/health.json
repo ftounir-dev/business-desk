@@ -1,20 +1,20 @@
 {
- "at": "2027-01-01T00:38:57.386Z",
+ "at": "2027-01-01T00:47:27.863Z",
  "ok": false,
  "counts": {
   "high": 1,
-  "medium": 2,
+  "medium": 5,
   "low": 2
  },
  "issues": [
   {
    "sev": "high",
    "where": "edition",
-   "what": "edition has 4 stories",
+   "what": "edition has 3 stories",
    "fix": "update.mjs summary",
    "level": "high",
    "key": "edition",
-   "text": "edition has 4 stories"
+   "text": "edition has 3 stories"
   },
   {
    "sev": "medium",
@@ -33,6 +33,33 @@
    "level": "medium",
    "key": "news:markets",
    "text": "only 1 stories in the last 48 h"
+  },
+  {
+   "sev": "medium",
+   "where": "news:accounting",
+   "what": "only 1 stories in the last 192 h",
+   "fix": "widen the section's queries in config.json",
+   "level": "medium",
+   "key": "news:accounting",
+   "text": "only 1 stories in the last 192 h"
+  },
+  {
+   "sev": "medium",
+   "where": "edition",
+   "what": "ar edition has 2 stories vs 3 in English",
+   "fix": "translation pass",
+   "level": "medium",
+   "key": "edition",
+   "text": "ar edition has 2 stories vs 3 in English"
+  },
+  {
+   "sev": "medium",
+   "where": "arabic:edition",
+   "what": "1 of 3 edition stories have no Arabic text",
+   "fix": "i18n.mjs translation pass",
+   "level": "medium",
+   "key": "arabic:edition",
+   "text": "1 of 3 edition stories have no Arabic text"
   },
   {
    "sev": "low",
