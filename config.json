@@ -1344,6 +1344,21 @@
           "q": "(site:lesechos.fr OR site:agefi.fr OR site:optionfinance.fr) audit OR \"commissaires aux comptes\" OR CSRD OR \"normes comptables\"",
           "hl": "fr",
           "gl": "FR"
+        },
+        {
+          "q": "(site:reuters.com OR site:ft.com OR site:accountancyage.com) \"Big Four\" OR Deloitte OR PwC OR EY OR KPMG audit OR accounting",
+          "hl": "en",
+          "gl": "GB"
+        },
+        {
+          "q": "(site:ifac.org OR site:iaasb.org OR site:ethicsboard.org) standard OR \"exposure draft\" OR ISA OR ethics",
+          "hl": "en",
+          "gl": "US"
+        },
+        {
+          "q": "(site:financialafrik.com OR site:sikafinance.com OR site:agenceecofin.com) SYSCOHADA OR OHADA OR \"commissariat aux comptes\" OR \"états financiers\" OR COSUMAF",
+          "hl": "fr",
+          "gl": "SN"
         }
       ],
       "feeds": [
