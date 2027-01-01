@@ -663,6 +663,16 @@
           "q": "mayonnaise OR ketchup OR condiments OR \"tomato paste\" OR \"vegetable oil\" market Africa OR Afrique OR prices",
           "hl": "en",
           "gl": "US"
+        },
+        {
+          "q": "(site:reuters.com OR site:bloomberg.com OR site:ft.com) brewer OR \"soft drinks\" OR bottler OR beverages Africa",
+          "hl": "en",
+          "gl": "US"
+        },
+        {
+          "q": "(site:agenceecofin.com OR site:financialafrik.com OR site:jeuneafrique.com) brasserie OR boissons OR agroalimentaire OR emballage",
+          "hl": "fr",
+          "gl": "FR"
         }
       ],
       "feeds": [
@@ -1402,6 +1412,16 @@
           "q": "(site:financialafrik.com OR site:sikafinance.com OR site:agenceecofin.com) SYSCOHADA OR OHADA OR \"commissariat aux comptes\" OR \"états financiers\" OR COSUMAF",
           "hl": "fr",
           "gl": "SN"
+        },
+        {
+          "q": "COSUMAF OR BVMAC OR \"marché financier de l'Afrique centrale\" \"états financiers\" OR audit OR publication",
+          "hl": "fr",
+          "gl": "CM"
+        },
+        {
+          "q": "(site:iasplus.com OR site:ifrs.org OR site:accountancyage.com) 2027 IFRS OR IASB OR ISSB OR \"effective date\"",
+          "hl": "en",
+          "gl": "GB"
         }
       ],
       "feeds": [
@@ -1431,6 +1451,21 @@
           "q": "Libanais Afrique rachat OR acquisition OR investissement OR usine OR entreprise",
           "hl": "fr",
           "gl": "FR"
+        },
+        {
+          "q": "(site:lorientlejour.com OR site:agenceecofin.com OR site:jeuneafrique.com) libanais Afrique OR \"diaspora libanaise\"",
+          "hl": "fr",
+          "gl": "FR"
+        },
+        {
+          "q": "Lebanese (Africa OR Nigeria OR Ghana OR \"Ivory Coast\" OR Senegal OR Congo) business OR company OR investment OR expatriates (site:reuters.com OR site:theafricareport.com OR site:arabnews.com OR site:the961.com)",
+          "hl": "en",
+          "gl": "US"
+        },
+        {
+          "q": "\"Lebanese community\" OR \"Lebanese-Nigerian\" OR \"Lebanese-Ivorian\" OR \"Lebanese traders\" Africa",
+          "hl": "en",
+          "gl": "NG"
         }
       ]
     },
