@@ -94,6 +94,10 @@ if (B.summary && Array.isArray(B.summary.en)) {
     for (const h of add) { for (const lg of Object.keys(B.summary)) if (Array.isArray(B.summary[lg])) B.summary[lg].splice(Math.min(at, B.summary[lg].length), 0, mk(h, lg));
       note("briefing", `the top five lacked ${name} news`, `added «${((h.t && h.t.en) || h.title).slice(0, 70)}»`); } } }
 
+// one story appears once in the briefing (same link, or the same story under a reworded title)
+if (B.summary) for (const lg of Object.keys(B.summary)) if (Array.isArray(B.summary[lg])) { const seen = new Set(), n0 = B.summary[lg].length;
+  B.summary[lg] = B.summary[lg].filter(x => { const k = x.url || x.title; if (seen.has(k)) return false; seen.add(k); return true; });
+  if (lg === "en" && B.summary[lg].length < n0) note("briefing", `${n0 - B.summary[lg].length} story repeated in the briefing`, "repeat removed"); }
 // wire bylines are not part of a summary ("By Ann Saphir Dec 31 (Reuters) - ")
 { const BY = /^\s*(by [^()]{2,60}?\s+)?([A-Z][a-z]{2,8}\.? \d{1,2}(, \d{4})?\s*)?\((Reuters|AP|AFP|Bloomberg)\)\s*[-–—]\s*/i;
   const cl = v => typeof v === "string" ? v.replace(BY, "").replace(/^\w/, c => c.toUpperCase()) : v;
