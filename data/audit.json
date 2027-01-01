@@ -1,6 +1,36 @@
 {
  "runs": [
   {
+   "at": "2027-01-01T11:49:19.642Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "pet_cn",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.7% and MEG futures +1.9% in China, adding about 320 RMB to the raw-material cost of a tonne of PET (+4.8%)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent rose $6.01, or 7.1%, to $90.33 and WTI 5.9% to $80.87 on 31 December after Trump's security officials met on next steps in the Iran war, Reuters reported; Iran said it was ready for all-out war."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.7% and MEG futures +1.9% in China, adding about 320 RMB to the raw-material cost of a tonne of PET (+4.8%)."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned for now; US crude stocks rose 828,000 barrels and the dollar held near a 21-month high."
+    }
+   ]
+  },
+  {
    "at": "2027-01-01T11:11:58.752Z",
    "mode": "rules",
    "findings": [
@@ -4413,90 +4443,6 @@
      "rule": "no cause confirmed by reliable sources",
      "action": "flagged",
      "text": "Down 0.1% on the day, but up 9.4% over the past month to 649 USD/t"
-    }
-   ]
-  },
-  {
-   "at": "2026-12-29T07:17:26.402Z",
-   "mode": "rules",
-   "findings": [
-    {
-     "id": "pet_cn",
-     "rule": "feedstock cost change measured from PTA and MEG futures",
-     "action": "added as price data",
-     "text": "Feedstock costs rose over the week: PTA futures +0.1% and MEG futures +1.9% in China, adding about 36 RMB to the raw-material cost of a tonne of PET (+0.5%)."
-    },
-    {
-     "id": "pet_cn",
-     "rule": "causes pulling against the fall outweighed those behind it",
-     "action": "re-weighted 60/40",
-     "text": "Down 1.2% in a week, from about 1,033 to 1,021 USD/t"
-    },
-    {
-     "id": "pet_cn",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Brent dropped 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned and US crude stocks rose; Zhengzhou PET futures then dropped 1.77% to 7,750 yuan/t on 24 December."
-    },
-    {
-     "id": "pet_fea",
-     "rule": "feedstock cost change measured from PTA and MEG futures",
-     "action": "added as price data",
-     "text": "Feedstock costs rose over the week: PTA futures +0.1% and MEG futures +1.9% in China, adding about 36 RMB to the raw-material cost of a tonne of PET (+0.5%)."
-    },
-    {
-     "id": "pet_fea",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "On 16 December four tankers caught fire in the Strait of Hormuz and US crude stocks fell; Brent jumped 3.62% to $86.18, and Chinese PX, PTA, MEG and PET futures hit limit-up on 17 December."
-    },
-    {
-     "id": "pta_cn",
-     "rule": "not verified: only Fibre2Fashion (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Chinese market eased while Indian feedstock prices rose, reflecting regional demand imbalances."
-    },
-    {
-     "id": "pta_cn",
-     "rule": "sources are older than the move (over 14 days)",
-     "action": "moved to background",
-     "text": "Chinese petrochemical producers idled capacity as margins crumbled, reducing available supply."
-    },
-    {
-     "id": "pta_cn",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Hormuz disruptions have increased pressure on global synthetic fiber supply chains, threatening feedstock availability for downstream buyers."
-    },
-    {
-     "id": "pta_cn",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A normal fluctuation: +0.1% is inside this market's usual range of about ±1.5% over this period, so no specific event is needed to explain it."
-    },
-    {
-     "id": "maize",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Ethanol output neared record levels, providing a steady domestic baseline demand floor for corn despite weak export numbers."
-    },
-    {
-     "id": "coffee",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Weakness in the Brazilian Real exerted downward counter-pressure by improving farmers' local currency margins."
-    },
-    {
-     "id": "diesel",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Extended periods of price declines may be reaching a floor, signaling potential stabilization for transport and generator fuel costs."
-    },
-    {
-     "id": "gbpusd",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Markets continue to trade in ranges around 1.2800 as traders weigh hawkish Federal Reserve bets against potential future rate hikes by the Bank of England."
     }
    ]
   }
