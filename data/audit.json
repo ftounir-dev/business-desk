@@ -1,6 +1,60 @@
 {
  "runs": [
   {
+   "at": "2027-01-01T09:54:46.294Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "brent",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "The International Energy Agency reported that higher rally prices are slowing global oil demand growth, putting downward pressure on forward consumption."
+    },
+    {
+     "id": "brent",
+     "rule": "causes pulling against the fall outweighed those behind it",
+     "action": "re-weighted 60/40",
+     "text": "Down 11.7% in 3 months, but day +3.79% to 90.33"
+    },
+    {
+     "id": "brent",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Forecasts of rising crude production entering 2027 pointed to an emerging global market surplus."
+    },
+    {
+     "id": "silver",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Analysts project silver to recover toward $56/oz in 2027 as inflation cools and the Federal Reserve eventually pauses rate hikes."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.7% and MEG futures +1.9% in China, adding about 320 RMB to the raw-material cost of a tonne of PET (+4.8%)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent rose $6.01, or 7.1%, to $90.33 and WTI 5.9% to $80.87 on 31 December after Trump's security officials met on next steps in the Iran war, Reuters reported; Iran said it was ready for all-out war."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.7% and MEG futures +1.9% in China, adding about 320 RMB to the raw-material cost of a tonne of PET (+4.8%)."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned for now; US crude stocks rose 828,000 barrels and the dollar held near a 21-month high."
+    }
+   ]
+  },
+  {
    "at": "2027-01-01T08:40:06.413Z",
    "mode": "rules",
    "findings": [
@@ -4563,126 +4617,6 @@
      "rule": "summary rewritten from the audited main cause",
      "action": "updated",
      "text": "Weak export demand persisted after the USDA lowered US grain export outlooks in early December."
-    },
-    {
-     "id": "gbpusd",
-     "rule": "correlation explanation rested on an unverified source",
-     "action": "replaced by the computed figures",
-     "text": "Over 90 days it moves closely with EUR/USD (0.86)."
-    },
-    {
-     "id": "gbpusd",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "The Bank of England surprised markets by holding Bank Rate at 4.0% on 18 December by a 5-4 vote; sterling fell 0.6% to a fresh 20-month low against the dollar right after."
-    }
-   ]
-  },
-  {
-   "at": "2026-12-28T18:49:06.872Z",
-   "mode": "rules",
-   "findings": [
-    {
-     "id": "sunoil",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Global vegetable oil indices remain elevated year-on-year, though regional price divergences persist between Black Sea origins and Asian markets."
-    },
-    {
-     "id": "cocoa",
-     "rule": "wrong direction: more supply pushes the price down",
-     "action": "relabelled up -> down",
-     "text": "West African weather concerns pushed cocoa prices higher by threatening crop yields."
-    },
-    {
-     "id": "cocoa",
-     "rule": "the wording contradicts the direction (confusing for a reader)",
-     "action": "removed",
-     "text": "West African weather concerns pushed cocoa prices higher by threatening crop yields."
-    },
-    {
-     "id": "cocoa",
-     "rule": "not verified: only Barchart.com (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "A stronger US dollar pressured NY cocoa prices."
-    },
-    {
-     "id": "cocoa",
-     "rule": "no cause confirmed by reliable sources",
-     "action": "flagged",
-     "text": "Up 8.4% in a month, from ~5,192 to 5,628 USD/t"
-    },
-    {
-     "id": "cocoa",
-     "rule": "summary replaced: no reliable cause for the move",
-     "action": "updated",
-     "text": "Up 8.4% in a month, from ~5,192 to 5,628 USD/t"
-    },
-    {
-     "id": "pet_cn",
-     "rule": "feedstock cost change measured from PTA and MEG futures",
-     "action": "added as price data",
-     "text": "Feedstock costs fell over the week: PTA futures -1.1% and MEG futures +0.6% in China, taking about 46 RMB to the raw-material cost of a tonne of PET (-0.7%)."
-    },
-    {
-     "id": "pet_cn",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned, and US crude stocks unexpectedly rose 828,000 barrels; Zhengzhou PET futures then fell 1.77% on 24 December."
-    },
-    {
-     "id": "pet_fea",
-     "rule": "feedstock cost change measured from PTA and MEG futures",
-     "action": "added as price data",
-     "text": "Feedstock costs fell over the week: PTA futures -1.1% and MEG futures +0.6% in China, taking about 46 RMB to the raw-material cost of a tonne of PET (-0.7%)."
-    },
-    {
-     "id": "pet_fea",
-     "rule": "the analyst view only says there is no trigger",
-     "action": "not used",
-     "text": "The daily decline of 2.56% to 1,140 USD/t lacks specific fundamental drivers in the current headlines, while the weekly performance remained flat. For a CFO managing packaging costs, this suggests short-term spot market "
-    },
-    {
-     "id": "pet_fea",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Oil dropped about 7% in the week to 11 December and hit a four-month low on 15 December as forecasts of a 2027 supply surplus and weaker demand outweighed shipping threats."
-    },
-    {
-     "id": "px_cn",
-     "rule": "sources are older than the move (over 7 days)",
-     "action": "moved to background",
-     "text": "Europe expects huge impact from Asia PX tightness along domestic chain."
-    },
-    {
-     "id": "px_cn",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A small move (-0.3%): no market-moving news was reported for this period."
-    },
-    {
-     "id": "maize",
-     "rule": "not verified: only Farm Progress (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Trading activity took a preholiday breather as participants squared positions before the break."
-    },
-    {
-     "id": "maize",
-     "rule": "not verified: only Farm Progress (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "The extension of the U.S.-China trade truce caused corn sales to surge as buyers secured supplies."
-    },
-    {
-     "id": "maize",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Trade policy stability between the US and China helps sustain steady export sales for American corn."
-    },
-    {
-     "id": "maize",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A normal fluctuation: -0.7% is inside this market's usual range of about ±2.8% over this period, so no specific event is needed to explain it."
     },
     {
      "id": "gbpusd",

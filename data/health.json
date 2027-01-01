@@ -1,9 +1,9 @@
 {
- "at": "2027-01-01T08:45:49.846Z",
+ "at": "2027-01-01T09:55:38.290Z",
  "ok": false,
  "counts": {
   "high": 5,
-  "medium": 4,
+  "medium": 1,
   "low": 2
  },
  "issues": [
@@ -18,21 +18,12 @@
   },
   {
    "sev": "high",
-   "where": "px_cn",
-   "what": "explanation describes a fall but the price rose 4.1%",
+   "where": "silver",
+   "what": "explanation describes a fall but the price rose 5.4%",
    "fix": "drivers rerun / analyst desk",
    "level": "high",
-   "key": "px_cn",
-   "text": "explanation describes a fall but the price rose 4.1%"
-  },
-  {
-   "sev": "high",
-   "where": "diesel",
-   "what": "explanation describes a fall but the price rose 4.7%",
-   "fix": "drivers rerun / analyst desk",
-   "level": "high",
-   "key": "diesel",
-   "text": "explanation describes a fall but the price rose 4.7%"
+   "key": "silver",
+   "text": "explanation describes a fall but the price rose 5.4%"
   },
   {
    "sev": "high",
@@ -45,48 +36,30 @@
   },
   {
    "sev": "high",
+   "where": "news:accounting",
+   "what": "only 0 stories in the last 192 h",
+   "fix": "widen the section's queries in config.json",
+   "level": "high",
+   "key": "news:accounting",
+   "text": "only 0 stories in the last 192 h"
+  },
+  {
+   "sev": "high",
    "where": "arabic:edition",
-   "what": "5 of 7 edition stories have no Arabic text",
+   "what": "8 of 8 edition stories have no Arabic text",
    "fix": "i18n.mjs translation pass",
    "level": "high",
    "key": "arabic:edition",
-   "text": "5 of 7 edition stories have no Arabic text"
-  },
-  {
-   "sev": "medium",
-   "where": "news:markets",
-   "what": "only 2 stories in the last 48 h",
-   "fix": "widen the section's queries in config.json",
-   "level": "medium",
-   "key": "news:markets",
-   "text": "only 2 stories in the last 48 h"
-  },
-  {
-   "sev": "medium",
-   "where": "news:accounting",
-   "what": "only 1 stories in the last 192 h",
-   "fix": "widen the section's queries in config.json",
-   "level": "medium",
-   "key": "news:accounting",
-   "text": "only 1 stories in the last 192 h"
+   "text": "8 of 8 edition stories have no Arabic text"
   },
   {
    "sev": "medium",
    "where": "edition",
-   "what": "fr edition has 4 stories vs 7 in English",
+   "what": "ar edition has 0 stories vs 8 in English",
    "fix": "translation pass",
    "level": "medium",
    "key": "edition",
-   "text": "fr edition has 4 stories vs 7 in English"
-  },
-  {
-   "sev": "medium",
-   "where": "edition",
-   "what": "ar edition has 2 stories vs 7 in English",
-   "fix": "translation pass",
-   "level": "medium",
-   "key": "edition",
-   "text": "ar edition has 2 stories vs 7 in English"
+   "text": "ar edition has 0 stories vs 8 in English"
   },
   {
    "sev": "low",
