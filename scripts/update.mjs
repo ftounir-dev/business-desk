@@ -923,6 +923,9 @@ if (!SEEN.length) { try { SEEN = (prevBrief.news || []).map(h => ({ k: seenKey(h
       if (!(h.official || TOP_WORTHY.test(`${h.title} ${(h.t && h.t.en) || ""}`))) continue;
       back.push(h); have.add(k); }
     if (back.length) { headlines.push(...back); log.push(`kept ${back.length} major stories of the last 48 h`); } }
+  // after 24 hours a major story only keeps its place if nothing newer fills the section: stories first seen over 24 h ago go last, so the cut below drops them first
+  { const firstSeen = new Map(SEEN.map(x => [x.k, +new Date(x.at)])), age = h => Date.now() - (firstSeen.get(seenKey(h)) || +new Date(h.date));
+    headlines = headlines.map((h, i) => ({ h, i, late: !h.official && age(h) > 864e5 ? 1 : 0 })).sort((a, b) => a.late - b.late || a.i - b.i).map(o => o.h); }
   // now cut each section to size: up to 3 official notices, in Congo up to 5 Dépêches stories, then the others
   const cnt = {};
   headlines = headlines.filter(h => { const c = cnt[h.cat] ||= { o: 0, a: 0, n: 0 };
