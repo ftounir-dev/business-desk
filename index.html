@@ -3002,6 +3002,57 @@ html.stv-lock,html.stv-lock body{overflow:hidden}
 #stv .stv-go{pointer-events:auto;position:relative;z-index:4;align-self:flex-start;margin-top:4px;padding:12px 18px;border-radius:999px;background:#fff;color:#0b1220;font-weight:800;font-size:.92rem;text-decoration:none}
 #stv .stv-p,#stv .stv-n{position:absolute;top:70px;bottom:0;z-index:2;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #stv .stv-p{left:0;width:34%}#stv .stv-n{right:0;width:66%}
+
+/* ---- stories v3 ---- */
+@media (max-width:1099px){
+  #sixty .st-o{width:70px;height:70px;position:relative}
+  #sixty .st-b{width:76px}
+  #sixty .st-i{background-size:cover;background-position:center}
+  #sixty .st-bd{position:absolute;right:-2px;bottom:-2px;width:26px;height:26px;border-radius:50%;background:var(--surface);border:2px solid var(--bg);display:flex;align-items:center;justify-content:center;font-size:.85rem;line-height:1}
+}
+#stv .stv-card{background:#070b12}
+#stv .stv-ph{flex:0 0 50%;background:radial-gradient(120% 90% at 30% 20%,color-mix(in srgb,var(--cc) 55%,#0b1220),#070b12 70%)}
+#stv .stv-blur{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(28px) brightness(.55) saturate(1.2)}
+#stv .stv-ph img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain}
+#stv .stv-ph.map img{object-fit:cover;opacity:.85}
+#stv .stv-ph::after{z-index:2;background:linear-gradient(180deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,0) 24%,rgba(0,0,0,0) 70%,#070b12 100%)}
+#stv .stv-big{display:none}
+#stv .stv-ph.none .stv-big{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;font-size:7rem;opacity:.9;filter:drop-shadow(0 12px 30px rgba(0,0,0,.5))}
+#stv .stv-body{gap:10px;padding-top:2px}
+#stv .stv-bar{display:block;width:44px;height:4px;border-radius:4px;background:var(--cc)}
+#stv .stv-k{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:.8rem;color:rgba(255,255,255,.72)}
+#stv .stv-k>span+span::before{content:"·";margin-inline-end:10px;opacity:.6}
+#stv .stv-k .stv-tag{font-size:.7rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--cc);margin-inline-end:2px}
+#stv .stv-lg{font-size:.66rem;font-weight:800;padding:1px 6px;border:1px solid rgba(255,255,255,.35);border-radius:4px}
+#stv .stv-lg::before{content:none!important}
+#stv .stv-t{font-size:1.75rem;line-height:1.2}
+#stv .stv-t.m{font-size:1.5rem}#stv .stv-t.s{font-size:1.3rem;line-height:1.25}
+#stv .stv-s{font-size:1rem;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}
+#stv .stv-go{display:inline-flex;align-items:center;gap:8px;margin-top:6px;padding:12px 20px;background:#fff;color:#0b1220;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+#stv .stv-go span{color:var(--cc);font-weight:900}
+#stv .stv-hint{display:none}
+#stv .stv-nx{position:relative;z-index:3;display:flex;align-items:center;gap:10px;margin:0 16px calc(env(safe-area-inset-bottom,0px) + 14px);padding:11px 14px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);pointer-events:none}
+#stv .stv-nk{flex:none;font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--cc)}
+#stv .stv-nt{flex:1;min-width:0;font-size:.86rem;color:rgba(255,255,255,.8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#stv .stv-na{flex:none;color:rgba(255,255,255,.6);animation:stvHint 1.6s ease-in-out infinite}
+#stv .stv-body{padding-bottom:14px}
+#stv .stv-top{background:linear-gradient(180deg,rgba(0,0,0,.35),transparent);padding-bottom:16px}
+#stv .stv-gl{text-shadow:0 1px 6px rgba(0,0,0,.6)}
+#stv .stv-e{background:rgba(0,0,0,.35);backdrop-filter:blur(6px)}
+#stv .stv-x{background:rgba(0,0,0,.35);backdrop-filter:blur(6px)}
+@keyframes stvHint{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+
+/* ---- phone and fold: the news is the stories ---- */
+@media (max-width:1099px){
+  #sixty .nd-sec{display:none!important}
+  #sixty .st-row{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 8px;overflow:visible!important;padding:6px 0 8px!important;margin:4px 0 10px!important}
+  #sixty .st-b{width:auto!important}
+  #sixty .st-o{width:74px!important;height:74px!important}
+  #sixty .st-l{font-size:.78rem!important;max-width:86px!important;white-space:normal!important;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.2}
+  #sixty .st-b.seen .st-o{background:color-mix(in srgb,var(--text) 22%,transparent)!important}
+  #sixty .st-b.seen .st-l{color:var(--muted)}
+}
+@media (min-width:700px) and (max-width:1099px){#sixty .st-row{grid-template-columns:repeat(8,minmax(0,1fr))!important}}
 </style>
 </head>
 <body>
@@ -3252,23 +3303,28 @@ function storyOpen(si,ii){const S=window.__ST||[];if(!S[si])return;const L=(e,f,
   const nhl=t=>esc(t).replace(/([+−\-–]?\$?\d(?:[\d,.\u202f]*\d)?(?:\s?%|\s?(?:USD|EUR|XAF|FCFA)\b|\s(?:million|billion|bn|milliards?|millions?)\b)?)/g,"<b>$1</b>");
   let dir="";
   const show=()=>{const g=S[si],x=g.it[ii];if(!x){close();return;}
-    v.style.setProperty("--cc",g.cc);const im=x.img||x.mp||"",isMap=!x.img&&!!x.mp;
-    v.innerHTML=`<div class="stv-card${dir?" "+dir:""}"><div class="stv-ph${isMap?" map":""}">${im?`<img src="${esc(im)}" alt="" decoding="async" onerror="this.remove()">`:""}</div>
-      <div class="stv-body">${x.tag?`<span class="stv-tag">${esc(x.tag)}</span>`:""}<span class="stv-k">${esc(x.src)}${x.d?` · ${ago(x.d)}`:""}${x.tr?` · ${x.tr}`:""}</span>
-        <h2 class="stv-t">${esc(x.t)}</h2>${x.sum?`<p class="stv-s">${nhl(x.sum)}</p>`:""}
-        ${x.url?`<a class="stv-go" href="${esc(x.url)}" target="_blank" rel="noopener">${L("Read the article","Lire l'article","اقرأ المقال")} ↗</a>`:""}</div></div>
-      <div class="stv-top"><span class="stv-g"><span class="stv-e">${g.e}</span>${esc(g.lb)}</span><button type="button" class="stv-x" aria-label="${L("Close","Fermer","إغلاق")}">✕</button></div>
-      <button type="button" class="stv-p" aria-label="${L("Previous","Précédent","السابق")}"></button><button type="button" class="stv-n" aria-label="${L("Next","Suivant","التالي")}"></button>
-      ${ii<g.it.length-1?`<span class="stv-hint" aria-hidden="true">⌃</span>`:""}`;
+    v.style.setProperty("--cc",g.cc);const im=x.img||x.mp||"",isMap=!x.img&&!!x.mp,q=u=>esc(u).replace(/'/g,"%27");
+    const nx=ii<g.it.length-1?g.it[ii+1]:null,ns=!nx&&si<S.length-1?S[si+1]:null,tl=x.t.length,ts=tl>120?"s":tl>75?"m":"l";
+    v.innerHTML=`<div class="stv-card${dir?" "+dir:""}">
+      <div class="stv-ph${isMap?" map":im?"":" none"}">${im&&!isMap?`<i class="stv-blur" style="background-image:url('${q(im)}')"></i>`:""}${im?`<img src="${esc(im)}" alt="" decoding="async" onerror="this.parentElement.classList.add('none');this.remove()">`:""}<span class="stv-big">${g.e}</span></div>
+      <div class="stv-body"><span class="stv-bar"></span>
+        <span class="stv-k">${x.tag?`<b class="stv-tag">${esc(x.tag)}</b>`:""}<span>${esc(x.src)}</span>${x.d?`<span>${ago(x.d)}</span>`:""}${x.tr?`<span class="stv-lg">${x.tr}</span>`:""}</span>
+        <h2 class="stv-t ${ts}">${esc(x.t)}</h2>${x.sum?`<p class="stv-s">${nhl(x.sum)}</p>`:""}
+        ${x.url?`<a class="stv-go" href="${esc(x.url)}" target="_blank" rel="noopener">${L("Read the article","Lire l'article","اقرأ المقال")} <span>↗</span></a>`:""}</div>
+      ${nx||ns?`<div class="stv-nx"><span class="stv-nk">${nx?L("Next","Suivant","التالي"):`${ns.e} ${esc(ns.lb)}`}</span><span class="stv-nt">${esc(nx?nx.t:L("Next section","Rubrique suivante","القسم التالي"))}</span><span class="stv-na">${nx?"↑":"→"}</span></div>`:""}</div>
+      <div class="stv-top"><span class="stv-g"><span class="stv-e">${g.e}</span><span class="stv-gl">${esc(g.lb)}</span></span><button type="button" class="stv-x" aria-label="${L("Close","Fermer","إغلاق")}">✕</button></div>
+      <button type="button" class="stv-p" aria-label="${L("Previous","Précédent","السابق")}"></button><button type="button" class="stv-n" aria-label="${L("Next","Suivant","التالي")}"></button>`;
     v.querySelector(".stv-x").onclick=e=>{e.stopPropagation();close();};
     const rtl=document.documentElement.dir==="rtl";
     v.querySelector(".stv-n").onclick=()=>rtl?back():next();v.querySelector(".stv-p").onclick=()=>rtl?next():back();
+    if(x.url){const SS=store.get("stseen",{});SS[x.url]=Date.now();const ks=Object.keys(SS);if(ks.length>500)ks.sort((a,b)=>SS[a]-SS[b]).slice(0,ks.length-500).forEach(k=>delete SS[k]);store.set("stseen",SS);}
     if(typeof x.k==="number"){try{NX.read[nxId((B.summary[lang]||B.summary.en)[x.k])]=Date.now();store.set("nx_read",NX.read);}catch(e){}}};
   const next=()=>{dir="up";if(ii<S[si].it.length-1)ii++;else if(si<S.length-1){si++;ii=0;}else return close();show();};
   const back=()=>{dir="down";if(ii>0)ii--;else if(si>0){si--;ii=S[si].it.length-1;}show();};
   const secN=()=>{if(si<S.length-1){dir="left";si++;ii=0;show();}else close();};
   const secP=()=>{if(si>0){dir="right";si--;ii=0;show();}};
-  const close=()=>{v.classList.remove("on");document.documentElement.classList.remove("stv-lock");document.removeEventListener("keydown",kd);if(history.state&&history.state.stv)history.back();};
+  const reSeen=()=>{const SS=store.get("stseen",{});document.querySelectorAll("#sixty .st-b").forEach(b=>{const g=S[+b.dataset.st];if(g)b.classList.toggle("seen",g.it.every(x=>!x.url||SS[x.url]));});};
+  const close=()=>{reSeen();v.classList.remove("on");document.documentElement.classList.remove("stv-lock");document.removeEventListener("keydown",kd);if(history.state&&history.state.stv)history.back();};
   const kd=e=>{if(e.key==="Escape")close();else if(e.key==="ArrowDown"||e.key==="ArrowRight")next();else if(e.key==="ArrowUp"||e.key==="ArrowLeft")back();};
   // swipe up: next story; swipe down: previous (closes on the first); swipe left/right: next/previous section
   let x0=null,y0=null;v.ontouchstart=e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY;};
@@ -3348,12 +3404,13 @@ function renderSixty(){if(matchMedia("(max-width:1099px)").matches)tcFilter="all
     return `<a class="nh" href="${esc(h.url)}" target="_blank" rel="noopener" style="--cc:${catColor(c)}"><span class="nh-im${img?"":" map"}"><img src="${img||mp}" alt="" decoding="async" loading="${ix<4?"eager":"lazy"}" data-map="${img?mp:""}" onerror="if(this.dataset.map){this.src=this.dataset.map;this.dataset.map='';this.parentElement.classList.add('map')}"></span>
       <span class="nh-tx"><span class="nh-k">${esc(h.source||"")} · ${agoS(h.date)}${tr?` <i class="nd-lg">${esc(String(h.lang).toUpperCase())}</i>`:""} ${vb(h)}</span><b>${newDot(h.date)}${esc(ttl)}</b>${dsc?`<small class="nh-d">${nhl(dsc)}</small><span class="nh-go">${L("Read the article","Lire l'article","اقرأ المقال")} ↗</span>`:""}</span></a>`;};
   // ---- stories (phone and fold): one circle per section; a tap opens its stories full screen, one per screen ----
-  {const sOfB=({x,k})=>{const nt=x.url&&(B.news||[]).find(h=>h.url===x.url),t=(nt&&nt.t&&nt.t[lang])||x.title,nd=nt&&nt.d&&nt.d[lang],g0=nd||gist(x),g=g0&&fits(g0,t,x.title,nt&&nt.title)&&inLang(g0)?String(g0).replace(BYL,""):"";return {t,src:x.source||"",d:x.date,img:x.img||(nt&&nt.img)||"",mp:coverOf(geoOf(x,catOf(x))),sum:g,url:x.url||"",k,c:catOf(x),tag:k===0?L("Top story","À la une","الأبرز"):hot(x)?L("High impact","Fort impact","تأثير كبير"):""};};
-   const sOfH=h=>{const t=(h.t&&h.t[lang])||h.title,ds=(h.d&&(h.d[lang]||h.d.en))||h.desc||"",g=ds&&fits(ds,t,h.title)&&inLang(ds)?String(ds).replace(BYL,""):"";return {t,src:h.source||"",d:h.date,img:h.img||"",mp:coverOf(geoOf(h,h.cat)),sum:g,url:h.url||"",c:h.cat,tr:h.lang&&h.lang!==lang&&t!==h.title?String(h.lang).toUpperCase():""};};
+  {const sOfB=({x,k})=>{const nt=x.url&&(B.news||[]).find(h=>h.url===x.url),t=(nt&&nt.t&&nt.t[lang])||x.title,nd=nt&&nt.d&&nt.d[lang],g0=nd||gist(x),g=g0&&fits(g0,t,x.title,nt&&nt.title)&&inLang(g0)?String(g0).replace(BYL,""):"";return {t,src:x.source||"",d:x.date,img:x.img||(nt&&nt.img)||"",mp:(g=>g&&g!=="world"?coverOf(g):"")(geoOf(x,secC(catOf(x)))),sum:g,url:x.url||"",k,c:catOf(x),tag:k===0?L("Top story","À la une","الأبرز"):hot(x)?L("High impact","Fort impact","تأثير كبير"):""};};
+   const sOfH=h=>{const t=(h.t&&h.t[lang])||h.title,ds=(h.d&&(h.d[lang]||h.d.en))||h.desc||"",g=ds&&fits(ds,t,h.title)&&inLang(ds)?String(ds).replace(BYL,""):"";return {t,src:h.source||"",d:h.date,img:h.img||"",mp:(g=>g&&g!=="world"?coverOf(g):"")(geoOf(h,secC(h.cat))),sum:g,url:h.url||"",c:h.cat,tr:h.lang&&h.lang!==lang&&t!==h.title?String(h.lang).toUpperCase():""};};
    const S=[];if(list.length)S.push({id:"top",lb:L("Top news","À la une","أهم الأخبار"),e:"⭐",cc:"#d9a441",it:list.map(sOfB)});
    cats.forEach(c=>{const it=[...list.filter(o=>secC(catOf(o.x))===c).map(sOfB),...moreU.filter(h=>moreOf(h)===c).sort((a,b)=>c==="congo"?adiac(b)-adiac(a):0).map(sOfH)];if(it.length)S.push({id:c,lb:catLabel(c),e:em(c),cc:catColor(c),it});});
    window.__ST=S;
-   html+=`<div class="st-row" role="list">${S.map((g,i)=>`<button type="button" class="st-b" role="listitem" data-st="${i}" style="--cc:${g.cc}"><span class="st-o"><span class="st-i">${g.e}</span></span><span class="st-l">${esc(g.lb)}</span></button>`).join("")}</div>`;}
+   const SEENS=store.get("stseen",{}),allSeen=g=>g.it.every(x=>!x.url||SEENS[x.url]);
+   html+=`<div class="st-row" role="list">${S.map((g,i)=>`<button type="button" class="st-b${allSeen(g)?" seen":""}" role="listitem" data-st="${i}" style="--cc:${g.cc}"><span class="st-o"><span class="st-i"${(g.it.find(x=>x.img)||{}).img?` style="background-image:url('${esc(g.it.find(x=>x.img).img).replace(/'/g,"%27")}')"`:""}>${(g.it.find(x=>x.img)||{}).img?"":g.e}</span>${(g.it.find(x=>x.img)||{}).img?`<span class="st-bd">${g.e}</span>`:""}</span><span class="st-l">${esc(g.lb)}</span></button>`).join("")}</div>`;}
   if(tcFilter==="all"){
     if(list.length)html+=`<section class="nd-sec nd-brief" style="--cc:#d9a441"><div class="nd-hd"><h4><span>⭐</span>${L("Top news","À la une","أهم الأخبار")}<em>${list.length}</em></h4>${list.length>1?dkNav():""}</div><div class="nd-row" tabindex="0">${list.map(bcard).join("")}</div>${ndAll(list.length,5)}</section>`;
     const secs=cats.map(c=>[c,moreU.filter(h=>moreOf(h)===c).sort((a,b)=>c==="congo"?adiac(b)-adiac(a):0).slice(0,15)]).filter(([,l])=>l.length);
