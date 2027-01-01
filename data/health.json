@@ -1,73 +1,28 @@
 {
- "at": "2026-12-31T23:51:37.985Z",
- "ok": false,
+ "at": "2027-01-01T00:00:07.570Z",
+ "ok": true,
  "counts": {
-  "high": 2,
-  "medium": 6,
+  "high": 0,
+  "medium": 2,
   "low": 2
  },
  "issues": [
   {
-   "sev": "high",
-   "where": "news:markets",
-   "what": "only 0 stories in the last 48 h",
-   "fix": "widen the section's queries in config.json",
-   "level": "high",
-   "key": "news:markets",
-   "text": "only 0 stories in the last 48 h"
-  },
-  {
-   "sev": "high",
-   "where": "arabic:edition",
-   "what": "3 of 7 edition stories have no Arabic text",
-   "fix": "i18n.mjs translation pass",
-   "level": "high",
-   "key": "arabic:edition",
-   "text": "3 of 7 edition stories have no Arabic text"
-  },
-  {
    "sev": "medium",
-   "where": "news:worldwide",
+   "where": "news:africa",
    "what": "only 2 stories in the last 48 h",
    "fix": "widen the section's queries in config.json",
    "level": "medium",
-   "key": "news:worldwide",
+   "key": "news:africa",
    "text": "only 2 stories in the last 48 h"
   },
   {
    "sev": "medium",
-   "where": "news:africa",
+   "where": "news:markets",
    "what": "only 1 stories in the last 48 h",
    "fix": "widen the section's queries in config.json",
    "level": "medium",
-   "key": "news:africa",
-   "text": "only 1 stories in the last 48 h"
-  },
-  {
-   "sev": "medium",
-   "where": "news:bev",
-   "what": "only 1 stories in the last 96 h",
-   "fix": "widen the section's queries in config.json",
-   "level": "medium",
-   "key": "news:bev",
-   "text": "only 1 stories in the last 96 h"
-  },
-  {
-   "sev": "medium",
-   "where": "news:lebanon",
-   "what": "only 1 stories in the last 96 h",
-   "fix": "widen the section's queries in config.json",
-   "level": "medium",
-   "key": "news:lebanon",
-   "text": "only 1 stories in the last 96 h"
-  },
-  {
-   "sev": "medium",
-   "where": "news:tech",
-   "what": "only 1 stories in the last 48 h",
-   "fix": "widen the section's queries in config.json",
-   "level": "medium",
-   "key": "news:tech",
+   "key": "news:markets",
    "text": "only 1 stories in the last 48 h"
   },
   {

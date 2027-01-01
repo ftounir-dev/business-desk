@@ -1,9 +1,33 @@
 {
  "runs": [
   {
-   "at": "2026-12-31T23:51:34.199Z",
+   "at": "2027-01-01T00:00:05.371Z",
    "mode": "rules",
    "findings": [
+    {
+     "id": "pet_fea",
+     "rule": "sources are older than the move (over 14 days)",
+     "action": "moved to background",
+     "text": "Iran said four tankers caught fire in the Strait of Hormuz on 16 December, sending PX, PTA, MEG and PET futures limit-up on 17 December; attacks then spread to Fujairah, Basra and the Red Sea."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned for now; US crude stocks rose 828,000 barrels and the dollar held near a 21-month high."
+    },
+    {
+     "id": "pet_eu",
+     "rule": "sources are older than the move (over 14 days)",
+     "action": "moved to background",
+     "text": "In late December attacks spread beyond Hormuz to Fujairah, Basra and the Red Sea, giving Brent its first five-day rally in three months; Asia–North Europe container rates rose in mid-December."
+    },
+    {
+     "id": "pet_eu",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump ruled out immediate military action against Iran, while the dollar held near a 21-month high."
+    },
     {
      "id": "ojuice",
      "rule": "move inside the usual range",
@@ -11,27 +35,15 @@
      "text": "A normal fluctuation: -8.4% is inside this market's usual range of about ±9.2% over this period, so no specific event is needed to explain it."
     },
     {
-     "id": "diesel",
-     "rule": "not verified: only no source (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Part of a wider move: Brent fell 4.8% over a month too; the two move together (correlation 0.71). Main verified driver: Projections of growing oil supply and a looming market surplus in 2027 weighed on prices despite slo"
-    },
-    {
-     "id": "diesel",
-     "rule": "no news cause: part of a wider move in a closely linked market",
-     "action": "added",
-     "text": "Part of a wider move: Brent fell 4.8% over a month too; the two move together (correlation 0.71). Main verified driver: Projections of growing oil supply and a looming market surplus in 2027 weighed on prices despite slo"
-    },
-    {
-     "id": "diesel",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Part of a wider move: Brent fell 4.8% over a month too; the two move together (correlation 0.71). Main verified driver: Projections of growing oil supply and a looming market surplus in 2027 weighed on prices despite slo"
+     "id": "ojuice",
+     "rule": "procurement advice does not match the 3-month outlook (up)",
+     "action": "flagged",
+     "text": "Buy 4-6 weeks of cover now; wait for dips toward 2,550 before adding further."
     }
    ]
   },
   {
-   "at": "2026-12-31T23:27:43.823Z",
+   "at": "2026-12-31T23:46:01.151Z",
    "mode": "rules",
    "findings": [
     {
