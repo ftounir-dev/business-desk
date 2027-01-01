@@ -3132,6 +3132,18 @@ html.stv-lock,html.stv-lock body{overflow:hidden}
 #stv .stv-ph.none .stv-big .st-fl{font-size:5rem!important}
 @media (min-width:700px){#stv .stv-ph{flex-basis:42%!important;height:calc(100% - 78px)}#stv .stv-body{flex-basis:58%!important}}
 @media (max-width:1099px){#sixty .st-i{background-image:none!important}}
+
+/* stories: where you are in the section (asked for) */
+#stv .stv-seg{position:absolute;top:calc(env(safe-area-inset-top,0px) + 6px);left:12px;right:12px;z-index:4;display:flex;gap:4px;pointer-events:none}
+#stv .stv-seg i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.22)}
+#stv .stv-seg i.done{background:rgba(255,255,255,.75)}
+#stv .stv-seg i.now{background:var(--cc)}
+#stv .stv-top{padding-top:calc(env(safe-area-inset-top,0px) + 20px)!important}
+#stv .stv-pos{margin-inline-start:4px;padding:2px 8px;border-radius:999px;background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.2);font-family:var(--mono);font-size:.72rem;font-weight:600;letter-spacing:0;text-transform:none;color:rgba(255,255,255,.9)}
+
+#stv .stv-card.bump{animation:stvBump .3s ease}
+@keyframes stvBump{0%,100%{transform:none}35%{transform:translateY(-10px)}70%{transform:translateY(4px)}}
+#stv .stv-nx.end .stv-nk{color:var(--cc)!important}
 </style>
 </head>
 <body>
@@ -3401,26 +3413,29 @@ function storyOpen(si,ii){const S=window.__ST||[];if(!S[si])return;const L=(e,f,
         <span class="stv-k">${x.tag?`<b class="stv-tag">${esc(x.tag)}</b>`:""}<span>${esc(x.src)}</span>${x.d?`<span>${ago(x.d)}</span>`:""}${x.tr?`<span class="stv-lg">${x.tr}</span>`:""}</span>
         <h2 class="stv-t ${ts}">${esc(x.t)}</h2>${x.sum?(x.sum.includes(" • ")?`<ul class="stv-l">${x.sum.split(" • ").map(p=>`<li>${nhl(p)}</li>`).join("")}</ul>`:`<p class="stv-s">${nhl(x.sum)}</p>`):""}${x.imp&&x.imp!==x.sum?`<p class="stv-w"><b>${L("Why it matters","Pourquoi c'est important","لماذا يهم")}</b>${nhl(x.imp)}</p>`:""}
         ${x.url?`<a class="stv-go" href="${esc(x.url)}" target="_blank" rel="noopener">${L("Read the article","Lire l'article","اقرأ المقال")} <span>↗</span></a>`:""}</div>
-      ${nx||ns?`<div class="stv-nx"><span class="stv-nk">${nx?L("Next","Suivant","التالي"):esc(ns.lb)}</span><span class="stv-nt">${esc(nx?nx.t:L("Next section","Rubrique suivante","القسم التالي"))}</span><span class="stv-na">${nx?"↑":"→"}</span></div>`:""}</div>
-      <div class="stv-top"><span class="stv-g"><span class="stv-e">${stIco(g.id,g.e)}</span><span class="stv-gl">${esc(g.lb)}</span></span><button type="button" class="stv-x" aria-label="${L("Close","Fermer","إغلاق")}">✕</button></div>
+      ${nx?`<div class="stv-nx"><span class="stv-nk">${L("Next","Suivant","التالي")}</span><span class="stv-nt">${esc(nx.t)}</span><span class="stv-na">↑</span></div>`:`<div class="stv-nx end"><span class="stv-nk">${L("End of section","Fin de la rubrique","نهاية القسم")}</span><span class="stv-nt">${ns?`${L("Swipe sideways for","Balayez sur le côté pour","اسحب جانبيًا إلى")} ${esc(ns.lb)}`:L("Close with ✕","Fermez avec ✕","أغلق بـ ✕")}</span><span class="stv-na">${ns?"⇆":""}</span></div>`}</div>
+      <div class="stv-seg" aria-hidden="true">${g.it.map((_,k)=>`<i class="${k<ii?"done":k===ii?"now":""}"></i>`).join("")}</div>
+      <div class="stv-top"><span class="stv-g"><span class="stv-e">${stIco(g.id,g.e)}</span><span class="stv-gl">${esc(g.lb)}</span><span class="stv-pos" aria-label="${L(`Story ${ii+1} of ${g.it.length}`,`Article ${ii+1} sur ${g.it.length}`,`الخبر ${ii+1} من ${g.it.length}`)}">${ii+1} / ${g.it.length}</span></span><button type="button" class="stv-x" aria-label="${L("Close","Fermer","إغلاق")}">✕</button></div>
       <button type="button" class="stv-p" aria-label="${L("Previous","Précédent","السابق")}"></button><button type="button" class="stv-n" aria-label="${L("Next","Suivant","التالي")}"></button>`;
     v.querySelector(".stv-x").onclick=e=>{e.stopPropagation();close();};
     const rtl=document.documentElement.dir==="rtl";
     v.querySelector(".stv-n").onclick=()=>rtl?back():next();v.querySelector(".stv-p").onclick=()=>rtl?next():back();
     if(x.url){const SS=store.get("stseen",{});SS[x.url]=Date.now();const ks=Object.keys(SS);if(ks.length>500)ks.sort((a,b)=>SS[a]-SS[b]).slice(0,ks.length-500).forEach(k=>delete SS[k]);store.set("stseen",SS);}
     if(typeof x.k==="number"){try{NX.read[nxId((B.summary[lang]||B.summary.en)[x.k])]=Date.now();store.set("nx_read",NX.read);}catch(e){}}};
-  const next=()=>{dir="up";if(ii<S[si].it.length-1)ii++;else if(si<S.length-1){si++;ii=0;}else return close();show();};
-  const back=()=>{dir="down";if(ii>0)ii--;else if(si>0){si--;ii=S[si].it.length-1;}show();};
-  const secN=()=>{if(si<S.length-1){dir="left";si++;ii=0;show();}else close();};
+  // up/down and taps stay inside the section; only a sideways swipe changes section
+  const bump=()=>{const c=v.querySelector(".stv-card");if(c){c.classList.remove("bump");void c.offsetWidth;c.classList.add("bump");}};
+  const next=()=>{if(ii<S[si].it.length-1){dir="up";ii++;show();}else bump();};
+  const back=()=>{if(ii>0){dir="down";ii--;show();}else bump();};
+  const secN=()=>{if(si<S.length-1){dir="left";si++;ii=0;show();}else bump();};
   const secP=()=>{if(si>0){dir="right";si--;ii=0;show();}};
   const reSeen=()=>{const SS=store.get("stseen",{});document.querySelectorAll("#sixty .st-b").forEach(b=>{const g=S[+b.dataset.st];if(g)b.classList.toggle("seen",g.it.every(x=>!x.url||SS[x.url]));});};
   const close=()=>{reSeen();v.classList.remove("on");document.documentElement.classList.remove("stv-lock");document.removeEventListener("keydown",kd);if(history.state&&history.state.stv)history.back();};
-  const kd=e=>{if(e.key==="Escape")close();else if(e.key==="ArrowDown"||e.key==="ArrowRight")next();else if(e.key==="ArrowUp"||e.key==="ArrowLeft")back();};
+  const kd=e=>{if(e.key==="Escape")close();else if(e.key==="ArrowDown")next();else if(e.key==="ArrowUp")back();else if(e.key==="ArrowRight")secN();else if(e.key==="ArrowLeft")secP();};
   // swipe up: next story; swipe down: previous (closes on the first); swipe left/right: next/previous section
   let x0=null,y0=null;v.ontouchstart=e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY;};
   v.ontouchmove=e=>{if(y0!=null)e.preventDefault();};
   v.ontouchend=e=>{if(y0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=y0=null;
-    if(Math.abs(dy)>50&&Math.abs(dy)>Math.abs(dx)){v._sw=Date.now();if(dy<0)next();else if(ii===0&&si===0)close();else if(ii===0)close();else back();}
+    if(Math.abs(dy)>50&&Math.abs(dy)>Math.abs(dx)){v._sw=Date.now();if(dy<0)next();else back();}
     else if(Math.abs(dx)>60){v._sw=Date.now();const rtl=document.documentElement.dir==="rtl";(dx<0)!==rtl?secN():secP();}};
   v.addEventListener("click",e=>{if(v._sw&&Date.now()-v._sw<400&&!e.target.closest(".stv-go,.stv-x")){e.stopPropagation();e.preventDefault();}},true);
   window.addEventListener("popstate",function ps(){if(v.classList.contains("on")){v.classList.remove("on");document.documentElement.classList.remove("stv-lock");document.removeEventListener("keydown",kd);}window.removeEventListener("popstate",ps);});
