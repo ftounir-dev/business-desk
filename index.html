@@ -3053,6 +3053,25 @@ html.stv-lock,html.stv-lock body{overflow:hidden}
   #sixty .st-b.seen .st-l{color:var(--muted)}
 }
 @media (min-width:700px) and (max-width:1099px){#sixty .st-row{grid-template-columns:repeat(8,minmax(0,1fr))!important}}
+
+/* ---- stories v4: summaries and the Fold ---- */
+#stv .stv-ph{flex-basis:46%}
+#stv .stv-s{font-size:1.02rem;line-height:1.52;color:rgba(255,255,255,.88);-webkit-line-clamp:6}
+#stv .stv-w{margin:0;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.06);border-inline-start:3px solid var(--cc);font-size:.92rem;line-height:1.45;color:rgba(255,255,255,.85);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+#stv .stv-w>b:first-child{display:block;font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--cc);margin-bottom:3px}
+#stv .stv-w b{color:#fff}
+@media (max-height:760px){#stv .stv-ph{flex-basis:40%}#stv .stv-s{-webkit-line-clamp:4}#stv .stv-w{display:none}}
+/* open Fold and tablets: photo on one side, the story on the other */
+@media (min-width:700px){
+  #stv .stv-card{flex-direction:row;flex-wrap:wrap;align-content:stretch}
+  #stv .stv-ph{flex:0 0 50%;height:calc(100% - 78px)}
+  #stv .stv-ph::after{background:linear-gradient(90deg,rgba(0,0,0,0) 60%,#070b12 100%),linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 22%)}
+  [dir=rtl] #stv .stv-ph::after{background:linear-gradient(270deg,rgba(0,0,0,0) 60%,#070b12 100%),linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 22%)}
+  #stv .stv-body{flex:0 0 50%;height:calc(100% - 78px);justify-content:center;padding:70px 40px 20px 34px;max-width:none}
+  #stv .stv-t{font-size:2rem}#stv .stv-t.m{font-size:1.7rem}#stv .stv-t.s{font-size:1.45rem}
+  #stv .stv-s{font-size:1.08rem;-webkit-line-clamp:8}
+  #stv .stv-nx{flex:0 0 calc(100% - 32px);margin-top:auto}
+}
 </style>
 </head>
 <body>
@@ -3309,7 +3328,7 @@ function storyOpen(si,ii){const S=window.__ST||[];if(!S[si])return;const L=(e,f,
       <div class="stv-ph${isMap?" map":im?"":" none"}">${im&&!isMap?`<i class="stv-blur" style="background-image:url('${q(im)}')"></i>`:""}${im?`<img src="${esc(im)}" alt="" decoding="async" onerror="this.parentElement.classList.add('none');this.remove()">`:""}<span class="stv-big">${g.e}</span></div>
       <div class="stv-body"><span class="stv-bar"></span>
         <span class="stv-k">${x.tag?`<b class="stv-tag">${esc(x.tag)}</b>`:""}<span>${esc(x.src)}</span>${x.d?`<span>${ago(x.d)}</span>`:""}${x.tr?`<span class="stv-lg">${x.tr}</span>`:""}</span>
-        <h2 class="stv-t ${ts}">${esc(x.t)}</h2>${x.sum?`<p class="stv-s">${nhl(x.sum)}</p>`:""}
+        <h2 class="stv-t ${ts}">${esc(x.t)}</h2>${x.sum?`<p class="stv-s">${nhl(x.sum)}</p>`:""}${x.imp&&x.imp!==x.sum?`<p class="stv-w"><b>${L("Why it matters","Pourquoi c'est important","لماذا يهم")}</b>${nhl(x.imp)}</p>`:""}
         ${x.url?`<a class="stv-go" href="${esc(x.url)}" target="_blank" rel="noopener">${L("Read the article","Lire l'article","اقرأ المقال")} <span>↗</span></a>`:""}</div>
       ${nx||ns?`<div class="stv-nx"><span class="stv-nk">${nx?L("Next","Suivant","التالي"):`${ns.e} ${esc(ns.lb)}`}</span><span class="stv-nt">${esc(nx?nx.t:L("Next section","Rubrique suivante","القسم التالي"))}</span><span class="stv-na">${nx?"↑":"→"}</span></div>`:""}</div>
       <div class="stv-top"><span class="stv-g"><span class="stv-e">${g.e}</span><span class="stv-gl">${esc(g.lb)}</span></span><button type="button" class="stv-x" aria-label="${L("Close","Fermer","إغلاق")}">✕</button></div>
@@ -3404,7 +3423,7 @@ function renderSixty(){if(matchMedia("(max-width:1099px)").matches)tcFilter="all
     return `<a class="nh" href="${esc(h.url)}" target="_blank" rel="noopener" style="--cc:${catColor(c)}"><span class="nh-im${img?"":" map"}"><img src="${img||mp}" alt="" decoding="async" loading="${ix<4?"eager":"lazy"}" data-map="${img?mp:""}" onerror="if(this.dataset.map){this.src=this.dataset.map;this.dataset.map='';this.parentElement.classList.add('map')}"></span>
       <span class="nh-tx"><span class="nh-k">${esc(h.source||"")} · ${agoS(h.date)}${tr?` <i class="nd-lg">${esc(String(h.lang).toUpperCase())}</i>`:""} ${vb(h)}</span><b>${newDot(h.date)}${esc(ttl)}</b>${dsc?`<small class="nh-d">${nhl(dsc)}</small><span class="nh-go">${L("Read the article","Lire l'article","اقرأ المقال")} ↗</span>`:""}</span></a>`;};
   // ---- stories (phone and fold): one circle per section; a tap opens its stories full screen, one per screen ----
-  {const sOfB=({x,k})=>{const nt=x.url&&(B.news||[]).find(h=>h.url===x.url),t=(nt&&nt.t&&nt.t[lang])||x.title,nd=nt&&nt.d&&nt.d[lang],g0=nd||gist(x),g=g0&&fits(g0,t,x.title,nt&&nt.title)&&inLang(g0)?String(g0).replace(BYL,""):"";return {t,src:x.source||"",d:x.date,img:x.img||(nt&&nt.img)||"",mp:(g=>g&&g!=="world"?coverOf(g):"")(geoOf(x,secC(catOf(x)))),sum:g,url:x.url||"",k,c:catOf(x),tag:k===0?L("Top story","À la une","الأبرز"):hot(x)?L("High impact","Fort impact","تأثير كبير"):""};};
+  {const sOfB=({x,k})=>{const nt=x.url&&(B.news||[]).find(h=>h.url===x.url),t=(nt&&nt.t&&nt.t[lang])||x.title,nd=nt&&nt.d&&nt.d[lang],g0=nd||gist(x),g=g0&&fits(g0,t,x.title,nt&&nt.title)&&inLang(g0)?String(g0).replace(BYL,""):"";return {t,src:x.source||"",d:x.date,img:x.img||(nt&&nt.img)||"",mp:(g=>g&&g!=="world"?coverOf(g):"")(geoOf(x,secC(catOf(x)))),sum:g,imp:(i=>i&&inLang(i)&&!fits(i,"")?i:i&&inLang(i)?i:"")(String(x.impact||"").replace(/^\s*(?:impact[^:]{0,30}|why it matters|pourquoi c'est important|الأثر|التأثير)\s*[:：]\s*/i,"").trim()),url:x.url||"",k,c:catOf(x),tag:k===0?L("Top story","À la une","الأبرز"):hot(x)?L("High impact","Fort impact","تأثير كبير"):""};};
    const sOfH=h=>{const t=(h.t&&h.t[lang])||h.title,ds=(h.d&&(h.d[lang]||h.d.en))||h.desc||"",g=ds&&fits(ds,t,h.title)&&inLang(ds)?String(ds).replace(BYL,""):"";return {t,src:h.source||"",d:h.date,img:h.img||"",mp:(g=>g&&g!=="world"?coverOf(g):"")(geoOf(h,secC(h.cat))),sum:g,url:h.url||"",c:h.cat,tr:h.lang&&h.lang!==lang&&t!==h.title?String(h.lang).toUpperCase():""};};
    const S=[];if(list.length)S.push({id:"top",lb:L("Top news","À la une","أهم الأخبار"),e:"⭐",cc:"#d9a441",it:list.map(sOfB)});
    cats.forEach(c=>{const it=[...list.filter(o=>secC(catOf(o.x))===c).map(sOfB),...moreU.filter(h=>moreOf(h)===c).sort((a,b)=>c==="congo"?adiac(b)-adiac(a):0).map(sOfH)];if(it.length)S.push({id:c,lb:catLabel(c),e:em(c),cc:catColor(c),it});});

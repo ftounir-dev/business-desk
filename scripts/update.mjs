@@ -630,6 +630,15 @@ async function photoFor(h) {
   if (alt) bump("sameStoryOtherOutlet");
   return alt;
 }
+// the same story in Bing News: its description, when the titles match closely
+async function bingDesc(h) {
+  const mkt = h.lang === "fr" ? "fr-FR" : "en-US", want = new Set(words(h.title)); if (want.size < 3) return null;
+  const xml = await fetchText(`https://www.bing.com/news/search?q=${encodeURIComponent(h.title.split(" ").slice(0, 12).join(" "))}&format=rss&mkt=${mkt}`, 6000);
+  for (const m of [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].slice(0, 8)) { const b = m[1], got = new Set(words(tag(b, "title")));
+    const hit = [...got].filter(w => want.has(w)).length; if (hit < 3 || hit / Math.max(1, Math.min(want.size, got.size)) < 0.6) continue;
+    const d = cleanDesc(tag(b, "description"), h.title); if (d && summaryFits(d, h.title)) return d.length > 260 ? d.slice(0, 257).replace(/\s+\S*$/, "") + "…" : d; }
+  return null;
+}
 /* Summaries: a story with no description gets the article's own summary (its description tag, else its first real paragraph),
    kept only when it is about the headline. Cached per link, so each article is read once. */
 async function addDescs(list) {
@@ -638,16 +647,17 @@ async function addDescs(list) {
     const t = decode(m[1].replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim(); if (t.length >= 80 && !/cookie|subscribe|abonn|newsletter|javascript|copyright|©|all rights/i.test(t)) return t; } return null; };
   await Promise.all(Array.from({ length: 4 }, async () => {
     while (queue.length && Date.now() < end) { const h = queue.shift(); const c = GN[h.url] || {};
-      if (c.desc !== undefined) { if (c.desc) { h.desc = c.desc; n++; } continue; }
+      if (c.desc !== undefined && (c.desc || Date.now() - (c.dat || 0) < 3 * 36e5)) { if (c.desc) { h.desc = c.desc; n++; } continue; }
       tried++;
       try { const art = /news\.google\.com\/rss\/articles\//.test(h.url || "") ? await gnDecode(h.url) : h.url; if (!art) continue;
         const html = await fetchText(art, 6000);
         const od = (html.match(/<meta[^>]+(?:property|name)=["'](?:og:description|description|twitter:description)["'][^>]*>/i) || [""])[0].match(/content=["']([^"']+)/i);
         let d = od && cleanDesc(od[1], h.title); if (!d) { const fp = firstPara(html); d = fp && cleanDesc(fp, h.title); }
         if (d && !summaryFits(d, h.title)) d = null;
+        if (!d) d = await bingDesc(h);
         if (d) { d = d.length > 260 ? d.slice(0, 257).replace(/\s+\S*$/, "") + "…" : d; h.desc = d; n++; }
-        GN[h.url] = { ...c, desc: d || "", at: c.at || Date.now() };
-      } catch (e) {} } }));
+        GN[h.url] = { ...c, desc: d || "", dat: Date.now(), at: c.at || Date.now() };
+      } catch (e) { try { const d = await bingDesc(h); if (d) { h.desc = d; n++; } GN[h.url] = { ...c, desc: d || "", dat: Date.now(), at: c.at || Date.now() }; } catch {} } } }));
   log.push(`summaries: ${n}/${list.length} (${tried} articles read)`);
 }
 async function addPhotos(list) {
