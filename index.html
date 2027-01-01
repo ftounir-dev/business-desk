@@ -3123,6 +3123,15 @@ html.stv-lock,html.stv-lock body{overflow:hidden}
 #stv .stv-l li{position:relative;padding-inline-start:14px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 #stv .stv-l li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--cc)}
 #stv .stv-l b{color:#fff}
+
+/* ---- stories: designed covers, no press photos ---- */
+#stv .stv-ph{flex-basis:34%!important;background:radial-gradient(140% 100% at 20% 0%,color-mix(in srgb,var(--cc) 38%,#0b1220) 0%,#0a0f18 62%,#070b12 100%)!important}
+#stv .stv-ph::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:18px 18px;mask-image:linear-gradient(180deg,#000 30%,transparent 95%);-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent 95%)}
+#stv .stv-ph.map img{object-fit:cover;opacity:.75;mix-blend-mode:screen}
+#stv .stv-ph.none .stv-big svg{width:84px!important;height:84px!important;stroke-width:1.1!important;opacity:.9}
+#stv .stv-ph.none .stv-big .st-fl{font-size:5rem!important}
+@media (min-width:700px){#stv .stv-ph{flex-basis:42%!important;height:calc(100% - 78px)}#stv .stv-body{flex-basis:58%!important}}
+@media (max-width:1099px){#sixty .st-i{background-image:none!important}}
 </style>
 </head>
 <body>
@@ -3384,7 +3393,7 @@ function storyOpen(si,ii){const S=window.__ST||[];if(!S[si])return;const L=(e,f,
   const nhl=t=>esc(t).replace(/([+−\-–]?\$?\d(?:[\d,.\u202f]*\d)?(?:\s?%|\s?(?:USD|EUR|XAF|FCFA)\b|\s(?:million|billion|bn|milliards?|millions?)\b)?)/g,"<b>$1</b>");
   let dir="";
   const show=()=>{const g=S[si],x=g.it[ii];if(!x){close();return;}
-    v.style.setProperty("--cc",g.cc);const im=x.img||x.mp||"",isMap=!x.img&&!!x.mp,q=u=>esc(u).replace(/'/g,"%27");
+    v.style.setProperty("--cc",g.cc);const im=x.mp||"",isMap=!!x.mp,q=u=>esc(u).replace(/'/g,"%27");   // no press photos (often small or logos): the country map, else the section emblem
     const nx=ii<g.it.length-1?g.it[ii+1]:null,ns=!nx&&si<S.length-1?S[si+1]:null,tl=x.t.length,ts=tl>120?"s":tl>75?"m":"l";
     v.innerHTML=`<div class="stv-card${dir?" "+dir:""}">
       <div class="stv-ph${isMap?" map":im?"":" none"}">${im&&!isMap?`<i class="stv-blur" style="background-image:url('${q(im)}')"></i>`:""}${im?`<img src="${esc(im)}" alt="" decoding="async" onerror="this.parentElement.classList.add('none');this.remove()">`:""}<span class="stv-big">${stIco(g.id,g.e)}</span></div>
@@ -3487,7 +3496,7 @@ function renderSixty(){if(matchMedia("(max-width:1099px)").matches)tcFilter="all
   // ---- stories (phone and fold): one circle per section; a tap opens its stories full screen, one per screen ----
   {const sOfB=({x,k})=>{const nt=x.url&&(B.news||[]).find(h=>h.url===x.url),t=(nt&&nt.t&&nt.t[lang])||x.title,nd=nt&&nt.d&&nt.d[lang],g0=nd||gist(x),g=g0&&fits(g0,t,x.title,nt&&nt.title)&&inLang(g0)?String(g0).replace(BYL,""):"";return {t,src:x.source||"",d:x.date,img:x.img||(nt&&nt.img)||"",mp:(g=>g&&g!=="world"?coverOf(g):"")(geoOf(x,secC(catOf(x)))),sum:g,imp:(i=>i&&inLang(i)&&!fits(i,"")?i:i&&inLang(i)?i:"")(String(x.impact||"").replace(/^\s*(?:impact[^:]{0,30}|why it matters|pourquoi c'est important|الأثر|التأثير)\s*[:：]\s*/i,"").trim()),url:x.url||"",k,c:catOf(x),tag:k===0?L("Top story","À la une","الأبرز"):hot(x)?L("High impact","Fort impact","تأثير كبير"):""};};
    const sOfH=h=>{const t=(h.t&&h.t[lang])||h.title,ds=(h.d&&(h.d[lang]||h.d.en))||h.desc||"",g=ds&&fits(ds,t,h.title)&&inLang(ds)?String(ds).replace(BYL,""):"";return {t,src:h.source||"",d:h.date,img:h.img||"",mp:(g=>g&&g!=="world"?coverOf(g):"")(geoOf(h,secC(h.cat))),sum:g,url:h.url||"",c:h.cat,tr:h.lang&&h.lang!==lang&&t!==h.title?String(h.lang).toUpperCase():""};};
-   const S=[];if(list.length)S.push({id:"top",lb:L("Top news","À la une","أهم الأخبار"),e:"⭐",cc:"#d9a441",it:list.map(sOfB)});
+   const S=[];
    // within a section, the stories that matter most to him come first: economy, money, rules, costs, his industry (drinks, food, packaging, condiments), then the newest
    const INT=/\b(econom\w*|budget\w*|loi de finances|tax\w*|imp[ôo]ts?|tva|vat|douanes?|customs|tariffs?|beac|cobac|cemac|bvmac|banks?|banques?|bancaires?|cr[ée]dits?|credit|loans?|pr[êe]ts?|inflation|prix|prices?|carburant|fuel|[ée]lectricit[ée]|electricity|eau|water|ports?|pointe-noire|imports?|exports?|importations?|exportations?|investiss\w*|invest\w*|industr\w*|usines?|factor\w*|d[ée]cret|decree|r[ée]glement\w*|regulat\w*|change|exchange|dette|debt|fmi|imf|world bank|banque mondiale|p[ée]trole|oil|gas|gaz|sucre|sugar|huiles?|palm\w*|boissons?|beverages?|drinks?|brasseri\w*|breweri\w*|jus|juice|plastiques?|plastics?|pet|emballages?|packaging|mayonnaise|ketchup|condiments?|tomat\w*|fmcg|retail|distribution|supply|approvisionnement|march[ée]s?|markets?|growth|croissance|pib|gdp|salaires?|wages?|emploi|jobs?)\b/gi;
    const score=x=>{const t=x.t+" "+(x.sum||"");return new Set((t.match(INT)||[]).map(w=>w.toLowerCase())).size;};
@@ -3495,7 +3504,7 @@ function renderSixty(){if(matchMedia("(max-width:1099px)").matches)tcFilter="all
    cats.forEach(c=>{const it=[...list.filter(o=>secC(catOf(o.x))===c).map(sOfB).map(x=>({...x,tag:""})),...rank(moreU.filter(h=>moreOf(h)===c).map(sOfH))];if(it.length)S.push({id:c,lb:catLabel(c),e:em(c),cc:catColor(c),it});});
    window.__ST=S;
    const SEENS=store.get("stseen",{}),allSeen=g=>g.it.every(x=>!x.url||SEENS[x.url]);
-   html+=`<div class="st-row" role="list">${S.map((g,i)=>`<button type="button" class="st-b${allSeen(g)?" seen":""}" role="listitem" data-st="${i}" style="--cc:${g.cc}"><span class="st-o"><span class="st-i"${(g.it.find(x=>x.img)||{}).img?` style="background-image:url('${esc(g.it.find(x=>x.img).img).replace(/'/g,"%27")}')"`:""}>${(g.it.find(x=>x.img)||{}).img?"":stIco(g.id,g.e)}</span>${(g.it.find(x=>x.img)||{}).img?`<span class="st-bd">${stIco(g.id,g.e)}</span>`:""}</span><span class="st-l">${esc(g.lb)}</span></button>`).join("")}</div>`;}
+   html+=`<div class="st-row" role="list">${S.map((g,i)=>`<button type="button" class="st-b${allSeen(g)?" seen":""}" role="listitem" data-st="${i}" style="--cc:${g.cc}"><span class="st-o"><span class="st-i">${stIco(g.id,g.e)}</span></span><span class="st-l">${esc(g.lb)}</span></button>`).join("")}</div>`;}
   if(tcFilter==="all"){
     if(list.length)html+=`<section class="nd-sec nd-brief" style="--cc:#d9a441"><div class="nd-hd"><h4><span>⭐</span>${L("Top news","À la une","أهم الأخبار")}<em>${list.length}</em></h4>${list.length>1?dkNav():""}</div><div class="nd-row" tabindex="0">${list.map(bcard).join("")}</div>${ndAll(list.length,5)}</section>`;
     const secs=cats.map(c=>[c,moreU.filter(h=>moreOf(h)===c).sort((a,b)=>c==="congo"?adiac(b)-adiac(a):0).slice(0,15)]).filter(([,l])=>l.length);
