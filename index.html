@@ -3083,6 +3083,41 @@ html.stv-lock,html.stv-lock body{overflow:hidden}
   #mk .mrow.mt2 .t-hz{margin-top:6px!important}
 }
 #stv .stv-x{width:48px!important;height:48px!important;font-size:1.35rem!important;font-weight:700}
+
+/* ---- stories: professional finish ---- */
+@media (max-width:1099px){
+  #sixty .st-o{background:var(--cc)!important;padding:2.5px!important}
+  #sixty .st-b.seen .st-o{background:color-mix(in srgb,var(--text) 18%,transparent)!important}
+  #sixty .st-i{color:var(--cc);background-color:color-mix(in srgb,var(--cc) 10%,var(--surface))!important}
+  #sixty .st-i svg{width:30px;height:30px}
+  #sixty .st-i .st-fl{font-size:1.7rem;line-height:1}
+  #sixty .st-bd{color:var(--cc);width:24px!important;height:24px!important}
+  #sixty .st-bd svg{width:14px;height:14px}
+  #sixty .st-bd .st-fl{font-size:.8rem}
+  #sixty .st-l{font-weight:600!important;letter-spacing:.005em}
+}
+#stv .stv-top{padding-top:calc(env(safe-area-inset-top,0px) + 14px)!important}
+#stv .stv-g{gap:10px;font-size:.78rem!important;font-weight:800!important;letter-spacing:.09em;text-transform:uppercase}
+#stv .stv-e{width:30px!important;height:30px!important;box-shadow:none!important;border:1px solid rgba(255,255,255,.28);background:rgba(0,0,0,.35)!important;color:#fff}
+#stv .stv-e svg{width:16px;height:16px}#stv .stv-e .st-fl{font-size:.9rem}
+#stv .stv-x{width:44px!important;height:44px!important;font-size:1.1rem!important;font-weight:400!important;border:1px solid rgba(255,255,255,.28);background:rgba(0,0,0,.35)!important}
+#stv .stv-ph.none .stv-big{color:color-mix(in srgb,var(--cc) 75%,#fff);font-size:0}
+#stv .stv-ph.none .stv-big svg{width:96px;height:96px;opacity:.85;stroke-width:1.2}
+#stv .stv-ph.none .stv-big .st-fl{font-size:6rem}
+#stv .stv-bar{width:28px!important;height:3px!important}
+#stv .stv-k{font-size:.76rem!important;letter-spacing:.01em}
+#stv .stv-k .stv-tag{font-size:.68rem!important}
+#stv .stv-t{letter-spacing:-.012em}
+#stv .stv-s{color:rgba(255,255,255,.82)!important}
+#stv .stv-w{background:transparent!important;border-radius:0!important;padding:2px 0 2px 12px!important;border-inline-start:2px solid var(--cc)!important}
+[dir=rtl] #stv .stv-w{padding:2px 12px 2px 0!important}
+#stv .stv-go{padding:11px 18px!important;border-radius:10px!important;background:transparent!important;color:#fff!important;border:1px solid rgba(255,255,255,.4);box-shadow:none!important;font-weight:700!important;font-size:.9rem!important}
+#stv .stv-go span{color:#fff!important;font-weight:400!important}
+#stv .stv-go:active{background:rgba(255,255,255,.1)!important}
+#stv .stv-nx{background:transparent!important;border:0!important;border-top:1px solid rgba(255,255,255,.14)!important;border-radius:0!important;margin:0 22px calc(env(safe-area-inset-bottom,0px) + 10px)!important;padding:12px 0 4px!important}
+#stv .stv-nk{color:rgba(255,255,255,.55)!important}
+#stv .stv-nt{color:rgba(255,255,255,.78)!important}
+@media (min-width:700px){#stv .stv-nx{flex:0 0 calc(100% - 44px)!important}}
 </style>
 </head>
 <body>
@@ -3326,6 +3361,17 @@ function packSixty(){const g=$("#sixty");if(!g)return;const kids=[...g.children]
   if(g._ro){g._ro.disconnect();g._ro.observe(g);kids.forEach(k=>g._ro.observe(k));}}
 addEventListener("resize",()=>{clearTimeout(_pk);_pk=setTimeout(packSixty,150);});
 document.addEventListener("load",e=>{if(e.target.tagName==="IMG"&&e.target.closest("#sixty")){clearTimeout(_pk);_pk=setTimeout(packSixty,120);}},true);
+/* line icons for the story sections (flags stay for Congo and Lebanon) */
+const ST_ICO=(()=>{const sv=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;return {
+  top:sv('<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>'),
+  africa:sv('<circle cx="12" cy="12" r="8.5"/><path d="M9 6.5c1.5.5 2 2 1.2 3.2-.8 1.1.3 2.3 1.6 2.4 1.5.1 2 1.6 1.2 2.8l-1 1.6M15.5 6.8c-.6 1-.2 2 .8 2.4"/>'),
+  worldwide:sv('<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5s-1.1 5.9-3.6 8.5c-2.5-2.6-3.6-5.4-3.6-8.5S9.5 6.1 12 3.5z"/>'),
+  markets:sv('<path d="M4 19.5h16"/><path d="M5 15l4-4.5 3.5 3 6.5-7"/><path d="M15 6.5h4v4"/>'),
+  finance:sv('<path d="M3.5 9.5L12 4.5l8.5 5"/><path d="M5.5 10v7M9.8 10v7M14.2 10v7M18.5 10v7"/><path d="M3.5 19.5h17"/>'),
+  accounting:sv('<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8h7M8.5 11.5h7M8.5 15h4"/>'),
+  tech:sv('<rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3.5v3.5M14 3.5v3.5M10 17v3.5M14 17v3.5M3.5 10H7M3.5 14H7M17 10h3.5M17 14h3.5"/>'),
+  ideas:sv('<path d="M9 17.5h6M10 20.5h4"/><path d="M12 3.5a5.5 5.5 0 0 0-3.3 9.9c.6.5.9 1.1.9 1.8v.8h4.8v-.8c0-.7.3-1.3.9-1.8A5.5 5.5 0 0 0 12 3.5z"/>')};})();
+const stIco=(id,e)=>ST_ICO[id]||`<span class="st-fl">${e}</span>`;
 /* Stories viewer: full screen, one story per screen. Tap right: next; tap left: back; swipe down or ✕: close. At the end of a section it moves to the next one. */
 function storyOpen(si,ii){const S=window.__ST||[];if(!S[si])return;const L=(e,f,a)=>lang==="fr"?f:lang==="ar"?a:e;
   let v=document.getElementById("stv");if(!v){v=document.createElement("div");v.id="stv";v.setAttribute("role","dialog");v.setAttribute("aria-modal","true");document.body.appendChild(v);}
@@ -3336,13 +3382,13 @@ function storyOpen(si,ii){const S=window.__ST||[];if(!S[si])return;const L=(e,f,
     v.style.setProperty("--cc",g.cc);const im=x.img||x.mp||"",isMap=!x.img&&!!x.mp,q=u=>esc(u).replace(/'/g,"%27");
     const nx=ii<g.it.length-1?g.it[ii+1]:null,ns=!nx&&si<S.length-1?S[si+1]:null,tl=x.t.length,ts=tl>120?"s":tl>75?"m":"l";
     v.innerHTML=`<div class="stv-card${dir?" "+dir:""}">
-      <div class="stv-ph${isMap?" map":im?"":" none"}">${im&&!isMap?`<i class="stv-blur" style="background-image:url('${q(im)}')"></i>`:""}${im?`<img src="${esc(im)}" alt="" decoding="async" onerror="this.parentElement.classList.add('none');this.remove()">`:""}<span class="stv-big">${g.e}</span></div>
+      <div class="stv-ph${isMap?" map":im?"":" none"}">${im&&!isMap?`<i class="stv-blur" style="background-image:url('${q(im)}')"></i>`:""}${im?`<img src="${esc(im)}" alt="" decoding="async" onerror="this.parentElement.classList.add('none');this.remove()">`:""}<span class="stv-big">${stIco(g.id,g.e)}</span></div>
       <div class="stv-body"><span class="stv-bar"></span>
         <span class="stv-k">${x.tag?`<b class="stv-tag">${esc(x.tag)}</b>`:""}<span>${esc(x.src)}</span>${x.d?`<span>${ago(x.d)}</span>`:""}${x.tr?`<span class="stv-lg">${x.tr}</span>`:""}</span>
         <h2 class="stv-t ${ts}">${esc(x.t)}</h2>${x.sum?`<p class="stv-s">${nhl(x.sum)}</p>`:""}${x.imp&&x.imp!==x.sum?`<p class="stv-w"><b>${L("Why it matters","Pourquoi c'est important","لماذا يهم")}</b>${nhl(x.imp)}</p>`:""}
         ${x.url?`<a class="stv-go" href="${esc(x.url)}" target="_blank" rel="noopener">${L("Read the article","Lire l'article","اقرأ المقال")} <span>↗</span></a>`:""}</div>
-      ${nx||ns?`<div class="stv-nx"><span class="stv-nk">${nx?L("Next","Suivant","التالي"):`${ns.e} ${esc(ns.lb)}`}</span><span class="stv-nt">${esc(nx?nx.t:L("Next section","Rubrique suivante","القسم التالي"))}</span><span class="stv-na">${nx?"↑":"→"}</span></div>`:""}</div>
-      <div class="stv-top"><span class="stv-g"><span class="stv-e">${g.e}</span><span class="stv-gl">${esc(g.lb)}</span></span><button type="button" class="stv-x" aria-label="${L("Close","Fermer","إغلاق")}">✕</button></div>
+      ${nx||ns?`<div class="stv-nx"><span class="stv-nk">${nx?L("Next","Suivant","التالي"):esc(ns.lb)}</span><span class="stv-nt">${esc(nx?nx.t:L("Next section","Rubrique suivante","القسم التالي"))}</span><span class="stv-na">${nx?"↑":"→"}</span></div>`:""}</div>
+      <div class="stv-top"><span class="stv-g"><span class="stv-e">${stIco(g.id,g.e)}</span><span class="stv-gl">${esc(g.lb)}</span></span><button type="button" class="stv-x" aria-label="${L("Close","Fermer","إغلاق")}">✕</button></div>
       <button type="button" class="stv-p" aria-label="${L("Previous","Précédent","السابق")}"></button><button type="button" class="stv-n" aria-label="${L("Next","Suivant","التالي")}"></button>`;
     v.querySelector(".stv-x").onclick=e=>{e.stopPropagation();close();};
     const rtl=document.documentElement.dir==="rtl";
@@ -3441,10 +3487,10 @@ function renderSixty(){if(matchMedia("(max-width:1099px)").matches)tcFilter="all
    const INT=/\b(econom\w*|budget\w*|loi de finances|tax\w*|imp[ôo]ts?|tva|vat|douanes?|customs|tariffs?|beac|cobac|cemac|bvmac|banks?|banques?|bancaires?|cr[ée]dits?|credit|loans?|pr[êe]ts?|inflation|prix|prices?|carburant|fuel|[ée]lectricit[ée]|electricity|eau|water|ports?|pointe-noire|imports?|exports?|importations?|exportations?|investiss\w*|invest\w*|industr\w*|usines?|factor\w*|d[ée]cret|decree|r[ée]glement\w*|regulat\w*|change|exchange|dette|debt|fmi|imf|world bank|banque mondiale|p[ée]trole|oil|gas|gaz|sucre|sugar|huiles?|palm\w*|boissons?|beverages?|drinks?|brasseri\w*|breweri\w*|jus|juice|plastiques?|plastics?|pet|emballages?|packaging|mayonnaise|ketchup|condiments?|tomat\w*|fmcg|retail|distribution|supply|approvisionnement|march[ée]s?|markets?|growth|croissance|pib|gdp|salaires?|wages?|emploi|jobs?)\b/gi;
    const score=x=>{const t=x.t+" "+(x.sum||"");return new Set((t.match(INT)||[]).map(w=>w.toLowerCase())).size;};
    const rank=it=>it.map((x,i)=>({x,i,s:Math.min(score(x),4)})).sort((a,b)=>b.s-a.s||(new Date(b.x.d||0)-new Date(a.x.d||0))||a.i-b.i).map(o=>o.x);
-   cats.forEach(c=>{const it=[...list.filter(o=>secC(catOf(o.x))===c).map(sOfB),...rank(moreU.filter(h=>moreOf(h)===c).map(sOfH))];if(it.length)S.push({id:c,lb:catLabel(c),e:em(c),cc:catColor(c),it});});
+   cats.forEach(c=>{const it=[...list.filter(o=>secC(catOf(o.x))===c).map(sOfB).map(x=>({...x,tag:""})),...rank(moreU.filter(h=>moreOf(h)===c).map(sOfH))];if(it.length)S.push({id:c,lb:catLabel(c),e:em(c),cc:catColor(c),it});});
    window.__ST=S;
    const SEENS=store.get("stseen",{}),allSeen=g=>g.it.every(x=>!x.url||SEENS[x.url]);
-   html+=`<div class="st-row" role="list">${S.map((g,i)=>`<button type="button" class="st-b${allSeen(g)?" seen":""}" role="listitem" data-st="${i}" style="--cc:${g.cc}"><span class="st-o"><span class="st-i"${(g.it.find(x=>x.img)||{}).img?` style="background-image:url('${esc(g.it.find(x=>x.img).img).replace(/'/g,"%27")}')"`:""}>${(g.it.find(x=>x.img)||{}).img?"":g.e}</span>${(g.it.find(x=>x.img)||{}).img?`<span class="st-bd">${g.e}</span>`:""}</span><span class="st-l">${esc(g.lb)}</span></button>`).join("")}</div>`;}
+   html+=`<div class="st-row" role="list">${S.map((g,i)=>`<button type="button" class="st-b${allSeen(g)?" seen":""}" role="listitem" data-st="${i}" style="--cc:${g.cc}"><span class="st-o"><span class="st-i"${(g.it.find(x=>x.img)||{}).img?` style="background-image:url('${esc(g.it.find(x=>x.img).img).replace(/'/g,"%27")}')"`:""}>${(g.it.find(x=>x.img)||{}).img?"":stIco(g.id,g.e)}</span>${(g.it.find(x=>x.img)||{}).img?`<span class="st-bd">${stIco(g.id,g.e)}</span>`:""}</span><span class="st-l">${esc(g.lb)}</span></button>`).join("")}</div>`;}
   if(tcFilter==="all"){
     if(list.length)html+=`<section class="nd-sec nd-brief" style="--cc:#d9a441"><div class="nd-hd"><h4><span>⭐</span>${L("Top news","À la une","أهم الأخبار")}<em>${list.length}</em></h4>${list.length>1?dkNav():""}</div><div class="nd-row" tabindex="0">${list.map(bcard).join("")}</div>${ndAll(list.length,5)}</section>`;
     const secs=cats.map(c=>[c,moreU.filter(h=>moreOf(h)===c).sort((a,b)=>c==="congo"?adiac(b)-adiac(a):0).slice(0,15)]).filter(([,l])=>l.length);
