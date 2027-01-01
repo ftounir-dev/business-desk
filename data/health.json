@@ -1,9 +1,9 @@
 {
- "at": "2027-01-01T18:12:02.284Z",
+ "at": "2027-01-01T19:31:36.544Z",
  "ok": false,
  "counts": {
   "high": 2,
-  "medium": 5,
+  "medium": 6,
   "low": 2
  },
  "issues": [
@@ -18,12 +18,12 @@
   },
   {
    "sev": "high",
-   "where": "arabic:edition",
-   "what": "9 of 9 edition stories have no Arabic text",
-   "fix": "i18n.mjs translation pass",
+   "where": "edition",
+   "what": "edition has 4 stories",
+   "fix": "update.mjs summary",
    "level": "high",
-   "key": "arabic:edition",
-   "text": "9 of 9 edition stories have no Arabic text"
+   "key": "edition",
+   "text": "edition has 4 stories"
   },
   {
    "sev": "medium",
@@ -55,20 +55,29 @@
   {
    "sev": "medium",
    "where": "edition",
-   "what": "fr edition has 8 stories vs 9 in English",
+   "what": "fr edition has 3 stories vs 4 in English",
    "fix": "translation pass",
    "level": "medium",
    "key": "edition",
-   "text": "fr edition has 8 stories vs 9 in English"
+   "text": "fr edition has 3 stories vs 4 in English"
   },
   {
    "sev": "medium",
    "where": "edition",
-   "what": "ar edition has 0 stories vs 9 in English",
+   "what": "ar edition has 3 stories vs 4 in English",
    "fix": "translation pass",
    "level": "medium",
    "key": "edition",
-   "text": "ar edition has 0 stories vs 9 in English"
+   "text": "ar edition has 3 stories vs 4 in English"
+  },
+  {
+   "sev": "medium",
+   "where": "arabic:edition",
+   "what": "1 of 4 edition stories have no Arabic text",
+   "fix": "i18n.mjs translation pass",
+   "level": "medium",
+   "key": "arabic:edition",
+   "text": "1 of 4 edition stories have no Arabic text"
   },
   {
    "sev": "low",
