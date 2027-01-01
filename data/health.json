@@ -1,9 +1,9 @@
 {
- "at": "2027-01-01T13:42:14.300Z",
+ "at": "2027-01-01T15:10:08.159Z",
  "ok": false,
  "counts": {
-  "high": 3,
-  "medium": 2,
+  "high": 4,
+  "medium": 3,
   "low": 2
  },
  "issues": [
@@ -27,12 +27,30 @@
   },
   {
    "sev": "high",
+   "where": "news:diaspora",
+   "what": "only 0 stories in the last 48 h",
+   "fix": "widen the section's queries in config.json",
+   "level": "high",
+   "key": "news:diaspora",
+   "text": "only 0 stories in the last 48 h"
+  },
+  {
+   "sev": "high",
    "where": "arabic:edition",
-   "what": "7 of 7 edition stories have no Arabic text",
+   "what": "5 of 7 edition stories have no Arabic text",
    "fix": "i18n.mjs translation pass",
    "level": "high",
    "key": "arabic:edition",
-   "text": "7 of 7 edition stories have no Arabic text"
+   "text": "5 of 7 edition stories have no Arabic text"
+  },
+  {
+   "sev": "medium",
+   "where": "news:industry",
+   "what": "only 1 stories in the last 48 h",
+   "fix": "widen the section's queries in config.json",
+   "level": "medium",
+   "key": "news:industry",
+   "text": "only 1 stories in the last 48 h"
   },
   {
    "sev": "medium",
@@ -46,11 +64,11 @@
   {
    "sev": "medium",
    "where": "edition",
-   "what": "ar edition has 0 stories vs 7 in English",
+   "what": "ar edition has 2 stories vs 7 in English",
    "fix": "translation pass",
    "level": "medium",
    "key": "edition",
-   "text": "ar edition has 0 stories vs 7 in English"
+   "text": "ar edition has 2 stories vs 7 in English"
   },
   {
    "sev": "low",

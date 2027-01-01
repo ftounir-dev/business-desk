@@ -1,6 +1,48 @@
 {
  "runs": [
   {
+   "at": "2027-01-01T15:07:46.587Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "soyoil",
+     "rule": "not verified: only Biomass Magazine (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "The USDA December WASDE report maintained steady forecasts for soybean oil use in biofuel, failing to provide fresh bullish catalysts."
+    },
+    {
+     "id": "soyoil",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "As crude oil faced pressure, soybean oil prices followed energy markets down rather than traditional grain fundamentals."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.7% and MEG futures +1.9% in China, adding about 320 RMB to the raw-material cost of a tonne of PET (+4.8%)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent rose $6.01, or 7.1%, to $90.33 and WTI 5.9% to $80.87 on 31 December after Trump's security officials met on next steps in the Iran war, Reuters reported; Iran said it was ready for all-out war."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.7% and MEG futures +1.9% in China, adding about 320 RMB to the raw-material cost of a tonne of PET (+4.8%)."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned for now; US crude stocks rose 828,000 barrels and the dollar held near a 21-month high."
+    }
+   ]
+  },
+  {
    "at": "2027-01-01T13:42:03.109Z",
    "mode": "rules",
    "findings": [
@@ -4143,102 +4185,6 @@
      "rule": "background not verified",
      "action": "removed",
      "text": "Sterling remains under pressure near multi-month lows as markets continuously reassess the policy divergence between the Federal Reserve and the Bank of England."
-    }
-   ]
-  },
-  {
-   "at": "2026-12-29T12:35:52.348Z",
-   "mode": "rules",
-   "findings": [
-    {
-     "id": "soyoil",
-     "rule": "not a cause (describes the price or its consequence)",
-     "action": "removed",
-     "text": "Soybean prices remained firm in global trade at EUR 0.82/kg FOB, supporting underlying raw material costs for soybean oil."
-    },
-    {
-     "id": "soyoil",
-     "rule": "not verified: only AgroLatam (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Chinese demand concerns weighed on the broader soy complex, capping potential price gains."
-    },
-    {
-     "id": "soyoil",
-     "rule": "no cause confirmed by reliable sources",
-     "action": "flagged",
-     "text": "Up 1.6% on the day, reaching 1,300.50 USD/t"
-    },
-    {
-     "id": "soyoil",
-     "rule": "summary replaced: no reliable cause for the move",
-     "action": "updated",
-     "text": "Up 1.6% on the day, reaching 1,300.50 USD/t"
-    },
-    {
-     "id": "cocoa",
-     "rule": "not verified: only no source (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Abundant global supplies weighed on prices as overall availability satisfied current manufacturing needs."
-    },
-    {
-     "id": "cocoa",
-     "rule": "not verified: only Barchart.com (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "A stronger US dollar makes dollar-priced cocoa more expensive for buyers using other currencies, reducing their demand."
-    },
-    {
-     "id": "cocoa",
-     "rule": "no cause confirmed by reliable sources",
-     "action": "flagged",
-     "text": "Down 3.3% over the past week, from ~5,733 to 5,543 USD/t"
-    },
-    {
-     "id": "cocoa",
-     "rule": "summary replaced: no reliable cause for the move",
-     "action": "updated",
-     "text": "Down 3.3% over the past week, from ~5,733 to 5,543 USD/t"
-    },
-    {
-     "id": "pet_cn",
-     "rule": "feedstock cost change measured from PTA and MEG futures",
-     "action": "added as price data",
-     "text": "Feedstock costs rose over the week: PTA futures +0.1% and MEG futures +1.9% in China, adding about 36 RMB to the raw-material cost of a tonne of PET (+0.5%)."
-    },
-    {
-     "id": "pet_cn",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Brent dropped 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned and US crude stocks rose; Zhengzhou PET futures then dropped 1.77% to 7,750 yuan/t on 24 December."
-    },
-    {
-     "id": "pet_fea",
-     "rule": "feedstock cost change measured from PTA and MEG futures",
-     "action": "added as price data",
-     "text": "Feedstock costs rose over the week: PTA futures +0.1% and MEG futures +1.9% in China, adding about 36 RMB to the raw-material cost of a tonne of PET (+0.5%)."
-    },
-    {
-     "id": "pet_fea",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Crude fell more than 3% on 23 December after Trump ruled out immediate action on Iran; on 24 December Zhengzhou PET futures fell 1.75% to 7,752 yuan/t and PTA 1.92%."
-    },
-    {
-     "id": "ojuice",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Soft commodity markets are navigating shifting supply expectations and crop outlooks heading into 2027, which buyers should monitor for cost stability."
-    },
-    {
-     "id": "ojuice",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A normal fluctuation: +3.6% is inside this market's usual range of about ±18.9% over this period, so no specific event is needed to explain it."
-    },
-    {
-     "id": "gbpusd",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Persistent rate-hike bets between the Fed and Bank of England continue to dictate sterling's range, impacting imported raw material costs for dollar-paying CFOs."
     }
    ]
   }
