@@ -3467,9 +3467,16 @@ function renderSixty(){if(matchMedia("(max-width:1099px)").matches)tcFilter="all
   const adiac=h=>/adiac-congo|d[ée]p[êe]ches de brazzaville/i.test((h.source||"")+" "+(h.url||""));
   const otherCemac=h=>/\b(cameroun|cameroon|gabon|tchad|chad|centrafri|guinee equatoriale|equatorial guinea)\b/i.test(((h.title||"")+" "+((h.t&&h.t.en)||"")).normalize("NFD").replace(/[\u0300-\u036f]/g,""));
   const secC=c=>({official:"congo",cemac:"africa"})[c]||c;   // sections: Congo (with official notices), Lebanon, Africa & CEMAC, World, Finance & Economy, Tech, CFO
-  const moreOf=h=>secC(h.cat==="congo"&&!isCG(h)&&!(adiac(h)&&!otherCemac(h))?"cemac":h.cat);   // a Dépêches de Brazzaville story is Congo unless it names another CEMAC country   // Congo and CEMAC are two sections
+  // Congo = stories about the Republic of Congo; CEMAC-wide or other countries' stories go to Africa & CEMAC (and Congo stories found there come back to Congo)
+  const CEM=/\b(cemac|ceeac|beac|cobac|bvmac|afrique centrale|central africa\w*|zone franc|six (pays|etats|chefs d'etat|heads of state))\b/i;
+  const placeOf=(h,c0)=>{c0=c0||h.cat;const t=((h.title||"")+" "+((h.t&&h.t.en)||"")).normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+    const OTH=/\b(senegal|nigeria|ghana|kenya|egypt\w*|ethiopi\w*|afrique du sud|south africa|maroc|morocco|algerie|algeria|tunisie|tunisia|cote d'ivoire|ivory coast|cameroun|cameroon|gabon|tchad|chad|centrafri\w*|guinee|guinea|angola|rdc|drc|kinshasa|zambi\w*|tanzani\w*|ouganda|uganda|rwanda|mozambique|zimbabwe|namibi\w*|botswana|mali|niger\b|burkina|benin|togo|soudan|sudan|libye|libya|madagascar|maurice|mauritius|uemoa|bceao|cedeao|ecowas)\b/i;
+    if(c0==="congo"||c0==="official")return isCG(h)?"congo":(otherCemac(h)||CEM.test(t)||OTH.test(t))?"africa":"congo";
+    if(c0==="africa"||c0==="cemac")return isCG(h)?"congo":"africa";
+    return secC(c0);};
+  const moreOf=h=>placeOf(h);   // a Dépêches de Brazzaville story is Congo unless it names another CEMAC country   // Congo and CEMAC are two sections
   const T_ORDER=["congo","lebanon","africa","worldwide","markets","finance","accounting","tech","ideas"],tOrd=c=>{const i=T_ORDER.indexOf(c);return i<0?99:i;};
-  const cats=[...new Set([...items.map(x=>secC(catOf(x))),...more.map(moreOf)])].sort((a,b)=>tOrd(a)-tOrd(b));   // Today: briefing, Congo, Lebanon, CEMAC, World, then the rest
+  const cats=[...new Set([...items.map(x=>placeOf(x,catOf(x))),...more.map(moreOf)])].sort((a,b)=>tOrd(a)-tOrd(b));   // Today: briefing, Congo, Lebanon, CEMAC, World, then the rest
   if(tcFilter!=="all"&&!cats.includes(tcFilter))tcFilter="all";
   const chips=`<div class="tc-chips">${[["all","✨",L("All","Tout","الكل"),n+more.length],...cats.map(c=>[c,em(c),catLabel(c),items.filter(x=>secC(catOf(x))===c).length+more.filter(h=>moreOf(h)===c).length])].map(([id,e,lb,k])=>`<button type="button" class="tc-chip${tcFilter===id?" on":""}" data-tf="${id}" style="--cc:${id==="all"?"#d9a441":catColor(id)}"><span>${e}</span>${esc(lb)}<em>${k}</em></button>`).join("")}</div>`;
   const dots=`<div class="tc-dots">${items.map(x=>`<i class="${isR(x)?"on":""}" style="--cc:${catColor(catOf(x))}"></i>`).join("")}</div>`;
@@ -3523,7 +3530,7 @@ function renderSixty(){if(matchMedia("(max-width:1099px)").matches)tcFilter="all
    const INT=/\b(econom\w*|budget\w*|loi de finances|tax\w*|imp[ôo]ts?|tva|vat|douanes?|customs|tariffs?|beac|cobac|cemac|bvmac|banks?|banques?|bancaires?|cr[ée]dits?|credit|loans?|pr[êe]ts?|inflation|prix|prices?|carburant|fuel|[ée]lectricit[ée]|electricity|eau|water|ports?|pointe-noire|imports?|exports?|importations?|exportations?|investiss\w*|invest\w*|industr\w*|usines?|factor\w*|d[ée]cret|decree|r[ée]glement\w*|regulat\w*|change|exchange|dette|debt|fmi|imf|world bank|banque mondiale|p[ée]trole|oil|gas|gaz|sucre|sugar|huiles?|palm\w*|boissons?|beverages?|drinks?|brasseri\w*|breweri\w*|jus|juice|plastiques?|plastics?|pet|emballages?|packaging|mayonnaise|ketchup|condiments?|tomat\w*|fmcg|retail|distribution|supply|approvisionnement|march[ée]s?|markets?|growth|croissance|pib|gdp|salaires?|wages?|emploi|jobs?)\b/gi;
    const score=x=>{const t=x.t+" "+(x.sum||"");return new Set((t.match(INT)||[]).map(w=>w.toLowerCase())).size;};
    const rank=it=>it.map((x,i)=>({x,i,s:Math.min(score(x),4)})).sort((a,b)=>b.s-a.s||(new Date(b.x.d||0)-new Date(a.x.d||0))||a.i-b.i).map(o=>o.x);
-   cats.forEach(c=>{const seenU=new Set(),it=[...list.filter(o=>secC(catOf(o.x))===c).map(sOfB).map(x=>({...x,tag:""})),...rank(moreU.filter(h=>moreOf(h)===c).map(sOfH))].filter(x=>{const k=x.url||x.t;if(seenU.has(k))return false;seenU.add(k);return true;});/* one story once */if(it.length)S.push({id:c,lb:catLabel(c),e:em(c),cc:catColor(c),it});});
+   cats.forEach(c=>{const seenU=new Set(),it=[...list.filter(o=>placeOf(o.x,catOf(o.x))===c).map(sOfB).map(x=>({...x,tag:""})),...rank(moreU.filter(h=>moreOf(h)===c).map(sOfH))].filter(x=>{const k=x.url||x.t;if(seenU.has(k))return false;seenU.add(k);return true;});/* one story once */if(it.length)S.push({id:c,lb:catLabel(c),e:em(c),cc:catColor(c),it});});
    // a story read more than 30 minutes ago leaves its section; an empty section is not shown
    {const RD=store.get("stseen",{}),t0=Date.now()-30*6e4;for(let i=S.length-1;i>=0;i--){S[i].it=S[i].it.filter(x=>!(x.url&&RD[x.url]&&RD[x.url]<t0)).slice(0,10);if(!S[i].it.length)S.splice(i,1);}}
    window.__ST=S;
