@@ -3182,6 +3182,24 @@ html.stv-lock,html.stv-lock body{overflow:hidden}
 #stv .stv-ph.art .stv-art{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:color-mix(in srgb,var(--cc) 80%,#fff);padding:70px 40px 10px}
 #stv .stv-ph.art .stv-art svg{width:min(78%,340px);height:auto;filter:drop-shadow(0 18px 40px color-mix(in srgb,var(--cc) 45%,transparent))}
 #stv .stv-ph.art{background:radial-gradient(90% 80% at 50% 45%,color-mix(in srgb,var(--cc) 34%,#0b1220) 0%,#0a0f18 60%,#070b12 100%)!important}
+
+/* ---- Web Today: news in lines ---- */
+@media (min-width:1100px){
+  #sixty .wl-h{font-family:var(--display);font-size:1.6rem;margin:4px 0 16px}
+  #sixty .wl{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:28px 36px;align-items:start}
+  #sixty .wl-s{min-width:0}
+  #sixty .wl-sh{display:flex;align-items:center;gap:9px;margin:0 0 4px;padding:0 0 8px;border-bottom:2px solid var(--cc);font-family:var(--display);font-size:1.15rem;font-weight:700;color:var(--text)}
+  #sixty .wl-ic{display:inline-flex;width:22px;height:22px;align-items:center;justify-content:center;color:var(--cc)}
+  #sixty .wl-ic svg{width:20px;height:20px}#sixty .wl-ic .st-fl{font-size:1.05rem;line-height:1}
+  #sixty .wl-l{list-style:none;margin:0;padding:0}
+  #sixty .wl-l li{border-bottom:1px solid var(--line)}
+  #sixty .wl-a{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:9px 2px;color:var(--text);text-decoration:none}
+  #sixty .wl-a:hover .wl-t{color:var(--cc);text-decoration:underline;text-underline-offset:3px}
+  #sixty .wl-t{flex:1;min-width:0;font-size:.95rem;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  #sixty .wl-m{flex:none;max-width:38%;font-size:.76rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #sixty .wl-empty{color:var(--muted)}
+  #sixty .st-row,#sixty .tc-chips{display:none!important}
+}
 </style>
 </head>
 <body>
@@ -3507,6 +3525,11 @@ function storyOpen(si,ii){const S=window.__ST||[];if(!S[si])return;const L=(e,f,
   v.addEventListener("click",e=>{if(v._sw&&Date.now()-v._sw<400&&!e.target.closest(".stv-go,.stv-x")){e.stopPropagation();e.preventDefault();}},true);
   window.addEventListener("popstate",function ps(){if(v.classList.contains("on")){v.classList.remove("on");document.documentElement.classList.remove("stv-lock");document.removeEventListener("keydown",kd);}window.removeEventListener("popstate",ps);});
   history.pushState({stv:1},"");document.addEventListener("keydown",kd);document.documentElement.classList.add("stv-lock");v.classList.add("on");show();}
+/* Web Today: every section as plain lines (headline · source · time), no filters, no cards, no pictures */
+function webLines(S){const L=(e,f,a)=>lang==="fr"?f:lang==="ar"?a:e;
+  const ago=d=>{if(!d)return"";const m=Math.round((Date.now()-new Date(d))/6e4);return m<60?L(`${Math.max(1,m)} min`,`${Math.max(1,m)} min`,`${Math.max(1,m)} د`):m<1440?L(`${Math.round(m/60)} h`,`${Math.round(m/60)} h`,`${Math.round(m/60)} س`):L(`${Math.round(m/1440)} d`,`${Math.round(m/1440)} j`,`${Math.round(m/1440)} ي`);};
+  if(!S.length)return `<p class="wl-empty">${L("No news right now.","Pas d'actualité pour le moment.","لا أخبار الآن.")}</p>`;
+  return `<div class="wl">${S.map(g=>`<section class="wl-s" style="--cc:${g.cc}"><h3 class="wl-sh"><span class="wl-ic">${stIco(g.id,g.e)}</span>${esc(g.lb)}</h3><ol class="wl-l">${g.it.map(x=>`<li><a class="wl-a" href="${esc(x.url||"#")}" target="_blank" rel="noopener"${x.note&&x.note.why?` title="${esc(x.note.why)}"`:""}><span class="wl-t">${esc(x.t)}</span><span class="wl-m">${esc(x.src||"")}${x.d?` · ${ago(x.d)}`:""}</span></a></li>`).join("")}</ol></section>`).join("")}</div>`;}
 function renderSixty(){if(matchMedia("(max-width:1099px)").matches)tcFilter="all";   // phone and fold: sections open as stories, not filters
 
   const FLUFF=/\b(time to (buy|sell)|prediction:|investment in [\w .&-]+ (made )?today|worth this much|if you invested|could make you|here'?s what i think|what i think it'?s worth|could (rise|soar|jump|surge|double) \d|beat the s&p|is it a buy|should you buy|stocks? to buy|millionaire|(\d+|three|two|five) reasons why|playoffs?|touchdown|quarterback|head coach|tupelo|varsity|defen[cs]e (led|held)|season opener)\b/i;
@@ -3611,6 +3634,7 @@ function renderSixty(){if(matchMedia("(max-width:1099px)").matches)tcFilter="all
       ${ml.length>show?`<button type="button" class="tm-all" id="tm-all">${L("Show all","Tout afficher","عرض الكل")} (${ml.length-show})</button>`:""}</div>`; }
   if(read>=n)html+=`<div class="tc-done"><b>🎉 ${L("You're all caught up","Vous êtes à jour","أنت على اطلاع كامل")}</b><span>${L("Next edition around","Prochaine édition vers","العدد التالي حوالي")} ${edNext().toLocaleTimeString(loc(),{hour:"2-digit",minute:"2-digit"})}</span></div>`;
   {const m=MUTE.get();if(m.t.length||m.s.length)html+=`<div class="mute-rs">${m.s.length?`<span>${L("Hidden sources:","Sources masquées :","مصادر مخفية:")} ${m.s.map(esc).join(", ")}</span>`:""}<button type="button" id="mute-undo">${L("Show hidden stories again","Réafficher les articles masqués","إظهار المقالات المخفية")}</button></div>`;}
+  if(matchMedia("(min-width:1100px)").matches)html=webLines(window.__ST||[]);   // web: the news as plain lines by section (phone and fold keep the stories)
   $("#sixty").innerHTML=html;
   $("#mute-undo")?.addEventListener("click",()=>{store.set("mute",{t:[],s:[]});renderSixty();});
   $("#sixty").querySelectorAll("[data-tf]").forEach(b=>b.onclick=()=>{tcFilter=b.dataset.tf;renderSixty();});
