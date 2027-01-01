@@ -1,12 +1,12 @@
 {
- "at": "2027-01-01T10:11:56.333Z",
+ "at": "2027-01-01T10:22:07.500Z",
  "checked": {
   "markets": 29,
   "news": 45,
   "briefing": 8
  },
- "found": 2,
- "fixed": 2,
+ "found": 4,
+ "fixed": 4,
  "issues": [
   {
    "area": "history",
@@ -15,6 +15,14 @@
   {
    "area": "history",
    "what": "palmoil: 1M 14.0% vs 10.2% from its own series"
+  },
+  {
+   "area": "history",
+   "what": "pta_cn: series jumps 897 days (old data glued to today)"
+  },
+  {
+   "area": "history",
+   "what": "meg_cn: series jumps 897 days (old data glued to today)"
   }
  ],
  "corrections": [
@@ -25,6 +33,14 @@
   {
    "area": "history",
    "what": "palmoil: 1M recomputed"
+  },
+  {
+   "area": "history",
+   "what": "pta_cn: history and its % changes removed"
+  },
+  {
+   "area": "history",
+   "what": "meg_cn: history and its % changes removed"
   }
  ],
  "history": [
@@ -372,6 +388,11 @@
    "at": "2027-01-01T10:11:56.333Z",
    "found": 2,
    "fixed": 2
+  },
+  {
+   "at": "2027-01-01T10:22:07.500Z",
+   "found": 4,
+   "fixed": 4
   }
  ]
 }
