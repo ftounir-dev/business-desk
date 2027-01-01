@@ -1,6 +1,36 @@
 {
  "runs": [
   {
+   "at": "2027-01-01T13:16:03.467Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "pet_cn",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.7% and MEG futures +1.9% in China, adding about 320 RMB to the raw-material cost of a tonne of PET (+4.8%)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent rose $6.01, or 7.1%, to $90.33 and WTI 5.9% to $80.87 on 31 December after Trump's security officials met on next steps in the Iran war, Reuters reported; Iran said it was ready for all-out war."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.7% and MEG futures +1.9% in China, adding about 320 RMB to the raw-material cost of a tonne of PET (+4.8%)."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned for now; US crude stocks rose 828,000 barrels and the dollar held near a 21-month high."
+    }
+   ]
+  },
+  {
    "at": "2027-01-01T12:45:45.314Z",
    "mode": "rules",
    "findings": [
@@ -4245,114 +4275,6 @@
      "rule": "summary rewritten from the audited main cause",
      "action": "updated",
      "text": "Prospects for commodity index rebalancing triggered supportive buying from funds."
-    }
-   ]
-  },
-  {
-   "at": "2026-12-29T10:59:12.923Z",
-   "mode": "rules",
-   "findings": [
-    {
-     "id": "sunoil",
-     "rule": "correlation explanation rested on an unverified source",
-     "action": "replaced by the computed figures",
-     "text": "Over 90 days it moves largely independently of Palm oil (0.16), largely independently of Soybean oil (-0.11), largely independently of Brent (0.07)."
-    },
-    {
-     "id": "sunoil",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Weaker demand: India's November sunflower oil imports dropped 48.7% to 114,855 t (SEA) as refiners switched to cheaper palm oil, which reached a 15-month high of 965,528 t."
-    },
-    {
-     "id": "soyoil",
-     "rule": "not verified: only CMB News (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "International cash soybean prices firmed across major export origins, raising raw material and replacement costs for crushers."
-    },
-    {
-     "id": "soyoil",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Soybean oil pricing dynamics increasingly link to crude energy markets rather than grain fundamentals due to expanding global biofuel blending mandates."
-    },
-    {
-     "id": "soyoil",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A normal fluctuation: -0.1% is inside this market's usual range of about ±6.6% over this period, so no specific event is needed to explain it."
-    },
-    {
-     "id": "soyoil",
-     "rule": "no sourced cause explains the rise",
-     "action": "flagged",
-     "text": "Up 1.2% today to 1,296 USD/t, flat over the month (-0.1%)"
-    },
-    {
-     "id": "pet_cn",
-     "rule": "feedstock cost change measured from PTA and MEG futures",
-     "action": "added as price data",
-     "text": "Feedstock costs rose over the week: PTA futures +0.1% and MEG futures +1.9% in China, adding about 36 RMB to the raw-material cost of a tonne of PET (+0.5%)."
-    },
-    {
-     "id": "pet_cn",
-     "rule": "causes pulling against the fall outweighed those behind it",
-     "action": "re-weighted 60/40",
-     "text": "Down 1.2% in a week, from about 1,033 to 1,021 USD/t"
-    },
-    {
-     "id": "pet_cn",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Brent dropped 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned and US crude stocks rose; Zhengzhou PET futures then dropped 1.77% to 7,750 yuan/t on 24 December."
-    },
-    {
-     "id": "pet_fea",
-     "rule": "feedstock cost change measured from PTA and MEG futures",
-     "action": "added as price data",
-     "text": "Feedstock costs rose over the week: PTA futures +0.1% and MEG futures +1.9% in China, adding about 36 RMB to the raw-material cost of a tonne of PET (+0.5%)."
-    },
-    {
-     "id": "pet_fea",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "On 16 December four tankers caught fire in the Strait of Hormuz and US crude stocks fell; Brent jumped 3.62% to $86.18, and Chinese PX, PTA, MEG and PET futures hit limit-up on 17 December."
-    },
-    {
-     "id": "wheat",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "European wheat prices are quoted at EUR 0.235/kg FOB, reflecting regional cash market conditions."
-    },
-    {
-     "id": "maize",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "The USDA slashed US corn exports earlier in December, pushing prices toward a six-month low before stabilizing."
-    },
-    {
-     "id": "maize",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Strong ethanol output near record levels helped provide a floor for corn demand."
-    },
-    {
-     "id": "coffee",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Robusta prices fell due to supply outlooks in Vietnam and Brazil, contrasting with arabica strength."
-    },
-    {
-     "id": "coffee",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Brazilian real weakness acted as a counterweight, capping larger arabica gains by incentivizing local selling."
-    },
-    {
-     "id": "gbpusd",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Markets continue to debate future rate paths following close voting splits at the central bank, keeping volatility high for importers paying in USD and EUR."
     }
    ]
   }
