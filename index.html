@@ -3151,6 +3151,12 @@ html.stv-lock,html.stv-lock body{overflow:hidden}
   #stv .stv-body{flex:0 0 auto!important;max-height:62%;padding-bottom:18px!important}
   #stv .stv-ph.map img{position:absolute!important;left:50%;top:46%;width:100%!important;height:auto!important;object-fit:fill!important;transform:translate(-50%,-50%) scale(1.45);-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 55%,transparent 100%)}
 }
+
+.mk-sum{margin:6px 0 14px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.mk-sum-k{display:block;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.mk-sum p{margin:0;font-size:.95rem;line-height:1.55;color:var(--text)}
+.mk-sum b{font-weight:700}.mk-sum b.up{color:var(--relief)}.mk-sum b.dn{color:var(--pressure)}.mk-sum b.fl{color:var(--muted)}
+@media (min-width:1100px){.mk-sum{max-width:1100px}.mk-sum p{font-size:1rem}}
 </style>
 </head>
 <body>
@@ -4827,6 +4833,26 @@ function bindWebTable(){
   document.querySelectorAll(".mkw-sw [data-x]").forEach(b=>b.onclick=()=>{try{localStorage.setItem("mkwx",b.dataset.x);}catch(e){}renderMarkets();});
   document.querySelectorAll(".mkw-band [data-m]").forEach(b=>b.onclick=()=>{open=b.dataset.m;window.__mkDir=0;renderMarkets();});
 }
+/* Markets: a short summary of the items he follows, written from our own prices only (nothing from AI) */
+function mkSummary(rows){const L=(e,f,a)=>lang==="fr"?f:lang==="ar"?a:e;const hid=store.get("mk_hide",[]);
+  const ids=[...MK_KEY,"eurusd","soyoil"],F=ids.map(id=>rows.find(m=>m.id===id&&!m.static&&!hid.includes(mkKey(m))&&isFinite(m.value))).filter(Boolean);if(F.length<3)return"";
+  const nm=m=>m.id==="usdxaf"?"USD/XAF":m.id==="eurusd"?"EUR/USD":m.id==="pet_cn"?L("PET (China)","PET (Chine)","PET (الصين)"):mkName(m).replace(/\s*\(.*\)$/,"");
+  const pc=v=>`<b class="${v>=.05?"up":v<=-.05?"dn":"fl"}">${v>0?"+":v<0?"−":""}${fmt(Math.abs(v),1)}%</b>`;
+  const out=[],fx=F.find(m=>m.id==="usdxaf");
+  if(fx){const m1=fx.hist&&fx.hist.m1;out.push(L(`The dollar is at <b>${fmt(fx.value,1)} XAF</b> (${pc(fx.change_pct||0)} today${isFinite(m1)?`, ${pc(m1)} in a month`:""}): every dollar-priced input costs that much ${(fx.change_pct||0)>=0?"more":"less"} in francs CFA.`,
+    `Le dollar est à <b>${fmt(fx.value,1)} XAF</b> (${pc(fx.change_pct||0)} aujourd'hui${isFinite(m1)?`, ${pc(m1)} sur un mois`:""}) : chaque intrant payé en dollars coûte d'autant ${(fx.change_pct||0)>=0?"plus":"moins"} en francs CFA.`,
+    `الدولار عند <b>${fmt(fx.value,1)} فرنك</b> (${pc(fx.change_pct||0)} اليوم${isFinite(m1)?`، ${pc(m1)} خلال شهر`:""})، فكل مدخل مسعّر بالدولار يكلّف ${(fx.change_pct||0)>=0?"أكثر":"أقل"} بالفرنك بالنسبة نفسها.`));}
+  const C=F.filter(m=>m.id!=="usdxaf"&&m.id!=="eurusd"&&isFinite(m.change_pct)),day=[...C].sort((a,b)=>Math.abs(b.change_pct)-Math.abs(a.change_pct));
+  const big=day.filter(m=>Math.abs(m.change_pct)>=1).slice(0,2),rest=day.filter(m=>!big.includes(m)).slice(0,3);
+  if(big.length)out.push(L(`${big.map(m=>`${esc(nm(m))} ${pc(m.change_pct)}`).join(" and ")} moved most today${rest.length?`; ${rest.map(m=>`${esc(nm(m))} ${pc(m.change_pct)}`).join(", ")}`:""}.`,
+    `${big.map(m=>`${esc(nm(m))} ${pc(m.change_pct)}`).join(" et ")} ont le plus bougé aujourd'hui${rest.length?` ; ${rest.map(m=>`${esc(nm(m))} ${pc(m.change_pct)}`).join(", ")}`:""}.`,
+    `الأكثر تحركًا اليوم: ${big.map(m=>`${esc(nm(m))} ${pc(m.change_pct)}`).join(" و")}${rest.length?`؛ ${rest.map(m=>`${esc(nm(m))} ${pc(m.change_pct)}`).join("، ")}`:""}.`));
+  else if(day.length)out.push(L(`A quiet day: ${day.slice(0,4).map(m=>`${esc(nm(m))} ${pc(m.change_pct)}`).join(", ")}.`,`Journée calme : ${day.slice(0,4).map(m=>`${esc(nm(m))} ${pc(m.change_pct)}`).join(", ")}.`,`يوم هادئ: ${day.slice(0,4).map(m=>`${esc(nm(m))} ${pc(m.change_pct)}`).join("، ")}.`));
+  const M=C.filter(m=>m.hist&&isFinite(m.hist.m1));if(M.length>1){const up=M.reduce((a,b)=>b.hist.m1>a.hist.m1?b:a),dn=M.reduce((a,b)=>b.hist.m1<a.hist.m1?b:a);
+    out.push(L(`Over a month: ${esc(nm(up))} ${pc(up.hist.m1)} is the biggest rise, ${esc(nm(dn))} ${pc(dn.hist.m1)} the biggest fall.`,`Sur un mois : ${esc(nm(up))} ${pc(up.hist.m1)} est la plus forte hausse, ${esc(nm(dn))} ${pc(dn.hist.m1)} la plus forte baisse.`,`خلال شهر: ${esc(nm(up))} ${pc(up.hist.m1)} أكبر ارتفاع، و${esc(nm(dn))} ${pc(dn.hist.m1)} أكبر انخفاض.`));}
+  const ex=F.map(m=>{const h=m.hist||{},v=m.value;if(isFinite(h.hi52)&&v>=h.hi52*.995)return[m,L("a 1-year high","un plus haut sur 1 an","أعلى مستوى في سنة")];if(isFinite(h.lo52)&&v<=h.lo52*1.005)return[m,L("a 1-year low","un plus bas sur 1 an","أدنى مستوى في سنة")];if(isFinite(h.lo3m)&&v<=h.lo3m*1.005)return[m,L("a 3-month low","un plus bas sur 3 mois","أدنى مستوى في 3 أشهر")];if(isFinite(h.hi3m)&&v>=h.hi3m*.995)return[m,L("a 3-month high","un plus haut sur 3 mois","أعلى مستوى في 3 أشهر")];return null;}).filter(Boolean).slice(0,4);
+  if(ex.length)out.push(L(`At ${ex.map(([m,w])=>`${w}: ${esc(nm(m))}`).join("; ")}.`,`${ex.map(([m,w])=>`${esc(nm(m))} à ${w}`).join(" ; ")}.`,`${ex.map(([m,w])=>`${esc(nm(m))} عند ${w}`).join("؛ ")}.`));
+  return `<div class="mk-sum"><span class="mk-sum-k">${L("Your markets today","Vos marchés aujourd'hui","أسواقك اليوم")}</span><p>${out.join(" ")}</p></div>`;}
 function renderMarkets(){
   const st=(B.static_rates||[]).map(r=>({...r,...((lang!=="en"&&r.i18n&&r.i18n[lang])||{}),key:"ref:"+r.id,dp:r.dp??2,cost:0,mchg:r.change_pct,change_pct:0,static:true}));
   const rows=[...B.markets,...st].map(m=>m.drivers?{...m,drivers:locD(m.drivers)}:m);
@@ -4843,6 +4869,7 @@ function renderMarkets(){
   { const G2=GROUPS.filter(g=>rows.some(m=>(m.group||"commod")===g));
     $("#mk").insertAdjacentHTML("afterbegin",`<div class="mk-key mk-key-only"><button type="button" class="mk-edit" id="mk-edit">✎ ${lang==="fr"?"Modifier":lang==="ar"?"تعديل":"Edit"}</button></div>`);
     if(false)$("#mk").insertAdjacentHTML("afterbegin",`<div class="mk-jump" id="mk-jump">${G2.map(g=>{const l=rows.filter(m=>(m.group||"commod")===g&&!m.static&&isFinite(m.change_pct));const av=l.length?l.reduce((a,m)=>a+m.change_pct,0)/l.length:0;return`<button type="button" data-jump="${g}" class="${av>0.05?"up":av<-0.05?"dn":"fl"}"><span>${MK_IC[g]||"•"}</span>${t("g_"+g)}</button>`;}).join("")}</div>`); }
+  try{$("#mk").insertAdjacentHTML("afterbegin",mkSummary(rows));}catch(e){console.log(e)}
   $("#mk").insertAdjacentHTML("beforeend",quotesHTML());
   { const ed=document.querySelector("#mk .mk-key"); if(ed) ed.insertAdjacentHTML("afterend",mkWebTable(rows)); }
   bindWebTable();
