@@ -90,8 +90,8 @@ async function llm(prompt, maxTokens) {
     return (await r.json()).content?.map(c => c.text || "").join("");
   }
   // Gemini first, then Groq (when its key is set) if Gemini is out of quota
-  const CS = [process.env.GEMINI_API_KEY && { url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", key: process.env.GEMINI_API_KEY, models: [process.env.GEMINI_MODEL, "gemini-flash-latest", "gemini-flash-lite-latest"] },
-    process.env.GROQ_API_KEY && { url: "https://api.groq.com/openai/v1/chat/completions", key: process.env.GROQ_API_KEY, models: [process.env.GROQ_MODEL, "openai/gpt-oss-120b", "openai/gpt-oss-20b", "moonshotai/kimi-k2-instruct", "qwen/qwen3-32b"] }].filter(Boolean);
+  const CS = [process.env.GEMINI_API_KEY && { url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", key: process.env.GEMINI_API_KEY, models: [process.env.GEMINI_MODEL, "gemini-flash-latest", "gemini-flash-lite-latest", "gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash", "gemini-2.0-flash-lite"] },
+    process.env.GROQ_API_KEY && { url: "https://api.groq.com/openai/v1/chat/completions", key: process.env.GROQ_API_KEY, models: [process.env.GROQ_MODEL, "openai/gpt-oss-120b", "openai/gpt-oss-20b", "meta-llama/llama-4-maverick-17b-128e-instruct", "meta-llama/llama-4-scout-17b-16e-instruct", "moonshotai/kimi-k2-instruct-0905", "llama-3.1-8b-instant"] }].filter(Boolean);
   if (!CS.length) throw new Error("no AI key");
   let last = "";
   for (let round = 0; round < 3; round++) for (const C of CS) for (const model of C.models.filter(Boolean)) {
@@ -99,7 +99,7 @@ async function llm(prompt, maxTokens) {
     if (DEAD.has(model)) continue;   // a model that does not exist, or is out of quota for the day, is not asked again in this run
     try {
       const r = await fetch(C.url, { method: "POST", signal: AbortSignal.timeout(Math.min(150e3, left())), headers: { authorization: "Bearer " + C.key, "content-type": "application/json" },
-        body: JSON.stringify({ model, max_tokens: maxTokens, messages: [{ role: "user", content: prompt }], ...(C.models[1] === "gemini-flash-latest" ? { reasoning_effort: "low" } : {}) }) });
+        body: JSON.stringify({ model, max_tokens: maxTokens, messages: [{ role: "user", content: prompt }], ...(C.models[1] === "gemini-flash-latest" && !/2\.0/.test(model) ? { reasoning_effort: "low" } : {}) }) });
       if (r.ok) { const t = (await r.json()).choices?.[0]?.message?.content || ""; if (t) return t; }
       const body = r.ok ? "" : await r.text().catch(() => "");
       last = model + " " + r.status;
@@ -254,7 +254,7 @@ async function grounded(id) {
 Market: ${m.name} (${m.unit}). Move: ${d.move || movesOf(id)}.
 ${dataFacts(id) ? "Our verified price data:\n" + dataFacts(id) + "\n" : ""}Rules: use only reports from the last 6 weeks; prefer Reuters, Bloomberg, Fastmarkets, Argus, S&P Global, ICIS, Oils & Fats International, USDA, FAO, UkrAgroConsult; each cause must say WHAT happened, WHY, and HOW it moves this price (less supply = up; more supply, weak demand, cheaper substitutes, falling crude for biofuel-linked oils = down); give causes for BOTH directions if they exist; never describe the price itself as a cause.
 Return ONLY JSON: {"points": [{"dir": "up|down", "w": 50, "text": "max 26 words", "how": "max 30 words, the mechanism", "sites": ["domain names of the reports you used, e.g. fastmarkets.com"]}], "en": "one sentence: the main reason"}`;
-  for (const model of ["gemini-flash-latest", "gemini-flash-lite-latest"]) {
+  for (const model of ["gemini-flash-latest", "gemini-flash-lite-latest", "gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash", "gemini-2.0-flash-lite"]) {
     try {
       const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`, { method: "POST", signal: AbortSignal.timeout(Math.min(90e3, left())), headers: { "content-type": "application/json" },
         body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: prompt }] }], tools: [{ google_search: {} }] }) });
@@ -359,7 +359,7 @@ Never guess: if the sources do not say, write that it is not reported.`;
 const rootsJson = `Return ONLY JSON, one item per news item, in the same order: {"items": [{"point": 1, "q": "the question, max 14 words", "a": "the answer", "sites": ["domain names of the sources used"], "next": {"q": "the follow-up question, max 14 words", "a": "its answer", "sites": [""]}}], "fr": [{"q": "", "a": "", "next": {"q": "", "a": ""}}], "ar": [{"q": "", "a": "", "next": {"q": "", "a": ""}}]} with "fr" in financial French and "ar" in Modern Standard Arabic, same items in the same order, fully translated, numbers and names unchanged.`;
 async function rootsGrounded(m, d) {
   const key = process.env.GEMINI_API_KEY; if (!key) return null;
-  for (const model of ["gemini-flash-latest", "gemini-flash-lite-latest"]) {
+  for (const model of ["gemini-flash-latest", "gemini-flash-lite-latest", "gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash", "gemini-2.0-flash-lite"]) {
     try {
       const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`, { method: "POST", signal: AbortSignal.timeout(Math.min(90e3, left())), headers: { "content-type": "application/json" },
         body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: `Today is ${new Date().toISOString().slice(0, 10)}. Use Google Search; prefer Reuters, Bloomberg, Fastmarkets, Argus, S&P Global, ICIS, USDA, FAO, government and trade-body reports from the last 8 weeks.\n` + rootsAsk(m, d) + "\n" + rootsJson }] }], tools: [{ google_search: {} }] }) });

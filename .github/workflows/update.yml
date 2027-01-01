@@ -38,6 +38,9 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: "20"
+      - name: PDF reader (to read official decrees that have no summary)
+        continue-on-error: true
+        run: npm install --no-save --no-audit --no-fund pdfjs-dist@4.10.38 >/dev/null 2>&1 || true
       - name: Build today's brief
         timeout-minutes: 16
         env:

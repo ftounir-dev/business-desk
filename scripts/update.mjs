@@ -363,8 +363,22 @@ function adiacNews() { return ADIAC_MEMO ||= (async () => {
   out.push(...page.sort((a, b) => b.id - a.id).slice(0, 25).map(x => x.h));
   return out;
 })(); }
+// Publishers' own feeds: stories arrive with their summary and photo (Google News links cannot be opened by the update)
+async function feedNews(n, url) {
+  const xml = await get(url, "xml"), maxH = ((n.max_age_days || cfg.news_max_age_days) * 24) + 6;
+  return [...xml.matchAll(/<(item|entry)\b[\s\S]*?<\/\1>/g)].map(m => m[0]).map(b => {
+    const title = cleanTitle(decode(tag(b, "title")).replace(/<[^>]+>/g, "").trim(), "");
+    const link = tag(b, "link") || ((b.match(/<link[^>]+href=["']([^"']+)["']/i) || [])[1]) || "";
+    const date = new Date(tag(b, "pubDate") || tag(b, "published") || tag(b, "updated") || tag(b, "dc:date") || Date.now());
+    const img = ((b.match(/<media:(?:content|thumbnail)[^>]+url=["']([^"']+)["']/i) || b.match(/<enclosure[^>]+url=["']([^"']+\.(?:jpe?g|png|webp)[^"']*)["']/i) || b.match(/<img[^>]+src=["']([^"']+)["']/i) || [])[1]) || null;
+    const desc = cleanDesc(tag(b, "description") || tag(b, "summary") || tag(b, "content"), title);
+    let source = ""; try { source = ({ "www.france24.com": "France 24", "www.rfi.fr": "RFI", "feeds.bbci.co.uk": "BBC", "www.bbc.co.uk": "BBC", "www.aljazeera.com": "Al Jazeera", "www.financialafrik.com": "Financial Afrik", "www.jeuneafrique.com": "Jeune Afrique", "theconversation.com": "The Conversation", "feeds.hbr.org": "Harvard Business Review", "hbr.org": "Harvard Business Review", "www.lesechos.fr": "Les Echos", "services.lesechos.fr": "Les Echos", "www.iasplus.com": "IAS Plus", "www.lorientlejour.com": "L'Orient-Le Jour", "today.lorientlejour.com": "L'Orient Today", "www.agenceecofin.com": "Agence Ecofin", "www.ifrs.org": "IFRS Foundation" })[new URL(link || url).host] || new URL(link || url).host.replace(/^www\./, ""); } catch {}
+    return { cat: n.cat, lang: n.feed_lang && n.feed_lang[url] || (/\/fr\/|lesechos|jeuneafrique|financialafrik|lorientlejour\.com\/rss|agenceecofin/.test(url) ? "fr" : "en"), title, source, url: link, date: date.toISOString(), ...(img && /^https:/.test(img) ? { img } : {}), ...(desc ? { desc } : {}) };
+  }).filter(x => x.title && x.url && (Date.now() - new Date(x.date)) / 36e5 <= maxH && !isNaN(new Date(x.date)));
+}
 async function news(n) {
   const all = [];
+  for (const f of n.feeds || []) { try { const got = await feedNews(n, f); all.push(...got); log.push(`feed ${n.cat}: ${got.length} from ${f.replace(/^https?:\/\//, "").slice(0, 50)}`); } catch (e) { log.push(`feed ${n.cat} ${f.slice(0, 50)}: ${e.message.slice(0, 60)}`); } }
   for (const q of n.queries) {
     try { all.push(...await newsQuery(n.cat, q)); } catch (e) { log.push(`news ${n.cat} (${q.hl}): ${e.message}`); }
   }
@@ -443,8 +457,8 @@ async function llmOne(p, prompt, maxTokens) {
     return (await r.json()).content?.map(c => c.text || "").join("");
   }
   const C = {
-    gemini: { url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", key: process.env.GEMINI_API_KEY, models: [process.env.GEMINI_MODEL, "gemini-flash-latest", "gemini-flash-lite-latest"] },
-    groq: { url: "https://api.groq.com/openai/v1/chat/completions", key: process.env.GROQ_API_KEY, models: [process.env.GROQ_MODEL, "openai/gpt-oss-120b", "openai/gpt-oss-20b", "moonshotai/kimi-k2-instruct", "qwen/qwen3-32b"] },
+    gemini: { url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", key: process.env.GEMINI_API_KEY, models: [process.env.GEMINI_MODEL, "gemini-flash-latest", "gemini-flash-lite-latest", "gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash", "gemini-2.0-flash-lite"] },
+    groq: { url: "https://api.groq.com/openai/v1/chat/completions", key: process.env.GROQ_API_KEY, models: [process.env.GROQ_MODEL, "openai/gpt-oss-120b", "openai/gpt-oss-20b", "meta-llama/llama-4-maverick-17b-128e-instruct", "meta-llama/llama-4-scout-17b-16e-instruct", "moonshotai/kimi-k2-instruct-0905", "llama-3.1-8b-instant"] },
     openai: { url: "https://api.openai.com/v1/chat/completions", key: process.env.OPENAI_API_KEY, models: [process.env.OPENAI_MODEL] }
   }[p];
   let last = "";
@@ -630,6 +644,28 @@ async function photoFor(h) {
   if (alt) bump("sameStoryOtherOutlet");
   return alt;
 }
+// Official texts (decrees, orders, circulars) with no summary: read the signed text (PDF) and keep its main articles.
+async function decreeDesc(html, base, h) {
+  if (!(h.official || /gouv\.cg|journal officiel|minist[èe]re|pr[ée]sidence|beac|cobac|cemac/i.test((h.source || "") + " " + (h.url || "")))) return null;
+  let pdf = /\.pdf(\?|$)/i.test(base) ? base : null;
+  if (!pdf && html) { const m = [...html.matchAll(/href=["']([^"']+\.pdf(?:\?[^"']*)?)["']/gi)].map(x => x[1]); if (m.length) { try { pdf = new URL(m[0], base).href; } catch {} } }
+  if (!pdf) return null;
+  let pdfjs; try { pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs"); } catch { return null; }
+  const r = await fetch(pdf, { headers: { "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(20000) }); if (!r.ok) return null;
+  const buf = new Uint8Array(await r.arrayBuffer()); if (buf.length > 12e6) return null;
+  const doc = await pdfjs.getDocument({ data: buf, useSystemFonts: true, disableFontFace: true, verbosity: 0 }).promise;
+  let t = ""; for (let i = 1; i <= Math.min(doc.numPages, 6); i++) { const c = await (await doc.getPage(i)).getTextContent(); t += c.items.map(x => x.str + (x.hasEOL ? "\n" : " ")).join("") + "\n"; }
+  t = t.replace(/[ \t]+/g, " ");
+  const arts = [...t.matchAll(/Article\s+(premier|1er|\d+)\s*(?:er)?\s*[:.\-–—]\s*([\s\S]+?)(?=\n?\s*Article\s+(?:premier|1er|\d+)\s*(?:er)?\s*[:.\-–—]|$)/gi)];
+  const pts = [];
+  for (const a of arts) { const n = /^(premier|1er)$/i.test(a[1]) ? "1" : a[1];
+    let x = a[2].replace(/\s+/g, " ").trim(); if (/abrog|sera (enregistr|publi)|journal officiel|charg[ée]s?,? chacun en ce qui|ex[ée]cution du pr[ée]sent|entre en vigueur [àa] compter de la date de sa signature/i.test(x) && pts.length) continue;
+    x = (x.match(/^[\s\S]{20,220}?[.;:](?=\s|$)/) || [x.slice(0, 200)])[0].replace(/[;:]$/, ".");
+    pts.push(`Art. ${n}: ${x}`); if (pts.length >= 4) break; }
+  if (!pts.length) return null;
+  log.push(`decree read: ${h.title.slice(0, 50)} (${pts.length} articles)`);
+  return pts.join(" • ");
+}
 // the same story in Bing News: its description, when the titles match closely
 async function bingDesc(h) {
   const mkt = h.lang === "fr" ? "fr-FR" : "en-US", want = new Set(words(h.title)); if (want.size < 3) return null;
@@ -647,16 +683,17 @@ async function addDescs(list) {
     const t = decode(m[1].replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim(); if (t.length >= 80 && !/cookie|subscribe|abonn|newsletter|javascript|copyright|©|all rights/i.test(t)) return t; } return null; };
   await Promise.all(Array.from({ length: 4 }, async () => {
     while (queue.length && Date.now() < end) { const h = queue.shift(); const c = GN[h.url] || {};
-      if (c.desc !== undefined && (c.desc || Date.now() - (c.dat || 0) < 3 * 36e5)) { if (c.desc) { h.desc = c.desc; n++; } continue; }
+      if (c.desc !== undefined && (c.desc || (c.rv === 2 && Date.now() - (c.dat || 0) < 3 * 36e5))) { if (c.desc) { h.desc = c.desc; n++; } continue; }
       tried++;
       try { const art = /news\.google\.com\/rss\/articles\//.test(h.url || "") ? await gnDecode(h.url) : h.url; if (!art) continue;
         const html = await fetchText(art, 6000);
         const od = (html.match(/<meta[^>]+(?:property|name)=["'](?:og:description|description|twitter:description)["'][^>]*>/i) || [""])[0].match(/content=["']([^"']+)/i);
         let d = od && cleanDesc(od[1], h.title); if (!d) { const fp = firstPara(html); d = fp && cleanDesc(fp, h.title); }
         if (d && !summaryFits(d, h.title)) d = null;
+        if (!d) { try { d = await decreeDesc(html, art, h); } catch (e) { log.push("decree: " + e.message.slice(0, 80)); } }
         if (!d) d = await bingDesc(h);
-        if (d) { d = d.length > 260 ? d.slice(0, 257).replace(/\s+\S*$/, "") + "…" : d; h.desc = d; n++; }
-        GN[h.url] = { ...c, desc: d || "", dat: Date.now(), at: c.at || Date.now() };
+        if (d) { d = !d.includes(" • ") && d.length > 260 ? d.slice(0, 257).replace(/\s+\S*$/, "") + "…" : d.slice(0, 900); h.desc = d; n++; }
+        GN[h.url] = { ...c, desc: d || "", dat: Date.now(), rv: 2, at: c.at || Date.now() };
       } catch (e) { try { const d = await bingDesc(h); if (d) { h.desc = d; n++; } GN[h.url] = { ...c, desc: d || "", dat: Date.now(), at: c.at || Date.now() }; } catch {} } } }));
   log.push(`summaries: ${n}/${list.length} (${tried} articles read)`);
 }

@@ -3118,6 +3118,11 @@ html.stv-lock,html.stv-lock body{overflow:hidden}
 #stv .stv-nk{color:rgba(255,255,255,.55)!important}
 #stv .stv-nt{color:rgba(255,255,255,.78)!important}
 @media (min-width:700px){#stv .stv-nx{flex:0 0 calc(100% - 44px)!important}}
+
+#stv .stv-l{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px;font-size:.95rem;line-height:1.45;color:rgba(255,255,255,.86)}
+#stv .stv-l li{position:relative;padding-inline-start:14px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+#stv .stv-l li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--cc)}
+#stv .stv-l b{color:#fff}
 </style>
 </head>
 <body>
@@ -3385,7 +3390,7 @@ function storyOpen(si,ii){const S=window.__ST||[];if(!S[si])return;const L=(e,f,
       <div class="stv-ph${isMap?" map":im?"":" none"}">${im&&!isMap?`<i class="stv-blur" style="background-image:url('${q(im)}')"></i>`:""}${im?`<img src="${esc(im)}" alt="" decoding="async" onerror="this.parentElement.classList.add('none');this.remove()">`:""}<span class="stv-big">${stIco(g.id,g.e)}</span></div>
       <div class="stv-body"><span class="stv-bar"></span>
         <span class="stv-k">${x.tag?`<b class="stv-tag">${esc(x.tag)}</b>`:""}<span>${esc(x.src)}</span>${x.d?`<span>${ago(x.d)}</span>`:""}${x.tr?`<span class="stv-lg">${x.tr}</span>`:""}</span>
-        <h2 class="stv-t ${ts}">${esc(x.t)}</h2>${x.sum?`<p class="stv-s">${nhl(x.sum)}</p>`:""}${x.imp&&x.imp!==x.sum?`<p class="stv-w"><b>${L("Why it matters","Pourquoi c'est important","لماذا يهم")}</b>${nhl(x.imp)}</p>`:""}
+        <h2 class="stv-t ${ts}">${esc(x.t)}</h2>${x.sum?(x.sum.includes(" • ")?`<ul class="stv-l">${x.sum.split(" • ").map(p=>`<li>${nhl(p)}</li>`).join("")}</ul>`:`<p class="stv-s">${nhl(x.sum)}</p>`):""}${x.imp&&x.imp!==x.sum?`<p class="stv-w"><b>${L("Why it matters","Pourquoi c'est important","لماذا يهم")}</b>${nhl(x.imp)}</p>`:""}
         ${x.url?`<a class="stv-go" href="${esc(x.url)}" target="_blank" rel="noopener">${L("Read the article","Lire l'article","اقرأ المقال")} <span>↗</span></a>`:""}</div>
       ${nx||ns?`<div class="stv-nx"><span class="stv-nk">${nx?L("Next","Suivant","التالي"):esc(ns.lb)}</span><span class="stv-nt">${esc(nx?nx.t:L("Next section","Rubrique suivante","القسم التالي"))}</span><span class="stv-na">${nx?"↑":"→"}</span></div>`:""}</div>
       <div class="stv-top"><span class="stv-g"><span class="stv-e">${stIco(g.id,g.e)}</span><span class="stv-gl">${esc(g.lb)}</span></span><button type="button" class="stv-x" aria-label="${L("Close","Fermer","إغلاق")}">✕</button></div>

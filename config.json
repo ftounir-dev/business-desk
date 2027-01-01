@@ -510,7 +510,12 @@
           "gl": "FR"
         }
       ],
-      "label_ar": "أخبار العالم"
+      "label_ar": "أخبار العالم",
+      "feeds": [
+        "https://feeds.bbci.co.uk/news/business/rss.xml",
+        "https://www.france24.com/en/business-tech/rss",
+        "https://www.aljazeera.com/xml/rss/all.xml"
+      ]
     },
     {
       "cat": "africa",
@@ -598,7 +603,14 @@
           "gl": "CM"
         }
       ],
-      "label_ar": "أفريقيا وسيماك"
+      "label_ar": "أفريقيا وسيماك",
+      "feeds": [
+        "https://feeds.bbci.co.uk/news/world/africa/rss.xml",
+        "https://www.france24.com/en/africa/rss",
+        "https://www.rfi.fr/fr/afrique/rss",
+        "https://www.financialafrik.com/feed/",
+        "https://www.jeuneafrique.com/feed/"
+      ]
     },
     {
       "cat": "congo",
@@ -1162,7 +1174,12 @@
           "gl": "US"
         }
       ],
-      "label_ar": "الاقتصاد"
+      "label_ar": "الاقتصاد",
+      "feeds": [
+        "https://feeds.bbci.co.uk/news/business/economy/rss.xml",
+        "https://www.france24.com/fr/%C3%A9co-tech/rss",
+        "https://services.lesechos.fr/rss/les-echos-economie.xml"
+      ]
     },
     {
       "cat": "finance",
@@ -1200,6 +1217,10 @@
           "hl": "en",
           "gl": "US"
         }
+      ],
+      "feeds": [
+        "https://www.financialafrik.com/feed/",
+        "https://services.lesechos.fr/rss/les-echos-finance-marches.xml"
       ]
     },
     {
@@ -1234,6 +1255,10 @@
           "hl": "en",
           "gl": "US"
         }
+      ],
+      "feeds": [
+        "https://www.iasplus.com/en/news/rss",
+        "https://www.ifrs.org/news-and-events/news/rss/"
       ]
     },
     {
@@ -1318,6 +1343,11 @@
           "hl": "en",
           "gl": "LB"
         }
+      ],
+      "feeds": [
+        "https://feeds.bbci.co.uk/news/world/middle_east/rss.xml",
+        "https://www.france24.com/en/middle-east/rss",
+        "https://www.lorientlejour.com/rss"
       ]
     },
     {
@@ -1421,6 +1451,9 @@
           "hl": "en",
           "gl": "NG"
         }
+      ],
+      "feeds": [
+        "https://feeds.bbci.co.uk/news/technology/rss.xml"
       ]
     },
     {
@@ -1454,6 +1487,10 @@
           "hl": "en",
           "gl": "US"
         }
+      ],
+      "feeds": [
+        "http://feeds.hbr.org/harvardbusiness",
+        "https://theconversation.com/africa/articles.atom"
       ]
     }
   ],
