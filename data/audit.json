@@ -1,6 +1,180 @@
 {
  "runs": [
   {
+   "at": "2027-01-01T08:40:06.413Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "brent",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "US crude inventories rose, though logistics bottlenecks and maritime chokeholds around Cuba present recurring short-term supply friction for coastal shipping."
+    },
+    {
+     "id": "brent",
+     "rule": "causes pulling against the fall outweighed those behind it",
+     "action": "re-weighted 60/40",
+     "text": "Down 11.7% over 3 months from ~102 to 90.33, day +3.79%"
+    },
+    {
+     "id": "brent",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "The IEA reported slowing global oil demand growth while OPEC members contested market share ahead of expected supply increases."
+    },
+    {
+     "id": "silver",
+     "rule": "the wording contradicts the direction (confusing for a reader)",
+     "action": "removed",
+     "text": "US dollar strength and hawkish Federal Reserve signals pushed yields up, making dollar-priced silver more expensive and less attractive for investors."
+    },
+    {
+     "id": "silver",
+     "rule": "not verified: only Kitco (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Investors braced for key US PCE inflation data, reducing their exposure to precious metals ahead of the release."
+    },
+    {
+     "id": "silver",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Analysts project prices to recover through 2027 as inflation cools and the Federal Reserve eventually shifts toward monetary easing, which could lower borrowing costs and revive investment demand for silver."
+    },
+    {
+     "id": "silver",
+     "rule": "no news cause: part of a wider move in a closely linked market",
+     "action": "added",
+     "text": "Part of a wider move: Gold fell 14.4% over 3 months too; the two move together (correlation 0.9). Main verified driver: The Fed raised rates to 4.00–4.25% on 9 December; core PCE inflation reached 3.4% in November, its h"
+    },
+    {
+     "id": "silver",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Part of a wider move: Gold fell 14.4% over 3 months too; the two move together (correlation 0.9). Main verified driver: The Fed raised rates to 4.00–4.25% on 9 December; core PCE inflation reached 3.4% in November, its h"
+    },
+    {
+     "id": "sunoil",
+     "rule": "correlation explanation rested on an unverified source",
+     "action": "replaced by the computed figures",
+     "text": "Over 90 days it moves largely independently of Palm oil (0.16), largely independently of Soybean oil (-0.1), largely independently of Brent (0.08)."
+    },
+    {
+     "id": "sunoil",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Weaker demand: India's November sunflower oil imports dropped 48.7% to 114,855 t (SEA) as refiners switched to cheaper palm oil, which reached a 15-month high of 965,528 t."
+    },
+    {
+     "id": "palmoil",
+     "rule": "correlation explanation rested on an unverified source",
+     "action": "replaced by the computed figures",
+     "text": "Over 90 days it moves partly with Soybean oil (0.33), largely independently of Sunflower oil (0.16), partly with Brent (0.33)."
+    },
+    {
+     "id": "palmoil",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Malaysian crude palm oil output fell 12.7% in November to about 1.87 million t (MPOB) as the low season began; The Farm Trade expects December end-stocks to drop about 8% from November's record."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.7% and MEG futures +1.9% in China, adding about 320 RMB to the raw-material cost of a tonne of PET (+4.8%)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent rose $6.01, or 7.1%, to $90.33 and WTI 5.9% to $80.87 on 31 December after Trump's security officials met on next steps in the Iran war, Reuters reported; Iran said it was ready for all-out war."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.7% and MEG futures +1.9% in China, adding about 320 RMB to the raw-material cost of a tonne of PET (+4.8%)."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned for now; US crude stocks rose 828,000 barrels and the dollar held near a 21-month high."
+    },
+    {
+     "id": "px_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: +0.9% is inside this market's usual range of about ±9.3% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "sugar",
+     "rule": "correlation explanation rested on an unverified source",
+     "action": "replaced by the computed figures",
+     "text": "Over 90 days it moves largely independently of Maize / corn (CBOT) (0.08), largely independently of Brent (0.1)."
+    },
+    {
+     "id": "sugar",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brazil produced 1.86 million t of sugar in the second half of November, up 74% year on year, as mills extended crushing after rain-delayed harvesting; a weaker real on 28 December spurred more export sales."
+    },
+    {
+     "id": "ojuice",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Soft commodity futures including orange juice faced broad downward pressure across markets heading into late December 2026."
+    },
+    {
+     "id": "ojuice",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: -10.8% is inside this market's usual range of about ±19.1% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "ojuice",
+     "rule": "procurement advice does not match the 3-month outlook (up)",
+     "action": "flagged",
+     "text": "Buy 4-6 weeks of cover now; wait for dips toward 2,550 before adding further."
+    },
+    {
+     "id": "diesel",
+     "rule": "not verified: only Quantum Commodity Intelligence (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Low sulfur gasoil refining crack spreads fell to six-month lows amid weak prompt demand West of Suez."
+    },
+    {
+     "id": "diesel",
+     "rule": "not verified: only Quantum Commodity Intelligence (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Oil benchmarks surged as the US considered fresh military attacks against Iran, stoking Middle East supply disruption fears."
+    },
+    {
+     "id": "diesel",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "US heating oil inventories saw a net draw of 0.785 million barrels for late December, tightening prompt distillate availability."
+    },
+    {
+     "id": "diesel",
+     "rule": "no news cause: part of a wider move in a closely linked market",
+     "action": "added",
+     "text": "Part of a wider move: Brent fell 4.7% over a month too; the two move together (correlation 0.71). Main verified driver: The IEA reported slowing global oil demand growth while OPEC members contested market share ahead of"
+    },
+    {
+     "id": "diesel",
+     "rule": "correlation explanation rested on an unverified source",
+     "action": "replaced by the computed figures",
+     "text": "Over 90 days it moves closely with Brent (0.71), closely with Crude Oil WTI (0.74)."
+    },
+    {
+     "id": "diesel",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Part of a wider move: Brent fell 4.7% over a month too; the two move together (correlation 0.71). Main verified driver: The IEA reported slowing global oil demand growth while OPEC members contested market share ahead of"
+    }
+   ]
+  },
+  {
    "at": "2027-01-01T07:09:20.386Z",
    "mode": "rules",
    "findings": [
@@ -4521,78 +4695,6 @@
      "rule": "summary rewritten from the audited main cause",
      "action": "updated",
      "text": "The Bank of England surprised markets by holding Bank Rate at 4.0% on 18 December by a 5-4 vote; sterling fell 0.6% to a fresh 20-month low against the dollar right after."
-    }
-   ]
-  },
-  {
-   "at": "2026-12-28T14:28:18.368Z",
-   "mode": "rules+ai",
-   "findings": [
-    {
-     "id": "sunoil",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "FAO reports indicate global vegetable oil price indices remain elevated year-on-year, keeping overall input costs high for food manufacturers."
-    },
-    {
-     "id": "soyoil",
-     "rule": "not verified: only УкрАгроКонсалт (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Spillover support from rising palm oil prices in regional markets lifted overall edible oil sentiment."
-    },
-    {
-     "id": "soyoil",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Concerns over Chinese import demand and weather risks in South America remain key variables watched by soybean processors heading into 2027."
-    },
-    {
-     "id": "soyoil",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Expanding domestic US demand for biofuel feedstocks continues to provide a strong baseline floor for soybean oil."
-    },
-    {
-     "id": "cocoa",
-     "rule": "wrong direction: more supply pushes the price down",
-     "action": "relabelled up -> down",
-     "text": "West African weather concerns and higher Nigerian exports created mixed supply signals."
-    },
-    {
-     "id": "cocoa",
-     "rule": "not a confirmed cause (hedged or mixed wording)",
-     "action": "removed",
-     "text": "West African weather concerns and higher Nigerian exports created mixed supply signals."
-    },
-    {
-     "id": "cocoa",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Abundant global supplies and US dollar strength weighed on international cocoa prices."
-    },
-    {
-     "id": "px_cn",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A small move (+0.4%): no market-moving news was reported for this period."
-    },
-    {
-     "id": "sugar",
-     "rule": "not verified: only Nasdaq (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Sugar prices settled lower in thin holiday trade."
-    },
-    {
-     "id": "sugar",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "India extended duty-free raw sugar imports, providing ongoing support to demand and capping sharper declines."
-    },
-    {
-     "id": "sugar",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Bunge plans to exit sugar trading after a prolonged market slump."
     }
    ]
   }
