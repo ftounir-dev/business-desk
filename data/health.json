@@ -1,9 +1,9 @@
 {
- "at": "2027-01-01T00:47:27.863Z",
+ "at": "2027-01-01T00:55:03.695Z",
  "ok": false,
  "counts": {
   "high": 1,
-  "medium": 5,
+  "medium": 3,
   "low": 2
  },
  "issues": [
@@ -19,11 +19,11 @@
   {
    "sev": "medium",
    "where": "news:africa",
-   "what": "only 2 stories in the last 48 h",
+   "what": "only 1 stories in the last 48 h",
    "fix": "widen the section's queries in config.json",
    "level": "medium",
    "key": "news:africa",
-   "text": "only 2 stories in the last 48 h"
+   "text": "only 1 stories in the last 48 h"
   },
   {
    "sev": "medium",
@@ -42,24 +42,6 @@
    "level": "medium",
    "key": "news:accounting",
    "text": "only 1 stories in the last 192 h"
-  },
-  {
-   "sev": "medium",
-   "where": "edition",
-   "what": "ar edition has 2 stories vs 3 in English",
-   "fix": "translation pass",
-   "level": "medium",
-   "key": "edition",
-   "text": "ar edition has 2 stories vs 3 in English"
-  },
-  {
-   "sev": "medium",
-   "where": "arabic:edition",
-   "what": "1 of 3 edition stories have no Arabic text",
-   "fix": "i18n.mjs translation pass",
-   "level": "medium",
-   "key": "arabic:edition",
-   "text": "1 of 3 edition stories have no Arabic text"
   },
   {
    "sev": "low",

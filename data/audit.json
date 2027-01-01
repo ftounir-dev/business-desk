@@ -1,6 +1,66 @@
 {
  "runs": [
   {
+   "at": "2027-01-01T00:55:00.889Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "pet_cn",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.1% and MEG futures +1.3% in China, adding about 282 RMB to the raw-material cost of a tonne of PET (+4.2%)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent rose $6.01, or 7.1%, to $90.33 and WTI 5.9% to $80.87 on 31 December after Trump's security officials met on next steps in the Iran war, Reuters reported; Iran said it was ready for all-out war."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "sources are older than the move (over 14 days)",
+     "action": "moved to background",
+     "text": "Iran said four tankers caught fire in the Strait of Hormuz on 16 December, sending PX, PTA, MEG and PET futures limit-up on 17 December; attacks then spread to Fujairah, Basra and the Red Sea."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.1% and MEG futures +1.3% in China, adding about 282 RMB to the raw-material cost of a tonne of PET (+4.2%)."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned for now; US crude stocks rose 828,000 barrels and the dollar held near a 21-month high."
+    },
+    {
+     "id": "pet_eu",
+     "rule": "sources are older than the move (over 14 days)",
+     "action": "moved to background",
+     "text": "In late December attacks spread beyond Hormuz to Fujairah, Basra and the Red Sea, giving Brent its first five-day rally in three months; Asia–North Europe container rates rose in mid-December."
+    },
+    {
+     "id": "pet_eu",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump ruled out immediate military action against Iran, while the dollar held near a 21-month high."
+    },
+    {
+     "id": "ojuice",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: -8.4% is inside this market's usual range of about ±9.2% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "ojuice",
+     "rule": "procurement advice does not match the 3-month outlook (up)",
+     "action": "flagged",
+     "text": "Buy 4-6 weeks of cover now; wait for dips toward 2,550 before adding further."
+    }
+   ]
+  },
+  {
    "at": "2027-01-01T00:46:54.002Z",
    "mode": "rules",
    "findings": [
@@ -4695,66 +4755,6 @@
      "rule": "summary replaced: no reliable cause for the move",
      "action": "updated",
      "text": "Up 2.6% over the past month, rising from ~1,357 to 1,393 NGN per USD"
-    }
-   ]
-  },
-  {
-   "at": "2026-12-27T22:49:05.201Z",
-   "mode": "rules+ai",
-   "findings": [
-    {
-     "id": "sunoil",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "FAO Vegetable Oil Price Indexes rose for consecutive months, reflecting broader year-on-year inflationary trends across global edible oils."
-    },
-    {
-     "id": "sugar",
-     "rule": "sources are older than the move (over 14 days)",
-     "action": "moved to background",
-     "text": "Bunge planned to exit sugar trading after a prolonged market slump, reducing dedicated liquidity."
-    },
-    {
-     "id": "sugar",
-     "rule": "sources are older than the move (over 14 days)",
-     "action": "moved to background",
-     "text": "Sugar prices settled lower in thin holiday trade, giving back some of their November gains."
-    },
-    {
-     "id": "sugar",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A normal fluctuation: -1.6% is inside this market's usual range of about ±4.8% over this period, so no specific event is needed to explain it."
-    },
-    {
-     "id": "usdngn",
-     "rule": "sources are older than the move (over 100 days)",
-     "action": "moved to background",
-     "text": "The Central Bank of Nigeria intervened by selling forex to support the currency."
-    },
-    {
-     "id": "usdngn",
-     "rule": "not verified: only LEADERSHIP Newspapers, Nairametrics (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Year-end and election-related demand for foreign exchange raised pressure on the currency."
-    },
-    {
-     "id": "usdngn",
-     "rule": "no cause confirmed by reliable sources",
-     "action": "flagged",
-     "text": "Up 5.3% over 3 months, rising from ~1,323 to 1,393 NGN per USD"
-    },
-    {
-     "id": "usdngn",
-     "rule": "correlation explanation rested on an unverified source",
-     "action": "replaced by the computed figures",
-     "text": "Over 90 days it moves largely independently of Brent (0.01)."
-    },
-    {
-     "id": "usdngn",
-     "rule": "summary replaced: no reliable cause for the move",
-     "action": "updated",
-     "text": "Up 5.3% over 3 months, rising from ~1,323 to 1,393 NGN per USD"
     }
    ]
   }
