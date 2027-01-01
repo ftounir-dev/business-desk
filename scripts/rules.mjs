@@ -163,3 +163,26 @@ export function worthIt(cat, title, desc = "") {
   if (["worldwide", "africa", "markets"].includes(cat)) return TOP_WORTHY.test(t) || /\b(oil|p[ée]trole|brent|wti|energy|[ée]nergie|lng|bank\w*|banqu\w*|financ\w*|invest\w*|tariffs?|droits de douane|inflation\w*|copper|cuivre|gold|or\b|metals?|métaux|commodit\w*|matières premières|stocks?|shares|actions|bourse|markets?|marchés?|yields?|rendements?|rates?|taux|dollar|euro|yuan|currenc\w*|devises?|central banks?|banques? centrales?|fed|ecb|bce|opec|opep|crude|brut|sanctions?|recession|récession|gdp|pib|growth|croissance|bonds?|obligations?|credit|crédit|loans?|prêts?|ports?|shipping|fret)\b/i.test(t);
   return true;
 }
+
+// ---- Which section a story belongs to (checked every 10 minutes): Congo = the Republic of Congo only ----
+const CG_RX = /\b(congo|congolais\w*|congolese|brazzaville|pointe[- ]noire|sassou|makosso|dolisie|oyo|ouesso|nkayi)\b/i, RDC_RX = /\b(rdc|drc|kinshasa|democratic republic|r[ée]publique d[ée]mocratique)\b/i;
+const CEM_RX = /\b(cemac|ceeac|beac|cobac|bvmac|gimac\w*|afrique centrale|central africa\w*|zone franc|six (pays|[ée]tats|chefs d.[ée]tat|heads of state))\b/i;
+const OTHER_AF = /\b(senegal|s[ée]n[ée]gal|nigeria\w*|ghana\w*|kenya\w*|egypt\w*|[ée]gypt\w*|ethiopi\w*|[ée]thiopie|afrique du sud|south africa|maroc|morocco|alg[ée]rie|algeria|tunisi\w*|c[ôo]te d.ivoire|ivory coast|cameroun|cameroon|gabon\w*|tchad|chad|centrafri\w*|guin[ée]e|guinea|angola\w*|zambi\w*|tanzani\w*|ouganda|uganda|rwanda|mozambique|zimbabwe|namibi\w*|botswana|mali\b|niger\b|burkina|b[ée]nin|togo|soudan|sudan|liby\w*|madagascar|maurice|mauritius|uemoa|bceao|cedeao|ecowas)\b/i;
+const plain = t => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+export function placeOf(h) {
+  const t = plain(`${h.title || ""} ${(h.t && h.t.en) || ""}`), c = h.cat;
+  const cg = CG_RX.test(t) && !RDC_RX.test(t);
+  if (c === "congo" || c === "official") return cg ? c : (CEM_RX.test(t) || OTHER_AF.test(t) || RDC_RX.test(t)) ? "africa" : c;
+  if (c === "africa") return cg && !OTHER_AF.test(t.replace(CG_RX, "")) ? "congo" : c;
+  return c;
+}
+// ---- The same story told by two outlets (different wording): shared key words and the same figures ----
+const DSTOP = new Set("about after also amid been from have into over says said than that their there these they this what when which while will with would year years dans pour avec sont plus leur cette entre selon depuis aussi tout tous mais nous vous elle ils elles sous apres avant comme fait congo congolese congolais brazzaville billion billions milliard milliards million millions fcfa".split(" "));
+const dtoks = t => new Set((plain(t).toLowerCase().match(/[a-z]{4,}|\d{3,}/g) || []).filter(w => !DSTOP.has(w)).map(w => w.slice(0, 5)));
+const dnums = t => new Set((String(t || "").match(/\d+(?:[.,]\d+)?/g) || []).map(n => n.replace(",", ".")).filter(n => +n >= 1 && !/^(19|20)\d\d$/.test(n)).map(n => String(Math.round(+n))));
+export function sameNews(a, b) {
+  const ta = `${a.title} ${(a.t && a.t.en) || ""} ${(a.d && a.d.en) || a.desc || ""}`, tb = `${b.title} ${(b.t && b.t.en) || ""} ${(b.d && b.d.en) || b.desc || ""}`;
+  const A = dtoks(ta), B = dtoks(tb); let c = 0; for (const w of A) if (B.has(w)) c++;
+  const na = dnums(ta), nb = dnums(tb); let nn = 0; for (const n of na) if (nb.has(n)) nn++;
+  return (c >= 3 && c / Math.min(A.size, B.size) >= 0.45 && (nn >= 1 || c >= 5)) || (c >= 4 && c / Math.min(A.size, B.size) >= 0.7);
+}

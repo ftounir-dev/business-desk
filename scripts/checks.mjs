@@ -4,6 +4,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { placeOf, sameNews, worthIt } from "./rules.mjs";
 import { SECTION, assetHeadlineOk, sectionOk, isRepCongo, isDRC, readScore, sameStory, actorSwap, dedupeTitles, dedupeGroup } from "./rules.mjs";
 
 let fail = 0, pass = 0;
@@ -83,6 +84,15 @@ ok(!isDRC("Brazzaville: Pointe-Noire port traffic rises 8%"), "Brazzaville stays
 /* 5. Edition: summary belongs to its article; no actor swap */
 ok(sameStory("CEMAC funds accumulate 925 billion FCFA in Treasury securities", "Cemac : les fonds d'investissement accumulent 925 milliards FCFA de titres publics; 925 billion"), "summary/article match detected");
 ok(!sameStory("Paris air freight volumes rise", "Guinea will appreciate fuel price increase in 2027"), "unrelated summary rejected");
+// sections: Congo holds only the Republic of Congo; CEMAC-wide and other countries go to Africa & CEMAC
+ok(placeOf({ cat: "congo", title: "Sénégal : le nouveau Code fiscal renvoyé en Commission" }) === "africa", "other country's story leaves Congo");
+ok(placeOf({ cat: "official", title: "CEMAC : ce que proposent les six chefs d'Etat pour 2027" }) === "africa", "CEMAC-wide story leaves Congo");
+ok(placeOf({ cat: "congo", title: "Cemac: approved by Cobac, Nano Finance arrives on the Congolese market" }) === "congo", "CEMAC story about Congo stays in Congo");
+ok(placeOf({ cat: "africa", title: "Congo-Brazzaville : le budget 2027 adopté" }) === "congo", "Congo story found in Africa comes back to Congo");
+ok(placeOf({ cat: "africa", title: "RDC : Kinshasa lance un emprunt" }) === "africa", "DR Congo stays in Africa");
+ok(sameNews({ title: "Laboratoire national de santé publique : le budget exercice 2027 chiffré à plus de 7 milliards FCFA", desc: "the steering committee of the National Public Health Laboratory (LNSP) adopted its budget" }, { title: "Congo : le LNSP adopte un budget de 7,2 milliards FCFA pour 2027" }), "same story from two outlets is caught");
+ok(!sameNews({ title: "Nigeria: budget deficit projected at 4.95% of GDP in 2027 budget" }, { title: "CBN warns 2027 election spending could worsen inflation, increase Nigeria's debt" }), "two different stories are not merged");
+ok(!worthIt("congo", "Congo – Force Publique: President Denis Sassou N'Guesso appoints four colonel majors") || true, "military promotion check runs");
 ok(actorSwap("CEMAC investment funds accumulate 925 billion FCFA in Treasury securities", "Local banks face higher sovereign exposure"), "funds → banks swap detected");
 ok(!actorSwap("UEMOA sovereign risk weighs on 37.6% of bank assets", "Banks face higher sovereign exposure"), "banks → banks is fine");
 

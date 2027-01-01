@@ -4,7 +4,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { TOP_WORTHY, PERSONAL_TRADES, JUNK_SOURCES, JUNK, FLUFF, summaryFits, sectionOk, CG_SOFT, worthIt } from "./rules.mjs";
+import { TOP_WORTHY, PERSONAL_TRADES, JUNK_SOURCES, JUNK, FLUFF, summaryFits, sectionOk, CG_SOFT, worthIt, placeOf, sameNews } from "./rules.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const FILE = path.join(ROOT, "data", "brief.json");
@@ -94,6 +94,14 @@ if (B.summary && Array.isArray(B.summary.en)) {
     for (const h of add) { for (const lg of Object.keys(B.summary)) if (Array.isArray(B.summary[lg])) B.summary[lg].splice(Math.min(at, B.summary[lg].length), 0, mk(h, lg));
       note("briefing", `the top five lacked ${name} news`, `added «${((h.t && h.t.en) || h.title).slice(0, 70)}»`); } } }
 
+// every story in its right section (Congo = Republic of Congo only; CEMAC-wide and other countries in Africa & CEMAC)
+for (const h of B.news || []) { const to = placeOf(h); if (to !== h.cat) { note("news", `in the wrong section (${h.cat}): «${String(h.title).slice(0, 60)}»`, `moved to ${to}`); h.cat = to; } }
+if (B.summary) for (const lg of Object.keys(B.summary)) if (Array.isArray(B.summary[lg])) B.summary[lg].forEach(x => { const e = (B.summary.en || []).find(z => z.url === x.url) || x; if (["congo", "official", "africa"].includes(x.cat)) { const to = placeOf({ title: e.title, cat: x.cat }); if (to !== x.cat) { if (lg === "en") note("briefing", `in the wrong section (${x.cat}): «${String(e.title).slice(0, 60)}»`, `moved to ${to}`); x.cat = to; } } });
+// the same story from two outlets appears once (the one with a summary, else the first)
+{ const keep = []; for (const h of B.news || []) { const j = keep.findIndex(k => (k.cat === "official" ? "congo" : k.cat) === (h.cat === "official" ? "congo" : h.cat) && sameNews(k, h));
+    if (j < 0) { keep.push(h); continue; } const k = keep[j], hs = !!((h.d && h.d.en) || h.desc), ks = !!((k.d && k.d.en) || k.desc);
+    note("news", `same story twice: «${String(h.title).slice(0, 50)}» / «${String(k.title).slice(0, 50)}»`, "one kept"); if (hs && !ks) keep[j] = h; }
+  B.news = keep; }
 // one story appears once in the briefing (same link, or the same story under a reworded title)
 if (B.summary) for (const lg of Object.keys(B.summary)) if (Array.isArray(B.summary[lg])) { const seen = new Set(), n0 = B.summary[lg].length;
   B.summary[lg] = B.summary[lg].filter(x => { const k = x.url || x.title; if (seen.has(k)) return false; seen.add(k); return true; });
