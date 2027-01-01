@@ -1,6 +1,36 @@
 {
  "runs": [
   {
+   "at": "2027-01-01T15:43:25.223Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "pet_cn",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.7% and MEG futures +1.9% in China, adding about 320 RMB to the raw-material cost of a tonne of PET (+4.8%)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent rose $6.01, or 7.1%, to $90.33 and WTI 5.9% to $80.87 on 31 December after Trump's security officials met on next steps in the Iran war, Reuters reported; Iran said it was ready for all-out war."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.7% and MEG futures +1.9% in China, adding about 320 RMB to the raw-material cost of a tonne of PET (+4.8%)."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned for now; US crude stocks rose 828,000 barrels and the dollar held near a 21-month high."
+    }
+   ]
+  },
+  {
    "at": "2027-01-01T15:07:46.587Z",
    "mode": "rules",
    "findings": [
@@ -4041,150 +4071,6 @@
      "rule": "background not verified",
      "action": "removed",
      "text": "Persistent rate-hike expectations from both the Federal Reserve and the Bank of England have kept sterling trading near multi-month lows as markets weigh relative monetary paths."
-    }
-   ]
-  },
-  {
-   "at": "2026-12-29T13:16:28.596Z",
-   "mode": "rules",
-   "findings": [
-    {
-     "id": "silver",
-     "rule": "wrong direction: higher rates or a stronger dollar weigh on precious metals",
-     "action": "relabelled up -> down",
-     "text": "Rate hike odds eased to 83%, reducing the opportunity cost of holding non-yielding precious metals."
-    },
-    {
-     "id": "silver",
-     "rule": "not verified: only FXEmpire (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Rate hike odds eased to 83%, reducing the opportunity cost of holding non-yielding precious metals."
-    },
-    {
-     "id": "silver",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "An eight-week dollar run paused as the dollar slipped, making dollar-priced silver cheaper for foreign buyers."
-    },
-    {
-     "id": "soyoil",
-     "rule": "not verified: only CMB News (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Global soybean prices firmed in international trade, underpinning processing values for derivative oils."
-    },
-    {
-     "id": "soyoil",
-     "rule": "not verified: only УкрАгроКонсалт (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Malaysian palm oil prices rose as crude and soybean oil prices climbed, lifting sentiment across the edible oils complex."
-    },
-    {
-     "id": "soyoil",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A normal fluctuation: +0.7% is inside this market's usual range of about ±3.2% over this period, so no specific event is needed to explain it."
-    },
-    {
-     "id": "soyoil",
-     "rule": "correlation explanation rested on an unverified source",
-     "action": "replaced by the computed figures",
-     "text": "Over 90 days it moves partly with Palm oil (0.32), largely independently of Sunflower oil (-0.11), partly with Brent (0.37)."
-    },
-    {
-     "id": "meg_cn",
-     "rule": "the analyst view only says there is no trigger",
-     "action": "not used",
-     "text": "MEG prices advanced over the past month and week to reach 647 USD/t. The headlines lack a specific immediate news trigger for this exact multi-week climb, pointing instead to established exchange pricing structures."
-    },
-    {
-     "id": "px_cn",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A small move (-0.1%): no market-moving news was reported for this period."
-    },
-    {
-     "id": "wheat",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Agricultural markets in 2026 continue to react sharply to macroeconomic shifts and geopolitical trade measures."
-    },
-    {
-     "id": "maize",
-     "rule": "sources are older than the move (over 40 days)",
-     "action": "moved to background",
-     "text": "Chicago grain futures fall on broader oil retreat and improved weather outlooks."
-    },
-    {
-     "id": "maize",
-     "rule": "not verified: only Farm Progress (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Corn sinks near 6-month low after USDA slashes exports, cutting demand expectations."
-    },
-    {
-     "id": "maize",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Ethanol output nears record levels, providing a steady domestic baseline demand floor for corn."
-    },
-    {
-     "id": "maize",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A normal fluctuation: -1.1% is inside this market's usual range of about ±5.8% over this period, so no specific event is needed to explain it."
-    },
-    {
-     "id": "coffee",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Brazilian real weakness continues to weigh on arabica prices locally, countering some global gains."
-    },
-    {
-     "id": "ojuice",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A normal fluctuation: +3.6% is inside this market's usual range of about ±18.9% over this period, so no specific event is needed to explain it."
-    },
-    {
-     "id": "ojuice",
-     "rule": "the analyst view only says there is no trigger",
-     "action": "not used",
-     "text": "The monthly gain of 3.6% lacks a direct catalyst in current headlines, though historical supply constraints continue to underpin the broader market structure."
-    },
-    {
-     "id": "diesel",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Crude oil prices fell despite military strikes, highlighting weak broader energy sentiment affecting refined products like diesel."
-    },
-    {
-     "id": "copper",
-     "rule": "not verified: only Shanghai Metals Market (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Geopolitical conflicts outside China put overall downward pressure on copper prices."
-    },
-    {
-     "id": "copper",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "A structural mining investment gap of $332 billion persists, suggesting long-term supply constraints despite near-term price fluctuations."
-    },
-    {
-     "id": "copper",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A normal fluctuation: -0.8% is inside this market's usual range of about ±7.9% over this period, so no specific event is needed to explain it."
-    },
-    {
-     "id": "copper",
-     "rule": "no sourced cause explains the fall",
-     "action": "flagged",
-     "text": "Down 0.8% over the month, from about 12,162 to 12,064 USD/t"
-    },
-    {
-     "id": "gbpusd",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Sterling remains under pressure near multi-month lows as markets continuously reassess the policy divergence between the Federal Reserve and the Bank of England."
     }
    ]
   }
