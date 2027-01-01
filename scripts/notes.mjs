@@ -7,7 +7,7 @@ import { placeOf } from "./rules.mjs";
 const B = JSON.parse(fs.readFileSync("data/brief.json", "utf8"));
 const T0 = Date.now(), BUDGET = +(process.env.NOTES_BUDGET_MS || 240e3), left = () => BUDGET - (Date.now() - T0);
 const log = (...a) => console.log("notes:", ...a);
-const V = 1;
+const V = 2;
 
 const CS = [process.env.GEMINI_API_KEY && { url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", key: process.env.GEMINI_API_KEY, models: [process.env.GEMINI_MODEL, "gemini-flash-latest", "gemini-flash-lite-latest"] },
   process.env.GROQ_API_KEY && { url: "https://api.groq.com/openai/v1/chat/completions", key: process.env.GROQ_API_KEY, models: [process.env.GROQ_MODEL, "openai/gpt-oss-120b", "openai/gpt-oss-20b"] }].filter(Boolean);
@@ -52,7 +52,10 @@ for (const [sec, list] of Object.entries(bySec)) {
   for (const h of list.slice(0, 12)) { const c = CACHE[h.url]; if (c && c.v === V) { h.note = c.note; kept++; } else todo.push(h); }
   for (let i = 0; i < todo.length && left() > 30e3; i += 6) {
     const chunk = todo.slice(i, i + 6);
-    const prompt = `You write short analyst notes for the finance director (CFO) of a food and beverage manufacturer in Brazzaville, Republic of Congo (CEMAC zone, costs in francs CFA, imports dollar-priced inputs: sugar, edible oils, PET, packaging, fuel). Section: ${SEC_NAME[sec] || sec}.
+    const GUIDE = { lebanon: "For Lebanon stories, 'why' is about what it means for Lebanon's economy, banks and depositors, the Lebanese pound, security and Lebanese businesses (including Lebanese-owned businesses in Africa) — do NOT stretch it to the CEMAC.", diaspora: "'why' is about what it means for Lebanese-owned businesses and business people in Africa.", ideas: "'why' is the practical lesson for a finance director in a manufacturing business.", accounting: "'why' is what changes in financial statements, reporting or audit work, and for SYSCOHADA/IFRS reporters." }[sec] || "'why' is what it means for businesses in Congo and the CEMAC.";
+    const prompt = `You write short analyst notes for the finance director (CFO) of a food and beverage manufacturer in Brazzaville, Republic of Congo. Section: ${SEC_NAME[sec] || sec}.
+Facts you must reason with (do not quote them as news): the Republic of Congo is an oil EXPORTER — oil pays for most of the state budget, so lower oil prices cut state revenue (risk of payment delays and arrears) while higher oil prices help public finances; pump prices in Congo are set by the state, so world oil moves reach local fuel prices only slowly, but freight, plastics and PET (made from oil) follow them. The franc CFA (XAF) is pegged to the euro at 655.957, so a weaker euro against the dollar makes every dollar-priced import (sugar, edible oils, PET, packaging, machinery) dearer in XAF. The BEAC sets interest rates and exchange controls for the CEMAC; COBAC supervises banks.
+${GUIDE}
 For each story below write, in English AND French:
 - "happened": one sentence saying what happened, using ONLY facts in the story text.
 - "why": one or two sentences on why it matters for businesses in Congo and the CEMAC (costs, prices, demand, financing, currency, taxes, rules, security, supply). Be concrete and practical. If the link to Congo/CEMAC business is weak, say what it signals in one sentence. Never invent facts, figures, dates or names that are not in the story text.
