@@ -1,6 +1,66 @@
 {
  "runs": [
   {
+   "at": "2027-01-01T00:15:27.400Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "pet_cn",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.1% and MEG futures +1.3% in China, adding about 282 RMB to the raw-material cost of a tonne of PET (+4.2%)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent rose $6.01, or 7.1%, to $90.33 and WTI 5.9% to $80.87 on 31 December after Trump's security officials met on next steps in the Iran war, Reuters reported; Iran said it was ready for all-out war."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "sources are older than the move (over 14 days)",
+     "action": "moved to background",
+     "text": "Iran said four tankers caught fire in the Strait of Hormuz on 16 December, sending PX, PTA, MEG and PET futures limit-up on 17 December; attacks then spread to Fujairah, Basra and the Red Sea."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.1% and MEG futures +1.3% in China, adding about 282 RMB to the raw-material cost of a tonne of PET (+4.2%)."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned for now; US crude stocks rose 828,000 barrels and the dollar held near a 21-month high."
+    },
+    {
+     "id": "pet_eu",
+     "rule": "sources are older than the move (over 14 days)",
+     "action": "moved to background",
+     "text": "In late December attacks spread beyond Hormuz to Fujairah, Basra and the Red Sea, giving Brent its first five-day rally in three months; Asia–North Europe container rates rose in mid-December."
+    },
+    {
+     "id": "pet_eu",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump ruled out immediate military action against Iran, while the dollar held near a 21-month high."
+    },
+    {
+     "id": "ojuice",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: -8.4% is inside this market's usual range of about ±9.2% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "ojuice",
+     "rule": "procurement advice does not match the 3-month outlook (up)",
+     "action": "flagged",
+     "text": "Buy 4-6 weeks of cover now; wait for dips toward 2,550 before adding further."
+    }
+   ]
+  },
+  {
    "at": "2027-01-01T00:00:05.371Z",
    "mode": "rules",
    "findings": [
@@ -4737,156 +4797,6 @@
      "rule": "summary replaced: no reliable cause for the move",
      "action": "updated",
      "text": "Up 2.8% over the past month, rising from ~1,357 to 1,395 NGN per USD"
-    }
-   ]
-  },
-  {
-   "at": "2026-12-27T20:36:17.937Z",
-   "mode": "rules+ai",
-   "findings": [
-    {
-     "id": "gold",
-     "rule": "the wording contradicts the direction (confusing for a reader)",
-     "action": "removed",
-     "text": "Gold hit multi-week lows as persistent US rate-hike bets and energy-driven inflation fears lifted yields."
-    },
-    {
-     "id": "gold",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Gold recovered as the US dollar and oil prices softened, offering relief to bullion buyers."
-    },
-    {
-     "id": "silver",
-     "rule": "the wording contradicts the direction (confusing for a reader)",
-     "action": "removed",
-     "text": "Energy-driven inflation fears pushed up bond yields, weighing further on precious metals."
-    },
-    {
-     "id": "silver",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Persistent US rate-hike bets and an ongoing dollar run reduced investment demand for non-yielding bullion."
-    },
-    {
-     "id": "sunoil",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Black Sea and Eastern European export pricing (such as Moldova and Ukraine FCA/CPT markers) remains a critical benchmark for regional edible oil costs heading into early 2027."
-    },
-    {
-     "id": "pet_fea",
-     "rule": "the analyst view only says there is no trigger",
-     "action": "not used",
-     "text": "The daily drop of 2.56% lacks specific backing in the provided headlines, as sources only discuss broader regional trends, tariffs, and sentiment rather than a specific daily supply or demand shock in Far East Asia."
-    },
-    {
-     "id": "sugar",
-     "rule": "not verified: only Nasdaq (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "India extended duty-free raw sugar imports, boosting demand expectations."
-    },
-    {
-     "id": "sugar",
-     "rule": "not verified: only Nasdaq (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Thin holiday trade reduced market liquidity, leading prices to settle lower."
-    },
-    {
-     "id": "sugar",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A normal fluctuation: -1.0% is inside this market's usual range of about ±9.8% over this period, so no specific event is needed to explain it."
-    },
-    {
-     "id": "wheat",
-     "rule": "not verified: only Nasdaq (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Pre-Christmas pressure caused buyers to step back, leading to easing prices."
-    },
-    {
-     "id": "wheat",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "The signing of the new US farm bill highlighted ongoing efforts by growers dealing with high input costs."
-    },
-    {
-     "id": "maize",
-     "rule": "not verified: only Farm Progress (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "An extended US-China trade truce spurred a surge in corn sales."
-    },
-    {
-     "id": "maize",
-     "rule": "not verified: only CMB News (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Ethanol demand supported steady industrial buying of maize."
-    },
-    {
-     "id": "maize",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A normal fluctuation: +2.8% is inside this market's usual range of about ±5.7% over this period, so no specific event is needed to explain it."
-    },
-    {
-     "id": "ojuice",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A normal fluctuation: -3.7% is inside this market's usual range of about ±19.3% over this period, so no specific event is needed to explain it."
-    },
-    {
-     "id": "copper",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Long-term investment deficits and demand linked to technology trends continue to shape the copper outlook."
-    },
-    {
-     "id": "usdcny",
-     "rule": "causes pulling against the fall outweighed those behind it",
-     "action": "re-weighted 60/40",
-     "text": "Down 0.4% over 1 week, stabilizing after recent highs around 6.71"
-    },
-    {
-     "id": "usdcny",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "The extension of the US-China trade truce boosted emerging market currencies, including the yuan."
-    },
-    {
-     "id": "gbpusd",
-     "rule": "not a cause (describes the price or its consequence)",
-     "action": "removed",
-     "text": "The Bank of England unexpectedly held rates steady, bringing future rate paths into focus."
-    },
-    {
-     "id": "gbpusd",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "The US dollar headed for its strongest year since 2022 on the Federal Reserve rate outlook."
-    },
-    {
-     "id": "usdngn",
-     "rule": "sources are older than the move (over 40 days)",
-     "action": "moved to background",
-     "text": "The Central Bank of Nigeria conducted forex sales to support the local currency."
-    },
-    {
-     "id": "usdngn",
-     "rule": "not verified: only LEADERSHIP Newspapers, Nairametrics (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Year-end and election-related foreign exchange demand raised pressure on the currency."
-    },
-    {
-     "id": "usdngn",
-     "rule": "no cause confirmed by reliable sources",
-     "action": "flagged",
-     "text": "Up 2.8% over 1 month, from about 1,357 to 1,395 NGN per USD"
-    },
-    {
-     "id": "usdngn",
-     "rule": "summary replaced: no reliable cause for the move",
-     "action": "updated",
-     "text": "Up 2.8% over 1 month, from about 1,357 to 1,395 NGN per USD"
     }
    ]
   }
