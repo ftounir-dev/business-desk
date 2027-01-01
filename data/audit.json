@@ -1,6 +1,36 @@
 {
  "runs": [
   {
+   "at": "2027-01-01T13:42:03.109Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "pet_cn",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.7% and MEG futures +1.9% in China, adding about 320 RMB to the raw-material cost of a tonne of PET (+4.8%)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent rose $6.01, or 7.1%, to $90.33 and WTI 5.9% to $80.87 on 31 December after Trump's security officials met on next steps in the Iran war, Reuters reported; Iran said it was ready for all-out war."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.7% and MEG futures +1.9% in China, adding about 320 RMB to the raw-material cost of a tonne of PET (+4.8%)."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned for now; US crude stocks rose 828,000 barrels and the dollar held near a 21-month high."
+    }
+   ]
+  },
+  {
    "at": "2027-01-01T13:16:03.467Z",
    "mode": "rules",
    "findings": [
@@ -4209,72 +4239,6 @@
      "rule": "background not verified",
      "action": "removed",
      "text": "Persistent rate-hike bets between the Fed and Bank of England continue to dictate sterling's range, impacting imported raw material costs for dollar-paying CFOs."
-    }
-   ]
-  },
-  {
-   "at": "2026-12-29T11:46:46.530Z",
-   "mode": "rules",
-   "findings": [
-    {
-     "id": "soyoil",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A normal fluctuation: 0.0% is inside this market's usual range of about ±6.6% over this period, so no specific event is needed to explain it."
-    },
-    {
-     "id": "soyoil",
-     "rule": "no sourced cause explains the rise",
-     "action": "flagged",
-     "text": "Up 1.2% today to 1,296 USD/t, flat over the month (-0.1%)"
-    },
-    {
-     "id": "pet_cn",
-     "rule": "feedstock cost change measured from PTA and MEG futures",
-     "action": "added as price data",
-     "text": "Feedstock costs rose over the week: PTA futures +0.1% and MEG futures +1.9% in China, adding about 36 RMB to the raw-material cost of a tonne of PET (+0.5%)."
-    },
-    {
-     "id": "pet_cn",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Brent dropped 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned and US crude stocks rose; Zhengzhou PET futures then dropped 1.77% to 7,750 yuan/t on 24 December."
-    },
-    {
-     "id": "pet_fea",
-     "rule": "feedstock cost change measured from PTA and MEG futures",
-     "action": "added as price data",
-     "text": "Feedstock costs rose over the week: PTA futures +0.1% and MEG futures +1.9% in China, adding about 36 RMB to the raw-material cost of a tonne of PET (+0.5%)."
-    },
-    {
-     "id": "pet_fea",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Crude fell more than 3% on 23 December after Trump ruled out immediate action on Iran; on 24 December Zhengzhou PET futures fell 1.75% to 7,752 yuan/t and PTA 1.92%."
-    },
-    {
-     "id": "meg_cn",
-     "rule": "the analyst view only says there is no trigger",
-     "action": "not used",
-     "text": "MEG prices rallied nearly 9.4% over the past month to reach 650 USD/t. Since the provided sources contain no specific news triggers for this recent upward push, the move reflects broader chemical complex dynamics and tig"
-    },
-    {
-     "id": "maize",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Maize found some support as US ethanol output neared record levels, boosting domestic industrial consumption."
-    },
-    {
-     "id": "coffee",
-     "rule": "not verified: only www.stonex.com (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Arabica coffee prices moved up sharply driven by speculative buying activity."
-    },
-    {
-     "id": "coffee",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Prospects for commodity index rebalancing triggered supportive buying from funds."
     }
    ]
   }
