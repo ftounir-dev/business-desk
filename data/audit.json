@@ -1,6 +1,54 @@
 {
  "runs": [
   {
+   "at": "2027-01-01T05:31:47.495Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "brent",
+     "rule": "no sourced cause explains the rise",
+     "action": "flagged",
+     "text": "Up 3.71% in a day, from ~89.0 to 90.26"
+    },
+    {
+     "id": "brent",
+     "rule": "summary replaced: no reliable cause for the move",
+     "action": "updated",
+     "text": "Up 3.71% in a day, from ~89.0 to 90.26"
+    },
+    {
+     "id": "pet_cn",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.7% and MEG futures +1.9% in China, adding about 320 RMB to the raw-material cost of a tonne of PET (+4.8%)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent rose $6.01, or 7.1%, to $90.33 and WTI 5.9% to $80.87 on 31 December after Trump's security officials met on next steps in the Iran war, Reuters reported; Iran said it was ready for all-out war."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.7% and MEG futures +1.9% in China, adding about 320 RMB to the raw-material cost of a tonne of PET (+4.8%)."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned for now; US crude stocks rose 828,000 barrels and the dollar held near a 21-month high."
+    },
+    {
+     "id": "ojuice",
+     "rule": "procurement advice does not match the 3-month outlook (up)",
+     "action": "flagged",
+     "text": "Buy 4-6 weeks of cover now; wait for dips toward 2,550 before adding further."
+    }
+   ]
+  },
+  {
    "at": "2027-01-01T04:11:06.115Z",
    "mode": "rules",
    "findings": [
@@ -4647,72 +4695,6 @@
      "rule": "not verified: only Nasdaq (needs a tier-1 source or two different outlets)",
      "action": "set aside as unconfirmed",
      "text": "Sugar prices settled lower in thin holiday trade as market participation dried up."
-    },
-    {
-     "id": "sugar",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A normal fluctuation: -1.5% is inside this market's usual range of about ±4.8% over this period, so no specific event is needed to explain it."
-    }
-   ]
-  },
-  {
-   "at": "2026-12-28T12:33:42.562Z",
-   "mode": "rules",
-   "findings": [
-    {
-     "id": "sunoil",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Regional physical prices show European and Ukrainian origins trading at steady premiums, though overall demand remains price-sensitive."
-    },
-    {
-     "id": "cocoa",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Chocolate manufacturers like Barry Callebaut report profits below forecast due to pricey cocoa inputs, squeezing margins."
-    },
-    {
-     "id": "pet_cn",
-     "rule": "feedstock cost change measured from PTA and MEG futures",
-     "action": "added as price data",
-     "text": "Feedstock costs rose over the week: PTA futures -0.2% and MEG futures +3.0% in China, adding about 38 RMB to the raw-material cost of a tonne of PET (+0.6%)."
-    },
-    {
-     "id": "pet_cn",
-     "rule": "causes pulling against the fall outweighed those behind it",
-     "action": "re-weighted 60/40",
-     "text": "Down 1.2% in a week, from about 1,033 to 1,021 USD/t"
-    },
-    {
-     "id": "pet_cn",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned, and US crude stocks unexpectedly rose 828,000 barrels; Zhengzhou PET futures then fell 1.77% on 24 December."
-    },
-    {
-     "id": "pet_fea",
-     "rule": "feedstock cost change measured from PTA and MEG futures",
-     "action": "added as price data",
-     "text": "Feedstock costs rose over the week: PTA futures -0.2% and MEG futures +3.0% in China, adding about 38 RMB to the raw-material cost of a tonne of PET (+0.6%)."
-    },
-    {
-     "id": "pet_fea",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Oil dropped about 7% in the week to 11 December and hit a four-month low on 15 December as forecasts of a 2027 supply surplus and weaker demand outweighed shipping threats."
-    },
-    {
-     "id": "sugar",
-     "rule": "sources are older than the move (over 14 days)",
-     "action": "moved to background",
-     "text": "India extended duty-free raw sugar imports, supporting the broader second-half market recovery."
-    },
-    {
-     "id": "sugar",
-     "rule": "not verified: only Nasdaq (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Sugar prices settled lower due to thin holiday trade and lack of buyer participation."
     },
     {
      "id": "sugar",
