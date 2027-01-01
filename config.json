@@ -1187,6 +1187,21 @@
           "q": "(site:imf.org OR site:worldbank.org OR site:oecd.org) \"global economy\" OR outlook OR \"press release\"",
           "hl": "en",
           "gl": "US"
+        },
+        {
+          "q": "(site:reuters.com OR site:bloomberg.com) \"oil prices\" OR \"dollar\" OR \"gold\" January 2027",
+          "hl": "en",
+          "gl": "US"
+        },
+        {
+          "q": "(site:financialpost.com OR site:theglobeandmail.com OR site:businesstimes.com.sg) oil OR dollar OR gold OR markets",
+          "hl": "en",
+          "gl": "GB"
+        },
+        {
+          "q": "(site:lesechos.fr OR site:latribune.fr OR site:lemonde.fr) marchés OR pétrole OR dollar 2027",
+          "hl": "fr",
+          "gl": "FR"
         }
       ],
       "label_ar": "الاقتصاد",
@@ -1282,6 +1297,21 @@
         },
         {
           "q": "OHADA OR SYSCOHADA OR \"états financiers\" OR \"clôture des comptes\" OR IFRS (site:agenceecofin.com OR site:financialafrik.com OR site:compta-online.com)",
+          "hl": "fr",
+          "gl": "FR"
+        },
+        {
+          "q": "(site:ifrs.org OR site:iasplus.com) \"1 January 2027\" OR \"IFRS 18\" OR \"IFRS 19\" OR amendments effective",
+          "hl": "en",
+          "gl": "GB"
+        },
+        {
+          "q": "(site:accountingtoday.com OR site:cfodive.com OR site:icaew.com) IFRS OR audit OR \"accounting standards\" OR FASB",
+          "hl": "en",
+          "gl": "US"
+        },
+        {
+          "q": "(site:jeuneafrique.com OR site:agenceecofin.com OR site:lesafriques.com) OHADA OR \"normes IFRS\" OR audit OR \"expertise comptable\"",
           "hl": "fr",
           "gl": "FR"
         }
