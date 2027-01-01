@@ -3144,6 +3144,13 @@ html.stv-lock,html.stv-lock body{overflow:hidden}
 #stv .stv-card.bump{animation:stvBump .3s ease}
 @keyframes stvBump{0%,100%{transform:none}35%{transform:translateY(-10px)}70%{transform:translateY(4px)}}
 #stv .stv-nx.end .stv-nk{color:var(--cc)!important}
+
+/* stories: no empty gap — the cover takes the free space, the story sits at the bottom above "Next" */
+@media (max-width:699px){
+  #stv .stv-ph{flex:1 1 auto!important;min-height:30%!important}
+  #stv .stv-body{flex:0 0 auto!important;max-height:62%;padding-bottom:18px!important}
+  #stv .stv-ph.map img{position:absolute!important;left:50%;top:46%;width:100%!important;height:auto!important;object-fit:fill!important;transform:translate(-50%,-50%) scale(1.45);-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 55%,transparent 100%)}
+}
 </style>
 </head>
 <body>
