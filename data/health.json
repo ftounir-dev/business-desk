@@ -1,29 +1,20 @@
 {
- "at": "2027-01-01T02:01:21.518Z",
+ "at": "2027-01-01T04:12:05.289Z",
  "ok": false,
  "counts": {
   "high": 1,
-  "medium": 3,
+  "medium": 2,
   "low": 2
  },
  "issues": [
   {
    "sev": "high",
    "where": "arabic:edition",
-   "what": "5 of 6 edition stories have no Arabic text",
+   "what": "4 of 6 edition stories have no Arabic text",
    "fix": "i18n.mjs translation pass",
    "level": "high",
    "key": "arabic:edition",
-   "text": "5 of 6 edition stories have no Arabic text"
-  },
-  {
-   "sev": "medium",
-   "where": "news:markets",
-   "what": "only 2 stories in the last 48 h",
-   "fix": "widen the section's queries in config.json",
-   "level": "medium",
-   "key": "news:markets",
-   "text": "only 2 stories in the last 48 h"
+   "text": "4 of 6 edition stories have no Arabic text"
   },
   {
    "sev": "medium",
@@ -37,11 +28,11 @@
   {
    "sev": "medium",
    "where": "edition",
-   "what": "ar edition has 1 stories vs 6 in English",
+   "what": "ar edition has 2 stories vs 6 in English",
    "fix": "translation pass",
    "level": "medium",
    "key": "edition",
-   "text": "ar edition has 1 stories vs 6 in English"
+   "text": "ar edition has 2 stories vs 6 in English"
   },
   {
    "sev": "low",
