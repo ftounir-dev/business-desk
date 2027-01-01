@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T11:00:09.681Z",
+ "at": "2027-01-01T11:12:07.608Z",
  "ok": false,
  "counts": {
   "high": 3,
@@ -28,11 +28,11 @@
   {
    "sev": "high",
    "where": "arabic:edition",
-   "what": "5 of 8 edition stories have no Arabic text",
+   "what": "6 of 7 edition stories have no Arabic text",
    "fix": "i18n.mjs translation pass",
    "level": "high",
    "key": "arabic:edition",
-   "text": "5 of 8 edition stories have no Arabic text"
+   "text": "6 of 7 edition stories have no Arabic text"
   },
   {
    "sev": "medium",
@@ -46,20 +46,20 @@
   {
    "sev": "medium",
    "where": "edition",
-   "what": "fr edition has 9 stories vs 8 in English",
+   "what": "fr edition has 8 stories vs 7 in English",
    "fix": "translation pass",
    "level": "medium",
    "key": "edition",
-   "text": "fr edition has 9 stories vs 8 in English"
+   "text": "fr edition has 8 stories vs 7 in English"
   },
   {
    "sev": "medium",
    "where": "edition",
-   "what": "ar edition has 3 stories vs 8 in English",
+   "what": "ar edition has 1 stories vs 7 in English",
    "fix": "translation pass",
    "level": "medium",
    "key": "edition",
-   "text": "ar edition has 3 stories vs 8 in English"
+   "text": "ar edition has 1 stories vs 7 in English"
   },
   {
    "sev": "low",

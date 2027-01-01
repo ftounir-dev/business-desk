@@ -1,6 +1,36 @@
 {
  "runs": [
   {
+   "at": "2027-01-01T11:11:58.752Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "pet_cn",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.7% and MEG futures +1.9% in China, adding about 320 RMB to the raw-material cost of a tonne of PET (+4.8%)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent rose $6.01, or 7.1%, to $90.33 and WTI 5.9% to $80.87 on 31 December after Trump's security officials met on next steps in the Iran war, Reuters reported; Iran said it was ready for all-out war."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.7% and MEG futures +1.9% in China, adding about 320 RMB to the raw-material cost of a tonne of PET (+4.8%)."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned for now; US crude stocks rose 828,000 barrels and the dollar held near a 21-month high."
+    }
+   ]
+  },
+  {
    "at": "2027-01-01T11:00:01.602Z",
    "mode": "rules",
    "findings": [
@@ -4467,84 +4497,6 @@
      "rule": "background not verified",
      "action": "removed",
      "text": "Markets continue to trade in ranges around 1.2800 as traders weigh hawkish Federal Reserve bets against potential future rate hikes by the Bank of England."
-    }
-   ]
-  },
-  {
-   "at": "2026-12-29T02:19:39.844Z",
-   "mode": "rules+ai",
-   "findings": [
-    {
-     "id": "sunoil",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Black Sea origin prices (Ukraine CPT at EUR 1,104/t) set the baseline for European imports, requiring CFOs to watch regional logistics closely."
-    },
-    {
-     "id": "pet_fea",
-     "rule": "sources are older than the move (over 14 days)",
-     "action": "moved to background",
-     "text": "Oil dropped about 7% in the week to 11 December and hit a four-month low on 15 December as forecasts of a 2027 supply surplus and weaker demand outweighed shipping threats."
-    },
-    {
-     "id": "pet_fea",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "On 16 December four tankers caught fire in the Strait of Hormuz and US crude stocks fell; Brent jumped 3.62% to $86.18 and Chinese PX, PTA, MEG and PET futures hit limit-up on 17 December."
-    },
-    {
-     "id": "meg_cn",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Logistics and regional supply fundamentals for monoethylene glycol remain a key focus for Asian derivatives traders."
-    },
-    {
-     "id": "px_cn",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A small move (+0.1%): no market-moving news was reported for this period."
-    },
-    {
-     "id": "maize",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Corn prices diverge between Ukraine and the EU, highlighting regional logistical and supply costs."
-    },
-    {
-     "id": "natgas",
-     "rule": "correlation explanation rested on an unverified source",
-     "action": "replaced by the computed figures",
-     "text": "Over 90 days it moves largely independently of Brent (0)."
-    },
-    {
-     "id": "natgas",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "The US Climate Prediction Center's 27 December outlook favoured above-normal temperatures for 2–10 January; Henry Hub fell about 8% to near $3.17 on 28 December and February futures dropped below $3."
-    },
-    {
-     "id": "copper",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "The global copper sector faces a persistent $332 billion mining investment gap, threatening future supply adequacy even as prices experience cyclical corrections."
-    },
-    {
-     "id": "copper",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Market forecasts indicate that supply tightness is compounded by ongoing uncertainty surrounding potential US tariff policies."
-    },
-    {
-     "id": "copper",
-     "rule": "no sourced cause explains the fall",
-     "action": "flagged",
-     "text": "Down 16.3% in 3 months, from ~14,422 to 12,071"
-    },
-    {
-     "id": "copper",
-     "rule": "summary replaced: no reliable cause for the move",
-     "action": "updated",
-     "text": "Down 16.3% in 3 months, from ~14,422 to 12,071"
     }
    ]
   }
