@@ -1,6 +1,36 @@
 {
  "runs": [
   {
+   "at": "2027-01-01T20:54:48.486Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "pet_cn",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.9% and MEG futures +2.1% in China, adding about 333 RMB to the raw-material cost of a tonne of PET (+5.0%)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent rose $6.01, or 7.1%, to $90.33 and WTI 5.9% to $80.87 on 31 December after Trump's security officials met on next steps in the Iran war, Reuters reported; Iran said it was ready for all-out war."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.9% and MEG futures +2.1% in China, adding about 333 RMB to the raw-material cost of a tonne of PET (+5.0%)."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned for now; US crude stocks rose 828,000 barrels and the dollar held near a 21-month high."
+    }
+   ]
+  },
+  {
    "at": "2027-01-01T19:31:04.131Z",
    "mode": "rules",
    "findings": [
@@ -3693,48 +3723,6 @@
      "rule": "move inside the usual range",
      "action": "explained as a normal fluctuation",
      "text": "A normal fluctuation: +0.7% is inside this market's usual range of about ±9.2% over this period, so no specific event is needed to explain it."
-    }
-   ]
-  },
-  {
-   "at": "2026-12-30T02:03:08.943Z",
-   "mode": "rules",
-   "findings": [
-    {
-     "id": "soyoil",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "US soybean oil is increasingly redirected toward domestic biofuel feedstocks, hitting record production shares and tightening traditional export supplies for buyers."
-    },
-    {
-     "id": "pta_cn",
-     "rule": "sources are older than the move (over 40 days)",
-     "action": "moved to background",
-     "text": "Petrochemical producers idled capacity as margins crumbled."
-    },
-    {
-     "id": "pta_cn",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A normal fluctuation: -1.0% is inside this market's usual range of about ±2.9% over this period, so no specific event is needed to explain it."
-    },
-    {
-     "id": "coffee",
-     "rule": "not verified: only TradingView (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Weakness in the Brazilian real reduced local grower returns in dollar terms, undercutting international coffee prices."
-    },
-    {
-     "id": "coffee",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Coffee prices were boosted by index fund rebalancing and heavy speculative buying."
-    },
-    {
-     "id": "copper",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "A persistent mining investment gap highlights structural supply risks for copper over the coming years even during periods of price consolidation."
     }
    ]
   }
