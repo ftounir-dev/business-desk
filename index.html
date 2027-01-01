@@ -3175,6 +3175,13 @@ html.stv-lock,html.stv-lock body{overflow:hidden}
 #stv .stv-nb.why{padding-inline-start:10px;border-inline-start:2px solid var(--cc)}
 @media (max-height:760px){#stv .stv-nb p{-webkit-line-clamp:3}#stv .stv-nb.wat{display:none}}
 @media (min-width:700px){#stv .stv-nb p{font-size:1.02rem;-webkit-line-clamp:6}}
+
+/* story covers v2: clean press photos or topic illustrations */
+#stv .stv-ph.photo img{object-fit:cover!important;position:absolute;inset:0;width:100%;height:100%}
+#stv .stv-ph.photo::after{background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 26%,rgba(0,0,0,0) 60%,#070b12 100%)!important}
+#stv .stv-ph.art .stv-art{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:color-mix(in srgb,var(--cc) 80%,#fff);padding:70px 40px 10px}
+#stv .stv-ph.art .stv-art svg{width:min(78%,340px);height:auto;filter:drop-shadow(0 18px 40px color-mix(in srgb,var(--cc) 45%,transparent))}
+#stv .stv-ph.art{background:radial-gradient(90% 80% at 50% 45%,color-mix(in srgb,var(--cc) 34%,#0b1220) 0%,#0a0f18 60%,#070b12 100%)!important}
 </style>
 </head>
 <body>
@@ -3431,6 +3438,31 @@ const ST_ICO=(()=>{const sv=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="cur
   diaspora:sv('<path d="M12 3.5l1.6 3.2 3.2.5-2.3 2.2.6 3.2L12 11l-3.1 1.6.6-3.2-2.3-2.2 3.2-.5z"/><path d="M12 11v9.5M8 20.5h8"/>'),
   ideas:sv('<path d="M9 17.5h6M10 20.5h4"/><path d="M12 3.5a5.5 5.5 0 0 0-3.3 9.9c.6.5.9 1.1.9 1.8v.8h4.8v-.8c0-.7.3-1.3.9-1.8A5.5 5.5 0 0 0 12 3.5z"/>')};})();
 const stIco=(id,e)=>ST_ICO[id]||`<span class="st-fl">${e}</span>`;
+/* Story covers: a real press photo only from publishers whose photos are large and clean; otherwise an illustration of the story's topic */
+const GOOD_IMG=/^https:\/\/([a-z0-9-]+\.)*(france24\.com|rfi\.fr|ft\.com|lesechos\.com|lesechos\.fr|financialafrik\.com|f1g\.fr|latribune\.fr|bbci\.co\.uk|aljazeera\.com|jeuneafrique\.com|reuters\.com|bloomberg\.com|lemonde\.fr|cnbcfm\.com|apnews\.com|theconversation\.com)\//i;
+const goodImg=u=>{if(!u||!GOOD_IMG.test(u)||/logo|favicon|placeholder|default[-_]|icon|avatar|sprite/i.test(u))return"";return u.replace(/(ichef\.bbci\.co\.uk\/[a-z/]*?\/)(\d{2,3})(\/)/,"$1976$3");};
+const ART=(()=>{const g=(inner)=>`<svg viewBox="0 0 240 160" fill="none" aria-hidden="true"><defs><linearGradient id="ag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".9"/><stop offset="1" stop-color="currentColor" stop-opacity=".25"/></linearGradient></defs>${inner}</svg>`,S='stroke="#fff" stroke-opacity=".85" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';return {
+ oil:g(`<path d="M120 22c-22 30-34 48-34 66a34 34 0 0 0 68 0c0-18-12-36-34-66z" fill="url(#ag)"/><path d="M104 92a18 18 0 0 0 16 18" ${S}/><path d="M30 140h180" ${S} stroke-opacity=".35"/><path d="M44 140l12-44h16l12 44M52 110h24M58 96l6-22 6 22" ${S} stroke-opacity=".6"/><path d="M180 140v-30h14v30M176 110h22" ${S} stroke-opacity=".5"/>`),
+ fx:g(`<circle cx="95" cy="80" r="42" fill="url(#ag)"/><circle cx="150" cy="80" r="42" fill="currentColor" fill-opacity=".18" ${S}/><path d="M86 66c0-6 18-8 18 2s-20 6-20 16 20 8 20 2M95 58v44" ${S}/><path d="M142 64h18M142 80h14M152 60c-10 0-14 8-14 20s4 20 14 20" ${S}/><path d="M60 136h40l-8-6M180 24h-40l8 6" ${S} stroke-opacity=".6"/>`),
+ bank:g(`<path d="M48 64l72-36 72 36z" fill="url(#ag)"/><path d="M48 64l72-36 72 36M56 70v52M84 70v52M112 70v52M128 70v52M156 70v52M184 70v52M44 128h152M36 140h168" ${S}/><circle cx="120" cy="50" r="6" ${S}/>`),
+ budget:g(`<rect x="62" y="24" width="96" height="120" rx="8" fill="url(#ag)"/><path d="M80 52h60M80 66h44M80 80h52" ${S}/><path d="M80 126v-18M98 126v-28M116 126v-14M134 126v-34" ${S}/><circle cx="176" cy="48" r="20" fill="currentColor" fill-opacity=".2" ${S}/><path d="M176 38v20M170 44h12" ${S}/>`),
+ trade:g(`<path d="M34 112h172l-18 26H52z" fill="url(#ag)"/><path d="M34 112h172l-18 26H52zM60 112V88h34v24M98 112V80h34v32M136 112V92h34v20" ${S}/><path d="M196 112V30M196 30h-46M160 30v24" ${S} stroke-opacity=".7"/><path d="M20 146c20 6 40-6 60 0s40 6 60 0 40-6 60 0" ${S} stroke-opacity=".45"/>`),
+ food:g(`<path d="M120 140V52" ${S}/><path d="M120 60c-14-4-22-14-22-28 14 4 22 14 22 28zM120 60c14-4 22-14 22-28-14 4-22 14-22 28zM120 86c-14-4-22-14-22-28 14 4 22 14 22 28zM120 86c14-4 22-14 22-28-14 4-22 14-22 28zM120 112c-14-4-22-14-22-28 14 4 22 14 22 28zM120 112c14-4 22-14 22-28-14 4-22 14-22 28z" fill="url(#ag)" ${S}/><rect x="160" y="104" width="24" height="24" rx="4" ${S} stroke-opacity=".6"/><rect x="170" y="88" width="24" height="24" rx="4" ${S} stroke-opacity=".6"/>`),
+ drink:g(`<path d="M104 20h32v18c0 6 16 14 16 34v64a8 8 0 0 1-8 8h-48a8 8 0 0 1-8-8V72c0-20 16-28 16-34z" fill="url(#ag)" ${S}/><path d="M88 92h64M88 118h64" ${S}/><path d="M178 60c-6 10-10 16-10 22a10 10 0 0 0 20 0c0-6-4-12-10-22z" ${S} stroke-opacity=".6"/><path d="M62 70c-5 8-8 13-8 18a8 8 0 0 0 16 0c0-5-3-10-8-18z" ${S} stroke-opacity=".45"/>`),
+ energy:g(`<path d="M132 18L86 90h30l-8 52 46-72h-30z" fill="url(#ag)" ${S}/><path d="M40 142l22-90 22 90M48 110h28M54 84h16" ${S} stroke-opacity=".5"/><path d="M178 142l18-74 18 74M184 116h24" ${S} stroke-opacity=".5"/>`),
+ security:g(`<path d="M120 22l46 18v34c0 32-20 54-46 66-26-12-46-34-46-66V40z" fill="url(#ag)" ${S}/><path d="M100 82l14 14 28-30" ${S}/>`),
+ tech:g(`<rect x="84" y="44" width="72" height="72" rx="10" fill="url(#ag)" ${S}/><rect x="102" y="62" width="36" height="36" rx="4" ${S}/><path d="M102 44V28M120 44V28M138 44V28M102 132v-16M120 132v-16M138 132v-16M84 62H62M84 80H62M84 98H62M156 62h22M156 80h22M156 98h22" ${S} stroke-opacity=".7"/><circle cx="58" cy="62" r="4" ${S}/><circle cx="182" cy="98" r="4" ${S}/>`),
+ health:g(`<rect x="70" y="30" width="100" height="100" rx="24" fill="url(#ag)"/><path d="M120 56v48M96 80h48" ${S} stroke-width="8"/>`),
+ politics:g(`<rect x="72" y="62" width="96" height="76" rx="8" fill="url(#ag)" ${S}/><path d="M104 62V40h32v22M96 62h48" ${S}/><path d="M108 100h24" ${S}/><path d="M112 40l8-16 8 16" ${S} stroke-opacity=".6"/>`),
+ accounting:g(`<rect x="58" y="28" width="82" height="108" rx="8" fill="url(#ag)" ${S}/><path d="M74 52h50M74 68h50M74 84h34M74 100h42" ${S}/><circle cx="168" cy="104" r="28" fill="currentColor" fill-opacity=".2" ${S}/><path d="M154 104l10 10 18-20" ${S}/>`),
+ growth:g(`<path d="M40 128V32M40 128h164" ${S} stroke-opacity=".5"/><path d="M40 128l34-30 30 18 40-50 40 22v40z" fill="url(#ag)"/><path d="M40 128l34-30 30 18 40-50 40 22" ${S}/><circle cx="144" cy="66" r="5" fill="#fff"/>`)};})();
+const TOPIC=[["food",/\b(edible oils?|vegetable oils?|cooking oils?|palm oil|huile de palme|huiles? (v[ée]g[ée]tales?|alimentaires?)|sunflower|tournesol|soy\w*|soja)\b/i],["oil",/\b(oil|crude|brent|wti|opec|opep|p[ée]trol\w*|barrels?|barils?|gasoline|diesel|carburant|fuel|lng|gaz|gas)\b/i],["fx",/\b(dollar|euro|yen|yuan|rupee|naira|kwacha|cedi|currenc\w*|devises?|exchange rate|taux de change|franc cfa|fcfa|forex)\b/i],
+ ["bank",/\b(banks?|banques?|bancaires?|beac|cobac|central bank|banque centrale|bdl|deposits?|d[ée]p[ôo]ts|credit|cr[ée]dit|loans?|pr[êe]ts?|bonds?|obligat\w*|bvmac|rates?|taux)\b/i],["budget",/\b(budget\w*|loi de finances|tax\w*|imp[ôo]ts?|tva|vat|fiscal\w*|d[ée]ficit|debt|dette|imf|fmi)\b/i],
+ ["drink",/\b(beverages?|boissons?|drinks?|brew\w*|brasser\w*|beer|bi[èe]re|soda|juice|jus|bottl\w*|water|eau)\b/i],["food",/\b(food|aliment\w*|sugar|sucre|wheat|bl[ée]|cocoa|cacao|coffee|caf[ée]|palm|huile|oil seeds?|agri\w*|farm\w*|fmcg)\b/i],
+ ["trade",/\b(tariffs?|droits de douane|trade|commerce|exports?|imports?|ports?|shipping|fret|freight|customs|douanes?)\b/i],["energy",/\b(electric\w*|[ée]lectricit[ée]|power|courant|energy|[ée]nergie|solar|solaire|grid|hydro\w*|sne|e2c)\b/i],
+ ["security",/\b(war|guerre|strikes?|frappes?|attack\w*|hezbollah|israel\w*|army|arm[ée]e|military|militaire|ceasefire|cessez-le-feu|unifil|finul|security|s[ée]curit[ée]|sanctions?)\b/i],["tech",/\b(ai|artificial intelligence|intelligence artificielle|chips?|semiconduct\w*|tech\w*|digital|num[ée]rique|cyber\w*|telecom\w*|internet|data|fintech|mobile money|startups?)\b/i],
+ ["health",/\b(health|sant[ée]|hospital|h[ôo]pital|laborator\w*|vaccin\w*|medic\w*)\b/i],["accounting",/\b(ifrs|ias|iasb|issb|accounting|comptab\w*|audit\w*|syscohada|ohada|reporting)\b/i],["politics",/\b(election\w*|[ée]lection\w*|vote|scrutin|parliament|parlement)\b/i],["budget",/\b(decree|d[ée]cret|arr[êe]t[ée]|circulaire|minist\w*|government|gouvernement)\b/i],["growth",/\b(growth|croissance|gdp|pib|econom\w*|inflation|markets?|march[ée]s?|stocks?|investment|investissement)\b/i]];
+const topicOf=t=>{for(const [k,r] of TOPIC)if(r.test(t))return k;return"";};
 /* Stories viewer: full screen, one story per screen. Tap right: next; tap left: back; swipe down or ✕: close. At the end of a section it moves to the next one. */
 function storyOpen(si,ii){const S=window.__ST||[];if(!S[si])return;const L=(e,f,a)=>lang==="fr"?f:lang==="ar"?a:e;
   let v=document.getElementById("stv");if(!v){v=document.createElement("div");v.id="stv";v.setAttribute("role","dialog");v.setAttribute("aria-modal","true");document.body.appendChild(v);}
@@ -3438,10 +3470,10 @@ function storyOpen(si,ii){const S=window.__ST||[];if(!S[si])return;const L=(e,f,
   const nhl=t=>esc(t).replace(/([+−\-–]?\$?\d(?:[\d,.\u202f]*\d)?(?:\s?%|\s?(?:USD|EUR|XAF|FCFA)\b|\s(?:million|billion|bn|milliards?|millions?)\b)?)/g,"<b>$1</b>");
   let dir="";
   const show=()=>{const g=S[si],x=g.it[ii];if(!x){close();return;}
-    v.style.setProperty("--cc",g.cc);const im=x.mp||"",isMap=!!x.mp,q=u=>esc(u).replace(/'/g,"%27");   // no press photos (often small or logos): the country map, else the section emblem
+    v.style.setProperty("--cc",g.cc);const ph=goodImg(x.img),tp=ph?"":topicOf(`${x.t} ${x.sum||""}`),im=ph||(tp?"":x.mp||""),isMap=!ph&&!tp&&!!x.mp,q=u=>esc(u).replace(/'/g,"%27");   // a clean press photo from a trusted publisher, else an illustration of the topic, else the country map
     const nx=ii<g.it.length-1?g.it[ii+1]:null,ns=!nx&&si<S.length-1?S[si+1]:null,tl=x.t.length,ts=tl>120?"s":tl>75?"m":"l";
     v.innerHTML=`<div class="stv-card${dir?" "+dir:""}">
-      <div class="stv-ph${isMap?" map":im?"":" none"}">${im&&!isMap?`<i class="stv-blur" style="background-image:url('${q(im)}')"></i>`:""}${im?`<img src="${esc(im)}" alt="" decoding="async" onerror="this.parentElement.classList.add('none');this.remove()">`:""}<span class="stv-big">${stIco(g.id,g.e)}</span></div>
+      <div class="stv-ph${isMap?" map":ph?" photo":tp?" art":" none"}">${ph?`<i class="stv-blur" style="background-image:url('${q(ph)}')"></i>`:""}${im?`<img src="${esc(im)}" alt="" decoding="async" onerror="this.parentElement.classList.remove('photo');this.parentElement.classList.add('none');this.remove()">`:""}${tp?`<span class="stv-art">${ART[tp]}</span>`:""}<span class="stv-big">${stIco(g.id,g.e)}</span></div>
       <div class="stv-body"><span class="stv-bar"></span>
         <span class="stv-k">${x.tag?`<b class="stv-tag">${esc(x.tag)}</b>`:""}<span>${esc(x.src)}</span>${x.d?`<span>${ago(x.d)}</span>`:""}${x.tr?`<span class="stv-lg">${x.tr}</span>`:""}</span>
         <h2 class="stv-t ${ts}">${esc(x.t)}</h2>${(()=>{const N=x.note,hap=x.sum||(N&&N.happened)||"",why=(N&&N.why)||x.imp||"",wat=N&&N.watch||"";
