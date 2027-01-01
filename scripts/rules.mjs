@@ -156,6 +156,8 @@ export function worthIt(cat, title, desc = "") {
   if (cat === "lebanon") return TOP_WORTHY.test(t) || /\b(forces?|peacekeep\w*|unifil|finul|israel\w*|isra[ëe]l\w*|hezbollah|hizbullah|strikes?|frappes?|war|guerre|ceasefire|cessez-le-feu|borders?|frontières?|military|militaires?|armée|army|deposits?|dépôts|bdl|pound|livre|reconstruction|refugees?|réfugiés|un\b|onu)\b/i.test(t);
   if (["congo", "official"].includes(cat)) return TOP_WORTHY.test(t);
   if (cat === "tech") return TECH_BIZ.test(t);
+  if (cat === "accounting") return /\b(ifrs|ias \d+|iasb|issb|gaap|syscohada|ohada|accounting|comptab\w*|audit\w*|auditors?|expert-comptable|commissaires? aux comptes|financial reporting|reporting|standards? setter|normes? comptables?|csrd|esrs|sustainability reporting|consolidat\w*|impairment|dépréciation|leases?|revenue recognition|hyperinflation)\b/i.test(t) && !SECTION.cfo.exclude.test(t);
+  if (cat === "finance") return SECTION.cfo.must.test(t) && !SECTION.cfo.exclude.test(t);
   if (cat === "ideas") return IDEAS_BIZ.test(t);
   if (["worldwide", "africa", "markets"].includes(cat)) return TOP_WORTHY.test(t) || /\b(tariffs?|droits de douane|inflation\w*|copper|cuivre|gold|or\b|metals?|métaux|commodit\w*|matières premières|stocks?|shares|actions|bourse|markets?|marchés?|yields?|rendements?|rates?|taux|dollar|euro|yuan|currenc\w*|devises?|central banks?|banques? centrales?|fed|ecb|bce|opec|opep|crude|brut|sanctions?|recession|récession|gdp|pib|growth|croissance|bonds?|obligations?|credit|crédit|loans?|prêts?|ports?|shipping|fret)\b/i.test(t);
   return true;

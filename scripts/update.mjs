@@ -263,7 +263,7 @@ async function newsQuery(cat, q) {
   if (GN_FAILS >= 4 || Date.now() - T0 > 10 * 60e3) throw new Error("skipped: Google News busy or time budget reached");
   if (typeof q === "string") q = { q, hl: "en", gl: "US" };   // a plain text query: English, US edition
   q = { hl: "en", gl: "US", ...q };
-  const url = `https://news.google.com/rss/search?q=${encodeURIComponent(q.q + " when:" + cfg.news_max_age_days + "d")}&hl=${q.hl}&gl=${q.gl}&ceid=${q.gl}:${q.hl}`;
+  const url = `https://news.google.com/rss/search?q=${encodeURIComponent(q.q + " when:" + ((cfg.news.find(x => x.cat === cat) || {}).max_age_days || cfg.news_max_age_days) + "d")}&hl=${q.hl}&gl=${q.gl}&ceid=${q.gl}:${q.hl}`;
   let xml;
   try { xml = await get(url, "xml"); GN_FAILS = 0; } catch (e) { if (/\b(429|503)\b/.test(e.message)) GN_FAILS++; throw e; }
   return [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(m => m[1]).map(b => {
@@ -863,8 +863,8 @@ if (!SEEN.length) { try { SEEN = (prevBrief.news || []).map(h => ({ k: seenKey(h
   const cutoff = Math.min(nowL.getUTCHours() < 9 ? mid - 3 * 36e5 : mid, Date.now() - 12 * 36e5);   // never fewer than the last 12 hours, so the news is not empty overnight
   const toks = t => new Set(String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter(w => w.length > 3));
   // Lebanon has few stories, often none overnight: there its stories stay for 24 hours from when they were first seen
-  const LB = new Set(headlines.filter(h => h.cat === "lebanon").map(seenKey));
-  const old = SEEN.filter(x => +new Date(x.at) < (LB.has(x.k) ? Date.now() - 864e5 : cutoff)), oldK = new Set(old.map(x => x.k)), oldU = new Set(old.map(x => x.u).filter(Boolean)), oldT = old.map(x => toks(x.t));
+  const LB = new Set(headlines.filter(h => h.cat === "lebanon").map(seenKey)), SLOW = new Set(headlines.filter(h => ["accounting", "ideas"].includes(h.cat)).map(seenKey));   // slow sections: Accounting and Ideas keep their stories 3 days
+  const old = SEEN.filter(x => +new Date(x.at) < (SLOW.has(x.k) ? Date.now() - 3 * 864e5 : LB.has(x.k) ? Date.now() - 864e5 : cutoff)), oldK = new Set(old.map(x => x.k)), oldU = new Set(old.map(x => x.u).filter(Boolean)), oldT = old.map(x => toks(x.t));
   const known = new Set(SEEN.map(x => x.k)), nowIso = new Date().toISOString();
   const before = headlines.length;
   headlines = headlines.filter(h => {

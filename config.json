@@ -933,8 +933,8 @@
     },
     {
       "cat": "markets",
-      "label_en": "Economy & Finance",
-      "label_fr": "Économie & finance",
+      "label_en": "Economy",
+      "label_fr": "Économie",
       "queries": [
         {
           "q": "Congo Brazzaville économie OR \"finances publiques\" OR FMI OR dette OR budget",
@@ -1162,7 +1162,79 @@
           "gl": "US"
         }
       ],
-      "label_ar": "الاقتصاد والمال"
+      "label_ar": "الاقتصاد"
+    },
+    {
+      "cat": "finance",
+      "label_en": "Finance insights",
+      "label_fr": "Finance",
+      "label_ar": "رؤى مالية",
+      "queries": [
+        {
+          "q": "BEAC taux OR COBAC OR \"marché monétaire\" OR BVMAC OR \"émission obligataire\" CEMAC",
+          "hl": "fr",
+          "gl": "CM"
+        },
+        {
+          "q": "trésorerie d'entreprise OR \"financement bancaire\" OR \"crédit bancaire\" OR \"taux d'intérêt\" Afrique centrale",
+          "hl": "fr",
+          "gl": "CM"
+        },
+        {
+          "q": "\"corporate treasury\" OR \"cash management\" OR \"working capital\" OR \"FX risk\" OR hedging OR \"liquidity management\"",
+          "hl": "en",
+          "gl": "US"
+        },
+        {
+          "q": "(site:ft.com OR site:reuters.com OR site:bloomberg.com) \"private credit\" OR \"bank lending\" OR refinancing OR \"corporate bonds\" OR \"credit markets\"",
+          "hl": "en",
+          "gl": "GB"
+        },
+        {
+          "q": "(site:financialafrik.com OR site:agenceecofin.com OR site:jeuneafrique.com) banque OR financement OR obligataire OR BVMAC OR BEAC",
+          "hl": "fr",
+          "gl": "CM"
+        },
+        {
+          "q": "(site:cfo.com OR site:cfodive.com OR site:treasury-management.com) treasury OR \"working capital\" OR FX OR liquidity OR forecasting",
+          "hl": "en",
+          "gl": "US"
+        }
+      ]
+    },
+    {
+      "cat": "accounting",
+      "max_age_days": 7,
+      "label_en": "Accounting & IFRS",
+      "label_fr": "Comptabilité & IFRS",
+      "label_ar": "المحاسبة وIFRS",
+      "queries": [
+        {
+          "q": "IFRS OR IASB OR ISSB OR \"accounting standards\" OR \"IFRS 18\" OR \"IFRS S2\"",
+          "hl": "en",
+          "gl": "GB"
+        },
+        {
+          "q": "(site:ifrs.org OR site:iasplus.com OR site:icaew.com OR site:accountancyage.com OR site:ifac.org) IFRS OR standard OR amendments OR audit",
+          "hl": "en",
+          "gl": "GB"
+        },
+        {
+          "q": "SYSCOHADA OR OHADA OR \"normes comptables\" OR \"expert-comptable\" OR \"commissaire aux comptes\" OR IFRS Afrique",
+          "hl": "fr",
+          "gl": "CM"
+        },
+        {
+          "q": "(site:compta-online.com OR site:revue-fiduciaire.com OR site:lesechos.fr) IFRS OR normes comptables OR audit OR CSRD OR consolidation",
+          "hl": "fr",
+          "gl": "FR"
+        },
+        {
+          "q": "\"IFRS 16\" OR \"IFRS 15\" OR \"IFRS 9\" OR \"IAS 29\" OR hyperinflation accounting OR \"sustainability reporting\" OR audit reform",
+          "hl": "en",
+          "gl": "US"
+        }
+      ]
     },
     {
       "cat": "lebanon",

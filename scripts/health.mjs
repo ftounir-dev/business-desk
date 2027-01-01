@@ -39,7 +39,7 @@ for (const r of B.static_rates || []) {
 }
 // news
 const cats = (B.categories || []).map(c => c.id), N = B.news || [];
-for (const c of cats) { const win = ["lebanon", "ideas"].includes(c) ? 96 : c === "official" ? 168 : 48, n = N.filter(x => x.cat === c && ageH(x.date) <= win).length; if (n < 3) add(n === 0 ? "high" : "medium", "news:" + c, `only ${n} stories in the last ${win} h`, "widen the section's queries in config.json"); }
+for (const c of cats) { const win = ["accounting", "ideas"].includes(c) ? 192 : ["lebanon"].includes(c) ? 96 : c === "official" ? 168 : 48, n = N.filter(x => x.cat === c && ageH(x.date) <= win).length; if (n < 3) add(n === 0 ? "high" : "medium", "news:" + c, `only ${n} stories in the last ${win} h`, "widen the section's queries in config.json"); }
 const S = B.summary || {};
 if ((S.en || []).length < 5) add("high", "edition", `edition has ${(S.en || []).length} stories`, "update.mjs summary");
 for (const lg of ["fr", "ar"]) if ((S[lg] || []).length !== (S.en || []).length) add("medium", "edition", `${lg} edition has ${(S[lg] || []).length} stories vs ${(S.en || []).length} in English`, "translation pass");
