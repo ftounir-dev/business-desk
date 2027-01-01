@@ -4,7 +4,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { verdict as srcVerdict, tierOf, isJunkSource } from "./sources.mjs";
-import { summaryFits, CG_SOFT } from "./rules.mjs";
+import { summaryFits, CG_SOFT, NONSENSE } from "./rules.mjs";
 import { TOP_WORTHY, PERSONAL_TRADES, JUNK_SOURCES, JUNK, FLUFF, staleYear, BOILER, assetHeadlineOk, sectionOk, isRepCongo, isDRC, readScore, sameStory, actorSwap, SECTION, dedupeTitles, dedupeGroup, LOCAL_ABROAD } from "./rules.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
@@ -371,7 +371,7 @@ async function news(n) {
   if (n.cat === "congo") { try { all.push(...await adiacNews()); } catch (e) { log.push("adiac: " + e.message); } }
   if (n.cat === "congo" || n.cat === "official") { for (const oc of ["congo", "cemac"]) { try { all.push(...(await officialNews(oc)).map(h => ({ ...h, cat: n.cat }))); } catch (e) { log.push("official: " + e.message); } } }
   const strict = !!SECTION[n.cat];
-  const fresh = all.filter(h => (["congo", "official", "lebanon"].includes(n.cat) || !LOCAL_ABROAD.test(h.title || "")) && !JUNK.test(h.title || "") && !PERSONAL_TRADES.test(h.title || "") && !(["congo", "official"].includes(n.cat) && CG_SOFT.test(h.title || "")) && !JUNK_SOURCES.test(String(h.source || "").trim()) && !FLUFF.test(h.title || "") && !staleYear(h.title || "") && !/https?:\/\//i.test(h.title || "") && !/^facebook$|^instagram$|^x\.com$|^tiktok$/i.test(String(h.source || "").trim()) && !isJunkSource(h.source) && !/\+\w+\+/.test(h.title || "") && !/\bundefined\b/i.test(h.title || "") && String(h.title || "").trim().split(/\s+/).length >= 5 && (Date.now() - new Date(h.date)) / 36e5 <= (h.official ? 24 * 7 : ["lebanon", "bev", "cfo", "freight"].includes(n.cat) ? 96 : n.cat === "official" ? 24 * 7 : 48) && !isDRC(h.title + " " + (h.desc || "")));   // official notices stay a week   // nothing older than 48 hours; no DRC news
+  const fresh = all.filter(h => (["congo", "official", "lebanon"].includes(n.cat) || !LOCAL_ABROAD.test(h.title || "")) && !JUNK.test(h.title || "") && !PERSONAL_TRADES.test(h.title || "") && !(["congo", "official"].includes(n.cat) && CG_SOFT.test(h.title || "")) && !NONSENSE.test(h.title || "") && !JUNK_SOURCES.test(String(h.source || "").trim()) && !FLUFF.test(h.title || "") && !staleYear(h.title || "") && !/https?:\/\//i.test(h.title || "") && !/^facebook$|^instagram$|^x\.com$|^tiktok$/i.test(String(h.source || "").trim()) && !isJunkSource(h.source) && !/\+\w+\+/.test(h.title || "") && !/\bundefined\b/i.test(h.title || "") && String(h.title || "").trim().split(/\s+/).length >= 5 && (Date.now() - new Date(h.date)) / 36e5 <= (h.official ? 24 * 7 : ["lebanon", "bev", "cfo", "freight"].includes(n.cat) ? 96 : n.cat === "official" ? 24 * 7 : 48) && !isDRC(h.title + " " + (h.desc || "")));   // official notices stay a week   // nothing older than 48 hours; no DRC news
   const rel = strict ? fresh.filter(h => sectionOk(n.cat, h.title) || (n.cat === "congo" && isAdiac(h)) || (h.official && /Ministère des Finances|Impôts|BEAC|Dépêches/.test(h.source) && sectionOk(n.cat, "Congo " + h.title))) : fresh;   // v37: on-topic only; an official Congolese source counts as Congo news even when its title omits "Congo" (Beverages & packaging, CFO & treasury)
   if (strict) log.push(`${n.cat}: ${rel.length}/${all.length} on topic`);
   if (strict && !rel.length) log.push(`${n.cat} sample: ${all.slice(0, 3).map(h => Math.round((Date.now() - new Date(h.date)) / 36e5) + "h " + (h.title || "").slice(0, 60)).join(" | ")}`);

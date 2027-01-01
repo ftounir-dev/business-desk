@@ -4,7 +4,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { TOP_WORTHY, PERSONAL_TRADES, JUNK_SOURCES, JUNK, FLUFF, summaryFits, sectionOk, CG_SOFT } from "./rules.mjs";
+import { TOP_WORTHY, PERSONAL_TRADES, JUNK_SOURCES, JUNK, FLUFF, summaryFits, sectionOk, CG_SOFT, worthIt } from "./rules.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const FILE = path.join(ROOT, "data", "brief.json");
@@ -75,7 +75,7 @@ for (const m of M) { const d = m.drivers; if (!d) continue;
 }
 
 // ---- 5. News: relevance, junk, age, duplicates; the top five follow his order of interests ----
-const bad = h => ["bev", "freight", "cfo"].includes(h.cat) || JUNK.test(h.desc || "") || (["congo", "official"].includes(h.cat) && CG_SOFT.test(`${h.title} ${(h.t && h.t.en) || ""}`)) || (h.cat === "cfo" && !sectionOk("cfo", h.title || "", "")) || JUNK.test(h.title || "") || PERSONAL_TRADES.test(h.title || "") || JUNK_SOURCES.test(String(h.source || "").trim()) || FLUFF.test(h.title || "");
+const bad = h => !worthIt(h.cat, `${h.title || ""} ${(h.t && h.t.en) || ""}`, (h.d && h.d.en) || h.desc || h.detail || "") || ["bev", "freight", "cfo"].includes(h.cat) || JUNK.test(h.desc || "") || (["congo", "official"].includes(h.cat) && CG_SOFT.test(`${h.title} ${(h.t && h.t.en) || ""}`)) || (h.cat === "cfo" && !sectionOk("cfo", h.title || "", "")) || JUNK.test(h.title || "") || PERSONAL_TRADES.test(h.title || "") || JUNK_SOURCES.test(String(h.source || "").trim()) || FLUFF.test(h.title || "");
 const N0 = (B.news || []).length;
 B.news = (B.news || []).filter(h => { if (bad(h)) { note("news", `junk: «${(h.title || "").slice(0, 70)}» (${h.source})`, "removed"); return false; }
   if (h.date && days(h.date) > 4 && h.cat !== "official") { note("news", `old: «${(h.title || "").slice(0, 70)}» from ${String(h.date).slice(0, 10)}`, "removed"); return false; } return true; });
