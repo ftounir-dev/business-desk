@@ -1,6 +1,102 @@
 {
  "runs": [
   {
+   "at": "2027-01-01T02:01:17.371Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "brent",
+     "rule": "not verified: only no source (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "On 23 December Trump signalled no near-term plan to resume strikes on Iran, and Brent and WTI fell about 3.5%; on 29 December he posted that Tehran was \"desperate to make a Deal\"."
+    },
+    {
+     "id": "brent",
+     "rule": "not verified: only no source (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "The IEA sees a 2.5 million barrel-a-day surplus in 2027, which MUFG said on 30 December is weighing on prices; earlier, on demand worries, Brent fell 1.9% to $83.17 on 15 December, a four-month low."
+    },
+    {
+     "id": "brent",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "The EIA said US crude stocks rose almost 5 million barrels last week, the biggest build since early August; Brent February settled 2.6% lower at $87.03 on 30 December."
+    },
+    {
+     "id": "wti",
+     "rule": "not verified: only no source (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "On 23 December Trump signalled no near-term plan to resume strikes on Iran, and Brent and WTI fell about 3.5%; on 29 December he posted that Tehran was \"desperate to make a Deal\"."
+    },
+    {
+     "id": "wti",
+     "rule": "not verified: only no source (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "The IEA sees a 2.5 million barrel-a-day surplus in 2027, which MUFG said on 30 December is weighing on prices; earlier, on demand worries, WTI fell 1.9% to $76.08 on 15 December, a four-month low."
+    },
+    {
+     "id": "wti",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "The EIA said US crude stocks rose almost 5 million barrels last week, the biggest build since early August; WTI February settled 3.3% lower at $76.36 on 30 December."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.1% and MEG futures +1.3% in China, adding about 282 RMB to the raw-material cost of a tonne of PET (+4.2%)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent rose $6.01, or 7.1%, to $90.33 and WTI 5.9% to $80.87 on 31 December after Trump's security officials met on next steps in the Iran war, Reuters reported; Iran said it was ready for all-out war."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "sources are older than the move (over 14 days)",
+     "action": "moved to background",
+     "text": "Iran said four tankers caught fire in the Strait of Hormuz on 16 December, sending PX, PTA, MEG and PET futures limit-up on 17 December; attacks then spread to Fujairah, Basra and the Red Sea."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.1% and MEG futures +1.3% in China, adding about 282 RMB to the raw-material cost of a tonne of PET (+4.2%)."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned for now; US crude stocks rose 828,000 barrels and the dollar held near a 21-month high."
+    },
+    {
+     "id": "pet_eu",
+     "rule": "sources are older than the move (over 14 days)",
+     "action": "moved to background",
+     "text": "In late December attacks spread beyond Hormuz to Fujairah, Basra and the Red Sea, giving Brent its first five-day rally in three months; Asia–North Europe container rates rose in mid-December."
+    },
+    {
+     "id": "pet_eu",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump ruled out immediate military action against Iran, while the dollar held near a 21-month high."
+    },
+    {
+     "id": "ojuice",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: -8.4% is inside this market's usual range of about ±9.2% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "ojuice",
+     "rule": "procurement advice does not match the 3-month outlook (up)",
+     "action": "flagged",
+     "text": "Buy 4-6 weeks of cover now; wait for dips toward 2,550 before adding further."
+    }
+   ]
+  },
+  {
    "at": "2027-01-01T01:50:14.064Z",
    "mode": "rules",
    "findings": [
@@ -4629,114 +4725,6 @@
      "rule": "move inside the usual range",
      "action": "explained as a normal fluctuation",
      "text": "A normal fluctuation: -1.5% is inside this market's usual range of about ±4.8% over this period, so no specific event is needed to explain it."
-    }
-   ]
-  },
-  {
-   "at": "2026-12-28T07:20:03.307Z",
-   "mode": "rules",
-   "findings": [
-    {
-     "id": "eurusd",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "The European Central Bank is keeping the door open to further hikes in 2027, which may limit deeper euro losses against a surging dollar."
-    },
-    {
-     "id": "silver",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Market analysts forecast silver could reach $54/oz by Q4 2027 as long-term Fed easing is eventually priced in by markets, meaning potential recovery ahead for buyers."
-    },
-    {
-     "id": "sunoil",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Black Sea sunflower prices remain steadier locally, but buyers monitor refinery security risks in Ukraine closely for potential export disruptions."
-    },
-    {
-     "id": "palmoil",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "The 2027 palm oil market enters the year balancing overflowing production tanks with ongoing supply tightness and regulatory shifts in producing nations."
-    },
-    {
-     "id": "soyoil",
-     "rule": "not verified: only AgroLatam (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Grain and oilseed prices fall as soybean oil slumps."
-    },
-    {
-     "id": "soyoil",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Crude oil faces downward pressure, pulling soybean oil prices down with it."
-    },
-    {
-     "id": "cocoa",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Major chocolatiers like Barry Callebaut report lower profits due to expensive cocoa, leading to industry-wide 'shrinkflation' and higher consumer prices."
-    },
-    {
-     "id": "pet_cn",
-     "rule": "feedstock cost change measured from PTA and MEG futures",
-     "action": "added as price data",
-     "text": "Feedstock costs rose over the week: PTA futures -0.2% and MEG futures +3.0% in China, adding about 38 RMB to the raw-material cost of a tonne of PET (+0.6%)."
-    },
-    {
-     "id": "pet_cn",
-     "rule": "causes pulling against the fall outweighed those behind it",
-     "action": "re-weighted 60/40",
-     "text": "Down 1.2% in a week, from about 1,033 to 1,021 USD/t"
-    },
-    {
-     "id": "pet_cn",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned, and US crude stocks unexpectedly rose 828,000 barrels; Zhengzhou PET futures then fell 1.77% on 24 December."
-    },
-    {
-     "id": "pet_fea",
-     "rule": "feedstock cost change measured from PTA and MEG futures",
-     "action": "added as price data",
-     "text": "Feedstock costs rose over the week: PTA futures -0.2% and MEG futures +3.0% in China, adding about 38 RMB to the raw-material cost of a tonne of PET (+0.6%)."
-    },
-    {
-     "id": "pet_fea",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Oil dropped about 7% in the week to 11 December and hit a four-month low on 15 December as forecasts of a 2027 supply surplus and weaker demand outweighed shipping threats."
-    },
-    {
-     "id": "sugar",
-     "rule": "not verified: only Nasdaq (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Sugar prices settled lower in thin holiday trade as market participation dried up."
-    },
-    {
-     "id": "sugar",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "India extended duty-free raw sugar imports, providing ongoing support to international demand flows."
-    },
-    {
-     "id": "sugar",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A normal fluctuation: -1.5% is inside this market's usual range of about ±4.8% over this period, so no specific event is needed to explain it."
-    },
-    {
-     "id": "maize",
-     "rule": "correlation explanation rested on an unverified source",
-     "action": "replaced by the computed figures",
-     "text": "Over 90 days it moves closely with Wheat (CBOT) (0.67), largely independently of Soybean oil (0.17)."
-    },
-    {
-     "id": "maize",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Strong buying: foreign buyers took 2.04 million tonnes of US corn in the week to 17 December (USDA), almost double the prior week and 56% above the four-week average; Mexico led with 857,000 tonnes."
     }
    ]
   }
