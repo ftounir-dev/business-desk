@@ -3162,6 +3162,19 @@ html.stv-lock,html.stv-lock body{overflow:hidden}
 .mk-sum li{position:relative;padding-inline-start:16px;font-size:.95rem;line-height:1.5;color:var(--text)}
 .mk-sum li::before{content:"";position:absolute;inset-inline-start:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--muted)}
 @media (min-width:1100px){.mk-sum li{font-size:1rem}}
+
+/* stories: analyst note (what happened · why it matters · what to watch) */
+#stv .stv-note{display:flex;flex-direction:column;gap:11px;overflow:hidden}
+#stv .stv-nb{display:flex;flex-direction:column;gap:3px}
+#stv .stv-nl{font-size:.64rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+#stv .stv-nb.why .stv-nl{color:var(--cc)}
+#stv .stv-nb p{margin:0;font-size:.95rem;line-height:1.48;color:rgba(255,255,255,.88);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+#stv .stv-nb.why p{color:#fff}
+#stv .stv-nb.wat p{font-size:.88rem;color:rgba(255,255,255,.75);-webkit-line-clamp:2}
+#stv .stv-nb p b{color:#fff}
+#stv .stv-nb.why{padding-inline-start:10px;border-inline-start:2px solid var(--cc)}
+@media (max-height:760px){#stv .stv-nb p{-webkit-line-clamp:3}#stv .stv-nb.wat{display:none}}
+@media (min-width:700px){#stv .stv-nb p{font-size:1.02rem;-webkit-line-clamp:6}}
 </style>
 </head>
 <body>
@@ -3431,7 +3444,9 @@ function storyOpen(si,ii){const S=window.__ST||[];if(!S[si])return;const L=(e,f,
       <div class="stv-ph${isMap?" map":im?"":" none"}">${im&&!isMap?`<i class="stv-blur" style="background-image:url('${q(im)}')"></i>`:""}${im?`<img src="${esc(im)}" alt="" decoding="async" onerror="this.parentElement.classList.add('none');this.remove()">`:""}<span class="stv-big">${stIco(g.id,g.e)}</span></div>
       <div class="stv-body"><span class="stv-bar"></span>
         <span class="stv-k">${x.tag?`<b class="stv-tag">${esc(x.tag)}</b>`:""}<span>${esc(x.src)}</span>${x.d?`<span>${ago(x.d)}</span>`:""}${x.tr?`<span class="stv-lg">${x.tr}</span>`:""}</span>
-        <h2 class="stv-t ${ts}">${esc(x.t)}</h2>${x.sum?(x.sum.includes(" • ")?`<ul class="stv-l">${x.sum.split(" • ").map(p=>`<li>${nhl(p)}</li>`).join("")}</ul>`:`<p class="stv-s">${nhl(x.sum)}</p>`):""}${x.imp&&x.imp!==x.sum?`<p class="stv-w"><b>${L("Why it matters","Pourquoi c'est important","لماذا يهم")}</b>${nhl(x.imp)}</p>`:""}
+        <h2 class="stv-t ${ts}">${esc(x.t)}</h2>${(()=>{const N=x.note,hap=x.sum||(N&&N.happened)||"",why=(N&&N.why)||x.imp||"",wat=N&&N.watch||"";
+          const blk=(k,lb,v,list)=>v?`<div class="stv-nb ${k}"><b class="stv-nl">${lb}</b>${list?`<ul class="stv-l">${v.split(" • ").map(p=>`<li>${nhl(p)}</li>`).join("")}</ul>`:`<p>${nhl(v)}</p>`}</div>`:"";
+          return `<div class="stv-note">${blk("hap",L("What happened","Les faits","ما الذي حدث"),hap,hap.includes(" • "))}${blk("why",L("Why it matters","Pourquoi c'est important","لماذا يهم"),why!==hap?why:"")}${blk("wat",L("What to watch","À surveiller","ما يجب مراقبته"),wat)}</div>`;})()}
         ${x.url?`<a class="stv-go" href="${esc(x.url)}" target="_blank" rel="noopener">${L("Read the article","Lire l'article","اقرأ المقال")} <span>↗</span></a>`:""}</div>
       ${nx?`<div class="stv-nx"><span class="stv-nk">${L("Next","Suivant","التالي")}</span><span class="stv-nt">${esc(nx.t)}</span><span class="stv-na">↑</span></div>`:`<div class="stv-nx end"><span class="stv-nk">${L("End of section","Fin de la rubrique","نهاية القسم")}</span><span class="stv-nt">${ns?`${L("Swipe sideways for","Balayez sur le côté pour","اسحب جانبيًا إلى")} ${esc(ns.lb)}`:L("Close with ✕","Fermez avec ✕","أغلق بـ ✕")}</span><span class="stv-na">${ns?"⇆":""}</span></div>`}</div>
       <div class="stv-seg" aria-hidden="true">${g.it.map((_,k)=>`<i class="${k<ii?"done":k===ii?"now":""}"></i>`).join("")}</div>
@@ -3536,8 +3551,8 @@ function renderSixty(){if(matchMedia("(max-width:1099px)").matches)tcFilter="all
     return `<a class="nh" href="${esc(h.url)}" target="_blank" rel="noopener" style="--cc:${catColor(c)}"><span class="nh-im${img?"":" map"}"><img src="${img||mp}" alt="" decoding="async" loading="${ix<4?"eager":"lazy"}" data-map="${img?mp:""}" onerror="if(this.dataset.map){this.src=this.dataset.map;this.dataset.map='';this.parentElement.classList.add('map')}"></span>
       <span class="nh-tx"><span class="nh-k">${esc(h.source||"")} · ${agoS(h.date)}${tr?` <i class="nd-lg">${esc(String(h.lang).toUpperCase())}</i>`:""} ${vb(h)}</span><b>${newDot(h.date)}${esc(ttl)}</b>${dsc?`<small class="nh-d">${nhl(dsc)}</small><span class="nh-go">${L("Read the article","Lire l'article","اقرأ المقال")} ↗</span>`:""}</span></a>`;};
   // ---- stories (phone and fold): one circle per section; a tap opens its stories full screen, one per screen ----
-  {const sOfB=({x,k})=>{const nt=x.url&&(B.news||[]).find(h=>h.url===x.url),t=(nt&&nt.t&&nt.t[lang])||x.title,nd=nt&&nt.d&&nt.d[lang],g0=nd||gist(x),g=g0&&fits(g0,t,x.title,nt&&nt.title)&&inLang(g0)?String(g0).replace(BYL,""):"";return {t,src:x.source||"",d:x.date,img:x.img||(nt&&nt.img)||"",mp:(g=>g&&g!=="world"?coverOf(g):"")(geoOf(x,secC(catOf(x)))),sum:g,imp:(i=>i&&inLang(i)&&!fits(i,"")?i:i&&inLang(i)?i:"")(String(x.impact||"").replace(/^\s*(?:impact[^:]{0,30}|why it matters|pourquoi c'est important|الأثر|التأثير)\s*[:：]\s*/i,"").trim()),url:x.url||"",k,c:catOf(x),tag:k===0?L("Top story","À la une","الأبرز"):hot(x)?L("High impact","Fort impact","تأثير كبير"):""};};
-   const sOfH=h=>{const t=(h.t&&h.t[lang])||h.title,ds=(h.d&&(h.d[lang]||h.d.en))||h.desc||"",g=ds&&fits(ds,t,h.title)&&inLang(ds)?String(ds).replace(BYL,""):"";return {t,src:h.source||"",d:h.date,img:h.img||"",mp:(g=>g&&g!=="world"?coverOf(g):"")(geoOf(h,secC(h.cat))),sum:g,url:h.url||"",c:h.cat,tr:h.lang&&h.lang!==lang&&t!==h.title?String(h.lang).toUpperCase():""};};
+  {const sOfB=({x,k})=>{const nt=x.url&&(B.news||[]).find(h=>h.url===x.url),t=(nt&&nt.t&&nt.t[lang])||x.title,nd=nt&&nt.d&&nt.d[lang],g0=nd||gist(x),g=g0&&fits(g0,t,x.title,nt&&nt.title)&&inLang(g0)?String(g0).replace(BYL,""):"";return {t,note:nt&&nt.note&&(nt.note[lang]||nt.note.en)||null,src:x.source||"",d:x.date,img:x.img||(nt&&nt.img)||"",mp:(g=>g&&g!=="world"?coverOf(g):"")(geoOf(x,secC(catOf(x)))),sum:g,imp:(i=>i&&inLang(i)&&!fits(i,"")?i:i&&inLang(i)?i:"")(String(x.impact||"").replace(/^\s*(?:impact[^:]{0,30}|why it matters|pourquoi c'est important|الأثر|التأثير)\s*[:：]\s*/i,"").trim()),url:x.url||"",k,c:catOf(x),tag:k===0?L("Top story","À la une","الأبرز"):hot(x)?L("High impact","Fort impact","تأثير كبير"):""};};
+   const sOfH=h=>{const t=(h.t&&h.t[lang])||h.title,ds=(h.d&&(h.d[lang]||h.d.en))||h.desc||"",g=ds&&fits(ds,t,h.title)&&inLang(ds)?String(ds).replace(BYL,""):"";return {t,note:h.note&&(h.note[lang]||h.note.en)||null,src:h.source||"",d:h.date,img:h.img||"",mp:(g=>g&&g!=="world"?coverOf(g):"")(geoOf(h,secC(h.cat))),sum:g,url:h.url||"",c:h.cat,tr:h.lang&&h.lang!==lang&&t!==h.title?String(h.lang).toUpperCase():""};};
    const S=[];
    // within a section, the stories that matter most to him come first: economy, money, rules, costs, his industry (drinks, food, packaging, condiments), then the newest
    const INT=/\b(econom\w*|budget\w*|loi de finances|tax\w*|imp[ôo]ts?|tva|vat|douanes?|customs|tariffs?|beac|cobac|cemac|bvmac|banks?|banques?|bancaires?|cr[ée]dits?|credit|loans?|pr[êe]ts?|inflation|prix|prices?|carburant|fuel|[ée]lectricit[ée]|electricity|eau|water|ports?|pointe-noire|imports?|exports?|importations?|exportations?|investiss\w*|invest\w*|industr\w*|usines?|factor\w*|d[ée]cret|decree|r[ée]glement\w*|regulat\w*|change|exchange|dette|debt|fmi|imf|world bank|banque mondiale|p[ée]trole|oil|gas|gaz|sucre|sugar|huiles?|palm\w*|boissons?|beverages?|drinks?|brasseri\w*|breweri\w*|jus|juice|plastiques?|plastics?|pet|emballages?|packaging|mayonnaise|ketchup|condiments?|tomat\w*|fmcg|retail|distribution|supply|approvisionnement|march[ée]s?|markets?|growth|croissance|pib|gdp|salaires?|wages?|emploi|jobs?)\b/gi;

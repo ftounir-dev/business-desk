@@ -73,6 +73,7 @@ for (const m of MEMO_ONLY ? [] : B.markets || []) {
 for (const h of MEMO_ONLY ? [] : B.news || []) {
   h.t = h.t || {}; const te = h.t.en || h.title; need("ar", te, h.t.ar, v => h.t.ar = v);
   const de = (h.d && h.d.en) || h.desc; if (de) { h.d = h.d || { en: de }; need("ar", de, h.d.ar, v => h.d.ar = v); }
+  if (h.note && h.note.en) { h.note.ar = h.note.ar || {}; for (const k of ["happened", "why", "watch"]) if (h.note.en[k]) need("ar", h.note.en[k], h.note.ar[k], v => h.note.ar[k] = v); }
 }
 // 5. Reference prices (names, grades, notes)
 for (const r of MEMO_ONLY ? [] : B.static_rates || []) {
