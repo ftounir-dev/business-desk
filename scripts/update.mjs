@@ -399,7 +399,7 @@ async function news(n) {
   const adi = n.cat === "congo" ? sorted.filter(h => !off.includes(h) && isAdiac(h)).slice(0, 10) : [];   // Congo: up to 5 stories of Les Dépêches de Brazzaville lead...
   const others = sorted.filter(h => !off.includes(h) && !adi.includes(h) && !(n.cat === "congo" && isAdiac(h)));   // ...and the other Congolese and regional sources follow, up to 8
   if (n.cat === "congo") log.push(`congo mix: ${all.length} found (${all.filter(isAdiac).length} Dépêches), ${fresh.length} recent, ${rel.length} on topic, ${pool.length} kept → ${off.length} official + ${adi.length} Dépêches + ${Math.min(others.length, cfg.news_per_category)} others`);
-  return [...off, ...adi, ...others.slice(0, cfg.news_per_category * 2)];   // extra candidates: the section is cut to size after the no-repeat filter
+  return [...off, ...adi, ...others.slice(0, cfg.news_per_category * 5)];   // extra candidates: the section is cut to size after the no-repeat filter
 }
 
 /* ---------- Summary: AI if a key is set, rules otherwise ---------- */
@@ -649,8 +649,9 @@ async function decreeDesc(html, base, h) {
   if (!(h.official || /gouv\.cg|journal officiel|minist[èe]re|pr[ée]sidence|beac|cobac|cemac/i.test((h.source || "") + " " + (h.url || "")))) return null;
   let pdf = /\.pdf(\?|$)/i.test(base) ? base : null;
   if (!pdf && html) { const m = [...html.matchAll(/href=["']([^"']+\.pdf(?:\?[^"']*)?)["']/gi)].map(x => x[1]); if (m.length) { try { pdf = new URL(m[0], base).href; } catch {} } }
-  if (!pdf) return null;
-  let pdfjs; try { pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs"); } catch { return null; }
+  if (!pdf && html) { const m = html.match(/href=["']([^"']*(?:\/files\/|\/sites\/default\/|download|telecharg)[^"']*)["']/i); if (m) { try { pdf = new URL(m[1], base).href; } catch {} } }
+  if (!pdf) { log.push(`decree: no signed text linked on the page (${h.title.slice(0, 40)})`); return null; }
+  let pdfjs; try { pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs"); } catch (e) { log.push("decree: PDF reader not available"); return null; }
   const r = await fetch(pdf, { headers: { "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(20000) }); if (!r.ok) return null;
   const buf = new Uint8Array(await r.arrayBuffer()); if (buf.length > 12e6) return null;
   const doc = await pdfjs.getDocument({ data: buf, useSystemFonts: true, disableFontFace: true, verbosity: 0 }).promise;
@@ -662,7 +663,7 @@ async function decreeDesc(html, base, h) {
     let x = a[2].replace(/\s+/g, " ").trim(); if (/abrog|sera (enregistr|publi)|journal officiel|charg[ée]s?,? chacun en ce qui|ex[ée]cution du pr[ée]sent|entre en vigueur [àa] compter de la date de sa signature/i.test(x) && pts.length) continue;
     x = (x.match(/^[\s\S]{20,220}?[.;:](?=\s|$)/) || [x.slice(0, 200)])[0].replace(/[;:]$/, ".");
     pts.push(`Art. ${n}: ${x}`); if (pts.length >= 4) break; }
-  if (!pts.length) return null;
+  if (!pts.length) { log.push(`decree: ${pdf.slice(-50)} has no readable articles (${t.length} chars${t.length < 200 ? ", probably a scanned image" : ""})`); return null; }
   log.push(`decree read: ${h.title.slice(0, 50)} (${pts.length} articles)`);
   return pts.join(" • ");
 }
