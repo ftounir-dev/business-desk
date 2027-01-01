@@ -1,6 +1,36 @@
 {
  "runs": [
   {
+   "at": "2027-01-01T11:00:01.602Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "pet_cn",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.7% and MEG futures +1.9% in China, adding about 320 RMB to the raw-material cost of a tonne of PET (+4.8%)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent rose $6.01, or 7.1%, to $90.33 and WTI 5.9% to $80.87 on 31 December after Trump's security officials met on next steps in the Iran war, Reuters reported; Iran said it was ready for all-out war."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.7% and MEG futures +1.9% in China, adding about 320 RMB to the raw-material cost of a tonne of PET (+4.8%)."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned for now; US crude stocks rose 828,000 barrels and the dollar held near a 21-month high."
+    }
+   ]
+  },
+  {
    "at": "2027-01-01T10:46:21.560Z",
    "mode": "rules",
    "findings": [
@@ -4515,66 +4545,6 @@
      "rule": "summary replaced: no reliable cause for the move",
      "action": "updated",
      "text": "Down 16.3% in 3 months, from ~14,422 to 12,071"
-    }
-   ]
-  },
-  {
-   "at": "2026-12-29T01:54:41.543Z",
-   "mode": "rules",
-   "findings": [
-    {
-     "id": "sunoil",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "The FAO vegetable oil price index remained significantly higher year-on-year, showing broader baseline inflation in edible oils."
-    },
-    {
-     "id": "soyoil",
-     "rule": "not verified: only AgroLatam (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Growing weather risks in Brazil supported prices by threatening crop yields."
-    },
-    {
-     "id": "soyoil",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A normal fluctuation: +0.7% is inside this market's usual range of about ±3.3% over this period, so no specific event is needed to explain it."
-    },
-    {
-     "id": "soyoil",
-     "rule": "no sourced cause explains the rise",
-     "action": "flagged",
-     "text": "Up 1.4% on the day, reaching 1,297 USD/t, steady over a week"
-    },
-    {
-     "id": "pet_fea",
-     "rule": "sources are older than the move (over 14 days)",
-     "action": "moved to background",
-     "text": "Oil dropped about 7% in the week to 11 December and hit a four-month low on 15 December as forecasts of a 2027 supply surplus and weaker demand outweighed shipping threats."
-    },
-    {
-     "id": "pet_fea",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "On 16 December four tankers caught fire in the Strait of Hormuz and US crude stocks fell; Brent jumped 3.62% to $86.18 and Chinese PX, PTA, MEG and PET futures hit limit-up on 17 December."
-    },
-    {
-     "id": "pet_eu",
-     "rule": "procurement advice does not match the 3-month outlook (up)",
-     "action": "flagged",
-     "text": "Buy 4-6 weeks cover; wait for dips toward 1,440 before locking larger volumes."
-    },
-    {
-     "id": "meg_cn",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "MEG logistics and derivatives reports highlight ongoing regional tracking, though no immediate supply disruption headlines explain the latest monthly surge."
-    },
-    {
-     "id": "px_cn",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A small move (+0.2%): no market-moving news was reported for this period."
     }
    ]
   }
