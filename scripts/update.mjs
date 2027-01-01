@@ -901,8 +901,10 @@ if (!SEEN.length) { try { SEEN = (prevBrief.news || []).map(h => ({ k: seenKey(h
   const cutoff = Math.min(nowL.getUTCHours() < 9 ? mid - 3 * 36e5 : mid, Date.now() - 12 * 36e5);   // never fewer than the last 12 hours, so the news is not empty overnight
   const toks = t => new Set(String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter(w => w.length > 3));
   // Lebanon has few stories, often none overnight: there its stories stay for 24 hours from when they were first seen
-  const LB = new Set(headlines.filter(h => h.cat === "lebanon").map(seenKey)), SLOW = new Set(headlines.filter(h => ["accounting", "ideas"].includes(h.cat)).map(seenKey));   // slow sections: Accounting and Ideas keep their stories 3 days
-  const old = SEEN.filter(x => +new Date(x.at) < (SLOW.has(x.k) ? Date.now() - 3 * 864e5 : LB.has(x.k) ? Date.now() - 864e5 : cutoff)), oldK = new Set(old.map(x => x.k)), oldU = new Set(old.map(x => x.u).filter(Boolean)), oldT = old.map(x => toks(x.t));
+  // major stories (economy, money, rules, energy, security, official notices) may stay up to 48 hours from when they were first seen
+  const IMP = new Set(headlines.filter(h => h.official || TOP_WORTHY.test(`${h.title} ${(h.t && h.t.en) || ""}`)).map(seenKey));
+  const LB = new Set([...headlines.filter(h => h.cat === "lebanon").map(seenKey), ...IMP]), SLOW = new Set(headlines.filter(h => ["accounting", "ideas"].includes(h.cat)).map(seenKey));   // slow sections: Accounting and Ideas keep their stories 3 days
+  const old = SEEN.filter(x => +new Date(x.at) < (SLOW.has(x.k) ? Date.now() - 3 * 864e5 : LB.has(x.k) ? Date.now() - 2 * 864e5 : cutoff)), oldK = new Set(old.map(x => x.k)), oldU = new Set(old.map(x => x.u).filter(Boolean)), oldT = old.map(x => toks(x.t));
   const known = new Set(SEEN.map(x => x.k)), nowIso = new Date().toISOString();
   const before = headlines.length;
   headlines = headlines.filter(h => {
@@ -914,6 +916,13 @@ if (!SEEN.length) { try { SEEN = (prevBrief.news || []).map(h => ({ k: seenKey(h
   });
   SEEN = SEEN.filter(x => Date.now() - new Date(x.at) < 8 * 864e5);
   log.push(`seen: ${before - headlines.length} stories from earlier days left out; Congo left: ${headlines.filter(h => h.cat === "congo").length}`);
+  // a major story of the last 48 hours stays in its section even if this hour's searches did not bring it back (the app hides it once read)
+  { const have = new Set(headlines.map(seenKey)), firstSeen = new Map(SEEN.map(x => [x.k, +new Date(x.at)])), back = [];
+    for (const h of prevBrief.news || []) { const k = seenKey(h), at = firstSeen.get(k) || +new Date(h.date);
+      if (have.has(k) || !cfg.news.some(n => n.cat === h.cat) || Date.now() - at > 2 * 864e5) continue;
+      if (!(h.official || TOP_WORTHY.test(`${h.title} ${(h.t && h.t.en) || ""}`))) continue;
+      back.push(h); have.add(k); }
+    if (back.length) { headlines.push(...back); log.push(`kept ${back.length} major stories of the last 48 h`); } }
   // now cut each section to size: up to 3 official notices, in Congo up to 5 Dépêches stories, then the others
   const cnt = {};
   headlines = headlines.filter(h => { const c = cnt[h.cat] ||= { o: 0, a: 0, n: 0 };
