@@ -933,9 +933,49 @@
     },
     {
       "cat": "markets",
-      "label_en": "Finance & Economy",
-      "label_fr": "Finance & économie",
+      "label_en": "Economy & Finance",
+      "label_fr": "Économie & finance",
       "queries": [
+        {
+          "q": "Congo Brazzaville économie OR \"finances publiques\" OR FMI OR dette OR budget",
+          "hl": "fr",
+          "gl": "CG"
+        },
+        {
+          "q": "(site:agenceecofin.com OR site:financialafrik.com OR site:jeuneafrique.com) Congo économie OR finances OR dette OR FMI",
+          "hl": "fr",
+          "gl": "CG"
+        },
+        {
+          "q": "Liban économie OR \"Banque du Liban\" OR \"livre libanaise\" OR FMI OR dépôts bancaires",
+          "hl": "fr",
+          "gl": "LB"
+        },
+        {
+          "q": "Lebanon economy OR \"central bank\" OR \"Lebanese pound\" OR IMF OR deposits OR banks",
+          "hl": "en",
+          "gl": "LB"
+        },
+        {
+          "q": "\"global economy\" OR \"world economy\" OR IMF OR \"central bank\" OR inflation OR recession",
+          "hl": "en",
+          "gl": "US"
+        },
+        {
+          "q": "BEAC taux OR COBAC OR \"marché monétaire\" CEMAC",
+          "hl": "fr",
+          "gl": "CM"
+        },
+        {
+          "q": "trésorerie OR \"financement bancaire\" OR \"crédit bancaire\" OR \"émission obligataire\" Afrique centrale",
+          "hl": "fr",
+          "gl": "CM"
+        },
+        {
+          "q": "IFRS OR SYSCOHADA OR OHADA OR \"fiscalité des entreprises\" OR \"loi de finances\" Congo",
+          "hl": "fr",
+          "gl": "CG"
+        },
         {
           "q": "dollar euro Fed oil prices",
           "hl": "en",
@@ -1122,35 +1162,7 @@
           "gl": "US"
         }
       ],
-      "label_ar": "المال والاقتصاد"
-    },
-    {
-      "cat": "cfo",
-      "label_en": "CFO",
-      "label_fr": "CFO",
-      "queries": [
-        {
-          "q": "BEAC taux OR COBAC OR \"marché monétaire\" CEMAC",
-          "hl": "fr",
-          "gl": "CM"
-        },
-        {
-          "q": "trésorerie OR \"financement bancaire\" OR \"crédit bancaire\" OR \"émission obligataire\" Afrique centrale",
-          "hl": "fr",
-          "gl": "CM"
-        },
-        {
-          "q": "\"corporate treasury\" OR \"cash management\" OR \"working capital\" OR CFO",
-          "hl": "en",
-          "gl": "US"
-        },
-        {
-          "q": "IFRS OR SYSCOHADA OR OHADA OR \"fiscalité des entreprises\" OR \"loi de finances\" Congo",
-          "hl": "fr",
-          "gl": "CG"
-        }
-      ],
-      "label_ar": "المدير المالي"
+      "label_ar": "الاقتصاد والمال"
     },
     {
       "cat": "lebanon",
@@ -1336,6 +1348,39 @@
           "q": "(site:wearetech.africa OR site:techafricanews.com OR site:benjamindada.com) Africa fintech OR telecoms OR AI OR startups",
           "hl": "en",
           "gl": "NG"
+        }
+      ]
+    },
+    {
+      "cat": "ideas",
+      "label_en": "Ideas & insights",
+      "label_fr": "Idées & analyses",
+      "label_ar": "أفكار وتحليلات",
+      "queries": [
+        {
+          "q": "(site:hbr.org OR site:mckinsey.com OR site:knowledge.wharton.upenn.edu OR site:sloanreview.mit.edu) strategy OR pricing OR \"supply chain\" OR leadership OR productivity",
+          "hl": "en",
+          "gl": "US"
+        },
+        {
+          "q": "(site:economist.com OR site:ft.com OR site:bloomberg.com) explainer OR \"big read\" OR analysis economy OR business",
+          "hl": "en",
+          "gl": "GB"
+        },
+        {
+          "q": "(site:theconversation.com OR site:restofworld.org OR site:brookings.edu) Africa economy OR business OR innovation OR trade",
+          "hl": "en",
+          "gl": "US"
+        },
+        {
+          "q": "(site:lesechos.fr OR site:alternatives-economiques.fr OR site:jeuneafrique.com OR site:lemonde.fr) décryptage OR analyse économie OR entreprise OR Afrique",
+          "hl": "fr",
+          "gl": "FR"
+        },
+        {
+          "q": "(site:hbr.org OR site:economist.com) inflation OR \"emerging markets\" OR Africa OR consumer OR FMCG OR manufacturing",
+          "hl": "en",
+          "gl": "US"
         }
       ]
     }
