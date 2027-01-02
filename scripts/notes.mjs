@@ -41,6 +41,13 @@ const BAD = /\b(ITE|the company|your company|our company|we |notre entreprise|vo
 
 const SEC_NAME = { congo: "Congo (Republic of Congo)", official: "Congo (official notices)", lebanon: "Lebanon", diaspora: "Lebanese business people in Africa", africa: "Africa and the CEMAC", industry: "FMCG, beverages, food inputs and packaging", worldwide: "World news", markets: "Economy", finance: "Finance (treasury, banks, credit, rates)", accounting: "Accounting and IFRS", tech: "Technology for business", ideas: "Ideas and analysis" };
 
+
+/* models sometimes wrap JSON in prose, add trailing commas or a second object: take the first balanced object and clean it */
+function looseJSON(t) { t = String(t).replace(/```(?:json)?/g, ""); const a = t.indexOf("{"); if (a < 0) throw new Error("no JSON");
+  let d = 0, q = false, esc = false, e = -1; for (let i = a; i < t.length; i++) { const c = t[i]; if (q) { if (esc) esc = false; else if (c === "\\") esc = true; else if (c === '"') q = false; continue; }
+    if (c === '"') q = true; else if (c === "{") d++; else if (c === "}" && --d === 0) { e = i; break; } }
+  let j = t.slice(a, e < 0 ? t.lastIndexOf("}") + 1 : e + 1); try { return JSON.parse(j); } catch {}
+  j = j.replace(/,\s*([}\]])/g, "$1").replace(/([{,]\s*)([A-Za-z_][\w-]*)\s*:/g, '$1"$2":').replace(/[\u201c\u201d]/g, '\\"'); return JSON.parse(j); }
 let CACHE = {}; try { CACHE = JSON.parse(fs.readFileSync("data/notes.json", "utf8")); } catch {}
 const txtOf = h => `${(h.t && h.t.en) || h.title}${((h.d && h.d.en) || h.desc) ? " — " + ((h.d && h.d.en) || h.desc) : ""}`;
 // the stories the app shows: per section, in order, up to 10
@@ -65,7 +72,7 @@ Return ONLY JSON: {"items":[{"id":"s0","en":{"happened":"","why":"","watch":""},
 Stories:
 ${chunk.map((h, k) => `s${k}: ${txtOf(h)} (source: ${h.source || ""})`).join("\n")}`;
     let J = null;
-    try { const t = await llm(prompt); J = JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1)); } catch (e) { log(`${sec}: ${e.message.slice(0, 80)}`); break; }
+    try { J = looseJSON(await llm(prompt)); } catch (e) { try { J = looseJSON(await llm(prompt + "\n\nReturn ONLY valid JSON: double-quoted keys and strings, no comments, no trailing commas.")); } catch (e2) { log(`${sec}: ${e2.message.slice(0, 80)}`); break; } }
     for (const it of (J && J.items) || []) {
       const h = chunk[+String(it.id || "").replace(/\D/g, "")]; if (!h || !it.en || !it.fr) continue;
       const src = txtOf(h) + " " + h.title + " " + ((h.d && h.d.fr) || "");
