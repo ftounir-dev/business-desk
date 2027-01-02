@@ -1,9 +1,9 @@
 {
- "at": "2027-01-02T05:47:35.576Z",
+ "at": "2027-01-02T07:01:47.396Z",
  "ok": false,
  "counts": {
-  "high": 2,
-  "medium": 8,
+  "high": 3,
+  "medium": 7,
   "low": 2
  },
  "issues": [
@@ -24,6 +24,15 @@
    "level": "high",
    "key": "news:diaspora",
    "text": "only 0 stories in the last 48 h"
+  },
+  {
+   "sev": "high",
+   "where": "arabic:edition",
+   "what": "4 of 6 edition stories have no Arabic text",
+   "fix": "i18n.mjs translation pass",
+   "level": "high",
+   "key": "arabic:edition",
+   "text": "4 of 6 edition stories have no Arabic text"
   },
   {
    "sev": "medium",
@@ -73,29 +82,20 @@
   {
    "sev": "medium",
    "where": "edition",
-   "what": "ar edition has 3 stories vs 5 in English",
+   "what": "ar edition has 2 stories vs 6 in English",
    "fix": "translation pass",
    "level": "medium",
    "key": "edition",
-   "text": "ar edition has 3 stories vs 5 in English"
+   "text": "ar edition has 2 stories vs 6 in English"
   },
   {
    "sev": "medium",
    "where": "analyst",
-   "what": "analyst desk last wrote 12 h ago",
+   "what": "analyst desk last wrote 13 h ago",
    "fix": "check the scheduled task",
    "level": "medium",
    "key": "analyst",
-   "text": "analyst desk last wrote 12 h ago"
-  },
-  {
-   "sev": "medium",
-   "where": "arabic:edition",
-   "what": "2 of 5 edition stories have no Arabic text",
-   "fix": "i18n.mjs translation pass",
-   "level": "medium",
-   "key": "arabic:edition",
-   "text": "2 of 5 edition stories have no Arabic text"
+   "text": "analyst desk last wrote 13 h ago"
   },
   {
    "sev": "low",
