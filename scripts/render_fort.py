@@ -664,6 +664,10 @@ def build(si):
             sc.arc = (b_, a_) if pos(two) < pos(isos[0]) else (a_, b_)
         sc.col = col; sc.badge = badge(topic(str(s.get("title") or "") + " " + str(s.get("why") or "")), col)
         lead, mid, hi = lead_hi(s, cname)
+        if s.get("breaking"):   # red BREAKING NEWS bar above the headline
+            f_ = F(26, "Bold"); lab = "BREAKING NEWS"; w_ = int(tw(lab, F(26, "Bold", True), 3) + 64)
+            im, d = rgba(W, 56); d.rounded_rectangle([40, 4, 40 + w_, 52], radius=10, fill=(226, 35, 42, 255)); d.ellipse([58, 21, 72, 35], fill=WHITE)
+            mono(d, (86, 14), lab, 26, WHITE, track=3); sc.add(im, 0, 176, 0.2)
         hl = headline(lead, hi, mid=mid); sc.add(hl, 0, 238)
         y = 238 + hl.height + 14
         src = re.sub(r"\.(com|org|net|fr|cg)$", "", str(s.get("source") or ""), flags=re.I)

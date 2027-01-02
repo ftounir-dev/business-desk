@@ -82,6 +82,51 @@ async function deskStories() {
   return out;
 }
 if (!WEEK && !process.env.BD_FAKE_TTS) { try { const D = await deskStories(); if (D.length >= 3) S = D; else console.log("desk: too few stories, using the brief's"); } catch (e) { console.log("desk: " + e.message); } }
+
+// ---- The English edition never speaks or shows French: an English version from the brief, else a translation, else the story is dropped ----
+const FRW = /(^|[\s'’])(le|la|les|des|du|une?|est|sont|été|avec|pour|dans|sur|aux?|par|qui|que|d[ée]cret|portant|attendu|à|ce|ces|cette|leur|ses|selon|après|entre)(?=[\s,.:;!?]|$)/gi;
+const isFR = t => (String(t || "").match(FRW) || []).length >= 2 || /[àâçéèêëîïôûùœ]/i.test(String(t || "")) && (String(t || "").match(FRW) || []).length >= 1;
+async function toEnglish(items) {   // items: [{title, detail}] → same, in English, or null
+  const body = JSON.stringify(items.map((x, i) => ({ i, title: x.title, detail: String(x.detail || "").slice(0, 600) })));
+  const ask = "Translate each item's title and detail from French to natural news English. Keep names, figures and acronyms exactly. Return ONLY JSON: [{\"i\":0,\"title\":\"...\",\"detail\":\"...\"}].\n" + body;
+  const tries = [];
+  if (process.env.GROQ_API_KEY) tries.push(["https://api.groq.com/openai/v1/chat/completions", process.env.GROQ_API_KEY, process.env.GROQ_MODEL || "openai/gpt-oss-120b"]);
+  if (process.env.GEMINI_API_KEY) tries.push(["https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", process.env.GEMINI_API_KEY, "gemini-flash-lite-latest"], ["https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", process.env.GEMINI_API_KEY, "gemini-flash-latest"]);
+  for (const [u, k, model] of tries) {
+    try { const r = await fetch(u, { method: "POST", signal: AbortSignal.timeout(60000), headers: { authorization: "Bearer " + k, "content-type": "application/json" }, body: JSON.stringify({ model, max_tokens: 3000, messages: [{ role: "user", content: ask }] }) });
+      if (!r.ok) { console.log(`video translate ${model}: HTTP ${r.status}`); continue; }
+      const t = (await r.json()).choices?.[0]?.message?.content || ""; const j = JSON.parse(t.slice(t.indexOf("["), t.lastIndexOf("]") + 1));
+      if (Array.isArray(j) && j.length === items.length && j.every(x => x.title && !isFR(x.title))) return j.sort((a, b) => a.i - b.i);
+    } catch (e) { console.log(`video translate ${model}: ${String(e.message).slice(0, 80)}`); }
+  }
+  return null;
+}
+if (!WEEK) {
+  const fr = S.filter(x => isFR(x.title) || isFR(x.detail));
+  for (const x of fr) {   // the brief often has the English version of the same story
+    const sg = WSIG(x.title), h = (B.news || []).find(h => (x.url && h.url === x.url) || (() => { const g = WSIG(h.title); let n = 0; for (const w of sg) if (g.has(w)) n++; return n >= Math.max(3, sg.size * 0.5); })());
+    if (h && h.t && h.t.en && !isFR(h.t.en)) { x.title = h.t.en; if (h.d && h.d.en && !isFR(h.d.en)) x.detail = h.d.en; else if (isFR(x.detail)) x.detail = ""; }
+  }
+  const still = S.filter(x => isFR(x.title) || isFR(x.detail));
+  if (still.length) { const tr = await toEnglish(still); if (tr) still.forEach((x, k) => { x.title = tr[k].title; x.detail = tr[k].detail || ""; }); }
+  const drop = S.filter(x => isFR(x.title) || isFR(x.detail));
+  if (drop.length) console.log(`video: ${drop.length} French stor${drop.length > 1 ? "ies" : "y"} left out (no English version): ${drop.map(x => x.title.slice(0, 50)).join(" | ")}`);
+  S = S.filter(x => !drop.includes(x));
+}
+// ---- BREAKING: strikes or war involving Iran, Israel, the US or the Gulf lead the report — they move oil and the world economy ----
+const BRK_A = /\b(iran\w*|israel\w*|hezbollah|hormuz|tehran|persian gulf|gulf states)\b/i, BRK_B = /\b(strikes?|struck|attacks?|war|missiles?|retaliat\w*|escalat\w*|bombard\w*|drones?|invasion|troops)\b/i;
+let BREAK = null;
+if (!WEEK) {
+  const pool = [...S, ...(B.news || []).filter(h => (Date.now() - new Date(h.date)) / 36e5 <= 30).map(h => ({ cat: "worldwide", title: (h.t && h.t.en) || h.title, detail: (h.d && h.d.en) || h.desc || "", facts: (h.d && h.d.en) || h.desc || "", impact: "", source: h.source, url: h.url, img: h.img || "" }))];
+  const bscore = x => (/\b(united states|u\.s\.|us|american|washington|trump|pentagon|israel\w*)\b/i.test(x.title) ? 3 : 0) + (/\b(reuters|associated press|ap|afp|bbc|al jazeera|france 24|bloomberg|financial times|rfi)\b/i.test(x.source || "") ? 2 : 0)
+    - (/£|heating|pump|consumers?|households?|stocks? to buy|\bwe're buying\b/i.test(x.title) ? 4 : 0);
+  BREAK = pool.filter(x => BRK_A.test(x.title) && BRK_B.test(x.title) && !isFR(x.title) && !isFR(x.detail)).sort((a, b) => bscore(b) - bscore(a))[0] || null;
+  if (BREAK) {
+    const sg = WSIG(BREAK.title), same = x => { const g = WSIG(x.title); let n = 0; for (const w of sg) if (g.has(w)) n++; return n >= Math.max(3, Math.min(sg.size, g.size) * 0.5); };
+    const n0 = S.length; S = [{ ...BREAK, cat: "worldwide", breaking: true, section: true }, ...S.filter(x => x !== BREAK && !same(x) && !(BRK_A.test(x.title) && BRK_B.test(x.title)))].slice(0, Math.max(n0, 3));
+    console.log("video: breaking news first: " + BREAK.title.slice(0, 80));
+  }
+}
 if (S.length < 3) { console.log("video: not enough stories"); process.exit(1); }
 // Only when WhatsApp is about to send: the morning edition (once a day, from 08:00 Brazzaville) or a manual / run-now test
 {
@@ -232,7 +277,7 @@ const LINKS = ["Now to the news", "Also this morning", "Meanwhile", "In the regi
 function fallbackScript() {
   return {
     intro: "",
-    stories: S.map((s, i) => ({ text: `${LINKS[i]} — ${clean(s.title)}. ${clean(s.detail)}${s.impact ? " " + sentence1(String(s.impact).replace(/^\s*(?:impact[^:]{0,30})\s*:\s*/i, "")) : ""}`, location: LOC[s.cat] || "" })),
+    stories: S.map((s, i) => ({ text: `${s.breaking ? "Breaking news" : LINKS[i]} — ${clean(s.title)}. ${clean(s.detail)}${s.impact ? " " + sentence1(String(s.impact).replace(/^\s*(?:impact[^:]{0,30})\s*:\s*/i, "")) : ""}`, location: LOC[s.cat] || "" })),
     markets: mk.length ? `We start with the markets: ${mk.join(", ")}.` : "",
     events: events.length ? `Looking ahead: ${events.map(e => e.say).join(". ")}.` : "",
     onthisday: otd ? `And on this day in ${otd.year}: ${otd.text}` : "",
@@ -241,7 +286,7 @@ function fallbackScript() {
 }
 async function aiScript() {
   const key = process.env.GEMINI_API_KEY; if (!key) return null;
-  const facts = S.map((s, i) => `${i + 1}. [${s.cat}] ${s.title} — ${clean(s.detail)}${s.facts ? "\n   ARTICLE: " + clean(s.facts).slice(0, 2500) : ""} (Why it matters: ${clean(s.impact)}) Source: ${s.source || "?"}`).join("\n");
+  const facts = S.map((s, i) => `${i + 1}. [${s.breaking ? "BREAKING NEWS — open the report with it, calmly, as breaking news" : s.cat}] ${s.title} — ${clean(s.detail)}${s.facts ? "\n   ARTICLE: " + clean(s.facts).slice(0, 2500) : ""} (Why it matters: ${clean(s.impact)}) Source: ${s.source || "?"}`).join("\n");
   const prompt = `You are the scriptwriter of the ${WEEK ? "WEEK IN REVIEW edition (Friday evening: the five stories that mattered most this week, and what to watch next week)" : B.edition === "evening" ? "EVENING edition (a recap of today's news, said in the evening)" : "MORNING edition"} of a short TV business reportage for Rayan, a CFO in Brazzaville (Republic of Congo). Write the voice-over as one flowing report, calm and professional like a BBC or France 24 news package — NOT a numbered list. Link stories with natural transitions ("Meanwhile, in Brazzaville…", "Across the CEMAC region…", "On the global stage…"). Use only the facts below; do not invent numbers. Say numbers the way a presenter would ("eighteen point two billion CFA francs"). About ${WEEK ? "230-260" : "320-350"} words in total.
 
 STORIES:\n${facts}
@@ -283,6 +328,14 @@ const SC = ai || fallbackScript();
     a.ok = true;
     return a;
   }); }
+// the breaking story ends with what it means for markets (from the last settled prices; markets may be closed)
+if (BREAK && SC.stories && SC.stories[0]) {
+  const d = new Date(), wd = d.getUTCDay(), md = d.toISOString().slice(5, 10), hol = md >= "12-24" || md <= "01-04";
+  const closed = wd === 0 || wd === 6 || ["01-01", "12-25"].includes(md), br = (B.markets || []).find(x => x.id === "brent");
+  const last = br && isFinite(br.value) ? ` Brent last settled at ${(+br.value).toFixed(1)} dollars a barrel${isFinite(br.change_pct) && Math.abs(br.change_pct) >= 0.05 ? `, ${br.change_pct > 0 ? "up" : "down"} ${Math.abs(br.change_pct).toFixed(1)} percent on its last session` : ""}.` : "";
+  const eff = `For markets, oil is the first thing to watch: tension around Iran and the Gulf usually pushes crude higher.${last}${closed ? ` Markets are closed for the ${hol ? "weekend and the holidays" : "weekend"}, so the real reaction will come when trading reopens.` : ""} For Congo, an oil exporter, dearer crude lifts state revenue, while fuel and import costs rise for businesses.`;
+  SC.stories[0].text = clean(String(SC.stories[0].text || "").replace(/^(Now to the news|Also this morning)\s*[—-]\s*/i, "Breaking news — ")) + " " + eff;
+}
 const WHY = (SC.why && typeof SC.why === "object") ? SC.why : {};
 const drivers = WEEK ? [] : DRV.map(([id, name]) => { const why = clean(WHY[id] || "").replace(/[.]+$/, ""); const x = M[id]; const c = x.change_pct;
   return why && why.split(/\s+/).length >= 4 ? { id, name: name.charAt(0).toUpperCase() + name.slice(1), why, value: x.value, chg: isFinite(c) ? c : null, label: { eurusd: "EUR / USD", gold: "GOLD ($/oz)", brent: "BRENT ($/bbl)" }[id], fmt: { eurusd: "{:.3f}", gold: "{:,.0f}", brent: "{:.1f}" }[id], dirw: !isFinite(c) || Math.abs(c) < 0.05 ? "held steady" : c > 0 ? `rose ${Math.abs(c).toFixed(1)} percent` : `fell ${Math.abs(c).toFixed(1)} percent` } : null; }).filter(Boolean);
@@ -309,7 +362,7 @@ const segs = [
   { kind: "intro", say: SC.intro },
   ...(tiles.length && SC.markets ? [{ kind: "markets", tiles, chart, chart_label: "USD / XAF · last 30 days", chart_last: usd ? usd.value.toFixed(1) : "", say: clean(SC.markets) }] : []),
   ...(OILS.length ? [{ kind: "oils", oils: OILS, say: oilSay }] : []),
-  ...S.map((s, i) => ({ kind: "story", i, title: (SC.stories[i] && SC.stories[i].ok && clean(SC.stories[i].headline || "").slice(0, 110)) || clean(s.title), source: s.source || "", kicker: KICK[s.cat] || String(s.cat || "").toUpperCase(), location: clean(SC.stories[i].location) || LOC[s.cat] || "",
+  ...S.map((s, i) => ({ kind: "story", i, title: (SC.stories[i] && SC.stories[i].ok && clean(SC.stories[i].headline || "").slice(0, 110)) || clean(s.title), source: s.source || "", kicker: s.breaking ? "BREAKING NEWS" : (KICK[s.cat] || String(s.cat || "").toUpperCase()), breaking: !!s.breaking, location: clean(SC.stories[i].location) || LOC[s.cat] || "",
     section: !!s.section, ...(SC.stories[i] && SC.stories[i].ok && SC.stories[i].tag && SC.stories[i].hi ? { tag: clean(SC.stories[i].tag).slice(0, 24), hi: clean(SC.stories[i].hi).slice(0, 48) } : {}), img: s.img || "", url: s.url || "", broll: clean((SC.stories[i] && SC.stories[i].broll) || ""), cat: s.cat, ...figOf(s, SC.stories[i]), whyOff: (SC.stories[i] && SC.stories[i].ok && clean(SC.stories[i].why || "").slice(0, 170)) || sentence1(String(s.impact || "").replace(/^\s*(?:impact[^:]{0,30})\s*:\s*/i, "")).slice(0, 170), say: clean(SC.stories[i].text) })),
   ...(events.length && SC.events ? [{ kind: "events", events, say: clean(SC.events) }] : []),
   ...(otd && !WEEK ? [{ kind: "otd", year: String(otd.year), text: otd.text, img: otd.img, say: clean(SC.onthisday) || `And on this day in ${otd.year}: ${otd.text}` }] : []),
