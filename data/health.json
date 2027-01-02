@@ -1,5 +1,5 @@
 {
- "at": "2027-01-02T12:36:19.462Z",
+ "at": "2027-01-02T12:49:00.939Z",
  "ok": false,
  "counts": {
   "high": 3,
@@ -28,11 +28,11 @@
   {
    "sev": "high",
    "where": "arabic:edition",
-   "what": "6 of 7 edition stories have no Arabic text",
+   "what": "4 of 5 edition stories have no Arabic text",
    "fix": "i18n.mjs translation pass",
    "level": "high",
    "key": "arabic:edition",
-   "text": "6 of 7 edition stories have no Arabic text"
+   "text": "4 of 5 edition stories have no Arabic text"
   },
   {
    "sev": "medium",
@@ -63,21 +63,12 @@
   },
   {
    "sev": "medium",
-   "where": "news:congo",
-   "what": "only 2 stories in the last 48 h",
-   "fix": "widen the section's queries in config.json",
-   "level": "medium",
-   "key": "news:congo",
-   "text": "only 2 stories in the last 48 h"
-  },
-  {
-   "sev": "medium",
    "where": "news:official",
-   "what": "only 1 stories in the last 168 h",
+   "what": "only 2 stories in the last 168 h",
    "fix": "widen the section's queries in config.json",
    "level": "medium",
    "key": "news:official",
-   "text": "only 1 stories in the last 168 h"
+   "text": "only 2 stories in the last 168 h"
   },
   {
    "sev": "medium",
@@ -91,11 +82,20 @@
   {
    "sev": "medium",
    "where": "edition",
-   "what": "ar edition has 1 stories vs 7 in English",
+   "what": "fr edition has 6 stories vs 5 in English",
    "fix": "translation pass",
    "level": "medium",
    "key": "edition",
-   "text": "ar edition has 1 stories vs 7 in English"
+   "text": "fr edition has 6 stories vs 5 in English"
+  },
+  {
+   "sev": "medium",
+   "where": "edition",
+   "what": "ar edition has 1 stories vs 5 in English",
+   "fix": "translation pass",
+   "level": "medium",
+   "key": "edition",
+   "text": "ar edition has 1 stories vs 5 in English"
   },
   {
    "sev": "medium",

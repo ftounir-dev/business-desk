@@ -1,6 +1,132 @@
 {
  "runs": [
   {
+   "at": "2027-01-02T12:46:28.117Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "silver",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Long-term analysts and retail investors see potential for a rebound toward $54-$60/oz by late 2027, as markets eventually price in future Fed easing."
+    },
+    {
+     "id": "silver",
+     "rule": "causes pulling against the rise outweighed those behind it",
+     "action": "re-weighted 60/40",
+     "text": "Up 5.38% on the day, ending down 45.1% over the year at 42.44 USD/oz"
+    },
+    {
+     "id": "silver",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Silver bounced on the final trading day of the year following the worst annual performance on record."
+    },
+    {
+     "id": "sunoil",
+     "rule": "correlation explanation rested on an unverified source",
+     "action": "replaced by the computed figures",
+     "text": "Over 90 days it moves largely independently of Palm oil (0.16), largely independently of Soybean oil (-0.1), largely independently of Brent (0.08)."
+    },
+    {
+     "id": "sunoil",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Weaker demand: India's November sunflower oil imports dropped 48.7% to 114,855 t (SEA) as refiners switched to cheaper palm oil, which reached a 15-month high of 965,528 t."
+    },
+    {
+     "id": "soyoil",
+     "rule": "not verified: only Nasdaq (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Soybean oil rose following robust export business and firm underlying demand."
+    },
+    {
+     "id": "soyoil",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "War disruptions and extreme weather affected global crop prospects, supporting agricultural commodity values."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.7% and MEG futures +1.9% in China, adding about 320 RMB to the raw-material cost of a tonne of PET (+4.8%)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent rose $6.01, or 7.1%, to $90.33 and WTI 5.9% to $80.87 on 31 December after Trump's security officials met on next steps in the Iran war, Reuters reported; Iran said it was ready for all-out war."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.7% and MEG futures +1.9% in China, adding about 320 RMB to the raw-material cost of a tonne of PET (+4.8%)."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned for now; US crude stocks rose 828,000 barrels and the dollar held near a 21-month high."
+    },
+    {
+     "id": "meg_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (+1.9%): no market-moving news was reported for this period."
+    },
+    {
+     "id": "meg_cn",
+     "rule": "the analyst view only says there is no trigger",
+     "action": "not used",
+     "text": "The weekly increase lacks a direct news trigger in the headlines, moving within standard range as part of broader Asian olefin and derivative market dynamics."
+    },
+    {
+     "id": "px_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: +4.1% is inside this market's usual range of about ±4.5% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "wheat",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Lower global futures do not always immediately translate to lower local flour prices in importing nations due to local processing and currency costs."
+    },
+    {
+     "id": "natgas",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "A deep storage glut is developing, keeping sub-spring prices in sight as supply outpaces consumption."
+    },
+    {
+     "id": "diesel",
+     "rule": "not a cause (describes the price or its consequence)",
+     "action": "removed",
+     "text": "US diesel refining economics remained firm, supporting futures."
+    },
+    {
+     "id": "diesel",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Markets watched for the potential end to an eight-week streak of diesel price declines."
+    },
+    {
+     "id": "diesel",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: -4.8% is inside this market's usual range of about ±6.3% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "gbpusd",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "The UK introduced new stablecoin regulations for issuers, shaping the digital finance landscape."
+    }
+   ]
+  },
+  {
    "at": "2027-01-02T12:28:14.379Z",
    "mode": "rules",
    "findings": [
@@ -3753,54 +3879,6 @@
      "rule": "summary rewritten from the audited main cause",
      "action": "updated",
      "text": "The Bank of England held Bank Rate at 4% on 17 December by a 5-4 vote, although markets had priced about an 80% chance of a hike; sterling slipped to $1.2749."
-    }
-   ]
-  },
-  {
-   "at": "2026-12-31T07:50:31.498Z",
-   "mode": "rules",
-   "findings": [
-    {
-     "id": "pet_cn",
-     "rule": "feedstock cost change measured from PTA and MEG futures",
-     "action": "added as price data",
-     "text": "Feedstock costs rose over the week: PTA futures +5.5% and MEG futures +3.6% in China, adding about 338 RMB to the raw-material cost of a tonne of PET (+5.0%)."
-    },
-    {
-     "id": "pet_cn",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned and US crude stocks rose; Zhengzhou February PET then fell 1.77% to 7,750 yuan/t on 24 December."
-    },
-    {
-     "id": "pet_fea",
-     "rule": "feedstock cost change measured from PTA and MEG futures",
-     "action": "added as price data",
-     "text": "Feedstock costs rose over the week: PTA futures +5.5% and MEG futures +3.6% in China, adding about 338 RMB to the raw-material cost of a tonne of PET (+5.0%)."
-    },
-    {
-     "id": "pet_fea",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned for now; US crude stocks rose 828,000 barrels and the dollar held near a 21-month high."
-    },
-    {
-     "id": "pet_eu",
-     "rule": "procurement advice does not match the 3-month outlook (up)",
-     "action": "flagged",
-     "text": "Buy 4 weeks cover now; wait for dips toward 1,430 before locking longer-term volumes."
-    },
-    {
-     "id": "ojuice",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A normal fluctuation: -3.8% is inside this market's usual range of about ±9.1% over this period, so no specific event is needed to explain it."
-    },
-    {
-     "id": "ojuice",
-     "rule": "procurement advice does not match the 3-month outlook (up)",
-     "action": "flagged",
-     "text": "Buy 4-6 weeks of cover now; wait for dips toward 2,650 before adding further volumes."
     }
    ]
   }
