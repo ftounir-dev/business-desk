@@ -171,5 +171,10 @@ const af = segs.map((s, k) => `[${k}:a]aresample=44100,apad=whole_dur=${s.dur},a
   `[${n}:a]aresample=44100,volume=0.22[music];[voice][music]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]`;
 ff([...segs.flatMap(s => ["-i", s.mp3]), "-i", path.join(OUT, "music.wav"), "-filter_complex", af, "-map", "[a]", "-c:a", "aac", "-b:a", "128k", path.join(OUT, "audio.m4a")]);
 ff(["-i", path.join(OUT, "video.mp4"), "-i", path.join(OUT, "audio.m4a"), "-map", "0:v", "-map", "1:a", "-c", "copy", "-t", total.toFixed(2), "-movflags", "+faststart", path.join(OUT, "brief.mp4")]);
+
+// jsDelivr (the app's video host) refuses files over 20 MB: re-encode to fit when needed
+{ const f = path.join(OUT, "brief.mp4"); if ((await fs.stat(f)).size > 18.5 * 1048576) { const d = dur(f), vb = Math.floor((17 * 8 * 1048576 / d - 140000) / 1000);
+    ff(["-i", f, "-c:v", "libx264", "-preset", "veryfast", "-b:v", vb + "k", "-maxrate", vb + "k", "-bufsize", 2 * vb + "k", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", f + ".s.mp4"]);
+    await fs.rename(f + ".s.mp4", f); } }
 const size = (await fs.stat(path.join(OUT, "brief.mp4"))).size;
 console.log(`video_lang ${LG}: ${Math.round(total)} s, ${(size / 1048576).toFixed(1)} MB`);
