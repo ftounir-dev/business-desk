@@ -1,9 +1,9 @@
 {
- "at": "2027-01-02T11:54:02.336Z",
+ "at": "2027-01-02T12:36:19.462Z",
  "ok": false,
  "counts": {
   "high": 3,
-  "medium": 7,
+  "medium": 8,
   "low": 2
  },
  "issues": [
@@ -37,20 +37,20 @@
   {
    "sev": "medium",
    "where": "pet_fea",
-   "what": "price is 10 days old (2026-12-23)",
+   "what": "price is 11 days old (2026-12-23)",
    "fix": "check the source",
    "level": "medium",
    "key": "pet_fea",
-   "text": "price is 10 days old (2026-12-23)"
+   "text": "price is 11 days old (2026-12-23)"
   },
   {
    "sev": "medium",
    "where": "pet_eu",
-   "what": "price is 10 days old (2026-12-23)",
+   "what": "price is 11 days old (2026-12-23)",
    "fix": "check the source",
    "level": "medium",
    "key": "pet_eu",
-   "text": "price is 10 days old (2026-12-23)"
+   "text": "price is 11 days old (2026-12-23)"
   },
   {
    "sev": "medium",
@@ -81,6 +81,15 @@
   },
   {
    "sev": "medium",
+   "where": "news:ideas",
+   "what": "only 2 stories in the last 192 h",
+   "fix": "widen the section's queries in config.json",
+   "level": "medium",
+   "key": "news:ideas",
+   "text": "only 2 stories in the last 192 h"
+  },
+  {
+   "sev": "medium",
    "where": "edition",
    "what": "ar edition has 1 stories vs 7 in English",
    "fix": "translation pass",
@@ -91,11 +100,11 @@
   {
    "sev": "medium",
    "where": "analyst",
-   "what": "analyst desk last wrote 18 h ago",
+   "what": "analyst desk last wrote 19 h ago",
    "fix": "check the scheduled task",
    "level": "medium",
    "key": "analyst",
-   "text": "analyst desk last wrote 18 h ago"
+   "text": "analyst desk last wrote 19 h ago"
   },
   {
    "sev": "low",
