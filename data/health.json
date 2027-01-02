@@ -1,9 +1,9 @@
 {
- "at": "2027-01-02T00:25:04.436Z",
+ "at": "2027-01-02T04:16:15.815Z",
  "ok": false,
  "counts": {
   "high": 2,
-  "medium": 7,
+  "medium": 8,
   "low": 2
  },
  "issues": [
@@ -19,11 +19,11 @@
   {
    "sev": "high",
    "where": "arabic:edition",
-   "what": "4 of 5 edition stories have no Arabic text",
+   "what": "7 of 10 edition stories have no Arabic text",
    "fix": "i18n.mjs translation pass",
    "level": "high",
    "key": "arabic:edition",
-   "text": "4 of 5 edition stories have no Arabic text"
+   "text": "7 of 10 edition stories have no Arabic text"
   },
   {
    "sev": "medium",
@@ -54,6 +54,15 @@
   },
   {
    "sev": "medium",
+   "where": "news:congo",
+   "what": "only 2 stories in the last 48 h",
+   "fix": "widen the section's queries in config.json",
+   "level": "medium",
+   "key": "news:congo",
+   "text": "only 2 stories in the last 48 h"
+  },
+  {
+   "sev": "medium",
    "where": "news:official",
    "what": "only 2 stories in the last 168 h",
    "fix": "widen the section's queries in config.json",
@@ -64,29 +73,29 @@
   {
    "sev": "medium",
    "where": "news:accounting",
-   "what": "only 1 stories in the last 192 h",
+   "what": "only 2 stories in the last 192 h",
    "fix": "widen the section's queries in config.json",
    "level": "medium",
    "key": "news:accounting",
-   "text": "only 1 stories in the last 192 h"
+   "text": "only 2 stories in the last 192 h"
   },
   {
    "sev": "medium",
    "where": "edition",
-   "what": "fr edition has 3 stories vs 5 in English",
+   "what": "ar edition has 3 stories vs 10 in English",
    "fix": "translation pass",
    "level": "medium",
    "key": "edition",
-   "text": "fr edition has 3 stories vs 5 in English"
+   "text": "ar edition has 3 stories vs 10 in English"
   },
   {
    "sev": "medium",
-   "where": "edition",
-   "what": "ar edition has 1 stories vs 5 in English",
-   "fix": "translation pass",
+   "where": "analyst",
+   "what": "analyst desk last wrote 11 h ago",
+   "fix": "check the scheduled task",
    "level": "medium",
-   "key": "edition",
-   "text": "ar edition has 1 stories vs 5 in English"
+   "key": "analyst",
+   "text": "analyst desk last wrote 11 h ago"
   },
   {
    "sev": "low",

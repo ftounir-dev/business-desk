@@ -1,6 +1,90 @@
 {
  "runs": [
   {
+   "at": "2027-01-02T04:15:39.968Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "pet_cn",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.7% and MEG futures +1.9% in China, adding about 320 RMB to the raw-material cost of a tonne of PET (+4.8%)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent rose $6.01, or 7.1%, to $90.33 and WTI 5.9% to $80.87 on 31 December after Trump's security officials met on next steps in the Iran war, Reuters reported; Iran said it was ready for all-out war."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.7% and MEG futures +1.9% in China, adding about 320 RMB to the raw-material cost of a tonne of PET (+4.8%)."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned for now; US crude stocks rose 828,000 barrels and the dollar held near a 21-month high."
+    },
+    {
+     "id": "coffee",
+     "rule": "not verified: only TradingView (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Dollar strength pressured coffee prices by raising local currency costs for international buyers."
+    },
+    {
+     "id": "coffee",
+     "rule": "not verified: only Nasdaq (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Arabica coffee turned lower on ample inventories."
+    },
+    {
+     "id": "coffee",
+     "rule": "no cause confirmed by reliable sources",
+     "action": "flagged",
+     "text": "Down 4.6% in a week, from ~6,517 to 6,217 USD/t"
+    },
+    {
+     "id": "coffee",
+     "rule": "summary replaced: no reliable cause for the move",
+     "action": "updated",
+     "text": "Down 4.6% in a week, from ~6,517 to 6,217 USD/t"
+    },
+    {
+     "id": "natgas",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Bearish supply levels and El Niño weather patterns cloud the 2027 price trajectory, with the EIA expecting lower average prices."
+    },
+    {
+     "id": "diesel",
+     "rule": "not verified: only Quantum Commodity Intelligence (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Refined product cracks softened as broader crude oil benchmarks extended losses."
+    },
+    {
+     "id": "diesel",
+     "rule": "not verified: only Quantum Commodity Intelligence (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Benchmarks rebounded as the US considered fresh attacks related to the Iran conflict."
+    },
+    {
+     "id": "diesel",
+     "rule": "no news cause: part of a wider move in a closely linked market",
+     "action": "added",
+     "text": "Part of a wider move: Brent fell 4.7% over a month too; the two move together (correlation 0.71). Main verified driver: After the US midterms, Trump said on 9 November he was highly unlikely to order new strikes on Iran "
+    },
+    {
+     "id": "diesel",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Part of a wider move: Brent fell 4.7% over a month too; the two move together (correlation 0.71). Main verified driver: After the US midterms, Trump said on 9 November he was highly unlikely to order new strikes on Iran "
+    }
+   ]
+  },
+  {
    "at": "2027-01-02T00:24:18.569Z",
    "mode": "rules",
    "findings": [
@@ -3585,108 +3669,6 @@
      "rule": "background not verified",
      "action": "removed",
      "text": "UK house prices posted their first annual decline since 2024, highlighting domestic economic headwinds that could influence future central bank easing."
-    }
-   ]
-  },
-  {
-   "at": "2026-12-30T12:02:40.199Z",
-   "mode": "rules",
-   "findings": [
-    {
-     "id": "cocoa",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Regulatory disputes in Ivory Coast and debates over European green supply-chain laws continue to create friction for exporters and farmers heading into 2027."
-    },
-    {
-     "id": "pet_cn",
-     "rule": "feedstock cost change measured from PTA and MEG futures",
-     "action": "added as price data",
-     "text": "Feedstock costs fell over the week: PTA futures -1.0% and MEG futures -0.3% in China, taking about 56 RMB to the raw-material cost of a tonne of PET (-0.8%)."
-    },
-    {
-     "id": "pet_cn",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Brent dropped 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned and US crude stocks rose; Zhengzhou PET futures then dropped 1.77% to 7,750 yuan/t on 24 December."
-    },
-    {
-     "id": "pet_fea",
-     "rule": "feedstock cost change measured from PTA and MEG futures",
-     "action": "added as price data",
-     "text": "Feedstock costs fell over the week: PTA futures -1.0% and MEG futures -0.3% in China, taking about 56 RMB to the raw-material cost of a tonne of PET (-0.8%)."
-    },
-    {
-     "id": "pet_fea",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Crude fell more than 3% on 23 December after Trump ruled out immediate action on Iran; on 24 December Zhengzhou PET futures fell 1.75% to 7,752 yuan/t and PTA 1.92%."
-    },
-    {
-     "id": "sugar",
-     "rule": "correlation explanation rested on an unverified source",
-     "action": "replaced by the computed figures",
-     "text": "Over 90 days it moves largely independently of Maize / corn (CBOT) (0.08), largely independently of Brent (0.1)."
-    },
-    {
-     "id": "sugar",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Brazil produced 1.86 million t of sugar in the second half of November, up 74% year on year, as mills extended crushing after rain-delayed harvesting; a weaker real on 28 December spurred more export sales."
-    },
-    {
-     "id": "wheat",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "FOB wheat prices in Europe fell to 0.235 EUR/kg in late December, keeping export competition tough for international sellers."
-    },
-    {
-     "id": "coffee",
-     "rule": "not verified: only Barchart.com (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "The Brazilian real weakened against the US dollar, encouraging producer selling."
-    },
-    {
-     "id": "coffee",
-     "rule": "not verified: only Nasdaq (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Upcoming annual commodity index rebalancing drove institutional buying into coffee contracts."
-    },
-    {
-     "id": "coffee",
-     "rule": "not verified: only www.stonex.com (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Speculative fund buyers aggressively built long positions in New York arabica futures."
-    },
-    {
-     "id": "coffee",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Reports of ample exchange-certified inventories capped rallies late in December as roasters maintained comfortable near-term cover."
-    },
-    {
-     "id": "coffee",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A normal fluctuation: +3.0% is inside this market's usual range of about ±9.2% over this period, so no specific event is needed to explain it."
-    },
-    {
-     "id": "ojuice",
-     "rule": "procurement advice does not match the 3-month outlook (up)",
-     "action": "flagged",
-     "text": "Buy 4-6 weeks cover; wait for dips toward 2,700 before scaling in further."
-    },
-    {
-     "id": "copper",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "A persistent multi-billion-dollar mining investment gap points to long-term supply constraints, keeping foundational metal costs elevated despite short-term economic turbulence."
-    },
-    {
-     "id": "gbpusd",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "UK house prices posted their first annual decline since 2024, highlighting domestic economic cooling that could constrain future central bank policy."
     }
    ]
   }
