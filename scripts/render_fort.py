@@ -12,6 +12,26 @@ import cairocffi as cairo
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 plan = json.load(open(sys.argv[1])); OUT, MUSIC = sys.argv[2], sys.argv[3]
+LANG = plan.get("lang", "en")             # en | fr | ar — the French and Arabic editions share this template
+LBL = {"fr": {"TODAY": "AUJOURD'HUI", "MARKETS": "MARCHÉS", "OILS": "HUILES", "AGENDA": "AGENDA", "ON THIS DAY": "CE JOUR-LÀ", "NEWS": "INFOS", "BREAKING NEWS": "ALERTE INFO",
+        "MARKETS · ": "MARCHÉS · ", "USD PER TONNE · ": "USD LA TONNE · ", "SOURCE": "SOURCE", "MARKET NEWS": "ACTU MARCHÉS", "ARCHIVE · ": "ARCHIVES · ", "HISTORY": "HISTOIRE",
+        "PALM OIL": "HUILE DE PALME", "SUNFLOWER OIL": "HUILE DE TOURNESOL", "SOYBEAN OIL": "HUILE DE SOJA", "DOLLAR": "DOLLAR"},
+       "ar": {"TODAY": "اليوم", "MARKETS": "الأسواق", "OILS": "الزيوت", "AGENDA": "الأجندة", "ON THIS DAY": "في مثل هذا اليوم", "NEWS": "أخبار", "BREAKING NEWS": "عاجل",
+        "MARKETS · ": "الأسواق · ", "USD PER TONNE · ": "دولار للطن · ", "SOURCE": "المصدر", "MARKET NEWS": "أخبار السوق", "ARCHIVE · ": "أرشيف · ", "HISTORY": "تاريخ",
+        "PALM OIL": "زيت النخيل", "SUNFLOWER OIL": "زيت دوار الشمس", "SOYBEAN OIL": "زيت الصويا", "DOLLAR": "الدولار"}}
+def TR(x): return LBL.get(LANG, {}).get(x, x)
+CN = {"CONGO": ("CONGO", "الكونغو"), "LEBANON": ("LIBAN", "لبنان"), "IRAN": ("IRAN", "إيران"), "UNITED STATES": ("ÉTATS-UNIS", "الولايات المتحدة"), "USA": ("ÉTATS-UNIS", "الولايات المتحدة"),
+      "ISRAEL": ("ISRAËL", "إسرائيل"), "CHINA": ("CHINE", "الصين"), "NIGERIA": ("NIGERIA", "نيجيريا"), "CAMEROON": ("CAMEROUN", "الكاميرون"), "GABON": ("GABON", "الغابون"), "FRANCE": ("FRANCE", "فرنسا"),
+      "SAUDI ARABIA": ("ARABIE SAOUDITE", "السعودية"), "UKRAINE": ("UKRAINE", "أوكرانيا"), "ARGENTINA": ("ARGENTINE", "الأرجنتين"), "MALAYSIA · INDONESIA": ("MALAISIE · INDONÉSIE", "ماليزيا · إندونيسيا"),
+      "WORLD": ("MONDE", "العالم"), "GLOBAL": ("MONDE", "العالم"), "CEMAC": ("CEMAC", "سيماك"), "EUROZONE": ("ZONE EURO", "منطقة اليورو"), "RUSSIA": ("RUSSIE", "روسيا"), "GHANA": ("GHANA", "غانا"), "KENYA": ("KENYA", "كينيا"),
+      "SOUTH AFRICA": ("AFRIQUE DU SUD", "جنوب أفريقيا"), "DR CONGO": ("RD CONGO", "الكونغو الديمقراطية"), "SENEGAL": ("SÉNÉGAL", "السنغال"), "IVORY COAST": ("CÔTE D'IVOIRE", "ساحل العاج"), "CÔTE D'IVOIRE": ("CÔTE D'IVOIRE", "ساحل العاج"),
+      "EGYPT": ("ÉGYPTE", "مصر"), "UNITED KINGDOM": ("ROYAUME-UNI", "المملكة المتحدة"), "UK": ("ROYAUME-UNI", "المملكة المتحدة"), "GERMANY": ("ALLEMAGNE", "ألمانيا"), "JAPAN": ("JAPON", "اليابان"), "INDIA": ("INDE", "الهند"),
+      "TURKEY": ("TURQUIE", "تركيا"), "ANGOLA": ("ANGOLA", "أنغولا"), "CHAD": ("TCHAD", "تشاد"), "PERSIAN GULF": ("GOLFE PERSIQUE", "الخليج"), "QATAR": ("QATAR", "قطر"), "UAE": ("ÉMIRATS", "الإمارات"), "SYRIA": ("SYRIE", "سوريا"), "IRAQ": ("IRAK", "العراق")}
+CITY = {"BRAZZAVILLE": ("BRAZZAVILLE", "برازافيل"), "BEIRUT": ("BEYROUTH", "بيروت"), "TEHRAN": ("TÉHÉRAN", "طهران"), "POINTE-NOIRE": ("POINTE-NOIRE", "بوانت نوار"), "WASHINGTON": ("WASHINGTON", "واشنطن"), "FRANKFURT": ("FRANCFORT", "فرانكفورت")}
+def TC(name, table=None):
+    if LANG == "en" or not name: return name
+    t = (table or CN).get(str(name).upper().strip())
+    return (t[0] if LANG == "fr" else t[1]) if t else name
 W, H, FPS = 720, 1280, 30
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 A = lambda *p: os.path.join(ROOT, "assets", *p)
@@ -24,6 +44,10 @@ def F(size, w="Bold", mono=False):
     k = (int(size), w, mono)
     if k not in _fc:
         try:
+            if LANG == "ar":   # Cairo: Arabic and Latin in one face, shaped right to left by raqm
+                f = ImageFont.truetype(A("fonts", "Cairo.ttf"), k[0], layout_engine=ImageFont.Layout.RAQM)
+                f.set_variation_by_axes([{"Thin": 300, "Light": 300, "Regular": 400, "Medium": 500, "SemiBold": 600, "Bold": 700, "ExtraBold": 800, "Black": 900}.get(w, 700), 0])
+                _fc[k] = f; return f
             f = ImageFont.truetype(A("fonts", "JetBrainsMono.ttf" if mono else "Inter.ttf"), k[0])
             f.set_variation_by_axes([{"Thin": 100, "Light": 300, "Regular": 400, "Medium": 500, "SemiBold": 600, "Bold": 700, "ExtraBold": 800}.get(w, 700)] if mono
                                     else [min(32, max(14, k[0])), {"Regular": 400, "Medium": 500, "SemiBold": 600, "Bold": 700, "ExtraBold": 800, "Black": 900}.get(w, 700)])
@@ -41,11 +65,14 @@ def wrap(text, font, width, track=0):
             line = w
     if line: lines.append(line)
     return lines
-def tw(s, font, track=0): return font.getlength(s) + track * max(0, len(s) - 1)
+def tw(s, font, track=0): return font.getlength(s) + (0 if LANG == "ar" else track * max(0, len(s) - 1))
 def mono(d, xy, s, size, fill, w="Bold", track=None, anchor="l"):
     """letter-spaced capitals in the mono face"""
     f = F(size, w, True); track = size * 0.14 if track is None else track; s = str(s).upper()
     x, y = xy
+    if LANG == "ar":   # joined letters: the whole label at once, no letter-spacing
+        if anchor == "r": x -= f.getlength(s)
+        d.text((x, y), s, font=f, fill=fill); return x + f.getlength(s)
     if anchor == "r": x -= tw(s, f, track)
     for ch in s:
         d.text((x, y), ch, font=f, fill=fill); x += f.getlength(ch) + track
@@ -329,6 +356,11 @@ def headline(lead, hi, size=44, mid=""):
     if cur: lines.append(cur)
     lines = lines[:3]
     im, d = rgba(W, lh * len(lines) + 14)
+    if LANG == "ar":
+        lines = wrap((str(lead) + " " + str(mid) + " " + str(hi)).strip(), f, maxw)[:3]
+        im, d = rgba(W, lh * len(lines) + 14)
+        for j, ln in enumerate(lines): d.text((W - X0 + 30, 4 + j * lh), ln, font=f, fill=WHITE, anchor="ra", stroke_width=3, stroke_fill=(0, 0, 0))
+        return im
     for j, ln in enumerate(lines):
         x, y = X0, 4 + j * lh
         k = 0
@@ -422,6 +454,7 @@ def big_figure(text, sub, iso):
     mono(d, (x, int(size * 1.08) + 8), sub, 14, MONO_G, track=2)
     return im
 def pin_label(country, city_date, iso):
+    country = TC(country)
     f1 = F(17, "Bold", True); w = int(max(tw(country.upper(), f1, 2.4), tw(city_date.upper(), F(11, "Bold", True), 1.6)) + 28)
     im, d = rgba(w, 50)
     d.rounded_rectangle([0, 0, w - 1, 49], radius=4, fill=(10, 10, 11, 240), outline=(78, 78, 82), width=1)
@@ -469,6 +502,8 @@ STORY_N = sum(1 for s in segs if s["kind"] == "story")
 DAY = plan.get("day_short", "")
 MON = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
 m = re.search(r"(\d{1,2})\s+(\w{3})", DAY); DATE_TAG = (m.group(2).upper() + " " + m.group(1)) if m else ""
+if LANG != "en":
+    m = re.search(r"(\d{1,2})\s+(\S+)", DAY); DATE_TAG = ((m.group(1) + " " + m.group(2).rstrip(".,،")).upper()) if m else ""
 def spoken_groups(s):
     """[(start, end, text)]: the subtitle lines joined into whole sentences (up to ~170 characters) for the cards"""
     ws, gs = s.get("words") or [], s.get("groups") or []
@@ -502,6 +537,7 @@ def lead_hi(s, iso_name):
     if s.get("tag") and s.get("hi"): return s["tag"].rstrip(":") + ":", "", s["hi"].rstrip(".") + "."
     title = re.sub(r"\s+", " ", str(s.get("title") or "")).strip().rstrip(".")
     lead = iso_name.title() if iso_name and iso_name not in ("WORLD", "GLOBAL") else str(s.get("kicker") or "").title()
+    if LANG != "en": lead = TC(iso_name).title() if LANG == "fr" and iso_name and iso_name not in ("WORLD", "GLOBAL") else (TC(iso_name) if iso_name and iso_name not in ("WORLD", "GLOBAL") else str(s.get("kicker") or ""))
     if lead.lower() in ("cemac",): lead = "CEMAC"
     if lead.lower() == "world" or not lead: lead = "World"
     low = title.lower()
@@ -625,7 +661,7 @@ def build(si):
     story_i = sum(1 for x in segs[:si] if x["kind"] == "story")
     prog = (story_i - (1 if k == "story" else 0)) if k != "outro" else STORY_N
     isos, cname, city = place(s) if k == "story" else (["CG"], "CONGO", "Brazzaville")
-    lab = {"intro": "TODAY", "markets": "MARKETS", "oils": "OILS", "drivers": "MARKETS", "events": "AGENDA", "otd": "ON THIS DAY", "outro": "BUSINESS DESK"}.get(k, str(s.get("kicker") or "NEWS"))
+    lab = {"intro": TR("TODAY"), "markets": TR("MARKETS"), "oils": TR("OILS"), "drivers": TR("MARKETS"), "events": TR("AGENDA"), "otd": TR("ON THIS DAY"), "outro": "BUSINESS DESK"}.get(k, str(s.get("kicker") or TR("NEWS")))
     if k not in ("intro", "outro"): sc.add(header(lab, prog, STORY_N), 0, 196 - 18, -1.0)
     G = spoken_groups(s)
     if k in ("intro", "outro"):
@@ -633,13 +669,16 @@ def build(si):
         im, d = rgba(W, 70); logo(d, (W - 300) // 2, 8, 34); sc.add(im, 0, 210)
         n = plan.get("n", STORY_N)
         if k == "intro":
-            sc.add(headline(plan.get("day", "").split(" ")[0] + ":", f"{n} stories.", 46), 0, 300, 0.25)
+            nst = {"fr": f"{n} sujets.", "ar": f"{n} أخبار."}.get(LANG, f"{n} stories.")
+            sc.add(headline(plan.get("day", "").split(" ")[0].rstrip(",،") + ":", nst, 46), 0, 300, 0.25)
             im, d = rgba(W, 30); mono(d, (W // 2 - tw(plan.get("edition_label", ""), F(14, "Bold", True), 2.4) // 2, 4), plan.get("edition_label", ""), 14, MONO_G, track=2.4); sc.add(im, 0, 370, 0.45)
             for j, t0 in enumerate((plan.get("teasers") or [])[:3]):
                 tim, d = rgba(W, 40); mono(d, (X0, 8), f"0{j + 1}", 14, RED); txt = t0 if F(19, "SemiBold").getlength(t0) < W - X0 - 140 else t0[:52].rsplit(" ", 1)[0] + "…"
-                d.text((X0 + 44, 4), txt, font=F(19, "SemiBold"), fill=WHITE); sc.add(tim, 0, 1060 + j * 44, 0.8 + 0.25 * j)
+                if LANG == "ar": d.text((W - X0 - 44, 4), txt, font=F(19, "SemiBold"), fill=WHITE, anchor="ra")
+                else: d.text((X0 + 44, 4), txt, font=F(19, "SemiBold"), fill=WHITE)
+                sc.add(tim, 0, 1060 + j * 44, 0.8 + 0.25 * j)
         else:
-            sc.add(headline("Back", plan.get("next", "").replace("Back ", "") + ".", 44), 0, 300, 0.2)
+            sc.add(headline("Back", plan.get("next", "").replace("Back ", "") + ".", 44) if LANG == "en" else headline("", plan.get("next", "").rstrip(".") + ".", 44), 0, 300, 0.2)
         return sc
     if k == "story":
         iso = isos[0] if len(isos) == 1 else (isos[3] if "CG" in isos else (isos[0] if isos else ""))
@@ -665,11 +704,12 @@ def build(si):
         sc.col = col; sc.badge = badge(topic(str(s.get("title") or "") + " " + str(s.get("why") or "")), col)
         lead, mid, hi = lead_hi(s, cname)
         if s.get("breaking"):   # red BREAKING NEWS bar above the headline
-            f_ = F(26, "Bold"); lab = "BREAKING NEWS"; w_ = int(tw(lab, F(26, "Bold", True), 3) + 64)
+            f_ = F(26, "Bold"); lab = TR("BREAKING NEWS"); w_ = int(tw(lab, F(26, "Bold", True), 3) + 64)
             im, d = rgba(W, 56); d.rounded_rectangle([40, 4, 40 + w_, 52], radius=10, fill=(226, 35, 42, 255)); d.ellipse([58, 21, 72, 35], fill=WHITE)
-            mono(d, (86, 14), lab, 26, WHITE, track=3); sc.add(im, 0, 176, 0.2)
-        hl = headline(lead, hi, mid=mid); sc.add(hl, 0, 238)
-        y = 238 + hl.height + 14
+            mono(d, (86, 14), lab, 26, WHITE, track=3); sc.add(im, 0, 234, 0.2)
+        hy = 300 if s.get("breaking") else 238
+        hl = headline(lead, hi, mid=mid); sc.add(hl, 0, hy)
+        y = hy + hl.height + 14
         src = re.sub(r"\.(com|org|net|fr|cg)$", "", str(s.get("source") or ""), flags=re.I)
         if s.get("stat"):
             fig = big_figure(s["stat"], (s.get("stat_label") or s.get("kicker") or "") + (" · " + DATE_TAG if DATE_TAG else ""), iso)
@@ -698,7 +738,7 @@ def build(si):
         usd = next((x for x in tl if "XAF" in x["label"]), tl[0] if tl else None)
         if usd: fg = big_figure(fmt(usd["fmt"], usd["value"]), f"{usd['label']} · {chg_txt(usd.get('chg'))} · {DATE_TAG}", "CG"); sc.add(fg, 0, y, 0.2); y += fg.height + 10
         rows = [(x["label"], fmt(x["fmt"], x["value"]), chg_txt(x.get("chg")), x is big) for x in tl[:5]]
-        rc = rows_card("MARKETS · " + DATE_TAG, rows); sc.add(rc, X0 - 10, y, 0.5); y += rc.height + 14
+        rc = rows_card(TR("MARKETS · ") + DATE_TAG, rows); sc.add(rc, X0 - 10, y, 0.5); y += rc.height + 14
         if s.get("chart"): sc.add(spark_card(s["chart"], s.get("chart_label", ""), s.get("chart_last", "")), X0 - 10, y, 0.9)
         sc.pinlab = None
     elif k == "oils":
@@ -706,20 +746,20 @@ def build(si):
         big = max(ol, key=lambda x: abs(x.get("chg") or 0)) if ol else None
         sc.add(headline("Edible oils:", f"{big['label'].split()[0].lower()} {chg_txt(big.get('chg'))}." if big and big.get("chg") is not None else "prices."), 0, 238)
         rows = [(x["label"], f"${x['value']:,.0f}", chg_txt(x.get("chg")), x is big) for x in ol]
-        sc.add(rows_card("USD PER TONNE · " + DATE_TAG, rows), X0 - 10, 340, 0.3)
+        sc.add(rows_card(TR("USD PER TONNE · ") + DATE_TAG, rows), X0 - 10, 340, 0.3)
     elif k == "drivers":
         dr = s.get("drivers") or []
         sc.add(headline("Why:", "the moves."), 0, 238)
         part = dur / max(1, len(dr))
         for j, x in enumerate(dr):
-            sc.add(source_card(x.get("label", ""), DATE_TAG, f"{x.get('name', '')} {x.get('dirw', '')}: {x.get('why', '')}", "SOURCE", "MARKET NEWS"), X0, 340, j * part + 0.2, (j + 1) * part)
+            sc.add(source_card(x.get("label", ""), DATE_TAG, f"{x.get('name', '')} {x.get('dirw', '')}: {x.get('why', '')}", TR("SOURCE"), TR("MARKET NEWS")), X0, 340, j * part + 0.2, (j + 1) * part)
     elif k == "events":
         ev = s.get("events") or []
         sc.add(headline("Coming up:", (ev[0]["text"].split(" ")[0] if False else (f"{len(ev)} dates." if len(ev) != 1 else "1 date."))), 0, 238)
         rows = [(f"{x.get('d', '')} {x.get('m', '')}".strip(), "", "", False) for x in ev]
         im, d = rgba(W - 2 * X0 + 20, 60 + 74 * len(ev))
         d.rounded_rectangle([0, 0, im.width - 1, im.height - 1], radius=6, fill=(13, 13, 14, 238), outline=(62, 62, 66), width=1)
-        mono(d, (18, 17), "AGENDA", 13, WHITE)
+        mono(d, (18, 17), TR("AGENDA"), 13, WHITE)
         for j, x in enumerate(ev[:4]):
             y = 52 + j * 74
             d.rounded_rectangle([18, y, 86, y + 58], radius=5, fill=RED)
@@ -729,9 +769,9 @@ def build(si):
     elif k == "otd":
         sc.map, sc.pin, sc.cam = base_map(*((otd_place(s), "country") if otd_place(s) else ([], "world")), 0.80); sc.pinlab = None; sc.flag = None
         sc.add(headline("On this day:", f"{s.get('year', '')}."), 0, 238)
-        pc = photo_card(s["img"], "ARCHIVE · " + str(s.get("year", ""))) if s.get("img") else None
+        pc = photo_card(s["img"], TR("ARCHIVE · ") + str(s.get("year", ""))) if s.get("img") else None
         if pc: sc.add(pc, X0, 320, 0.2)
-        sc.add(source_card("ON THIS DAY", str(s.get("year", "")), s.get("text", ""), "HISTORY", ""), X0, 320 + (pc.height + 18 if pc else 0), 0.5)
+        sc.add(source_card(TR("ON THIS DAY"), str(s.get("year", "")), s.get("text", ""), TR("HISTORY"), ""), X0, 320 + (pc.height + 18 if pc else 0), 0.5)
     else:
         sc.add(headline(str(s.get("kicker") or "Next").title() + ":", str(s.get("title") or s.get("q") or "")), 0, 238)
         for j, (a, b, text) in enumerate(G):

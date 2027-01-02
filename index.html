@@ -3326,7 +3326,7 @@ html.stv-lock,html.stv-lock body{overflow:hidden}
 .mk-pop b.up{background:color-mix(in srgb,var(--relief) 14%,transparent)}.mk-pop b.dn{background:color-mix(in srgb,var(--pressure) 14%,transparent)}
 .mk-pop-x{all:unset;position:absolute;top:8px;inset-inline-end:8px;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--text);font-size:1.5rem;font-weight:600;line-height:1;cursor:pointer;background:color-mix(in srgb,var(--text) 7%,transparent)}
 .mk-pop-x:hover{background:color-mix(in srgb,var(--text) 8%,transparent);color:var(--text)}
-@media (max-width:699px){.mk-pop{align-items:flex-end;padding:0}.mk-pop-c{width:100%}.mk-pop .mk-sum{border-radius:20px 20px 0 0!important;padding-bottom:calc(16px + env(safe-area-inset-bottom))!important}}
+@media (max-width:0px){.mk-pop{align-items:flex-end;padding:0}.mk-pop-c{width:100%}.mk-pop .mk-sum{border-radius:20px 20px 0 0!important;padding-bottom:calc(16px + env(safe-area-inset-bottom))!important}}
 
 /* Markets item pop-up: solid, clearly visible borders (frame, header, tabs, cards), light and dark */
 .mkv .mkv-p{--sb:color-mix(in srgb,var(--text) 30%,var(--bg))}
@@ -3472,12 +3472,19 @@ html.mfx-lock,html.mfx-lock body{overflow:hidden}
   .brk-k{flex:none;display:inline-flex;align-items:center;gap:6px;padding:3px 8px;border-radius:6px;background:#fff;color:#b3131a;font-size:.68rem;font-weight:900;letter-spacing:.08em}
   .brk-k i{width:7px;height:7px;border-radius:50%;background:#e2232a;animation:brkDot 1.2s ease-in-out infinite}
   @keyframes brkDot{50%{opacity:.25}}
-  .brk-t{flex:1;min-width:0;overflow:hidden;white-space:nowrap;font-size:.84rem;font-weight:700}
-  .brk-t span{display:inline-block;will-change:transform}
-  .brk.scroll .brk-t span{animation:brkRun var(--d,14s) linear infinite}
-  .brk.open .brk-t{white-space:normal}.brk.open .brk-t span{animation:none;transform:none}
-  @keyframes brkRun{0%,12%{transform:translateX(0)}88%,100%{transform:translateX(var(--x,0))}}
-  [dir=rtl] .brk.scroll .brk-t span{animation-name:brkRunR}@keyframes brkRunR{0%,12%{transform:translateX(0)}88%,100%{transform:translateX(calc(-1 * var(--x,0)))}}
+  .brk-t{flex:1;min-width:0;overflow:hidden;white-space:nowrap;font-size:.84rem;font-weight:700;display:flex}
+  .brk-run{flex:none;display:inline-flex;align-items:center;will-change:transform}
+  .brk-run+.brk-run{display:none}
+  .brk.scroll .brk-run+.brk-run{display:inline-flex}
+  .brk.scroll .brk-run{animation:brkLoop var(--brk-d,20s) linear infinite}
+  @keyframes brkLoop{from{transform:translateX(0)}to{transform:translateX(calc(-1 * var(--brk-w,600px)))}}
+  [dir=rtl] .brk.scroll .brk-run{animation-name:brkLoopR}@keyframes brkLoopR{from{transform:translateX(0)}to{transform:translateX(var(--brk-w,600px))}}
+  .brk-sep{margin:0 12px;font-size:.6rem;opacity:.7}
+  .brk-k em{font-style:normal;display:inline-grid;place-items:center;min-width:15px;height:15px;border-radius:8px;background:#b3131a;color:#fff;font-size:.6rem}
+  .brk.open .brk-t{visibility:hidden}
+  .brk-a{display:flex;flex-direction:column;gap:3px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.2)}
+  .brk-a b{font-size:.9rem;line-height:1.35}.brk-a p{margin:0}.brk-p .brk-a a{all:unset;color:#fff;font-weight:800;text-decoration:underline;cursor:pointer}
+  .brk.scroll .brk-t:active .brk-run{animation-play-state:paused}
   .brk-c{flex:none;font-size:1.1rem;line-height:1;transition:transform .2s}.brk.open .brk-c{transform:rotate(180deg)}
   .brk-p{display:none;padding:2px 14px 12px;font-size:.84rem;line-height:1.5}
   .brk.open .brk-p{display:flex;flex-direction:column;gap:8px;animation:ldIn .2s ease both}
@@ -3500,6 +3507,21 @@ html.vpop-lock,html.vpop-lock body{overflow:hidden}
 .vpop video{display:block;width:100%;max-height:calc(100dvh - 150px);aspect-ratio:9/16;object-fit:contain;border-radius:14px;background:#000}
 .vpop-in{color:#e6e8ee;font-size:.84rem;line-height:1.5}.vpop-in b{display:block;margin-bottom:4px;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#9aa3b2}.vpop-in ol{margin:0;padding:0;list-style:none}.vpop-in li{display:flex;gap:8px;padding:5px 0;border-top:1px solid rgba(255,255,255,.08)}.vpop-in li span{color:#f5b82e;font-weight:700}
 @media (min-width:700px){.vpop-c{width:min(100%,560px)}.vpop video{max-height:calc(100dvh - 120px)}}
+
+/* market closed (phone and Fold) */
+.mv-cl,.mk-cl,.mk-cl-l{display:none}
+@media (max-width:1099px){
+  #movers .mv{position:relative}
+  #movers .mv-cl{display:inline-block;position:absolute;top:6px;inset-inline-end:6px;padding:1px 5px;border-radius:5px;background:color-mix(in srgb,var(--text) 12%,transparent);color:var(--muted);font-size:.52rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+  #movers .mv.closed .c{opacity:.55}
+  .mk-cl{display:block;width:fit-content;margin:0 0 3px;padding:1px 7px;border-radius:6px;background:color-mix(in srgb,var(--text) 10%,transparent);color:var(--muted);font-size:.66rem;font-weight:700}
+  .mk-cl-l{display:inline}
+  .mk-sum li:has(.mk-cl-l){color:var(--muted)}
+}
+@media (min-width:1100px){.mk-sum li:has(.mk-cl-l){display:none!important}}
+
+#mv-closed{display:none}
+@media (max-width:1099px){#mv-closed{display:flex;align-items:center;gap:6px;margin:0 2px 6px;font-size:.72rem;color:var(--muted)}#mv-closed::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--muted);opacity:.7;flex:none}}
 </style>
 </head>
 <body>
@@ -4449,8 +4471,13 @@ function renderHero(){
   const ids=["usdxaf","eurusd","brent","gold","sunoil"],ms=ids.map(id=>B.markets.find(m=>m.id===id)).filter(Boolean);
   const big=ms.reduce((a,m)=>Math.abs(m.change_pct||0)>Math.abs(a.change_pct||0)?m:a,ms[0]||{});
   $("#movers").innerHTML=ms.map(m=>{const ch=m.change_pct||0,e=dirEff(ch);
-    return `<div class="mv"><span class="n">${esc({usdxaf:"USD/XAF",eurusd:"EUR/USD",sunoil:lang==="fr"?"Tournesol":lang==="ar"?"دوار الشمس":"Sunflower"}[m.id]||mkName(m))}</span><span class="v">${fmt(m.value,m.dp)}</span><span class="c ${e==="relief"?"up":e==="pressure"?"down":""}">${ch>0?"▲":ch<0?"▼":"•"} ${fmt(Math.abs(ch),2)}%</span></div>`;}).join("");
+    const cz=mkClosed(m);
+    return `<div class="mv${cz?" closed":""}"${cz?` title="${esc(cz.long)}"`:""}><span class="n">${esc({usdxaf:"USD/XAF",eurusd:"EUR/USD",sunoil:lang==="fr"?"Tournesol":lang==="ar"?"دوار الشمس":"Sunflower"}[m.id]||mkName(m))}</span><span class="v">${fmt(m.value,m.dp)}</span><span class="c ${e==="relief"?"up":e==="pressure"?"down":""}">${ch>0?"▲":ch<0?"▼":"•"} ${fmt(Math.abs(ch),2)}%</span></div>`;}).join("");
   $("#movers").querySelectorAll(".v").forEach((v,i)=>{const m=ms[i];if(!m||matchMedia("(prefers-reduced-motion: reduce)").matches)return;const end=m.value,t0=performance.now(),f=now=>{const k=Math.min(1,(now-t0)/900),e=1-Math.pow(1-k,3);v.textContent=fmt(end*(0.985+0.015*e),m.dp);if(k<1)requestAnimationFrame(f);};requestAnimationFrame(f);});
+  /* one quiet line above the key prices when the markets are shut (phone and Fold) */
+  {let ln=$("#mv-closed");const cz=mkClosed(ms.find(m=>m.id==="brent")||ms.find(m=>mkClosed(m)));
+    if(cz){if(!ln){ln=document.createElement("div");ln.id="mv-closed";$("#movers").before(ln);}ln.textContent=cz.long+" — "+(lang==="fr"?"les prix ne bougent pas avant la réouverture.":lang==="ar"?"الأسعار لا تتحرك قبل إعادة الفتح.":"prices won't move until trading reopens.");}
+    else if(ln)ln.remove();}
   try{renderGlance();}catch(e){console.log(e)}
   const unseen=(typeof NX!=="undefined")?B.news.filter(n=>!NX.read[nxId(n)]&&new Date(n.date).getTime()>NX.prev).length:0;
   const st=(typeof nxStreak==="function")?nxStreak():0,today=new Date().toISOString().slice(0,10),nx=(B.agenda||[]).find(a=>a.date>=today);
@@ -4887,7 +4914,10 @@ function mkPulse(rows){const L=(e,f,a)=>lang==="fr"?f:lang==="ar"?a:e;
 async function loadVideo(){
   const el=document.getElementById("vid");if(!el)return;
   let v;try{const r=await fetch("data/video.json?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;v=await r.json();}catch{return;}
-  if(!v||!v.url)return;if(el.dataset.url===v.url+lang)return;el.dataset.url=v.url+lang;
+  if(!v||!v.url)return;
+  /* the video follows the app's language: French and Arabic editions when they exist, else English */
+  if(v.langs&&v.langs[lang]&&v.langs[lang].url)v={...v,url:v.langs[lang].url,stories:v.langs[lang].stories||v.stories};
+  if(el.dataset.url===v.url+lang)return;el.dataset.url=v.url+lang;
   const L=(e,f,a)=>lang==="ar"?a:lang==="fr"?f:e,d=new Date(v.at);
   const ed=/even|soir/i.test(v.edition||"")||d.getHours()>=14?L("Evening edition","Édition du soir","نشرة المساء"):L("Morning edition","Édition du matin","نشرة الصباح");
   el.innerHTML=`<div class="vid-h"><span class="vid-k">▶ ${L("Video report","Reportage vidéo","التقرير المصوّر")}</span><span class="vid-m">${ed} · ${d.toLocaleDateString(loc(),{weekday:"short",day:"numeric",month:"short"})} ${d.toLocaleTimeString(loc(),{hour:"2-digit",minute:"2-digit"})}</span></div>
@@ -5123,7 +5153,7 @@ function tile(m,e){
   const ver=d&&(d.desk||(d.points||[]).some(p=>p.verify&&p.verify.level&&p.verify.level!=="single"))?`<i class="tv" title="${L("Researched and verified","Recherché et vérifié","مبحوث وموثّق")}">✓</i>`:"";
   const K=m.key||m.id;
   return`<button class="mrow mt2${tripped(m)?" tripped":""}${open===K?" isopen":""}${m.static?" static":""}" type="button" data-m="${K}" aria-expanded="${open===K}">
-    <div class="t-hd"><div class="t-id"><div class="nm">${esc(mkName(m))}</div><div class="un">${esc(XV?XV.unit:m.unit)} · ${m.period?esc(m.period):fdate(m.date)}${m.historical?((Date.now()-new Date(m.date))/864e5<75?` · <span class="mon">${m.freq==="weekly"?L("latest weekly","dernier hebdo","آخر رقم أسبوعي"):m.freq==="avg"?L("monthly average","moyenne mensuelle","متوسط شهري"):L("latest monthly","dernier mensuel","آخر رقم شهري")}</span>`:` · <span class="hist">${L("latest public figure","dernier chiffre public","آخر رقم منشور")}</span>`):""}${stale?` <span class="stale">⚠ ${L("may be out of date","peut-être pas à jour","قد لا يكون محدّثًا")}</span>`:""}</div></div>
+    <div class="t-hd"><div class="t-id"><div class="nm">${esc(mkName(m))}</div><div class="un">${mkClosed(m)?`<span class="mk-cl">${esc(mkClosed(m).long)}</span>`:""}${esc(XV?XV.unit:m.unit)} · ${m.period?esc(m.period):fdate(m.date)}${m.historical?((Date.now()-new Date(m.date))/864e5<75?` · <span class="mon">${m.freq==="weekly"?L("latest weekly","dernier hebdo","آخر رقم أسبوعي"):m.freq==="avg"?L("monthly average","moyenne mensuelle","متوسط شهري"):L("latest monthly","dernier mensuel","آخر رقم شهري")}</span>`:` · <span class="hist">${L("latest public figure","dernier chiffre public","آخر رقم منشور")}</span>`):""}${stale?` <span class="stale">⚠ ${L("may be out of date","peut-être pas à jour","قد لا يكون محدّثًا")}</span>`:""}</div></div>
       <div class="t-px"><div class="v">${XV?fmt(XV.v,0):fmt(m.value,m.dp)}</div>${m.static?`<div class="t-ref">${esc(t("ref"))}</div>`:cost}</div></div>
     ${!m.static&&ser.length>1?`<div class="t-sp">${spark(ser,dirEff(ser[ser.length-1][1]-ser[0][1]),320,46).replace('<svg','<svg preserveAspectRatio="none"').replace(/<circle[^>]*\/>/,'').replace(/stroke-width="1.6"/,'stroke-width="1.8" vector-effect="non-scaling-stroke"')}</div>`:""}
     ${m.static?`<div class="t-note">${esc((m.i18n&&m.i18n[lang]&&m.i18n[lang].note)||m.note||"")}</div>`:!(ser.length>1)&&okWhy?`<div class="t-note">${esc(why)}</div>`:""}
@@ -5231,11 +5261,19 @@ function bindWebTable(){
   document.querySelectorAll(".mkw-band [data-m]").forEach(b=>b.onclick=()=>{open=b.dataset.m;window.__mkDir=0;renderMarkets();});
 }
 /* Markets: a short summary of the items he follows, written from our own prices only (nothing from AI) */
+/* Is this market shut today? Weekends and exchange holidays (the price shown is then the last close) */
+function mkClosed(m){if(!m||m.static||m.historical||!m.date)return null;const L=(e,f,a)=>lang==="fr"?f:lang==="ar"?a:e;
+  const now=new Date(),wd=now.getDay(),md=now.toISOString().slice(5,10),hol=md==="01-01"||md==="12-25",age=(now-new Date(m.date+"T23:59:00Z"))/864e5;
+  if(!(wd===0||wd===6||hol||age>1.6))return null;
+  const last=new Date(m.date+"T12:00:00Z").toLocaleDateString(loc(),{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"});
+  const why=hol?L("holiday","jour férié","عطلة"):(wd===0||wd===6)?L("weekend","week-end","عطلة نهاية الأسبوع"):L("no trading","pas de séance","لا تداول");
+  return {why,last,short:L("Closed","Fermé","مغلق"),long:L(`Market closed (${why}) · last close ${last}`,`Marché fermé (${why}) · dernière clôture ${last}`,`السوق مغلق (${why}) · آخر إغلاق ${last}`)};}
 function mkSummary(rows){const L=(e,f,a)=>lang==="fr"?f:lang==="ar"?a:e;const hid=store.get("mk_hide",[]);
   const ids=[...MK_KEY,"eurusd","soyoil"],F=ids.map(id=>rows.find(m=>m.id===id&&!m.static&&!hid.includes(mkKey(m))&&isFinite(m.value))).filter(Boolean);if(F.length<3)return"";
   const nm=m=>m.id==="usdxaf"?"USD/XAF":m.id==="eurusd"?"EUR/USD":m.id==="pet_cn"?L("PET (China)","PET (Chine)","PET (الصين)"):mkName(m).replace(/\s*\(.*\)$/,"");
   const pc=v=>`<b class="${v>=.05?"up":v<=-.05?"dn":"fl"}">${v>0?"+":v<0?"−":""}${fmt(Math.abs(v),1)}%</b>`;
   const out=[],fx=F.find(m=>m.id==="usdxaf");
+  {const cz=mkClosed(F.find(m=>m.id==="brent")||F.find(m=>mkClosed(m)));if(cz)out.push(`<span class="mk-cl-l">${L(`<b>Markets are closed</b> (${cz.why}): prices are the last close of ${cz.last}, so they don't move until trading reopens.`,`<b>Marchés fermés</b> (${cz.why}) : les prix sont ceux de la dernière clôture (${cz.last}) et ne bougeront qu'à la réouverture.`,`<b>الأسواق مغلقة</b> (${cz.why}): الأسعار هي آخر إغلاق (${cz.last}) ولن تتحرك قبل إعادة الفتح.`)}</span>`);}
   if(fx){const m1=fx.hist&&fx.hist.m1;out.push(L(`The dollar is at <b>${fmt(fx.value,1)} XAF</b> (${pc(fx.change_pct||0)} today${isFinite(m1)?`, ${pc(m1)} in a month`:""}): every dollar-priced input costs that much ${(fx.change_pct||0)>=0?"more":"less"} in francs CFA.`,
     `Le dollar est à <b>${fmt(fx.value,1)} XAF</b> (${pc(fx.change_pct||0)} aujourd'hui${isFinite(m1)?`, ${pc(m1)} sur un mois`:""}) : chaque intrant payé en dollars coûte d'autant ${(fx.change_pct||0)>=0?"plus":"moins"} en francs CFA.`,
     `الدولار عند <b>${fmt(fx.value,1)} فرنك</b> (${pc(fx.change_pct||0)} اليوم${isFinite(m1)?`، ${pc(m1)} خلال شهر`:""})، فكل مدخل مسعّر بالدولار يكلّف ${(fx.change_pct||0)>=0?"أكثر":"أقل"} بالفرنك بالنسبة نفسها.`));}
@@ -5266,19 +5304,25 @@ function vidPop(v,el){if(document.querySelector(".vpop"))return;const L=(e,f,a)=
 function brkRender(){const el=$("#brk");if(!el)return;const L=(e,f,a)=>lang==="fr"?f:lang==="ar"?a:e;if(matchMedia("(min-width:1100px)").matches){el.hidden=true;return;}
   const A=/\b(iran\w*|israel\w*|hezbollah|hormuz|tehran|téhéran|persian gulf|golfe persique)\b/i,Bx=/\b(strikes?|struck|attacks?|war|missiles?|retaliat\w*|escalat\w*|bombard\w*|drones?|invasion|troops|frappes?|guerre|attaques?)\b/i;
   const en=h=>(h.t&&h.t.en)||h.title||"",sc=h=>(/\b(united states|u\.s\.|us|american|washington|trump|pentagon|israel\w*|américain\w*|états-unis)\b/i.test(en(h))?3:0)+(/\b(reuters|associated press|ap|afp|bbc|al jazeera|france 24|bloomberg|financial times|rfi)\b/i.test(h.source||"")?2:0)-(/£|heating|pump|consumers?|households?|stocks?/i.test(en(h))?4:0);
-  const c=(B.news||[]).filter(h=>A.test(en(h))&&Bx.test(en(h))&&(Date.now()-new Date(h.date))/36e5<=30).sort((a,b)=>sc(b)-sc(a))[0];
-  if(!c){el.hidden=true;el.innerHTML="";return;}
-  const t=(lang!=="en"&&h_t(c))||en(c),N=c.note&&(c.note[lang]||c.note.en),hap=(c.d&&(c.d[lang]||c.d.en))||c.desc||(N&&N.happened)||"";
+  const sig=t=>new Set(String(t).toLowerCase().match(/[a-zà-ÿ]{4,}/g)||[]),same=(x,y)=>{const a=sig(en(x)),b=sig(en(y));let n=0;for(const w of a)if(b.has(w))n++;return n>=Math.max(3,Math.min(a.size,b.size)*.5);};
+  const all=(B.news||[]).filter(h=>A.test(en(h))&&Bx.test(en(h))&&(Date.now()-new Date(h.date))/36e5<=30).sort((a,b)=>sc(b)-sc(a)||new Date(b.date)-new Date(a.date)),C=[];
+  for(const h of all){if(C.length>=5)break;if(!C.some(x=>same(x,h)))C.push(h);}
+  if(!C.length){el.hidden=true;el.innerHTML="";return;}
+  const tt_=h=>(lang!=="en"&&h_t(h))||en(h),hap_=h=>{const N=h.note&&(h.note[lang]||h.note.en);return (h.d&&(h.d[lang]||h.d.en))||h.desc||(N&&N.happened)||"";};
   const br=(B.markets||[]).find(x=>x.id==="brent"),d=new Date(),wd=d.getDay(),md=d.toISOString().slice(5,10),closed=wd===0||wd===6||["01-01","12-25"].includes(md),hol=md>="12-24"||md<="01-04";
-  const last=br&&isFinite(br.value)?L(`Brent last settled at $${(+br.value).toFixed(1)}`,`Le Brent a clôturé à ${(+br.value).toFixed(1).replace(".",",")} $`,`أغلق برنت عند ${(+br.value).toFixed(1)} دولار`)+(isFinite(br.change_pct)&&Math.abs(br.change_pct)>=.05?` (${br.change_pct>0?"+":"−"}${lang==="fr"?Math.abs(br.change_pct).toFixed(1).replace(".",","):Math.abs(br.change_pct).toFixed(1)}%)`:"")+". ":"";
+  const num=v=>lang==="fr"?String(v).replace(".",","):String(v);
+  const last=br&&isFinite(br.value)?L(`Brent last settled at $${num((+br.value).toFixed(1))}`,`Le Brent a clôturé à ${num((+br.value).toFixed(1))} $`,`أغلق برنت عند ${(+br.value).toFixed(1)} دولار`)+(isFinite(br.change_pct)&&Math.abs(br.change_pct)>=.05?` (${br.change_pct>0?"+":"−"}${num(Math.abs(br.change_pct).toFixed(1))}%)`:"")+". ":"";
   const eff=L("Oil is the first market to watch: tension around Iran and the Gulf usually pushes crude higher. ","Le pétrole est le premier marché à surveiller : les tensions autour de l'Iran et du Golfe poussent généralement le brut à la hausse. ","النفط أول سوق يجب مراقبته: التوتر حول إيران والخليج يرفع الخام عادةً. ")+last
     +(closed?L(`Markets are closed (${hol?"weekend and holidays":"weekend"}); the real reaction comes when trading reopens. `,`Les marchés sont fermés (${hol?"week-end et fêtes":"week-end"}) : la vraie réaction viendra à la réouverture. `,`الأسواق مغلقة (${hol?"عطلة نهاية الأسبوع والأعياد":"عطلة نهاية الأسبوع"})، ورد الفعل الحقيقي عند إعادة الفتح. `):"")
     +L("For Congo, an oil exporter, dearer crude lifts state revenue while fuel and import costs rise.","Pour le Congo, exportateur de pétrole, un brut plus cher accroît les recettes de l'État, mais renchérit carburant et importations.","بالنسبة للكونغو المصدّرة للنفط، ارتفاع الخام يزيد إيرادات الدولة لكنه يرفع كلفة الوقود والواردات.");
-  const open=el.classList.contains("open");
-  el.innerHTML=`<button type="button" class="brk-r" aria-expanded="${open}"><span class="brk-k"><i></i>${L("BREAKING","ALERTE","عاجل")}</span><span class="brk-t"><span>${esc(t)}</span></span><span class="brk-c" aria-hidden="true">⌄</span></button>
-    <div class="brk-p">${hap?`<p>${esc(hap)}</p>`:""}<p class="brk-e"><b>${L("Markets","Marchés","الأسواق")}</b> ${esc(eff)}</p><span class="brk-s">${esc(c.source||"")}${c.date?" · "+esc(ago(c.date)):""}</span>${c.url?`<a href="${esc(c.url)}" target="_blank" rel="noopener">${L("Read the article","Lire l'article","اقرأ المقال")} ↗</a>`:""}</div>`;
+  const open=el.classList.contains("open"),key=C.map(h=>h.url).join("|")+lang;
+  if(el.dataset.k===key&&!el.hidden)return;   /* same stories: leave the ribbon running */
+  el.dataset.k=key;
+  const run=C.map(h=>`<span class="brk-i">${esc(tt_(h))}</span>`).join('<span class="brk-sep" aria-hidden="true">◆</span>');
+  el.innerHTML=`<button type="button" class="brk-r" aria-expanded="${open}"><span class="brk-k"><i></i>${L("BREAKING","ALERTE","عاجل")}</span><span class="brk-t"><span class="brk-run">${run}<span class="brk-sep" aria-hidden="true">◆</span></span><span class="brk-run" aria-hidden="true">${run}<span class="brk-sep">◆</span></span></span><span class="brk-c" aria-hidden="true">⌄</span></button>
+    <div class="brk-p">${C.map(h=>`<div class="brk-a"><b>${esc(tt_(h))}</b>${hap_(h)?`<p>${esc(hap_(h))}</p>`:""}<span class="brk-s">${esc(h.source||"")}${h.date?" · "+esc(ago(h.date)):""}${h.url?` · <a href="${esc(h.url)}" target="_blank" rel="noopener">${L("Read","Lire","اقرأ")} ↗</a>`:""}</span></div>`).join("")}<p class="brk-e"><b>${L("Markets","Marchés","الأسواق")}</b> ${esc(eff)}</p></div>`;
   el.hidden=false;
-  const tt=el.querySelector(".brk-t span");requestAnimationFrame(()=>{const over=tt.scrollWidth-tt.parentElement.clientWidth;el.classList.toggle("scroll",over>8);if(over>8)tt.style.setProperty("--d",Math.max(10,over/28)+"s");tt.style.setProperty("--x",-over+"px");});
+  requestAnimationFrame(()=>{const r=el.querySelector(".brk-run"),w=r.scrollWidth,box=el.querySelector(".brk-t").clientWidth;const mv=C.length>1||w>box-8;el.classList.toggle("scroll",mv);el.style.setProperty("--brk-w",w+"px");el.style.setProperty("--brk-d",Math.max(12,w/45)+"s");});
   el.querySelector(".brk-r").onclick=()=>{const o=!el.classList.contains("open");el.classList.toggle("open",o);el.querySelector(".brk-r").setAttribute("aria-expanded",o);};}
 function h_t(h){return h.t&&h.t[lang];}
 /* phone and Fold: the lead story's picture is a live satellite-map scene of its place (a press photo, when there is one, stays) */

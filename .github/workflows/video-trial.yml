@@ -11,7 +11,7 @@ permissions:
 jobs:
   trial:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -23,12 +23,14 @@ jobs:
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GROQ_MODEL: ${{ vars.GROQ_MODEL }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           PEXELS_KEY: ${{ secrets.PEXELS_KEY }}
         run: |
           npm install --no-save --no-audit --no-fund msedge-tts@2.1.1 >/dev/null 2>&1
           sudo apt-get update -qq >/dev/null; sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-dejavu-core >/dev/null
           pip install -q --break-system-packages pillow numpy opencv-python-headless cairocffi cairosvg >/dev/null 2>&1 || pip install -q pillow numpy opencv-python-headless cairocffi cairosvg >/dev/null 2>&1
           node scripts/video.mjs 2>&1 | tail -25
+          if [ -s /tmp/bd-video/brief.mp4 ]; then for L in fr ar; do timeout 900 node scripts/video_lang.mjs $L 2>&1 | tail -6 || true; done; fi
           git checkout -- data 2>/dev/null || true
       - name: Put the video in the app (only when asked)
         if: ${{ github.event.inputs.publish == 'yes' }}
@@ -38,11 +40,12 @@ jobs:
           [ -s /tmp/bd-video/brief.mp4 ] || exit 0
           # the app plays it from jsDelivr (correct video type, streams on iPhone); the file lives alone on a "media" branch that is replaced each time, so the repository does not grow
           rm -rf /tmp/media && mkdir /tmp/media && cp /tmp/bd-video/brief.mp4 /tmp/media/business-desk.mp4
+          for L in fr ar; do [ -s /tmp/bd-video-$L/brief.mp4 ] && cp /tmp/bd-video-$L/brief.mp4 /tmp/media/business-desk-$L.mp4 || true; done
           cd /tmp/media && git init -q && git checkout -q -b media && git add . && git -c user.name=business-desk-bot -c user.email=bot@users.noreply.github.com commit -qm "Latest video"
           git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" media
           SHA=$(git rev-parse HEAD); cd "$GITHUB_WORKSPACE"
           curl -s -o /dev/null -m 60 "https://cdn.jsdelivr.net/gh/${GITHUB_REPOSITORY}@${SHA}/business-desk.mp4" || true
-          node -e 'const fs=require("fs");const b=JSON.parse(fs.readFileSync("data/brief.json","utf8"));let st=[];try{const P=JSON.parse(fs.readFileSync("/tmp/bd-video/plan.json","utf8"));st=P.segments.filter(x=>x.kind==="story").map(x=>({title:x.title||"",kicker:x.kicker||"",location:x.location||""}))}catch(e){};fs.writeFileSync("data/video.json",JSON.stringify({at:new Date().toISOString(),edition:b.edition||"",stories:st,url:"https://cdn.jsdelivr.net/gh/'"$GITHUB_REPOSITORY"'@'"$SHA"'/business-desk.mp4"},null,1))'
+          BD_CDN="https://cdn.jsdelivr.net/gh/${GITHUB_REPOSITORY}@${SHA}" node scripts/video_json.mjs
           git config user.name "business-desk-bot"; git config user.email "bot@users.noreply.github.com"
           git add data/video.json && git commit -qm "Video in the app" && for i in 1 2 3 4; do git pull -q --rebase --autostash -X theirs && git push -q && break; sleep $((i*5)); done
       - name: Keep the video on the "trial" branch
