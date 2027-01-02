@@ -1,20 +1,20 @@
 {
- "at": "2027-01-02T07:01:47.396Z",
+ "at": "2027-01-02T08:36:13.314Z",
  "ok": false,
  "counts": {
-  "high": 3,
-  "medium": 7,
+  "high": 4,
+  "medium": 8,
   "low": 2
  },
  "issues": [
   {
    "sev": "high",
-   "where": "news:industry",
-   "what": "only 0 stories in the last 48 h",
-   "fix": "widen the section's queries in config.json",
+   "where": "diesel",
+   "what": "explanation describes a fall but the price rose 4.7%",
+   "fix": "drivers rerun / analyst desk",
    "level": "high",
-   "key": "news:industry",
-   "text": "only 0 stories in the last 48 h"
+   "key": "diesel",
+   "text": "explanation describes a fall but the price rose 4.7%"
   },
   {
    "sev": "high",
@@ -27,12 +27,21 @@
   },
   {
    "sev": "high",
+   "where": "text",
+   "what": "2 broken values (undefined/NaN) in visible text",
+   "fix": "find the template that prints them",
+   "level": "high",
+   "key": "text",
+   "text": "2 broken values (undefined/NaN) in visible text"
+  },
+  {
+   "sev": "high",
    "where": "arabic:edition",
-   "what": "4 of 6 edition stories have no Arabic text",
+   "what": "6 of 8 edition stories have no Arabic text",
    "fix": "i18n.mjs translation pass",
    "level": "high",
    "key": "arabic:edition",
-   "text": "4 of 6 edition stories have no Arabic text"
+   "text": "6 of 8 edition stories have no Arabic text"
   },
   {
    "sev": "medium",
@@ -51,6 +60,15 @@
    "level": "medium",
    "key": "pet_eu",
    "text": "price is 10 days old (2026-12-23)"
+  },
+  {
+   "sev": "medium",
+   "where": "news:industry",
+   "what": "only 1 stories in the last 48 h",
+   "fix": "widen the section's queries in config.json",
+   "level": "medium",
+   "key": "news:industry",
+   "text": "only 1 stories in the last 48 h"
   },
   {
    "sev": "medium",
@@ -82,20 +100,20 @@
   {
    "sev": "medium",
    "where": "edition",
-   "what": "ar edition has 2 stories vs 6 in English",
+   "what": "ar edition has 2 stories vs 8 in English",
    "fix": "translation pass",
    "level": "medium",
    "key": "edition",
-   "text": "ar edition has 2 stories vs 6 in English"
+   "text": "ar edition has 2 stories vs 8 in English"
   },
   {
    "sev": "medium",
    "where": "analyst",
-   "what": "analyst desk last wrote 13 h ago",
+   "what": "analyst desk last wrote 15 h ago",
    "fix": "check the scheduled task",
    "level": "medium",
    "key": "analyst",
-   "text": "analyst desk last wrote 13 h ago"
+   "text": "analyst desk last wrote 15 h ago"
   },
   {
    "sev": "low",

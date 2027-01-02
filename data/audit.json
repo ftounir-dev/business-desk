@@ -1,6 +1,132 @@
 {
  "runs": [
   {
+   "at": "2027-01-02T08:32:46.793Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "sunoil",
+     "rule": "correlation explanation rested on an unverified source",
+     "action": "replaced by the computed figures",
+     "text": "Over 90 days it moves largely independently of Palm oil (0.16), largely independently of Soybean oil (-0.1), largely independently of Brent (0.08)."
+    },
+    {
+     "id": "sunoil",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Weaker demand: India's November sunflower oil imports dropped 48.7% to 114,855 t (SEA) as refiners switched to cheaper palm oil, which reached a 15-month high of 965,528 t."
+    },
+    {
+     "id": "soyoil",
+     "rule": "sources are older than the move (over 14 days)",
+     "action": "moved to background",
+     "text": "Growing demand for US soybean oil as an industrial biofuel feedstock absorbed significant domestic crushing volumes."
+    },
+    {
+     "id": "soyoil",
+     "rule": "not verified: only Nasdaq (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "US soybean and bean oil markets registered solid gains into year-end driven by strong commercial export business."
+    },
+    {
+     "id": "soyoil",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Extreme weather risks disrupted global crop growing conditions, underpinning agricultural oilseed benchmark values."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.7% and MEG futures +1.9% in China, adding about 320 RMB to the raw-material cost of a tonne of PET (+4.8%)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent rose $6.01, or 7.1%, to $90.33 and WTI 5.9% to $80.87 on 31 December after Trump's security officials met on next steps in the Iran war, Reuters reported; Iran said it was ready for all-out war."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.7% and MEG futures +1.9% in China, adding about 320 RMB to the raw-material cost of a tonne of PET (+4.8%)."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned for now; US crude stocks rose 828,000 barrels and the dollar held near a 21-month high."
+    },
+    {
+     "id": "wheat",
+     "rule": "correlation explanation rested on an unverified source",
+     "action": "replaced by the computed figures",
+     "text": "Over 90 days it moves closely with Maize / corn (CBOT) (0.68)."
+    },
+    {
+     "id": "wheat",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Plentiful global supply and a strong dollar pushed Chicago wheat toward a 10-month low on 16 December; US export shipments in the week to 24 December were 48% below the prior week, showing weak demand."
+    },
+    {
+     "id": "natgas",
+     "rule": "not verified: only Natural Gas Intelligence (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Storage inventories expanded well beyond seasonal norms, raising expectations for sustained gluts into spring."
+    },
+    {
+     "id": "natgas",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "US LNG exporters face competitiveness challenges if domestic feedgas prices diverge unfavorably from overseas import values."
+    },
+    {
+     "id": "natgas",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Mild US winter weather reduced domestic space heating demand, triggering the largest price drop in nearly a year."
+    },
+    {
+     "id": "diesel",
+     "rule": "not verified: only Newsquawk (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "US heating oil stockpiles drew down by 0.785 million barrels in the latest weekly reporting period."
+    },
+    {
+     "id": "diesel",
+     "rule": "not verified: only Quantum Commodity Intelligence (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Refined product benchmarks rebounded after the US considered fresh military strikes against Iran, elevating Middle East supply risks."
+    },
+    {
+     "id": "diesel",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "US diesel refining margins remain historically resilient even amid talks of truces in the Middle East."
+    },
+    {
+     "id": "diesel",
+     "rule": "no news cause: part of a wider move in a closely linked market",
+     "action": "added",
+     "text": "Part of a wider move: Brent fell 4.7% over a month too; the two move together (correlation 0.71). Main verified driver: After the US midterms, Trump said on 9 November he was highly unlikely to order new strikes on Iran "
+    },
+    {
+     "id": "diesel",
+     "rule": "correlation explanation rested on an unverified source",
+     "action": "replaced by the computed figures",
+     "text": "Over 90 days it moves closely with Brent (0.71), closely with Crude Oil WTI (0.74)."
+    },
+    {
+     "id": "diesel",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Part of a wider move: Brent fell 4.7% over a month too; the two move together (correlation 0.71). Main verified driver: After the US midterms, Trump said on 9 November he was highly unlikely to order new strikes on Iran "
+    }
+   ]
+  },
+  {
    "at": "2027-01-02T07:00:52.744Z",
    "mode": "rules",
    "findings": [
@@ -3501,126 +3627,6 @@
      "rule": "background not verified",
      "action": "removed",
      "text": "Market focus remains heavily tied to Bank of England policy shifts, dictating sterling's medium-term yield appeal against the dollar and euro."
-    }
-   ]
-  },
-  {
-   "at": "2026-12-30T15:27:04.479Z",
-   "mode": "rules",
-   "findings": [
-    {
-     "id": "soyoil",
-     "rule": "not verified: only УкрАгроКонсалт (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Cheaper crude oil limits gains for vegetable oil prices."
-    },
-    {
-     "id": "soyoil",
-     "rule": "no sourced cause explains the fall",
-     "action": "flagged",
-     "text": "Down 14% over 3 months, from ~1,496 to 1,286 USD/t"
-    },
-    {
-     "id": "soyoil",
-     "rule": "correlation explanation rested on an unverified source",
-     "action": "replaced by the computed figures",
-     "text": "Over 90 days it moves partly with Palm oil (0.31), largely independently of Sunflower oil (-0.11), partly with Brent (0.38)."
-    },
-    {
-     "id": "soyoil",
-     "rule": "summary replaced: no reliable cause for the move",
-     "action": "updated",
-     "text": "Down 14% over 3 months, from ~1,496 to 1,286 USD/t"
-    },
-    {
-     "id": "pet_cn",
-     "rule": "feedstock cost change measured from PTA and MEG futures",
-     "action": "added as price data",
-     "text": "Feedstock costs fell over the week: PTA futures -1.3% and MEG futures -1.6% in China, taking about 92 RMB to the raw-material cost of a tonne of PET (-1.4%)."
-    },
-    {
-     "id": "pet_cn",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned and US crude stocks rose; Zhengzhou February PET then fell 1.77% to 7,750 yuan/t on 24 December."
-    },
-    {
-     "id": "pet_fea",
-     "rule": "feedstock cost change measured from PTA and MEG futures",
-     "action": "added as price data",
-     "text": "Feedstock costs fell over the week: PTA futures -1.3% and MEG futures -1.6% in China, taking about 92 RMB to the raw-material cost of a tonne of PET (-1.4%)."
-    },
-    {
-     "id": "pet_fea",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned for now; US crude stocks rose 828,000 barrels and the dollar held near a 21-month high."
-    },
-    {
-     "id": "wheat",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Supply outlooks and shifting trade policies remain key trends for 2027, requiring buyers to monitor logistics and geopolitical frictions closely."
-    },
-    {
-     "id": "ojuice",
-     "rule": "sources are older than the move (over 7 days)",
-     "action": "moved to background",
-     "text": "Fundecitrus also raised expected fruit losses to 36.5% as greening, leprosis and canker spread, and its forecast is still almost 9% below last season's 292.94 million boxes."
-    },
-    {
-     "id": "ojuice",
-     "rule": "sources are older than the move (over 7 days)",
-     "action": "moved to background",
-     "text": "USDA's first 2026/27 forecast put Florida's orange crop at 10 million boxes, down 23% from last season's roughly 13 million, after freezes in the 2025 winter."
-    },
-    {
-     "id": "ojuice",
-     "rule": "sources are older than the move (over 7 days)",
-     "action": "moved to background",
-     "text": "On 10 December Fundecitrus raised Brazil's 2026/27 orange forecast to 267.45 million boxes, up 1.6% from September and 4.8% from May, because rain far above average (142% above in September) made fruit heavier."
-    },
-    {
-     "id": "ojuice",
-     "rule": "no cause confirmed by reliable sources",
-     "action": "flagged",
-     "text": "Down 3.3% on the day, after a 4.3% jump on 29 December"
-    },
-    {
-     "id": "ojuice",
-     "rule": "summary replaced: no reliable cause for the move",
-     "action": "updated",
-     "text": "Down 3.3% on the day, after a 4.3% jump on 29 December"
-    },
-    {
-     "id": "diesel",
-     "rule": "not verified: only Quantum Commodity Intelligence (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "WTI crude prices fell despite geopolitical supply disruptions."
-    },
-    {
-     "id": "diesel",
-     "rule": "not verified: only Quantum Commodity Intelligence (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Dated Brent prices fell and low-sulfur gasoil crack spreads slid to a six-month low."
-    },
-    {
-     "id": "diesel",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Diesel prices rose significantly over the course of 2026, driven by tight distillate markets and managed reserves like the Northeast Home Heating Oil Reserve."
-    },
-    {
-     "id": "diesel",
-     "rule": "no news cause: part of a wider move in a closely linked market",
-     "action": "added",
-     "text": "Part of a wider move: Brent fell 11.1% over a month too; the two move together (correlation 0.7). Main verified driver: API data showed US crude stocks up 8.5 million barrels in the week to 25 December, versus a forecast"
-    },
-    {
-     "id": "diesel",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Part of a wider move: Brent fell 11.1% over a month too; the two move together (correlation 0.7). Main verified driver: API data showed US crude stocks up 8.5 million barrels in the week to 25 December, versus a forecast"
     }
    ]
   }
