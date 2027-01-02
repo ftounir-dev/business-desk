@@ -1,10 +1,10 @@
 {
- "at": "2027-01-02T18:13:28.309Z",
+ "at": "2027-01-02T18:42:28.654Z",
  "ok": false,
  "counts": {
-  "high": 4,
-  "medium": 7,
-  "low": 2
+  "high": 3,
+  "medium": 8,
+  "low": 3
  },
  "issues": [
   {
@@ -27,15 +27,6 @@
   },
   {
    "sev": "high",
-   "where": "text",
-   "what": "3 broken values (undefined/NaN) in visible text",
-   "fix": "find the template that prints them",
-   "level": "high",
-   "key": "text",
-   "text": "3 broken values (undefined/NaN) in visible text"
-  },
-  {
-   "sev": "high",
    "where": "arabic:edition",
    "what": "4 of 5 edition stories have no Arabic text",
    "fix": "i18n.mjs translation pass",
@@ -47,7 +38,7 @@
    "sev": "medium",
    "where": "pet_fea",
    "what": "price is 11 days old (2026-12-23)",
-   "fix": "source failed; last value carried",
+   "fix": "check the source",
    "level": "medium",
    "key": "pet_fea",
    "text": "price is 11 days old (2026-12-23)"
@@ -56,7 +47,7 @@
    "sev": "medium",
    "where": "pet_eu",
    "what": "price is 11 days old (2026-12-23)",
-   "fix": "source failed; last value carried",
+   "fix": "check the source",
    "level": "medium",
    "key": "pet_eu",
    "text": "price is 11 days old (2026-12-23)"
@@ -100,11 +91,20 @@
   {
    "sev": "medium",
    "where": "edition",
-   "what": "ar edition has 1 stories vs 5 in English",
+   "what": "ar edition has 3 stories vs 5 in English",
    "fix": "translation pass",
    "level": "medium",
    "key": "edition",
-   "text": "ar edition has 1 stories vs 5 in English"
+   "text": "ar edition has 3 stories vs 5 in English"
+  },
+  {
+   "sev": "medium",
+   "where": "arabic:takeaway",
+   "what": "the day's takeaway has no Arabic text",
+   "fix": "i18n.mjs",
+   "level": "medium",
+   "key": "arabic:takeaway",
+   "text": "the day's takeaway has no Arabic text"
   },
   {
    "sev": "low",
@@ -123,6 +123,15 @@
    "level": "low",
    "key": "meg_cn",
    "text": "no 1-month history yet"
+  },
+  {
+   "sev": "low",
+   "where": "arabic:otd",
+   "what": "4 'On this day' entries have no Arabic text",
+   "fix": "i18n.mjs",
+   "level": "low",
+   "key": "arabic:otd",
+   "text": "4 'On this day' entries have no Arabic text"
   }
  ]
 }

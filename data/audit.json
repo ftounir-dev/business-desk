@@ -1,6 +1,36 @@
 {
  "runs": [
   {
+   "at": "2027-01-02T18:36:02.421Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "pet_cn",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.9% and MEG futures +2.1% in China, adding about 333 RMB to the raw-material cost of a tonne of PET (+5.0%)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent rose $6.01, or 7.1%, to $90.33 and WTI 5.9% to $80.87 on 31 December after Trump's security officials met on next steps in the Iran war, Reuters reported; Iran said it was ready for all-out war."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.9% and MEG futures +2.1% in China, adding about 333 RMB to the raw-material cost of a tonne of PET (+5.0%)."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned for now; US crude stocks rose 828,000 barrels and the dollar held near a 21-month high."
+    }
+   ]
+  },
+  {
    "at": "2027-01-02T18:13:14.715Z",
    "mode": "rules",
    "findings": [
@@ -3951,66 +3981,6 @@
      "rule": "summary rewritten from the audited main cause",
      "action": "updated",
      "text": "Forecasts turned warmer: LSEG's two-week heating-degree-day forecast fell from 396 to 347 on 28 December and to 342 on 29 December, and the US weather service sees well-above-normal temperatures through mid-January."
-    }
-   ]
-  },
-  {
-   "at": "2026-12-31T13:55:14.345Z",
-   "mode": "rules",
-   "findings": [
-    {
-     "id": "pet_cn",
-     "rule": "feedstock cost change measured from PTA and MEG futures",
-     "action": "added as price data",
-     "text": "Feedstock costs rose over the week: PTA futures +5.5% and MEG futures +3.6% in China, adding about 338 RMB to the raw-material cost of a tonne of PET (+5.0%)."
-    },
-    {
-     "id": "pet_cn",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Brent rose 3.7% to $87.43 and WTI 3.8% on 31 December after The New York Times reported Trump is weighing fresh strikes on Iran; Houthi strikes on Saudi Arabia and Hormuz disruption added to the premium."
-    },
-    {
-     "id": "pet_fea",
-     "rule": "feedstock cost change measured from PTA and MEG futures",
-     "action": "added as price data",
-     "text": "Feedstock costs rose over the week: PTA futures +5.5% and MEG futures +3.6% in China, adding about 338 RMB to the raw-material cost of a tonne of PET (+5.0%)."
-    },
-    {
-     "id": "pet_fea",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned for now; US crude stocks rose 828,000 barrels and the dollar held near a 21-month high."
-    },
-    {
-     "id": "wheat",
-     "rule": "correlation explanation rested on an unverified source",
-     "action": "replaced by the computed figures",
-     "text": "Over 90 days it moves closely with Maize / corn (CBOT) (0.68)."
-    },
-    {
-     "id": "wheat",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Plentiful global supply and a strong dollar pushed Chicago wheat toward a 10-month low on 16 December; US export shipments in the week to 24 December were 48% below the prior week, showing weak demand."
-    },
-    {
-     "id": "ojuice",
-     "rule": "not verified: only Howl.Link (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Futures under pressure amid overall soft commodity market sentiment."
-    },
-    {
-     "id": "ojuice",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Market observers continue to evaluate supply and demand fundamentals for soft commodities heading into 2027, monitoring crop health and processor margins."
-    },
-    {
-     "id": "ojuice",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A normal fluctuation: -4.5% is inside this market's usual range of about ±18.6% over this period, so no specific event is needed to explain it."
     }
    ]
   }
