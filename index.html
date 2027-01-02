@@ -4487,7 +4487,7 @@ function renderHero(){
   $("#movers").querySelectorAll(".v").forEach((v,i)=>{const m=ms[i];if(!m||matchMedia("(prefers-reduced-motion: reduce)").matches)return;const end=m.value,t0=performance.now(),f=now=>{const k=Math.min(1,(now-t0)/900),e=1-Math.pow(1-k,3);v.textContent=fmt(end*(0.985+0.015*e),m.dp);if(k<1)requestAnimationFrame(f);};requestAnimationFrame(f);});
   /* one quiet line above the key prices when the markets are shut (phone and Fold) */
   {let ln=$("#mv-closed");const cz=mkClosed(ms.find(m=>m.id==="brent")||ms.find(m=>mkClosed(m)));
-    if(cz){if(!ln){ln=document.createElement("div");ln.id="mv-closed";$("#movers").before(ln);}ln.textContent=lang==="fr"?`Marchés fermés (${cz.why}) · prix du ${cz.last}`:lang==="ar"?`الأسواق مغلقة (${cz.why}) · أسعار ${cz.last}`:`Markets closed (${cz.why}) · prices as of ${cz.last}`;}
+    if(cz){if(!ln){ln=document.createElement("div");ln.id="mv-closed";$("#movers").before(ln);}ln.textContent=lang==="fr"?"Marchés fermés":lang==="ar"?"الأسواق مغلقة":"Markets closed";}
     else if(ln)ln.remove();}
   try{renderGlance();}catch(e){console.log(e)}
   const unseen=(typeof NX!=="undefined")?B.news.filter(n=>!NX.read[nxId(n)]&&new Date(n.date).getTime()>NX.prev).length:0;
@@ -5278,13 +5278,13 @@ function mkClosed(m){if(!m||m.static||m.historical||!m.date)return null;const L=
   if(!(wd===0||wd===6||hol||age>1.6))return null;
   const last=new Date(m.date+"T12:00:00Z").toLocaleDateString(loc(),{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"});
   const why=hol?L("holiday","jour férié","عطلة"):(wd===0||wd===6)?L("weekend","week-end","عطلة نهاية الأسبوع"):L("no trading","pas de séance","لا تداول");
-  return {why,last,short:L("Closed","Fermé","مغلق"),long:L(`Closed (${why}) · ${last}`,`Fermé (${why}) · ${last}`,`مغلق (${why}) · ${last}`)};}
+  return {why,last,short:L("Closed","Fermé","مغلق"),long:L("Closed","Fermé","مغلق")};}
 function mkSummary(rows){const L=(e,f,a)=>lang==="fr"?f:lang==="ar"?a:e;const hid=store.get("mk_hide",[]);
   const ids=[...MK_KEY,"eurusd","soyoil"],F=ids.map(id=>rows.find(m=>m.id===id&&!m.static&&!hid.includes(mkKey(m))&&isFinite(m.value))).filter(Boolean);if(F.length<3)return"";
   const nm=m=>m.id==="usdxaf"?"USD/XAF":m.id==="eurusd"?"EUR/USD":m.id==="pet_cn"?L("PET (China)","PET (Chine)","PET (الصين)"):mkName(m).replace(/\s*\(.*\)$/,"");
   const pc=v=>`<b class="${v>=.05?"up":v<=-.05?"dn":"fl"}">${v>0?"+":v<0?"−":""}${fmt(Math.abs(v),1)}%</b>`;
   const out=[],fx=F.find(m=>m.id==="usdxaf");
-  {const cz=mkClosed(F.find(m=>m.id==="brent")||F.find(m=>mkClosed(m)));if(cz)out.push(`<span class="mk-cl-l">${L(`<b>Markets closed</b> (${cz.why}) · prices as of ${cz.last}`,`<b>Marchés fermés</b> (${cz.why}) · prix du ${cz.last}`,`<b>الأسواق مغلقة</b> (${cz.why}) · أسعار ${cz.last}`)}</span>`);}
+  {const cz=mkClosed(F.find(m=>m.id==="brent")||F.find(m=>mkClosed(m)));if(cz)out.push(`<span class="mk-cl-l">${L("<b>Markets closed</b>","<b>Marchés fermés</b>","<b>الأسواق مغلقة</b>")}</span>`);}
   if(fx){const m1=fx.hist&&fx.hist.m1;out.push(L(`The dollar is at <b>${fmt(fx.value,1)} XAF</b> (${pc(fx.change_pct||0)} today${isFinite(m1)?`, ${pc(m1)} in a month`:""}): every dollar-priced input costs that much ${(fx.change_pct||0)>=0?"more":"less"} in francs CFA.`,
     `Le dollar est à <b>${fmt(fx.value,1)} XAF</b> (${pc(fx.change_pct||0)} aujourd'hui${isFinite(m1)?`, ${pc(m1)} sur un mois`:""}) : chaque intrant payé en dollars coûte d'autant ${(fx.change_pct||0)>=0?"plus":"moins"} en francs CFA.`,
     `الدولار عند <b>${fmt(fx.value,1)} فرنك</b> (${pc(fx.change_pct||0)} اليوم${isFinite(m1)?`، ${pc(m1)} خلال شهر`:""})، فكل مدخل مسعّر بالدولار يكلّف ${(fx.change_pct||0)>=0?"أكثر":"أقل"} بالفرنك بالنسبة نفسها.`));}

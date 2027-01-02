@@ -38,9 +38,10 @@ if (Array.isArray(P.ticker)) P.ticker.forEach((_, i) => { if (typeof P.ticker[i]
 const texts = slots.map(([o, k]) => String(o[k]));
 
 // ---- 2. translate (one batch; the best model available) ----
+const SPOKEN = LG === "ar" ? "Lebanese Arabic (اللهجة اللبنانية) as a relaxed, fluent Beirut news presenter would say it on air — natural colloquial phrasing (مثلاً: هيدا، هلّق، عم، رح، منيح، كتير، بس), short flowing sentences, no stiff formal MSA; written in Arabic script; numbers as Western digits; 'برنت', 'الدولار', 'الفرنك الأفريقي'" : null;
 const STYLE = LG === "fr" ? "natural French as spoken on France 24 or RFI; use 'francs CFA', 'le Brent', 'le baril', 'pour cent'; keep it concise"
   : "Modern Standard Arabic as read on a Lebanese news channel (LBCI, Al Jadeed): clear, formal but warm; write numbers as Western digits; 'الفرنك الأفريقي' for CFA franc, 'برنت' for Brent";
-const prompt = (arr) => `You translate a business news video (spoken script and on-screen labels) from English to ${NAME}. Style: ${STYLE}.
+const prompt = (arr, spoken) => `You translate ${spoken ? "the spoken voice-over of a business news video" : "a business news video (headlines and on-screen labels)"} from English to ${NAME}. Style: ${spoken && SPOKEN ? SPOKEN : STYLE}.
 Rules: keep every number, percentage, currency and proper name exactly; translate the meaning, not word by word; keep labels short, and keep a label in CAPITALS if it is in capitals (for Arabic, just short); never add or drop facts; "Business Desk" stays "Business Desk".
 Return ONLY JSON: an array of ${arr.length} strings, in the same order.
 INPUT: ${JSON.stringify(arr)}`;
@@ -62,7 +63,8 @@ if (process.env.ANTHROPIC_API_KEY) tries.push(["anthropic", anthropic]);
 if (process.env.GROQ_API_KEY) for (const m of [process.env.GROQ_MODEL || "openai/gpt-oss-120b", "openai/gpt-oss-20b"]) tries.push([m, ask => call("https://api.groq.com/openai/v1/chat/completions", process.env.GROQ_API_KEY, m, ask, { reasoning_effort: "low" })]);
 if (process.env.GEMINI_API_KEY) for (const m of ["gemini-flash-latest", "gemini-flash-lite-latest"]) tries.push([m, ask => call("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", process.env.GEMINI_API_KEY, m, ask, { reasoning_effort: "low" })]);
 // small batches (free tiers cap tokens per minute); each batch tries the models in order
-const chunks = []; { let cur = [], len = 0; texts.forEach((t, i) => { if (cur.length && (len + t.length > 1600 || cur.length >= 18)) { chunks.push(cur); cur = []; len = 0; } cur.push(i); len += t.length; }); if (cur.length) chunks.push(cur); }
+const isSay = i => slots[i][1] === "say";
+const chunks = []; for (const kind of [true, false]) { let cur = [], len = 0; texts.forEach((t, i) => { if (isSay(i) !== kind) return; if (cur.length && (len + t.length > 1600 || cur.length >= 18)) { chunks.push(cur); cur = []; len = 0; } cur.push(i); len += t.length; }); if (cur.length) chunks.push(cur); }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let out = new Array(texts.length).fill(null), dead = new Set();
 for (const [ci, idx] of chunks.entries()) {
@@ -70,7 +72,7 @@ for (const [ci, idx] of chunks.entries()) {
   for (const [name, fn] of tries) {
     if (dead.has(name)) continue;
     for (let attempt = 0; attempt < 2 && !done; attempt++) {
-      try { const t = await fn(prompt(arr)); const j = JSON.parse(t.slice(t.indexOf("["), t.lastIndexOf("]") + 1));
+      try { const t = await fn(prompt(arr, isSay(idx[0]))); const j = JSON.parse(t.slice(t.indexOf("["), t.lastIndexOf("]") + 1));
         if (Array.isArray(j) && j.length === arr.length && j.every(x => typeof x === "string" && x.trim())) { idx.forEach((i, k) => { out[i] = j[k]; }); done = true; break; }
         console.log(`video_lang ${LG} ${name}: batch ${ci + 1} gave ${Array.isArray(j) ? j.length : "no"} of ${arr.length}`);
       } catch (e) { const m = String(e.message); console.log(`video_lang ${LG} ${name}: ${m.slice(0, 140)}`);
@@ -102,11 +104,11 @@ P.day_short = now.toLocaleDateString(loc, { weekday: "short", day: "numeric", mo
 const FAKE = process.env.BD_FAKE_TTS;
 const { MsEdgeTTS, OUTPUT_FORMAT } = FAKE ? {} : await import("msedge-tts");
 const V = LG === "fr" ? { anchor: "fr-FR-HenriNeural", rep: ["fr-FR-DeniseNeural", "fr-FR-RemyMultilingualNeural"], back: "fr-FR-HenriNeural" }
-  : { anchor: "ar-LB-RamiNeural", rep: ["ar-LB-LaylaNeural", "ar-LB-RamiNeural"], back: "ar-SA-HamedNeural" };
+  : { anchor: "ar-LB-LaylaNeural", rep: ["ar-LB-LaylaNeural", "ar-LB-RamiNeural"], back: "ar-LB-RamiNeural" };
 function VOICE(s) {
-  if (s.kind === "story") return { voice: V.rep[s.i % 2], rate: LG === "ar" ? "+2%" : "+5%", pitch: "+0Hz" };
-  if (s.kind === "markets" || s.kind === "drivers" || s.kind === "oils") return { voice: V.anchor, rate: LG === "ar" ? "+6%" : "+10%", pitch: "+0Hz" };
-  return { voice: V.anchor, rate: LG === "ar" ? "+2%" : "+5%", pitch: "+0Hz" };
+  if (s.kind === "story") return { voice: V.rep[s.i % 2], rate: LG === "ar" ? "-4%" : "+5%", pitch: LG === "ar" ? "+1Hz" : "+0Hz" };
+  if (s.kind === "markets" || s.kind === "drivers" || s.kind === "oils") return { voice: V.anchor, rate: LG === "ar" ? "+0%" : "+10%", pitch: "+0Hz" };
+  return { voice: V.anchor, rate: LG === "ar" ? "-3%" : "+5%", pitch: "+0Hz" };
 }
 async function speak1(text, file, vo) {
   if (FAKE) { ff(["-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", String((text.split(/\s+/).length / 2.6).toFixed(2)), "-c:a", "libmp3lame", file]); return []; }
