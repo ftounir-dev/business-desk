@@ -3333,6 +3333,43 @@ html.stv-lock,html.stv-lock body{overflow:hidden}
 .mkv .mkv-p *:not(svg):not(svg *){border-color:var(--sb)!important}
 @media (min-width:700px){.mkv .mkv-p{border:2px solid var(--sb)!important;border-inline-end:0!important}}
 @media (max-width:699px){.mkv .mkv-p{border-top:2px solid var(--sb)!important}}
+
+/* ===== Today on the map: card, full-screen player, story covers ===== */
+.mfx-card{all:unset;box-sizing:border-box;position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:96px;margin:0 0 16px;padding:16px 18px;border-radius:18px;overflow:hidden;cursor:pointer;color:#fff;border:1px solid rgba(255,255,255,.14);-webkit-tap-highlight-color:transparent;isolation:isolate}
+.mfx-card-bg{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(4,10,22,.88) 0%,rgba(4,10,22,.55) 55%,rgba(4,10,22,.15) 100%),url(assets/world-merc.jpg) 58% 46%/230% auto no-repeat;animation:mfxPan 40s linear infinite alternate}
+@keyframes mfxPan{to{background-position:0 0,48% 50%}}
+.mfx-card:active{transform:scale(.985)}.mfx-card:focus-visible{outline:2px solid var(--accent,#d9a441);outline-offset:2px}
+.mfx-card-pl{flex:none;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#d9a441;color:#15120a;box-shadow:0 0 0 6px rgba(217,164,65,.22)}
+[dir=rtl] .mfx-card-pl svg{transform:scaleX(-1)}
+.mfx-card-tx{display:flex;flex-direction:column;gap:4px;min-width:0}.mfx-card-tx b{font-family:var(--display);font-size:1.15rem;font-weight:700;letter-spacing:-.01em}.mfx-card-tx span{font-size:.8rem;opacity:.85;line-height:1.35}
+@media (min-width:1100px){#v-today #sixty .wl-mfx{margin:0 0 18px;min-height:88px}#v-today #sixty .wl-mfx .mfx-card-bg{background-size:auto,140% auto}}
+html.mfx-lock,html.mfx-lock body{overflow:hidden}
+.mfx{position:fixed;inset:0;z-index:2000;background:#030a16;color:#fff;opacity:0;transition:opacity .22s;font-family:Inter,system-ui,sans-serif}
+.mfx.on{opacity:1}
+.mfx-c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.mfx-top{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 10px) 14px 24px;background:linear-gradient(rgba(2,6,14,.75),rgba(2,6,14,0));pointer-events:none}
+.mfx-seg{display:flex;gap:4px}.mfx-seg i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.28);overflow:hidden}.mfx-seg i b{display:block;height:100%;width:0;background:#fff}.mfx-seg i.d b{width:100%}
+.mfx-bar{display:flex;align-items:center;gap:10px;margin-top:10px;pointer-events:auto}
+.mfx-lab{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}.mfx-lab i{width:10px;height:10px;border-radius:50%}
+.mfx-sp{flex:1}
+.mfx-b{all:unset;box-sizing:border-box;width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:rgba(10,18,32,.6);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:1.1rem;font-weight:700;cursor:pointer;backdrop-filter:blur(6px)}
+.mfx-b:hover{background:rgba(30,40,60,.75)}.mfx-b:focus-visible{outline:2px solid #d9a441;outline-offset:2px}
+.mfx-x{width:48px;height:48px;font-size:1.35rem}
+.mfx-head{position:absolute;left:14px;right:14px;top:calc(env(safe-area-inset-top) + 76px);display:flex;opacity:0;transform:translateY(-6px);transition:.3s;pointer-events:none}
+.mfx-head.on{opacity:1;transform:none}
+.mfx-head b{max-width:640px;padding:9px 13px;border-radius:12px;background:rgba(6,12,24,.72);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:.95rem;font-weight:700;line-height:1.35;backdrop-filter:blur(6px);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.mfx-sub{position:absolute;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 96px);display:flex;justify-content:center;pointer-events:none;min-height:60px;align-items:flex-end}
+.mfx-sub span{max-width:640px;padding:10px 16px;border-radius:12px;background:rgba(0,0,0,.78);font-size:1.12rem;font-weight:600;line-height:1.45;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.mfx-nav{position:absolute;left:0;right:0;bottom:0;padding:12px 16px calc(env(safe-area-inset-bottom) + 18px);display:flex;align-items:center;justify-content:center;gap:12px;background:linear-gradient(rgba(2,6,14,0),rgba(2,6,14,.7))}
+.mfx-read{all:unset;box-sizing:border-box;height:44px;padding:0 18px;border-radius:22px;background:#d9a441;color:#15120a;font-weight:800;font-size:.9rem;cursor:pointer}
+.mfx-read[hidden]{display:none}
+[dir=rtl] .mfx-prev,[dir=rtl] .mfx-next{transform:scaleX(-1)}
+@media (min-width:700px){.mfx-sub{bottom:84px}.mfx-sub span{font-size:1.2rem}}
+/* story covers */
+#stv .stv-ph.mapfx{position:relative;background:#030a16;overflow:hidden}
+#stv .stv-mfx{position:absolute;inset:0}#stv .stv-mfx canvas{width:100%;height:100%;display:block}
+#stv .stv-inset{position:absolute;inset-inline-end:12px;bottom:12px;width:34%;max-width:170px;aspect-ratio:4/3;border-radius:12px;overflow:hidden;border:2px solid rgba(255,255,255,.9);box-shadow:0 8px 24px rgba(0,0,0,.45);z-index:2}
+#stv .stv-inset img{width:100%;height:100%;object-fit:cover;display:block}
 </style>
 </head>
 <body>
@@ -3636,6 +3673,10 @@ function storyOpen(si,ii){const S=window.__ST||[];if(!S[si])return;const L=(e,f,
       <div class="stv-top"><span class="stv-g"><span class="stv-e">${stIco(g.id,g.e)}</span><span class="stv-gl">${esc(g.lb)}</span><span class="stv-pos" aria-label="${L(`Story ${ii+1} of ${g.it.length}`,`Article ${ii+1} sur ${g.it.length}`,`الخبر ${ii+1} من ${g.it.length}`)}">${ii+1} / ${g.it.length}</span></span><button type="button" class="stv-x" aria-label="${L("Close","Fermer","إغلاق")}">✕</button></div>
       <button type="button" class="stv-p" aria-label="${L("Previous","Précédent","السابق")}"></button><button type="button" class="stv-n" aria-label="${L("Next","Suivant","التالي")}"></button>`;
     v.querySelector(".stv-x").onclick=e=>{e.stopPropagation();close();};
+    /* the cover becomes a short animated satellite-map scene of the story's place; a trusted press photo stays as an inset */
+    {const phEl=v.querySelector(".stv-ph");if(window.MapFX&&phEl){const im=phEl.querySelector(".photo img, img");const ph2=phEl.classList.contains("photo")&&im?im.getAttribute("src"):"";
+      const big=phEl.querySelector(".stv-big");phEl.className="stv-ph mapfx";phEl.innerHTML=`<div class="stv-mfx"></div>${ph2?`<span class="stv-inset"><img src="${esc(ph2)}" alt="" decoding="async" onerror="this.parentElement.remove()"></span>`:""}`;
+      MapFX.cover(phEl.querySelector(".stv-mfx"),{t:x.t,sum:x.sum,note:x.note,c:x.c,url:x.url,en:(()=>{const h=(B.news||[]).find(z=>z.url===x.url);return h?((h.t&&h.t.en)||h.title):"";})()},lang==="fr"?"fr":"en",g.lb);}}
     const rtl=document.documentElement.dir==="rtl";
     v.querySelector(".stv-n").onclick=()=>rtl?back():next();v.querySelector(".stv-p").onclick=()=>rtl?next():back();
     if(x.url){const SS=store.get("stseen",{});SS[x.url]=Date.now();const ks=Object.keys(SS);if(ks.length>500)ks.sort((a,b)=>SS[a]-SS[b]).slice(0,ks.length-500).forEach(k=>delete SS[k]);store.set("stseen",SS);}
@@ -3662,7 +3703,7 @@ function storyOpen(si,ii){const S=window.__ST||[];if(!S[si])return;const L=(e,f,
 function webLines(S){const L=(e,f,a)=>lang==="fr"?f:lang==="ar"?a:e;
   const ago=d=>{if(!d)return"";const m=Math.round((Date.now()-new Date(d))/6e4);return m<60?L(`${Math.max(1,m)} min`,`${Math.max(1,m)} min`,`${Math.max(1,m)} د`):m<1440?L(`${Math.round(m/60)} h`,`${Math.round(m/60)} h`,`${Math.round(m/60)} س`):L(`${Math.round(m/1440)} d`,`${Math.round(m/1440)} j`,`${Math.round(m/1440)} ي`);};
   if(!S.length)return `<p class="wl-empty">${L("No news right now.","Pas d'actualité pour le moment.","لا أخبار الآن.")}</p>`;
-  return `<div class="wl">${S.map(g=>`<section class="wl-s" style="--cc:${g.cc}"><h3 class="wl-sh"><span class="wl-ic">${stIco(g.id,g.e)}</span>${esc(g.lb)}</h3><ol class="wl-l">${g.it.map(x=>`<li><a class="wl-a" href="${esc(x.url||"#")}" target="_blank" rel="noopener"${x.note&&x.note.why?` title="${esc(x.note.why)}"`:""}><span class="wl-t">${esc(x.t)}</span><span class="wl-m">${esc(x.src||"")}${x.d?` · ${ago(x.d)}`:""}</span></a></li>`).join("")}</ol></section>`).join("")}</div>`;}
+  return `<button type="button" class="mfx-card wl-mfx" data-mfx><span class="mfx-card-bg" aria-hidden="true"></span><span class="mfx-card-pl" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="mfx-card-tx"><b>${L("Today on the map","Le jour sur la carte","اليوم على الخريطة")}</b><span>${L("Your briefing, animated and narrated · about 3 min","Votre point animé et commenté · environ 3 min","ملخصك مع خريطة وصوت · حوالي 3 دقائق")}</span></span></button><div class="wl">${S.map(g=>`<section class="wl-s" style="--cc:${g.cc}"><h3 class="wl-sh"><span class="wl-ic">${stIco(g.id,g.e)}</span>${esc(g.lb)}</h3><ol class="wl-l">${g.it.map(x=>`<li><a class="wl-a" href="${esc(x.url||"#")}" target="_blank" rel="noopener"${x.note&&x.note.why?` title="${esc(x.note.why)}"`:""}><span class="wl-t">${esc(x.t)}</span><span class="wl-m">${esc(x.src||"")}${x.d?` · ${ago(x.d)}`:""}</span></a></li>`).join("")}</ol></section>`).join("")}</div>`;}
 function renderSixty(){if(matchMedia("(max-width:1099px)").matches)tcFilter="all";   // phone and fold: sections open as stories, not filters
 
   const FLUFF=/\b(time to (buy|sell)|prediction:|investment in [\w .&-]+ (made )?today|worth this much|if you invested|could make you|here'?s what i think|what i think it'?s worth|could (rise|soar|jump|surge|double) \d|beat the s&p|is it a buy|should you buy|stocks? to buy|millionaire|(\d+|three|two|five) reasons why|playoffs?|touchdown|quarterback|head coach|tupelo|varsity|defen[cs]e (led|held)|season opener)\b/i;
@@ -3759,6 +3800,8 @@ function renderSixty(){if(matchMedia("(max-width:1099px)").matches)tcFilter="all
       return `<button type="button" class="ld-c" data-lead="${i}" data-li="${g.it.indexOf(x)}" style="--cc:${g.cc}"><span class="ld-im${ph?" ph":""}">${ph?`<img src="${esc(ph)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:""}<span class="ld-art">${ART[tp]}</span></span>
         <span class="ld-tx"><span class="ld-k"><span class="ld-e">${stIco(g.id,g.e)}</span>${esc(g.lb)}<i>·</i>${esc(x.src)}</span><b class="ld-t">${esc(x.t)}</b>${why?`<span class="ld-w">${esc(why)}</span>`:""}</span></button>`;};
     var leadHtml=S.length?`<h3 class="ld-h">${L("Leading now","À la une maintenant","الأبرز الآن")}</h3><div class="ld-list">${S.map(card).join("")}</div>`:"";}
+   const mapCard=`<button type="button" class="mfx-card" data-mfx><span class="mfx-card-bg" aria-hidden="true"></span><span class="mfx-card-pl" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="mfx-card-tx"><b>${L("Today on the map","Le jour sur la carte","اليوم على الخريطة")}</b><span>${L("Your briefing, animated and narrated · about 3 min","Votre point animé et commenté · environ 3 min","ملخصك مع خريطة وصوت · حوالي 3 دقائق")}</span></span></button>`;
+   html+=mapCard;
    html+=`<div class="st-row" role="list">${S.map((g,i)=>`<button type="button" class="st-b${allSeen(g)?" seen":""}" role="listitem" data-st="${i}" style="--cc:${g.cc}"><span class="st-o"><span class="st-i">${stIco(g.id,g.e)}</span></span><span class="st-l">${esc(g.lb)}</span></button>`).join("")}</div>`+leadHtml;}
 
   if(tcFilter==="all"){
@@ -5073,6 +5116,9 @@ function mkSummary(rows){const L=(e,f,a)=>lang==="fr"?f:lang==="ar"?a:e;const hi
   if(ex.length)out.push(L(`At ${ex.map(([m,w])=>`${w}: ${esc(nm(m))}`).join("; ")}.`,`${ex.map(([m,w])=>`${esc(nm(m))} à ${w}`).join(" ; ")}.`,`${ex.map(([m,w])=>`${esc(nm(m))} عند ${w}`).join("؛ ")}.`));
   const ttl=L("Your markets today","Vos marchés aujourd'hui","أسواقك اليوم");
   return `<button type="button" class="mk-sum-btn" aria-haspopup="dialog"><span class="mk-sb-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-6"/></svg></span><span class="mk-sb-t">${ttl}</span><span class="mk-sb-a" aria-hidden="true">›</span></button><template class="mk-sum-tpl"><div class="mk-sum"><span class="mk-sum-k">${ttl}</span><ul>${out.map(x=>`<li>${x}</li>`).join("")}</ul></div></template>`;}
+/* "Today on the map": the animated, narrated map briefing (English or French; Arabic readers get English) */
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-mfx]");if(!b||!window.MapFX)return;const S=window.__ST||[];if(!S.length)return;
+  MapFX.play(S,window.B||B,lang==="fr"?"fr":"en",{onRead:sc=>{const si=sc.si,ii=Math.max(0,(S[si]&&S[si].it||[]).findIndex(x=>x.url===sc.url));if(si!=null&&S[si])storyOpen(si,ii);}});});
 /* "Your markets today" opens as a pop-up; close with ✕, a tap outside, or Escape */
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".mk-sum-btn");if(!b)return;const tp=b.parentElement.querySelector(".mk-sum-tpl");if(!tp)return;
   const o=document.createElement("div");o.className="mk-pop";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");
@@ -5897,5 +5943,6 @@ duo();
   if(document.readyState!=="loading")place();else document.addEventListener("DOMContentLoaded",place);
   mq.addEventListener?mq.addEventListener("change",place):mq.addListener(place);window.__railPlace=place;})();
 </script>
+<script src="mapfx.js" defer></script>
 </body>
 </html>
