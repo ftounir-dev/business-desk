@@ -1,6 +1,48 @@
 {
  "runs": [
   {
+   "at": "2027-01-02T00:24:18.569Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "pet_cn",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.9% and MEG futures +2.1% in China, adding about 333 RMB to the raw-material cost of a tonne of PET (+5.0%)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent rose $6.01, or 7.1%, to $90.33 and WTI 5.9% to $80.87 on 31 December after Trump's security officials met on next steps in the Iran war, Reuters reported; Iran said it was ready for all-out war."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.9% and MEG futures +2.1% in China, adding about 333 RMB to the raw-material cost of a tonne of PET (+5.0%)."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned for now; US crude stocks rose 828,000 barrels and the dollar held near a 21-month high."
+    },
+    {
+     "id": "diesel",
+     "rule": "no news cause: part of a wider move in a closely linked market",
+     "action": "added",
+     "text": "Part of a wider move: Brent fell 4.7% over a month too; the two move together (correlation 0.71). Main verified driver: After the US midterms, Trump said on 9 November he was highly unlikely to order new strikes on Iran "
+    },
+    {
+     "id": "diesel",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Part of a wider move: Brent fell 4.7% over a month too; the two move together (correlation 0.71). Main verified driver: After the US midterms, Trump said on 9 November he was highly unlikely to order new strikes on Iran "
+    }
+   ]
+  },
+  {
    "at": "2027-01-01T23:41:11.214Z",
    "mode": "rules",
    "findings": [
@@ -3645,108 +3687,6 @@
      "rule": "background not verified",
      "action": "removed",
      "text": "UK house prices posted their first annual decline since 2024, highlighting domestic economic cooling that could constrain future central bank policy."
-    }
-   ]
-  },
-  {
-   "at": "2026-12-30T11:27:34.174Z",
-   "mode": "rules",
-   "findings": [
-    {
-     "id": "sunoil",
-     "rule": "correlation explanation rested on an unverified source",
-     "action": "replaced by the computed figures",
-     "text": "Over 90 days it moves largely independently of Palm oil (0.16), largely independently of Soybean oil (-0.11), largely independently of Brent (0.07)."
-    },
-    {
-     "id": "sunoil",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Weaker demand: India's November sunflower oil imports dropped 48.7% to 114,855 t (SEA) as refiners switched to cheaper palm oil, which reached a 15-month high of 965,528 t."
-    },
-    {
-     "id": "pet_cn",
-     "rule": "feedstock cost change measured from PTA and MEG futures",
-     "action": "added as price data",
-     "text": "Feedstock costs fell over the week: PTA futures -1.0% and MEG futures -0.3% in China, taking about 56 RMB to the raw-material cost of a tonne of PET (-0.8%)."
-    },
-    {
-     "id": "pet_cn",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Brent dropped 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned and US crude stocks rose; Zhengzhou PET futures then dropped 1.77% to 7,750 yuan/t on 24 December."
-    },
-    {
-     "id": "pet_fea",
-     "rule": "feedstock cost change measured from PTA and MEG futures",
-     "action": "added as price data",
-     "text": "Feedstock costs fell over the week: PTA futures -1.0% and MEG futures -0.3% in China, taking about 56 RMB to the raw-material cost of a tonne of PET (-0.8%)."
-    },
-    {
-     "id": "pet_fea",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Crude fell more than 3% on 23 December after Trump ruled out immediate action on Iran; on 24 December Zhengzhou PET futures fell 1.75% to 7,752 yuan/t and PTA 1.92%."
-    },
-    {
-     "id": "wheat",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "European cash wheat prices fell to EUR 0.235/kg FOB at year-end, reflecting competitive export competition along European ports."
-    },
-    {
-     "id": "coffee",
-     "rule": "not verified: only Nasdaq (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Rising warehouse inventory levels in consuming regions reassured buyers and eased near-term supply tightness fears."
-    },
-    {
-     "id": "coffee",
-     "rule": "not verified: only Barchart.com (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Depreciation in the Brazilian real against the dollar stimulated producer export selling, checking upward price momentum."
-    },
-    {
-     "id": "coffee",
-     "rule": "not verified: only www.stonex.com (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Aggressive speculative buying drove sharp arabica gains as investment funds built long positions across international futures exchanges."
-    },
-    {
-     "id": "coffee",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A normal fluctuation: +3.4% is inside this market's usual range of about ±9.2% over this period, so no specific event is needed to explain it."
-    },
-    {
-     "id": "ojuice",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A normal fluctuation: +9.7% is inside this market's usual range of about ±18.9% over this period, so no specific event is needed to explain it."
-    },
-    {
-     "id": "ojuice",
-     "rule": "procurement advice does not match the 3-month outlook (up)",
-     "action": "flagged",
-     "text": "Buy 4-6 weeks cover; wait for dips toward 2,700 before scaling in further."
-    },
-    {
-     "id": "copper",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Industry estimates highlight a $332 billion long-term mining capital expenditure gap, threatening structural supply shortfalls over the coming decade."
-    },
-    {
-     "id": "gbpusd",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Weak UK housing data added underlying pressure to the pound, reflecting softer domestic economic momentum."
-    },
-    {
-     "id": "gbpusd",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "The British pound is heading toward its worst annual performance since 2022 despite earlier expectations of rate hikes."
     }
    ]
   }

@@ -1,9 +1,9 @@
 {
- "at": "2027-01-01T23:42:07.675Z",
+ "at": "2027-01-02T00:25:04.436Z",
  "ok": false,
  "counts": {
   "high": 2,
-  "medium": 5,
+  "medium": 7,
   "low": 2
  },
  "issues": [
@@ -24,6 +24,24 @@
    "level": "high",
    "key": "arabic:edition",
    "text": "4 of 5 edition stories have no Arabic text"
+  },
+  {
+   "sev": "medium",
+   "where": "pet_fea",
+   "what": "price is 10 days old (2026-12-23)",
+   "fix": "check the source",
+   "level": "medium",
+   "key": "pet_fea",
+   "text": "price is 10 days old (2026-12-23)"
+  },
+  {
+   "sev": "medium",
+   "where": "pet_eu",
+   "what": "price is 10 days old (2026-12-23)",
+   "fix": "check the source",
+   "level": "medium",
+   "key": "pet_eu",
+   "text": "price is 10 days old (2026-12-23)"
   },
   {
    "sev": "medium",
