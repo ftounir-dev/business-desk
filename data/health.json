@@ -1,9 +1,9 @@
 {
- "at": "2027-01-02T12:49:00.939Z",
+ "at": "2027-01-02T13:14:16.764Z",
  "ok": false,
  "counts": {
   "high": 3,
-  "medium": 8,
+  "medium": 7,
   "low": 2
  },
  "issues": [
@@ -28,11 +28,11 @@
   {
    "sev": "high",
    "where": "arabic:edition",
-   "what": "4 of 5 edition stories have no Arabic text",
+   "what": "6 of 6 edition stories have no Arabic text",
    "fix": "i18n.mjs translation pass",
    "level": "high",
    "key": "arabic:edition",
-   "text": "4 of 5 edition stories have no Arabic text"
+   "text": "6 of 6 edition stories have no Arabic text"
   },
   {
    "sev": "medium",
@@ -82,29 +82,20 @@
   {
    "sev": "medium",
    "where": "edition",
-   "what": "fr edition has 6 stories vs 5 in English",
+   "what": "ar edition has 0 stories vs 6 in English",
    "fix": "translation pass",
    "level": "medium",
    "key": "edition",
-   "text": "fr edition has 6 stories vs 5 in English"
-  },
-  {
-   "sev": "medium",
-   "where": "edition",
-   "what": "ar edition has 1 stories vs 5 in English",
-   "fix": "translation pass",
-   "level": "medium",
-   "key": "edition",
-   "text": "ar edition has 1 stories vs 5 in English"
+   "text": "ar edition has 0 stories vs 6 in English"
   },
   {
    "sev": "medium",
    "where": "analyst",
-   "what": "analyst desk last wrote 19 h ago",
+   "what": "analyst desk last wrote 20 h ago",
    "fix": "check the scheduled task",
    "level": "medium",
    "key": "analyst",
-   "text": "analyst desk last wrote 19 h ago"
+   "text": "analyst desk last wrote 20 h ago"
   },
   {
    "sev": "low",
