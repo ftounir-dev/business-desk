@@ -1,20 +1,20 @@
 {
- "at": "2027-01-01T23:51:25.975Z",
+ "at": "2027-01-02T00:01:46.453Z",
  "checked": {
   "markets": 29,
   "news": 62,
   "briefing": 5
  },
- "found": 4,
- "fixed": 4,
+ "found": 7,
+ "fixed": 7,
  "issues": [
   {
    "area": "history",
-   "what": "silver: 1M -0.8% vs -4.1% from its own series"
+   "what": "gold: 1M -0.9% vs -4.6% from its own series"
   },
   {
    "area": "history",
-   "what": "palmoil: 1M 14.0% vs 10.2% from its own series"
+   "what": "silver: 1M -0.8% vs -7.6% from its own series"
   },
   {
    "area": "history",
@@ -23,16 +23,28 @@
   {
    "area": "history",
    "what": "meg_cn: series jumps 897 days (old data glued to today)"
+  },
+  {
+   "area": "history",
+   "what": "coffee: 1M 5.5% vs 2.4% from its own series"
+  },
+  {
+   "area": "history",
+   "what": "natgas: 1M -22.8% vs -26.5% from its own series"
+  },
+  {
+   "area": "history",
+   "what": "diesel: 1M -16.7% vs -12.9% from its own series"
   }
  ],
  "corrections": [
   {
    "area": "history",
-   "what": "silver: 1M recomputed"
+   "what": "gold: 1M recomputed"
   },
   {
    "area": "history",
-   "what": "palmoil: 1M recomputed"
+   "what": "silver: 1M recomputed"
   },
   {
    "area": "history",
@@ -41,6 +53,18 @@
   {
    "area": "history",
    "what": "meg_cn: history and its % changes removed"
+  },
+  {
+   "area": "history",
+   "what": "coffee: 1M recomputed"
+  },
+  {
+   "area": "history",
+   "what": "natgas: 1M recomputed"
+  },
+  {
+   "area": "history",
+   "what": "diesel: 1M recomputed"
   }
  ],
  "history": [
@@ -778,6 +802,11 @@
    "at": "2027-01-01T23:51:25.975Z",
    "found": 4,
    "fixed": 4
+  },
+  {
+   "at": "2027-01-02T00:01:46.453Z",
+   "found": 7,
+   "fixed": 7
   }
  ]
 }
