@@ -3327,6 +3327,12 @@ html.stv-lock,html.stv-lock body{overflow:hidden}
 .mk-pop-x{all:unset;position:absolute;top:8px;inset-inline-end:8px;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--text);font-size:1.5rem;font-weight:600;line-height:1;cursor:pointer;background:color-mix(in srgb,var(--text) 7%,transparent)}
 .mk-pop-x:hover{background:color-mix(in srgb,var(--text) 8%,transparent);color:var(--text)}
 @media (max-width:699px){.mk-pop{align-items:flex-end;padding:0}.mk-pop-c{width:100%}.mk-pop .mk-sum{border-radius:20px 20px 0 0!important;padding-bottom:calc(16px + env(safe-area-inset-bottom))!important}}
+
+/* Markets item pop-up: solid, clearly visible borders (frame, header, tabs, cards), light and dark */
+.mkv .mkv-p{--sb:color-mix(in srgb,var(--text) 30%,var(--bg))}
+.mkv .mkv-p *:not(svg):not(svg *){border-color:var(--sb)!important}
+@media (min-width:700px){.mkv .mkv-p{border:2px solid var(--sb)!important;border-inline-end:0!important}}
+@media (max-width:699px){.mkv .mkv-p{border-top:2px solid var(--sb)!important}}
 </style>
 </head>
 <body>
