@@ -1,9 +1,9 @@
 {
- "at": "2027-01-02T17:47:02.126Z",
+ "at": "2027-01-02T18:13:28.309Z",
  "ok": false,
  "counts": {
   "high": 4,
-  "medium": 6,
+  "medium": 7,
   "low": 2
  },
  "issues": [
@@ -37,17 +37,17 @@
   {
    "sev": "high",
    "where": "arabic:edition",
-   "what": "3 of 5 edition stories have no Arabic text",
+   "what": "4 of 5 edition stories have no Arabic text",
    "fix": "i18n.mjs translation pass",
    "level": "high",
    "key": "arabic:edition",
-   "text": "3 of 5 edition stories have no Arabic text"
+   "text": "4 of 5 edition stories have no Arabic text"
   },
   {
    "sev": "medium",
    "where": "pet_fea",
    "what": "price is 11 days old (2026-12-23)",
-   "fix": "check the source",
+   "fix": "source failed; last value carried",
    "level": "medium",
    "key": "pet_fea",
    "text": "price is 11 days old (2026-12-23)"
@@ -56,7 +56,7 @@
    "sev": "medium",
    "where": "pet_eu",
    "what": "price is 11 days old (2026-12-23)",
-   "fix": "check the source",
+   "fix": "source failed; last value carried",
    "level": "medium",
    "key": "pet_eu",
    "text": "price is 11 days old (2026-12-23)"
@@ -91,11 +91,20 @@
   {
    "sev": "medium",
    "where": "edition",
-   "what": "ar edition has 2 stories vs 5 in English",
+   "what": "fr edition has 4 stories vs 5 in English",
    "fix": "translation pass",
    "level": "medium",
    "key": "edition",
-   "text": "ar edition has 2 stories vs 5 in English"
+   "text": "fr edition has 4 stories vs 5 in English"
+  },
+  {
+   "sev": "medium",
+   "where": "edition",
+   "what": "ar edition has 1 stories vs 5 in English",
+   "fix": "translation pass",
+   "level": "medium",
+   "key": "edition",
+   "text": "ar edition has 1 stories vs 5 in English"
   },
   {
    "sev": "low",
