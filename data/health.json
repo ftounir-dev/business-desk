@@ -1,5 +1,5 @@
 {
- "at": "2027-01-02T04:16:15.815Z",
+ "at": "2027-01-02T05:47:35.576Z",
  "ok": false,
  "counts": {
   "high": 2,
@@ -9,21 +9,21 @@
  "issues": [
   {
    "sev": "high",
+   "where": "news:industry",
+   "what": "only 0 stories in the last 48 h",
+   "fix": "widen the section's queries in config.json",
+   "level": "high",
+   "key": "news:industry",
+   "text": "only 0 stories in the last 48 h"
+  },
+  {
+   "sev": "high",
    "where": "news:diaspora",
    "what": "only 0 stories in the last 48 h",
    "fix": "widen the section's queries in config.json",
    "level": "high",
    "key": "news:diaspora",
    "text": "only 0 stories in the last 48 h"
-  },
-  {
-   "sev": "high",
-   "where": "arabic:edition",
-   "what": "7 of 10 edition stories have no Arabic text",
-   "fix": "i18n.mjs translation pass",
-   "level": "high",
-   "key": "arabic:edition",
-   "text": "7 of 10 edition stories have no Arabic text"
   },
   {
    "sev": "medium",
@@ -42,15 +42,6 @@
    "level": "medium",
    "key": "pet_eu",
    "text": "price is 10 days old (2026-12-23)"
-  },
-  {
-   "sev": "medium",
-   "where": "news:industry",
-   "what": "only 1 stories in the last 48 h",
-   "fix": "widen the section's queries in config.json",
-   "level": "medium",
-   "key": "news:industry",
-   "text": "only 1 stories in the last 48 h"
   },
   {
    "sev": "medium",
@@ -82,20 +73,29 @@
   {
    "sev": "medium",
    "where": "edition",
-   "what": "ar edition has 3 stories vs 10 in English",
+   "what": "ar edition has 3 stories vs 5 in English",
    "fix": "translation pass",
    "level": "medium",
    "key": "edition",
-   "text": "ar edition has 3 stories vs 10 in English"
+   "text": "ar edition has 3 stories vs 5 in English"
   },
   {
    "sev": "medium",
    "where": "analyst",
-   "what": "analyst desk last wrote 11 h ago",
+   "what": "analyst desk last wrote 12 h ago",
    "fix": "check the scheduled task",
    "level": "medium",
    "key": "analyst",
-   "text": "analyst desk last wrote 11 h ago"
+   "text": "analyst desk last wrote 12 h ago"
+  },
+  {
+   "sev": "medium",
+   "where": "arabic:edition",
+   "what": "2 of 5 edition stories have no Arabic text",
+   "fix": "i18n.mjs translation pass",
+   "level": "medium",
+   "key": "arabic:edition",
+   "text": "2 of 5 edition stories have no Arabic text"
   },
   {
    "sev": "low",
