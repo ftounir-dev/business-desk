@@ -140,7 +140,7 @@ jobs:
             python3 -c "import PIL, numpy, cv2, cairocffi, cairosvg" 2>/dev/null || pip install -q --break-system-packages pillow numpy opencv-python-headless cairocffi cairosvg >/dev/null 2>&1 || pip install -q pillow numpy opencv-python-headless cairocffi cairosvg >/dev/null 2>&1
             node scripts/video.mjs 2>&1 | tail -20 | tee /tmp/bd-run.log || true
             # the French and Arabic editions of the same report (the app plays the one in its language)
-            if [ -s /tmp/bd-video/brief.mp4 ]; then for L in fr ar; do timeout 900 node scripts/video_lang.mjs $L 2>&1 | tail -4 | tee -a /tmp/bd-run.log || true; done; fi
+            if [ -s /tmp/bd-video/brief.mp4 ]; then for L in fr ar; do timeout 900 node scripts/video_lang.mjs $L 2>&1 | tail -6 | tee -a /tmp/bd-run.log || true; done; fi
             # Friday evening: also the week-in-review video
             if BD_WEEKLY=1 node scripts/video.mjs --check >/dev/null 2>&1; then BD_WEEKLY=1 node scripts/video.mjs 2>&1 | tail -5 | tee -a /tmp/bd-run.log || true; fi
           fi

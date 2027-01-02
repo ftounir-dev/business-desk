@@ -40,34 +40,50 @@ const texts = slots.map(([o, k]) => String(o[k]));
 // ---- 2. translate (one batch; the best model available) ----
 const STYLE = LG === "fr" ? "natural French as spoken on France 24 or RFI; use 'francs CFA', 'le Brent', 'le baril', 'pour cent'; keep it concise"
   : "Modern Standard Arabic as read on a Lebanese news channel (LBCI, Al Jadeed): clear, formal but warm; write numbers as Western digits; 'الفرنك الأفريقي' for CFA franc, 'برنت' for Brent";
-const ask = `You translate a business news video (spoken script and on-screen labels) from English to ${NAME}. Style: ${STYLE}.
+const prompt = (arr) => `You translate a business news video (spoken script and on-screen labels) from English to ${NAME}. Style: ${STYLE}.
 Rules: keep every number, percentage, currency and proper name exactly; translate the meaning, not word by word; keep labels short, and keep a label in CAPITALS if it is in capitals (for Arabic, just short); never add or drop facts; "Business Desk" stays "Business Desk".
-Return ONLY JSON: an array of ${texts.length} strings, in the same order.
-INPUT: ${JSON.stringify(texts)}`;
-async function call(u, key, model, extra = {}) {
+Return ONLY JSON: an array of ${arr.length} strings, in the same order.
+INPUT: ${JSON.stringify(arr)}`;
+async function call(u, key, model, ask, extra = {}) {
   const r = await fetch(u, { method: "POST", signal: AbortSignal.timeout(180000), headers: { authorization: "Bearer " + key, "content-type": "application/json" },
-    body: JSON.stringify({ model, max_tokens: 12000, messages: [{ role: "user", content: ask }], ...extra }) });
-  if (!r.ok) throw new Error(`HTTP ${r.status} ${(await r.text()).slice(0, 100)}`);
+    body: JSON.stringify({ model, max_tokens: 4000, messages: [{ role: "user", content: ask }], ...extra }) });
+  if (!r.ok) throw new Error(`HTTP ${r.status} ${(await r.text()).replace(/\s+/g, " ").slice(0, 160)}`);
   return (await r.json()).choices?.[0]?.message?.content || "";
 }
-async function anthropic() {
+async function anthropic(ask) {
   const r = await fetch("https://api.anthropic.com/v1/messages", { method: "POST", signal: AbortSignal.timeout(180000),
     headers: { "x-api-key": process.env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-    body: JSON.stringify({ model: process.env.ANTHROPIC_MODEL || "claude-sonnet-4-5", max_tokens: 12000, messages: [{ role: "user", content: ask }] }) });
+    body: JSON.stringify({ model: process.env.ANTHROPIC_MODEL || "claude-sonnet-4-5", max_tokens: 8000, messages: [{ role: "user", content: ask }] }) });
   if (!r.ok) throw new Error(`HTTP ${r.status} ${(await r.text()).slice(0, 100)}`);
   return ((await r.json()).content || []).map(x => x.text || "").join("");
 }
 const tries = [];
 if (process.env.ANTHROPIC_API_KEY) tries.push(["anthropic", anthropic]);
-if (process.env.GROQ_API_KEY) tries.push(["groq", () => call("https://api.groq.com/openai/v1/chat/completions", process.env.GROQ_API_KEY, process.env.GROQ_MODEL || "openai/gpt-oss-120b")]);
-if (process.env.GEMINI_API_KEY) for (const m of ["gemini-flash-latest", "gemini-flash-lite-latest"]) tries.push([m, () => call("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", process.env.GEMINI_API_KEY, m)]);
-let out = null;
-for (const [name, fn] of tries) {
-  try { const t = await fn(); const j = JSON.parse(t.slice(t.indexOf("["), t.lastIndexOf("]") + 1));
-    if (Array.isArray(j) && j.length === texts.length && j.every(x => typeof x === "string" && x.trim())) { out = j; console.log(`video_lang ${LG}: translated by ${name}`); break; }
-    console.log(`video_lang ${LG} ${name}: ${Array.isArray(j) ? j.length : "no"} of ${texts.length} lines`);
-  } catch (e) { console.log(`video_lang ${LG} ${name}: ${String(e.message).slice(0, 100)}`); }
+if (process.env.GROQ_API_KEY) for (const m of [process.env.GROQ_MODEL || "openai/gpt-oss-120b", "openai/gpt-oss-20b"]) tries.push([m, ask => call("https://api.groq.com/openai/v1/chat/completions", process.env.GROQ_API_KEY, m, ask, { reasoning_effort: "low" })]);
+if (process.env.GEMINI_API_KEY) for (const m of ["gemini-flash-latest", "gemini-flash-lite-latest"]) tries.push([m, ask => call("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", process.env.GEMINI_API_KEY, m, ask, { reasoning_effort: "low" })]);
+// small batches (free tiers cap tokens per minute); each batch tries the models in order
+const chunks = []; { let cur = [], len = 0; texts.forEach((t, i) => { if (cur.length && (len + t.length > 1600 || cur.length >= 18)) { chunks.push(cur); cur = []; len = 0; } cur.push(i); len += t.length; }); if (cur.length) chunks.push(cur); }
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+let out = new Array(texts.length).fill(null), dead = new Set();
+for (const [ci, idx] of chunks.entries()) {
+  const arr = idx.map(i => texts[i]); let done = false;
+  for (const [name, fn] of tries) {
+    if (dead.has(name)) continue;
+    for (let attempt = 0; attempt < 2 && !done; attempt++) {
+      try { const t = await fn(prompt(arr)); const j = JSON.parse(t.slice(t.indexOf("["), t.lastIndexOf("]") + 1));
+        if (Array.isArray(j) && j.length === arr.length && j.every(x => typeof x === "string" && x.trim())) { idx.forEach((i, k) => { out[i] = j[k]; }); done = true; break; }
+        console.log(`video_lang ${LG} ${name}: batch ${ci + 1} gave ${Array.isArray(j) ? j.length : "no"} of ${arr.length}`);
+      } catch (e) { const m = String(e.message); console.log(`video_lang ${LG} ${name}: ${m.slice(0, 140)}`);
+        if (/HTTP 429/.test(m) && /day|daily|quota/i.test(m)) { dead.add(name); break; }
+        if (/HTTP 429|HTTP 413|rate/i.test(m)) { await sleep(12000); continue; }
+        if (/HTTP 4\d\d/.test(m)) { dead.add(name); break; } }
+    }
+    if (done) break;
+  }
+  if (!done) break;
+  await sleep(2500);
 }
+if (out.some(x => x == null)) out = null; else console.log(`video_lang ${LG}: translated (${chunks.length} batches)`);
 if (!out && process.env.BD_FAKE_TTS) out = texts.map(t => (LG === "ar" ? "نص تجريبي " : "Texte d'essai ") + t);   // offline test only
 if (!out) { console.log(`video_lang ${LG}: no translation, this edition is skipped (the app keeps English)`); process.exit(1); }
 slots.forEach(([o, k], i) => { o[k] = clean(out[i]); });

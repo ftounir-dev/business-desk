@@ -30,7 +30,7 @@ jobs:
           sudo apt-get update -qq >/dev/null; sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-dejavu-core >/dev/null
           pip install -q --break-system-packages pillow numpy opencv-python-headless cairocffi cairosvg >/dev/null 2>&1 || pip install -q pillow numpy opencv-python-headless cairocffi cairosvg >/dev/null 2>&1
           node scripts/video.mjs 2>&1 | tail -25
-          if [ -s /tmp/bd-video/brief.mp4 ]; then for L in fr ar; do timeout 900 node scripts/video_lang.mjs $L 2>&1 | tail -6 || true; done; fi
+          if [ -s /tmp/bd-video/brief.mp4 ]; then for L in fr ar; do timeout 900 node scripts/video_lang.mjs $L 2>&1 | grep -v "^tts " | tail -14 || true; done; fi
           git checkout -- data 2>/dev/null || true
       - name: Put the video in the app (only when asked)
         if: ${{ github.event.inputs.publish == 'yes' }}
