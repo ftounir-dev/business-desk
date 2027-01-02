@@ -1,9 +1,9 @@
 {
- "at": "2027-01-02T10:53:30.341Z",
+ "at": "2027-01-02T11:33:53.758Z",
  "ok": false,
  "counts": {
   "high": 3,
-  "medium": 9,
+  "medium": 8,
   "low": 2
  },
  "issues": [
@@ -64,11 +64,11 @@
   {
    "sev": "medium",
    "where": "news:congo",
-   "what": "only 2 stories in the last 48 h",
+   "what": "only 1 stories in the last 48 h",
    "fix": "widen the section's queries in config.json",
    "level": "medium",
    "key": "news:congo",
-   "text": "only 2 stories in the last 48 h"
+   "text": "only 1 stories in the last 48 h"
   },
   {
    "sev": "medium",
@@ -90,15 +90,6 @@
   },
   {
    "sev": "medium",
-   "where": "news:ideas",
-   "what": "only 2 stories in the last 192 h",
-   "fix": "widen the section's queries in config.json",
-   "level": "medium",
-   "key": "news:ideas",
-   "text": "only 2 stories in the last 192 h"
-  },
-  {
-   "sev": "medium",
    "where": "edition",
    "what": "ar edition has 1 stories vs 7 in English",
    "fix": "translation pass",
@@ -109,11 +100,11 @@
   {
    "sev": "medium",
    "where": "analyst",
-   "what": "analyst desk last wrote 17 h ago",
+   "what": "analyst desk last wrote 18 h ago",
    "fix": "check the scheduled task",
    "level": "medium",
    "key": "analyst",
-   "text": "analyst desk last wrote 17 h ago"
+   "text": "analyst desk last wrote 18 h ago"
   },
   {
    "sev": "low",

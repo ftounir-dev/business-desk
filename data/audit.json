@@ -1,6 +1,126 @@
 {
  "runs": [
   {
+   "at": "2027-01-02T11:29:29.039Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "sunoil",
+     "rule": "correlation explanation rested on an unverified source",
+     "action": "replaced by the computed figures",
+     "text": "Over 90 days it moves largely independently of Palm oil (0.16), largely independently of Soybean oil (-0.1), largely independently of Brent (0.08)."
+    },
+    {
+     "id": "sunoil",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Weaker demand: India's November sunflower oil imports dropped 48.7% to 114,855 t (SEA) as refiners switched to cheaper palm oil, which reached a 15-month high of 965,528 t."
+    },
+    {
+     "id": "soyoil",
+     "rule": "not verified: only Nasdaq (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Solid commercial export business and strong New Year's Eve buying supported bean oil and lifted the entire soybean complex."
+    },
+    {
+     "id": "soyoil",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "A sharp 7% surge in crude oil prices spurred by Middle East geopolitical tensions supported biofuel feedstock values."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.7% and MEG futures +1.9% in China, adding about 320 RMB to the raw-material cost of a tonne of PET (+4.8%)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent rose $6.01, or 7.1%, to $90.33 and WTI 5.9% to $80.87 on 31 December after Trump's security officials met on next steps in the Iran war, Reuters reported; Iran said it was ready for all-out war."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.7% and MEG futures +1.9% in China, adding about 320 RMB to the raw-material cost of a tonne of PET (+4.8%)."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned for now; US crude stocks rose 828,000 barrels and the dollar held near a 21-month high."
+    },
+    {
+     "id": "meg_cn",
+     "rule": "no cause confirmed by reliable sources",
+     "action": "flagged",
+     "text": "Up 3.2% in a day to 660 USD/t"
+    },
+    {
+     "id": "px_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: +0.9% is inside this market's usual range of about ±9.3% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "wheat",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Global futures declines do not always immediately reach domestic mills due to local currency and import friction."
+    },
+    {
+     "id": "natgas",
+     "rule": "not verified: only Natural Gas Intelligence (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "The natural gas storage glut deepened, pointing toward sub-$spring prices."
+    },
+    {
+     "id": "natgas",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "US natural gas plunged by the most in nearly a year due to warm weather."
+    },
+    {
+     "id": "diesel",
+     "rule": "not a cause (describes the price or its consequence)",
+     "action": "removed",
+     "text": "US diesel refining economics remained firm despite an Iran war truce."
+    },
+    {
+     "id": "diesel",
+     "rule": "not verified: only Quantum Commodity Intelligence (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Benchmarks rebounded as the US considered fresh attacks related to the Iran conflict."
+    },
+    {
+     "id": "diesel",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Refined product monthly averages for December reflected broader downward corrections across global petroleum markets."
+    },
+    {
+     "id": "diesel",
+     "rule": "no news cause: part of a wider move in a closely linked market",
+     "action": "added",
+     "text": "Part of a wider move: Brent fell 4.7% over a month too; the two move together (correlation 0.71). Main verified driver: After the US midterms, Trump said on 9 November he was highly unlikely to order new strikes on Iran "
+    },
+    {
+     "id": "diesel",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Part of a wider move: Brent fell 4.7% over a month too; the two move together (correlation 0.71). Main verified driver: After the US midterms, Trump said on 9 November he was highly unlikely to order new strikes on Iran "
+    },
+    {
+     "id": "gbpusd",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "The UK introduced new stablecoin regulations, establishing clear rules for digital asset issuers in the financial sector."
+    }
+   ]
+  },
+  {
    "at": "2027-01-02T10:52:55.810Z",
    "mode": "rules",
    "findings": [
@@ -3573,78 +3693,6 @@
      "rule": "background not verified",
      "action": "removed",
      "text": "Analysts assess soft commodity price directions for 2027, highlighting structural supply and demand shifts across global agricultural markets."
-    },
-    {
-     "id": "ojuice",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A normal fluctuation: -3.5% is inside this market's usual range of about ±9.1% over this period, so no specific event is needed to explain it."
-    }
-   ]
-  },
-  {
-   "at": "2026-12-30T23:58:41.310Z",
-   "mode": "rules",
-   "findings": [
-    {
-     "id": "pet_cn",
-     "rule": "feedstock cost change measured from PTA and MEG futures",
-     "action": "added as price data",
-     "text": "Feedstock costs fell over the week: PTA futures -1.3% and MEG futures -1.6% in China, taking about 92 RMB to the raw-material cost of a tonne of PET (-1.4%)."
-    },
-    {
-     "id": "pet_cn",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned and US crude stocks rose; Zhengzhou February PET then fell 1.77% to 7,750 yuan/t on 24 December."
-    },
-    {
-     "id": "pet_fea",
-     "rule": "feedstock cost change measured from PTA and MEG futures",
-     "action": "added as price data",
-     "text": "Feedstock costs fell over the week: PTA futures -1.3% and MEG futures -1.6% in China, taking about 92 RMB to the raw-material cost of a tonne of PET (-1.4%)."
-    },
-    {
-     "id": "pet_fea",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned for now; US crude stocks rose 828,000 barrels and the dollar held near a 21-month high."
-    },
-    {
-     "id": "pet_eu",
-     "rule": "procurement advice does not match the 3-month outlook (up)",
-     "action": "flagged",
-     "text": "Buy 4 weeks cover now; wait for dips toward 1,430 before locking longer-term volumes."
-    },
-    {
-     "id": "coffee",
-     "rule": "not verified: only Barchart.com (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Arabica coffee rebounded as pending Brazil coffee gradings fell."
-    },
-    {
-     "id": "coffee",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Commodity index rebalancing has provided supportive passive inflows for coffee prices recently."
-    },
-    {
-     "id": "coffee",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A normal fluctuation: +4.0% is inside this market's usual range of about ±9.2% over this period, so no specific event is needed to explain it."
-    },
-    {
-     "id": "coffee",
-     "rule": "no sourced cause explains the fall",
-     "action": "flagged",
-     "text": "Down 19.5% over the past year, dropping from ~7,767 to 6,252 USD/t, despite a 4% monthly bounce"
-    },
-    {
-     "id": "ojuice",
-     "rule": "not verified: only Howl.Link (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Futures remained under pressure as broad soft commodity sectors faced selling interest."
     },
     {
      "id": "ojuice",
