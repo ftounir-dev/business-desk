@@ -3276,6 +3276,33 @@ html.stv-lock,html.stv-lock body{overflow:hidden}
   .mk-sum b.up{background:color-mix(in srgb,var(--relief) 14%,transparent)}
   .mk-sum b.dn{background:color-mix(in srgb,var(--pressure) 14%,transparent)}
 }
+
+/* Phone and Fold Today: greeting, circles, then the leading story of each section as a card */
+.ld-hi,.ld-h,.ld-list{display:none}
+@media (max-width:1099px){
+  #v-today .bf-head:has(#sixty-h){display:none}
+  #sixty .ld-hi{display:flex;flex-direction:column;gap:3px;margin:2px 0 14px}
+  #sixty .ld-hi b{font-family:var(--display);font-size:1.45rem;font-weight:700;color:var(--text);letter-spacing:-.01em}
+  #sixty .ld-hi span{font-size:.86rem;color:var(--muted)}
+  #sixty .ld-h{display:block;margin:18px 0 10px;font-size:.72rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+  #sixty .ld-list{display:flex;flex-direction:column;gap:10px}
+  #sixty .ld-c{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:stretch;padding:10px;border-radius:16px;background:var(--surface);border:1px solid var(--line);cursor:pointer;position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent}
+  #sixty .ld-c::before{content:"";position:absolute;inset-block:12px;inset-inline-start:0;width:3px;border-radius:0 3px 3px 0;background:var(--cc)}
+  #sixty .ld-c:active{transform:scale(.985)}
+  #sixty .ld-im{flex:none;width:84px;min-height:84px;border-radius:12px;overflow:hidden;position:relative;background:linear-gradient(145deg,color-mix(in srgb,var(--cc) 85%,#fff 5%),color-mix(in srgb,var(--cc) 70%,#000 25%))}
+  #sixty .ld-im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+  #sixty .ld-art{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:4px;color:#fff}
+  #sixty .ld-art svg{width:100%;height:auto}
+  #sixty .ld-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;padding:2px 2px 2px 0}
+  #sixty .ld-k{display:flex;align-items:center;gap:5px;font-size:.7rem;font-weight:700;color:var(--cc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #sixty .ld-k i{font-style:normal;color:var(--muted);font-weight:400}
+  #sixty .ld-e{display:inline-flex;width:14px;height:14px}#sixty .ld-e svg{width:14px;height:14px}#sixty .ld-e .st-fl{font-size:.8rem;line-height:1}
+  #sixty .ld-t{font-size:.95rem;font-weight:650;line-height:1.32;color:var(--text);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+  #sixty .ld-w{font-size:.8rem;line-height:1.38;color:var(--muted);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  #sixty .st-row{margin-bottom:0!important}
+}
+@media (min-width:700px) and (max-width:1099px){#sixty .ld-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
+@media (min-width:1100px){#sixty .ld-hi,#sixty .ld-h,#sixty .ld-list{display:none!important}}
 </style>
 </head>
 <body>
@@ -3694,7 +3721,16 @@ function renderSixty(){if(matchMedia("(max-width:1099px)").matches)tcFilter="all
    {const RD=store.get("stseen",{}),t0=Date.now()-30*6e4;for(let i=S.length-1;i>=0;i--){S[i].it=S[i].it.filter(x=>!(x.url&&RD[x.url]&&RD[x.url]<t0)).slice(0,10);if(!S[i].it.length)S.splice(i,1);}}
    window.__ST=S;
    const SEENS=store.get("stseen",{}),allSeen=g=>g.it.every(x=>!x.url||SEENS[x.url]);
-   html+=`<div class="st-row" role="list">${S.map((g,i)=>`<button type="button" class="st-b${allSeen(g)?" seen":""}" role="listitem" data-st="${i}" style="--cc:${g.cc}"><span class="st-o"><span class="st-i">${stIco(g.id,g.e)}</span></span><span class="st-l">${esc(g.lb)}</span></button>`).join("")}</div>`;}
+   /* phone and fold: under the circles, the leading story of each section as a card; a tap opens that section's stories */
+   {const hi=new Date().getHours(),gr=hi<12?L("Good morning","Bonjour","صباح الخير"):hi<18?L("Good afternoon","Bon après-midi","مساء الخير"):L("Good evening","Bonsoir","مساء الخير");
+    html=`<div class="ld-hi"><b>${gr}, Rayan</b><span>${L("Here is what matters to you today","Voici ce qui compte pour vous aujourd'hui","إليك ما يهمك اليوم")}</span></div>`+html;
+    const q=u=>esc(u).replace(/'/g,"%27");
+    const card=(g,i)=>{const x=g.it.find(y=>!y.url||!SEENS[y.url])||g.it[0],ph=goodImg(x.img),tp=topicOf(`${x.t} ${x.sum||""}`)||"growth",N=x.note,why=(N&&N.why)||x.imp||x.sum||"";
+      return `<button type="button" class="ld-c" data-lead="${i}" data-li="${g.it.indexOf(x)}" style="--cc:${g.cc}"><span class="ld-im${ph?" ph":""}">${ph?`<img src="${esc(ph)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:""}<span class="ld-art">${ART[tp]}</span></span>
+        <span class="ld-tx"><span class="ld-k"><span class="ld-e">${stIco(g.id,g.e)}</span>${esc(g.lb)}<i>·</i>${esc(x.src)}</span><b class="ld-t">${esc(x.t)}</b>${why?`<span class="ld-w">${esc(why)}</span>`:""}</span></button>`;};
+    var leadHtml=S.length?`<h3 class="ld-h">${L("Leading now","À la une maintenant","الأبرز الآن")}</h3><div class="ld-list">${S.map(card).join("")}</div>`:"";}
+   html+=`<div class="st-row" role="list">${S.map((g,i)=>`<button type="button" class="st-b${allSeen(g)?" seen":""}" role="listitem" data-st="${i}" style="--cc:${g.cc}"><span class="st-o"><span class="st-i">${stIco(g.id,g.e)}</span></span><span class="st-l">${esc(g.lb)}</span></button>`).join("")}</div>`+leadHtml;}
+
   if(tcFilter==="all"){
     if(list.length)html+=`<section class="nd-sec nd-brief" style="--cc:#d9a441"><div class="nd-hd"><h4><span>⭐</span>${L("Top news","À la une","أهم الأخبار")}<em>${list.length}</em></h4>${list.length>1?dkNav():""}</div><div class="nd-row" tabindex="0">${list.map(bcard).join("")}</div>${ndAll(list.length,5)}</section>`;
     const secs=cats.map(c=>[c,moreU.filter(h=>moreOf(h)===c).sort((a,b)=>c==="congo"?adiac(b)-adiac(a):0).slice(0,15)]).filter(([,l])=>l.length);
@@ -3720,6 +3756,7 @@ function renderSixty(){if(matchMedia("(max-width:1099px)").matches)tcFilter="all
   $("#sixty").querySelectorAll(".nd-sec").forEach(sec=>deck(sec,sec.querySelector(".nd-row"),".nb,.nh"));
   if(matchMedia("(max-width:1099px)").matches)$("#sixty").querySelectorAll("a.nh").forEach(a=>{if(!a.querySelector(".nh-d"))return;a.addEventListener("click",e=>{if(e.target.closest(".nh-go"))return;e.preventDefault();a.classList.toggle("nd-x");});});   // phone: a tap shows the summary; "Read the article" opens it
   $("#sixty").querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>storyOpen(+b.dataset.st,0));
+  $("#sixty").querySelectorAll("[data-lead]").forEach(b=>b.onclick=()=>storyOpen(+b.dataset.lead,+b.dataset.li||0));
   $("#sixty").querySelectorAll(".nd-all").forEach(b=>b.onclick=()=>{const sec=b.closest(".nd-sec"),o=sec.classList.toggle("nd-open");b.setAttribute("aria-expanded",o);b.textContent=o?L("Show less","Réduire","عرض أقل"):L("See all","Tout voir","عرض الكل");if(!o)sec.scrollIntoView({block:"start",behavior:"smooth"});packSixty();});
   packSixty();
   dkNudge($("#sixty .nd-row"),"nd_nudge");
