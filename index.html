@@ -3251,6 +3251,31 @@ html.stv-lock,html.stv-lock body{overflow:hidden}
   #v-today>#stories::-webkit-scrollbar-thumb:active{background:color-mix(in srgb,var(--text) 45%,transparent)}
   @supports not selector(::-webkit-scrollbar){#v-today>#stories{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--text) 25%,transparent) transparent}}
 }
+
+/* Web: news as tidy section cards, read left to right; markets summary smaller and cleaner */
+@media (min-width:1100px){
+  #v-today #sixty .wl{display:block!important;column-width:340px!important;column-gap:18px!important}
+  #v-today #sixty .wl-s{display:inline-block!important;break-inside:avoid;margin:0 0 18px!important;width:100%!important;box-sizing:border-box;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px 6px;border-top:3px solid var(--cc)}
+  #v-today #sixty .wl-sh{border-bottom:0!important;padding:0 0 6px!important;margin:0!important;font-size:1rem!important;letter-spacing:.01em}
+  #v-today #sixty .wl-l li{border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+  #v-today #sixty .wl-l li:last-child{border-bottom:0}
+  #v-today #sixty .wl-a{padding:9px 0!important;gap:3px!important}
+  #v-today #sixty .wl-t{font-size:.9rem!important;font-weight:500!important;line-height:1.42!important;color:var(--text)}
+  #v-today #sixty .wl-l li:first-child .wl-t{font-size:.98rem!important;font-weight:650!important}
+  #v-today #sixty .wl-m{font-size:.72rem!important;color:var(--muted);opacity:.85}
+  #v-today #sixty .wl-a:hover .wl-t{text-decoration:none!important;color:var(--cc)}
+
+  .mk-sum{padding:12px 16px!important;border-radius:14px!important;background:color-mix(in srgb,var(--surface) 85%,var(--text) 3%)!important}
+  .mk-sum-k{font-size:.62rem!important;letter-spacing:.1em!important;margin-bottom:8px!important}
+  .mk-sum ul{gap:0!important}
+  .mk-sum li{font-size:.84rem!important;line-height:1.5!important;padding:6px 0 6px 18px!important;color:color-mix(in srgb,var(--text) 88%,transparent)!important;border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+  .mk-sum li:first-child{border-top:0}
+  .mk-sum li::before{top:calc(6px + .6em)!important;width:5px!important;height:5px!important;background:var(--accent,var(--muted))!important;opacity:.7}
+  .mk-sum b{font-weight:650;color:var(--text)}
+  .mk-sum b.up,.mk-sum b.dn{padding:0 5px;border-radius:5px;font-variant-numeric:tabular-nums}
+  .mk-sum b.up{background:color-mix(in srgb,var(--relief) 14%,transparent)}
+  .mk-sum b.dn{background:color-mix(in srgb,var(--pressure) 14%,transparent)}
+}
 </style>
 </head>
 <body>
