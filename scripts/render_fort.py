@@ -56,7 +56,7 @@ def ease(x): x = clamp(x); return 1 - (1 - x) ** 3
 # ---- map ---------------------------------------------------------------------------------------------
 WORLD = json.load(open(A("world.json")))
 ALIAS = {"congo": "CG", "republic of congo": "CG", "congo-brazzaville": "CG", "brazzaville": "CG", "pointe-noire": "CG", "drc": "CD", "dr congo": "CD", "kinshasa": "CD",
-         "democratic republic of congo": "CD", "usa": "US", "us": "US", "united states": "US", "america": "US", "washington": "US", "new york": "US", "uk": "GB", "britain": "GB",
+         "democratic republic of congo": "CD", "usa": "US", "us": "US", "united states": "US", "america": "US", "washington": "US", "new york": "US", "texas": "US", "wall street": "US", "white house": "US", "tehran": "IR", "iran": "IR", "israel": "IL", "gaza": "PS", "hormuz": "IR", "opec": "SA", "uk": "GB", "britain": "GB",
          "london": "GB", "england": "GB", "beirut": "LB", "paris": "FR", "beijing": "CN", "shanghai": "CN", "hong kong": "HK", "tokyo": "JP", "moscow": "RU", "kyiv": "UA",
          "yaounde": "CM", "yaoundé": "CM", "douala": "CM", "libreville": "GA", "malabo": "GQ", "bangui": "CF", "n'djamena": "TD", "ndjamena": "TD", "lagos": "NG", "abuja": "NG",
          "frankfurt": "DE", "berlin": "DE", "brussels": "BE", "dubai": "AE", "riyadh": "SA", "uae": "AE", "south korea": "KR", "korea": "KR", "kuala lumpur": "MY", "jakarta": "ID",
@@ -341,7 +341,7 @@ def headline(lead, hi, size=44, mid=""):
                 d.rounded_rectangle([x - pad + 2, y + size * 0.06, x + tl + pad - 2, y + size * 1.2], radius=6, fill=RED)
                 d.text((x, y), t, font=f, fill=WHITE); x += tl + f.getlength(" ")
             else:
-                d.text((x, y), w, font=f, fill=WHITE); x += f.getlength(w + " "); k += 1
+                d.text((x, y), w, font=f, fill=WHITE, stroke_width=3, stroke_fill=(0, 0, 0)); x += f.getlength(w + " "); k += 1
     return im
 def cover(im, w, h):
     s = max(w / im.width, h / im.height)
@@ -644,13 +644,16 @@ def build(si):
     if k == "story":
         iso = isos[0] if len(isos) == 1 else (isos[3] if "CG" in isos else (isos[0] if isos else ""))
         col = CAT_COL.get(str(s.get("cat") or ""), "#e2232a")
+        if not isos:
+            guess = second_place({"title": str(s.get("title") or "") + " " + " ".join(w["w"] for w in (s.get("words") or [])[:80])}, [])
+            if guess: isos, cname, city = [guess], {"US": "USA", "GB": "UK", "AE": "UAE", "CD": "DR CONGO", "CF": "CAR", "SA": "SAUDI ARABIA"}.get(guess, BY_ISO[guess]["n"].upper()), ""
         two = second_place(s, isos) if len(isos) == 1 else None
         far = False
         if two and BY_ISO[two].get("c") and isos and BY_ISO[isos[0]].get("c"):
             (l1, p1), (l2, p2) = BY_ISO[isos[0]]["c"], BY_ISO[two]["c"]
             far = math.hypot((l2 - l1 + 540) % 360 - 180, p2 - p1) > 40       # too far to fit both: the arrow comes in from off-screen
         lit = isos + ([two] if two and not far else [])
-        sc.map, sc.pin, sc.cam = base_map(lit, "country" if isos else "world", 0.50, col, pin_first=bool(two) and not far)
+        sc.map, sc.pin, sc.cam = base_map(lit, "country" if isos else "world", 0.58 if s.get("stat") else 0.50, col, pin_first=bool(two) and not far)
         if two and sc.pin is not None and BY_ISO[two].get("c") and BY_ISO[isos[0]].get("c"):
             a_, b_ = base_px(sc.cam, *BY_ISO[isos[0]]["c"]), base_px(sc.cam, *BY_ISO[two]["c"])
             tl = " " + str(s.get("title") or "").lower() + " "
