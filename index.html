@@ -3229,7 +3229,7 @@ html.stv-lock,html.stv-lock body{overflow:hidden}
 
 /* ---- Web Today: the right column stays put; only the news scrolls ---- */
 @media (min-width:1100px){
-  #v-today>#stories{position:sticky!important;top:calc(var(--mk-top,0px) + 8px);height:calc(100vh - var(--mk-top,0px) - 16px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-inline-end:6px;align-self:start}
+  #v-today>#stories{position:sticky!important;top:calc(var(--mk-top,0px) + 8px);height:calc(100vh - var(--mk-top,0px) - 16px);overflow-y:auto;overscroll-behavior:contain;padding-inline-end:10px;align-self:start}
   #v-today #rail-x{position:static!important}
   #v-today #movers .mv{padding-top:6px!important;padding-bottom:6px!important}
 }
@@ -3239,6 +3239,17 @@ html.stv-lock,html.stv-lock body{overflow:hidden}
   #v-today>#railcol::-webkit-scrollbar{display:none}
   #railcol>*{grid-column:auto!important;grid-row:auto!important;margin:0!important;position:static!important;flex:none}
   #railcol>#pushc{display:none}
+}
+
+/* Web Today: slim, quiet scrollbar for the news (no arrows, follows light/dark) */
+@media (min-width:1100px){
+  #v-today>#stories::-webkit-scrollbar{width:6px}
+  #v-today>#stories::-webkit-scrollbar-button{display:none;height:0;width:0}
+  #v-today>#stories::-webkit-scrollbar-track{background:transparent}
+  #v-today>#stories::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--text) 18%,transparent);border-radius:6px}
+  #v-today>#stories:hover::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--text) 32%,transparent)}
+  #v-today>#stories::-webkit-scrollbar-thumb:active{background:color-mix(in srgb,var(--text) 45%,transparent)}
+  @supports not selector(::-webkit-scrollbar){#v-today>#stories{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--text) 25%,transparent) transparent}}
 }
 </style>
 </head>
