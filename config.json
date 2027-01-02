@@ -688,6 +688,21 @@
           "q": "\"Brasseries du Congo\" OR \"Congo Brazzaville\" usine OR industrie OR agro-industrie OR sucre OR boissons 2027",
           "hl": "fr",
           "gl": "CG"
+        },
+        {
+          "q": "(site:reuters.com OR site:bloomberg.com) \"Coca-Cola\" OR PepsiCo OR Heineken OR Diageo OR Nestlé bottler OR prices OR packaging 2027",
+          "hl": "en",
+          "gl": "US"
+        },
+        {
+          "q": "(site:agenceecofin.com OR site:jeuneafrique.com) industrie OR usine OR brasserie OR emballage Afrique centrale OR Congo OR Cameroun 2027",
+          "hl": "fr",
+          "gl": "FR"
+        },
+        {
+          "q": "(site:plasticsnews.com OR site:icis.com OR site:packaging-europe.com) PET OR preforms OR \"beverage packaging\" OR aluminium cans 2027",
+          "hl": "en",
+          "gl": "GB"
         }
       ],
       "feeds": [
@@ -1031,6 +1046,16 @@
         },
         {
           "q": "CEMAC OR Congo \"1er janvier 2027\" \"entrée en vigueur\" OR réforme OR taxe OR tarif",
+          "hl": "fr",
+          "gl": "CM"
+        },
+        {
+          "q": "(site:agenceecofin.com OR site:adiac-congo.com) Congo \"loi de finances 2027\" OR \"conseil des ministres\" OR décret janvier",
+          "hl": "fr",
+          "gl": "CG"
+        },
+        {
+          "q": "(site:beac.int OR site:agenceecofin.com) BEAC OR CEMAC \"réglementation des changes\" OR communiqué OR décision 2027",
           "hl": "fr",
           "gl": "CM"
         }
@@ -1462,6 +1487,21 @@
           "q": "OHADA \"Acte uniforme\" OR SYSCOHADA OR \"normes comptables\" réforme OR \"entrée en vigueur\" 2027",
           "hl": "fr",
           "gl": "CI"
+        },
+        {
+          "q": "(site:reuters.com OR site:ft.com OR site:ifrs.org) IFRS OR IASB OR ISSB OR auditor 2027",
+          "hl": "en",
+          "gl": "GB"
+        },
+        {
+          "q": "(site:iasplus.com OR site:accountancyage.com OR site:icaew.com) January 2027 IFRS OR audit OR \"accounting standards\"",
+          "hl": "en",
+          "gl": "GB"
+        },
+        {
+          "q": "OHADA OR SYSCOHADA OR \"commissaires aux comptes\" (site:agenceecofin.com OR site:financialafrik.com OR site:jeuneafrique.com) 2027",
+          "hl": "fr",
+          "gl": "FR"
         }
       ],
       "feeds": [
@@ -1519,6 +1559,16 @@
         },
         {
           "q": "Lebanese expatriates OR \"Lebanese diaspora\" remittances OR business OR investment Africa 2027",
+          "hl": "en",
+          "gl": "US"
+        },
+        {
+          "q": "(site:lorientlejour.com OR site:today.lorientlejour.com) Afrique OR Africa libanais OR Lebanese entreprise OR business 2027",
+          "hl": "fr",
+          "gl": "LB"
+        },
+        {
+          "q": "(site:theafricareport.com OR site:jeuneafrique.com OR site:arabnews.com) Lebanese OR libanais Africa OR Afrique business OR investment",
           "hl": "en",
           "gl": "US"
         }
@@ -1748,6 +1798,16 @@
         },
         {
           "q": "(site:hbr.org OR site:economist.com) inflation OR \"emerging markets\" OR Africa OR consumer OR FMCG OR manufacturing",
+          "hl": "en",
+          "gl": "US"
+        },
+        {
+          "q": "(site:ft.com OR site:economist.com OR site:bloomberg.com) \"supply chain\" OR procurement OR \"working capital\" OR inflation analysis 2027",
+          "hl": "en",
+          "gl": "GB"
+        },
+        {
+          "q": "(site:mckinsey.com OR site:bcg.com OR site:hbr.org) procurement OR \"cost reduction\" OR \"working capital\" OR FMCG 2027",
           "hl": "en",
           "gl": "US"
         }
