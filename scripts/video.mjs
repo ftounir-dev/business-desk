@@ -83,6 +83,9 @@ async function deskStories() {
 }
 if (!WEEK && !process.env.BD_FAKE_TTS) { try { const D = await deskStories(); if (D.length >= 3) S = D; else console.log("desk: too few stories, using the brief's"); } catch (e) { console.log("desk: " + e.message); } }
 
+// ---- the same nonsense filter as the app: no stock tips, listicles or lifestyle pieces in the video ----
+{ const R = await import("./rules.mjs"); const bad = x => R.NONSENSE.test(String(x.title || "")) || (R.PERSONAL_TRADES && R.PERSONAL_TRADES.test(String(x.title || ""))) || /\b(we're|we are) buying\b|\bstocks? for the long haul\b/i.test(String(x.title || ""));
+  const n0 = S.length; S = S.filter(x => !bad(x)); if (S.length < n0) console.log(`video: ${n0 - S.length} weak stor${n0 - S.length > 1 ? "ies" : "y"} left out`); }
 // ---- The English edition never speaks or shows French: an English version from the brief, else a translation, else the story is dropped ----
 const FRW = /(^|[\s'’])(le|la|les|des|du|une?|est|sont|été|avec|pour|dans|sur|aux?|par|qui|que|d[ée]cret|portant|attendu|à|ce|ces|cette|leur|ses|selon|après|entre)(?=[\s,.:;!?]|$)/gi;
 const isFR = t => (String(t || "").match(FRW) || []).length >= 2 || /[àâçéèêëîïôûùœ]/i.test(String(t || "")) && (String(t || "").match(FRW) || []).length >= 1;
