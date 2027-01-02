@@ -1,21 +1,12 @@
 {
- "at": "2027-01-02T08:36:13.314Z",
+ "at": "2027-01-02T09:02:11.871Z",
  "ok": false,
  "counts": {
-  "high": 4,
+  "high": 2,
   "medium": 8,
   "low": 2
  },
  "issues": [
-  {
-   "sev": "high",
-   "where": "diesel",
-   "what": "explanation describes a fall but the price rose 4.7%",
-   "fix": "drivers rerun / analyst desk",
-   "level": "high",
-   "key": "diesel",
-   "text": "explanation describes a fall but the price rose 4.7%"
-  },
   {
    "sev": "high",
    "where": "news:diaspora",
@@ -27,21 +18,12 @@
   },
   {
    "sev": "high",
-   "where": "text",
-   "what": "2 broken values (undefined/NaN) in visible text",
-   "fix": "find the template that prints them",
-   "level": "high",
-   "key": "text",
-   "text": "2 broken values (undefined/NaN) in visible text"
-  },
-  {
-   "sev": "high",
    "where": "arabic:edition",
-   "what": "6 of 8 edition stories have no Arabic text",
+   "what": "4 of 6 edition stories have no Arabic text",
    "fix": "i18n.mjs translation pass",
    "level": "high",
    "key": "arabic:edition",
-   "text": "6 of 8 edition stories have no Arabic text"
+   "text": "4 of 6 edition stories have no Arabic text"
   },
   {
    "sev": "medium",
@@ -100,11 +82,11 @@
   {
    "sev": "medium",
    "where": "edition",
-   "what": "ar edition has 2 stories vs 8 in English",
+   "what": "ar edition has 2 stories vs 6 in English",
    "fix": "translation pass",
    "level": "medium",
    "key": "edition",
-   "text": "ar edition has 2 stories vs 8 in English"
+   "text": "ar edition has 2 stories vs 6 in English"
   },
   {
    "sev": "medium",
