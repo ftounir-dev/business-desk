@@ -277,11 +277,13 @@ if (!WEEK) {
 const LOC = { lebanon: "Beirut, Lebanon", bev: "Consumer goods", cfo: "Finance", congo: "Brazzaville, Congo", cemac: "CEMAC region", africa: "Africa", worldwide: "World", tech: "Technology", markets: "Markets" };
 const KICK = { lebanon: "LEBANON", bev: "FMCG", cfo: "TREASURY", congo: "CONGO", cemac: "CEMAC", africa: "AFRICA", worldwide: "WORLD", tech: "TECH", markets: "MARKETS" };
 const LINKS = ["Now to the news", "Also this morning", "Meanwhile", "In the region", "Elsewhere", "In business", "In technology", "On the global stage", "And finally"];
+// markets shut today (weekend or exchange holiday): the report says so, so a price that does not move is understood
+const MKT_CLOSED = (() => { const d = new Date(), wd = d.getUTCDay(), md = d.toISOString().slice(5, 10); return md === "01-01" || md === "12-25" ? (wd === 0 || wd === 6 ? "weekend and the holiday" : "holiday") : wd === 0 || wd === 6 ? "weekend" : ""; })();
 function fallbackScript() {
   return {
     intro: "",
     stories: S.map((s, i) => ({ text: `${s.breaking ? "Breaking news" : LINKS[i]} — ${clean(s.title)}. ${clean(s.detail)}${s.impact ? " " + sentence1(String(s.impact).replace(/^\s*(?:impact[^:]{0,30})\s*:\s*/i, "")) : ""}`, location: LOC[s.cat] || "" })),
-    markets: mk.length ? `We start with the markets: ${mk.join(", ")}.` : "",
+    markets: mk.length ? `We start with the markets${MKT_CLOSED ? `, which are closed for the ${MKT_CLOSED}, so these are the last closing prices` : ""}: ${mk.join(", ")}.` : "",
     events: events.length ? `Looking ahead: ${events.map(e => e.say).join(". ")}.` : "",
     onthisday: otd ? `And on this day in ${otd.year}: ${otd.text}` : "",
     outro: "That's the report. Have a good day."
@@ -293,7 +295,7 @@ async function aiScript() {
   const prompt = `You are the scriptwriter of the ${WEEK ? "WEEK IN REVIEW edition (Friday evening: the five stories that mattered most this week, and what to watch next week)" : B.edition === "evening" ? "EVENING edition (a recap of today's news, said in the evening)" : "MORNING edition"} of a short TV business reportage for Rayan, a CFO in Brazzaville (Republic of Congo). Write the voice-over as one flowing report, calm and professional like a BBC or France 24 news package — NOT a numbered list. Link stories with natural transitions ("Meanwhile, in Brazzaville…", "Across the CEMAC region…", "On the global stage…"). Use only the facts below; do not invent numbers. Say numbers the way a presenter would ("eighteen point two billion CFA francs"). About ${WEEK ? "230-260" : "320-350"} words in total.
 
 STORIES:\n${facts}
-MARKETS${WEEK ? " (change over the week)" : ""}: ${mk.join("; ")}
+MARKETS${WEEK ? " (change over the week)" : ""}${MKT_CLOSED ? ` (MARKETS ARE CLOSED for the ${MKT_CLOSED}: say so in the markets sentence — these are the last closing prices)` : ""}: ${mk.join("; ")}
 HEADLINES ABOUT THE MARKET MOVES (use ONLY these to explain why; if they don't explain it, leave that one empty):
 ${DRV.map(([id, name]) => `${name} (${dirw(M[id].change_pct).replace(/^, /, "") || "no change"}): ${(DH[id] || []).join(" | ") || "no headlines"}`).join("\n")}
 COMING UP: ${events.map(e => e.say).join("; ") || "none"}
@@ -339,6 +341,7 @@ if (BREAK && SC.stories && SC.stories[0]) {
   const eff = `For markets, oil is the first thing to watch: tension around Iran and the Gulf usually pushes crude higher.${last}${closed ? ` Markets are closed for the ${hol ? "weekend and the holidays" : "weekend"}, so the real reaction will come when trading reopens.` : ""} For Congo, an oil exporter, dearer crude lifts state revenue, while fuel and import costs rise for businesses.`;
   SC.stories[0].text = clean(String(SC.stories[0].text || "").replace(/^(Now to the news|Also this morning)\s*[—-]\s*/i, "Breaking news — ")) + " " + eff;
 }
+if (MKT_CLOSED && SC.markets && !/closed/i.test(SC.markets)) SC.markets = `Markets are closed for the ${MKT_CLOSED}, so these are the last closing prices. ` + SC.markets;
 const WHY = (SC.why && typeof SC.why === "object") ? SC.why : {};
 const drivers = WEEK ? [] : DRV.map(([id, name]) => { const why = clean(WHY[id] || "").replace(/[.]+$/, ""); const x = M[id]; const c = x.change_pct;
   return why && why.split(/\s+/).length >= 4 ? { id, name: name.charAt(0).toUpperCase() + name.slice(1), why, value: x.value, chg: isFinite(c) ? c : null, label: { eurusd: "EUR / USD", gold: "GOLD ($/oz)", brent: "BRENT ($/bbl)" }[id], fmt: { eurusd: "{:.3f}", gold: "{:,.0f}", brent: "{:.1f}" }[id], dirw: !isFinite(c) || Math.abs(c) < 0.05 ? "held steady" : c > 0 ? `rose ${Math.abs(c).toFixed(1)} percent` : `fell ${Math.abs(c).toFixed(1)} percent` } : null; }).filter(Boolean);
@@ -363,7 +366,7 @@ console.log("video: script by " + (ai ? "AI" : "template"));
 // on this day, then the question for the next edition
 const segs = [
   { kind: "intro", say: SC.intro },
-  ...(tiles.length && SC.markets ? [{ kind: "markets", tiles, chart, chart_label: "USD / XAF · last 30 days", chart_last: usd ? usd.value.toFixed(1) : "", say: clean(SC.markets) }] : []),
+  ...(tiles.length && SC.markets ? [{ kind: "markets", closed: !!MKT_CLOSED, tiles, chart, chart_label: "USD / XAF · last 30 days", chart_last: usd ? usd.value.toFixed(1) : "", say: clean(SC.markets) }] : []),
   ...(OILS.length ? [{ kind: "oils", oils: OILS, say: oilSay }] : []),
   ...S.map((s, i) => ({ kind: "story", i, title: (SC.stories[i] && SC.stories[i].ok && clean(SC.stories[i].headline || "").slice(0, 110)) || clean(s.title), source: s.source || "", kicker: s.breaking ? "BREAKING NEWS" : (KICK[s.cat] || String(s.cat || "").toUpperCase()), breaking: !!s.breaking, location: clean(SC.stories[i].location) || LOC[s.cat] || "",
     section: !!s.section, ...(SC.stories[i] && SC.stories[i].ok && SC.stories[i].tag && SC.stories[i].hi ? { tag: clean(SC.stories[i].tag).slice(0, 24), hi: clean(SC.stories[i].hi).slice(0, 48) } : {}), img: s.img || "", url: s.url || "", broll: clean((SC.stories[i] && SC.stories[i].broll) || ""), cat: s.cat, ...figOf(s, SC.stories[i]), whyOff: (SC.stories[i] && SC.stories[i].ok && clean(SC.stories[i].why || "").slice(0, 170)) || sentence1(String(s.impact || "").replace(/^\s*(?:impact[^:]{0,30})\s*:\s*/i, "")).slice(0, 170), say: clean(SC.stories[i].text) })),

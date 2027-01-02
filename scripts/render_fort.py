@@ -16,11 +16,11 @@ LANG = plan.get("lang", "en")             # en | fr | ar — the French and Arab
 LBL = {"fr": {"TODAY": "AUJOURD'HUI", "MARKETS": "MARCHÉS", "OILS": "HUILES", "AGENDA": "AGENDA", "ON THIS DAY": "CE JOUR-LÀ", "NEWS": "INFOS", "BREAKING NEWS": "ALERTE INFO",
         "MARKETS · ": "MARCHÉS · ", "USD PER TONNE · ": "USD LA TONNE · ", "SOURCE": "SOURCE", "MARKET NEWS": "ACTU MARCHÉS", "ARCHIVE · ": "ARCHIVES · ", "HISTORY": "HISTOIRE",
         "PALM OIL": "HUILE DE PALME", "SUNFLOWER OIL": "HUILE DE TOURNESOL", "SOYBEAN OIL": "HUILE DE SOJA", "DOLLAR": "DOLLAR",
-        "Markets:": "Marchés :", "Edible oils:": "Huiles alimentaires :", "today.": "aujourd'hui.", "prices.": "les prix."},
+        "Markets:": "Marchés :", "MARKETS CLOSED": "MARCHÉS FERMÉS", "Edible oils:": "Huiles alimentaires :", "today.": "aujourd'hui.", "prices.": "les prix."},
        "ar": {"TODAY": "اليوم", "MARKETS": "الأسواق", "OILS": "الزيوت", "AGENDA": "الأجندة", "ON THIS DAY": "في مثل هذا اليوم", "NEWS": "أخبار", "BREAKING NEWS": "عاجل",
         "MARKETS · ": "الأسواق · ", "USD PER TONNE · ": "دولار للطن · ", "SOURCE": "المصدر", "MARKET NEWS": "أخبار السوق", "ARCHIVE · ": "أرشيف · ", "HISTORY": "تاريخ",
         "PALM OIL": "زيت النخيل", "SUNFLOWER OIL": "زيت دوار الشمس", "SOYBEAN OIL": "زيت الصويا", "DOLLAR": "الدولار",
-        "Markets:": "الأسواق:", "Edible oils:": "الزيوت الغذائية:", "today.": "اليوم.", "prices.": "الأسعار."}}
+        "Markets:": "الأسواق:", "MARKETS CLOSED": "الأسواق مغلقة", "Edible oils:": "الزيوت الغذائية:", "today.": "اليوم.", "prices.": "الأسعار."}}
 def TR(x): return LBL.get(LANG, {}).get(x, x)
 CN = {"CONGO": ("CONGO", "الكونغو"), "LEBANON": ("LIBAN", "لبنان"), "IRAN": ("IRAN", "إيران"), "UNITED STATES": ("ÉTATS-UNIS", "الولايات المتحدة"), "USA": ("ÉTATS-UNIS", "الولايات المتحدة"),
       "ISRAEL": ("ISRAËL", "إسرائيل"), "CHINA": ("CHINE", "الصين"), "NIGERIA": ("NIGERIA", "نيجيريا"), "CAMEROON": ("CAMEROUN", "الكاميرون"), "GABON": ("GABON", "الغابون"), "FRANCE": ("FRANCE", "فرنسا"),
@@ -738,6 +738,11 @@ def build(si):
         iso_ = (lambda t: "\u2066" + t + "\u2069") if LANG == "ar" else (lambda t: t)   # numbers stay left-to-right inside Arabic
         hi = (f"{short(big['label']) if LANG != 'ar' else big['label']} {iso_(chg_txt(big.get('chg')))}." if big else TR("today."))
         hl = headline(TR("Markets:"), hi); sc.add(hl, 0, 238); y = 238 + hl.height + 6
+        if s.get("closed"):   # amber "MARKETS CLOSED" tag: prices are the last close
+            lab = TR("MARKETS CLOSED"); fw = int(tw(lab, F(18, "Bold", True), 2) + 40)
+            im, d = rgba(W, 40); x0 = X0 if LANG != "ar" else W - X0 - fw
+            d.rounded_rectangle([x0, 2, x0 + fw, 38], radius=8, fill=(217, 164, 65, 235)); mono(d, (x0 + 20, 9), lab, 18, (20, 14, 2), track=2)
+            sc.add(im, 0, y, 0.2); y += 48
         usd = next((x for x in tl if "XAF" in x["label"]), tl[0] if tl else None)
         if usd: fg = big_figure(fmt(usd["fmt"], usd["value"]), f"{usd['label']} · {chg_txt(usd.get('chg'))} · {DATE_TAG}", "CG"); sc.add(fg, 0, y, 0.2); y += fg.height + 10
         rows = [(x["label"], fmt(x["fmt"], x["value"]), chg_txt(x.get("chg")), x is big) for x in tl[:5]]

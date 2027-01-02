@@ -3466,7 +3466,7 @@ html.mfx-lock,html.mfx-lock body{overflow:hidden}
 
 /* BREAKING ribbon (phone and Fold only) */
 .brk{display:none}
-@media (max-width:1099px){
+@media all{
   .brk:not([hidden]){display:block;background:#b3131a;color:#fff}
   .brk-r{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;min-height:38px;padding:6px 12px;cursor:pointer;-webkit-tap-highlight-color:transparent}
   .brk-k{flex:none;display:inline-flex;align-items:center;gap:6px;padding:3px 8px;border-radius:6px;background:#fff;color:#b3131a;font-size:.68rem;font-weight:900;letter-spacing:.08em}
@@ -3492,7 +3492,7 @@ html.mfx-lock,html.mfx-lock body{overflow:hidden}
   .brk-s{font-size:.72rem;opacity:.8}
   .brk-p a{align-self:flex-start;padding:7px 12px;border-radius:999px;border:1.5px solid #fff;color:#fff;font-weight:700;font-size:.8rem;text-decoration:none}
 }
-@media (min-width:1100px){.brk{display:none!important}}
+@media (min-width:1100px){.brk-r{min-height:34px;padding:5px 18px}.brk-p{padding:2px 18px 12px;max-width:900px}}
 
 /* video pop-up (phone and Fold) */
 html.vpop-lock,html.vpop-lock body{overflow:hidden}
@@ -5312,7 +5312,7 @@ function vidPop(v,el){if(document.querySelector(".vpop"))return;const L=(e,f,a)=
   o.addEventListener("click",e=>{if(e.target===o||e.target.closest(".vpop-x"))close();});o.querySelector(".vpop-x").focus({preventScroll:true});}
 /* phone and Fold: a BREAKING ribbon under the markets ticker for strikes or war involving Iran, Israel, the US or the Gulf
    (they move oil and the world economy); a tap opens what happened, the market effect and the article */
-function brkRender(){const el=$("#brk");if(!el)return;const L=(e,f,a)=>lang==="fr"?f:lang==="ar"?a:e;if(matchMedia("(min-width:1100px)").matches){el.hidden=true;return;}
+function brkRender(){const el=$("#brk");if(!el)return;/* the ribbon shows on the web too */const L=(e,f,a)=>lang==="fr"?f:lang==="ar"?a:e;
   const A=/\b(iran\w*|israel\w*|hezbollah|hormuz|tehran|téhéran|persian gulf|golfe persique)\b/i,Bx=/\b(strikes?|struck|attacks?|war|missiles?|retaliat\w*|escalat\w*|bombard\w*|drones?|invasion|troops|frappes?|guerre|attaques?)\b/i;
   const en=h=>(h.t&&h.t.en)||h.title||"",sc=h=>(/\b(united states|u\.s\.|us|american|washington|trump|pentagon|israel\w*|américain\w*|états-unis)\b/i.test(en(h))?3:0)+(/\b(reuters|associated press|ap|afp|bbc|al jazeera|france 24|bloomberg|financial times|rfi)\b/i.test(h.source||"")?2:0)-(/£|heating|pump|consumers?|households?|stocks?/i.test(en(h))?4:0);
   const sig=t=>new Set(String(t).toLowerCase().match(/[a-zà-ÿ]{4,}/g)||[]),same=(x,y)=>{const a=sig(en(x)),b=sig(en(y));let n=0;for(const w of a)if(b.has(w))n++;return n>=Math.max(3,Math.min(a.size,b.size)*.5);};
