@@ -1,8 +1,8 @@
 {
- "at": "2027-01-02T15:03:32.730Z",
+ "at": "2027-01-02T16:19:20.630Z",
  "ok": false,
  "counts": {
-  "high": 4,
+  "high": 3,
   "medium": 7,
   "low": 2
  },
@@ -27,21 +27,12 @@
   },
   {
    "sev": "high",
-   "where": "edition",
-   "what": "edition has 4 stories",
-   "fix": "update.mjs summary",
-   "level": "high",
-   "key": "edition",
-   "text": "edition has 4 stories"
-  },
-  {
-   "sev": "high",
    "where": "arabic:edition",
-   "what": "3 of 4 edition stories have no Arabic text",
+   "what": "3 of 5 edition stories have no Arabic text",
    "fix": "i18n.mjs translation pass",
    "level": "high",
    "key": "arabic:edition",
-   "text": "3 of 4 edition stories have no Arabic text"
+   "text": "3 of 5 edition stories have no Arabic text"
   },
   {
    "sev": "medium",
@@ -63,15 +54,6 @@
   },
   {
    "sev": "medium",
-   "where": "news:worldwide",
-   "what": "only 2 stories in the last 48 h",
-   "fix": "widen the section's queries in config.json",
-   "level": "medium",
-   "key": "news:worldwide",
-   "text": "only 2 stories in the last 48 h"
-  },
-  {
-   "sev": "medium",
    "where": "news:industry",
    "what": "only 1 stories in the last 48 h",
    "fix": "widen the section's queries in config.json",
@@ -90,6 +72,15 @@
   },
   {
    "sev": "medium",
+   "where": "news:markets",
+   "what": "only 1 stories in the last 48 h",
+   "fix": "widen the section's queries in config.json",
+   "level": "medium",
+   "key": "news:markets",
+   "text": "only 1 stories in the last 48 h"
+  },
+  {
+   "sev": "medium",
    "where": "news:ideas",
    "what": "only 1 stories in the last 192 h",
    "fix": "widen the section's queries in config.json",
@@ -100,11 +91,11 @@
   {
    "sev": "medium",
    "where": "edition",
-   "what": "ar edition has 1 stories vs 4 in English",
+   "what": "ar edition has 2 stories vs 5 in English",
    "fix": "translation pass",
    "level": "medium",
    "key": "edition",
-   "text": "ar edition has 1 stories vs 4 in English"
+   "text": "ar edition has 2 stories vs 5 in English"
   },
   {
    "sev": "low",
