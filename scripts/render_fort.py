@@ -15,10 +15,12 @@ plan = json.load(open(sys.argv[1])); OUT, MUSIC = sys.argv[2], sys.argv[3]
 LANG = plan.get("lang", "en")             # en | fr | ar — the French and Arabic editions share this template
 LBL = {"fr": {"TODAY": "AUJOURD'HUI", "MARKETS": "MARCHÉS", "OILS": "HUILES", "AGENDA": "AGENDA", "ON THIS DAY": "CE JOUR-LÀ", "NEWS": "INFOS", "BREAKING NEWS": "ALERTE INFO",
         "MARKETS · ": "MARCHÉS · ", "USD PER TONNE · ": "USD LA TONNE · ", "SOURCE": "SOURCE", "MARKET NEWS": "ACTU MARCHÉS", "ARCHIVE · ": "ARCHIVES · ", "HISTORY": "HISTOIRE",
-        "PALM OIL": "HUILE DE PALME", "SUNFLOWER OIL": "HUILE DE TOURNESOL", "SOYBEAN OIL": "HUILE DE SOJA", "DOLLAR": "DOLLAR"},
+        "PALM OIL": "HUILE DE PALME", "SUNFLOWER OIL": "HUILE DE TOURNESOL", "SOYBEAN OIL": "HUILE DE SOJA", "DOLLAR": "DOLLAR",
+        "Markets:": "Marchés :", "Edible oils:": "Huiles alimentaires :", "today.": "aujourd'hui.", "prices.": "les prix."},
        "ar": {"TODAY": "اليوم", "MARKETS": "الأسواق", "OILS": "الزيوت", "AGENDA": "الأجندة", "ON THIS DAY": "في مثل هذا اليوم", "NEWS": "أخبار", "BREAKING NEWS": "عاجل",
         "MARKETS · ": "الأسواق · ", "USD PER TONNE · ": "دولار للطن · ", "SOURCE": "المصدر", "MARKET NEWS": "أخبار السوق", "ARCHIVE · ": "أرشيف · ", "HISTORY": "تاريخ",
-        "PALM OIL": "زيت النخيل", "SUNFLOWER OIL": "زيت دوار الشمس", "SOYBEAN OIL": "زيت الصويا", "DOLLAR": "الدولار"}}
+        "PALM OIL": "زيت النخيل", "SUNFLOWER OIL": "زيت دوار الشمس", "SOYBEAN OIL": "زيت الصويا", "DOLLAR": "الدولار",
+        "Markets:": "الأسواق:", "Edible oils:": "الزيوت الغذائية:", "today.": "اليوم.", "prices.": "الأسعار."}}
 def TR(x): return LBL.get(LANG, {}).get(x, x)
 CN = {"CONGO": ("CONGO", "الكونغو"), "LEBANON": ("LIBAN", "لبنان"), "IRAN": ("IRAN", "إيران"), "UNITED STATES": ("ÉTATS-UNIS", "الولايات المتحدة"), "USA": ("ÉTATS-UNIS", "الولايات المتحدة"),
       "ISRAEL": ("ISRAËL", "إسرائيل"), "CHINA": ("CHINE", "الصين"), "NIGERIA": ("NIGERIA", "نيجيريا"), "CAMEROON": ("CAMEROUN", "الكاميرون"), "GABON": ("GABON", "الغابون"), "FRANCE": ("FRANCE", "فرنسا"),
@@ -733,8 +735,9 @@ def build(si):
         tl = s.get("tiles") or []
         big = max(tl, key=lambda x: abs(x.get("chg") or 0)) if tl else None
         short = lambda l: re.sub(r"\s*\(.*?\)", "", l).replace(" / ", "/").title().replace("Usd/Xaf", "USD/XAF").replace("Eur/Usd", "EUR/USD")
-        hi = (f"{short(big['label'])} {chg_txt(big.get('chg'))}." if big else "today.")
-        hl = headline("Markets:", hi); sc.add(hl, 0, 238); y = 238 + hl.height + 6
+        iso_ = (lambda t: "\u2066" + t + "\u2069") if LANG == "ar" else (lambda t: t)   # numbers stay left-to-right inside Arabic
+        hi = (f"{short(big['label']) if LANG != 'ar' else big['label']} {iso_(chg_txt(big.get('chg')))}." if big else TR("today."))
+        hl = headline(TR("Markets:"), hi); sc.add(hl, 0, 238); y = 238 + hl.height + 6
         usd = next((x for x in tl if "XAF" in x["label"]), tl[0] if tl else None)
         if usd: fg = big_figure(fmt(usd["fmt"], usd["value"]), f"{usd['label']} · {chg_txt(usd.get('chg'))} · {DATE_TAG}", "CG"); sc.add(fg, 0, y, 0.2); y += fg.height + 10
         rows = [(x["label"], fmt(x["fmt"], x["value"]), chg_txt(x.get("chg")), x is big) for x in tl[:5]]
@@ -744,7 +747,9 @@ def build(si):
     elif k == "oils":
         ol = s.get("oils") or []
         big = max(ol, key=lambda x: abs(x.get("chg") or 0)) if ol else None
-        sc.add(headline("Edible oils:", f"{big['label'].split()[0].lower()} {chg_txt(big.get('chg'))}." if big and big.get("chg") is not None else "prices."), 0, 238)
+        olab = big['label'].split()[0].lower() if LANG == "en" else (big['label'].lower() if LANG == "fr" else big['label']) if big else ""
+        ochg = ("\u2066" + chg_txt(big.get('chg')) + "\u2069") if LANG == "ar" and big and big.get("chg") is not None else (chg_txt(big.get('chg')) if big and big.get("chg") is not None else "")
+        sc.add(headline(TR("Edible oils:"), f"{olab} {ochg}." if big and big.get("chg") is not None else TR("prices.")), 0, 238)
         rows = [(x["label"], f"${x['value']:,.0f}", chg_txt(x.get("chg")), x is big) for x in ol]
         sc.add(rows_card(TR("USD PER TONNE · ") + DATE_TAG, rows), X0 - 10, 340, 0.3)
     elif k == "drivers":
