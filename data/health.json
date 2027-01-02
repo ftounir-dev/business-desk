@@ -1,9 +1,9 @@
 {
- "at": "2027-01-02T14:46:50.874Z",
+ "at": "2027-01-02T15:03:32.730Z",
  "ok": false,
  "counts": {
   "high": 4,
-  "medium": 9,
+  "medium": 7,
   "low": 2
  },
  "issues": [
@@ -27,21 +27,21 @@
   },
   {
    "sev": "high",
-   "where": "news:ideas",
-   "what": "only 0 stories in the last 192 h",
-   "fix": "widen the section's queries in config.json",
-   "level": "high",
-   "key": "news:ideas",
-   "text": "only 0 stories in the last 192 h"
-  },
-  {
-   "sev": "high",
    "where": "edition",
    "what": "edition has 4 stories",
    "fix": "update.mjs summary",
    "level": "high",
    "key": "edition",
    "text": "edition has 4 stories"
+  },
+  {
+   "sev": "high",
+   "where": "arabic:edition",
+   "what": "3 of 4 edition stories have no Arabic text",
+   "fix": "i18n.mjs translation pass",
+   "level": "high",
+   "key": "arabic:edition",
+   "text": "3 of 4 edition stories have no Arabic text"
   },
   {
    "sev": "medium",
@@ -63,6 +63,15 @@
   },
   {
    "sev": "medium",
+   "where": "news:worldwide",
+   "what": "only 2 stories in the last 48 h",
+   "fix": "widen the section's queries in config.json",
+   "level": "medium",
+   "key": "news:worldwide",
+   "text": "only 2 stories in the last 48 h"
+  },
+  {
+   "sev": "medium",
    "where": "news:industry",
    "what": "only 1 stories in the last 48 h",
    "fix": "widen the section's queries in config.json",
@@ -81,48 +90,21 @@
   },
   {
    "sev": "medium",
-   "where": "news:markets",
-   "what": "only 2 stories in the last 48 h",
+   "where": "news:ideas",
+   "what": "only 1 stories in the last 192 h",
    "fix": "widen the section's queries in config.json",
    "level": "medium",
-   "key": "news:markets",
-   "text": "only 2 stories in the last 48 h"
+   "key": "news:ideas",
+   "text": "only 1 stories in the last 192 h"
   },
   {
    "sev": "medium",
    "where": "edition",
-   "what": "fr edition has 6 stories vs 4 in English",
+   "what": "ar edition has 1 stories vs 4 in English",
    "fix": "translation pass",
    "level": "medium",
    "key": "edition",
-   "text": "fr edition has 6 stories vs 4 in English"
-  },
-  {
-   "sev": "medium",
-   "where": "edition",
-   "what": "ar edition has 3 stories vs 4 in English",
-   "fix": "translation pass",
-   "level": "medium",
-   "key": "edition",
-   "text": "ar edition has 3 stories vs 4 in English"
-  },
-  {
-   "sev": "medium",
-   "where": "analyst",
-   "what": "analyst desk last wrote 21 h ago",
-   "fix": "check the scheduled task",
-   "level": "medium",
-   "key": "analyst",
-   "text": "analyst desk last wrote 21 h ago"
-  },
-  {
-   "sev": "medium",
-   "where": "arabic:edition",
-   "what": "1 of 4 edition stories have no Arabic text",
-   "fix": "i18n.mjs translation pass",
-   "level": "medium",
-   "key": "arabic:edition",
-   "text": "1 of 4 edition stories have no Arabic text"
+   "text": "ar edition has 1 stories vs 4 in English"
   },
   {
    "sev": "low",
