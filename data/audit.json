@@ -1,6 +1,270 @@
 {
  "runs": [
   {
+   "at": "2027-01-02T14:46:08.656Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "eurusd",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Europe faces persistent economic troubles, keeping the European Central Bank's policy moves in focus after an extended streak of weekly losses for the common currency."
+    },
+    {
+     "id": "gold",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Some major banks project a recovery for gold toward $4,500/oz in 2027 as inflation cools and the Fed eventually pauses rate hikes."
+    },
+    {
+     "id": "sunoil",
+     "rule": "not verified: only УкрАгроКонсалт (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Black Sea and EU sunflower seed supplies are ample after a record 2026/27 world crop (USDA), Argentina has started harvesting and Kazakhstan has a large crop; Odesa crude sunflower oil was cut repeatedly to mid-December."
+    },
+    {
+     "id": "sunoil",
+     "rule": "sources are older than the move (over 40 days)",
+     "action": "moved to background",
+     "text": "More oil on offer from Argentina: stocks rose about 25% to ~150,000 t and the 2026/27 crop forecast grew to 7.8 million t, adding to Black Sea supply."
+    },
+    {
+     "id": "sunoil",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Ukraine is shipping more raw seed and less oil: 1–17 December seed exports rose 8.6% and cake 26.6%, while the average oil export value fell 6.6% to $1,135/t; Northern Europe Feb–Mar offers were $1,315/t FOB on 17 Decemb"
+    },
+    {
+     "id": "sunoil",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Weaker demand: India's November sunflower oil imports dropped 48.7% to 114,855 t (SEA) as refiners switched to cheaper palm oil, which reached a 15-month high of 965,528 t."
+    },
+    {
+     "id": "palmoil",
+     "rule": "not verified: only no source (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Traders flagged El Niño risks that could sharply cut 2027 palm output, Sunvin Group's Anilkumar Bagani said; Malaysian futures closed 2026 at 4,835 ringgit on 31 December, up 13.39% in December."
+    },
+    {
+     "id": "palmoil",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Indonesia's palm association projects 2027 output down 3.1% to 59.87 million t and exports down 12.3% to 29.73 million t as biodiesel use grows, so less palm may reach world buyers next year."
+    },
+    {
+     "id": "palmoil",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Malaysian crude palm oil output fell 12.7% in November to about 1.87 million t (MPOB) as the low season began; The Farm Trade expects December end-stocks to drop about 8% from November's record."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.7% and MEG futures +1.9% in China, adding about 320 RMB to the raw-material cost of a tonne of PET (+4.8%)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent rose $6.01, or 7.1%, to $90.33 and WTI 5.9% to $80.87 on 31 December after Trump's security officials met on next steps in the Iran war, Reuters reported; Iran said it was ready for all-out war."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.7% and MEG futures +1.9% in China, adding about 320 RMB to the raw-material cost of a tonne of PET (+4.8%)."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned for now; US crude stocks rose 828,000 barrels and the dollar held near a 21-month high."
+    },
+    {
+     "id": "pta_cn",
+     "rule": "not verified: only no source (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "US government data showed commercial crude stocks up 4.96 million barrels to 428.27 million in the week to 25 December; Brent settled 2.62% lower at $87.03 on 30 December."
+    },
+    {
+     "id": "pta_cn",
+     "rule": "sources are older than the move (over 14 days)",
+     "action": "moved to background",
+     "text": "Reuters reported on 30 December that Trump's top security aides met at Mar-a-Lago with military action against Iran on the table; Iran said six tankers caught fire east of Hormuz and widened its control zone to the Gulf "
+    },
+    {
+     "id": "pta_cn",
+     "rule": "sources are older than the move (over 14 days)",
+     "action": "moved to background",
+     "text": "Chinese futures rose broadly on 31 December: by the morning close PTA and paraxylene were up more than 3%, fuel oil more than 4% and LPG nearly 6%."
+    },
+    {
+     "id": "pta_cn",
+     "rule": "sources are older than the move (over 14 days)",
+     "action": "moved to background",
+     "text": "Brent rose $6.01, or 7.1%, to $90.33 and WTI 5.9% to $80.87 on 31 December after Trump's security officials met on next steps in the Iran war, Reuters reported; Iran said it was ready for all-out war."
+    },
+    {
+     "id": "pta_cn",
+     "rule": "no cause confirmed by reliable sources",
+     "action": "flagged",
+     "text": "Up 5.7% in a week, from about 785 to 829 USD/t"
+    },
+    {
+     "id": "meg_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (+1.9%): no market-moving news was reported for this period."
+    },
+    {
+     "id": "px_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: +4.1% is inside this market's usual range of about ±4.5% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "sugar",
+     "rule": "not verified: only no source (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Dealers said on 28 December that Indian traders were not yet willing to import sugar, and dry weather could let some Brazilian Centre-South mills extend crushing; raw sugar fell 2.4% to 17.07 c/lb that day."
+    },
+    {
+     "id": "sugar",
+     "rule": "sources are older than the move (over 40 days)",
+     "action": "moved to background",
+     "text": "Crude oil slid to a four-month low in mid-December (WTI down more than 5% on 11 December), cutting fuel demand for ethanol and making sugar the better-paying product for Brazilian mills."
+    },
+    {
+     "id": "sugar",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "A developing El Niño threatens 2027 rainfall in Brazil, India and Thailand; India's June–September monsoon was 12.6% below normal, the weakest in 11 years, so weather news can quickly reverse the current dip."
+    },
+    {
+     "id": "sugar",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brazil produced 1.86 million t of sugar in the second half of November, up 74% year on year, as mills extended crushing after rain-delayed harvesting; a weaker real on 28 December spurred more export sales."
+    },
+    {
+     "id": "wheat",
+     "rule": "not verified: only Farm Progress (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Lower output expected in Russia and India, and Black Sea shipments still curtailed by the Russia-Ukraine war; Argus expects Russian wheat output to fall in 2027/28."
+    },
+    {
+     "id": "wheat",
+     "rule": "not verified: only Nasdaq (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "On 30 December a firmer dollar hurt US wheat export competitiveness, after nearby contracts hit life-of-contract lows earlier in the week; uncertainty over Chinese purchases lingered."
+    },
+    {
+     "id": "wheat",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Plentiful global supply and a strong dollar pushed Chicago wheat toward a 10-month low on 16 December; US export shipments in the week to 24 December were 48% below the prior week, showing weak demand."
+    },
+    {
+     "id": "maize",
+     "rule": "not verified: only CMB News (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "On 30 December the dollar firmed and crude fell 2% after an unexpected rise in US crude stocks; March corn slipped to $4.43½ a bushel, with doubts lingering over Chinese purchases."
+    },
+    {
+     "id": "maize",
+     "rule": "sources are older than the move (over 100 days)",
+     "action": "moved to background",
+     "text": "On 27 December Trump said a US chip-export bill had derailed China's plan to double US grain purchases; March corn fell 1.85% to $172.24/t on 28 December, with exports 26.84% behind last season."
+    },
+    {
+     "id": "maize",
+     "rule": "sources are older than the move (over 100 days)",
+     "action": "moved to background",
+     "text": "Harvest pressure and fund selling: as the US harvest sped up, funds cut their net long by 90,314 contracts to 55,943 in the week to 27 October; Argentine and Brazilian output was high."
+    },
+    {
+     "id": "maize",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Weak export demand: on 10 December the USDA cut its 2026/27 US corn export forecast by 2.54 million t to 80.65 million t and raised ending stocks to 47.21 million t."
+    },
+    {
+     "id": "diesel",
+     "rule": "not verified: only no source (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Part of a wider move: Brent fell 4.7% over a month too; the two move together (correlation 0.71). Main verified driver: After the US midterms, Trump said on 9 November he was highly unlikely to order new strikes on Iran "
+    },
+    {
+     "id": "diesel",
+     "rule": "no news cause: part of a wider move in a closely linked market",
+     "action": "added",
+     "text": "Part of a wider move: Brent fell 4.7% over a month too; the two move together (correlation 0.71). Main verified driver: After the US midterms, Trump said on 9 November he was highly unlikely to order new strikes on Iran "
+    },
+    {
+     "id": "diesel",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Part of a wider move: Brent fell 4.7% over a month too; the two move together (correlation 0.71). Main verified driver: After the US midterms, Trump said on 9 November he was highly unlikely to order new strikes on Iran "
+    },
+    {
+     "id": "alu",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Aluminium is heading for an annual fall of more than 11% in 2026; Middle East disruption from the Iran war affected about 9% of world primary capacity, and that supply is now returning."
+    },
+    {
+     "id": "usdcny",
+     "rule": "sources are older than the move (over 14 days)",
+     "action": "moved to background",
+     "text": "Trump said he would let a bill curbing China's access to advanced AI chips become law; Beijing vowed 'resolute countermeasures', and the dollar index rose to 106.27 on 29 December."
+    },
+    {
+     "id": "usdcny",
+     "rule": "sources are older than the move (over 14 days)",
+     "action": "moved to background",
+     "text": "On 30 December the offshore yuan firmed to a three-week high of 6.6656 per dollar after China's central bank set its official fix at the strongest level since July 2022."
+    },
+    {
+     "id": "usdcny",
+     "rule": "not verified: only investingLive (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Exporters converted foreign-currency receipts at year-end and the central bank set its 31 December midpoint at 6.6988, the strongest since July 2022; the yuan headed for about a 4.9% gain in 2026, its best year since 202"
+    },
+    {
+     "id": "usdcny",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "The yuan is up about 4.6% against the dollar in 2026 while China's central bank guides it gradually stronger but slower than markets expect; the US–China truce now runs to 10 July 2027."
+    },
+    {
+     "id": "usdcny",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "The US and China agreed on 23 December to extend their trade truce by six months to 10 July 2027; the yuan strengthened 0.42% to 6.681 per dollar on 24 December."
+    },
+    {
+     "id": "usdngn",
+     "rule": "sources are older than the move (over 40 days)",
+     "action": "moved to background",
+     "text": "Year-end dollar demand from imports and travel peaked: official-market turnover hit a 2026 record of $5.08bn in the week to 18 December, and the naira closed at N1,405/$ on 15 December, its weakest since March."
+    },
+    {
+     "id": "usdngn",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "The parallel-market rate stood at N1,530–1,540/$ on 21 December against about N1,399.5 officially, showing dollar demand the official window does not meet; analysts flag extra demand ahead of Nigeria's January 2027 elect"
+    },
+    {
+     "id": "usdngn",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Nigeria's gross reserves fell about $2.55bn in December to $50.94bn on 23 December, below the central bank's $51.04bn projection; SAMTL Research says CBN dollar sales cost about $2.4bn since October's peak."
+    }
+   ]
+  },
+  {
    "at": "2027-01-02T14:27:21.740Z",
    "mode": "rules",
    "findings": [
@@ -3855,72 +4119,6 @@
      "rule": "summary rewritten from the audited main cause",
      "action": "updated",
      "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned for now; US crude stocks rose 828,000 barrels and the dollar held near a 21-month high."
-    },
-    {
-     "id": "ojuice",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A normal fluctuation: -3.8% is inside this market's usual range of about ±9.1% over this period, so no specific event is needed to explain it."
-    }
-   ]
-  },
-  {
-   "at": "2026-12-31T11:43:26.905Z",
-   "mode": "rules",
-   "findings": [
-    {
-     "id": "silver",
-     "rule": "not verified: only FXEmpire (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "A weak 7-year Treasury auction signaled lower investor appetite for fixed-income assets, spilling over into broader precious metals weakness."
-    },
-    {
-     "id": "silver",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Fed hawkish tilt and tightening expectations strengthened the U.S. dollar and increased yields, raising the opportunity cost of holding silver."
-    },
-    {
-     "id": "pet_cn",
-     "rule": "feedstock cost change measured from PTA and MEG futures",
-     "action": "added as price data",
-     "text": "Feedstock costs rose over the week: PTA futures +5.5% and MEG futures +3.6% in China, adding about 338 RMB to the raw-material cost of a tonne of PET (+5.0%)."
-    },
-    {
-     "id": "pet_cn",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Brent rose 3.7% to $87.43 and WTI 3.8% on 31 December after The New York Times reported Trump is weighing fresh strikes on Iran; Houthi strikes on Saudi Arabia and Hormuz disruption added to the premium."
-    },
-    {
-     "id": "pet_fea",
-     "rule": "feedstock cost change measured from PTA and MEG futures",
-     "action": "added as price data",
-     "text": "Feedstock costs rose over the week: PTA futures +5.5% and MEG futures +3.6% in China, adding about 338 RMB to the raw-material cost of a tonne of PET (+5.0%)."
-    },
-    {
-     "id": "pet_fea",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned for now; US crude stocks rose 828,000 barrels and the dollar held near a 21-month high."
-    },
-    {
-     "id": "px_cn",
-     "rule": "sources are older than the move (over 100 days)",
-     "action": "moved to background",
-     "text": "Large-scale Chinese paraxylene capacities and integration expand domestic output."
-    },
-    {
-     "id": "px_cn",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A normal fluctuation: -7.8% is inside this market's usual range of about ±16.1% over this period, so no specific event is needed to explain it."
-    },
-    {
-     "id": "ojuice",
-     "rule": "not verified: only Howl.Link (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Futures under pressure as soft commodities faced broad selling."
     },
     {
      "id": "ojuice",
