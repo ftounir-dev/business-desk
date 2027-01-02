@@ -3410,6 +3410,23 @@ html.mfx-lock,html.mfx-lock body{overflow:hidden}
 }
 
 @media (max-width:1099px){#sixty .ld-hero .ld-im.mapfx{background:#030a16}#sixty .ld-hero .ld-im.mapfx .ld-art{display:none}#sixty .ld-mfx{position:absolute;inset:0}#sixty .ld-mfx canvas{width:100%;height:100%;display:block}}
+
+/* Phone and Fold: the video report button as a cinematic satellite-map card (the web keeps its own) */
+@media (max-width:1099px){
+  body #v-today #vid button.vid-mini{position:relative;isolation:isolate;overflow:hidden;display:flex!important;align-items:center;gap:16px;width:100%;min-height:118px;padding:18px 18px!important;border-radius:20px!important;border:1px solid rgba(255,255,255,.14)!important;color:#fff!important;text-align:start;
+    background:linear-gradient(95deg,rgba(3,8,18,.92) 0%,rgba(3,8,18,.62) 52%,rgba(3,8,18,.18) 100%),url(assets/world-merc.jpg) 56% 53%/210% auto no-repeat!important;box-shadow:0 10px 28px rgba(0,0,0,.28)!important;animation:vmPan 38s ease-in-out infinite alternate}
+  @keyframes vmPan{to{background-position:0 0,50% 48%}}
+  #vid .vid-mini::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:linear-gradient(90deg,#e2232a,#f5b82e);z-index:1}
+  body #v-today #vid button.vid-mini .vm-pl{flex:none;width:58px!important;height:58px!important;border-radius:50%!important;display:flex!important;align-items:center;justify-content:center;background:#e2232a!important;color:#fff!important;font-size:1.25rem!important;padding-inline-start:4px;box-shadow:0 0 0 7px rgba(226,35,42,.25),0 8px 20px rgba(0,0,0,.35)!important;animation:vmPulse 2.4s ease-out infinite}
+  @keyframes vmPulse{0%{box-shadow:0 0 0 0 rgba(226,35,42,.45),0 8px 20px rgba(0,0,0,.35)}70%{box-shadow:0 0 0 14px rgba(226,35,42,0),0 8px 20px rgba(0,0,0,.35)}100%{box-shadow:0 0 0 0 rgba(226,35,42,0),0 8px 20px rgba(0,0,0,.35)}}
+  [dir=rtl] #vid .vid-mini .vm-pl{padding-inline-start:0;padding-inline-end:4px;transform:scaleX(-1)}
+  #vid .vid-mini .vm-t{display:flex!important;flex-direction:column;gap:5px;min-width:0}
+  body #v-today #vid button.vid-mini .vm-t b{font-family:var(--display);font-size:1.18rem!important;font-weight:700!important;color:#fff!important;line-height:1.2;letter-spacing:-.01em}
+  body #v-today #vid button.vid-mini .vm-t small{font-size:.8rem!important;color:rgba(255,255,255,.82)!important;line-height:1.4;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  #vid .vid-mini:active{transform:scale(.985)}
+  #vid .vid-mini:focus-visible{outline:2px solid #f5b82e;outline-offset:2px}
+}
+@media (min-width:700px) and (max-width:1099px){body #v-today #vid .vid-mini{min-height:132px;background-size:auto,120% auto!important}}
 </style>
 </head>
 <body>
