@@ -1024,10 +1024,12 @@ const CEMAC_RE = /\b(congo|congolais\w*|congo-brazzaville|brazzaville|pointe-noi
 const OTHER_AFR_RE = /\b(uemoa|waemu|bceao|brvm|ecowas|cedeao|sénégal\w*|senegal\w*|côte d['’]ivoire|ivory coast|ivoirien\w*|mali|burkina( faso)?|niger|bénin|benin|togo|guinée|guinea|nigeria\w*|ghana\w*|kenya\w*|rdc|drc|kinshasa|abidjan|dakar|lagos|accra|nairobi|maroc|morocco|egypt\w*|égypte|afrique du sud|south africa|ethiopia|éthiopie)\b/i;
 const txtOf = h => [h.title, h.t && h.t.en, h.t && h.t.fr].filter(Boolean).join(" ");
 let moved = 0;
+/* a Congolese outlet writing about Congo rarely names the country in every headline: its stories stay in Congo unless they name another country */
+const CG_OUTLET = /Ministère des Finances|Impôts|Dépêches|adiac|echos du congo|lesechos-congobrazza|vox\.cg|\bvox\b|semaine africaine|brazzanews|tribune eco|congo-?site|gouvernement\.cg|acp congo|t[ée]l[ée] congo|sonapresse/i;
 for (const h of headlines) {
   const tx = txtOf(h), drc = /\b(rdc|drc|kinshasa|démocratique|democratic)\b/i.test(tx) && !/brazzaville|cemac|cémac|beac/i.test(tx);
   const cem = CEMAC_RE.test(tx) && !drc, oth = OTHER_AFR_RE.test(tx) || drc;
-  if (h.cat === "congo" && !cem && !((h.official || h.adiac) && /Ministère des Finances|Impôts|Dépêches|adiac/i.test(h.source + " " + (h.url || "")) && !oth)) { h.cat = "africa"; moved++; }   // official Congolese sources stay in Congo   // not about Congo or CEMAC: file under Africa
+  if (h.cat === "congo" && !cem && !((h.official || h.adiac || CG_OUTLET.test(h.source + " " + (h.url || ""))) && !oth)) { h.cat = "africa"; moved++; }   // official Congolese sources stay in Congo   // not about Congo or CEMAC: file under Africa
   else if (h.cat === "africa" && cem && !oth) { h.cat = "congo"; moved++; }
 }
 const toks = h => { const w = words((h.t && h.t.en) || h.title); return { set: new Set(w), nums: new Set(w.filter(x => /\d/.test(x))) }; };
