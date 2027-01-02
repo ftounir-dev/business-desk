@@ -1,6 +1,120 @@
 {
  "runs": [
   {
+   "at": "2027-01-02T14:27:21.740Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "soyoil",
+     "rule": "not verified: only Nasdaq (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Soybean futures posted end-of-year gains following underlying strength in bean oil and active export business."
+    },
+    {
+     "id": "soyoil",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Strong broader commodity performance in 2026 and links to energy markets supported soybean oil valuations."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.7% and MEG futures +1.9% in China, adding about 320 RMB to the raw-material cost of a tonne of PET (+4.8%)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent rose $6.01, or 7.1%, to $90.33 and WTI 5.9% to $80.87 on 31 December after Trump's security officials met on next steps in the Iran war, Reuters reported; Iran said it was ready for all-out war."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.7% and MEG futures +1.9% in China, adding about 320 RMB to the raw-material cost of a tonne of PET (+4.8%)."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned for now; US crude stocks rose 828,000 barrels and the dollar held near a 21-month high."
+    },
+    {
+     "id": "meg_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (+1.9%): no market-moving news was reported for this period."
+    },
+    {
+     "id": "meg_cn",
+     "rule": "the analyst view only says there is no trigger",
+     "action": "not used",
+     "text": "The weekly uptick lacks a direct headline catalyst. Prices follow steady operational rates in downstream Chinese units and broader feedstock linkages."
+    },
+    {
+     "id": "px_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: +4.1% is inside this market's usual range of about ±4.5% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "natgas",
+     "rule": "not verified: only Natural Gas Intelligence (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Natural gas storage glut deepened significantly, pointing toward low spring prices."
+    },
+    {
+     "id": "natgas",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "High domestic gas prices risk making US liquefied natural gas uncompetitive on global export markets."
+    },
+    {
+     "id": "natgas",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Unseasonably warm weather reduced heating demand across the United States."
+    },
+    {
+     "id": "diesel",
+     "rule": "wrong direction: less supply pushes the price up",
+     "action": "relabelled down -> up",
+     "text": "Refined product monthly averages declined from November to December."
+    },
+    {
+     "id": "diesel",
+     "rule": "not verified: only Quantum Commodity Intelligence (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Refined product monthly averages declined from November to December."
+    },
+    {
+     "id": "diesel",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "US diesel refining economics remain firm despite geopolitical developments like the Iran war truce."
+    },
+    {
+     "id": "diesel",
+     "rule": "no news cause: part of a wider move in a closely linked market",
+     "action": "added",
+     "text": "Part of a wider move: Brent fell 4.7% over a month too; the two move together (correlation 0.71). Main verified driver: After the US midterms, Trump said on 9 November he was highly unlikely to order new strikes on Iran "
+    },
+    {
+     "id": "diesel",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Part of a wider move: Brent fell 4.7% over a month too; the two move together (correlation 0.71). Main verified driver: After the US midterms, Trump said on 9 November he was highly unlikely to order new strikes on Iran "
+    },
+    {
+     "id": "gbpusd",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Former officials warn the Bank of England faces severe credibility tests, while markets price in future rate hike odds."
+    }
+   ]
+  },
+  {
    "at": "2027-01-02T13:10:47.343Z",
    "mode": "rules",
    "findings": [
@@ -3813,132 +3927,6 @@
      "rule": "move inside the usual range",
      "action": "explained as a normal fluctuation",
      "text": "A normal fluctuation: -3.8% is inside this market's usual range of about ±9.1% over this period, so no specific event is needed to explain it."
-    }
-   ]
-  },
-  {
-   "at": "2026-12-31T10:48:25.230Z",
-   "mode": "rules",
-   "findings": [
-    {
-     "id": "sunoil",
-     "rule": "correlation explanation rested on an unverified source",
-     "action": "replaced by the computed figures",
-     "text": "Over 90 days it moves largely independently of Palm oil (0.16), largely independently of Soybean oil (-0.1), largely independently of Brent (0.08)."
-    },
-    {
-     "id": "sunoil",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Weaker demand: India's November sunflower oil imports dropped 48.7% to 114,855 t (SEA) as refiners switched to cheaper palm oil, which reached a 15-month high of 965,528 t."
-    },
-    {
-     "id": "pet_cn",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Tariffs on resin imports are being debated to see if they might backfire on US resin producers, altering trade flows."
-    },
-    {
-     "id": "pet_cn",
-     "rule": "feedstock cost change measured from PTA and MEG futures",
-     "action": "added as price data",
-     "text": "Feedstock costs rose over the week: PTA futures +5.5% and MEG futures +3.6% in China, adding about 338 RMB to the raw-material cost of a tonne of PET (+5.0%)."
-    },
-    {
-     "id": "pet_cn",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Feedstock costs rose over the week: PTA futures +5.5% and MEG futures +3.6% in China, adding about 338 RMB to the raw-material cost of a tonne of PET (+5.0%)."
-    },
-    {
-     "id": "pet_fea",
-     "rule": "feedstock cost change measured from PTA and MEG futures",
-     "action": "added as price data",
-     "text": "Feedstock costs rose over the week: PTA futures +5.5% and MEG futures +3.6% in China, adding about 338 RMB to the raw-material cost of a tonne of PET (+5.0%)."
-    },
-    {
-     "id": "pet_fea",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned for now; US crude stocks rose 828,000 barrels and the dollar held near a 21-month high."
-    },
-    {
-     "id": "wheat",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Global wheat markets face downward pressure from comfortable supply projections, though regional milling costs diverge from global futures."
-    },
-    {
-     "id": "coffee",
-     "rule": "not verified: only Barchart.com (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Arabica rebounded slightly at times due to lower pending Brazil coffee gradings and index rebalance buying expectations."
-    },
-    {
-     "id": "coffee",
-     "rule": "not verified: only no source (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Coffee prices slip on Brazilian real weakness and ample supplies."
-    },
-    {
-     "id": "coffee",
-     "rule": "no cause confirmed by reliable sources",
-     "action": "flagged",
-     "text": "Down 7.2% over a week, from ~6,515 to 6,046 USD/t"
-    },
-    {
-     "id": "coffee",
-     "rule": "summary replaced: no reliable cause for the move",
-     "action": "updated",
-     "text": "Down 7.2% over a week, from ~6,515 to 6,046 USD/t"
-    },
-    {
-     "id": "ojuice",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Soft commodity futures including coffee, sugar, and orange juice face broader sector-wide selling pressure heading into late 2026."
-    },
-    {
-     "id": "ojuice",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A normal fluctuation: +4.4% is inside this market's usual range of about ±18.7% over this period, so no specific event is needed to explain it."
-    },
-    {
-     "id": "diesel",
-     "rule": "not verified: only Newsquawk (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "US weekly EIA heating oil inventories posted a decline of 0.785 million barrels against a previous build of 0.438 million barrels."
-    },
-    {
-     "id": "diesel",
-     "rule": "not verified: only Quantum Commodity Intelligence (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Refining cracks for gasoil slid to six-month lows below $40/b as crude prices extended losses West of Suez."
-    },
-    {
-     "id": "diesel",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Despite sharp fourth-quarter drops, US diesel ends 2026 roughly $1.50 per gallon higher year-on-year following earlier supply shocks."
-    },
-    {
-     "id": "diesel",
-     "rule": "no news cause: part of a wider move in a closely linked market",
-     "action": "added",
-     "text": "Part of a wider move: Brent fell 6.2% over a month too; the two move together (correlation 0.71). Main verified driver: Houthis said they attacked Saudi energy sites in Najran, Jazan and an Aramco pumping station near Ya"
-    },
-    {
-     "id": "diesel",
-     "rule": "correlation explanation rested on an unverified source",
-     "action": "replaced by the computed figures",
-     "text": "Over 90 days it moves closely with Brent (0.71), closely with Crude Oil WTI (0.74)."
-    },
-    {
-     "id": "diesel",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Part of a wider move: Brent fell 6.2% over a month too; the two move together (correlation 0.71). Main verified driver: Houthis said they attacked Saudi energy sites in Najran, Jazan and an Aramco pumping station near Ya"
     }
    ]
   }

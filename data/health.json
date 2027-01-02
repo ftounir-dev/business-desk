@@ -1,9 +1,9 @@
 {
- "at": "2027-01-02T13:14:16.764Z",
+ "at": "2027-01-02T14:28:27.143Z",
  "ok": false,
  "counts": {
   "high": 3,
-  "medium": 7,
+  "medium": 9,
   "low": 2
  },
  "issues": [
@@ -27,12 +27,12 @@
   },
   {
    "sev": "high",
-   "where": "arabic:edition",
-   "what": "6 of 6 edition stories have no Arabic text",
-   "fix": "i18n.mjs translation pass",
+   "where": "edition",
+   "what": "edition has 4 stories",
+   "fix": "update.mjs summary",
    "level": "high",
-   "key": "arabic:edition",
-   "text": "6 of 6 edition stories have no Arabic text"
+   "key": "edition",
+   "text": "edition has 4 stories"
   },
   {
    "sev": "medium",
@@ -72,30 +72,48 @@
   },
   {
    "sev": "medium",
+   "where": "news:markets",
+   "what": "only 2 stories in the last 48 h",
+   "fix": "widen the section's queries in config.json",
+   "level": "medium",
+   "key": "news:markets",
+   "text": "only 2 stories in the last 48 h"
+  },
+  {
+   "sev": "medium",
    "where": "news:ideas",
-   "what": "only 2 stories in the last 192 h",
+   "what": "only 1 stories in the last 192 h",
    "fix": "widen the section's queries in config.json",
    "level": "medium",
    "key": "news:ideas",
-   "text": "only 2 stories in the last 192 h"
+   "text": "only 1 stories in the last 192 h"
   },
   {
    "sev": "medium",
    "where": "edition",
-   "what": "ar edition has 0 stories vs 6 in English",
+   "what": "ar edition has 2 stories vs 4 in English",
    "fix": "translation pass",
    "level": "medium",
    "key": "edition",
-   "text": "ar edition has 0 stories vs 6 in English"
+   "text": "ar edition has 2 stories vs 4 in English"
   },
   {
    "sev": "medium",
    "where": "analyst",
-   "what": "analyst desk last wrote 20 h ago",
+   "what": "analyst desk last wrote 21 h ago",
    "fix": "check the scheduled task",
    "level": "medium",
    "key": "analyst",
-   "text": "analyst desk last wrote 20 h ago"
+   "text": "analyst desk last wrote 21 h ago"
+  },
+  {
+   "sev": "medium",
+   "where": "arabic:edition",
+   "what": "2 of 4 edition stories have no Arabic text",
+   "fix": "i18n.mjs translation pass",
+   "level": "medium",
+   "key": "arabic:edition",
+   "text": "2 of 4 edition stories have no Arabic text"
   },
   {
    "sev": "low",
