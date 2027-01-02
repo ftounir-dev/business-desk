@@ -3414,10 +3414,12 @@ html.mfx-lock,html.mfx-lock body{overflow:hidden}
 /* Phone and Fold: the video report button as a cinematic satellite-map card (the web keeps its own) */
 @media (max-width:1099px){
   body #v-today #vid button.vid-mini{position:relative;isolation:isolate;overflow:hidden;display:flex!important;align-items:center;gap:16px;width:100%;min-height:118px;padding:18px 18px!important;border-radius:20px!important;border:1px solid rgba(255,255,255,.14)!important;color:#fff!important;text-align:start;
-    background:linear-gradient(95deg,rgba(3,8,18,.92) 0%,rgba(3,8,18,.62) 52%,rgba(3,8,18,.18) 100%),url(assets/world-merc.jpg) 56% 53%/210% auto no-repeat!important;box-shadow:0 10px 28px rgba(0,0,0,.28)!important;animation:vmPan 38s ease-in-out infinite alternate}
+    background:linear-gradient(95deg,rgba(3,8,18,.92) 0%,rgba(3,8,18,.62) 52%,rgba(3,8,18,.18) 100%),url(assets/world-merc.jpg) 56% 53%/210% auto no-repeat!important;box-shadow:0 10px 28px rgba(0,0,0,.28)!important}
   @keyframes vmPan{to{background-position:0 0,50% 48%}}
   #vid .vid-mini::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:linear-gradient(90deg,#e2232a,#f5b82e);z-index:1}
-  body #v-today #vid button.vid-mini .vm-pl{flex:none;width:58px!important;height:58px!important;border-radius:50%!important;display:flex!important;align-items:center;justify-content:center;background:#e2232a!important;color:#fff!important;font-size:1.25rem!important;padding-inline-start:4px;box-shadow:0 0 0 7px rgba(226,35,42,.25),0 8px 20px rgba(0,0,0,.35)!important;animation:vmPulse 2.4s ease-out infinite}
+  body #v-today #vid button.vid-mini .vm-pl{flex:none;width:58px!important;height:58px!important;border-radius:50%!important;display:flex!important;align-items:center;justify-content:center;background:#e2232a!important;color:#fff!important;font-size:1.25rem!important;padding-inline-start:4px;position:relative;box-shadow:0 8px 20px rgba(0,0,0,.35)!important}
+  body #v-today #vid button.vid-mini .vm-pl::before{content:"";position:absolute;inset:-7px;border-radius:50%;border:3px solid rgba(226,35,42,.55);animation:vmRing 2.4s ease-out infinite;will-change:transform,opacity;pointer-events:none}
+  @keyframes vmRing{0%{transform:scale(.85);opacity:.9}80%,100%{transform:scale(1.35);opacity:0}}
   @keyframes vmPulse{0%{box-shadow:0 0 0 0 rgba(226,35,42,.45),0 8px 20px rgba(0,0,0,.35)}70%{box-shadow:0 0 0 14px rgba(226,35,42,0),0 8px 20px rgba(0,0,0,.35)}100%{box-shadow:0 0 0 0 rgba(226,35,42,0),0 8px 20px rgba(0,0,0,.35)}}
   [dir=rtl] #vid .vid-mini .vm-pl{padding-inline-start:0;padding-inline-end:4px;transform:scaleX(-1)}
   #vid .vid-mini .vm-t{display:flex!important;flex-direction:column;gap:5px;min-width:0}
@@ -3427,6 +3429,21 @@ html.mfx-lock,html.mfx-lock body{overflow:hidden}
   #vid .vid-mini:focus-visible{outline:2px solid #f5b82e;outline-offset:2px}
 }
 @media (min-width:700px) and (max-width:1099px){body #v-today #vid .vid-mini{min-height:132px;background-size:auto,120% auto!important}}
+
+/* Smooth, bug-free scrolling on phone and Fold (the web is untouched) */
+@media (max-width:1099px){
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{overscroll-behavior-y:contain}                    /* the app's own pull-to-refresh, not the browser's, and no double bounce */
+  #sixty .st-row{overscroll-behavior-x:contain;touch-action:pan-x pan-y;scroll-padding-inline:2px}
+  .mk-jump,#mk .mgroup>h3{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:var(--bg)!important}   /* blur under sticky bars makes every scroll frame expensive */
+  .mkv-b,.sw,.watch,#stv,.nrd-p,.me-p{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+  #sixty .ld-c,#vid .vid-mini,.mv{-webkit-tap-highlight-color:transparent}
+  #sixty .ld-hero .ld-im canvas,#stv .stv-mfx canvas{transform:translateZ(0)}
+  img{-webkit-user-drag:none}
+}
+@media (max-width:1099px) and (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
 </style>
 </head>
 <body>
@@ -5176,7 +5193,7 @@ function mkSummary(rows){const L=(e,f,a)=>lang==="fr"?f:lang==="ar"?a:e;const hi
 function heroMap(){if(matchMedia("(min-width:1100px)").matches)return;const b=document.querySelector("#sixty .ld-hero");if(!b)return;const im=b.querySelector(".ld-im");if(!im||im.querySelector("img"))return;
   if(!window.MapFX){window.addEventListener("load",()=>setTimeout(heroMap,50),{once:true});return;}
   const S=window.__ST||[],g=S[+b.dataset.lead],x=g&&g.it[+b.dataset.li||0];if(!x)return;im.classList.add("mapfx");const box=document.createElement("span");box.className="ld-mfx";im.appendChild(box);
-  MapFX.cover(box,{t:x.t,sum:x.sum,note:x.note,c:x.c,url:x.url},lang==="fr"?"fr":"en",g.lb);}
+  MapFX.cover(box,{t:x.t,sum:x.sum,note:x.note,c:x.c,url:x.url},lang==="fr"?"fr":"en",g.lb,{settle:true});}
 /* "Your markets today" opens as a pop-up; close with ✕, a tap outside, or Escape */
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".mk-sum-btn");if(!b)return;const tp=b.parentElement.querySelector(".mk-sum-tpl");if(!tp)return;
   const o=document.createElement("div");o.className="mk-pop";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");

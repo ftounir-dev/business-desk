@@ -162,9 +162,11 @@ function paintScene(R, sc, t, fade) {
 
 /* ---------- per-story cover: a short looping scene ---------- */
 const covers = new WeakMap();
-function cover(el, st, lang, label) {
+function cover(el, st, lang, label, opts = {}) {
   stopCover(el); loadBase(); el.innerHTML = '<canvas class="mfx-c"></canvas>'; const cv = el.firstChild, R = Renderer(cv); let raf = 0, t0 = 0, sc = null, from = null, to = null, dead = false;
-  const run = ts => { if (dead) return; if (!cv.isConnected) { dead = true; return; } R.size(); if (!t0) t0 = ts; const t = (ts - t0) / 1000;
+  /* opts.settle: play the flight once, then keep the last frame (no animation while the page scrolls) */
+  const run = ts => { if (dead) return; if (!cv.isConnected) { dead = true; return; } if (document.hidden) { raf = requestAnimationFrame(run); return; } R.size(); if (!t0) t0 = ts; const t = (ts - t0) / 1000;
+    if (opts.settle && t > 4.2) { paintScene(R, sc, 4.2, 1); return; }
     if (!to) { to = target(sc, R.W, R.H); from = { x: to.x, y: to.y + .02, z: Math.max(1.2, to.z - 2.2) }; }
     const k = ease(clamp(t / 2.4, 0, 1)); R.cam.x = from.x + (to.x - from.x) * k; R.cam.y = from.y + (to.y - from.y) * k; R.cam.z = from.z + (to.z - from.z) * k + Math.sin(t / 5) * .03 * k;
     paintScene(R, sc, t, 1); raf = requestAnimationFrame(run); };
