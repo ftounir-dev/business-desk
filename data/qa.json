@@ -1,12 +1,12 @@
 {
- "at": "2027-01-02T18:09:54.414Z",
+ "at": "2027-01-02T18:20:07.923Z",
  "checked": {
   "markets": 29,
   "news": 45,
-  "briefing": 5
+  "briefing": 4
  },
- "found": 7,
- "fixed": 7,
+ "found": 9,
+ "fixed": 9,
  "issues": [
   {
    "area": "history",
@@ -35,6 +35,14 @@
   {
    "area": "history",
    "what": "diesel: 1M -16.7% vs -12.9% from its own series"
+  },
+  {
+   "area": "news",
+   "what": "junk: «Wall Street's Santa Claus rally fizzles — but we're buying two AI stoc» (CNBC)"
+  },
+  {
+   "area": "briefing",
+   "what": "junk in today's briefing: «Wall Street's Santa Claus rally fizzles — but we're buying two AI stoc»"
   }
  ],
  "corrections": [
@@ -65,14 +73,17 @@
   {
    "area": "history",
    "what": "diesel: 1M recomputed"
+  },
+  {
+   "area": "news",
+   "what": "removed"
+  },
+  {
+   "area": "briefing",
+   "what": "removed"
   }
  ],
  "history": [
-  {
-   "at": "2027-01-01T04:12:05.139Z",
-   "found": 18,
-   "fixed": 18
-  },
   {
    "at": "2027-01-01T04:23:26.914Z",
    "found": 4,
@@ -1067,6 +1078,11 @@
    "at": "2027-01-02T18:09:54.414Z",
    "found": 7,
    "fixed": 7
+  },
+  {
+   "at": "2027-01-02T18:20:07.923Z",
+   "found": 9,
+   "fixed": 9
   }
  ]
 }
