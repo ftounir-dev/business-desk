@@ -3370,6 +3370,46 @@ html.mfx-lock,html.mfx-lock body{overflow:hidden}
 #stv .stv-mfx{position:absolute;inset:0}#stv .stv-mfx canvas{width:100%;height:100%;display:block}
 #stv .stv-inset{position:absolute;inset-inline-end:12px;bottom:12px;width:34%;max-width:170px;aspect-ratio:4/3;border-radius:12px;overflow:hidden;border:2px solid rgba(255,255,255,.9);box-shadow:0 8px 24px rgba(0,0,0,.45);z-index:2}
 #stv .stv-inset img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* Phone and Fold Today, reorganised: one swipeable row of circles, a lead story, then a clean list (the web keeps its own layout) */
+@media (max-width:1099px){
+  #sixty .ld-hi{margin:0 0 10px}#sixty .ld-hi b{font-size:1.3rem}#sixty .ld-hi span{font-size:.82rem}
+  #sixty .st-row{display:flex!important;grid-template-columns:none!important;gap:12px!important;overflow-x:auto!important;overflow-y:hidden;scroll-snap-type:x proximity;padding:6px 2px 12px!important;margin:0 -2px 4px!important;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  #sixty .st-row::-webkit-scrollbar{display:none}
+  #sixty .st-b{flex:0 0 66px!important;width:66px!important;scroll-snap-align:start;gap:6px!important}
+  #sixty .st-b .st-o{width:62px!important;height:62px!important}
+  #sixty .st-b .st-l{font-size:.68rem!important;line-height:1.2!important;max-width:66px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-align:center}
+  #sixty .ld-h{margin:10px 0 10px!important;display:flex!important;align-items:center;gap:8px}
+  #sixty .ld-h::after{content:"";flex:1;height:1px;background:var(--line)}
+  #sixty .ld-list{gap:0!important;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  #sixty .ld-c{border:0!important;border-radius:0!important;background:transparent!important;padding:12px 14px!important;gap:12px!important}
+  #sixty .ld-c+.ld-c{border-top:1px solid var(--line)!important}
+  #sixty .ld-c::before{inset-block:14px!important}
+  #sixty .ld-c:not(.ld-hero) .ld-im{width:64px!important;min-height:64px!important;height:64px;border-radius:12px}
+  #sixty .ld-c:not(.ld-hero) .ld-t{font-size:.9rem!important;-webkit-line-clamp:2!important}
+  #sixty .ld-c:not(.ld-hero) .ld-w{-webkit-line-clamp:1!important;font-size:.78rem!important}
+  /* the lead story */
+  #sixty .ld-hero{flex-direction:column!important;padding:0 0 14px!important;gap:0!important}
+  #sixty .ld-hero::before{display:none}
+  #sixty .ld-hero .ld-im{width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:16/8;border-radius:0!important}
+  #sixty .ld-hero .ld-art{padding:18px 30%!important}
+  #sixty .ld-hero .ld-tx{padding:12px 16px 0!important;gap:6px!important}
+  #sixty .ld-hero .ld-k{font-size:.74rem!important}
+  #sixty .ld-hero .ld-t{font-size:1.18rem!important;line-height:1.3!important;-webkit-line-clamp:3!important;font-family:var(--display)}
+  #sixty .ld-hero .ld-w{font-size:.86rem!important;-webkit-line-clamp:3!important;line-height:1.45!important}
+}
+@media (min-width:700px) and (max-width:1099px){
+  #sixty .st-row{justify-content:space-between}
+  #sixty .st-b{flex:1 0 66px!important}
+  #sixty .ld-list{display:grid!important;grid-template-columns:1fr 1fr!important;gap:0!important}
+  #sixty .ld-hero{grid-column:1 / -1;flex-direction:row!important;padding:0!important}
+  #sixty .ld-hero .ld-im{width:50%!important;aspect-ratio:16/10}
+  #sixty .ld-hero .ld-tx{padding:18px 20px!important;justify-content:center}
+  #sixty .ld-c:nth-child(2){border-top:1px solid var(--line)!important}
+  #sixty .ld-c:not(.ld-hero):nth-child(odd){border-inline-start:1px solid var(--line)}
+}
+
+@media (max-width:1099px){#sixty .ld-hero .ld-im.mapfx{background:#030a16}#sixty .ld-hero .ld-im.mapfx .ld-art{display:none}#sixty .ld-mfx{position:absolute;inset:0}#sixty .ld-mfx canvas{width:100%;height:100%;display:block}}
 </style>
 </head>
 <body>
@@ -3703,7 +3743,7 @@ function storyOpen(si,ii){const S=window.__ST||[];if(!S[si])return;const L=(e,f,
 function webLines(S){const L=(e,f,a)=>lang==="fr"?f:lang==="ar"?a:e;
   const ago=d=>{if(!d)return"";const m=Math.round((Date.now()-new Date(d))/6e4);return m<60?L(`${Math.max(1,m)} min`,`${Math.max(1,m)} min`,`${Math.max(1,m)} د`):m<1440?L(`${Math.round(m/60)} h`,`${Math.round(m/60)} h`,`${Math.round(m/60)} س`):L(`${Math.round(m/1440)} d`,`${Math.round(m/1440)} j`,`${Math.round(m/1440)} ي`);};
   if(!S.length)return `<p class="wl-empty">${L("No news right now.","Pas d'actualité pour le moment.","لا أخبار الآن.")}</p>`;
-  return `<button type="button" class="mfx-card wl-mfx" data-mfx><span class="mfx-card-bg" aria-hidden="true"></span><span class="mfx-card-pl" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="mfx-card-tx"><b>${L("Today on the map","Le jour sur la carte","اليوم على الخريطة")}</b><span>${L("Your briefing, animated and narrated · about 3 min","Votre point animé et commenté · environ 3 min","ملخصك مع خريطة وصوت · حوالي 3 دقائق")}</span></span></button><div class="wl">${S.map(g=>`<section class="wl-s" style="--cc:${g.cc}"><h3 class="wl-sh"><span class="wl-ic">${stIco(g.id,g.e)}</span>${esc(g.lb)}</h3><ol class="wl-l">${g.it.map(x=>`<li><a class="wl-a" href="${esc(x.url||"#")}" target="_blank" rel="noopener"${x.note&&x.note.why?` title="${esc(x.note.why)}"`:""}><span class="wl-t">${esc(x.t)}</span><span class="wl-m">${esc(x.src||"")}${x.d?` · ${ago(x.d)}`:""}</span></a></li>`).join("")}</ol></section>`).join("")}</div>`;}
+  return `<div class="wl">${S.map(g=>`<section class="wl-s" style="--cc:${g.cc}"><h3 class="wl-sh"><span class="wl-ic">${stIco(g.id,g.e)}</span>${esc(g.lb)}</h3><ol class="wl-l">${g.it.map(x=>`<li><a class="wl-a" href="${esc(x.url||"#")}" target="_blank" rel="noopener"${x.note&&x.note.why?` title="${esc(x.note.why)}"`:""}><span class="wl-t">${esc(x.t)}</span><span class="wl-m">${esc(x.src||"")}${x.d?` · ${ago(x.d)}`:""}</span></a></li>`).join("")}</ol></section>`).join("")}</div>`;}
 function renderSixty(){if(matchMedia("(max-width:1099px)").matches)tcFilter="all";   // phone and fold: sections open as stories, not filters
 
   const FLUFF=/\b(time to (buy|sell)|prediction:|investment in [\w .&-]+ (made )?today|worth this much|if you invested|could make you|here'?s what i think|what i think it'?s worth|could (rise|soar|jump|surge|double) \d|beat the s&p|is it a buy|should you buy|stocks? to buy|millionaire|(\d+|three|two|five) reasons why|playoffs?|touchdown|quarterback|head coach|tupelo|varsity|defen[cs]e (led|held)|season opener)\b/i;
@@ -3797,11 +3837,9 @@ function renderSixty(){if(matchMedia("(max-width:1099px)").matches)tcFilter="all
     html=`<div class="ld-hi"><b>${gr}, Rayan</b><span>${L("Here is what matters to you today","Voici ce qui compte pour vous aujourd'hui","إليك ما يهمك اليوم")}</span></div>`+html;
     const q=u=>esc(u).replace(/'/g,"%27");
     const card=(g,i)=>{const x=g.it.find(y=>!y.url||!SEENS[y.url])||g.it[0],ph=goodImg(x.img),tp=topicOf(`${x.t} ${x.sum||""}`)||"growth",N=x.note,why=(N&&N.why)||x.imp||x.sum||"";
-      return `<button type="button" class="ld-c" data-lead="${i}" data-li="${g.it.indexOf(x)}" style="--cc:${g.cc}"><span class="ld-im${ph?" ph":""}">${ph?`<img src="${esc(ph)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:""}<span class="ld-art">${ART[tp]}</span></span>
+      return `<button type="button" class="ld-c${i===0?" ld-hero":""}" data-lead="${i}" data-li="${g.it.indexOf(x)}" style="--cc:${g.cc}"><span class="ld-im${ph?" ph":""}">${ph?`<img src="${esc(ph)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:""}<span class="ld-art">${ART[tp]}</span></span>
         <span class="ld-tx"><span class="ld-k"><span class="ld-e">${stIco(g.id,g.e)}</span>${esc(g.lb)}<i>·</i>${esc(x.src)}</span><b class="ld-t">${esc(x.t)}</b>${why?`<span class="ld-w">${esc(why)}</span>`:""}</span></button>`;};
     var leadHtml=S.length?`<h3 class="ld-h">${L("Leading now","À la une maintenant","الأبرز الآن")}</h3><div class="ld-list">${S.map(card).join("")}</div>`:"";}
-   const mapCard=`<button type="button" class="mfx-card" data-mfx><span class="mfx-card-bg" aria-hidden="true"></span><span class="mfx-card-pl" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="mfx-card-tx"><b>${L("Today on the map","Le jour sur la carte","اليوم على الخريطة")}</b><span>${L("Your briefing, animated and narrated · about 3 min","Votre point animé et commenté · environ 3 min","ملخصك مع خريطة وصوت · حوالي 3 دقائق")}</span></span></button>`;
-   html+=mapCard;
    html+=`<div class="st-row" role="list">${S.map((g,i)=>`<button type="button" class="st-b${allSeen(g)?" seen":""}" role="listitem" data-st="${i}" style="--cc:${g.cc}"><span class="st-o"><span class="st-i">${stIco(g.id,g.e)}</span></span><span class="st-l">${esc(g.lb)}</span></button>`).join("")}</div>`+leadHtml;}
 
   if(tcFilter==="all"){
@@ -3830,6 +3868,7 @@ function renderSixty(){if(matchMedia("(max-width:1099px)").matches)tcFilter="all
   if(matchMedia("(max-width:1099px)").matches)$("#sixty").querySelectorAll("a.nh").forEach(a=>{if(!a.querySelector(".nh-d"))return;a.addEventListener("click",e=>{if(e.target.closest(".nh-go"))return;e.preventDefault();a.classList.toggle("nd-x");});});   // phone: a tap shows the summary; "Read the article" opens it
   $("#sixty").querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>storyOpen(+b.dataset.st,0));
   $("#sixty").querySelectorAll("[data-lead]").forEach(b=>b.onclick=()=>storyOpen(+b.dataset.lead,+b.dataset.li||0));
+  heroMap();
   $("#sixty").querySelectorAll(".nd-all").forEach(b=>b.onclick=()=>{const sec=b.closest(".nd-sec"),o=sec.classList.toggle("nd-open");b.setAttribute("aria-expanded",o);b.textContent=o?L("Show less","Réduire","عرض أقل"):L("See all","Tout voir","عرض الكل");if(!o)sec.scrollIntoView({block:"start",behavior:"smooth"});packSixty();});
   packSixty();
   dkNudge($("#sixty .nd-row"),"nd_nudge");
@@ -5116,9 +5155,11 @@ function mkSummary(rows){const L=(e,f,a)=>lang==="fr"?f:lang==="ar"?a:e;const hi
   if(ex.length)out.push(L(`At ${ex.map(([m,w])=>`${w}: ${esc(nm(m))}`).join("; ")}.`,`${ex.map(([m,w])=>`${esc(nm(m))} à ${w}`).join(" ; ")}.`,`${ex.map(([m,w])=>`${esc(nm(m))} عند ${w}`).join("؛ ")}.`));
   const ttl=L("Your markets today","Vos marchés aujourd'hui","أسواقك اليوم");
   return `<button type="button" class="mk-sum-btn" aria-haspopup="dialog"><span class="mk-sb-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-6"/></svg></span><span class="mk-sb-t">${ttl}</span><span class="mk-sb-a" aria-hidden="true">›</span></button><template class="mk-sum-tpl"><div class="mk-sum"><span class="mk-sum-k">${ttl}</span><ul>${out.map(x=>`<li>${x}</li>`).join("")}</ul></div></template>`;}
-/* "Today on the map": the animated, narrated map briefing (English or French; Arabic readers get English) */
-document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-mfx]");if(!b||!window.MapFX)return;const S=window.__ST||[];if(!S.length)return;
-  MapFX.play(S,window.B||B,lang==="fr"?"fr":"en",{onRead:sc=>{const si=sc.si,ii=Math.max(0,(S[si]&&S[si].it||[]).findIndex(x=>x.url===sc.url));if(si!=null&&S[si])storyOpen(si,ii);}});});
+/* phone and Fold: the lead story's picture is a live satellite-map scene of its place (a press photo, when there is one, stays) */
+function heroMap(){if(matchMedia("(min-width:1100px)").matches)return;const b=document.querySelector("#sixty .ld-hero");if(!b)return;const im=b.querySelector(".ld-im");if(!im||im.querySelector("img"))return;
+  if(!window.MapFX){window.addEventListener("load",()=>setTimeout(heroMap,50),{once:true});return;}
+  const S=window.__ST||[],g=S[+b.dataset.lead],x=g&&g.it[+b.dataset.li||0];if(!x)return;im.classList.add("mapfx");const box=document.createElement("span");box.className="ld-mfx";im.appendChild(box);
+  MapFX.cover(box,{t:x.t,sum:x.sum,note:x.note,c:x.c,url:x.url},lang==="fr"?"fr":"en",g.lb);}
 /* "Your markets today" opens as a pop-up; close with ✕, a tap outside, or Escape */
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".mk-sum-btn");if(!b)return;const tp=b.parentElement.querySelector(".mk-sum-tpl");if(!tp)return;
   const o=document.createElement("div");o.className="mk-pop";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");
