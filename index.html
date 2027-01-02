@@ -3444,6 +3444,25 @@ html.mfx-lock,html.mfx-lock body{overflow:hidden}
 @media (max-width:1099px) and (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+/* Leading now: tap to open the note in place (phone and Fold) */
+.ld-more{display:none}
+@media (max-width:1099px){
+  #sixty .ld-c{flex-wrap:wrap;cursor:pointer;outline:none}
+  #sixty .ld-c:focus-visible{box-shadow:inset 0 0 0 2px var(--cc)}
+  #sixty .ld-c.open .ld-w{display:none}
+  #sixty .ld-c.open .ld-t{-webkit-line-clamp:unset!important;display:block}
+  #sixty .ld-c.open .ld-more{display:flex;flex-direction:column;gap:10px;flex-basis:100%;padding:4px 2px 2px;animation:ldIn .22s ease both}
+  #sixty .ld-hero.open .ld-more{padding:12px 16px 0}
+  @keyframes ldIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+  #sixty .ld-b{display:flex;flex-direction:column;gap:3px}
+  #sixty .ld-b b{font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  #sixty .ld-b>span{font-size:.88rem;line-height:1.5;color:var(--text)}
+  #sixty .ld-why{padding-inline-start:10px;border-inline-start:3px solid var(--cc)}
+  #sixty .ld-why b{color:var(--cc)}
+  #sixty .ld-go{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin-top:2px;padding:9px 14px;border-radius:999px;border:1.5px solid var(--cc);color:var(--text);font-size:.84rem;font-weight:700;text-decoration:none}
+  #sixty .ld-go:active{transform:scale(.97)}
+}
 </style>
 </head>
 <body>
@@ -3871,8 +3890,10 @@ function renderSixty(){if(matchMedia("(max-width:1099px)").matches)tcFilter="all
     html=`<div class="ld-hi"><b>${gr}, Rayan</b><span>${L("Here is what matters to you today","Voici ce qui compte pour vous aujourd'hui","إليك ما يهمك اليوم")}</span></div>`+html;
     const q=u=>esc(u).replace(/'/g,"%27");
     const card=(g,i)=>{const x=g.it.find(y=>!y.url||!SEENS[y.url])||g.it[0],ph=goodImg(x.img),tp=topicOf(`${x.t} ${x.sum||""}`)||"growth",N=x.note,why=(N&&N.why)||x.imp||x.sum||"";
-      return `<button type="button" class="ld-c${i===0?" ld-hero":""}" data-lead="${i}" data-li="${g.it.indexOf(x)}" style="--cc:${g.cc}"><span class="ld-im${ph?" ph":""}">${ph?`<img src="${esc(ph)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:""}<span class="ld-art">${ART[tp]}</span></span>
-        <span class="ld-tx"><span class="ld-k"><span class="ld-e">${stIco(g.id,g.e)}</span>${esc(g.lb)}<i>·</i>${esc(x.src)}</span><b class="ld-t">${esc(x.t)}</b>${why?`<span class="ld-w">${esc(why)}</span>`:""}</span></button>`;};
+      const hap=x.sum||(N&&N.happened)||"",wat=(N&&N.watch)||"",blk=(k,h,t)=>t?`<span class="ld-b ld-${k}"><b>${h}</b><span>${esc(t).replace(/ • /g,"<br>• ")}</span></span>`:"";
+      const more=`<span class="ld-more">${blk("hap",L("What happened","Les faits","ما الذي حدث"),hap)}${blk("why",L("Why it matters","Pourquoi c'est important","لماذا يهم"),why!==hap?why:"")}${blk("wat",L("What to watch","À surveiller","ما يجب مراقبته"),wat)}${x.url?`<a class="ld-go" href="${esc(x.url)}" target="_blank" rel="noopener">${L("Read the article","Lire l'article","اقرأ المقال")} <span>↗</span></a>`:""}</span>`;
+      return `<div class="ld-c${i===0?" ld-hero":""}" role="button" tabindex="0" aria-expanded="false" data-lead="${i}" data-li="${g.it.indexOf(x)}" style="--cc:${g.cc}"><span class="ld-im${ph?" ph":""}">${ph?`<img src="${esc(ph)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:""}<span class="ld-art">${ART[tp]}</span></span>
+        <span class="ld-tx"><span class="ld-k"><span class="ld-e">${stIco(g.id,g.e)}</span>${esc(g.lb)}<i>·</i>${esc(x.src)}</span><b class="ld-t">${esc(x.t)}</b>${why?`<span class="ld-w">${esc(why)}</span>`:""}</span>${more}</div>`;};
     var leadHtml=S.length?`<h3 class="ld-h">${L("Leading now","À la une maintenant","الأبرز الآن")}</h3><div class="ld-list">${S.map(card).join("")}</div>`:"";}
    html+=`<div class="st-row" role="list">${S.map((g,i)=>`<button type="button" class="st-b${allSeen(g)?" seen":""}" role="listitem" data-st="${i}" style="--cc:${g.cc}"><span class="st-o"><span class="st-i">${stIco(g.id,g.e)}</span></span><span class="st-l">${esc(g.lb)}</span></button>`).join("")}</div>`+leadHtml;}
 
@@ -3901,7 +3922,10 @@ function renderSixty(){if(matchMedia("(max-width:1099px)").matches)tcFilter="all
   $("#sixty").querySelectorAll(".nd-sec").forEach(sec=>deck(sec,sec.querySelector(".nd-row"),".nb,.nh"));
   if(matchMedia("(max-width:1099px)").matches)$("#sixty").querySelectorAll("a.nh").forEach(a=>{if(!a.querySelector(".nh-d"))return;a.addEventListener("click",e=>{if(e.target.closest(".nh-go"))return;e.preventDefault();a.classList.toggle("nd-x");});});   // phone: a tap shows the summary; "Read the article" opens it
   $("#sixty").querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>storyOpen(+b.dataset.st,0));
-  $("#sixty").querySelectorAll("[data-lead]").forEach(b=>b.onclick=()=>storyOpen(+b.dataset.lead,+b.dataset.li||0));
+  /* Leading now opens in place (the analyst note and the article link), it does not open the stories */
+  $("#sixty").querySelectorAll("[data-lead]").forEach(b=>{const tg=()=>{const on=!b.classList.contains("open");b.classList.toggle("open",on);b.setAttribute("aria-expanded",on);
+      if(on){const S0=window.__ST||[],x=S0[+b.dataset.lead]&&S0[+b.dataset.lead].it[+b.dataset.li||0];if(x&&x.url){const SS=store.get("stseen",{});SS[x.url]=SS[x.url]||Date.now();store.set("stseen",SS);}}};
+    b.onclick=e=>{if(e.target.closest("a"))return;tg();};b.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();tg();}};});
   heroMap();
   $("#sixty").querySelectorAll(".nd-all").forEach(b=>b.onclick=()=>{const sec=b.closest(".nd-sec"),o=sec.classList.toggle("nd-open");b.setAttribute("aria-expanded",o);b.textContent=o?L("Show less","Réduire","عرض أقل"):L("See all","Tout voir","عرض الكل");if(!o)sec.scrollIntoView({block:"start",behavior:"smooth"});packSixty();});
   packSixty();
