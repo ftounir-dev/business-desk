@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Business Desk — vertical 9:16 news video in a map-desk style: every story sits on a dark map with its
-country lit in red, a pin with the flag and the place, a short headline with one red-highlighted phrase,
+"""Business Desk — vertical 9:16 news video in a satellite map-explainer style: every story sits on a NASA Blue Marble
+map with its country glowing in the section colour, an arrow when two countries are involved, a topic badge, a caption box
+with the words being spoken, a pin with the flag and the place, a short headline with one red-highlighted phrase,
 a photo card with a mono caption, the key figure in large type, and a source card that shows the sentence
 being spoken. Dark music bed generated here.
 Usage: python3 render_fort.py plan.json out_video.mp4 out_music.wav
@@ -98,7 +99,9 @@ def bbox(isos):
         if not c: continue
         # the largest ring only, so far-off islands (or overseas land) do not widen the view
         rings = sorted(c["p"], key=len, reverse=True)
-        for r in rings[:max(1, min(3, len(rings)))]:
+        big = rings[0]; bx = [x for x, y in big]
+        keep = [r for r in rings[:3] if abs(sum(x for x, y in r) / len(r) - sum(bx) / len(bx)) < 25]
+        for r in keep:
             for x, y in r: mx, my = merc(x, y); xs.append(mx); ys.append(my)
     return (min(xs), min(ys), max(xs), max(ys)) if xs else None
 
@@ -111,40 +114,103 @@ for _c in WORLD:
         RINGS.append((_c.get("iso"), _a, _a[:, 0].min(), _a[:, 0].max(), _a[:, 1].min(), _a[:, 1].max()))
 FLY = 1.1                                   # seconds the camera takes to travel to the next story's country
 
-def shade_rows(n, off=0):
-    """darkening by screen height: the top (text) and the very bottom"""
-    yy = (np.arange(n)[:, None] - off) / H
-    return np.clip(0.42 + 0.58 * np.clip((yy - 0.16) / 0.34, 0, 1), 0, 1) * np.clip(1 - np.clip((yy - 0.93) / 0.07, 0, 1) * 0.5, 0, 1)
+# ---- satellite imagery: NASA Blue Marble (public domain) — bundled Mercator image, sharpened with NASA GIBS tiles when reachable ----
+import urllib.request, io
+SAT0 = np.asarray(Image.open(A("world-merc.jpg")).convert("RGB"))
+SAT_WIDE = np.ascontiguousarray(np.concatenate([SAT0, SAT0, SAT0], axis=1))          # 2048² Web-Mercator, lat ±85.05 ↔ merc-degrees ±180
+GIBS = "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/"
+TPL = [GIBS + "GoogleMapsCompatible_Level8/{z}/{y}/{x}.jpeg", GIBS + "/GoogleMapsCompatible_Level8/{z}/{y}/{x}.jpeg", GIBS + "EPSG3857_500m/{z}/{y}/{x}.jpeg"]
+TILE_DIR = "/tmp/bd-gibs"; os.makedirs(TILE_DIR, exist_ok=True)
+_tpl = [None]; _tiles = {}
+def _get(url):
+    r = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "BusinessDesk/1.0 (personal news video)"}), timeout=12)
+    return r.read()
+def tile(z, x, y):
+    """one 256px GIBS tile as an RGB array, or None (offline / not available)"""
+    if os.environ.get("BD_NO_TILES"): return None
+    key = (z, x, y)
+    if key in _tiles: return _tiles[key]
+    f = os.path.join(TILE_DIR, f"{z}_{y}_{x}.jpg"); a = None
+    try:
+        if not os.path.exists(f):
+            if _tpl[0] is None:                       # find the path spelling GIBS accepts, once
+                _tpl[0] = ""
+                for t in TPL:
+                    try: b = _get(t.format(z=2, y=1, x=2)); Image.open(io.BytesIO(b)).verify(); _tpl[0] = t; break
+                    except Exception: pass
+                print("render: satellite tiles " + ("from NASA GIBS" if _tpl[0] else "not reachable, bundled image used"))
+            if not _tpl[0]: _tiles[key] = None; return None
+            open(f, "wb").write(_get(_tpl[0].format(z=z, y=y, x=x)))
+        a = np.asarray(Image.open(f).convert("RGB").resize((256, 256)))
+    except Exception: a = None
+    _tiles[key] = a; return a
+def sat_view(DW, DH, ox, oy, cx, cy, k):
+    """satellite picture where Mercator point (mx, my) lands at (ox + (mx-cx)*k, oy - (my-cy)*k)"""
+    z = int(max(0, min(8, round(math.log2(max(1e-6, 360 * k / 256))))))
+    N = 256 * (1 << z); s = N / (360.0 * k)                        # mosaic pixels per screen pixel
+    u0 = (cx + 180) / 360 * N - ox * s; v0 = (180 - cy) / 360 * N - oy * s   # mosaic coords of screen (0, 0)
+    if z >= 3 and _tpl[0] != "":
+        c0, c1 = int(math.floor(u0 / 256)), int(math.floor((u0 + DW * s) / 256)); r0, r1 = max(0, int(math.floor(v0 / 256))), min((1 << z) - 1, int(math.floor((v0 + DH * s) / 256)))
+        if (c1 - c0 + 1) * (r1 - r0 + 1) <= 80:
+            mos = np.zeros(((r1 - r0 + 1) * 256, (c1 - c0 + 1) * 256, 3), np.uint8); ok = True
+            for r in range(r0, r1 + 1):
+                for c in range(c0, c1 + 1):
+                    t = tile(z, c % (1 << z), r)
+                    if t is None: ok = False; break
+                    mos[(r - r0) * 256:(r - r0 + 1) * 256, (c - c0) * 256:(c - c0 + 1) * 256] = t
+                if not ok: break
+            if ok:
+                M = np.float32([[s, 0, u0 - c0 * 256], [0, s, v0 - r0 * 256]])
+                return cv2.warpAffine(mos, M, (DW, DH), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_CONSTANT, borderValue=(6, 21, 43))
+    S0 = SAT0.shape[1] / N                                           # the bundled world image (wraps east-west)
+    wide = SAT_WIDE
+    M = np.float32([[s * S0, 0, u0 * S0 + SAT0.shape[1]], [0, s * S0, v0 * S0]])
+    return cv2.warpAffine(wide, M, (DW, DH), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_CONSTANT, borderValue=(6, 21, 43))
 
-def draw_map(DW, DH, ox, oy, cx, cy, k, lit, off=0):
-    """dark map; Mercator point (mx, my) lands at (ox + (mx-cx)*k, oy - (my-cy)*k); lit countries in red"""
-    surf = cairo.ImageSurface(cairo.FORMAT_RGB24, DW, DH); g = cairo.Context(surf)
-    g.set_source_rgb(*(v / 255 for v in BG)); g.paint()
-    lit = set(lit); halfw = DW / (2 * k) + 2
+def shade_rows(n, off=0):
+    """light darkening: the top (header and headline) and the very bottom; the middle stays bright"""
+    yy = (np.arange(n)[:, None] - off) / H
+    return np.clip(1 - 0.80 * np.clip(1 - yy / 0.36, 0, 1) ** 1.2 - 0.40 * np.clip((yy - 0.86) / 0.14, 0, 1), 0.18, 1)
+
+def _hex(c): c = c.lstrip("#"); return tuple(int(c[i:i + 2], 16) / 255 for i in (0, 2, 4))
+def draw_map(DW, DH, ox, oy, cx, cy, k, lit, off=0, col="#e2232a"):
+    """satellite map; lit countries glow in the story's colour (the first) and in white (the others)"""
+    sat = sat_view(DW, DH, ox, oy, cx, cy, k)
+    sh_ = shade_rows(DH, off)
+    base = (sat.astype(np.float32) * (0.92 * sh_[:, :, None])).astype(np.uint8)
+    bgra = np.dstack([base[:, :, 2], base[:, :, 1], base[:, :, 0], np.full(base.shape[:2], 255, np.uint8)]).copy()
+    surf = cairo.ImageSurface.create_for_data(memoryview(bgra.reshape(-1)), cairo.FORMAT_RGB24, DW, DH, DW * 4); g = cairo.Context(surf)
+    lit = list(lit); litset = set(lit); halfw = DW / (2 * k) + 2
     groups = {}
     for iso, a, x0, x1, y0, y1 in RINGS:
-        for sh in (0.0, -360.0, 360.0):                       # copies either side of the date line
+        for sh in (0.0, -360.0, 360.0):
             if x1 + sh < cx - halfw or x0 + sh > cx + halfw: continue
             if oy - (y1 - cy) * k > DH + 2 or oy - (y0 - cy) * k < -2: continue
-            groups.setdefault(iso in lit, []).append((iso, a, sh))
-    for on in (False, True):
-        for iso, a, sh in groups.get(on, []):
-            xs = ox + (a[:, 0] + sh - cx) * k; ys = oy - (a[:, 1] - cy) * k
-            g.move_to(xs[0], ys[0])
-            for x, y in zip(xs[1:], ys[1:]): g.line_to(x, y)
-            g.close_path()
-            if on:
-                gr = cairo.LinearGradient(0, ys.min(), 0, ys.max()); gr.add_color_stop_rgb(0, 0.84, 0.13, 0.16); gr.add_color_stop_rgb(1, 0.52, 0.06, 0.08)
-                g.set_source(gr); g.fill_preserve(); g.set_source_rgba(1, 0.36, 0.38, 0.9); g.set_line_width(1.6)
-            else:
-                g.set_source_rgb(*(v / 255 for v in LAND)); g.fill_preserve(); g.set_source_rgb(*(v / 255 for v in BORDER)); g.set_line_width(0.9)
-            g.stroke()
+            if x1 - x0 > 300: continue
+            groups.setdefault(iso in litset, []).append((iso, a, sh))
+    g.set_line_join(cairo.LINE_JOIN_ROUND)
+    def path(a, sh):
+        xs = ox + (a[:, 0] + sh - cx) * k; ys = oy - (a[:, 1] - cy) * k
+        g.move_to(xs[0], ys[0])
+        for x, y in zip(xs[1:], ys[1:]): g.line_to(x, y)
+        g.close_path()
+    # every border, faint
+    for iso, a, sh in groups.get(False, []): path(a, sh)
+    g.set_source_rgba(1, 1, 1, 0.30 if k > 3 else 0.18); g.set_line_width(0.9 if k > 3 else 0.6); g.stroke()
+    # lit countries: tinted fill, soft glow, crisp edge
+    for rank, iso in enumerate(lit):
+        rings = [(a, sh) for i2, a, sh in groups.get(True, []) if i2 == iso]
+        if not rings: continue
+        r_, g_, b_ = _hex(col) if rank == 0 else (1, 1, 1)
+        for a, sh in rings: path(a, sh)
+        g.set_source_rgba(r_, g_, b_, 0.26 if rank == 0 else 0.10); g.fill_preserve()
+        for w_, al in ((16, 0.10), (9, 0.18), (4.5, 0.55)):
+            g.set_source_rgba(r_, g_, b_, al); g.set_line_width(w_); g.stroke_preserve()
+        g.set_source_rgba(1, 1, 1, 0.95); g.set_line_width(1.7); g.stroke()
     surf.flush()
-    arr = np.frombuffer(surf.get_data(), np.uint8).reshape(DH, surf.get_stride() // 4, 4)[:, :DW, :3][:, :, ::-1]
-    sh_ = shade_rows(DH, off)
-    return (arr * sh_[:, :, None] + np.array(BG) * (1 - sh_[:, :, None])).astype(np.uint8)
+    return bgra[:, :, [2, 1, 0]].copy()
 
-def camera(isos, view="country", center_y=0.70):
+def camera(isos, view="country", center_y=0.70, col="#e2232a", pin_first=False):
     """(cx, cy, k, oy on screen, pin in Mercator or None) for a country or the world"""
     S = 1.1; BW, BH = int(W * S), int(H * S)
     b = bbox(isos) if isos else None
@@ -153,18 +219,18 @@ def camera(isos, view="country", center_y=0.70):
     else:
         x0, y0, x1, y1 = b; cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
         span = min(max((x1 - x0) / 0.42, (y1 - y0) / 0.30 * (W / H), 22.0), 150.0)
-        px = merc(*BY_ISO[isos[0]]["c"]) if len(isos) == 1 and BY_ISO[isos[0]].get("c") else (cx, cy)
+        px = merc(*BY_ISO[isos[0]]["c"]) if (len(isos) == 1 or (len(isos) == 2 and pin_first)) and BY_ISO[isos[0]].get("c") else (cx, cy)
     k = BW / span
-    return {"cx": cx, "cy": cy, "k": k, "oy": BH * center_y - (BH - H) / 2, "pin": px, "lit": list(isos)}
+    return {"cx": cx, "cy": cy, "k": k, "oy": BH * center_y - (BH - H) / 2, "pin": px, "lit": list(isos), "col": col}
 
-def base_map(isos, view="country", center_y=0.70):
+def base_map(isos, view="country", center_y=0.70, col="#e2232a", pin_first=False):
     """map at 1.1x (for the slow push-in); returns (rgb array, pin xy in base pixels, camera)"""
-    key = (tuple(isos), view, center_y)
+    key = (tuple(isos), view, center_y, col, pin_first)
     if key in MAPS: return MAPS[key]
     S = 1.1; BW, BH = int(W * S), int(H * S)
-    cam = camera(isos, view, center_y)
+    cam = camera(isos, view, center_y, col, pin_first)
     off = (BH - H) / 2
-    arr = draw_map(BW, BH, BW / 2, cam["oy"] + off, cam["cx"], cam["cy"], cam["k"], isos, off)
+    arr = draw_map(BW, BH, BW / 2, cam["oy"] + off, cam["cx"], cam["cy"], cam["k"], isos, off, col)
     pin = None
     if cam["pin"]:
         px = cam["pin"]; pin = (BW / 2 + ((px[0] - cam["cx"] + 540) % 360 - 180) * cam["k"], cam["oy"] + off - (px[1] - cam["cy"]) * cam["k"])
@@ -179,7 +245,7 @@ def fly_frame(c0, c1, e):
     k = math.exp(math.log(c0["k"]) + (math.log(c1["k"]) - math.log(c0["k"])) * e)
     k /= 1 + min(2.5, dist / 40) * math.sin(math.pi * e)
     oy = c0["oy"] + (c1["oy"] - c0["oy"]) * e
-    return draw_map(W, H, W / 2, oy, cx, cy, k, c1["lit"] if e > 0.5 else c0["lit"])
+    return draw_map(W, H, W / 2, oy, cx, cy, k, c1["lit"] if e > 0.5 else c0["lit"], 0, c1.get("col", "#e2232a") if e > 0.5 else c0.get("col", "#e2232a"))
 
 def globe(isos, lon0=15.0, lat0=5.0, R=230):
     """small dark globe (orthographic), for the opening and the sign-off; RGBA image"""
@@ -189,7 +255,20 @@ def globe(isos, lon0=15.0, lat0=5.0, R=230):
         l, p = math.radians(lon), math.radians(lat)
         c = math.sin(p0) * math.sin(p) + math.cos(p0) * math.cos(p) * math.cos(l - l0)
         return S / 2 + R * math.cos(p) * math.sin(l - l0), S / 2 - R * (math.cos(p0) * math.sin(p) - math.sin(p0) * math.cos(p) * math.cos(l - l0)), c
-    g.arc(S / 2, S / 2, R, 0, 2 * math.pi); g.set_source_rgb(0.07, 0.07, 0.075); g.fill_preserve(); g.set_source_rgba(1, 1, 1, 0.22); g.set_line_width(1.2); g.stroke()
+    # satellite texture (orthographic view sampled from the Mercator image)
+    yy, xx = np.mgrid[0:S, 0:S].astype(np.float64); X = (xx - S / 2) / R; Y = -(yy - S / 2) / R; rho = np.sqrt(X * X + Y * Y); inside = rho <= 1
+    cc = np.arcsin(np.clip(rho, 0, 1)); sinc, cosc = np.sin(cc), np.cos(cc)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        lat = np.arcsin(np.clip(cosc * math.sin(p0) + np.where(rho > 0, Y * sinc * math.cos(p0) / rho, 0), -1, 1))
+        lon = l0 + np.arctan2(X * sinc, rho * cosc * math.cos(p0) - Y * sinc * math.sin(p0))
+    latd = np.clip(np.degrees(lat), -85, 85); mer = np.degrees(np.log(np.tan(np.pi / 4 + np.radians(latd) / 2)))
+    Ws = SAT0.shape[1]; u = (((np.degrees(lon) + 180) % 360) / 360 * Ws).astype(np.int32).clip(0, Ws - 1); v = ((180 - mer) / 360 * Ws).astype(np.int32).clip(0, Ws - 1)
+    tex = SAT0[v, u].astype(np.float32) * (0.55 + 0.45 * cosc[:, :, None])
+    bgra0 = np.zeros((S, S, 4), np.uint8); bgra0[..., 0] = tex[..., 2]; bgra0[..., 1] = tex[..., 1]; bgra0[..., 2] = tex[..., 0]; bgra0[..., 3] = 255
+    bgra0[~inside] = 0
+    src = cairo.ImageSurface.create_for_data(memoryview(bgra0.reshape(-1)), cairo.FORMAT_ARGB32, S, S, S * 4)
+    g.set_source_surface(src, 0, 0); g.paint()
+    g.arc(S / 2, S / 2, R, 0, 2 * math.pi); g.set_source_rgba(0.55, 0.75, 1, 0.55); g.set_line_width(2.2); g.stroke()
     for lat in range(-60, 61, 30):
         first = True
         for lon in range(-180, 181, 4):
@@ -212,8 +291,8 @@ def globe(isos, lon0=15.0, lat0=5.0, R=230):
             g.move_to(pts[0][0], pts[0][1])
             for p in pts[1:]: g.line_to(p[0], p[1])
             g.close_path()
-        if on: g.set_source_rgb(0.84, 0.13, 0.16); g.fill_preserve(); g.set_source_rgba(1, 0.4, 0.4, 1); g.set_line_width(1.2)
-        else: g.set_source_rgb(0.2, 0.2, 0.21); g.fill_preserve(); g.set_source_rgba(1, 1, 1, 0.14); g.set_line_width(0.6)
+        if on: g.set_source_rgba(0.96, 0.72, 0.18, 0.35); g.fill_preserve(); g.set_source_rgba(1, 0.85, 0.4, 1); g.set_line_width(1.6)
+        else: g.set_source_rgba(1, 1, 1, 0.18); g.set_line_width(0.5)
         g.stroke()
     surf.flush()
     a = np.frombuffer(surf.get_data(), np.uint8).reshape(S, surf.get_stride() // 4, 4)[:, :S].copy()
@@ -476,10 +555,68 @@ def otd_place(s):
     return []
 
 # ---- scenes ---------------------------------------------------------------------------------------------------
+
+# ---- story scenes in the map-explainer style: colour per section, caption pill, topic badge, arrow between two countries ----
+CAT_COL = {"congo": "#f5b82e", "official": "#f5b82e", "cemac": "#2ecc71", "africa": "#2ecc71", "lebanon": "#ff4d4d", "diaspora": "#ff6b9a", "worldwide": "#4da3ff", "markets": "#2dd4bf",
+           "finance": "#a78bfa", "cfo": "#a78bfa", "tech": "#22d3ee", "ideas": "#fbbf24", "industry": "#fb923c", "bev": "#fb923c", "accounting": "#94a3b8"}
+ICONS = {"oil": "M12 2.5c-3 4.2-6 7.7-6 11a6 6 0 0 0 12 0c0-3.3-3-6.8-6-11z", "fx": "M6 8h9.5a3.5 3.5 0 0 1 0 7H8m-2 0h2m3-10v3m0 9v3M4 12h10",
+ "bank": "M3 10l9-6 9 6M5 10v8m4-8v8m6-8v8m4-8v8M3 20h18", "budget": "M7 3h7l4 4v14H7zM14 3v4h4M10 12h5m-5 4h5", "drink": "M10 2h4v4l2 3v12H8V9l2-3zM8 13h8",
+ "food": "M12 21V9m0 0c-3 0-5-2-5-5 3 0 5 2 5 5zm0 0c3 0 5-2 5-5-3 0-5 2-5 5zm0 5c-3 0-5-2-5-5 3 0 5 2 5 5zm0 0c3 0 5-2 5-5-3 0-5 2-5 5z", "trade": "M3 15h18l-2.5 5h-13zM6 15V9h5v6m2 0V6h5v9M12 3v3",
+ "energy": "M13 2L4 14h7l-1 8 9-12h-7z", "security": "M12 2.5l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10v-6z", "tech": "M7 7h10v10H7zM10 3v4m4-4v4m-4 10v4m4-4v4M3 10h4m-4 4h4m10-4h4m-4 4h4",
+ "health": "M9 3h6v6h6v6h-6v6H9v-6H3V9h6z", "accounting": "M12 3v18M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zm14 0l-3 7a3 3 0 0 0 6 0zM8 21h8", "politics": "M4 11h16v10H4zM8 11V4h8v7M10 7h4",
+ "growth": "M3 20h18M5 16l5-5 4 3 6-7m0 0h-4m4 0v4", "strike": "M12 2v4m0 12v4M2 12h4m12 0h4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"}
+TOPICS = [("strike", r"\b(strikes?|frappes?|attacks?|attaques?|missiles?|drones?|bombard\w*|raids?|war|guerre|troops|military|army|armée)\b"), ("oil", r"\b(oil|p[ée]trol\w*|brent|crude|brut|opec|opep|barrels?|lng|gas)\b"),
+ ("fx", r"\b(dollar|euro|franc cfa|fcfa|xaf|currency|exchange rate|naira|yuan)\b"), ("bank", r"\b(banks?|banques?|central bank|beac|bceao|fed|ecb|rates?|credit|crédit|bonds?|eurobonds?|stock|brvm|bvmac|smes?|pme)\b"),
+ ("budget", r"\b(budget\w*|finance law|loi de finances|decree|décret|law|tax\w*|debt|dette|imf|fmi|deficit)\b"), ("drink", r"\b(beverages?|drinks?|beer|brew\w*|juice|water|bottl\w*|pet|rpet|sugar)\b"),
+ ("food", r"\b(food|wheat|rice|maize|edible oil|palm|cocoa|agric\w*)\b"), ("trade", r"\b(trade|exports?|imports?|tariffs?|customs|ports?|shipping|ships?|tankers?|freight)\b"),
+ ("energy", r"\b(electricity|power|energy|solar|grid)\b"), ("tech", r"\b(ai|artificial intelligence|chips?|nvidia|google|tech\w*|digital|data|cyber)\b"), ("health", r"\b(health|hospital|vaccin\w*|epidemic)\b"),
+ ("accounting", r"\b(ifrs|audit\w*|accounting|ohada)\b"), ("politics", r"\b(elections?|vote|parliament|president|government|minister)\b"), ("security", r"\b(security|police|protest\w*|violence)\b")]
+def topic(text):
+    for k, rx in TOPICS:
+        if re.search(rx, str(text), re.I): return k
+    return "growth"
+BADGES = {}
+def badge(key, col, R=38):
+    """white disc with the topic icon and a ring in the section colour"""
+    k = (key, col, R)
+    if k not in BADGES:
+        try: import cairosvg
+        except Exception: BADGES[k] = None; return None
+        sz = 2 * R + 24
+        svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{sz}" height="{sz}"><defs><filter id="s" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-opacity=".45"/></filter></defs>'
+               f'<circle cx="{sz/2}" cy="{sz/2}" r="{R}" fill="#fff" stroke="{col}" stroke-width="5" filter="url(#s)"/>'
+               f'<g transform="translate({sz/2 - R*0.55},{sz/2 - R*0.55}) scale({R*1.1/24})"><path d="{ICONS.get(key, ICONS["growth"])}" fill="none" stroke="#0b1220" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></svg>')
+        BADGES[k] = Image.open(io.BytesIO(cairosvg.svg2png(bytestring=svg.encode()))).convert("RGBA")
+    return BADGES[k]
+def caption(text):
+    """the spoken words in a dark rounded box, centred — the explainer-video caption"""
+    f = F(31, "Bold"); maxw = W - 2 * 56
+    lines = wrap(str(text).strip(), f, maxw)[:3]
+    lh = 42; w = int(max(f.getlength(l) for l in lines) + 44) if lines else 10; h = lh * len(lines) + 26
+    im, d = rgba(W, h)
+    x0 = (W - w) // 2
+    d.rounded_rectangle([x0, 0, x0 + w, h - 1], radius=16, fill=(0, 0, 0, 212))
+    for j, l in enumerate(lines): d.text((W // 2, 13 + j * lh + lh // 2), l, font=f, fill=WHITE, anchor="mm")
+    return im
+def second_place(s, first):
+    """another country named in the headline, for the arrow (e.g. Washington → Tehran)"""
+    t = " " + str(s.get("title") or "").lower() + " "
+    hits = []
+    for k, iso in list(ALIAS.items()) + list(NAMES.items()):
+        if len(k) < 4 and k not in ("us", "uk", "usa", "uae", "drc"): continue
+        m = re.search(r"(?<![a-z])" + re.escape(k) + r"(?![a-z])", t)
+        if m and iso in BY_ISO and iso not in first: hits.append((m.start(), iso))
+    hits.sort()
+    return hits[0][1] if hits else None
+def base_px(cam, lon, lat):
+    S = 1.1; BW, BH = int(W * S), int(H * S); off = (BH - H) / 2; mx_, my_ = merc(lon, lat)
+    return (BW / 2 + ((mx_ - cam["cx"] + 540) % 360 - 180) * cam["k"], cam["oy"] + off - (my_ - cam["cy"]) * cam["k"])
+
 class Scene:
     def __init__(self, s, idx):
         self.s, self.items, self.idx = s, [], idx       # items: (image, x, y, t_in, t_out)
         self.map, self.pin, self.globe, self.pinlab, self.flag, self.cam = None, None, None, None, None, None
+        self.arc, self.badge, self.col, self.M = None, None, "#e2232a", None
     def add(self, im, x, y, t_in=0.0, t_out=1e9):
         if im is not None: self.items.append((im, int(x), int(y), t_in, t_out))
 
@@ -506,25 +643,36 @@ def build(si):
         return sc
     if k == "story":
         iso = isos[0] if len(isos) == 1 else (isos[3] if "CG" in isos else (isos[0] if isos else ""))
-        sc.map, sc.pin, sc.cam = base_map(isos, "country" if isos else "world", 0.80)
+        col = CAT_COL.get(str(s.get("cat") or ""), "#e2232a")
+        two = second_place(s, isos) if len(isos) == 1 else None
+        far = False
+        if two and BY_ISO[two].get("c") and isos and BY_ISO[isos[0]].get("c"):
+            (l1, p1), (l2, p2) = BY_ISO[isos[0]]["c"], BY_ISO[two]["c"]
+            far = math.hypot((l2 - l1 + 540) % 360 - 180, p2 - p1) > 40       # too far to fit both: the arrow comes in from off-screen
+        lit = isos + ([two] if two and not far else [])
+        sc.map, sc.pin, sc.cam = base_map(lit, "country" if isos else "world", 0.50, col, pin_first=bool(two) and not far)
+        if two and sc.pin is not None and BY_ISO[two].get("c") and BY_ISO[isos[0]].get("c"):
+            a_, b_ = base_px(sc.cam, *BY_ISO[isos[0]]["c"]), base_px(sc.cam, *BY_ISO[two]["c"])
+            tl = " " + str(s.get("title") or "").lower() + " "
+            def pos(iso):
+                ks = [k for k, v in list(ALIAS.items()) + list(NAMES.items()) if v == iso and (len(k) >= 4 or k in ("us", "uk", "usa", "uae", "drc"))]
+                ps = [m.start() for k in ks for m in [re.search(r"(?<![a-z])" + re.escape(k) + r"(?![a-z])", tl)] if m]
+                return min(ps) if ps else 999
+            sc.arc = (b_, a_) if pos(two) < pos(isos[0]) else (a_, b_)
+        sc.col = col; sc.badge = badge(topic(str(s.get("title") or "") + " " + str(s.get("why") or "")), col)
         lead, mid, hi = lead_hi(s, cname)
         hl = headline(lead, hi, mid=mid); sc.add(hl, 0, 238)
         y = 238 + hl.height + 14
         src = re.sub(r"\.(com|org|net|fr|cg)$", "", str(s.get("source") or ""), flags=re.I)
-        ph = photo_card(s["img"], f"{src} · {city or cname.title()}".strip(" ·")) if s.get("img") else None
-        if ph: sc.add(ph, X0, y, 0.18); y += ph.height + 18
-        n_g = len(G); t_fig = dur * 0.30 if s.get("stat") else None
         if s.get("stat"):
             fig = big_figure(s["stat"], (s.get("stat_label") or s.get("kicker") or "") + (" · " + DATE_TAG if DATE_TAG else ""), iso)
-            sc.add(fig, 0, y, t_fig, dur * 0.56 if G else 1e9)
-        tag = "OFFICIAL" if re.search(r"minist|gouv|beac|cobac|banque centrale|central bank|imf|fmi|world bank", src, re.I) else "SOURCE"
+            sc.add(fig, 0, y, dur * 0.30, dur * 0.62 if G else 1e9)
+        # the words being spoken, in the explainer caption box
         for j, (a, b, text) in enumerate(G):
-            t_in = max(a - 0.1, dur * 0.56 if s.get("stat") else 0.9) if j == 0 or True else a
-            t_in = max(a - 0.1, (dur * 0.56) if s.get("stat") else 0.9)
-            nxt = G[j + 1][0] - 0.1 if j + 1 < n_g else 1e9
+            t_in = max(0.6, a - 0.05); nxt = G[j + 1][0] - 0.05 if j + 1 < len(G) else 1e9
             if nxt <= t_in: continue
-            card = source_card(src.upper() or "BUSINESS DESK", DATE_TAG, text, tag, s.get("kicker", ""))
-            sc.add(card, X0, y, t_in, nxt)
+            cp = caption(text.strip("…").strip()); sc.add(cp, 0, int(H * 0.755) - cp.height // 2, t_in, nxt)
+        im, d = rgba(W, 34); mono(d, (W // 2 - tw(src.upper()[:34], F(13, "Bold", True), 1.8) / 2, 8), src.upper()[:34], 13, (230, 230, 235), track=1.8); sc.add(im, 0, int(H * 0.86), 0.6)
         sc.iso = iso
         sc.pinlab = pin_label(cname, (city + " · " if city and city.upper() != cname else "") + DATE_TAG, iso) if sc.pin else None
         sc.flag = flag(iso, 58) if sc.pin and len(isos) == 1 else None
@@ -610,8 +758,8 @@ def map_frame(sc, t, dur):
     # the base is 1.1x the frame: at z=1 a base pixel p sits at p - margin on screen; the push-in grows around the pin
     sx, sy = ax - (BW - W) / 2, ay - (BH - H) / 2
     M = np.float32([[z, 0, sx - ax * z], [0, z, sy - ay * z]])
-    px_screen = (sx, sy)
-    f = cv2.warpAffine(base, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=BG)
+    px_screen = (sx, sy); sc.M = (ax, ay, sx, sy, z)
+    f = cv2.warpAffine(base, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=(6, 21, 43))
     return f, ((px_screen[0], px_screen[1]) if pin else None)
 
 def draw_pin(frame, sc, p, t):
@@ -631,6 +779,39 @@ def draw_pin(frame, sc, p, t):
         cv2.line(frame, (x, y - 10), (x, y - 70), (255, 255, 255), 2, cv2.LINE_AA)
         if sc.flag is not None: blend(frame, arr(sc.flag), x, y - 70, a)
         if sc.pinlab is not None: blend(frame, arr(sc.pinlab), x - 70, y - 70 - 62, a)
+
+
+def scr(sc, q):
+    ax, ay, sx, sy, z = sc.M; return (sx + (q[0] - ax) * z, sy + (q[1] - ay) * z)
+def draw_story_fx(frame, sc, p, t):
+    """the arrow between two countries and the topic badge, drawn after the camera has landed"""
+    t0 = FLY if getattr(sc, "flew", False) else 0.35
+    if sc.arc:
+        e = clamp((t - t0 - 0.5) / 1.3)
+        if e > 0:
+            (x0, y0), (x1, y1) = scr(sc, sc.arc[0]), scr(sc, sc.arc[1])
+            dx, dy = x1 - x0, y1 - y0; L = math.hypot(dx, dy)
+            if L > 20:
+                cx_, cy_ = (x0 + x1) / 2 - dy * 0.3, (y0 + y1) / 2 + dx * 0.3 * (-1 if dx > 0 else 1) * -1
+                n = max(2, int(48 * e)); pts = []
+                for i in range(n + 1):
+                    u = e * i / n; pts.append(((1 - u) ** 2 * x0 + 2 * (1 - u) * u * cx_ + u * u * x1, (1 - u) ** 2 * y0 + 2 * (1 - u) * u * cy_ + u * u * y1))
+                P = np.array(pts, np.int32).reshape(-1, 1, 2)
+                c = tuple(int(sc.col.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4))
+                ov = frame.copy(); cv2.polylines(ov, [P], False, c, 12, cv2.LINE_AA); cv2.addWeighted(ov, 0.30, frame, 0.70, 0, frame)
+                cv2.polylines(frame, [P], False, c, 5, cv2.LINE_AA); cv2.polylines(frame, [P], False, (255, 255, 255), 2, cv2.LINE_AA)
+                (hx, hy), (qx, qy) = pts[-1], pts[-2]; an = math.atan2(hy - qy, hx - qx)
+                tri = np.array([(hx + 16 * math.cos(an), hy + 16 * math.sin(an)), (hx + 11 * math.cos(an + 2.5), hy + 11 * math.sin(an + 2.5)), (hx + 11 * math.cos(an - 2.5), hy + 11 * math.sin(an - 2.5))], np.int32)
+                cv2.fillConvexPoly(frame, tri, (255, 255, 255), cv2.LINE_AA)
+                if e >= 1:
+                    cv2.circle(frame, (int(x1), int(y1)), 8, (255, 255, 255), -1, cv2.LINE_AA); cv2.circle(frame, (int(x1), int(y1)), 5, c, -1, cv2.LINE_AA)
+    if sc.badge is not None and p is not None:
+        a = clamp((t - t0 - 0.9) / 0.35)
+        if a > 0:
+            b = sc.badge; sz = max(8, int(b.width * (0.6 + 0.4 * ease(a))))
+            bi = b.resize((sz, sz), Image.LANCZOS) if sz != b.width else b
+            bx = int(p[0] - 150 - sz / 2) if p[0] > W * 0.45 else int(p[0] + 150 - sz / 2)
+            blend(frame, np.asarray(bi), max(10, min(W - sz - 10, bx)), int(max(H * 0.30, p[1] - 60 - sz / 2)), ease(a))
 
 WORLD_CAM = None
 def frame_at(sc, t, dur, prev=None):
@@ -653,6 +834,7 @@ def frame_at(sc, t, dur, prev=None):
         gx, gy = W // 2 + 0, 520 + g.shape[0] // 2 + 6
         draw_pin(f, Scene({}, 0), (gx, gy), t)
     draw_pin(f, sc, p, t)
+    if not flying and sc.M is not None: draw_story_fx(f, sc, p, t)
     for im, x, y, t_in, t_out in sc.items:
         if t < t_in or t >= t_out + 0.18: continue
         if t_in < 0: a, dy = 1.0, 0          # the header stays put across cuts
