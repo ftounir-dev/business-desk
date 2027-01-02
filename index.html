@@ -3303,6 +3303,30 @@ html.stv-lock,html.stv-lock body{overflow:hidden}
 }
 @media (min-width:700px) and (max-width:1099px){#sixty .ld-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
 @media (min-width:1100px){#sixty .ld-hi,#sixty .ld-h,#sixty .ld-list{display:none!important}}
+
+/* "Your markets today": a small button; the summary opens as a pop-up */
+.mk-sum-btn{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:8px;margin:4px 0 12px;padding:8px 14px 8px 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--text);font-size:.82rem;font-weight:650;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mk-sum-btn:hover{border-color:color-mix(in srgb,var(--text) 30%,var(--line))}.mk-sum-btn:active{transform:scale(.98)}
+.mk-sum-btn:focus-visible{outline:2px solid var(--accent,#d9a441);outline-offset:2px}
+.mk-sb-i{display:inline-flex;width:22px;height:22px;border-radius:50%;align-items:center;justify-content:center;background:color-mix(in srgb,var(--relief) 16%,transparent);color:var(--relief)}.mk-sb-i svg{width:14px;height:14px}
+.mk-sb-a{color:var(--muted);font-size:1.05rem;line-height:1}
+[dir=rtl] .mk-sb-a{transform:scaleX(-1)}
+.mk-pop{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.5);opacity:0;transition:opacity .18s}
+.mk-pop.on{opacity:1}
+.mk-pop-c{position:relative;width:min(560px,100%);max-height:85vh;overflow:auto;transform:translateY(10px);transition:transform .18s}
+.mk-pop.on .mk-pop-c{transform:none}
+.mk-pop .mk-sum{margin:0!important;max-width:none!important;padding:18px 18px 12px!important;box-shadow:0 20px 50px rgba(0,0,0,.35);background:var(--surface)!important}
+.mk-pop .mk-sum-k{padding-inline-end:40px}
+.mk-pop li{font-size:.86rem!important;line-height:1.5!important;padding:7px 0 7px 18px!important;border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+[dir=rtl] .mk-pop li{padding:7px 18px 7px 0!important}
+.mk-pop li:first-child{border-top:0}
+.mk-pop .mk-sum ul{gap:0!important}
+.mk-pop li::before{top:calc(7px + .6em)!important}
+.mk-pop b.up,.mk-pop b.dn{padding:0 5px;border-radius:5px}
+.mk-pop b.up{background:color-mix(in srgb,var(--relief) 14%,transparent)}.mk-pop b.dn{background:color-mix(in srgb,var(--pressure) 14%,transparent)}
+.mk-pop-x{all:unset;position:absolute;top:10px;inset-inline-end:10px;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:1rem;cursor:pointer}
+.mk-pop-x:hover{background:color-mix(in srgb,var(--text) 8%,transparent);color:var(--text)}
+@media (max-width:699px){.mk-pop{align-items:flex-end;padding:0}.mk-pop-c{width:100%}.mk-pop .mk-sum{border-radius:20px 20px 0 0!important;padding-bottom:calc(16px + env(safe-area-inset-bottom))!important}}
 </style>
 </head>
 <body>
@@ -5041,7 +5065,14 @@ function mkSummary(rows){const L=(e,f,a)=>lang==="fr"?f:lang==="ar"?a:e;const hi
     out.push(L(`Over a month: ${esc(nm(up))} ${pc(up.hist.m1)} is the biggest rise, ${esc(nm(dn))} ${pc(dn.hist.m1)} the biggest fall.`,`Sur un mois : ${esc(nm(up))} ${pc(up.hist.m1)} est la plus forte hausse, ${esc(nm(dn))} ${pc(dn.hist.m1)} la plus forte baisse.`,`خلال شهر: ${esc(nm(up))} ${pc(up.hist.m1)} أكبر ارتفاع، و${esc(nm(dn))} ${pc(dn.hist.m1)} أكبر انخفاض.`));}
   const ex=F.map(m=>{const h=m.hist||{},v=m.value;if(isFinite(h.hi52)&&v>=h.hi52*.995)return[m,L("a 1-year high","un plus haut sur 1 an","أعلى مستوى في سنة")];if(isFinite(h.lo52)&&v<=h.lo52*1.005)return[m,L("a 1-year low","un plus bas sur 1 an","أدنى مستوى في سنة")];if(isFinite(h.lo3m)&&v<=h.lo3m*1.005)return[m,L("a 3-month low","un plus bas sur 3 mois","أدنى مستوى في 3 أشهر")];if(isFinite(h.hi3m)&&v>=h.hi3m*.995)return[m,L("a 3-month high","un plus haut sur 3 mois","أعلى مستوى في 3 أشهر")];return null;}).filter(Boolean).slice(0,4);
   if(ex.length)out.push(L(`At ${ex.map(([m,w])=>`${w}: ${esc(nm(m))}`).join("; ")}.`,`${ex.map(([m,w])=>`${esc(nm(m))} à ${w}`).join(" ; ")}.`,`${ex.map(([m,w])=>`${esc(nm(m))} عند ${w}`).join("؛ ")}.`));
-  return `<div class="mk-sum"><span class="mk-sum-k">${L("Your markets today","Vos marchés aujourd'hui","أسواقك اليوم")}</span><ul>${out.map(x=>`<li>${x}</li>`).join("")}</ul></div>`;}
+  const ttl=L("Your markets today","Vos marchés aujourd'hui","أسواقك اليوم");
+  return `<button type="button" class="mk-sum-btn" aria-haspopup="dialog"><span class="mk-sb-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-6"/></svg></span><span class="mk-sb-t">${ttl}</span><span class="mk-sb-a" aria-hidden="true">›</span></button><template class="mk-sum-tpl"><div class="mk-sum"><span class="mk-sum-k">${ttl}</span><ul>${out.map(x=>`<li>${x}</li>`).join("")}</ul></div></template>`;}
+/* "Your markets today" opens as a pop-up; close with ✕, a tap outside, or Escape */
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".mk-sum-btn");if(!b)return;const tp=b.parentElement.querySelector(".mk-sum-tpl");if(!tp)return;
+  const o=document.createElement("div");o.className="mk-pop";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");
+  o.innerHTML=`<div class="mk-pop-c">${tp.innerHTML}<button type="button" class="mk-pop-x" aria-label="Close">✕</button></div>`;document.body.appendChild(o);requestAnimationFrame(()=>o.classList.add("on"));
+  const cl=()=>{o.classList.remove("on");document.removeEventListener("keydown",kd);setTimeout(()=>o.remove(),180);},kd=ev=>{if(ev.key==="Escape")cl();};
+  o.addEventListener("click",ev=>{if(ev.target===o||ev.target.closest(".mk-pop-x"))cl();});document.addEventListener("keydown",kd);o.querySelector(".mk-pop-x").focus();});
 function renderMarkets(){
   const st=(B.static_rates||[]).map(r=>({...r,...((lang!=="en"&&r.i18n&&r.i18n[lang])||{}),key:"ref:"+r.id,dp:r.dp??2,cost:0,mchg:r.change_pct,change_pct:0,static:true}));
   const rows=[...B.markets,...st].map(m=>m.drivers?{...m,drivers:locD(m.drivers)}:m);
