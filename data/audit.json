@@ -1,6 +1,120 @@
 {
  "runs": [
   {
+   "at": "2027-01-02T10:52:55.810Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "silver",
+     "rule": "not verified: only USA Today (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Silver prices rose 4.31% on December 31, 2026, driven by late-year positioning and retail investor buying."
+    },
+    {
+     "id": "silver",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "Long-term forecasts suggest retail and institutional investors expect a recovery into 2027, anticipating eventual Federal Reserve interest rate easing."
+    },
+    {
+     "id": "silver",
+     "rule": "no news cause: part of a wider move in a closely linked market",
+     "action": "added",
+     "text": "Part of a wider move: Gold fell 14.4% over 3 months too; the two move together (correlation 0.9). Main verified driver: Weak US data on 23 December: November durable goods orders fell 1.6% and new home sales 11%; on 24 D"
+    },
+    {
+     "id": "silver",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Part of a wider move: Gold fell 14.4% over 3 months too; the two move together (correlation 0.9). Main verified driver: Weak US data on 23 December: November durable goods orders fell 1.6% and new home sales 11%; on 24 D"
+    },
+    {
+     "id": "pet_cn",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.7% and MEG futures +1.9% in China, adding about 320 RMB to the raw-material cost of a tonne of PET (+4.8%)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent rose $6.01, or 7.1%, to $90.33 and WTI 5.9% to $80.87 on 31 December after Trump's security officials met on next steps in the Iran war, Reuters reported; Iran said it was ready for all-out war."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.7% and MEG futures +1.9% in China, adding about 320 RMB to the raw-material cost of a tonne of PET (+4.8%)."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned for now; US crude stocks rose 828,000 barrels and the dollar held near a 21-month high."
+    },
+    {
+     "id": "meg_cn",
+     "rule": "not a cause (describes the price or its consequence)",
+     "action": "removed",
+     "text": "China operating rates are holding up, maintaining steady consumption of upstream glycol."
+    },
+    {
+     "id": "meg_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A small move (+1.9%): no market-moving news was reported for this period."
+    },
+    {
+     "id": "px_cn",
+     "rule": "sources are older than the move (over 14 days)",
+     "action": "moved to background",
+     "text": "Europe expects huge impact from Asia PX tightness along domestic chain."
+    },
+    {
+     "id": "px_cn",
+     "rule": "move inside the usual range",
+     "action": "explained as a normal fluctuation",
+     "text": "A normal fluctuation: +4.1% is inside this market's usual range of about ±4.5% over this period, so no specific event is needed to explain it."
+    },
+    {
+     "id": "natgas",
+     "rule": "not verified: only Natural Gas Intelligence (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "A deepening natural gas storage glut pushed sub-spring prices into sight."
+    },
+    {
+     "id": "natgas",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "US natural gas plunged by the most in nearly a year due to warm weather."
+    },
+    {
+     "id": "diesel",
+     "rule": "not verified: only Quantum Commodity Intelligence (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Benchmarks rebounded as the US mulled fresh Iran attacks."
+    },
+    {
+     "id": "diesel",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "US diesel refining economics remain firm despite an Iran war truce, keeping refinery margins supported."
+    },
+    {
+     "id": "diesel",
+     "rule": "no news cause: part of a wider move in a closely linked market",
+     "action": "added",
+     "text": "Part of a wider move: Brent fell 4.7% over a month too; the two move together (correlation 0.71). Main verified driver: After the US midterms, Trump said on 9 November he was highly unlikely to order new strikes on Iran "
+    },
+    {
+     "id": "diesel",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Part of a wider move: Brent fell 4.7% over a month too; the two move together (correlation 0.71). Main verified driver: After the US midterms, Trump said on 9 November he was highly unlikely to order new strikes on Iran "
+    }
+   ]
+  },
+  {
    "at": "2027-01-02T10:19:41.615Z",
    "mode": "rules",
    "findings": [
@@ -3537,96 +3651,6 @@
      "rule": "move inside the usual range",
      "action": "explained as a normal fluctuation",
      "text": "A normal fluctuation: -3.5% is inside this market's usual range of about ±9.1% over this period, so no specific event is needed to explain it."
-    }
-   ]
-  },
-  {
-   "at": "2026-12-30T20:23:34.589Z",
-   "mode": "rules",
-   "findings": [
-    {
-     "id": "pet_cn",
-     "rule": "feedstock cost change measured from PTA and MEG futures",
-     "action": "added as price data",
-     "text": "Feedstock costs fell over the week: PTA futures -1.3% and MEG futures -1.6% in China, taking about 92 RMB to the raw-material cost of a tonne of PET (-1.4%)."
-    },
-    {
-     "id": "pet_cn",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned and US crude stocks rose; Zhengzhou February PET then fell 1.77% to 7,750 yuan/t on 24 December."
-    },
-    {
-     "id": "pet_fea",
-     "rule": "feedstock cost change measured from PTA and MEG futures",
-     "action": "added as price data",
-     "text": "Feedstock costs fell over the week: PTA futures -1.3% and MEG futures -1.6% in China, taking about 92 RMB to the raw-material cost of a tonne of PET (-1.4%)."
-    },
-    {
-     "id": "pet_fea",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned for now; US crude stocks rose 828,000 barrels and the dollar held near a 21-month high."
-    },
-    {
-     "id": "wheat",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Wheat prices fell in Europe to EUR 0.235/kg FOB, reflecting ample regional availability and cheaper global import parity."
-    },
-    {
-     "id": "wheat",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Market observers note ongoing structural trends in input costs and logistics impacting grain pricing heading into 2027."
-    },
-    {
-     "id": "maize",
-     "rule": "not verified: only Farm Progress (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Corn sank near a 6-month low after the USDA slashed export projections."
-    },
-    {
-     "id": "maize",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Regional demand from buyers like Tunisia for animal feed (EUR 0.16/kg FCA) provides pockets of physical support despite macro weakness."
-    },
-    {
-     "id": "maize",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Chinese buying occasionally offsets dollar strength in Chicago grain pits, though broader trend pressures remain intact."
-    },
-    {
-     "id": "maize",
-     "rule": "no news cause: part of a wider move in a closely linked market",
-     "action": "added",
-     "text": "Part of a wider move: Wheat (CBOT) fell 18.4% over 3 months too; the two move together (correlation 0.67). Main verified driver: Plentiful global supply and a strong dollar pushed Chicago wheat toward a 10-month low on 1"
-    },
-    {
-     "id": "maize",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Part of a wider move: Wheat (CBOT) fell 18.4% over 3 months too; the two move together (correlation 0.67). Main verified driver: Plentiful global supply and a strong dollar pushed Chicago wheat toward a 10-month low on 1"
-    },
-    {
-     "id": "ojuice",
-     "rule": "not verified: only Barchart.com (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Market positioning and soft commodity outlook reports for 2027 prompted profit-taking after prior months' gains."
-    },
-    {
-     "id": "ojuice",
-     "rule": "not verified: only Howl.Link, Valor International (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Soft commodities faced broad downward pressure and November declines led by agricultural markets."
-    },
-    {
-     "id": "ojuice",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A normal fluctuation: +4.7% is inside this market's usual range of about ±18.7% over this period, so no specific event is needed to explain it."
     }
    ]
   }

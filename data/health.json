@@ -1,21 +1,12 @@
 {
- "at": "2027-01-02T10:21:33.401Z",
+ "at": "2027-01-02T10:53:30.341Z",
  "ok": false,
  "counts": {
-  "high": 4,
-  "medium": 6,
+  "high": 3,
+  "medium": 9,
   "low": 2
  },
  "issues": [
-  {
-   "sev": "high",
-   "where": "news:industry",
-   "what": "only 0 stories in the last 48 h",
-   "fix": "widen the section's queries in config.json",
-   "level": "high",
-   "key": "news:industry",
-   "text": "only 0 stories in the last 48 h"
-  },
   {
    "sev": "high",
    "where": "news:accounting",
@@ -63,6 +54,15 @@
   },
   {
    "sev": "medium",
+   "where": "news:industry",
+   "what": "only 1 stories in the last 48 h",
+   "fix": "widen the section's queries in config.json",
+   "level": "medium",
+   "key": "news:industry",
+   "text": "only 1 stories in the last 48 h"
+  },
+  {
+   "sev": "medium",
    "where": "news:congo",
    "what": "only 2 stories in the last 48 h",
    "fix": "widen the section's queries in config.json",
@@ -73,11 +73,29 @@
   {
    "sev": "medium",
    "where": "news:official",
-   "what": "only 2 stories in the last 168 h",
+   "what": "only 1 stories in the last 168 h",
    "fix": "widen the section's queries in config.json",
    "level": "medium",
    "key": "news:official",
-   "text": "only 2 stories in the last 168 h"
+   "text": "only 1 stories in the last 168 h"
+  },
+  {
+   "sev": "medium",
+   "where": "news:markets",
+   "what": "only 1 stories in the last 48 h",
+   "fix": "widen the section's queries in config.json",
+   "level": "medium",
+   "key": "news:markets",
+   "text": "only 1 stories in the last 48 h"
+  },
+  {
+   "sev": "medium",
+   "where": "news:ideas",
+   "what": "only 2 stories in the last 192 h",
+   "fix": "widen the section's queries in config.json",
+   "level": "medium",
+   "key": "news:ideas",
+   "text": "only 2 stories in the last 192 h"
   },
   {
    "sev": "medium",
