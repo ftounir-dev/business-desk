@@ -4,7 +4,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { TOP_WORTHY, PERSONAL_TRADES, JUNK_SOURCES, JUNK, FLUFF, summaryFits, sectionOk, CG_SOFT, worthIt, placeOf, sameNews } from "./rules.mjs";
+import { TOP_WORTHY, PERSONAL_TRADES, JUNK_SOURCES, JUNK, FLUFF, summaryFits, sectionOk, CG_SOFT, worthIt, placeOf, sameNews, farAway, WEAK_SOURCE, sourceTier, sameEvent } from "./rules.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const FILE = path.join(ROOT, "data", "brief.json");
@@ -75,7 +75,7 @@ for (const m of M) { const d = m.drivers; if (!d) continue;
 }
 
 // ---- 5. News: relevance, junk, age, duplicates; the top five follow his order of interests ----
-const bad = h => !worthIt(h.cat, `${h.title || ""} ${(h.t && h.t.en) || ""}`, (h.d && h.d.en) || h.desc || h.detail || "") || ["bev", "freight", "cfo"].includes(h.cat) || JUNK.test(h.desc || "") || (["congo", "official"].includes(h.cat) && CG_SOFT.test(`${h.title} ${(h.t && h.t.en) || ""}`)) || (h.cat === "cfo" && !sectionOk("cfo", h.title || "", "")) || JUNK.test(h.title || "") || PERSONAL_TRADES.test(h.title || "") || JUNK_SOURCES.test(String(h.source || "").trim()) || FLUFF.test(h.title || "");
+const bad = h => farAway(h.cat, `${h.title || ""} ${(h.t && h.t.en) || ""}`) || (WEAK_SOURCE(h.source) && !["congo", "official", "lebanon"].includes(h.cat)) || !worthIt(h.cat, `${h.title || ""} ${(h.t && h.t.en) || ""}`, (h.d && h.d.en) || h.desc || h.detail || "") || ["bev", "freight", "cfo"].includes(h.cat) || JUNK.test(h.desc || "") || (["congo", "official"].includes(h.cat) && CG_SOFT.test(`${h.title} ${(h.t && h.t.en) || ""}`)) || (h.cat === "cfo" && !sectionOk("cfo", h.title || "", "")) || JUNK.test(h.title || "") || PERSONAL_TRADES.test(h.title || "") || JUNK_SOURCES.test(String(h.source || "").trim()) || FLUFF.test(h.title || "");
 const N0 = (B.news || []).length;
 B.news = (B.news || []).filter(h => { if (bad(h)) { note("news", `junk: «${(h.title || "").slice(0, 70)}» (${h.source})`, "removed"); return false; }
   if (h.date && days(h.date) > (["accounting", "ideas", "diaspora"].includes(h.cat) ? 8 : 4) && h.cat !== "official") { note("news", `old: «${(h.title || "").slice(0, 70)}» from ${String(h.date).slice(0, 10)}`, "removed"); return false; } return true; });
@@ -102,6 +102,12 @@ if (B.summary) for (const lg of Object.keys(B.summary)) if (Array.isArray(B.summ
     if (j < 0) { keep.push(h); continue; } const k = keep[j], hs = !!((h.d && h.d.en) || h.desc), ks = !!((k.d && k.d.en) || k.desc);
     note("news", `same story twice: «${String(h.title).slice(0, 50)}» / «${String(k.title).slice(0, 50)}»`, "one kept"); if (hs && !ks) keep[j] = h; }
   B.news = keep; }
+// one event (e.g. strikes on Iran lifting oil) at most twice across all sections: the most trusted outlets, with a note or summary, are kept
+{ const rank = h => sourceTier(h.source) * 4 + (h.note ? 2 : 0) + (((h.d && h.d.en) || h.desc) ? 1 : 0);
+  const order = [...(B.news || [])].sort((a, b) => rank(b) - rank(a)), groups = [], drop = new Set();
+  for (const h of order) { const t = (h.t && h.t.en) || h.title; const g = groups.find(g => g.some(k => sameEvent((k.t && k.t.en) || k.title, t)));
+    if (!g) { groups.push([h]); continue; } if (g.length >= 2) { drop.add(h); note("news", `same event a third time: «${String(t).slice(0, 60)}» (${h.source})`, "removed"); } else g.push(h); }
+  B.news = (B.news || []).filter(h => !drop.has(h)); }
 // one story appears once in the briefing (same link, or the same story under a reworded title)
 if (B.summary) for (const lg of Object.keys(B.summary)) if (Array.isArray(B.summary[lg])) { const seen = new Set(), n0 = B.summary[lg].length;
   B.summary[lg] = B.summary[lg].filter(x => { const k = x.url || x.title; if (seen.has(k)) return false; seen.add(k); return true; });

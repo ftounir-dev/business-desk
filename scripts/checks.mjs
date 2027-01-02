@@ -161,5 +161,13 @@ if (process.argv.includes("--brief")) {
   ok(PERSONAL_TRADES.test("Boeing CFO Options Require Stock Price Above $280.73"), "news: option strike levels are not news");
   ok(!PERSONAL_TRADES.test("BEAC raises its policy rate to 4.5%"), "news: a central-bank move is kept");
   ok(JUNK_SOURCES.test("FourWeekMBA"), "news: FourWeekMBA is not a news source"); }
+
+{ const { farAway, WEAK_SOURCE, sameEvent } = await import("./rules.mjs");
+  ok(farAway("worldwide", "India Economy 2027 Growth Forecast: GDP, Inflation and FTAs"), "news: an India-only story is not for him");
+  ok(!farAway("africa", "Digital payment: when India exports its model to Africa"), "news: India in Africa stays");
+  ok(!farAway("worldwide", "Japan and China trade talks lift global markets"), "news: a global story naming Japan stays");
+  ok(WEAK_SOURCE("조선일보") && WEAK_SOURCE("Rediff.com") && !WEAK_SOURCE("Reuters"), "news: weak outlets are spotted");
+  ok(sameEvent("Renewed attacks on Iran put fresh upward pressure on oil prices", "Iran Strikes Push Oil Prices Higher as Fuel Costs Diverge"), "news: the same event from two outlets");
+  ok(!sameEvent("Zambia inflation rises for third month", "Kenya: inflation reaches 7.7% in December"), "news: two countries' inflation are two stories"); }
 console.log(`checks: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

@@ -188,3 +188,21 @@ export function sameNews(a, b) {
   const na = dnums(ta), nb = dnums(tb); let nn = 0; for (const n of na) if (nb.has(n)) nn++;
   return (c >= 3 && c / Math.min(A.size, B.size) >= 0.45 && (nn >= 1 || c >= 5)) || (c >= 4 && c / Math.min(A.size, B.size) >= 0.7);
 }
+
+
+// ---- Quality: far-away local stories, weak outlets, one event told many times ----
+// A story about a country far from his business (India, Korea, Peru…) is noise unless it also touches Africa, the Gulf/Lebanon, or the world economy as a whole.
+const FAR = /\b(india\w*|indian|rupee|sensex|nifty|mumbai|delhi|bengaluru|korea\w*|korean|kospi|seoul|japan\w*|japanese|nikkei|tokyo|peru\w*|lima|indonesia\w*|jakarta|kyrgyz\w*|kazakh\w*|uzbek\w*|philippin\w*|manila|pakistan\w*|karachi|bangladesh\w*|vietnam\w*|thai\w*|bangkok|malaysia\w*|singapore\w*|taiwan\w*|australia\w*|new zealand|canad\w*|mexic\w*|brazil\w*|br[ée]sil\w*|argentin\w*|chile\w*|colombia\w*|sri lanka\w*|nepal\w*)\b/i;
+const NEAR = /\b(africa\w*|afrique|africain\w*|cemac|beac|congo\w*|brazzaville|nigeria\w*|ghana|kenya|cameroun|cameroon|gabon|s[ée]n[ée]gal|c[ôo]te d'ivoire|lebanon|liban\w*|gulf|golfe|saudi|emirates|uae|iran\w*|israel\w*|opec|opep|global\w*|world|mondial\w*|fed\b|ecb|bce|imf|fmi|china|chine|chinese|us-|u\.s\.|united states|[ée]tats-unis|euro\w*|europe\w*|oil|p[ée]trole|brent|crude)\b/i;
+export const farAway = (cat, title) => !["africa", "congo", "official", "lebanon", "diaspora"].includes(cat) && FAR.test(title) && !NEAR.test(title.replace(FAR, ""));
+// Outlets that are not a reliable, readable source for him: non-Latin-script local papers (he reads EN/FR/AR) and aggregators, PR wires and local Indian business sites.
+export const WEAK_SOURCE = s => /[\u1100-\u11ff\u3040-\u30ff\u3130-\u318f\u3400-\u9fff\uac00-\ud7af\u0400-\u04ff\u0e00-\u0e7f]/.test(s || "") || /\b(rediff|agrospectrum|demokratis|economist\.kg|biggo|nacionale|telangana|ndtv|yahoo|moneycontrol|economic times|livemint|mint\b|business standard|hindustan|times of india|financial express|zee|news18|firstpost|devdiscourse|menafn|openpr|einpresswire|globenewswire|prnewswire|business ?wire|accesswire|newsbreak|msn|marketscreener|investing\.com|fxstreet|tradingview|dogfinance)\b/i.test(s || "");
+// How much an outlet can be trusted: wires and majors first, then African and Lebanese references, then the rest.
+export const sourceTier = s => /^(reuters|bloomberg|financial times|ft|wsj|the wall street journal|afp|afp\.com|ap|associated press|the economist|les echos|le monde|le monde\.fr|bbc|france 24|rfi|al jazeera|cnbc|nikkei asia|la tribune|le figaro)\b/i.test(s || "") ? 3 : /\b(jeune afrique|agence ecofin|financial afrik|the africa report|african business|business insider africa|adiac|d[ée]p[êe]ches de brazzaville|vox congo|l'orient-le jour|lorient|lbci|an-nahar|naharnet|arab news|asharq|businessday|tribune eco|ecomatin|senego|seneplus)\b/i.test(s || "") ? 2 : 1;
+// The same event told by several outlets: they share a name (Iran, Hezbollah, Nvidia…) and at least one more key word.
+const EV_STOP = new Set("the and for with from after amid over into that this what will says said say could would about more than year years 2026 2027 new news lebanon liban congo brazzaville africa afrique cemac les des une pour dans avec sur par est aux ses qui que the a an of to in on at as by is are be".split(" "));
+const evToks = t => { const raw = String(t || "").replace(/[’']s\b/g, "").match(/[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ-]{2,}/g) || [];
+  const names = new Set(), words = new Set();
+  raw.forEach((w, i) => { const l = w.toLowerCase().replace(/s$/, ""); if (EV_STOP.has(l) || EV_STOP.has(w.toLowerCase())) return; if (/^[A-Z]/.test(w)) names.add(l); if (l.length >= 4) words.add(l); });
+  return { names, words }; };
+export const sameEvent = (a, b) => { const A = evToks(a), B = evToks(b); const n = [...A.names].filter(x => B.names.has(x)); if (!n.length) return false; return [...A.words].filter(x => B.words.has(x) && !n.includes(x)).length >= 1; };
