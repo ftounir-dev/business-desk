@@ -1,6 +1,150 @@
 {
  "runs": [
   {
+   "at": "2027-01-02T10:19:41.615Z",
+   "mode": "rules",
+   "findings": [
+    {
+     "id": "pet_cn",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.7% and MEG futures +1.9% in China, adding about 320 RMB to the raw-material cost of a tonne of PET (+4.8%)."
+    },
+    {
+     "id": "pet_cn",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent rose $6.01, or 7.1%, to $90.33 and WTI 5.9% to $80.87 on 31 December after Trump's security officials met on next steps in the Iran war, Reuters reported; Iran said it was ready for all-out war."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "feedstock cost change measured from PTA and MEG futures",
+     "action": "added as price data",
+     "text": "Feedstock costs rose over the week: PTA futures +5.7% and MEG futures +1.9% in China, adding about 320 RMB to the raw-material cost of a tonne of PET (+4.8%)."
+    },
+    {
+     "id": "pet_fea",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned for now; US crude stocks rose 828,000 barrels and the dollar held near a 21-month high."
+    },
+    {
+     "id": "meg_cn",
+     "rule": "sources are older than the move (over 14 days)",
+     "action": "moved to background",
+     "text": "Iran said four tankers caught fire in Hormuz on 16 December and MEG futures hit limit-up on 17 December, as oil settled up 4% on Gulf supply fears."
+    },
+    {
+     "id": "meg_cn",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "China's styrene monomer operating rates have held up steadily, reflecting stable downstream chemical processing demand."
+    },
+    {
+     "id": "meg_cn",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Brent rose $6.01, or 7.1%, to $90.33 and WTI 5.9% to $80.87 on 31 December after Trump's security officials met on next steps in the Iran war, Reuters reported; Iran said it was ready for all-out war."
+    },
+    {
+     "id": "coffee",
+     "rule": "not verified: only TradingView (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Broad dollar strength increased hedging and import costs for international buyers."
+    },
+    {
+     "id": "coffee",
+     "rule": "not verified: only Nasdaq (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Ample coffee inventories in commercial warehouses reduced near-term scarcity concerns for roasters."
+    },
+    {
+     "id": "coffee",
+     "rule": "no cause confirmed by reliable sources",
+     "action": "flagged",
+     "text": "Down 4.6% in a week, from ~6,517 to 6,217 USD/t"
+    },
+    {
+     "id": "coffee",
+     "rule": "summary replaced: no reliable cause for the move",
+     "action": "updated",
+     "text": "Down 4.6% in a week, from ~6,517 to 6,217 USD/t"
+    },
+    {
+     "id": "natgas",
+     "rule": "not verified: only Natural Gas Intelligence (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Storage inventories grew, creating a glut that pushes prices toward sub‑$2 levels."
+    },
+    {
+     "id": "natgas",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "Warm weather reduced US residential heating demand, leaving inventories high."
+    },
+    {
+     "id": "diesel",
+     "rule": "not a cause (describes the price or its consequence)",
+     "action": "removed",
+     "text": "US diesel refining economics remained firm after the Iran‑UAE truce."
+    },
+    {
+     "id": "diesel",
+     "rule": "sources are older than the move (over 7 days)",
+     "action": "moved to background",
+     "text": "Overall diesel prices have fallen 16.7 % in a month, showing a longer‑term supply excess."
+    },
+    {
+     "id": "diesel",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "US gasoline futures (RBOB) are also firm, indicating broader refining strength."
+    },
+    {
+     "id": "diesel",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "West‑of‑Suez benchmarks rebounded as geopolitics raised risk premiums."
+    },
+    {
+     "id": "diesel",
+     "rule": "no cause confirmed by reliable sources",
+     "action": "flagged",
+     "text": "Up 4.7% in a day, from 2.99 to 3.13 USD/gal"
+    },
+    {
+     "id": "diesel",
+     "rule": "correlation explanation rested on an unverified source",
+     "action": "replaced by the computed figures",
+     "text": "Over 90 days it moves closely with Brent (0.71), closely with Crude Oil WTI (0.74)."
+    },
+    {
+     "id": "diesel",
+     "rule": "summary replaced: no reliable cause for the move",
+     "action": "updated",
+     "text": "Up 4.7% in a day, from 2.99 to 3.13 USD/gal"
+    },
+    {
+     "id": "copper",
+     "rule": "not verified: only Marketplace.org (needs a tier-1 source or two different outlets)",
+     "action": "set aside as unconfirmed",
+     "text": "Earlier oversupply concerns had kept copper near flat before the tariff announcement."
+    },
+    {
+     "id": "copper",
+     "rule": "background not verified",
+     "action": "removed",
+     "text": "The tariff marks the biggest policy shock to copper markets since 2025."
+    },
+    {
+     "id": "copper",
+     "rule": "summary rewritten from the audited main cause",
+     "action": "updated",
+     "text": "The Trump administration announced a 15 % tariff on copper imports for 2027."
+    }
+   ]
+  },
+  {
    "at": "2027-01-02T09:31:19.196Z",
    "mode": "rules",
    "findings": [
@@ -3483,120 +3627,6 @@
      "rule": "move inside the usual range",
      "action": "explained as a normal fluctuation",
      "text": "A normal fluctuation: +4.7% is inside this market's usual range of about ±18.7% over this period, so no specific event is needed to explain it."
-    }
-   ]
-  },
-  {
-   "at": "2026-12-30T18:18:54.395Z",
-   "mode": "rules",
-   "findings": [
-    {
-     "id": "pet_cn",
-     "rule": "feedstock cost change measured from PTA and MEG futures",
-     "action": "added as price data",
-     "text": "Feedstock costs fell over the week: PTA futures -1.3% and MEG futures -1.6% in China, taking about 92 RMB to the raw-material cost of a tonne of PET (-1.4%)."
-    },
-    {
-     "id": "pet_cn",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned and US crude stocks rose; Zhengzhou February PET then fell 1.77% to 7,750 yuan/t on 24 December."
-    },
-    {
-     "id": "pet_fea",
-     "rule": "feedstock cost change measured from PTA and MEG futures",
-     "action": "added as price data",
-     "text": "Feedstock costs fell over the week: PTA futures -1.3% and MEG futures -1.6% in China, taking about 92 RMB to the raw-material cost of a tonne of PET (-1.4%)."
-    },
-    {
-     "id": "pet_fea",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Brent fell 3.46% to $90.65 on 23 December after Trump said no military action against Iran was planned for now; US crude stocks rose 828,000 barrels and the dollar held near a 21-month high."
-    },
-    {
-     "id": "meg_cn",
-     "rule": "the analyst view only says there is no trigger",
-     "action": "not used",
-     "text": "The strong monthly gain lacks a specific breaking news trigger in the current source headlines, pointing to underlying technical strength or tightening regional blends. Buyers should monitor ethylene supply chains closel"
-    },
-    {
-     "id": "wheat",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Crop market volatility remains high, with ongoing Black Sea shipping disruptions clashing against overall improved supply forecasts."
-    },
-    {
-     "id": "maize",
-     "rule": "sources are older than the move (over 100 days)",
-     "action": "moved to background",
-     "text": "Chicago grain futures fell on an oil retreat and improved weather outlooks."
-    },
-    {
-     "id": "maize",
-     "rule": "not verified: only Farm Progress (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Corn sank near a six-month low after the USDA slashed export projections."
-    },
-    {
-     "id": "maize",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Despite global futures weakness, specific regional demand remains active, such as feed demand from Tunisia supporting local physical prices."
-    },
-    {
-     "id": "maize",
-     "rule": "no news cause: part of a wider move in a closely linked market",
-     "action": "added",
-     "text": "Part of a wider move: Wheat (CBOT) fell 18.8% over 3 months too; the two move together (correlation 0.67). Main verified driver: Plentiful global supply and a strong dollar pushed Chicago wheat toward a 10-month low on 1"
-    },
-    {
-     "id": "maize",
-     "rule": "summary rewritten from the audited main cause",
-     "action": "updated",
-     "text": "Part of a wider move: Wheat (CBOT) fell 18.8% over 3 months too; the two move together (correlation 0.67). Main verified driver: Plentiful global supply and a strong dollar pushed Chicago wheat toward a 10-month low on 1"
-    },
-    {
-     "id": "coffee",
-     "rule": "not verified: only no source (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Arabica coffee turned lower on ample inventories."
-    },
-    {
-     "id": "coffee",
-     "rule": "sources are older than the move (over 7 days)",
-     "action": "moved to background",
-     "text": "Arabica prices surged sharply due to buying by speculators and short-covering."
-    },
-    {
-     "id": "coffee",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "Commodity index rebalancing events provided underlying support for coffee prices toward year-end."
-    },
-    {
-     "id": "coffee",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A normal fluctuation: +0.0% is inside this market's usual range of about ±2.0% over this period, so no specific event is needed to explain it."
-    },
-    {
-     "id": "ojuice",
-     "rule": "not verified: only Howl.Link (needs a tier-1 source or two different outlets)",
-     "action": "set aside as unconfirmed",
-     "text": "Soft commodity futures faced general selling pressure and sector-wide declines toward year-end."
-    },
-    {
-     "id": "ojuice",
-     "rule": "move inside the usual range",
-     "action": "explained as a normal fluctuation",
-     "text": "A normal fluctuation: -4.0% is inside this market's usual range of about ±9.2% over this period, so no specific event is needed to explain it."
-    },
-    {
-     "id": "gbpusd",
-     "rule": "background not verified",
-     "action": "removed",
-     "text": "UK retail sector shows strain with retailer Poundstretcher entering administration, reflecting domestic consumer caution."
     }
    ]
   }

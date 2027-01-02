@@ -1,9 +1,9 @@
 {
- "at": "2027-01-02T09:37:51.666Z",
+ "at": "2027-01-02T10:21:33.401Z",
  "ok": false,
  "counts": {
   "high": 4,
-  "medium": 10,
+  "medium": 6,
   "low": 2
  },
  "issues": [
@@ -37,20 +37,11 @@
   {
    "sev": "high",
    "where": "arabic:edition",
-   "what": "5 of 7 edition stories have no Arabic text",
+   "what": "6 of 7 edition stories have no Arabic text",
    "fix": "i18n.mjs translation pass",
    "level": "high",
    "key": "arabic:edition",
-   "text": "5 of 7 edition stories have no Arabic text"
-  },
-  {
-   "sev": "medium",
-   "where": "soyoil",
-   "what": "explanation not translated (FR/AR)",
-   "fix": "i18n.mjs translation pass",
-   "level": "medium",
-   "key": "soyoil",
-   "text": "explanation not translated (FR/AR)"
+   "text": "6 of 7 edition stories have no Arabic text"
   },
   {
    "sev": "medium",
@@ -72,21 +63,12 @@
   },
   {
    "sev": "medium",
-   "where": "natgas",
-   "what": "explanation not translated (FR/AR)",
-   "fix": "i18n.mjs translation pass",
+   "where": "news:congo",
+   "what": "only 2 stories in the last 48 h",
+   "fix": "widen the section's queries in config.json",
    "level": "medium",
-   "key": "natgas",
-   "text": "explanation not translated (FR/AR)"
-  },
-  {
-   "sev": "medium",
-   "where": "copper",
-   "what": "explanation not translated (FR/AR)",
-   "fix": "i18n.mjs translation pass",
-   "level": "medium",
-   "key": "copper",
-   "text": "explanation not translated (FR/AR)"
+   "key": "news:congo",
+   "text": "only 2 stories in the last 48 h"
   },
   {
    "sev": "medium",
@@ -100,38 +82,20 @@
   {
    "sev": "medium",
    "where": "edition",
-   "what": "ar edition has 2 stories vs 7 in English",
+   "what": "ar edition has 1 stories vs 7 in English",
    "fix": "translation pass",
    "level": "medium",
    "key": "edition",
-   "text": "ar edition has 2 stories vs 7 in English"
+   "text": "ar edition has 1 stories vs 7 in English"
   },
   {
    "sev": "medium",
    "where": "analyst",
-   "what": "analyst desk last wrote 16 h ago",
+   "what": "analyst desk last wrote 17 h ago",
    "fix": "check the scheduled task",
    "level": "medium",
    "key": "analyst",
-   "text": "analyst desk last wrote 16 h ago"
-  },
-  {
-   "sev": "medium",
-   "where": "arabic:takeaway",
-   "what": "the day's takeaway has no Arabic text",
-   "fix": "i18n.mjs",
-   "level": "medium",
-   "key": "arabic:takeaway",
-   "text": "the day's takeaway has no Arabic text"
-  },
-  {
-   "sev": "medium",
-   "where": "arabic:playbook",
-   "what": "the Playbook memo has no Arabic version yet",
-   "fix": "i18n.mjs",
-   "level": "medium",
-   "key": "arabic:playbook",
-   "text": "the Playbook memo has no Arabic version yet"
+   "text": "analyst desk last wrote 17 h ago"
   },
   {
    "sev": "low",
