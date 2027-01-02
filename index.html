@@ -3522,6 +3522,17 @@ html.vpop-lock,html.vpop-lock body{overflow:hidden}
 
 #mv-closed{display:none}
 @media (max-width:1099px){#mv-closed{display:flex;align-items:center;gap:6px;margin:0 2px 6px;font-size:.72rem;color:var(--muted)}#mv-closed::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--muted);opacity:.7;flex:none}}
+
+/* market closed: amber and small (phone and Fold) */
+@media (max-width:1099px){
+  #mv-closed{font-size:.64rem!important;font-weight:700;color:#d9a441!important;letter-spacing:.01em}
+  #mv-closed::before{background:#d9a441!important;opacity:1!important;width:6px!important;height:6px!important}
+  .mk-cl{font-size:.6rem!important;color:#d9a441!important;background:color-mix(in srgb,#d9a441 14%,transparent)!important}
+  .mk-sum li:has(.mk-cl-l){color:#d9a441!important;font-size:.76rem!important}
+  html[data-theme=light] #mv-closed,html[data-theme=light] .mk-cl,html[data-theme=light] .mk-sum li:has(.mk-cl-l){color:#9a6400!important}
+  html[data-theme=light] #mv-closed::before{background:#9a6400!important}
+}
+@media (max-width:1099px) and (prefers-color-scheme:light){html:not([data-theme=dark]) #mv-closed,html:not([data-theme=dark]) .mk-cl,html:not([data-theme=dark]) .mk-sum li:has(.mk-cl-l){color:#9a6400!important}html:not([data-theme=dark]) #mv-closed::before{background:#9a6400!important}}
 </style>
 </head>
 <body>
