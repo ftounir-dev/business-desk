@@ -1,12 +1,30 @@
 {
- "at": "2027-01-02T09:02:11.871Z",
+ "at": "2027-01-02T09:37:51.666Z",
  "ok": false,
  "counts": {
-  "high": 2,
-  "medium": 8,
+  "high": 4,
+  "medium": 10,
   "low": 2
  },
  "issues": [
+  {
+   "sev": "high",
+   "where": "news:industry",
+   "what": "only 0 stories in the last 48 h",
+   "fix": "widen the section's queries in config.json",
+   "level": "high",
+   "key": "news:industry",
+   "text": "only 0 stories in the last 48 h"
+  },
+  {
+   "sev": "high",
+   "where": "news:accounting",
+   "what": "only 0 stories in the last 192 h",
+   "fix": "widen the section's queries in config.json",
+   "level": "high",
+   "key": "news:accounting",
+   "text": "only 0 stories in the last 192 h"
+  },
   {
    "sev": "high",
    "where": "news:diaspora",
@@ -19,11 +37,20 @@
   {
    "sev": "high",
    "where": "arabic:edition",
-   "what": "4 of 6 edition stories have no Arabic text",
+   "what": "5 of 7 edition stories have no Arabic text",
    "fix": "i18n.mjs translation pass",
    "level": "high",
    "key": "arabic:edition",
-   "text": "4 of 6 edition stories have no Arabic text"
+   "text": "5 of 7 edition stories have no Arabic text"
+  },
+  {
+   "sev": "medium",
+   "where": "soyoil",
+   "what": "explanation not translated (FR/AR)",
+   "fix": "i18n.mjs translation pass",
+   "level": "medium",
+   "key": "soyoil",
+   "text": "explanation not translated (FR/AR)"
   },
   {
    "sev": "medium",
@@ -45,21 +72,21 @@
   },
   {
    "sev": "medium",
-   "where": "news:industry",
-   "what": "only 1 stories in the last 48 h",
-   "fix": "widen the section's queries in config.json",
+   "where": "natgas",
+   "what": "explanation not translated (FR/AR)",
+   "fix": "i18n.mjs translation pass",
    "level": "medium",
-   "key": "news:industry",
-   "text": "only 1 stories in the last 48 h"
+   "key": "natgas",
+   "text": "explanation not translated (FR/AR)"
   },
   {
    "sev": "medium",
-   "where": "news:congo",
-   "what": "only 2 stories in the last 48 h",
-   "fix": "widen the section's queries in config.json",
+   "where": "copper",
+   "what": "explanation not translated (FR/AR)",
+   "fix": "i18n.mjs translation pass",
    "level": "medium",
-   "key": "news:congo",
-   "text": "only 2 stories in the last 48 h"
+   "key": "copper",
+   "text": "explanation not translated (FR/AR)"
   },
   {
    "sev": "medium",
@@ -72,30 +99,39 @@
   },
   {
    "sev": "medium",
-   "where": "news:accounting",
-   "what": "only 2 stories in the last 192 h",
-   "fix": "widen the section's queries in config.json",
-   "level": "medium",
-   "key": "news:accounting",
-   "text": "only 2 stories in the last 192 h"
-  },
-  {
-   "sev": "medium",
    "where": "edition",
-   "what": "ar edition has 2 stories vs 6 in English",
+   "what": "ar edition has 2 stories vs 7 in English",
    "fix": "translation pass",
    "level": "medium",
    "key": "edition",
-   "text": "ar edition has 2 stories vs 6 in English"
+   "text": "ar edition has 2 stories vs 7 in English"
   },
   {
    "sev": "medium",
    "where": "analyst",
-   "what": "analyst desk last wrote 15 h ago",
+   "what": "analyst desk last wrote 16 h ago",
    "fix": "check the scheduled task",
    "level": "medium",
    "key": "analyst",
-   "text": "analyst desk last wrote 15 h ago"
+   "text": "analyst desk last wrote 16 h ago"
+  },
+  {
+   "sev": "medium",
+   "where": "arabic:takeaway",
+   "what": "the day's takeaway has no Arabic text",
+   "fix": "i18n.mjs",
+   "level": "medium",
+   "key": "arabic:takeaway",
+   "text": "the day's takeaway has no Arabic text"
+  },
+  {
+   "sev": "medium",
+   "where": "arabic:playbook",
+   "what": "the Playbook memo has no Arabic version yet",
+   "fix": "i18n.mjs",
+   "level": "medium",
+   "key": "arabic:playbook",
+   "text": "the Playbook memo has no Arabic version yet"
   },
   {
    "sev": "low",
